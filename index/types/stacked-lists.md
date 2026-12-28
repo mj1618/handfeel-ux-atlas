@@ -4,9 +4,9 @@
 Scan a run of people, records or posts, recognise the right one, and open it or deal with it.
 
 4 options: Two-line rows, Under headings, A stream with an end, Swipe for the usual. Most useful first. Address: `stacked-lists`. Usefulness: 91 of 100. Section: Lists. Also called: list view, list group, stacked list, feed, news feed, activity stream, resource list, list item, contact list, agenda list, swipe actions.
-Try them side by side: https://mj1618.github.io/handfeel/?type=stacked-lists
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=stacked-lists
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -38,8 +38,8 @@ A name, one supporting line and one fact at the end, and a press anywhere on the
 - Gains: Read in one glance, no headings to learn; The whole row is the target, so it works with a thumb and a mouse; The same markup from 320 px to a wide page
 - Costs: Only three facts fit; the fourth belongs on the record; The end repeats itself when many rows share a day; Long lists need search or paging beside them
 - Seen in: Shopify Polaris resource list, Adobe React Aria
-- Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html (add `?state=long`, `?state=no-picture`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html (add `?state=long`, `?state=no-picture`, `?state=one`, `?state=many`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows-phone.jpg)
 
 **Anatomy**
 
@@ -112,19 +112,19 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 
 **The same job elsewhere**
 
-- phone: The same row is what a table turns into on a phone. See Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/two-line-rows.jpg)
-- tablet: The list stays on the left and the record opens beside it. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- watch: Name and one fact, one row per flick of the crown, the action at the end of the list. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
-- car: Fewer rows and shorter text while the car moves. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- phone: The same row is what a table turns into on a phone. See Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg)
+- tablet: The list stays on the left and the record opens beside it. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- watch: Name and one fact, one row per flick of the crown, the action at the end of the list. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
+- car: Fewer rows and shorter text while the car moves. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 - tv: One column, 80 px rows, the row in focus is lifted and shows the support line; Left goes back to the menu.
 - voice: Say how many there are, read three names with their one fact, then ask 'more, or open one?'.
 
 **Also consider**
 
-- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
-- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
+- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg)
 - card-grids/even-grid (not in the index yet)
-- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 
 ### 2. Under headings (`stacked-lists/under-headings`)
 
@@ -136,8 +136,8 @@ Rows gather under days or letters. The heading stays while its rows pass, and an
 - Gains: You always know where you are in a long list; The heading carries the shared fact, so rows are shorter; A jump takes one press, or one slide of the thumb
 - Costs: One order only: you cannot also sort by something else; Headings take room, so few rows per group looks broken; The letter strip takes 44 px of a phone screen
 - Seen in: Android contacts example, Adobe React Aria sections
-- Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings-phone.jpg)
 
 **Anatomy**
 
@@ -203,16 +203,16 @@ The card runs to the left edge, headings stay pinned. By name, the strip keeps a
 **The same job elsewhere**
 
 - phone: The same list: pinned headings, a letter strip at the thumb's edge, a Today button for days.
-- tablet: Grouped list at the left, the record at the right. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- watch: One day at a time, forward and back with buttons. See Past and Future Button Timeline (`past-future-button-timeline`): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/), [notes](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/preview.jpg)
+- tablet: Grouped list at the left, the record at the right. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- watch: One day at a time, forward and back with buttons. See Past and Future Button Timeline (`past-future-button-timeline`): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/preview.jpg)
 - tv: Letters or days in a column at the left; Right moves into the rows of the one in focus.
-- car: No strip to aim at: say the name, or turn the knob letter by letter. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- car: No strip to aim at: say the name, or turn the knob letter by letter. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 - voice: 'Tomorrow has fourteen, the first at nine. Shall I read them?'.
 
 **Also consider**
 
-- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
-- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
+- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 - calendars/plain-agenda (not in the index yet)
 
@@ -226,8 +226,8 @@ New posts wait behind a button until you ask for them, and the stream tells you 
 - Gains: Nothing moves while you read; A clear moment to stop; Reading, thanking and answering happen in place
 - Costs: Three or four posts per screen, so it is slow for looking something up; Important posts sink as new ones arrive; Needs a stored reading place per person
 - Seen in: Instagram, Salesforce feeds
-- Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/stream-with-an-end.html (add `?state=reading`, `?state=end`, `?state=loading`, `?state=offline`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html (add `?state=reading`, `?state=end`, `?state=loading`, `?state=offline`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg)
 
 **Anatomy**
 
@@ -301,10 +301,10 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 
 **Also consider**
 
-- While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here.jpg)
+- While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here.jpg)
 - timelines/newest-first-with-notes (not in the index yet)
 - message-threads/rows-in-a-channel (not in the index yet)
-- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more.jpg)
+- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg)
 
 ### 4. Swipe for the usual (`stacked-lists/swipe-for-the-usual`)
 
@@ -316,8 +316,8 @@ A short swipe shows an action, a long one does it. Buttons do the same, and a fi
 - Gains: One movement per row, without looking for a button; The word and colour say what letting go will do; Undo sits in the row itself
 - Costs: Nobody finds a swipe without being told once; Two directions are the limit, a third action needs the row to open; Can clash with the phone's own back gesture at the edges
 - Seen in: Apple Mail, Spotify, Mailbox
-- Live demo: https://mj1618.github.io/handfeel/web/lists/stacked-lists/swipe-for-the-usual.html (add `?state=swiped`, `?state=done`, `?state=undone`, `?state=not-saved`, `?state=all-done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [phone](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html (add `?state=swiped`, `?state=done`, `?state=undone`, `?state=not-saved`, `?state=all-done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg)
 
 **Anatomy**
 
@@ -387,18 +387,18 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 
 **The same job elsewhere**
 
-- phone: Four actions on one row by distance and direction, for people who clear an inbox many times a day. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: Four actions on one row by distance and direction, for people who clear an inbox many times a day. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - tablet: The same swipes on the list pane; the open record shows both buttons in full.
-- watch: One row fills the screen, two buttons under it, the crown goes to the next. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
+- watch: One row fills the screen, two buttons under it, the crown goes to the next. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
 - desktop: Single keys and a next item in place of the swipe. See triage-queues/one-at-a-time (not in the index yet)
 - voice: 'Adeyemi picked up.' It repeats the name and says how many are left; 'undo' takes it back.
 
 **Also consider**
 
 - triage-queues/one-at-a-time (not in the index yet)
-- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 
 ## Pitfalls
 
@@ -429,7 +429,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - shop-orders-screen (not in the index yet)
 - crm-screen (not in the index yet)
 - booking-screen (not in the index yet)
@@ -438,11 +438,11 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 - table-filters (not in the index yet)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - card-grids (not in the index yet)
 
 ## Sources

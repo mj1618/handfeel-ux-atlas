@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'handfeel-build-devices',
+  name: 'handfeel-ui-library-build-devices',
   description: 'For each web type, build its versions for the other devices, then test, fix and record them with fresh agents',
   whenToUse: 'args: { repo, scratch, date, notes?, types: [id] }',
   phases: [{ title: 'Build for devices' }, { title: 'Test and fix' }, { title: 'Final test' }],

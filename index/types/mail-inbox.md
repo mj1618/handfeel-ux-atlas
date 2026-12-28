@@ -4,9 +4,9 @@
 See what is new, read it, and answer or put away each message without losing your place.
 
 7 options: Three-pane inbox, Full-width list, Conversation inbox, Split inbox, One at a time, AI summary first, Board by stage. Most useful first. Address: `mail-inbox`. Usefulness: 78 of 100. Section: Messaging. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane.
-Try them side by side: https://mj1618.github.io/handfeel/?type=mail-inbox
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=mail-inbox
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Folders, message list and the open message sit side by side.
 - Gains: The list stays in sight, so you never lose your place; One press opens a message, and none are needed to go back; Everybody who has used a mail program knows it
 - Costs: The message gets about half the width; Each row needs three lines, so fewer messages fit; Moving down the list marks messages read unless you add a delay
 - Seen in: Outlook (reading pane at the right), Gmail (reading pane right of the inbox)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg)
 
 **Anatomy**
 
@@ -103,15 +103,15 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 
 **The same job elsewhere**
 
-- phone: The list alone, with a swipe on the row for archive and later. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: The list alone, with a swipe on the row for archive and later. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - tablet: Two panes lying down, one pane standing up.
 - watch: Newest messages one by one, with short ready answers.
 
 **Also consider**
 
-- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list.jpg)
-- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg)
-- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
+- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg)
+- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list.jpg)
 
 ### 2. Full-width list (`mail-inbox/full-width-list`)
 
@@ -123,8 +123,8 @@ One line per message across the page; a message opens as its own page.
 - Gains: Shows about twice as many messages as three panes; Ticking many and clearing them at once is easy; The message gets the whole width and its own address
 - Costs: The list is gone while you read; Back and forth for each message, unless people use next and previous; A long line is hard to follow on a very wide screen
 - Seen in: Gmail (no split)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html (add `?state=open`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list-phone.jpg)
 
 **Anatomy**
 
@@ -185,14 +185,14 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 
 **The same job elsewhere**
 
-- phone: The list, then the message; the list shows behind while you swipe back. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/preview.jpg)
+- phone: The list, then the message; the list shows behind while you swipe back. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - tablet: Same as on a computer, with rows 56 px high.
 
 **Also consider**
 
-- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
-- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg)
-- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg)
+- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg)
+- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg)
+- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg)
 
 ### 3. Conversation inbox (`mail-inbox/chat-style`)
 
@@ -204,8 +204,8 @@ People on the left, one running chat with each person on the right.
 - Gains: Everything with one person is in one place; Answering takes no step: the box is always there; Same form on phone and computer
 - Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own
 - Seen in: Spike (mail as chat), Shopify Inbox (customer chats)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/chat-style.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg)
 
 **Anatomy**
 
@@ -270,9 +270,9 @@ The people list is the first screen, a conversation the second, with Back, Later
 
 **Also consider**
 
-- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
-- Board by stage (`mail-inbox/board-by-stage`): Messages are cards in columns: New, To answer, Waiting, Done. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/board-by-stage.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/board-by-stage.jpg)
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg)
+- Board by stage (`mail-inbox/board-by-stage`): Messages are cards in columns: New, To answer, Waiting, Done. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
 
 ### 4. Split inbox (`mail-inbox/split-by-kind`)
 
@@ -284,8 +284,8 @@ Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - Gains: Mail from people is not buried; A whole kind is cleared with one press; Each kind gets a fitting form: receipts are a table with a sum
 - Costs: A message in the wrong tab is easily missed; Several places to check; Sorting has to be right, and easy to correct
 - Seen in: Gmail (tabs), Superhuman (Split Inbox), HEY (Imbox, Feed, Paper Trail)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html (add `?state=updates`, `?state=receipts`, `?state=reading`, `?state=cleared`, `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html (add `?state=updates`, `?state=receipts`, `?state=reading`, `?state=cleared`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind-phone.jpg)
 
 **Anatomy**
 
@@ -353,9 +353,9 @@ The four tabs fit in one row; a fifth would scroll sideways. Receipts turn into 
 
 **Also consider**
 
-- AI summary first (`mail-inbox/summary-first`): A page of things to do and to know, each linked to its message. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/summary-first.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/summary-first.jpg)
-- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list.jpg)
-- Grouped notifications (`notification-centres/grouped-by-thing`): All updates about one task are one row with a count. Unfold it, or mute it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/grouped-by-thing.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/grouped-by-thing.jpg)
+- AI summary first (`mail-inbox/summary-first`): A page of things to do and to know, each linked to its message. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first.jpg)
+- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg)
+- Grouped notifications (`notification-centres/grouped-by-thing`): All updates about one task are one row with a count. Unfold it, or mute it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/grouped-by-thing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg)
 
 ### 5. One at a time (`mail-inbox/one-at-a-time`)
 
@@ -367,8 +367,8 @@ Shows one new message with four large buttons, then the next.
 - Gains: No choosing what to open next; You see how much is left, and when you are finished; Large buttons in one place, good for a thumb
 - Costs: No overview: the urgent one may be eighth; Useless for finding something; Needs an ordinary list beside it
 - Seen in: HEY (Focus & Reply)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/one-at-a-time.html (add `?state=pile`, `?state=finished`, `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html (add `?state=pile`, `?state=finished`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg)
 
 **Anatomy**
 
@@ -430,15 +430,15 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 
 **The same job elsewhere**
 
-- phone: One message with large actions, from the lock screen. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/preview.jpg)
+- phone: One message with large actions, from the lock screen. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/preview.jpg)
 - watch: One message for each screen, two buttons.
 - car: Reads one, asks "Reply, later or next?".
 
 **Also consider**
 
-- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/full-width-list.jpg)
-- AI summary first (`mail-inbox/summary-first`): A page of things to do and to know, each linked to its message. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/summary-first.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/summary-first.jpg)
-- Swipe for the usual (`stacked-lists/swipe-for-the-usual`): A short swipe shows an action, a long one does it. Buttons do the same, and a finished row stays put with Undo. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/swipe-for-the-usual.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg)
+- Full-width list (`mail-inbox/full-width-list`): One line per message across the page; a message opens as its own page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/full-width-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/full-width-list.jpg)
+- AI summary first (`mail-inbox/summary-first`): A page of things to do and to know, each linked to its message. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first.jpg)
+- Swipe for the usual (`stacked-lists/swipe-for-the-usual`): A short swipe shows an action, a long one does it. Buttons do the same, and a finished row stays put with Undo. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg)
 
 ### 6. AI summary first (`mail-inbox/summary-first`)
 
@@ -450,8 +450,8 @@ A page of things to do and to know, each linked to its message.
 - Gains: Answers "what do I have to do?" without opening anything; Due dates decide the order, not arrival; Replies start from a suggestion
 - Costs: Can be wrong or leave something out; People have to check it until they trust it; Takes seconds and money to write, and needs a fallback
 - Seen in: Gmail (AI Inbox, in beta when checked)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/summary-first.html (add `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/summary-first.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/summary-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html (add `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first-phone.jpg)
 
 **Anatomy**
 
@@ -518,9 +518,9 @@ One column. The reply button sits under its line, the message opens as a full sc
 
 **Also consider**
 
-- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/split-by-kind.jpg)
-- One at a time (`mail-inbox/one-at-a-time`): Shows one new message with four large buttons, then the next. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/one-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/one-at-a-time.jpg)
-- While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here.jpg)
+- Split inbox (`mail-inbox/split-by-kind`): Tabs for People, Updates, Receipts and Reading, each shown its own way. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg)
+- One at a time (`mail-inbox/one-at-a-time`): Shows one new message with four large buttons, then the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg)
+- While you were away summary (`notification-centres/since-you-were-here`): After days away, a few sentences say what changed and what needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here.jpg)
 
 ### 7. Board by stage (`mail-inbox/board-by-stage`)
 
@@ -532,8 +532,8 @@ Messages are cards in columns: New, To answer, Waiting, Done.
 - Gains: Shows whose move it is; Shows who has not answered you, and for how long; Two people can share it without asking
 - Costs: Each column shows only five or six cards; Automatic mail does not fit; Goes stale unless replies move the cards by themselves
 - Seen in: Drag (board over a mailbox)
-- Live demo: https://mj1618.github.io/handfeel/web/messaging/mail-inbox/board-by-stage.html (add `?state=answer-arrives`, `?state=empty`, `?state=loading`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/board-by-stage.jpg), [phone](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html (add `?state=answer-arrives`, `?state=empty`, `?state=loading`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg)
 
 **Anatomy**
 
@@ -592,15 +592,15 @@ One column at a time, chosen with tabs that show the count. No dragging: the men
 
 **The same job elsewhere**
 
-- desktop: A board with limits for each column. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/preview.jpg)
+- desktop: A board with limits for each column. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/preview.jpg)
 - phone: One column at a time with tabs.
 - tablet: Two columns side by side, drag with a long press.
 
 **Also consider**
 
-- Conversation inbox (`mail-inbox/chat-style`): People on the left, one running chat with each person on the right. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/chat-style.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/chat-style.jpg)
-- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel/web/messaging/mail-inbox/previews/three-pane.jpg)
-- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
+- Conversation inbox (`mail-inbox/chat-style`): People on the left, one running chat with each person on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg)
+- Three-pane inbox (`mail-inbox/three-pane`): Folders, message list and the open message sit side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg)
 
 ## Pitfalls
 
@@ -633,12 +633,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
 
 ## Sources
 

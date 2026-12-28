@@ -4,9 +4,9 @@
 Let people see what they can do with something, and do it.
 
 7 options: Dropdown menu, Row action with overflow menu, Checkbox menu, Bottom action sheet, Searchable menu, Nested submenus, Right-click context menu. Most useful first. Address: `menus`. Usefulness: 95 of 100. Section: Menus and overlays. Also called: dropdown menu, context menu, overflow menu, kebab menu, three dots menu, more menu, action sheet, row actions, right-click menu, pull-down menu, submenu, flyout menu, checkbox menu, view options.
-Try them side by side: https://mj1618.github.io/handfeel/?type=menus
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=menus
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Press a button, and a short list of actions opens under it.
 - Gains: Everybody knows how it works; Takes the space of one button; Rows stay in the same place, so people learn them
 - Costs: Every action is two presses away; Actions are hidden until it is opened
 - Seen in: Apple platforms, as pull-down buttons, Atlassian products, as the dropdown menu, GitHub, as ActionMenu
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html (add `?state=closed`, `?state=keyboard`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html (add `?state=closed`, `?state=keyboard`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list-phone.jpg)
 
 **Anatomy**
 
@@ -111,16 +111,16 @@ The same menu under the button with rows of 40 px. From four rows up, use the bo
 
 **The same job elsewhere**
 
-- phone: The same rows in a sheet from the bottom, with the name of the object on top. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: The same rows in a sheet from the bottom, with the name of the object on top. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - tablet: The same panel at the button, with rows of 44 px.
-- watch: One main action at the end of the list, two or three others on their own page. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
+- watch: One main action at the end of the list, two or three others on their own page. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
 - tv: Hold OK on a card to open a short column at the right. Back closes it.
 
 **Also consider**
 
-- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg)
-- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
-- Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel.jpg)
+- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
+- Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg)
 
 ### 2. Row action with overflow menu (`menus/actions-on-the-row`)
 
@@ -132,8 +132,8 @@ Each row shows its main action as a button, with the rest behind three dots.
 - Gains: The usual action is one press; The button shows what each row needs next; Works the same with mouse, keys and finger
 - Costs: Takes about 180 px of every row; Somebody has to decide the main action for each status
 - Seen in: IBM Carbon data tables, with an overflow menu on every row
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html (add `?state=menu-open`, `?state=disabled-rows`, `?state=done`, `?state=view-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html (add `?state=menu-open`, `?state=disabled-rows`, `?state=done`, `?state=view-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row-phone.jpg)
 
 **Anatomy**
 
@@ -194,16 +194,16 @@ Each row shows customer, status and amount on the left, a short button such as R
 
 **The same job elsewhere**
 
-- phone: A swipe does the main action. Keep the dots too, because a swipe cannot be seen. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- phone: The dots open the remaining actions as a sheet. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
-- watch: Only the main action is left, as one large button under the details. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
-- desktop: In a keyboard tool Enter is the main action, and one shortcut opens the others. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
+- phone: A swipe does the main action. Keep the dots too, because a swipe cannot be seen. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: The dots open the remaining actions as a sheet. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
+- watch: Only the main action is left, as one large button under the details. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
+- desktop: In a keyboard tool Enter is the main action, and one shortcut opens the others. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 
 **Also consider**
 
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
-- Swipe for the usual (`stacked-lists/swipe-for-the-usual`): A short swipe shows an action, a long one does it. Buttons do the same, and a finished row stays put with Undo. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/swipe-for-the-usual.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Swipe for the usual (`stacked-lists/swipe-for-the-usual`): A short swipe shows an action, a long one does it. Buttons do the same, and a finished row stays put with Undo. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg)
 
 ### 3. Checkbox menu (`menus/stays-open`)
 
@@ -215,8 +215,8 @@ Tick several options in a row. The page updates at once and the menu stays open.
 - Gains: Several changes without opening it again; The result is visible at once; No Apply button to forget
 - Costs: Covers part of the page on narrow screens; The page has to redraw quickly; People forget what they changed unless the button shows it
 - Seen in: Linear, as Display options
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/stays-open.html (add `?state=open`, `?state=changed`, `?state=filtered`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/stays-open.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/stays-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/stays-open.html (add `?state=open`, `?state=changed`, `?state=filtered`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open-phone.jpg)
 
 **Anatomy**
 
@@ -279,13 +279,13 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 
 **The same job elsewhere**
 
-- phone: Half a sheet over a page that is not dimmed, with Done. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
+- phone: Half a sheet over a page that is not dimmed, with Done. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 - tablet: The same panel, kept open beside the table if there is 280 px to spare.
 - tv: A column at the right, with the list moved over. Left and Right change a setting.
 
 **Also consider**
 
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - table-filters/row-of-dropdowns (not in the index yet)
 - table-filters/panel-at-the-side (not in the index yet)
 
@@ -299,8 +299,8 @@ On a phone the actions slide up from the bottom, as large rows near the thumb.
 - Gains: Large rows within reach of the thumb; Room for the name of the object; A follow-up question fits in the same place
 - Costs: Covers most of the page; Back, dragging and focus need care
 - Seen in: iPhone apps, as action sheets, Android apps, as modal bottom sheets
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html (add `?state=open`, `?state=many`, `?state=disabled-rows`, `?state=risky`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html (add `?state=open`, `?state=many`, `?state=disabled-rows`, `?state=risky`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below-phone.jpg)
 
 **Anatomy**
 
@@ -367,15 +367,15 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 
 **The same job elsewhere**
 
-- phone: For three or four actions of the whole page: pull the page down and slide to one. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/preview.jpg)
-- phone: When the page behind must stay in use, a sheet that rests at several heights. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
-- desktop: The same rows in a small panel at the button. See Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
+- phone: For three or four actions of the whole page: pull the page down and slide to one. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/preview.jpg)
+- phone: When the page behind must stay in use, a sheet that rests at several heights. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
+- desktop: The same rows in a small panel at the button. See Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
 - watch: A full screen with two to four large buttons, closed with a swipe to the right.
 
 **Also consider**
 
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
-- Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
+- Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 
 ### 5. Searchable menu (`menus/with-search-inside`)
 
@@ -387,8 +387,8 @@ A search field on top of the menu. Type a few letters, press Enter.
 - Gains: Fast whatever the number of rows; Recent ones are on top, no typing needed; A missing one can be created on the spot
 - Costs: On a phone the keyboard takes half the screen; People have to know roughly what it is called
 - Seen in: GitHub, as SelectPanel, React Aria, as a menu with a search field
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html (add `?state=open`, `?state=filtered`, `?state=none`, `?state=create`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html (add `?state=open`, `?state=filtered`, `?state=none`, `?state=create`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside-phone.jpg)
 
 **Anatomy**
 
@@ -454,15 +454,15 @@ The panel sits at the top of the screen, almost full width and half its height, 
 **The same job elsewhere**
 
 - phone: For lists used often, a full screen with the field on top and recent ones below.
-- desktop: The same choice as the second step of a command. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
-- terminal: Type scattered letters to filter a list of any length, with a preview. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- desktop: The same choice as the second step of a command. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
+- terminal: Type scattered letters to filter a list of any length, with a preview. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - watch: The last five, and speaking the name for the others.
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
-- Multi-step command (`launchers/step-by-step-command`): Pick a command, and the same box asks for each detail in turn. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/step-by-step-command.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/step-by-step-command.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg)
+- Multi-step command (`launchers/step-by-step-command`): Pick a command, and the same box asks for each detail in turn. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/step-by-step-command.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command.jpg)
 
 ### 6. Nested submenus (`menus/submenus-you-can-reach`)
 
@@ -474,8 +474,8 @@ Some rows open a second menu to the side, such as Move to or Export as.
 - Gains: The first level stays short; Choices such as status or format sit next to their action
 - Costs: What is in a group has to be guessed or tried; Hard to aim at for some people; The most work of all menus to build well
 - Seen in: Google Drive, where Move is inside Organize, React Aria and Floating UI, as ready-made behaviour
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/submenus-you-can-reach.html (add `?state=open`, `?state=submenu`, `?state=diagonal`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/submenus-you-can-reach.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/submenus-you-can-reach.html (add `?state=open`, `?state=submenu`, `?state=diagonal`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg)
 
 **Anatomy**
 
@@ -536,16 +536,16 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 
 **The same job elsewhere**
 
-- phone: The second level replaces the first in the same sheet, with a way back. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
-- tablet: In a drawing tool the groups lie around the pen instead. See On-Canvas Tool Wheel (`canvas-tool-wheel`): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel/components/tablet/canvas-tool-wheel/), [notes](https://mj1618.github.io/handfeel/components/tablet/canvas-tool-wheel/component.json), [picture](https://mj1618.github.io/handfeel/components/tablet/canvas-tool-wheel/preview.jpg)
-- console: A ring of groups, chosen by direction with a stick. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/preview.jpg)
-- terminal: A list in place, entered with Right and left with Left. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/preview.jpg)
+- phone: The second level replaces the first in the same sheet, with a way back. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
+- tablet: In a drawing tool the groups lie around the pen instead. See On-Canvas Tool Wheel (`canvas-tool-wheel`): Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tablet/canvas-tool-wheel/preview.jpg)
+- console: A ring of groups, chosen by direction with a stick. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/preview.jpg)
+- terminal: A list in place, entered with Right and left with Left. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/preview.jpg)
 
 **Also consider**
 
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
-- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
+- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
 
 ### 7. Right-click context menu (`menus/right-click-where-you-are`)
 
@@ -557,8 +557,8 @@ Right-click a row, or several selected rows, and the menu opens at the pointer.
 - Gains: The menu opens where the hand is; One menu for one row or many; Takes no space on the page
 - Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press
 - Seen in: Google Drive, Apple platforms, as context menus
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/menus/previews/right-click-where-you-are.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
 
 **Anatomy**
 
@@ -621,15 +621,15 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 
 **The same job elsewhere**
 
-- phone: Hold the row or press its dots. The same actions come from the bottom. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: Hold the row or press its dots. The same actions come from the bottom. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - tablet: Hold with a finger, or use the button of the pen. The menu opens beside the hand.
-- spatial: Look at the thing, pinch and hold. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/preview.jpg)
+- spatial: Look at the thing, pinch and hold. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/preview.jpg)
 - tv: Hold OK on the card that has the focus.
 
 **Also consider**
 
-- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 
 ## Pitfalls
 
@@ -658,19 +658,19 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - file-managers (not in the index yet)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - shop-orders-screen (not in the index yet)
 - projects-screen (not in the index yet)
 
 ## Goes with
 
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - toolbars (not in the index yet)
 
 ## Sources

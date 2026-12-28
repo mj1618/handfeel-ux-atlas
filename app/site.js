@@ -142,7 +142,7 @@ function render({ focus = true, y = 0 } = {}) {
     page = createTypePage({ main, kit, type, thumbs, theme: () => themes.key, onSpy: spy, onCompare: (compare) => commit({ type: type.id, compare }) });
     title = type.name;
   } else if (state.q) { paintSearch(mine); title = state.q; } else { title = paintHome(); thumbs.add(main); }
-  document.title = title ? `${main.querySelector('h1')?.textContent ?? title} | Handfeel` : 'Handfeel: every good way to build it';
+  document.title = title ? `${main.querySelector('h1')?.textContent ?? title} | handfeel-ui-library` : 'handfeel-ui-library: every good way to build it';
   if (state.option) page.go(state.option); else scrollTo({ top: y, behavior: 'instant' });
   if (focus && document.activeElement !== q) main.querySelector('h1')?.focus({ preventScroll: true });
   revealSide(); syncPair();

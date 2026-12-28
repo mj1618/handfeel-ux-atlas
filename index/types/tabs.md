@@ -4,9 +4,9 @@
 Switch between sections of the same page or record.
 
 5 options: Horizontal tabs, Tabs with a More menu, Tabs that become an accordion, Vertical tabs, Closable document tabs. Most useful first. Address: `tabs`. Usefulness: 91 of 100. Section: Navigation. Also called: tab bar, tabbed panel, underline tabs, vertical tabs, document tabs, closable tabs, overflow tabs, responsive tabs, tab strip, underline nav, tab accordion.
-Try them side by side: https://mj1618.github.io/handfeel/?type=tabs
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=tabs
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ Section names in one row; press one to show its content below.
 - Gains: All parts can be seen before choosing; One press to any part, and the eye stays in the same place; The rest of the record stays above, unchanged
 - Costs: Space runs out at about six short names, sooner on a phone; What is not in the chosen tab is easily missed, problems above all; Names must be one or two words
 - Seen in: GitHub, GOV.UK Design System, IBM Carbon, Radix Themes
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html (add `?state=with-counts`, `?state=error-inside`, `?state=part-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html (add `?state=with-counts`, `?state=error-inside`, `?state=part-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row-phone.jpg)
 
 **Anatomy**
 
@@ -107,7 +107,7 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 **The same job elsewhere**
 
 - phone: For more than five parts on a phone, a list of names that each open their own screen. See phone-navigation/one-list-then-in (not in the index yet)
-- phone: Stacked headings when people read several parts. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- phone: Stacked headings when people read several parts. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 - tablet: The same row. In an upright tablet all names still fit, so nothing slides.
 - tv: A row across the top. Left and right move and open, down goes into the content, Back returns to the row.
 - watch: Pages one below the other, turned with the crown, each with its name at the top.
@@ -116,10 +116,10 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 
 **Also consider**
 
-- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
-- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
-- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg)
+- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - switchers/short-list (not in the index yet)
 
 ### 2. Tabs with a More menu (`tabs/rest-under-more`)
@@ -132,8 +132,8 @@ Tabs that do not fit go into a More menu at the end of the row.
 - Gains: Any number of parts on one line, at any width; The row settles on the parts a person really uses; The most used names are always in the same place
 - Costs: What is under More is seen by few and forgotten by many; Two presses for a hidden part the first time; The last place in the row changes, so it cannot be learned by position
 - Seen in: GitHub, Workday
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html (add `?state=all-fit`, `?state=picked-from-more`, `?state=problem-in-more`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html (add `?state=all-fit`, `?state=picked-from-more`, `?state=problem-in-more`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more-phone.jpg)
 
 **Anatomy**
 
@@ -196,7 +196,7 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 
 **The same job elsewhere**
 
-- phone: With ten parts or more, the plain list of names is easier on a phone than a menu. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
+- phone: With ten parts or more, the plain list of names is easier on a phone than a menu. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg)
 - tablet: Same rule. Upright shows fewer names than lying down, and turning keeps the open one in the row.
 - phone: The bottom bar version of the same idea, for the main areas of an app. See phone-navigation/bar-with-more (not in the index yet)
 - tv: Do not hide any: the row scrolls with the focus.
@@ -204,8 +204,8 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 
 **Also consider**
 
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
+- Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg)
 - toolbars/folds-into-more (not in the index yet)
 - phone-navigation/bar-with-more (not in the index yet)
 
@@ -219,8 +219,8 @@ Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - Gains: On a phone every name can be seen, and each says in a line what is inside; Several parts can be open at once when narrow; Names may be as long as they need to be
 - Costs: Two behaviours to build, test and explain; Long parts push the next headings far down; One person sees two different pages on two devices
 - Seen in: Salesforce Lightning Design System
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html (add `?state=several-open`, `?state=all-closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html (add `?state=several-open`, `?state=all-closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg)
 
 **Anatomy**
 
@@ -277,7 +277,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 
 **The same job elsewhere**
 
-- phone: The narrow form by itself, when tabs are never needed. See Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
+- phone: The narrow form by itself, when tabs are never needed. See Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg)
 - tablet: Lying down it shows tabs, upright beside a list it shows headings, by the same width rule.
 - foldable: Closed it is the list, opened it is the tabs, and the open part is the same.
 - tv: Always tabs. There is width enough and folding is slow with a remote.
@@ -286,10 +286,10 @@ This is the phone form: 60 px headings over the full width, open parts between t
 
 **Also consider**
 
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
-- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
-- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
+- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
+- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 
 ### 4. Vertical tabs (`tabs/down-the-side`)
 
@@ -301,8 +301,8 @@ Section names in a list on the left, with groups and a tick when complete.
 - Gains: All names can be read at once, whatever their length; Groups make a long list quick to search; Room for a tick, a problem or a second line at each name
 - Costs: Takes about 260 px from the content on every part; People take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top
 - Seen in: IBM Carbon, Ant Design
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg)
 
 **Anatomy**
 
@@ -366,16 +366,16 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 
 - phone: The list of names, then one screen for each. See phone-navigation/one-list-then-in (not in the index yet)
 - tablet: Lying down as on a desk. Upright the list narrows to 220 px, or turns into the phone form.
-- desktop: The same frame for settings, where every part is a page. See Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- spatial: A narrow strip that widens with the names when you look at it. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/preview.jpg)
+- desktop: The same frame for settings, where every part is a page. See Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- spatial: A narrow strip that widens with the names when you look at it. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
 - tv: Names at the left, content at the right. Right goes in, Back comes out.
 - print: The names with their ticks are the check list on the first page.
 
 **Also consider**
 
-- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg)
 - wayfinding/contents-that-follow (not in the index yet)
 
 ### 5. Closable document tabs (`tabs/open-documents`)
@@ -388,8 +388,8 @@ Each record you open gets a tab you can close, pin, move and reopen.
 - Gains: Going back to half-finished work takes one press; Two or more records can be used at once without losing the place in any; Closing is safe, so people keep the row tidy
 - Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built
 - Seen in: Visual Studio Code, IBM Carbon, Ant Design
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/open-documents.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/open-documents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents-phone.jpg)
 
 **Anatomy**
 
@@ -459,18 +459,18 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 
 **The same job elsewhere**
 
-- phone: Hold a button at the bottom, slide to a recent record, let go. See Hold-and-Slide Thumb Button (`thumb-hold-tab-dock`): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel/components/phone/thumb-hold-tab-dock/), [notes](https://mj1618.github.io/handfeel/components/phone/thumb-hold-tab-dock/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/thumb-hold-tab-dock/preview.jpg)
-- phone: Pull down past the top to open, reload or close. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/preview.jpg)
+- phone: Hold a button at the bottom, slide to a recent record, let go. See Hold-and-Slide Thumb Button (`thumb-hold-tab-dock`): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/preview.jpg)
+- phone: Pull down past the top to open, reload or close. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/preview.jpg)
 - tablet: The bar with 44 px tabs. Drag a tab to the edge to see two records side by side.
-- desktop: Small windows docked at the bottom, for writing while looking at something else. See Docked windows (`list-and-detail/docked-side-work`): Small windows at the bottom edge stay open while you go from page to page. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/docked-side-work.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/docked-side-work.jpg)
+- desktop: Small windows docked at the bottom, for writing while looking at something else. See Docked windows (`list-and-detail/docked-side-work`): Small windows at the bottom edge stay open while you go from page to page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/docked-side-work.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work.jpg)
 - terminal: A line of numbered names. Alt and the number goes there.
 - tv: Not used. A row of recent things on the start screen does this job.
 
 **Also consider**
 
-- Docked windows (`list-and-detail/docked-side-work`): Small windows at the bottom edge stay open while you go from page to page. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/docked-side-work.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/docked-side-work.jpg)
-- Customizable sidebar (`sidebars/your-own-order`): Pin, reorder and hide items. Hidden ones move under More. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/your-own-order.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/your-own-order.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
+- Docked windows (`list-and-detail/docked-side-work`): Small windows at the bottom edge stay open while you go from page to page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/docked-side-work.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work.jpg)
+- Customizable sidebar (`sidebars/your-own-order`): Pin, reorder and hide items. Hidden ones move under More. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
 
 ## Pitfalls
 
@@ -497,17 +497,17 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg)
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - crm-screen/account-in-full (not in the index yet)
 - accounting-screen/invoice-workspace (not in the index yet)
 - projects-screen (not in the index yet)
 
 ## Goes with
 
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md)
 - switchers (not in the index yet)
 
 ## Sources

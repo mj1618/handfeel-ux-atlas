@@ -4,9 +4,9 @@
 Tell people why nothing is here, and what to do next.
 
 6 options: First-use empty state, No results state, Empty state with starting options, All caught up state, Sample data state, Waiting for data state. Most useful first. Address: `empty-states`. Usefulness: 93 of 100. Section: Messages and states. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list.
-Try them side by side: https://mj1618.github.io/handfeel/?type=empty-states
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=empty-states
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Says nothing is here yet and gives one button to add the first item.
 - Gains: Understood at a glance; The next step is obvious; One block works for every list; Has a small form for cards
 - Costs: Does not show what the page will look like; Slow for somebody with 40 items to bring; Needs other words for no access, deleted and failed
 - Seen in: Shopify Polaris, IBM Carbon, Salesforce Lightning, Atlassian design system
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html (add `?state=added`, `?state=last-one-deleted`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html (add `?state=added`, `?state=last-one-deleted`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step-phone.jpg)
 
 **Anatomy**
 
@@ -109,11 +109,11 @@ The same block at full width. The form opens as a sheet from the bottom.
 
 **Also consider**
 
-- Empty state with starting options (`empty-states/pick-a-way-to-start`): Offers three cards: import a file, use a template, or start from scratch. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/pick-a-way-to-start.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/pick-a-way-to-start.jpg)
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
+- Empty state with starting options (`empty-states/pick-a-way-to-start`): Offers three cards: import a file, use a template, or start from scratch. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
 - setup-checklists/card-with-one-open (not in the index yet)
-- No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-allowed-ask.jpg)
-- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg)
+- No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg)
+- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg)
 
 ### 2. No results state (`empty-states/nothing-matches`)
 
@@ -125,8 +125,8 @@ Says what was not found and offers to remove one filter at a time.
 - Gains: Shows which filter is the cause; One press leads to real results; The number of results is known before the press; Catches spelling mistakes
 - Costs: Needs a count for each filter that is left out; Only helps when removing one filter is enough
 - Seen in: Recommended by Nielsen Norman Group for searches without results
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/nothing-matches.html (add `?state=search`, `?state=both`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/nothing-matches.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/nothing-matches-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/nothing-matches.html (add `?state=search`, `?state=both`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches-phone.jpg)
 
 **Anatomy**
 
@@ -194,9 +194,9 @@ Filters wrap below the search. Suggestions are full-width rows, tall enough for 
 
 **Also consider**
 
-- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg)
+- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
 - table-filters/sheet-with-a-count (not in the index yet)
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
+- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
 
 ### 3. Empty state with starting options (`empty-states/pick-a-way-to-start`)
 
@@ -208,8 +208,8 @@ Offers three cards: import a file, use a template, or start from scratch.
 - Gains: Nobody retypes what is already in a file; A template helps people who have nothing; The time on each card makes the choice easy
 - Costs: A decision before anything is there; Three flows to build and maintain; Too much for a small list
 - Seen in: Notion, Loggly
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/pick-a-way-to-start.html (add `?state=importing`, `?state=check`, `?state=templates`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html (add `?state=importing`, `?state=check`, `?state=templates`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg)
 
 **Anatomy**
 
@@ -275,7 +275,7 @@ The cards become rows with the picture on the left. Choosing a file opens the fi
 
 **Also consider**
 
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
+- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
 - first-run/choose-a-template (not in the index yet)
 - imports-exports/match-check-import (not in the index yet)
 
@@ -289,8 +289,8 @@ Says that everything is done, and asks for nothing.
 - Gains: People can stop, and know nothing was missed; No decision to make; Says when snoozed items come back
 - Costs: Only honest if everything really is in this list; Feels cheap if it celebrates or offers more work
 - Seen in: Superhuman, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/all-done.html (add `?state=next-later`, `?state=one-left`, `?state=new-arrives`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html (add `?state=next-later`, `?state=one-left`, `?state=new-arrives`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done-phone.jpg)
 
 **Anatomy**
 
@@ -345,7 +345,7 @@ The same. Picture, title and line fit without scrolling.
 
 **The same job elsewhere**
 
-- phone: Swiping empties the list. The same calm screen comes after the last swipe. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: Swiping empties the list. The same calm screen comes after the last swipe. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: "All caught up" and the time of the next thing.
 - voice: "No new messages. Two come back on Thursday.".
 - email: Send nothing. A daily summary with nothing in it is skipped.
@@ -353,8 +353,8 @@ The same. Picture, title and line fit without scrolling.
 **Also consider**
 
 - triage-queues/later-with-a-date (not in the index yet)
-- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
+- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
+- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
 
 ### 5. Sample data state (`empty-states/example-filled-in`)
 
@@ -366,8 +366,8 @@ Fills the page with marked sample data until the first real data arrives.
 - Gains: Shows what the page is good for; People can try it before they have data; Gives a reason to add the first item
 - Costs: Can be mistaken for real, so it is marked everywhere; Believable data has to be made and kept up; One real order looks thin after a full sample
 - Seen in: Loggly, Microsoft Power BI
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html (add `?state=cleared`, `?state=own`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html (add `?state=cleared`, `?state=own`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg)
 
 **Anatomy**
 
@@ -428,9 +428,9 @@ The edge stays. The bar with the "Sample" label stays at the top while scrolling
 
 **Also consider**
 
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/first-use-one-step.jpg)
-- Waiting for data state (`empty-states/waiting-for-data`): Shows that it is connected, when to expect data, and how to test it. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/waiting-for-data.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/waiting-for-data.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
+- Waiting for data state (`empty-states/waiting-for-data`): Shows that it is connected, when to expect data, and how to test it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 
 ### 6. Waiting for data state (`empty-states/waiting-for-data`)
 
@@ -442,8 +442,8 @@ Shows that it is connected, when to expect data, and how to test it.
 - Gains: Tells "not yet" from "broken"; A test gives certainty in seconds; People can leave the page
 - Costs: Needs real checks behind every line; The promised time must be true; Test data must stay out of the figures
 - Seen in: Google Analytics, Stripe, Tremor
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/empty-states/waiting-for-data.html (add `?state=arrived`, `?state=taking-long`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/waiting-for-data.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/waiting-for-data-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html (add `?state=arrived`, `?state=taking-long`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data-phone.jpg)
 
 **Anatomy**
 
@@ -507,9 +507,9 @@ One column, with the times on the right of each step.
 
 **Also consider**
 
-- Slow, and honest about it (`loading/slow-and-honest`): After a few seconds words replace the bare spinner: what it is doing, how long that usually takes, and a way out. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/slow-and-honest.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/slow-and-honest.jpg)
+- Slow, and honest about it (`loading/slow-and-honest`): After a few seconds words replace the bare spinner: what it is doing, how long that usually takes, and a way out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg)
 - integrations/health-of-connections (not in the index yet)
-- Sample data state (`empty-states/example-filled-in`): Fills the page with marked sample data until the first real data arrives. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg)
+- Sample data state (`empty-states/example-filled-in`): Fills the page with marked sample data until the first real data arrives. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg)
 
 ## Pitfalls
 
@@ -537,26 +537,26 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 - support-inboxes (not in the index yet)
-- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
+- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
 - integrations (not in the index yet)
 
 ## Goes with
 
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
 - table-filters (not in the index yet)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
 - imports-exports (not in the index yet)
 - setup-checklists (not in the index yet)
 - first-run (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 ## Sources
 

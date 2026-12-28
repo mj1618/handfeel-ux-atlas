@@ -4,9 +4,9 @@
 Switch between a few close choices, or turn several on and off.
 
 5 options: Single-select segmented control, Multi-select toggle group, Segmented control that becomes a dropdown, Preset values with custom option, Cycle button (click for the next value). Most useful first. Address: `segmented-controls`. Usefulness: 80 of 100. Section: Elements. Also called: segmented control, toggle group, toggle button group, button group, content switcher, view switcher, pill switch, cycle button, day week month switch, preset buttons.
-Try them side by side: https://mj1618.github.io/handfeel/?type=segmented-controls
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=segmented-controls
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ All choices sit in one row; click one and the view changes at once.
 - Gains: The choice and its alternatives are visible together; One click, no menu to open; The chosen part also says what is on screen
 - Costs: Needs the width of all the words; Stops working after about five parts; Looks like tabs, so people may expect separate pages
 - Seen in: GitHub, Apple Health, IBM Carbon, Adobe Spectrum
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html (add `?state=loading`, `?state=error`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html (add `?state=loading`, `?state=error`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view-phone.jpg)
 
 **Anatomy**
 
@@ -111,10 +111,10 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 
 **Also consider**
 
-- Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`): A row of choices when there is room; one dropdown button when there is not. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/folds-to-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
+- Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`): A row of choices when there is room; one dropdown button when there is not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/folds-to-a-menu.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
 
 ### 2. Multi-select toggle group (`segmented-controls/many-on-at-once`)
 
@@ -126,8 +126,8 @@ Each button turns on or off by itself, so several can be on together.
 - Gains: Any combination in a few clicks; What is on and what is off are both visible; Can double as the legend of a chart
 - Costs: Wider than a segmented control, because each button needs a tick box; Everything can be off, which needs its own message; To see one thing alone, people have to turn the others off
 - Seen in: Visual Studio Code, Apple Keynote, Bootstrap, Adobe React Aria
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html (add `?state=all`, `?state=none`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html (add `?state=all`, `?state=none`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once-phone.jpg)
 
 **Anatomy**
 
@@ -195,9 +195,9 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 
 **Also consider**
 
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
 
 ### 3. Segmented control that becomes a dropdown (`segmented-controls/folds-to-a-menu`)
 
@@ -209,8 +209,8 @@ A row of choices when there is room; one dropdown button when there is not.
 - Gains: No word is ever cut or wrapped, in any language or width; One click wherever there is room; Works inside a card or side panel, not only by screen size
 - Costs: Two clicks and hidden choices when narrow; Two forms to build, name and test; The control changes its form when somebody resizes
 - Seen in: GitHub
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/folds-to-a-menu.html (add `?state=narrow`, `?state=open`, `?state=long-words`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/folds-to-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/folds-to-a-menu.html (add `?state=narrow`, `?state=open`, `?state=long-words`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/folds-to-a-menu-phone.jpg)
 
 **Anatomy**
 
@@ -278,9 +278,9 @@ At 390 px four choices like these are always one 44 px button, and the menu come
 
 **Also consider**
 
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg)
 - toolbars (not in the index yet)
 
 ### 4. Preset values with custom option (`segmented-controls/with-own-value`)
@@ -293,8 +293,8 @@ Usual values are one click; “Custom” turns into a field for any other.
 - Gains: No typing for most people, and no dead end for the rest; The presets show what a normal value is; The answer is always in one place, typed or not
 - Costs: Limits, errors and the unit must fit in a small part; You need to know which values people really choose; Custom takes a second step
 - Seen in: Square, Figma
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/with-own-value.html (add `?state=custom`, `?state=invalid`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/with-own-value.html (add `?state=custom`, `?state=invalid`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value-phone.jpg)
 
 **Anatomy**
 
@@ -358,15 +358,15 @@ Four parts across the full width, the last a little wider, 44 px high. The field
 **The same job elsewhere**
 
 - phone: The same row, with the number keyboard for Custom.
-- watch: Three large presets, and the crown to turn to any other value. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: Three large presets, and the crown to turn to any other value. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - kiosk: Large preset buttons, and Custom opens a number pad on the screen.
 - voice: “Due in 45 days”: any value is as easy as a preset. Read the date back.
 
 **Also consider**
 
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
 
 ### 5. Cycle button (click for the next value) (`segmented-controls/press-to-cycle`)
 
@@ -378,8 +378,8 @@ One button shows the current value; each click moves to the next one.
 - Gains: The smallest: one button for the whole choice; No aiming: repeated clicks land in the same place
 - Costs: The other values are hidden until they come round; Going one too far means going all the way round; Every value on the way is really applied
 - Seen in: Apple Music
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/press-to-cycle.html (add `?state=last`, `?state=two-values`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/press-to-cycle.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/press-to-cycle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/press-to-cycle.html (add `?state=last`, `?state=two-values`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/press-to-cycle-phone.jpg)
 
 **Anatomy**
 
@@ -442,9 +442,9 @@ The same button, 44 px high. There is no hover, so the dots are the only hint th
 
 **Also consider**
 
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 
 ## Pitfalls
 
@@ -471,23 +471,23 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
 - trend-charts (not in the index yet)
 - calendars (not in the index yet)
 - analytics-screen (not in the index yet)
 - toolbars (not in the index yet)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - kanban (not in the index yet)
-- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
+- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
 
 ## Goes with
 
 - trend-charts (not in the index yet)
 - table-filters (not in the index yet)
 - toolbars (not in the index yet)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
 - calendars (not in the index yet)
 
 ## Sources

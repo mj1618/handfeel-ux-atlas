@@ -3,41 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plain list: what is the party for?</title>
+<title>Radio button list</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  body { background: var(--bg); }
-  main { max-width: 472px; margin-inline: auto; padding: 32px 16px; }
-  .ask { padding: 24px; }
-  .when { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  body { background: var(--surface); }
+  main { max-width: 1008px; margin-inline: auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
   .answers { gap: 0; }
   .answers > legend { margin-bottom: 4px; }
-  .answers > .ui-help { margin-bottom: 12px; }
-  .answers > .ui-error { margin-bottom: 8px; }
-  /* The whole line is the target. The mark stays on the left edge of the text above it. */
-  .answer { margin-inline: -10px; padding: 8px 10px; border-radius: var(--r-md); }
-  .answer:hover { background: var(--wash-1); }
-  .answer:has(:checked) { font-weight: var(--fw-medium); }
+  .answers > .ui-error { margin: 0 0 4px; }
+  /* The whole line is the target. The mark stays in line with the question above it. */
+  .answer { margin-inline: -10px; padding: 7px 10px; border-radius: var(--r-md); }
+  .answer:not(:has(:disabled)):hover { background: var(--wash-1); }
   .answer:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
   .answer > .ui-radio:focus-visible { outline: 0; }
   .is-bad .ui-radio { border-color: var(--bad); }
-  .or { margin: 6px 0; padding-left: 26px; color: var(--text-muted); font-size: var(--fs-13); }
-  .more { padding: 4px 0 8px 26px; }
-  .go { margin-top: 20px; }
-  .result { display: flex; align-items: center; gap: 16px; }
-  .result > div { flex: 1; min-width: 0; }
-  .result p { margin: 0; overflow-wrap: anywhere; }
-  .result h1:focus { outline: 0; }
-  .next { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  .more { padding: 4px 0 4px 26px; }
+  .row { display: flex; gap: 8px 28px; } .row > .answer { padding-right: 10px; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; } .go p { margin: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
-    main { padding: 16px; }
-    .ask { padding: 20px 16px; }
+    main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 32px; gap: 24px; }
+    .cell > h2 { margin-bottom: 10px; }
     .answer { padding-block: 12px; }
-    .or, .more { padding-left: 30px; }
+    .more { padding-left: 30px; }
     .go > .ui-btn { width: 100%; }
   }
 </style>
@@ -45,68 +39,73 @@
 <body>
 <!-- handfeel:component:start -->
 <main>
-  <section class="ui-card ask">
-    <form id="form" novalidate>
-      <p class="when">Party for 8, Saturday 16 January, 2:00 pm</p>
-      <fieldset class="ui-choices answers" id="answers" aria-describedby="why error">
-        <legend><h1 class="ui-title">What is the party for?</h1></legend>
-        <p class="ui-help" id="why">We dress the party table to match.</p>
-        <p class="ui-error" id="error" hidden><i data-ui-icon="alert sm"></i><span>Choose what the party is for.</span></p>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="Birthday"><span>Birthday</span></label>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="School or club"><span>School or club</span></label>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="Work"><span>Work</span></label>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="Before a wedding"><span>Before a wedding</span></label>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="Just for fun"><span>Just for fun</span></label>
-        <p class="or">or</p>
-        <label class="ui-choice answer"><input class="ui-radio" type="radio" name="for" value="other" id="other"><span>Something else</span></label>
-        <div class="more" id="more" hidden>
-          <div class="ui-field">
-            <label class="ui-label" for="what">What is it?</label>
-            <input class="ui-input" id="what" maxlength="60" autocomplete="off" aria-describedby="what-error">
-            <p class="ui-error" id="what-error" hidden><i data-ui-icon="alert sm"></i><span>Say what it is, in a few words.</span></p>
-          </div>
-        </div>
-      </fieldset>
-      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue to the cake</button></div>
-    </form>
-
-    <div id="done" hidden>
-      <div class="result">
-        <div><h1 class="ui-muted ui-small" id="done-title" tabindex="-1" style="margin:0;font-weight:400">What the party is for</h1><p class="ui-strong" id="done-text"></p></div>
-        <button class="ui-btn" type="button" id="change">Change</button>
-      </div>
-      <p class="next">Next, who brings the cake.</p>
-    </div>
-  </section>
+<section class="cell"><h2>Nothing selected</h2>
+<form id="form" novalidate><fieldset class="ui-choices answers" id="live" aria-describedby="live-error"><legend>Delivery method</legend>
+  <p class="ui-error" id="live-error" hidden><i data-ui-icon="alert sm"></i><span>Select a delivery method</span></p>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="live" value="Standard delivery"><span>Standard delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="live" value="Express delivery"><span>Express delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="live" value="Pick up in store"><span>Pick up in store</span></label>
+</fieldset><div class="go"><button class="ui-btn ui-btn--primary">Continue</button><p id="saved" role="status"></p></div></form></section>
+<section class="cell"><h2>Selected</h2>
+<fieldset class="ui-choices answers"><legend>Delivery method</legend>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="sel" value="Standard delivery"><span>Standard delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="sel" value="Express delivery" checked><span>Express delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="sel" value="Pick up in store"><span>Pick up in store</span></label>
+</fieldset></section>
+<section class="cell"><h2>Error</h2>
+<fieldset class="ui-choices answers is-bad" aria-describedby="err-error"><legend>Delivery method</legend>
+  <p class="ui-error" id="err-error"><i data-ui-icon="alert sm"></i><span>Select a delivery method</span></p>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="err" value="Standard delivery"><span>Standard delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="err" value="Express delivery"><span>Express delivery</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="err" value="Pick up in store"><span>Pick up in store</span></label>
+</fieldset></section>
+<section class="cell"><h2>Hint text, one option disabled</h2>
+<fieldset class="ui-choices answers"><legend>Delivery method</legend>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="hint" value="Standard delivery" checked><span class="ui-choice__text"><span>Standard delivery</span><span class="ui-small ui-muted">Arrives Tuesday 5 January</span></span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="hint" value="Express delivery"><span class="ui-choice__text"><span>Express delivery</span><span class="ui-small ui-muted">Arrives tomorrow, 29 December</span></span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="hint" value="Same-day delivery" disabled><span class="ui-choice__text"><span>Same-day delivery</span><span class="ui-small ui-muted">Not available after 2 pm</span></span></label>
+</fieldset></section>
+<section class="cell"><h2>With an “Other” field</h2>
+<fieldset class="ui-choices answers" id="leave"><legend>Where should we leave it?</legend>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="leave" value="Front door"><span>Front door</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="leave" value="With the neighbour at number 14, or at number 16 if nobody is home"><span>With the neighbour at number 14, or at number 16 if nobody is home</span></label>
+  <label class="ui-choice answer"><input class="ui-radio" type="radio" name="leave" value="other" checked id="other"><span>Other</span></label>
+  <div class="more" id="more"><div class="ui-field"><label class="ui-label" for="what">Describe the place</label><input class="ui-input" id="what" maxlength="60" autocomplete="off" value="Side gate, behind the bins" aria-describedby="what-error">
+  <p class="ui-error" id="what-error" hidden><i data-ui-icon="alert sm"></i><span>Describe the place in a few words</span></p></div></div>
+</fieldset></section>
+<section class="cell"><h2>Two short options, side by side</h2>
+<fieldset class="ui-choices answers"><legend>Is this order a gift?</legend>
+  <div class="row"><label class="ui-choice answer"><input class="ui-radio" type="radio" name="gift" value="Yes"><span>Yes</span></label><label class="ui-choice answer"><input class="ui-radio" type="radio" name="gift" value="No" checked><span>No</span></label></div>
+</fieldset></section>
 </main>
 <!-- handfeel:component:end -->
 <script>
   const $ = (s) => document.querySelector(s);
-  const form = $('#form'), answers = $('#answers'), what = $('#what');
-  const chosen = () => $('input[name="for"]:checked');
+  const live = $('#live'), what = $('#what'), other = $('#other');
+  const showError = (on) => { $('#live-error').hidden = !on; live.classList.toggle('is-bad', on); };
+  const whatError = (on) => { $('#what-error').hidden = !on; what.setAttribute('aria-invalid', on); };
 
-  const showError = (on) => { $('#error').hidden = !on; answers.classList.toggle('is-bad', on); };
-  const showWhatError = (on) => { $('#what-error').hidden = !on; what.setAttribute('aria-invalid', on); };
-  function pick() { showError(false); $('#more').hidden = chosen()?.value !== 'other'; }
-
-  answers.addEventListener('change', pick);
-  /* A press on "Something else" goes on into its field. With the arrow keys focus stays, or you could not get past it. */
-  $('#other').closest('label').addEventListener('click', (e) => { if (e.detail > 0) setTimeout(() => what.focus()); });
-  what.addEventListener('input', () => what.value.trim() && showWhatError(false));
-
-  form.addEventListener('submit', (e) => {
+  live.addEventListener('change', () => { showError(false); $('#saved').textContent = ''; });
+  $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const c = chosen();
-    if (!c) { showError(true); hf.announce('Choose what the party is for.'); $('input[name="for"]').focus(); return; }
-    if (c.value === 'other' && !what.value.trim()) { showWhatError(true); what.focus(); return; }
-    $('#done-text').textContent = c.value === 'other' ? what.value.trim() : c.value;
-    form.hidden = true; $('#done').hidden = false; $('#done-title').focus();
+    const c = live.querySelector(':checked');
+    showError(!c);
+    if (!c) { hf.announce('Select a delivery method'); live.querySelector('input').focus(); }
+    else $('#saved').textContent = `Saved: ${c.value}`;
   });
-  $('#change').addEventListener('click', () => { $('#done').hidden = true; form.hidden = false; chosen().focus(); });
 
-  const at = { chosen: () => { $('[value="Birthday"]').checked = true; }, error: () => showError(true),
-    'something-else': () => { $('#other').checked = true; what.value = 'Farewell for our scout leader'; } }[ui.state];
-  if (at) { at(); $('#more').hidden = chosen()?.value !== 'other'; }
+  $('#leave').addEventListener('change', (e) => { if (e.target.type === 'radio') { $('#more').hidden = !other.checked; whatError(false); } });
+  /* A press on Other goes on into its field. With the arrow keys focus stays, or nobody could pass it. */
+  other.closest('label').addEventListener('click', (e) => { if (e.detail > 0) setTimeout(() => what.focus()); });
+  what.addEventListener('input', () => what.value.trim() && whatError(false));
+  what.addEventListener('blur', () => setTimeout(() => other.checked && !what.value.trim() && !document.activeElement.closest('#leave') && whatError(true)));
+
+  /* The example in the third cell clears like a real one */
+  $('[name=err]').closest('fieldset').addEventListener('change', (e) => { e.currentTarget.classList.remove('is-bad'); $('#err-error').hidden = true; });
+
+  if (ui.state === 'chosen') live.querySelector('[value="Express delivery"]').checked = true;
+  if (ui.state === 'error') showError(true);
+  if (ui.state === 'other-empty') { what.value = ''; whatError(true); }
 </script>
 </body>
 </html>

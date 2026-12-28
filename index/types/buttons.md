@@ -4,9 +4,9 @@
 Do the next thing, know which of several actions is the main one, and see that the press worked.
 
 6 options: Primary, secondary and quiet buttons, Loading button, Split button, Disabled button with reason, Toggle button (follow, watch, save), Two-press confirm button. Most useful first. Address: `buttons`. Usefulness: 100 of 100. Section: Elements. Also called: action button, call to action, CTA, submit button, primary button, icon button, split button, loading button, disabled button, follow button, toggle button, inline confirm, button hierarchy, secondary button, ghost button, danger button, submit button with spinner, button with dropdown, inactive button, tap again to confirm.
-Try them side by side: https://mj1618.github.io/handfeel/?type=buttons
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=buttons
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Weight and place alone tell which action is the main one, so nobody has to read 
 - Gains: The next step is found at a glance; Risky actions are hard to press by accident; Works everywhere without explanation
 - Costs: Somebody has to decide what the main action is; Beyond four actions it needs a menu as well
 - Seen in: GOV.UK services, GitHub, Atlassian products
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/ranked-actions.html (add `?state=narrow`, `?state=long-labels`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/ranked-actions.html (add `?state=narrow`, `?state=long-labels`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions-phone.jpg)
 
 **Anatomy**
 
@@ -110,16 +110,16 @@ Under 560 px of room the main action comes first at full width, 44 px high. Defa
 
 **The same job elsewhere**
 
-- phone: When adding is the main action, it becomes one round button in the bottom corner that can also be dragged to the right place. See Drag-to-Place Add Button (`drag-to-place-add-button`): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/), [notes](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/preview.jpg)
-- watch: Room for one action only: it grows out of the bottom edge when the list ends. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
+- phone: When adding is the main action, it becomes one round button in the bottom corner that can also be dragged to the right place. See Drag-to-Place Add Button (`drag-to-place-add-button`): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/preview.jpg)
+- watch: Room for one action only: it grows out of the bottom edge when the list ends. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
 - tablet: Same corner as on a desktop, with 44 px high buttons. In portrait next to a list the quiet action moves into the three-dot menu.
 
 **Also consider**
 
-- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg)
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
+- Split button (`buttons/split-with-default`): One press does the usual thing. The arrow beside it holds the less usual versions of the same act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
 - toolbars/folds-into-more (not in the index yet)
-- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
+- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg)
 
 ### 2. Loading button (`buttons/reports-its-own-progress`)
 
@@ -131,8 +131,8 @@ The button itself says working, then done or failed, so the answer appears where
 - Gains: No doubt whether the press worked; A second press during the work does nothing; A failure is shown beside the way to retry
 - Costs: Four labels and a reason to write for each button; Useless once the person has left the page, so long jobs need more; The finished button has no room for a way back
 - Seen in: GitHub Primer
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/reports-its-own-progress.html (add `?state=working`, `?state=done`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg)
 
 **Anatomy**
 
@@ -193,7 +193,7 @@ In a card foot the line goes above the button and the button takes the full widt
 
 **The same job elsewhere**
 
-- phone: When the job goes on after leaving the app, a small live pill at the top of the screen reports instead of the button. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: When the job goes on after leaving the app, a small live pill at the top of the screen reports instead of the button. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - watch: The button fills the screen while it works, then a tick with one tap on the wrist for done and two for failed.
 - voice: Says "Confirming the glaze firing" at once, and the result in one sentence. If it takes over 8 seconds it says it will tell you later.
 
@@ -213,8 +213,8 @@ One press does the usual thing. The arrow beside it holds the less usual version
 - Gains: The usual case stays one press; Rare versions can be found without crowding the page; Learns what this person usually does
 - Costs: Some people never open the arrow; Two targets close together; A remembered choice can surprise, so it has to be said
 - Seen in: GitHub (merge button), Fluent 2 split button
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/split-with-default.html (add `?state=open`, `?state=remembered`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/split-with-default-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html (add `?state=open`, `?state=remembered`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default-phone.jpg)
 
 **Anatomy**
 
@@ -276,15 +276,15 @@ Main part takes the full width, the arrow is 48 px wide. The list comes up as a 
 
 **The same job elsewhere**
 
-- desktop: Enter does the usual thing to the chosen result, and one shortcut opens every other action on it. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
+- desktop: Enter does the usual thing to the chosen result, and one shortcut opens every other action on it. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 - phone: Press does the usual thing, and pressing long opens the versions in a sheet. Keep the arrow as well, a long press cannot be seen.
 - tv: The main button has the focus. Right moves to "Other ways", which opens a full list. No joined halves: both are normal buttons.
 
 **Also consider**
 
-- Primary, secondary and quiet buttons (`buttons/ranked-actions`): Weight and place alone tell which action is the main one, so nobody has to read every label first. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/ranked-actions.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/ranked-actions.jpg)
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
+- Primary, secondary and quiet buttons (`buttons/ranked-actions`): Weight and place alone tell which action is the main one, so nobody has to read every label first. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/ranked-actions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
 
 ### 4. Disabled button with reason (`buttons/says-why-not-ready`)
 
@@ -296,8 +296,8 @@ A button that cannot run yet stays reachable, says what is missing and takes you
 - Gains: Nobody is left guessing at a grey button; Each missing thing is one press away; Also explains what the person cannot fix alone
 - Costs: Every condition needs its own sentence and target; Looks grey but answers, which some people do not expect
 - Seen in: GitHub (inactive buttons)
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/says-why-not-ready.html (add `?state=explained`, `?state=waiting`, `?state=ready`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/says-why-not-ready.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/says-why-not-ready-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/says-why-not-ready.html (add `?state=explained`, `?state=waiting`, `?state=ready`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready-phone.jpg)
 
 **Anatomy**
 
@@ -361,14 +361,14 @@ Text, then the button at full width, then the list under it with 44 px lines. Wh
 
 **The same job elsewhere**
 
-- phone: On long phone forms the button stays active, and the press jumps to the first missing field. See Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
+- phone: On long phone forms the button stays active, and the press jumps to the first missing field. See Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg)
 - kiosk: The button is always full colour. A press before time makes the missing part of the screen light up and a sentence appear above it.
 - voice: Asks for the first missing thing instead of refusing: "Which shelf, top or bottom?".
 
 **Also consider**
 
-- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 - usage-limits/locked-but-visible (not in the index yet)
 
 ### 5. Toggle button (follow, watch, save) (`buttons/stays-on`)
@@ -381,8 +381,8 @@ The button is control and status in one: it switches at once, stays that way, an
 - Gains: Going back is the same press in the same place; Shows at a glance what is on, down a whole list; Feels instant
 - Costs: The word has to work as action and as state; It says yes before the server does, so it must be able to take it back
 - Seen in: GitHub (watching a repository), Fluent 2 toggle button
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/stays-on.html (add `?state=on`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/stays-on.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/stays-on-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/stays-on.html (add `?state=on`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on-phone.jpg)
 
 **Anatomy**
 
@@ -441,8 +441,8 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 
 **Also consider**
 
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - notification-preferences/three-levels (not in the index yet)
 
 ### 6. Two-press confirm button (`buttons/press-again-to-confirm`)
@@ -455,8 +455,8 @@ The first press arms the button in place, and the second does it. No dialog gets
 - Gains: Two presses in one spot, no travel to a dialog; A slip or a double-click does nothing; What will happen is shown in the row itself
 - Costs: Room for one short line only; Not known to everyone: the first press must visibly change the button; After ten rows the second press becomes a habit
 - Seen in: West Wind (deleting uploaded images)
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/buttons/press-again-to-confirm.html (add `?state=armed`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/press-again-to-confirm.html (add `?state=armed`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg)
 
 **Anatomy**
 
@@ -514,15 +514,15 @@ The same. The button is 36 px high with a 44 px touch area, and both presses lan
 
 **The same job elsewhere**
 
-- phone: A short swipe shows the action and a long one does it, so the distance is the confirmation. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- spatial: A playful cousin: one bite asks "Really?", the next one does it. See Edible Exit Confirm (`edible-exit-confirm`): Quit by eating: one bite asks 'Really?' from inside the food, and the next bite takes you out. [Demo](https://mj1618.github.io/handfeel/components/spatial/edible-exit-confirm/), [notes](https://mj1618.github.io/handfeel/components/spatial/edible-exit-confirm/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/edible-exit-confirm/preview.jpg)
+- phone: A short swipe shows the action and a long one does it, so the distance is the confirmation. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- spatial: A playful cousin: one bite asks "Really?", the next one does it. See Edible Exit Confirm (`edible-exit-confirm`): Quit by eating: one bite asks 'Really?' from inside the food, and the next bite takes you out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/edible-exit-confirm/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/edible-exit-confirm/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/edible-exit-confirm/preview.jpg)
 - kiosk: Pressing and holding for a second, with a ring that fills, because greasy screens register double taps.
 
 **Also consider**
 
-- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 
 ## Pitfalls
 
@@ -553,21 +553,21 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
 - form-layouts (not in the index yet)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - checkouts (not in the index yet)
 
 ## Goes with
 
-- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
-- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
 
 ## Sources
 

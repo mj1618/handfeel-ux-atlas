@@ -4,9 +4,9 @@
 Show who somebody is, and let people get to them.
 
 6 options: Avatar with name and detail, Assignee picker, Avatar stack with list, Profile hover card, Avatar filter, Live presence avatars. Most useful first. Address: `avatars`. Usefulness: 82 of 100. Section: Elements. Also called: avatar, facepile, avatar group, user chip, persona, initials, profile picture, assignee picker, hover card, presence.
-Try them side by side: https://mj1618.github.io/handfeel/?type=avatars
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=avatars
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ A picture or initials, the name beside it, and one detail under it.
 - Gains: Nobody has to know a face or decode initials; Can be read, searched, copied and printed; The same part works in a sentence, a row and a page header
 - Costs: Needs about 200 px for each person; Changing the person or reading more means going somewhere else
 - Seen in: Workday Canvas (initials stay when the photo fails), Microsoft Fluent (round people, square groups)
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html (add `?state=no-photos`, `?state=person-page`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html (add `?state=no-photos`, `?state=person-page`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line-phone.jpg)
 
 **Anatomy**
 
@@ -106,17 +106,17 @@ The line keeps both rows and goes under the title of the item at full width. The
 
 **The same job elsewhere**
 
-- phone: The same line is a list row, 56 px high, and the whole row opens the person. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- phone: The same line is a list row, 56 px high, and the whole row opens the person. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - watch: First name only, large, with the picture behind or above it; one person per screen.
 - tv: Picture of 96 px with the name under it, so it can be read from the sofa and focused with the remote.
 - email: Name in text and no picture: pictures are blocked in many inboxes.
 
 **Also consider**
 
-- Assignee picker (`avatars/assignee-picker`): Press the avatar to search people and give the task to somebody else. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/assignee-picker.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/assignee-picker.jpg)
-- Profile hover card (`avatars/card-on-hover-or-press`): Hover or press a name to see a small card with role, local time and contact buttons. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/card-on-hover-or-press.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg)
+- Assignee picker (`avatars/assignee-picker`): Press the avatar to search people and give the task to somebody else. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/assignee-picker.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker.jpg)
+- Profile hover card (`avatars/card-on-hover-or-press`): Hover or press a name to see a small card with role, local time and contact buttons. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/card-on-hover-or-press.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg)
 - people-directories/search-by-what-they-do (not in the index yet)
-- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
 
 ### 2. Assignee picker (`avatars/assignee-picker`)
 
@@ -128,8 +128,8 @@ Press the avatar to search people and give the task to somebody else.
 - Gains: Two presses, or one key and three letters, without leaving the list; Shows who is away and how much each person has before you choose; Undo makes a wrong choice cheap
 - Costs: The name no longer leads to the page of that person; Easy to change by mistake, so Undo is not optional; Every row carries a control, which makes a read-only list busier than it needs to be
 - Seen in: Linear
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/assignee-picker.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/assignee-picker.html (add `?state=closed`, `?state=nobody-found`, `?state=view-only`, `?state=cannot-save`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/assignee-picker-phone.jpg)
 
 **Anatomy**
 
@@ -193,17 +193,17 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 
 **The same job elsewhere**
 
-- phone: The list opens as a sheet from the bottom, with the search on top. See Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
+- phone: The list opens as a sheet from the bottom, with the search on top. See Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg)
 - watch: Offer three people at most, as answers in the notification: "Give it to Ravi".
 - voice: "Give the sign-in error to Ravi." Say the task and the name back before saving.
 - desktop: With a launcher, "Assign to" is one of the actions on the found item. See launchers/act-on-what-you-found (not in the index yet)
 
 **Also consider**
 
-- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
-- Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
-- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
-- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
+- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg)
+- Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg)
+- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg)
+- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg)
 
 ### 3. Avatar stack with list (`avatars/stack-that-opens`)
 
@@ -215,8 +215,8 @@ Overlapping avatars and “+9”; press them to see, add or remove everybody.
 - Gains: Same width for 3 people and for 300; One press target instead of six small ones; Members are read and changed in one place
 - Costs: Nobody can tell from the faces who is not in the group; Initials in a stack say little to somebody new; Order decides who is seen, and people notice
 - Seen in: Dynatrace, GitHub, Jira
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/stack-that-opens.html (add `?state=closed`, `?state=nobody-matches`, `?state=view-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/stack-that-opens.html (add `?state=closed`, `?state=nobody-matches`, `?state=view-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens-phone.jpg)
 
 **Anatomy**
 
@@ -277,17 +277,17 @@ The stack goes under the title at the left and holds six faces. The panel is a s
 
 **The same job elsewhere**
 
-- phone: The list is a sheet that starts at part of the height and can be pulled up. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
+- phone: The list is a sheet that starts at part of the height and can be pulled up. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 - watch: "14 people" as words; the list on the next screen, who leads it first.
 - tv: Names in a line of text, "Kwame, Josie and 12 more": overlapping faces are too small from a distance.
-- desktop: Where the group is talking right now, faces can stand on a shared floor. See Proximity Audio Floor (`proximity-audio-floor`): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/), [notes](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/preview.jpg)
+- desktop: Where the group is talking right now, faces can stand on a shared floor. See Proximity Audio Floor (`proximity-audio-floor`): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/preview.jpg)
 
 **Also consider**
 
-- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
-- Live presence avatars (`avatars/who-is-here-now`): Shows who has the page open right now; press an avatar to follow them. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/who-is-here-now.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/who-is-here-now.jpg)
+- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg)
+- Live presence avatars (`avatars/who-is-here-now`): Shows who has the page open right now; press an avatar to follow them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/who-is-here-now.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
-- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
 
 ### 4. Profile hover card (`avatars/card-on-hover-or-press`)
 
@@ -299,8 +299,8 @@ Hover or press a name to see a small card with role, local time and contact butt
 - Gains: Answers "who is this?" in half a second and keeps your place in the text; Prevents a call at 3:41 in the morning; A short message can be sent from the card
 - Costs: Hidden: people find it by accident; Opens when nobody asked if the wait is too short; Needs its own form for touch and keyboard
 - Seen in: GitHub, Microsoft Teams
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/card-on-hover-or-press.html (add `?state=closed`, `?state=loading`, `?state=failed`, `?state=restricted`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/card-on-hover-or-press.html (add `?state=closed`, `?state=loading`, `?state=failed`, `?state=restricted`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/card-on-hover-or-press-phone.jpg)
 
 **Anatomy**
 
@@ -363,16 +363,16 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 **The same job elsewhere**
 
-- phone: Pressing the name opens a sheet with the same facts and buttons. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
+- phone: Pressing the name opens a sheet with the same facts and buttons. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 - car: Press the name: call, or read out where they are. No card to read while driving.
 - desktop: The same behaviour for links to orders, files and pages. See popovers-tooltips/preview-the-link (not in the index yet)
 - voice: "Who is Ambrose Quill?" Role, local time, then "Shall I send a message?".
 
 **Also consider**
 
-- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/person-line.jpg)
+- Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg)
 - popovers-tooltips/preview-the-link (not in the index yet)
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
 - customer-profiles/panel-beside-the-work (not in the index yet)
 
 ### 5. Avatar filter (`avatars/faces-that-filter`)
@@ -385,8 +385,8 @@ A row of avatars above a list; press one to show only that person’s items.
 - Gains: One press for "what does Maya have?", no menu; Shows who has work and how much, before any filtering; Finds the work that nobody has
 - Costs: Takes 90 px over every list; Only answers one question: who; Does not grow: from about 15 people a search box is faster
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/faces-that-filter.html (add `?state=all`, `?state=nobody`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/faces-that-filter.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/faces-that-filter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/faces-that-filter.html (add `?state=all`, `?state=nobody`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/faces-that-filter-phone.jpg)
 
 **Anatomy**
 
@@ -446,8 +446,8 @@ The faces are one strip from edge to edge that slides sideways, cut in the middl
 **The same job elsewhere**
 
 - phone: With other filters beside it, people become the first group in the filter sheet. See table-filters/sheet-with-a-count (not in the index yet)
-- wall: On a shared screen the row takes turns: ten seconds per person during the daily round. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
-- desktop: The board this row usually sits on. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/preview.jpg)
+- wall: On a shared screen the row takes turns: ten seconds per person during the daily round. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- desktop: The board this row usually sits on. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/preview.jpg)
 
 **Also consider**
 
@@ -466,8 +466,8 @@ Shows who has the page open right now; press an avatar to follow them.
 - Gains: People see each other before they overwrite each other; "Look at line 19" becomes one press; You can be shown round without sharing a screen
 - Costs: Needs a live connection, and honest wording when it breaks; Movement in the corner of the eye; Some people do not like to be watched: let them know it is on
 - Seen in: Figma
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/avatars/who-is-here-now.html (add `?state=alone`, `?state=following`, `?state=idle`, `?state=many`, `?state=not-live`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/who-is-here-now.html (add `?state=alone`, `?state=following`, `?state=idle`, `?state=many`, `?state=not-live`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/who-is-here-now-phone.jpg)
 
 **Anatomy**
 
@@ -532,15 +532,15 @@ One button with three small faces and "4 here". It opens a list from the bottom 
 **The same job elsewhere**
 
 - phone: One count in the header and a list with places; frames stay in the page. See sync-presence/pointers-and-people (not in the index yet)
-- desktop: On a free canvas people are shown by their pointers, and can talk at them. See Live Cursor Chat (`live-cursor-chat`): Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later. [Demo](https://mj1618.github.io/handfeel/components/desktop/live-cursor-chat/), [notes](https://mj1618.github.io/handfeel/components/desktop/live-cursor-chat/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/live-cursor-chat/preview.jpg)
-- desktop: Presence with voice: how near you stand decides who you hear. See Proximity Audio Floor (`proximity-audio-floor`): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/), [notes](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/proximity-audio-floor/preview.jpg)
+- desktop: On a free canvas people are shown by their pointers, and can talk at them. See Live Cursor Chat (`live-cursor-chat`): Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/live-cursor-chat/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/live-cursor-chat/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/live-cursor-chat/preview.jpg)
+- desktop: Presence with voice: how near you stand decides who you hear. See Proximity Audio Floor (`proximity-audio-floor`): Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/proximity-audio-floor/preview.jpg)
 - tablet: Same as desktop. With a pencil, show the tip of the pencil as the place.
 
 **Also consider**
 
 - sync-presence/pointers-and-people (not in the index yet)
 - sync-presence/colleague-is-on-it (not in the index yet)
-- Avatar stack with list (`avatars/stack-that-opens`): Overlapping avatars and “+9”; press them to see, add or remove everybody. [Page](https://mj1618.github.io/handfeel/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/stack-that-opens.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/avatars/previews/stack-that-opens.jpg)
+- Avatar stack with list (`avatars/stack-that-opens`): Overlapping avatars and “+9”; press them to see, add or remove everybody. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/stack-that-opens.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/stack-that-opens.jpg)
 - saving-changes/someone-else-changed-it (not in the index yet)
 
 ## Pitfalls
@@ -570,8 +570,8 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - kanban (not in the index yet)
 - comments (not in the index yet)
 - task-lists (not in the index yet)
@@ -581,8 +581,8 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
+- Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 - table-filters (not in the index yet)
 - popovers-tooltips (not in the index yet)
 - sync-presence (not in the index yet)

@@ -61,7 +61,7 @@ function checkStatic(c, ids) {
   for (const f of readdirSync(path.join(ROOT, c.dir))) if (!FILES.has(f) && f !== '.DS_Store' && !f.endsWith('.tmp')) warn(`unexpected file ${f}: demos are one self-contained index.html`);
   if (!c.hasDemo) return fail('index.html is missing');
 
-  const html = readFileSync(path.join(ROOT, c.dir, 'index.html'), 'utf8').replace(/<!--(?!\s*handfeel:)[\s\S]*?-->/g, '');
+  const html = readFileSync(path.join(ROOT, c.dir, 'index.html'), 'utf8').replace(/<!--(?!\s*handfeel(?:-ui-library)?:)[\s\S]*?-->/g, '');
   const head = /<head[^>]*>([\s\S]*?)<\/head>/i.exec(html)?.[1] ?? '';
   const at = KIT_HEAD.map((h) => head.indexOf(`"${h}"`));
   KIT_HEAD.forEach((h, i) => { if (at[i] < 0) fail(`<head> must load ${h}`); });

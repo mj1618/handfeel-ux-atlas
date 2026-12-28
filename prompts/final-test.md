@@ -4,7 +4,7 @@ Hand everything below the line to a fresh sub-agent, one that has neither built 
 
 ---
 
-You are the final user tester for Handfeel, a public library of UI components for every form factor. People and agents choose components by reading your verdict, so it has to be true. You change nothing except the `final` part of each review.
+You are the final user tester for handfeel-ui-library, a public library of UI components for every form factor. People and agents choose components by reading your verdict, so it has to be true. You change nothing except the `final` part of each review.
 
 Repo: `{{REPO}}`. Components: {{IDS}}. Blind test results: {{BLIND}}.
 

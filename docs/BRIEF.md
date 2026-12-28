@@ -6,7 +6,7 @@ This is what the project was asked to be, restated in our own words so that anyo
 
 The owner's later decisions win over anything below that says otherwise.
 
-- **Handfeel is a UX index.** Agents write their own code from scratch and nobody takes our source. What they need is a very fast answer to one question: which genuinely different ways are there to do this page, layout or component, and which one fits? [webkit-spec.md](webkit-spec.md) is the contract.
+- **handfeel-ui-library is a UX index.** Agents write their own code from scratch and nobody takes our source. What they need is a very fast answer to one question: which genuinely different ways are there to do this page, layout or component, and which one fits? [webkit-spec.md](webkit-spec.md) is the contract.
 - **Web applications come first**, of every category. The pieces for watches, cars, cockpits and games, and the unproven ideas, live in `components/` and come last.
 - **Nothing is cut for being unusual. Everything is ranked** by how useful it is in normal products, and that is the default order everywhere.
 - **An option has to be a different UX**, not a different look.

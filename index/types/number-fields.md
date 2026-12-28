@@ -4,9 +4,9 @@
 Let someone enter a number, an amount of money or a range.
 
 8 options: Number input, Currency input, Number stepper, Slider with number input, Preset amounts, Amount or percent field, Range slider with histogram, Calculator field. Most useful first. Address: `number-fields`. Usefulness: 88 of 100. Section: Inputs. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field.
-Try them side by side: https://mj1618.github.io/handfeel/?type=number-fields
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=number-fields
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -43,8 +43,8 @@ A plain box for typing a number, with a unit or prefix and a short hint.
 - Gains: Everybody knows it; Fastest for a known number; Little to build and little to break
 - Costs: Always needs a keyboard; Shows nothing about which numbers are normal; Mistakes are seen only after leaving
 - Seen in: GOV.UK Design System (text field with a number keypad, prefix and suffix)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/number-input.html
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/number-input.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/number-input-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/number-input.html
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input-phone.jpg)
 
 **Anatomy**
 
@@ -109,15 +109,15 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 **The same job elsewhere**
 
 - phone: The same box with a number keypad.
-- watch: Turn the crown instead of typing. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: Turn the crown instead of typing. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - kiosk: A large keypad on the screen.
 - voice: Say the number and hear it read back with its unit.
 
 **Also consider**
 
-- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
-- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
-- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
+- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg)
+- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg)
 
 ### 2. Currency input (`number-fields/typed-money`)
 
@@ -129,8 +129,8 @@ Type or paste an amount any way; it is formatted as money when you leave.
 - Gains: Takes whatever people paste: signs, spaces, commas or points; Currency and tax are shown with the amount; Asks when an amount can be read in two ways
 - Costs: Reading pasted text needs careful rules; Mistakes are seen only after leaving; Exchange rates need a source and a date
 - Seen in: GOV.UK Design System (currency prefix, and a typed symbol is accepted)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html (add `?state=empty`, `?state=question`, `?state=foreign-currency`, `?state=unusual`, `?state=cannot-read`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html (add `?state=empty`, `?state=question`, `?state=foreign-currency`, `?state=unusual`, `?state=cannot-read`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money-phone.jpg)
 
 **Anatomy**
 
@@ -198,10 +198,10 @@ Full width, decimal keypad. The currency list opens as the list of the phone.
 
 **Also consider**
 
-- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/number-input.jpg)
-- Calculator field (`number-fields/sums-in-the-field`): Type a sum such as 12*45+20 and the field works it out. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/sums-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/sums-in-the-field.jpg)
-- Amount or percent field (`number-fields/amount-or-percent`): One field with a $ and % switch that always shows the other value. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/amount-or-percent.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/amount-or-percent.jpg)
-- Tidies what you type (`text-fields/tidies-what-you-type`): Type or paste it in any form; on leaving, the field reads it, writes it neatly, says what it understood and offers your own text back. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/tidies-what-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/tidies-what-you-type.jpg)
+- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input.jpg)
+- Calculator field (`number-fields/sums-in-the-field`): Type a sum such as 12*45+20 and the field works it out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/sums-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field.jpg)
+- Amount or percent field (`number-fields/amount-or-percent`): One field with a $ and % switch that always shows the other value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/amount-or-percent.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent.jpg)
+- Tidies what you type (`text-fields/tidies-what-you-type`): Type or paste it in any form; on leaving, the field reads it, writes it neatly, says what it understood and offers your own text back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg)
 
 ### 3. Number stepper (`number-fields/step-or-type`)
 
@@ -213,8 +213,8 @@ Minus and plus buttons around a number you can also type.
 - Gains: One or two presses for the usual change; Limits and pack sizes are learned by using it; A mistake is undone by the other button
 - Costs: Slow for large numbers unless people type; Wider than a plain box; Holding a button can go too far
 - Seen in: Airbnb (guests), Kayak (travellers), Delta Air Lines (passengers), Expedia (plus greys out at the limit)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html (add `?state=not-a-pack`, `?state=too-many`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html (add `?state=not-a-pack`, `?state=too-many`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type-phone.jpg)
 
 **Anatomy**
 
@@ -273,16 +273,16 @@ The same control with larger buttons. The number keypad opens only when the numb
 
 **The same job elsewhere**
 
-- watch: Turn the crown: slowly for one step, fast for a round number. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: Turn the crown: slowly for one step, fast for a round number. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - tv: Left and right on the remote change the focused number.
 - car: Two large buttons with the number between them, and no typing.
 - voice: "Make it twenty four." The answer repeats the number.
 
 **Also consider**
 
-- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/number-input.jpg)
-- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts.jpg)
-- Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md)
+- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input.jpg)
+- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts.jpg)
+- Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md)
 
 ### 4. Slider with number input (`number-fields/slider-with-number`)
 
@@ -294,8 +294,8 @@ Drag for a rough number or type the exact one; the result updates as you go.
 - Gains: Trying ten values takes seconds; Shows the usual range at a glance; The box takes numbers past the end of the slider
 - Costs: Needs about 100 px of height; Dragging is hard for some hands, so the box is a must; Only worth it when the result updates at once
 - Seen in: Blue Nile (typed boxes beside its sliders)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/slider-with-number.html (add `?state=past-the-end`, `?state=lowest`, `?state=blank`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/slider-with-number.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/slider-with-number-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-number.html (add `?state=past-the-end`, `?state=lowest`, `?state=blank`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number-phone.jpg)
 
 **Anatomy**
 
@@ -354,16 +354,16 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 
 **The same job elsewhere**
 
-- phone: The same slider, or for a short range a ring with the result in the middle. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/preview.jpg)
-- watch: The crown does both: slow for exact, fast for rough. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
-- tablet: A tall slider at the edge that changes the page while it moves. See Reading Level Slider (`reading-level-slider`): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel/components/desktop/reading-level-slider/), [notes](https://mj1618.github.io/handfeel/components/desktop/reading-level-slider/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/reading-level-slider/preview.jpg)
+- phone: The same slider, or for a short range a ring with the result in the middle. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/preview.jpg)
+- watch: The crown does both: slow for exact, fast for rough. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
+- tablet: A tall slider at the edge that changes the page while it moves. See Reading Level Slider (`reading-level-slider`): Drag a vertical slider to rewrite a whole document from kindergarten to graduate school, then step back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/reading-level-slider/preview.jpg)
 
 **Also consider**
 
-- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/number-input.jpg)
-- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
-- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts.jpg)
-- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
+- Number input (`number-fields/number-input`): A plain box for typing a number, with a unit or prefix and a short hint. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/number-input.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/number-input.jpg)
+- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg)
+- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts.jpg)
+- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
 
 ### 5. Preset amounts (`number-fields/common-amounts`)
 
@@ -375,8 +375,8 @@ A few ready amounts to press, and Other to type your own.
 - Gains: One press for most people; Shows which amounts are normal; Very easy on a phone
 - Costs: The amounts on offer steer people, so choose them honestly; Needs to know what people usually take; Takes more room than a box
 - Seen in: Stripe Checkout (a suggested amount the customer can change, with limits)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/common-amounts.html (add `?state=other`, `?state=too-much`, `?state=blank`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/common-amounts.html (add `?state=other`, `?state=too-much`, `?state=blank`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts-phone.jpg)
 
 **Anatomy**
 
@@ -433,16 +433,16 @@ Two amounts per row, Other across the full width below them.
 **The same job elsewhere**
 
 - phone: The same boxes, two per row.
-- kiosk: Large buttons for the usual amounts, then the notes the sum is made of. See Banknote Mix Picker (`banknote-mix-picker`): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel/components/kiosk/banknote-mix-picker/), [notes](https://mj1618.github.io/handfeel/components/kiosk/banknote-mix-picker/component.json), [picture](https://mj1618.github.io/handfeel/components/kiosk/banknote-mix-picker/preview.jpg)
+- kiosk: Large buttons for the usual amounts, then the notes the sum is made of. See Banknote Mix Picker (`banknote-mix-picker`): Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/banknote-mix-picker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/kiosk/banknote-mix-picker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/kiosk/banknote-mix-picker/preview.jpg)
 - watch: Three amounts on one screen, the crown for anything else.
 - voice: "Fifty dollars as usual, or how much?".
 
 **Also consider**
 
-- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
-- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
-- Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg)
+- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg)
+- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
+- Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
 
 ### 6. Amount or percent field (`number-fields/amount-or-percent`)
 
@@ -454,8 +454,8 @@ One field with a $ and % switch that always shows the other value.
 - Gains: No mental arithmetic; Typing 15% or $50 sets the switch by itself; A percentage can follow the order when it changes
 - Costs: A wrong switch gives a very different result; Small sums do not convert exactly; Both forms have to be stored
 - Seen in: Square (discounts as a percentage or an amount)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/amount-or-percent.html (add `?state=amount`, `?state=over-hundred`, `?state=free`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/amount-or-percent.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/amount-or-percent-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/amount-or-percent.html (add `?state=amount`, `?state=over-hundred`, `?state=free`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/amount-or-percent-phone.jpg)
 
 **Anatomy**
 
@@ -520,9 +520,9 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 
 **Also consider**
 
-- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
-- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts.jpg)
-- Preset values with custom option (`segmented-controls/with-own-value`): Usual values are one click; “Custom” turns into a field for any other. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/with-own-value.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/with-own-value.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg)
+- Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/common-amounts.jpg)
+- Preset values with custom option (`segmented-controls/with-own-value`): Usual values are one click; “Custom” turns into a field for any other. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/with-own-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/with-own-value.jpg)
 
 ### 7. Range slider with histogram (`number-fields/range-over-stock`)
 
@@ -534,8 +534,8 @@ Two handles under a bar chart that shows how many items sit at each price.
 - Gains: Shows where the items are, so the first range is sensible; The count on the button prevents empty results; Handles for exploring, boxes for exact limits
 - Costs: The most work here: bars, handles, boxes and count must agree; The busy end of the track is cramped; Needs a count for every bar
 - Seen in: Blue Nile (typed price boxes beside the slider), Disney Store (a price slider that gives cheap items more room)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/range-over-stock.html (add `?state=all`, `?state=none-left`, `?state=crossed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/range-over-stock.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/range-over-stock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/range-over-stock.html (add `?state=all`, `?state=none-left`, `?state=crossed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock-phone.jpg)
 
 **Anatomy**
 
@@ -597,12 +597,12 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 **The same job elsewhere**
 
 - phone: The same bars in a sheet, with the count on the button that closes it. See table-filters/sheet-with-a-count (not in the index yet)
-- desktop: Several charts for analysts: a range on one redraws the others. See Linked Brush Histograms (`linked-brush-histograms`): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel/components/desktop/linked-brush-histograms/), [notes](https://mj1618.github.io/handfeel/components/desktop/linked-brush-histograms/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/linked-brush-histograms/preview.jpg)
+- desktop: Several charts for analysts: a range on one redraws the others. See Linked Brush Histograms (`linked-brush-histograms`): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/preview.jpg)
 - voice: "There are 155 between 20 and 80 dollars. Shall I read the cheapest?".
 
 **Also consider**
 
-- Slider with number input (`number-fields/slider-with-number`): Drag for a rough number or type the exact one; the result updates as you go. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/slider-with-number.jpg)
+- Slider with number input (`number-fields/slider-with-number`): Drag for a rough number or type the exact one; the result updates as you go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number.jpg)
 - table-filters/panel-at-the-side (not in the index yet)
 - table-filters/one-press-chips (not in the index yet)
 
@@ -616,8 +616,8 @@ Type a sum such as 12*45+20 and the field works it out.
 - Gains: No second window and no copying; The sum stays with the amount, so it can be checked; Works like a normal field for everybody else
 - Costs: Nobody finds it unless it is mentioned; Phone keypads have no signs, so it needs its own keys; Percent has two meanings, and one must be picked
 - Seen in: Xero (quantity, price and discount in classic invoicing, debit and credit in journals), QuickBooks Online (amount field)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/number-fields/sums-in-the-field.html (add `?state=unfinished`, `?state=invalid`, `?state=rounded`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/sums-in-the-field.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/sums-in-the-field.html (add `?state=unfinished`, `?state=invalid`, `?state=rounded`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg)
 
 **Anatomy**
 
@@ -683,8 +683,8 @@ The decimal keypad opens, and the row of signs appears under the field in use. P
 
 **Also consider**
 
-- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
 
 ## Pitfalls
 
@@ -724,13 +724,13 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md)
-- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md)
+- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md)
+- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md)
 - table-filters (not in the index yet)
-- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
-- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
+- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
 
 ## Sources
 

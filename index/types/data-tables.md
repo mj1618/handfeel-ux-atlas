@@ -4,9 +4,9 @@
 Show many records of one kind so people can find, compare and act on them.
 
 7 options: Simple table with clickable rows, Table with row selection and bulk actions, Sortable table with sticky header, Table with grouped rows, Table with expandable rows, Dense data grid with keyboard control, Live-updating table. Most useful first. Address: `data-tables`. Usefulness: 97 of 100. Section: Tables. Also called: datatable, data grid, table view, list view, index table, sortable table, resource list, record list, table component.
-Try them side by side: https://mj1618.github.io/handfeel/?type=data-tables
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=data-tables
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ A plain table with few columns. Click anywhere in a row to open that record.
 - Gains: Nothing to learn: press the thing you want; Few columns leave room for long names; Turns into a good phone list
 - Costs: Only two or three figures can be compared; Every action on a record costs a visit to its page; About 11 rows on a laptop screen
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html (add `?state=empty`, `?state=loading`, `?state=failed`, `?state=no-match`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html (add `?state=empty`, `?state=loading`, `?state=failed`, `?state=no-match`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open-phone.jpg)
 
 **Anatomy**
 
@@ -108,18 +108,18 @@ No header and no columns. Each row is a list item: name with the price at the ri
 
 **The same job elsewhere**
 
-- phone: A list of two-line rows. Swipe back returns to the same place. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
-- tablet: The list stays at the left and the record opens beside it. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- car: A few large rows with one line each, fewer still while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- phone: A list of two-line rows. Swipe back returns to the same place. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- tablet: The list stays at the left and the record opens beside it. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- car: A few large rows with one line each, fewer still while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 - watch: The three newest records, name and state only. A press sends the record to the phone.
 - voice: Say how many there are, read the first three names, then ask whether to go on.
 
 **Also consider**
 
-- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg)
-- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
-- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
-- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg)
+- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
 
 ### 2. Table with row selection and bulk actions (`data-tables/tick-and-act`)
 
@@ -131,8 +131,8 @@ Tick rows, and the header turns into a bar of actions for everything you selecte
 - Gains: Forty records in one go, across pages and searches; No action buttons in the way until something is ticked; Undo instead of a question before every action
 - Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg)
 
 **Anatomy**
 
@@ -200,15 +200,15 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 
 **The same job elsewhere**
 
-- phone: Press and hold a row or press Select to start choosing; the actions sit at the thumb. See Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- phone: Press and hold a row or press Select to start choosing; the actions sit at the thumb. See Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - tablet: Drag two fingers down the list to choose a run, bar at the bottom.
 - tv: Avoid it. Offer the action for the whole list as one button.
 
 **Also consider**
 
-- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
-- Batch similar items (grouped approval) (`bulk-actions/alike-ones-together`): Similar requests are grouped for one decision; unusual ones are listed separately. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/alike-ones-together.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/alike-ones-together.jpg)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Batch similar items (grouped approval) (`bulk-actions/alike-ones-together`): Similar requests are grouped for one decision; unusual ones are listed separately. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg)
 - triage-queues/one-at-a-time (not in the index yet)
 
 ### 3. Sortable table with sticky header (`data-tables/sort-and-compare`)
@@ -221,8 +221,8 @@ Click a column header to sort. Header, first column and totals stay in view.
 - Gains: Any figure can be held against any other; The order is written out and can have three levels; Totals and averages follow the search
 - Costs: On a laptop some columns are always out of view; The table scrolls inside itself, which wants the full height of the window; On a phone only two columns fit beside the names
 - Seen in: AG Grid, IBM Carbon data table
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/sort-and-compare.html (add `?state=by-name`, `?state=two-sorts`, `?state=totals`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html (add `?state=by-name`, `?state=two-sorts`, `?state=totals`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare-phone.jpg)
 
 **Anatomy**
 
@@ -292,15 +292,15 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 
 **The same job elsewhere**
 
-- phone: Names stay, one or two columns at a time beside them. See Horizontal scroll with fixed column (`small-screen-tables/fixed-name-column`): The name column stays in place while the other columns scroll sideways. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/fixed-name-column.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/fixed-name-column.jpg)
-- desktop: For 200 rows and more at once: values as thin bars, with a lens for the real figures. See Table Lens Data Grid (`table-lens-grid`): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/), [notes](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/table-lens-grid/preview.jpg)
+- phone: Names stay, one or two columns at a time beside them. See Horizontal scroll with fixed column (`small-screen-tables/fixed-name-column`): The name column stays in place while the other columns scroll sideways. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/fixed-name-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg)
+- desktop: For 200 rows and more at once: values as thin bars, with a lens for the real figures. See Table Lens Data Grid (`table-lens-grid`): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/preview.jpg)
 - voice: Answer the comparison itself: 'White desks sold best, 32,319 dollars in 30 days'.
 
 **Also consider**
 
-- Dense data grid with keyboard control (`data-tables/dense-for-experts`): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/dense-for-experts.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/dense-for-experts.jpg)
+- Dense data grid with keyboard control (`data-tables/dense-for-experts`): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/dense-for-experts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts.jpg)
 - comparisons/all-facts-side-by-side (not in the index yet)
-- Column picker table (`small-screen-tables/pick-the-column`): Shows names and one figure. A menu switches which figure. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/pick-the-column.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/pick-the-column.jpg)
+- Column picker table (`small-screen-tables/pick-the-column`): Shows names and one figure. A menu switches which figure. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/pick-the-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/pick-the-column.jpg)
 
 ### 4. Table with grouped rows (`data-tables/grouped-rows`)
 
@@ -312,8 +312,8 @@ Rows sit under group headings that show a count and totals and can be collapsed.
 - Gains: Collapsed, it is a summary; expanded, it is the detail; Totals stand in the same columns as the figures they add up; People switch the grouping without a report
 - Costs: The highest value of all is hard to find, as order stays inside groups; Long groups push the next one away, so they have to be cut; Each record can have only one place
 - Seen in: Airtable, Linear
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html (add `?state=collapsed`, `?state=empty-group`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html (add `?state=collapsed`, `?state=empty-group`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows-phone.jpg)
 
 **Anatomy**
 
@@ -375,15 +375,15 @@ The four choices fill the width. Headings keep name, count and sales and stick t
 
 **The same job elsewhere**
 
-- phone: A list under headings that stick, each with its sum. See Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
+- phone: A list under headings that stick, each with its sum. See Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg)
 - desktop: When people move records from group to group, turn the groups into columns. See kanban (not in the index yet)
 - watch: Only the headings: name and total, one per screen.
 
 **Also consider**
 
 - tree-tables/rows-inside-rows (not in the index yet)
-- Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare.jpg)
-- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
+- Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg)
+- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg)
 - bar-share-charts (not in the index yet)
 
 ### 5. Table with expandable rows (`data-tables/opens-in-the-row`)
@@ -396,8 +396,8 @@ Click a row to unfold its details underneath, without leaving the table.
 - Gains: The place in the list is never lost; Several can be open, which a side panel cannot do; The table needs few columns
 - Costs: Every open row pushes the rest away, and people rarely close them; Records far apart cannot be seen together; The details have no address to share
 - Seen in: IBM Carbon data table, AG Grid
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html (add `?state=closed`, `?state=several-open`, `?state=detail-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html (add `?state=closed`, `?state=several-open`, `?state=detail-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row-phone.jpg)
 
 **Anatomy**
 
@@ -458,14 +458,14 @@ Rows are list items with the arrow at the right edge. The three parts stand unde
 
 **The same job elsewhere**
 
-- phone: The row opens downward across the full width; one at a time is enough. See Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
-- tablet: With room beside the list, show the details there. See Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- phone: The row opens downward across the full width; one at a time is enough. See Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md)
+- tablet: With room beside the list, show the details there. See Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 - tv: The row in focus grows and shows two more lines, the others stay.
 
 **Also consider**
 
-- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
-- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
+- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
 - comparisons/all-facts-side-by-side (not in the index yet)
 - tree-tables/rows-inside-rows (not in the index yet)
 
@@ -479,8 +479,8 @@ A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks c
 - Gains: 25 rows on a laptop, twice as many as a normal table; Hands stay on the keyboard, also to jump to a product by SKU; Any block can be summed at once or pasted into a spreadsheet
 - Costs: Newcomers see a wall of figures; Every cell takes the focus, so it must behave as a grid in all details; Poor by touch and at large text sizes
 - Seen in: AG Grid
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/dense-for-experts.html (add `?state=block`, `?state=wide`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/dense-for-experts.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/dense-for-experts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/dense-for-experts.html (add `?state=block`, `?state=wide`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/dense-for-experts-phone.jpg)
 
 **Anatomy**
 
@@ -553,13 +553,13 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 
 **The same job elsewhere**
 
-- terminal: Type a few letters to cut thousands of lines down, with a preview of the current one. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
-- phone: Look up only: numbers fixed, columns scroll, tap for the full value. See Horizontal scroll with fixed column (`small-screen-tables/fixed-name-column`): The name column stays in place while the other columns scroll sideways. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/fixed-name-column.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/fixed-name-column.jpg)
+- terminal: Type a few letters to cut thousands of lines down, with a preview of the current one. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
+- phone: Look up only: numbers fixed, columns scroll, tap for the full value. See Horizontal scroll with fixed column (`small-screen-tables/fixed-name-column`): The name column stays in place while the other columns scroll sideways. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/fixed-name-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/fixed-name-column.jpg)
 - tablet: With a keyboard attached the same grid; without one, 40 px rows and handles at the corners of the block.
 
 **Also consider**
 
-- Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/sort-and-compare.jpg)
+- Sortable table with sticky header (`data-tables/sort-and-compare`): Click a column header to sort. Header, first column and totals stay in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg)
 - editable-grids/like-a-spreadsheet (not in the index yet)
 - log-explorers (not in the index yet)
 
@@ -573,8 +573,8 @@ Figures change by themselves and are marked; rows only move when you press Sort 
 - Gains: Always current, without losing the row you are reading; Changes can be seen after they happened, with their size; It says plainly when it is not live
 - Costs: The order can be out of date until you press the button; Movement tires people who are trying to read; Needs a live feed, and catching up after a gap
 - Seen in: AG Grid
-- Live demo: https://mj1618.github.io/handfeel/web/tables/data-tables/live-rows.html (add `?state=steady`, `?state=paused`, `?state=no-connection`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/live-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/live-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/live-rows.html (add `?state=steady`, `?state=paused`, `?state=no-connection`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows-phone.jpg)
 
 **Anatomy**
 
@@ -638,11 +638,11 @@ Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items
 - phone: Today's best sellers as list rows, and a notification when something sells out.
 - watch: One number: sales today, with the change since the last look.
 - tv: On a wall, sort again by itself every 30 s: nobody is pressing anything there.
-- terminal: A list of running processes that refreshes by itself and can be frozen. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/preview.jpg)
+- terminal: A list of running processes that refreshes by itself and can be frozen. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/preview.jpg)
 
 **Also consider**
 
-- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
 - alert-watch (not in the index yet)
 - log-explorers (not in the index yet)
 - triage-queues/why-its-here (not in the index yet)
@@ -684,13 +684,13 @@ Not separate options. Vary these yourself.
 
 - table-filters (not in the index yet)
 - saved-views (not in the index yet)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- Tables on small screens (`small-screen-tables`): Let someone find a record or compare figures from a wide table on a phone. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
+- Tables on small screens (`small-screen-tables`): Let someone find a record or compare figures from a wide table on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ## Sources
 

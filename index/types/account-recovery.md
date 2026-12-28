@@ -4,9 +4,9 @@
 Get back in after forgetting your password or being signed out.
 
 5 options: Password reset by email link, Session expired dialog, Password reset by code, Session timeout warning, Screen lock with PIN. Most useful first. Address: `account-recovery`. Usefulness: 80 of 100. Section: Sign-in and accounts. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user.
-Try them side by side: https://mj1618.github.io/handfeel/?type=account-recovery
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=account-recovery
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ Give your email, open the link, choose a new password, and you are signed in.
 - Gains: Everybody has done it before; Nothing to copy or type from the email; The link opens on any device and from any page; One page per question, so little can go wrong on each
 - Costs: You leave the page, and often end up with two tabs; Hangs on the email arriving; Work mail filters sometimes open the link first and use it up; Four screens for one new password
 - Seen in: Account services that follow OWASP's advice, where the emailed URL token is called the simplest and fastest way, Ready-made forgot-password pages in Mantine UI and Untitled UI
-- Live demo: https://mj1618.github.io/handfeel/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/link-in-the-mail.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html (add `?state=sent`, `?state=no-email`, `?state=used`, `?state=expired`, `?state=new-password`, `?state=back-in`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail-phone.jpg)
 
 **Anatomy**
 
@@ -111,13 +111,13 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 
 **The same job elsewhere**
 
-- phone: In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard. See Password reset by code (`account-recovery/code-on-the-same-page`): Type a six-digit code and a new password without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/code-on-the-same-page.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/code-on-the-same-page.jpg)
+- phone: In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard. See Password reset by code (`account-recovery/code-on-the-same-page`): Type a six-digit code and a new password without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/code-on-the-same-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg)
 - tv: No reset on the TV. Show a short web address and a code, and let the phone do the typing.
 - email: The email is half of the flow: sender people recognise, one button, the end time, and what to do if it was not you.
 
 **Also consider**
 
-- Password reset by code (`account-recovery/code-on-the-same-page`): Type a six-digit code and a new password without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/code-on-the-same-page.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/code-on-the-same-page.jpg)
+- Password reset by code (`account-recovery/code-on-the-same-page`): Type a six-digit code and a new password without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/code-on-the-same-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg)
 - sign-in/link-by-email (not in the index yet)
 
 ### 2. Session expired dialog (`account-recovery/sign-in-again-in-place`)
@@ -130,8 +130,8 @@ Your session ended: sign in again in a dialog, and nothing you typed is lost.
 - Gains: Nothing typed is lost, and nobody has to find their place again; One field, because the account is known; The press that was interrupted finishes by itself; Covers every reason a session ends, not only time
 - Costs: The page stays readable while signed out; Everything that talks to the server must be able to wait and try again; What is not saved lives only in this tab until they sign in; Company sign-in needs a small window of its own
 - Seen in: WordPress admin
-- Live demo: https://mj1618.github.io/handfeel/web/auth/account-recovery/sign-in-again-in-place.html (add `?state=still-typing`, `?state=wrong-password`, `?state=by-code`, `?state=saved`, `?state=signed-in`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/sign-in-again-in-place.html (add `?state=still-typing`, `?state=wrong-password`, `?state=by-code`, `?state=saved`, `?state=signed-in`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place-phone.jpg)
 
 **Anatomy**
 
@@ -197,8 +197,8 @@ The dialog is a sheet from the bottom with its two buttons side by side. The pag
 
 **Also consider**
 
-- Session timeout warning (`account-recovery/about-to-sign-out`): A countdown asks if you are still there before it signs you out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/about-to-sign-out.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/about-to-sign-out.jpg)
-- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/just-before-it-matters.jpg)
+- Session timeout warning (`account-recovery/about-to-sign-out`): A countdown asks if you are still there before it signs you out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg)
+- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg)
 - saving-changes (not in the index yet)
 
 ### 3. Password reset by code (`account-recovery/code-on-the-same-page`)
@@ -211,8 +211,8 @@ Type a six-digit code and a new password without leaving the page.
 - Gains: The basket and the total stay in view; One tab, one page, no way to get lost; Phones offer the code above the keyboard; Nothing for a mail filter to press
 - Costs: Six digits to carry over by eye on a computer; Codes run out fast and can be guessed, so tries must be counted; A code can be talked out of somebody on the phone; Two fields and two kinds of error on one card
 - Seen in: Appwrite Auth, Evolve, University of Nicosia
-- Live demo: https://mj1618.github.io/handfeel/web/auth/account-recovery/code-on-the-same-page.html (add `?state=wrong-code`, `?state=switched-off`, `?state=new-password`, `?state=sign-in`, `?state=signed-in`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/code-on-the-same-page.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/code-on-the-same-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/code-on-the-same-page.html (add `?state=wrong-code`, `?state=switched-off`, `?state=new-password`, `?state=sign-in`, `?state=signed-in`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page-phone.jpg)
 
 **Anatomy**
 
@@ -281,8 +281,8 @@ The basket becomes one line on top: the total and how long it is held. The code 
 
 **Also consider**
 
-- Password reset by email link (`account-recovery/link-in-the-mail`): Give your email, open the link, choose a new password, and you are signed in. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/link-in-the-mail.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/link-in-the-mail.jpg)
-- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
+- Password reset by email link (`account-recovery/link-in-the-mail`): Give your email, open the link, choose a new password, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg)
+- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
 - sign-in/link-by-email (not in the index yet)
 
 ### 4. Session timeout warning (`account-recovery/about-to-sign-out`)
@@ -295,8 +295,8 @@ A countdown asks if you are still there before it signs you out.
 - Gains: An abandoned page closes itself; One press or Escape to stay; Missing it costs a password, not the work; Meets the accessibility rule on time limits
 - Costs: Interrupts people who were only reading; Needs a server draft of everything they type; The warning is easily missed in another tab; Every tab has to agree on the time
 - Seen in: HMRC online services, DWP: Apply for Access to Work, Pension Credit and Carer's Allowance
-- Live demo: https://mj1618.github.io/handfeel/web/auth/account-recovery/about-to-sign-out.html (add `?state=filling-in`, `?state=signed-out`, `?state=restored`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/about-to-sign-out.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html (add `?state=filling-in`, `?state=signed-out`, `?state=restored`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg)
 
 **Anatomy**
 
@@ -367,8 +367,8 @@ A sheet from the bottom with two wide buttons. Phones lock themselves, so many p
 
 **Also consider**
 
-- Session expired dialog (`account-recovery/sign-in-again-in-place`): Your session ended: sign in again in a dialog, and nothing you typed is lost. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/sign-in-again-in-place.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/sign-in-again-in-place.jpg)
-- Screen lock with PIN (`account-recovery/quick-lock`): Lock a shared screen, and unlock it or switch person with four digits. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/quick-lock.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/quick-lock.jpg)
+- Session expired dialog (`account-recovery/sign-in-again-in-place`): Your session ended: sign in again in a dialog, and nothing you typed is lost. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/sign-in-again-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/sign-in-again-in-place.jpg)
+- Screen lock with PIN (`account-recovery/quick-lock`): Lock a shared screen, and unlock it or switch person with four digits. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/quick-lock.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock.jpg)
 
 ### 5. Screen lock with PIN (`account-recovery/quick-lock`)
 
@@ -380,8 +380,8 @@ Lock a shared screen, and unlock it or switch person with four digits.
 - Gains: Back at work in about two seconds; Everybody acts under their own name; Half-done work waits for the person who started it; Quick enough that people do lock
 - Costs: Four digits are weak, so a full sign-in must come first each day; PINs get shared and watched; The app has to keep several people's open work apart; Useless on a personal device
 - Seen in: Shopify POS, Ovation POS
-- Live demo: https://mj1618.github.io/handfeel/web/auth/account-recovery/quick-lock.html (add `?state=wrong-pin`, `?state=someone-else`, `?state=too-many-tries`, `?state=unlocked`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/quick-lock.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/quick-lock-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/quick-lock.html (add `?state=wrong-pin`, `?state=someone-else`, `?state=too-many-tries`, `?state=unlocked`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock-phone.jpg)
 
 **Anatomy**
 
@@ -448,12 +448,12 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 **The same job elsewhere**
 
 - tablet: The most common home for it: a till on a stand, with the pad under the thumb and a badge tapped on the back.
-- phone: On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list. See Pattern Unlock Grid (`pattern-unlock-grid`): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel/components/phone/pattern-unlock-grid/), [notes](https://mj1618.github.io/handfeel/components/phone/pattern-unlock-grid/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/pattern-unlock-grid/preview.jpg)
+- phone: On a phone a drawn pattern or a fingerprint does the job. There is one owner, so no staff list. See Pattern Unlock Grid (`pattern-unlock-grid`): Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pattern-unlock-grid/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/pattern-unlock-grid/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/pattern-unlock-grid/preview.jpg)
 - kiosk: A hidden corner press opens the staff PIN, so that customers never see it.
 
 **Also consider**
 
-- Session timeout warning (`account-recovery/about-to-sign-out`): A countdown asks if you are still there before it signs you out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/about-to-sign-out.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/about-to-sign-out.jpg)
+- Session timeout warning (`account-recovery/about-to-sign-out`): A countdown asks if you are still there before it signs you out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg)
 - sign-in/pick-your-account (not in the index yet)
 - switchers (not in the index yet)
 
@@ -494,11 +494,11 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - sign-in (not in the index yet)
-- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
-- Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
+- Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md)
 - profile-security (not in the index yet)
 - saving-changes (not in the index yet)
-- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
 
 ## Sources
 

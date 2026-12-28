@@ -4,9 +4,9 @@
 Understand why this page did not come, and get on with what I was doing.
 
 5 options: 404 page with suggestions and search, 500 page with retry and saved work, No-access page with request form, Error inside one section, Maintenance page with live status. Most useful first. Address: `error-pages`. Usefulness: 80 of 100. Section: Messages and states. Also called: 404 page, 500 page, 403 page, 503 page, permission denied, access denied, request access, forbidden, maintenance page, server error page, error boundary, something went wrong, page not found, offline page.
-Try them side by side: https://mj1618.github.io/handfeel/?type=error-pages
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=error-pages
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ It compares the address with pages that exist, offers the closest one as the mai
 - Gains: Most typing errors are one press from the right page; Removed things say where their content went; Old bookmarks go on working without an error
 - Costs: Needs a lookup over real addresses, filtered by what the person may open; A wrong guess is worse than none, so it needs a limit; Somebody has to keep a record of removed and moved pages
 - Seen in: GOV.UK (plain not-found pattern), GitHub (404 for private things), Advice by Nielsen Norman Group (near matches and search)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/not-found-with-ways-on.html (add `?state=deleted`, `?state=moved`, `?state=no-guess`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-found-with-ways-on.html (add `?state=deleted`, `?state=moved`, `?state=no-guess`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg)
 
 **Anatomy**
 
@@ -118,9 +118,9 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 
 **Also consider**
 
-- No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-allowed-ask.jpg)
-- No results state (`empty-states/nothing-matches`): Says what was not found and offers to remove one filter at a time. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/nothing-matches.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/nothing-matches.jpg)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg)
+- No results state (`empty-states/nothing-matches`): Says what was not found and offers to remove one filter at a time. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/nothing-matches.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches.jpg)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 
 ### 2. 500 page with retry and saved work (`error-pages/broken-try-again`)
 
@@ -132,8 +132,8 @@ It admits the fault, shows that the work is kept, and goes on trying by itself, 
 - Gains: Nothing typed is lost, and people can see that; They may leave: the save finishes without them; A short reference makes a call to support quick
 - Costs: Needs a copy on the device and saves that cannot double; Retries must be spread out, or they keep the server down; More to build than a static page, which you still need as a last resort
 - Seen in: GOV.UK (says what happened to the answers), Carbon for IBM Products (general full-page error)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html (add `?state=still-failing`, `?state=page-only`, `?state=offline`, `?state=saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html (add `?state=still-failing`, `?state=page-only`, `?state=offline`, `?state=saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again-phone.jpg)
 
 **Anatomy**
 
@@ -209,8 +209,8 @@ One column. Try again and Leave it for later take the full width, one under the 
 
 **Also consider**
 
-- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg)
-- Maintenance page with live status (`error-pages/down-for-work`): It gives a time to come back, lets people read and write on their device meanwhile, and opens by itself when the work is over. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/down-for-work.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/down-for-work.jpg)
+- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg)
+- Maintenance page with live status (`error-pages/down-for-work`): It gives a time to come back, lets people read and write on their device meanwhile, and opens by itself when the work is over. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/down-for-work.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work.jpg)
 - sync-presence/waiting-to-send (not in the index yet)
 - saving-changes/saves-itself (not in the index yet)
 
@@ -224,8 +224,8 @@ It names who can open the door, shows the account you are using, and lets you as
 - Gains: The most common cause, the wrong account, is visible at once; Asking takes one press and goes to the right person; The page turns into the answer, so nobody has to try the link again
 - Costs: Tells that the page exists; Somebody gets the requests and has to answer; Needs a named owner for each closed area
 - Seen in: Google Docs and Drive, Slack canvases, Carbon for IBM Products (403)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/not-allowed-ask.html (add `?state=asked`, `?state=granted`, `?state=declined`, `?state=wrong-account`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-allowed-ask.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html (add `?state=asked`, `?state=granted`, `?state=declined`, `?state=wrong-account`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg)
 
 **Anatomy**
 
@@ -302,7 +302,7 @@ One column. The account row keeps its button on a second line if the email is lo
 
 **Also consider**
 
-- 404 page with suggestions and search (`error-pages/not-found-with-ways-on`): It compares the address with pages that exist, offers the closest one as the main button, and has search for the rest. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/not-found-with-ways-on.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/not-found-with-ways-on.jpg)
+- 404 page with suggestions and search (`error-pages/not-found-with-ways-on`): It compares the address with pages that exist, offers the closest one as the main button, and has search for the rest. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-found-with-ways-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg)
 - share-dialogs/ask-to-get-in (not in the index yet)
 - sign-in/pick-your-account (not in the index yet)
 
@@ -316,8 +316,8 @@ Only the block that failed says so, at its normal size, with its own retry, and 
 - Gains: One weak source does not take the page; Nothing jumps when the part comes back; An older copy often does the job
 - Costs: Each block needs its own loading, failed and old state; Figures that depend on the block have to say so too; Many small messages look like a ruin, so they must be joined
 - Seen in: GitHub (Primer guidance on degraded pages), Products built with React error boundaries
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html (add `?state=still-failing`, `?state=stale`, `?state=many`, `?state=loaded`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html (add `?state=still-failing`, `?state=stale`, `?state=many`, `?state=loaded`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed-phone.jpg)
 
 **Anatomy**
 
@@ -379,15 +379,15 @@ Blocks stand one under the other in the usual order. A failed block may shrink t
 
 **The same job elsewhere**
 
-- phone: The same card with the same message; pulling the page down tries every failed part at once. See Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
+- phone: The same card with the same message; pulling the page down tries every failed part at once. See Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
 - watch: The last value stays with its time, "$14.20, yesterday". No message, no button.
 - panel: The value is crossed out or shown as dashes with "No signal since 14:32", never as the last number without a time.
 
 **Also consider**
 
-- 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg)
-- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg)
+- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
+- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 5. Maintenance page with live status (`error-pages/down-for-work`)
 
@@ -399,8 +399,8 @@ It gives a time to come back, lets people read and write on their device meanwhi
 - Gains: People can plan, because there is a time; Nobody sits pressing reload; Reading and noting go on during the work
 - Costs: Has to run apart from the thing that is down; Somebody must keep the time and the updates true; The copy on the device has to be prepared before the work begins
 - Seen in: GOV.UK (service unavailable pattern)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/down-for-work.html (add `?state=longer`, `?state=back`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/down-for-work.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/down-for-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/down-for-work.html (add `?state=longer`, `?state=back`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work-phone.jpg)
 
 **Anatomy**
 
@@ -476,7 +476,7 @@ One column, the status box directly under the text with its button at full width
 **Also consider**
 
 - banners/ahead-of-time (not in the index yet)
-- 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg)
+- 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg)
 
 ## Pitfalls
 
@@ -507,20 +507,20 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
 - help-centres (not in the index yet)
 
 ## Goes with
 
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)
-- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - saving-changes (not in the index yet)
 
 ## Sources

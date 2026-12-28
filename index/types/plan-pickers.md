@@ -4,9 +4,9 @@
 Let someone compare plans, see the full price and choose or change one.
 
 6 options: Pricing cards, Plan change with proration, Feature comparison table, Pricing calculator, Base plan plus add-ons, Trial timeline. Most useful first. Address: `plan-pickers`. Usefulness: 79 of 100. Section: Plans and billing. Also called: pricing table, pricing page, plan comparison, upgrade, subscription tiers, paywall, change plan, pricing calculator, choose a plan.
-Try them side by side: https://mj1618.github.io/handfeel/?type=plan-pickers
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=plan-pickers
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Two to four plans side by side, each with price, limits and a button.
 - Gains: The whole choice is on one screen; Differences stand out because each plan lists only what it adds; Known use can point at one plan with a reason
 - Costs: Hides details that careful buyers want, so it needs a comparison table behind it; More than four cards become unreadable; Shows a list price that extras can raise
 - Seen in: Stripe pricing table, Mailchimp pricing page, Pricing sections in Preline and HyperUI
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html (add `?state=yearly`, `?state=current`, `?state=discount`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html (add `?state=yearly`, `?state=current`, `?state=discount`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards-phone.jpg)
 
 **Anatomy**
 
@@ -115,11 +115,11 @@ The columns become one stacked frame in the same order. Name and price share the
 
 **Also consider**
 
-- Feature comparison table (`plan-pickers/everything-compared`): Every feature on its own row, with plan names and buttons that stay on top. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/everything-compared.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/everything-compared.jpg)
-- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
-- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
-- Plan change with proration (`plan-pickers/change-with-the-sum`): Pick another plan and see what you pay today, what you pay next and what you lose. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/change-with-the-sum.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/change-with-the-sum.jpg)
-- Trial timeline (`plan-pickers/trial-as-a-line`): See the dates of the free days, the reminder and the first charge on one line. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/trial-as-a-line.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/trial-as-a-line.jpg)
+- Feature comparison table (`plan-pickers/everything-compared`): Every feature on its own row, with plan names and buttons that stay on top. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/everything-compared.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared.jpg)
+- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
+- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
+- Plan change with proration (`plan-pickers/change-with-the-sum`): Pick another plan and see what you pay today, what you pay next and what you lose. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/change-with-the-sum.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg)
+- Trial timeline (`plan-pickers/trial-as-a-line`): See the dates of the free days, the reminder and the first charge on one line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/trial-as-a-line.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg)
 - comparisons/all-facts-side-by-side (not in the index yet)
 
 ### 2. Plan change with proration (`plan-pickers/change-with-the-sum`)
@@ -132,8 +132,8 @@ Pick another plan and see what you pay today, what you pay next and what you los
 - Gains: No surprise on the next statement, so fewer questions and disputes; Moving down shows its consequences with the customer's own numbers before it happens; Cancelling is an equal choice in the same list
 - Costs: The figures must come from the billing system, live, for every choice; What is lost has to be written and counted for every step down; More to read than one confirm button
 - Seen in: GitHub plan changes: up at once and prorated, down at the end of the cycle, Intercom billing settings
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/change-with-the-sum.html (add `?state=over-limit`, `?state=down`, `?state=yearly`, `?state=cancel`, `?state=declined`, `?state=no-change`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/change-with-the-sum.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/change-with-the-sum.html (add `?state=over-limit`, `?state=down`, `?state=yearly`, `?state=cancel`, `?state=declined`, `?state=no-change`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum-phone.jpg)
 
 **Anatomy**
 
@@ -210,9 +210,9 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 **Also consider**
 
 - billing-pages/leave-without-a-fight (not in the index yet)
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
-- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
+- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 - usage-limits/locked-but-visible (not in the index yet)
 
 ### 3. Feature comparison table (`plan-pickers/everything-compared`)
@@ -225,8 +225,8 @@ Every feature on its own row, with plan names and buttons that stay on top.
 - Gains: Answers any question about any plan without asking you; Can be printed, linked to and shown to a manager; "Show only differences" makes it short again
 - Costs: Slow to read, and it does not say which plan to take; Every new feature needs a line with a value for each plan; On a phone only two plans fit
 - Seen in: Mailchimp full comparison
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/everything-compared.html (add `?state=differences`, `?state=folded`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/everything-compared.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/everything-compared-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/everything-compared.html (add `?state=differences`, `?state=folded`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/everything-compared-phone.jpg)
 
 **Anatomy**
 
@@ -296,8 +296,8 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 **Also consider**
 
 - comparisons/all-facts-side-by-side (not in the index yet)
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
-- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
+- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
 
 ### 4. Pricing calculator (`plan-pickers/say-how-much-you-use`)
 
@@ -309,8 +309,8 @@ Enter your team size and see the cheapest plan and its full price.
 - Gains: Shows what this person will pay, not a list price; People see what growth will cost before it happens; The plan is a result, so nobody has to learn the plans first
 - Costs: Useless when the unit is something people cannot count, such as requests or credits; Says little about features; The rules must match the bill exactly, also at the edges
 - Seen in: Mailchimp: number of contacts sets the price of each plan
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/say-how-much-you-use.html (add `?state=small`, `?state=cheapest-changes`, `?state=too-big`, `?state=yearly`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/say-how-much-you-use.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/say-how-much-you-use-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/say-how-much-you-use.html (add `?state=small`, `?state=cheapest-changes`, `?state=too-big`, `?state=yearly`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use-phone.jpg)
 
 **Anatomy**
 
@@ -374,13 +374,13 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 
 - phone: The price moves to a bar at the bottom, so the thumb never covers it.
 - voice: Ask for the one number that matters most, answer with plan and price.
-- watch: If a number has to be set there at all, turn it with the crown and show the price above it. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: If a number has to be set there at all, turn it with the crown and show the price above it. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 
 **Also consider**
 
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
-- Slider with number input (`number-fields/slider-with-number`): Drag for a rough number or type the exact one; the result updates as you go. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/slider-with-number.jpg)
-- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
+- Slider with number input (`number-fields/slider-with-number`): Drag for a rough number or type the exact one; the result updates as you go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number.jpg)
+- Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
 - usage-limits/your-own-ceiling (not in the index yet)
 
 ### 5. Base plan plus add-ons (`plan-pickers/base-plus-add-ons`)
@@ -393,8 +393,8 @@ Tick the features you want and watch the total add up.
 - Gains: People pay for what they use and can see why the total is what it is; Adding one thing later is a small step, not a jump to a higher plan; The same page works for buying and for changing
 - Costs: More decisions than picking one of three; Easy to end up dearer than a plan would have been, so watch the total; Add-ons that need each other must be handled
 - Seen in: Tremor Blocks: add-ons with a price and activation, Intercom: add-ons next to the plan
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/base-plus-add-ons.html (add `?state=nothing-added`, `?state=needs-another`, `?state=change`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/base-plus-add-ons.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/base-plus-add-ons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html (add `?state=nothing-added`, `?state=needs-another`, `?state=change`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons-phone.jpg)
 
 **Anatomy**
 
@@ -461,9 +461,9 @@ One column with the bill at the end. A bar at the bottom shows the number of add
 
 **Also consider**
 
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
-- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
-- Plan change with proration (`plan-pickers/change-with-the-sum`): Pick another plan and see what you pay today, what you pay next and what you lose. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/change-with-the-sum.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/change-with-the-sum.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
+- Pricing calculator (`plan-pickers/say-how-much-you-use`): Enter your team size and see the cheapest plan and its full price. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/say-how-much-you-use.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/say-how-much-you-use.jpg)
+- Plan change with proration (`plan-pickers/change-with-the-sum`): Pick another plan and see what you pay today, what you pay next and what you lose. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/change-with-the-sum.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/change-with-the-sum.jpg)
 
 ### 6. Trial timeline (`plan-pickers/trial-as-a-line`)
 
@@ -475,8 +475,8 @@ See the dates of the free days, the reminder and the first charge on one line.
 - Gains: Answers "when do I pay?" before the card number is asked; The same picture works on the first day, during the trial and after cancelling; People who stay meant to stay
 - Costs: Shows the charge plainly, so some will not start; Only works if the reminder really goes out; Needs a plan to be chosen already
 - Seen in: Blinkist trial page
-- Live demo: https://mj1618.github.io/handfeel/web/billing/plan-pickers/trial-as-a-line.html (add `?state=started`, `?state=midway`, `?state=reminder`, `?state=cancelled`, `?state=refused`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [phone](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/trial-as-a-line.html (add `?state=started`, `?state=midway`, `?state=reminder`, `?state=cancelled`, `?state=refused`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/trial-as-a-line-phone.jpg)
 
 **Anatomy**
 
@@ -547,9 +547,9 @@ The line stands upright with the text to its right. Form below it in one column.
 
 **Also consider**
 
-- Single-page sign-up (`sign-up/one-short-form`): Email, password and one button. Everything else is asked later. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
+- Single-page sign-up (`sign-up/one-short-form`): Email, password and one button. Everything else is asked later. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form.jpg)
 - billing-pages/next-charge-on-top (not in the index yet)
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
 
 ## Pitfalls
 
@@ -580,7 +580,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - billing-pages (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - first-run (not in the index yet)
 
 ## Goes with
@@ -589,8 +589,8 @@ Not separate options. Vary these yourself.
 - usage-limits (not in the index yet)
 - checkouts (not in the index yet)
 - comparisons (not in the index yet)
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - proof-sections (not in the index yet)
 
 ## Sources

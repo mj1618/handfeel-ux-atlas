@@ -4,9 +4,9 @@
 See the few numbers that matter, whether they are good, and what is behind them.
 
 6 options: Stat with comparison, Metric tabs over one chart, Stat with sparkline, Stat with goal progress, Stat tiles as filters, Stat with breakdown. Most useful first. Address: `stat-tiles`. Usefulness: 85 of 100. Section: Records and details. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar.
-Try them side by side: https://mj1618.github.io/handfeel/?type=stat-tiles
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=stat-tiles
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Each figure carries a verdict in words: better, worse or about the same, and by 
 - Gains: Read in a second, without knowing the business; Works for one figure or six, with the least room; One menu changes what all of them are compared with
 - Costs: Says nothing about how it got there; Somebody has to decide for every figure which direction is good; Useless in the first year, and misleading after an odd one
 - Seen in: Mantine UI (stats grid), Power BI (KPI visual)
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html (add `?state=first-year`, `?state=late-data`, `?state=extremes`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html (add `?state=first-year`, `?state=late-data`, `?state=extremes`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg)
 
 **Anatomy**
 
@@ -104,18 +104,18 @@ One line per figure instead of a grid: name on the left, figure (24 px) on the r
 
 **The same job elsewhere**
 
-- phone: As a home screen widget: one figure with its verdict when small, three when wide. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/preview.jpg)
+- phone: As a home screen widget: one figure with its verdict when small, three when wide. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/preview.jpg)
 - watch: One figure per watch face slot: the number and an arrow, the verdict word after a tap.
-- tv: Up to six figures across the room, comparison fixed, no menu and no i. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- tv: Up to six figures across the room, comparison fixed, no menu and no i. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Says the verdict first: sales are better than last December, forty-eight thousand dollars, ten percent more.
 - email: A daily message with one line per figure in the same words. Only those that changed their verdict come first.
 
 **Also consider**
 
-- Metric tabs over one chart (`stat-tiles/tiles-switch-the-chart`): The figures are tabs: press one and the single large chart below shows how that figure went, day by day. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/tiles-switch-the-chart.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg)
-- Stat with goal progress (`stat-tiles/figure-on-the-way`): A bar to the goal with a mark for where it should be by now, and what it would take a day to get there. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-on-the-way.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-on-the-way.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
-- Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
+- Metric tabs over one chart (`stat-tiles/tiles-switch-the-chart`): The figures are tabs: press one and the single large chart below shows how that figure went, day by day. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/tiles-switch-the-chart.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg)
+- Stat with goal progress (`stat-tiles/figure-on-the-way`): A bar to the goal with a mark for where it should be by now, and what it would take a day to get there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-on-the-way.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
 
 ### 2. Metric tabs over one chart (`stat-tiles/tiles-switch-the-chart`)
 
@@ -127,8 +127,8 @@ The figures are tabs: press one and the single large chart below shows how that 
 - Gains: One readable chart with a scale instead of four small ones; The verdict stays in sight for all figures while one is studied; The page keeps its height whatever is chosen
 - Costs: Only one shape is visible at a time; A figure without a useful chart does not fit in; People may not notice that the figures can be pressed
 - Seen in: Plausible Analytics
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/tiles-switch-the-chart.html (add `?state=other-tile`, `?state=gap-in-data`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/tiles-switch-the-chart-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/tiles-switch-the-chart.html (add `?state=other-tile`, `?state=gap-in-data`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart-phone.jpg)
 
 **Anatomy**
 
@@ -187,17 +187,17 @@ The tabs stand two by two, all visible, above a 220 px chart with five dates. To
 
 **The same job elsewhere**
 
-- phone: The chart fills the screen; one finger reads a day, two fingers read the change between two days. See Two-Finger Range Compare (`two-finger-range-compare`): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/), [notes](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/preview.jpg)
+- phone: The chart fills the screen; one finger reads a day, two fingers read the change between two days. See Two-Finger Range Compare (`two-finger-range-compare`): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/preview.jpg)
 - tablet: The same strip and chart. In portrait, the strip may stand at the left of the chart.
-- tv: Nobody presses, so the chosen figure moves on by itself every 20 seconds, with the name large. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- tv: Nobody presses, so the chosen figure moves on by itself every 20 seconds, with the name large. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - watch: Swipe between figures; each page is one figure with its line, and the crown moves through the days.
 
 **Also consider**
 
-- Stat with sparkline (`stat-tiles/figure-with-its-shape`): Every figure has its own small line, and pointing at one reads the same day in all of them. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-with-its-shape.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg)
-- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
+- Stat with sparkline (`stat-tiles/figure-with-its-shape`): Every figure has its own small line, and pointing at one reads the same day in all of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-with-its-shape.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg)
+- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
 - trend-charts/this-and-last (not in the index yet)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 
 ### 3. Stat with sparkline (`stat-tiles/figure-with-its-shape`)
 
@@ -209,8 +209,8 @@ Every figure has its own small line, and pointing at one reads the same day in a
 - Gains: All shapes in one look, no press needed; A day that stands out in one figure can be checked in the others at once; Shows a slow decline that a total hides
 - Costs: The most to look at, and no verdict; Tiny lines have no scale: heights cannot be compared between figures; Exact reading needs a steady hand or the keyboard
 - Seen in: Tremor, Power BI (trend behind the KPI)
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-with-its-shape.html (add `?state=one-day-pinned`, `?state=gap-in-data`, `?state=three-days`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-with-its-shape-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-with-its-shape.html (add `?state=one-day-pinned`, `?state=gap-in-data`, `?state=three-days`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-with-its-shape-phone.jpg)
 
 **Anatomy**
 
@@ -271,15 +271,15 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 
 **The same job elsewhere**
 
-- phone: One figure at full size: one finger reads a day, two read the change between days. See Two-Finger Range Compare (`two-finger-range-compare`): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/), [notes](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-finger-range-compare/preview.jpg)
+- phone: One figure at full size: one finger reads a day, two read the change between days. See Two-Finger Range Compare (`two-finger-range-compare`): Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-finger-range-compare/preview.jpg)
 - watch: One figure and its line per page; turning the crown moves the day, with a tick at each week.
 - tablet: The same grid; a finger on one line marks the day in all.
 - e-ink: The lines without reading a day: peak and lowest day are printed beside them.
 
 **Also consider**
 
-- Metric tabs over one chart (`stat-tiles/tiles-switch-the-chart`): The figures are tabs: press one and the single large chart below shows how that figure went, day by day. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/tiles-switch-the-chart.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg)
-- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
+- Metric tabs over one chart (`stat-tiles/tiles-switch-the-chart`): The figures are tabs: press one and the single large chart below shows how that figure went, day by day. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/tiles-switch-the-chart.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg)
+- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
 - trend-charts/several-named-lines (not in the index yet)
 
 ### 4. Stat with goal progress (`stat-tiles/figure-on-the-way`)
@@ -292,8 +292,8 @@ A bar to the goal with a mark for where it should be by now, and what it would t
 - Gains: Says ahead or behind while there is still time; Turns a gap into a daily amount people can act on; The same form works for goals to reach and limits to stay under
 - Costs: Needs a goal, a date and a plan for the days between; An even plan is wrong for seasonal work; Each figure needs four lines of height
 - Seen in: Zoho Motivator, Mantine UI (progress to a monthly goal), Power BI (distance to goal)
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-on-the-way.html (add `?state=first-days`, `?state=ended`, `?state=no-goal`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-on-the-way.html (add `?state=first-days`, `?state=ended`, `?state=no-goal`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg)
 
 **Anatomy**
 
@@ -356,13 +356,13 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 **The same job elsewhere**
 
 - watch: A ring that fills, with a small notch for where it should be by now; the amount missing in the middle.
-- phone: For spending limits: going over opens a sheet to cover it from somewhere else. See Cover Overspending Sheet (`cover-overspending-sheet`): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel/components/phone/cover-overspending-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/cover-overspending-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cover-overspending-sheet/preview.jpg)
-- tv: One goal across the screen, with the mark for today and the daily amount in large type. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- phone: For spending limits: going over opens a sheet to cover it from somewhere else. See Cover Overspending Sheet (`cover-overspending-sheet`): Fix a budget pocket that went negative by sliding money out of others until the hole is sewn shut. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cover-overspending-sheet/preview.jpg)
+- tv: One goal across the screen, with the mark for today and the daily amount in large type. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: You are sixteen hundred dollars behind. Two thousand three hundred a day would do it.
 
 **Also consider**
 
-- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
+- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
 - bar-share-charts/against-the-plan (not in the index yet)
 - usage-limits/meters-with-a-date (not in the index yet)
 
@@ -376,8 +376,8 @@ Tiles above a list count its rows and filter them. Several can be on, and pressi
 - Gains: The question and the way to the rows are the same press; Two states together without opening a filter menu; Finished work is seen in the figures at once
 - Costs: Works only for states that exclude each other; Uses the best place of the page for counts, not for how it is going; A long list has to be counted in full, also when it is loaded in pages
 - Seen in: QuickBooks Online (Money Bar)
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html (add `?state=pressed`, `?state=two-pressed`, `?state=none-left`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html (add `?state=pressed`, `?state=two-pressed`, `?state=none-left`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter-phone.jpg)
 
 **Anatomy**
 
@@ -441,12 +441,12 @@ Tiles two by two, count 24 px, no sideways scroll. The search is above them. Row
 
 - phone: The same tiles, two by two. With more than four states, show only those above zero and the rest under All.
 - watch: One count per page, the most urgent first; a tap opens those rows.
-- tv: The four counts fill the wall, without the list and without pressing. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- tv: The four counts fill the wall, without the list and without pressing. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Asked what is open, it reads the counts and asks which ones to go through.
 
 **Also consider**
 
-- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
+- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg)
 - saved-views/views-as-tabs (not in the index yet)
 - table-filters/row-of-dropdowns (not in the index yet)
 
@@ -460,8 +460,8 @@ Press the number and it unfolds into the sum that made it, level by level, down 
 - Gains: Doubt is settled where it arises; Every level adds up, so an error shows itself; Teaches what the figure means better than any definition
 - Costs: Every record must be reachable, with the same rounding; Says nothing about good or bad; Long lists inside lists need a limit and a rest line
 - Seen in: Shopify (total sales breakdown)
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/stat-tiles/opens-into-its-parts.html (add `?state=closed`, `?state=single-records`, `?state=not-explained`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/opens-into-its-parts.html (add `?state=closed`, `?state=single-records`, `?state=not-explained`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg)
 
 **Anatomy**
 
@@ -533,7 +533,7 @@ Figures two by two, the sum below all of them. The count moves under the name, a
 
 - bar-share-charts/how-it-got-here (not in the index yet)
 - tree-tables/press-a-figure (not in the index yet)
-- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
+- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
 
 ## Pitfalls
 
@@ -561,7 +561,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
 - order-handling (not in the index yet)
 - financial-reports (not in the index yet)
 - customer-profiles (not in the index yet)
@@ -571,12 +571,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 - trend-charts (not in the index yet)
 - bar-share-charts (not in the index yet)
 - table-filters (not in the index yet)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 
 ## Sources
 

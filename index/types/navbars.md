@@ -4,9 +4,9 @@
 See where you are and get to the main pages, search and your account.
 
 6 options: Simple navbar, Mega menu, Search-centred navbar, Two-row navbar, Priority-plus navbar, Shrinking sticky navbar. Most useful first. Address: `navbars`. Usefulness: 95 of 100. Section: Navigation. Also called: top nav, header, navigation bar, mega menu, site header, app bar, top bar, priority navigation, sticky header.
-Try them side by side: https://mj1618.github.io/handfeel/?type=navbars
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=navbars
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Logo, a few links with the current one marked, and your account on the right.
 - Gains: Every page is one click away and visible at a glance; Easy to build and to make accessible; Works at 200 percent zoom, where it becomes the phone form
 - Costs: Full after six or seven links; Shows one level only, so subpages need links or tabs on the page
 - Seen in: GOV.UK services (service navigation), Carbon UI shell header
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html (add `?state=signed-in`, `?state=signed-out`, `?state=main-button`, `?state=phone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html (add `?state=signed-in`, `?state=signed-out`, `?state=main-button`, `?state=phone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account-phone.jpg)
 
 **Anatomy**
 
@@ -116,11 +116,11 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 
 **Also consider**
 
-- Priority-plus navbar (`navbars/keeps-the-important`): Links that do not fit move into a More menu, least used first. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
-- Two-row navbar (`navbars/two-rows`): Areas of the product in the top row, pages of the chosen area below it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/two-rows.jpg)
-- Shrinking sticky navbar (`navbars/slims-down`): Shrinks to a slim title bar as you scroll down, and returns when you scroll up. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/slims-down.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/slims-down.jpg)
-- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg)
-- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/top-bar-only.jpg)
+- Priority-plus navbar (`navbars/keeps-the-important`): Links that do not fit move into a More menu, least used first. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg)
+- Two-row navbar (`navbars/two-rows`): Areas of the product in the top row, pages of the chosen area below it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg)
+- Shrinking sticky navbar (`navbars/slims-down`): Shrinks to a slim title bar as you scroll down, and returns when you scroll up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg)
+- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg)
+- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/top-bar-only.jpg)
 
 ### 2. Mega menu (`navbars/wide-panel`)
 
@@ -132,8 +132,8 @@ Click Products and a wide panel shows every product group in columns.
 - Gains: The whole range is visible at once and easy to compare; Any group is two clicks away; A group can be listed in more than one way: by kind and by room
 - Costs: Covers part of the page while it is open; Needs a different form on a phone; Grows into a dumping ground unless somebody owns it
 - Seen in: Stripe (Products), MDN
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/wide-panel.html (add `?state=closed`, `?state=phone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/wide-panel.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/wide-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html (add `?state=closed`, `?state=phone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel-phone.jpg)
 
 **Anatomy**
 
@@ -198,17 +198,17 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 **The same job elsewhere**
 
-- phone: One level at a time, with the way back on top. See Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in.jpg)
+- phone: One level at a time, with the way back on top. See Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg)
 - tablet: The same panel opened by a tap. In portrait three columns and no picture.
 - kiosk: The groups become large picture buttons on the first screen.
 - voice: "What kinds of furniture are there?" reads the links of one heading.
 
 **Also consider**
 
-- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
-- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg)
+- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg)
+- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg)
 - product-listings/grid-with-filters (not in the index yet)
-- Nested submenus (`menus/submenus-you-can-reach`): Some rows open a second menu to the side, such as Move to or Export as. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/submenus-you-can-reach.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/submenus-you-can-reach.jpg)
+- Nested submenus (`menus/submenus-you-can-reach`): Some rows open a second menu to the side, such as Move to or Export as. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/submenus-you-can-reach.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach.jpg)
 
 ### 3. Search-centred navbar (`navbars/search-in-the-middle`)
 
@@ -220,8 +220,8 @@ A wide search field fills the middle, with only a few links beside it.
 - Gains: One way to find products, orders and help, however many there are; The words stay in the bar, so changing them is quick; Links can stay few
 - Costs: Useless until people know what to type; Only as good as the search behind it: synonyms, spelling, nothing found; Costs a second row on a phone
 - Seen in: Decathlon, Wikipedia
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
 
 **Anatomy**
 
@@ -288,18 +288,18 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 
 **The same job elsewhere**
 
-- phone: The field opens as a full screen with Cancel beside it. See Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
-- desktop: For people who work here all day: the same search on a key, over any page. See Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- desktop: Goes further: finds a record and lists what can be done with it. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
+- phone: The field opens as a full screen with Cancel beside it. See Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- desktop: For people who work here all day: the same search on a key, over any page. See Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- desktop: Goes further: finds a record and lists what can be done with it. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 - tv: Search is its own page with dictation and a letter grid. Results update beside it.
 - voice: Say what you want and hear the first three with their prices.
 
 **Also consider**
 
-- Mega menu (`navbars/wide-panel`): Click Products and a wide panel shows every product group in columns. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/wide-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/wide-panel.jpg)
-- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
+- Mega menu (`navbars/wide-panel`): Click Products and a wide panel shows every product group in columns. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg)
 
 ### 4. Two-row navbar (`navbars/two-rows`)
 
@@ -311,8 +311,8 @@ Areas of the product in the top row, pages of the chosen area below it.
 - Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables
 - Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different
 - Seen in: GitHub (product above, repository below), BBC
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/two-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/two-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg)
 
 **Anatomy**
 
@@ -375,16 +375,16 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 **The same job elsewhere**
 
 - phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See phone-navigation/bottom-bar (not in the index yet)
-- tablet: Areas in a narrow strip at the side, pages in a second column. See Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
+- tablet: Areas in a narrow strip at the side, pages in a second column. See Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - desktop: In a native app the areas become a segmented control in the title bar and the pages a source list.
 
 **Also consider**
 
-- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
-- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
-- wayfinding/sticky-section-bar (not in the index yet)
+- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Sticky section navigation (`wayfinding/sticky-section-navigation`): A row of section links stays at the top and marks the section in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-section-navigation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg)
 
 ### 5. Priority-plus navbar (`navbars/keeps-the-important`)
 
@@ -396,8 +396,8 @@ Links that do not fit move into a More menu, least used first.
 - Gains: Every width shows as many links as it can hold; The most used links never disappear, on a phone either; No separate breakpoint for every language
 - Costs: Links are not always in the same place; Whatever sits under More is hardly seen; Needs measuring in code
 - Seen in: GitHub (repository pages fold into More)
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html (add `?state=tight`, `?state=wide`, `?state=open`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html (add `?state=tight`, `?state=wide`, `?state=open`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg)
 
 **Anatomy**
 
@@ -428,7 +428,7 @@ Links that do not fit move into a More menu, least used first.
 - Wide: all links, no More
 - Tight: some links under More
 - Open: the list, which keeps up if the width changes and closes when it runs empty
-- Very tight: Products, Orders and More
+- Very tight: the current page and More, which shows the count of Orders
 
 **Keyboard**
 
@@ -462,8 +462,8 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 **Also consider**
 
-- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/rest-under-more.jpg)
+- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg)
+- Tabs with a More menu (`tabs/rest-under-more`): Tabs that do not fit go into a More menu at the end of the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg)
 - toolbars/folds-into-more (not in the index yet)
 
 ### 6. Shrinking sticky navbar (`navbars/slims-down`)
@@ -475,8 +475,8 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - Avoid when: Pages are short, or people jump between pages all the time, as in a work tool.
 - Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; The links are one short scroll up away
 - Costs: The links are out of sight for most of the visit; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/slims-down.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/slims-down-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg)
 
 **Anatomy**
 
@@ -539,15 +539,15 @@ Full bar, 60 px: logo, short name and Menu, which opens the links as a panel und
 
 **The same job elsewhere**
 
-- phone: In apps a large title shrinks into the bar while you scroll. See Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
+- phone: In apps a large title shrinks into the bar while you scroll. See Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
 - tablet: The same, with the table of contents beside the text in landscape.
 - eink: No bar at all while reading. A tap at the top of the page shows it, because every change redraws the screen.
 
 **Also consider**
 
-- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
-- wayfinding/sticky-contents (not in the index yet)
+- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg)
+- Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
+- Sticky table of contents (`wayfinding/sticky-table-of-contents`): The page's headings stay beside the text, and the one you are reading is marked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg)
 
 ## Pitfalls
 
@@ -578,8 +578,8 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/top-bar-only.jpg)
-- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- Top navigation layout (`app-shells/top-bar-only`): Up to five links on top, the page in a centred column below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/top-bar-only.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/top-bar-only.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
 - storefront-screen (not in the index yet)
 - product-listings (not in the index yet)
 - booking-screen (not in the index yet)
@@ -589,12 +589,12 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - phone-navigation (not in the index yet)
-- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
-- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - switchers (not in the index yet)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 - footers (not in the index yet)
 
 ## Sources

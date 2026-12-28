@@ -4,9 +4,9 @@
 Tell someone that an action worked or failed, and let them undo it.
 
 6 options: Basic toast, Toast with undo, Inline confirmation, Progress toast, Persistent error toast, Stacked toasts. Most useful first. Address: `toasts`. Usefulness: 82 of 100. Section: Messages and states. Also called: snackbar, toast notification, undo bar, flash message, toaster, promise toast, loading toast, sticky toast, persistent notification, inline undo, copied message, notification popup, undo send, activity log.
-Try them side by side: https://mj1618.github.io/handfeel/?type=toasts
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=toasts
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ A small card slides in at the bottom, says one thing and leaves by itself.
 - Gains: Known by everybody, one small piece for the whole app; Asks for nothing and leaves by itself
 - Costs: Missed by people who look elsewhere or zoom in; Easily overused: every toast makes the next one less read
 - Seen in: Base UI, React Aria, Microsoft Fluent 2, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/basic-toast.html (add `?state=live`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/basic-toast.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/basic-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html (add `?state=live`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast-phone.jpg)
 
 **Anatomy**
 
@@ -113,9 +113,9 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 **Also consider**
 
-- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/toast-with-undo.jpg)
-- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/inline-confirmation.jpg)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
+- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - banners (not in the index yet)
 
 ### 2. Toast with undo (`toasts/toast-with-undo`)
@@ -128,8 +128,8 @@ Says what happened and gives you a few seconds to take it back.
 - Gains: Replaces "Are you sure?" for everything that can be undone; Always in the same place, also after a change of page; Little to build and widely understood
 - Costs: The way back runs out while you look away; Only the last action has a button; Far from the press on a large screen
 - Seen in: Gmail, after sending a message, Base UI, the undo example
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/toast-with-undo.html (add `?state=many`, `?state=undone`, `?state=slow-undo`, `?state=expired`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/toast-with-undo.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/toast-with-undo-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html (add `?state=many`, `?state=undone`, `?state=slow-undo`, `?state=expired`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo-phone.jpg)
 
 **Anatomy**
 
@@ -196,17 +196,17 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 **The same job elsewhere**
 
 - phone: A snackbar above the tab bar, closed with a sideways swipe.
-- phone: Triage by swiping: the row leaves with the finger and the undo toast is the safety net. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: Triage by swiping: the row leaves with the finger and the undo toast is the safety net. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: A full-screen tick, with Undo as the first button for a few seconds.
 - tv: One line at the bottom with "Press back to undo"; the remote's focus stays where it was.
 - voice: "Done, invoice 2046 is paid." Then "undo that" works for the next request.
 
 **Also consider**
 
-- Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/basic-toast.jpg)
-- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/inline-confirmation.jpg)
-- Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/stacked-toasts.jpg)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg)
+- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
+- Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 3. Inline confirmation (`toasts/inline-confirmation`)
 
@@ -218,8 +218,8 @@ No toast: the row or button you pressed says it worked, with Undo beside it.
 - Gains: No clock: Undo does not run out while you look at the list; Eyes and hand stay where they are, and nothing is covered; Any row can be undone, in any order; An error appears on the thing that failed
 - Costs: Finished rows stay between the open ones until they are hidden; Leave the list and the quick Undo is gone; Every kind of row and button needs its own answer
 - Seen in: GitHub Primer, which advises to show the result in the page instead of a toast
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/inline-confirmation.html (add `?state=several`, `?state=not-saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/inline-confirmation.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/inline-confirmation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html (add `?state=several`, `?state=not-saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation-phone.jpg)
 
 **Anatomy**
 
@@ -280,17 +280,17 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 
 - phone: Identical, and stronger there: the thumb does not travel to the bottom of the screen.
 - tablet: Identical.
-- watch: The row itself shows the tick and stays long enough for a second tap to undo. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
+- watch: The row itself shows the tick and stays long enough for a second tap to undo. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
 - kiosk: The best form on a shared screen: the answer stays at the touched item.
 - voice: No place to answer in; the assistant repeats the thing by name.
 
 **Also consider**
 
-- Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/basic-toast.jpg)
-- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/toast-with-undo.jpg)
-- Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/stacked-toasts.jpg)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg)
+- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
+- Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 4. Progress toast (`toasts/progress-toast`)
 
@@ -302,8 +302,8 @@ One toast counts up while the job runs, then shows the result.
 - Gains: Work can go on during the job, on any page; The result has its button in the toast: View; Partly done and stopped are told apart, each with its next step
 - Costs: Covers a corner for as long as the job runs; Needs a second place for the result once it is closed; Every ending needs its own words
 - Seen in: Base UI, toasts that follow a promise, Microsoft Fluent 2, progress toasts
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/progress-toast.html (add `?state=done`, `?state=partly`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/progress-toast.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/progress-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html (add `?state=done`, `?state=partly`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast-phone.jpg)
 
 **Anatomy**
 
@@ -369,7 +369,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 **The same job elsewhere**
 
-- phone: A live activity around the camera cutout or on the lock screen keeps the count while the app is closed. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: A live activity around the camera cutout or on the lock screen keeps the count while the app is closed. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - watch: A ring with the count, then one tap on the wrist at the end.
 - email: For longer jobs: "80 reminders sent", with the same link.
 - tv: A small line in the corner; the result waits in the menu.
@@ -377,8 +377,8 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 **Also consider**
 
 - long-jobs (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
-- Persistent error toast (`toasts/persistent-error-toast`): An error stays until you retry or close it, and is kept in a Messages list. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/persistent-error-toast.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/persistent-error-toast.jpg)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
+- Persistent error toast (`toasts/persistent-error-toast`): An error stays until you retry or close it, and is kept in a Messages list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/persistent-error-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast.jpg)
 
 ### 5. Persistent error toast (`toasts/persistent-error-toast`)
 
@@ -390,8 +390,8 @@ An error stays until you retry or close it, and is kept in a Messages list.
 - Gains: A late error cannot be missed; One button tries everything that failed again; The list is a second way back for every action of the day
 - Costs: A list to build, and one more button in the header; Covers a corner until it is dealt with; People have to learn that the list is there
 - Seen in: IBM Carbon, which keeps toasts with an action until they are closed and suggests a place for past ones, Microsoft Fluent 2, which allows closing only when the content is kept elsewhere
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/persistent-error-toast.html (add `?state=several`, `?state=in-list`, `?state=solved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/persistent-error-toast.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/persistent-error-toast-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/persistent-error-toast.html (add `?state=several`, `?state=in-list`, `?state=solved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast-phone.jpg)
 
 **Anatomy**
 
@@ -457,17 +457,17 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 **The same job elsewhere**
 
 - phone: A card at the bottom that cannot time out, a red count at the top, and the list as a sheet from below.
-- phone: When the app is closed the error becomes a system notification; the lock screen is then the list. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/preview.jpg)
+- phone: When the app is closed the error becomes a system notification; the lock screen is then the list. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/preview.jpg)
 - watch: A tap on the wrist and one line with Try again; the list stays on the phone.
 - email: Only for what is still not solved at the end of the day: one summary.
 - kiosk: Stays in the middle of the screen until staff deal with it; no list.
 
 **Also consider**
 
-- Progress toast (`toasts/progress-toast`): One toast counts up while the job runs, then shows the result. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/progress-toast.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/progress-toast.jpg)
-- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
+- Progress toast (`toasts/progress-toast`): One toast counts up while the job runs, then shows the result. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg)
+- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
 - banners (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - sync-presence (not in the index yet)
 
 ### 6. Stacked toasts (`toasts/stacked-toasts`)
@@ -480,8 +480,8 @@ Several toasts pile up; open the pile to undo any one of them.
 - Gains: Any of the last six can be undone alone; Folded it needs little more room than one toast; Opening it stops the time for all of them
 - Costs: The older ones are hidden until somebody opens the pile; Open, it covers one side of the page, or most of a phone; The most work to build well: heights, focus, clocks, swipes
 - Seen in: Sonner, Base UI, stacked toasts
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/toasts/stacked-toasts.html (add `?state=folded`, `?state=one-undone`, `?state=single`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/stacked-toasts.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/stacked-toasts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html (add `?state=folded`, `?state=one-undone`, `?state=single`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts-phone.jpg)
 
 **Anatomy**
 
@@ -543,16 +543,16 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 **The same job elsewhere**
 
 - phone: Notifications grouped by app that open with a tap; inside an app prefer one toast or an inline confirmation.
-- phone: The same folded cards for things that are kept, not for messages that leave. See Wallet Card Stack (`wallet-card-stack`): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel/components/phone/wallet-card-stack/), [notes](https://mj1618.github.io/handfeel/components/phone/wallet-card-stack/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/wallet-card-stack/preview.jpg)
+- phone: The same folded cards for things that are kept, not for messages that leave. See Wallet Card Stack (`wallet-card-stack`): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/preview.jpg)
 - tablet: Identical, opened with a tap.
 - tv: One line at a time; a remote cannot reach a pile.
 - watch: A count ("5 paid") with one Undo for the last.
 
 **Also consider**
 
-- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/toast-with-undo.jpg)
-- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel/web/feedback/toasts/previews/inline-confirmation.jpg)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
+- Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 
 ## Pitfalls
 
@@ -587,13 +587,13 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - long-jobs (not in the index yet)
-- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md)
+- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
 - banners (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

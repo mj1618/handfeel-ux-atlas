@@ -17,7 +17,7 @@
   .scan .ui-control > .ui-btn { --_h: 40px; margin-right: -5px; }
   .scan input { font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
   /* One place for the answer. It keeps its height, so the next answer lands where the last one was. */
-  .answer { min-height: 164px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; align-content: start; gap: var(--sp-3); }
+  .answer { min-height: 168px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; align-content: start; gap: var(--sp-3); }
   .answer h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .answer p { margin: 0; }
   .answer .ui-empty { padding: var(--sp-4) 0; }
   .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-4); margin: 0; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
@@ -66,7 +66,7 @@
   function read(text) {
     const s = clean(text);
     if (/^\d+$/.test(s)) return s.length !== 13 ? { kind: 'ean', shown: text.trim(), found: [], why: `A barcode has 13 digits. This has ${s.length}.` }
-      : { kind: 'ean', shown: pretty(s), found: PRODUCTS.filter((p) => p.ean === s), why: check(s) === s[12] ? 'No product has this barcode' : 'Misread barcode. Scan it again.' };
+      : { kind: 'ean', shown: pretty(s), found: PRODUCTS.filter((p) => p.ean === s), why: check(s) === s[12] ? 'No product has this barcode' : 'Misread barcode. Scan it again' };
     return { kind: 'sku', shown: text.trim().toUpperCase(), found: PRODUCTS.filter((p) => clean(p.sku) === s), why: 'No product has this SKU' };
   }
   const own = (c, p) => (c.kind === 'ean' ? pretty(p.ean) : p.sku);
@@ -101,7 +101,7 @@
   function found(p) {
     beep(true); input.value = ''; tell(READY);
     answer.innerHTML = `<h2>${esc(p.name)}</h2><dl class="facts"><dt>Price</dt><dd class="ui-num">${ui.money(p.price)}</dd><dt>Stock</dt><dd>${p.stock ? `${p.stock} on shelf ${p.shelf}` : 'Out of stock'}</dd><dt>SKU</dt><dd class="code">${esc(p.sku)}</dd><dt>Barcode</dt><dd class="code">${pretty(p.ean)}</dd></dl>`;
-    hf.announce(`Found ${p.name}, ${ui.money(p.price)}, ${p.stock ? `${p.stock} in stock` : 'out of stock'}`); if (!hf.preview) input.focus({ preventScroll: true });
+    hf.announce(`Found ${p.name}, ${ui.money(p.price)}, ${p.stock ? `${p.stock} in stock` : 'out of stock'}`); if (matchMedia('(pointer: fine)').matches) { if (!hf.preview) input.focus({ preventScroll: true }); } else input.blur(); // on a phone the keyboard would cover the product
   }
 
   /* ---------- Four ways in: keys, paste, scanner, camera ---------- */

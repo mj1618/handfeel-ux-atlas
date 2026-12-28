@@ -4,9 +4,9 @@
 Know which page this is, what it has to say, and what can be done here, without reading the page.
 
 6 options: Title and one action, Title with its sections, Title with key figures, A title that answers, Shrinks and stays, The title is the menu. Most useful first. Address: `page-headers`. Usefulness: 88 of 100. Section: Page headers. Also called: page title, page heading, title bar, page title bar, toolbar header, section header, sticky page header, view switcher in the title, KPI header.
-Try them side by side: https://mj1618.github.io/handfeel/?type=page-headers
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=page-headers
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ The name of the page and the one thing people come to do. Everything else steps 
 - Gains: The lowest header: the list starts at once; Works with any number of actions, because they fold instead of wrapping; The same place on every page, so nobody looks for it
 - Costs: Says nothing about the state of things; Actions in the menu are found by few people, so the order has to be right
 - Seen in: Atlassian Design System, GitHub Primer, Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html (add `?state=no-permission`, `?state=many-actions`, `?state=long-title`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html (add `?state=no-permission`, `?state=many-actions`, `?state=long-title`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action-phone.jpg)
 
 **Anatomy**
 
@@ -110,9 +110,9 @@ Name and count on the left, menu and main button on the right, all in one 40 px 
 
 **Also consider**
 
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
-- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
-- Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg)
+- Shrinks and stays (`page-headers/shrinks-and-stays`): While you scroll, the header becomes one slim line with the name, the progress and the main action, reachable from any row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg)
 - toolbars/folds-into-more (not in the index yet)
 
 ### 2. Title with its sections (`page-headers/title-with-tabs`)
@@ -125,8 +125,8 @@ The page and its parts are one block. The name stays, and the action in the corn
 - Gains: Parts are visible without opening anything; The name is said once, not in every part; Each part gets its own main action in the same place
 - Costs: The button changes its meaning, so its words must name the thing; More than about six parts no longer fit on a phone; Tempts teams to add a part instead of thinking about where something belongs
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html (add `?state=many-tabs`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html (add `?state=many-tabs`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs-phone.jpg)
 
 **Anatomy**
 
@@ -183,15 +183,15 @@ Name and main button in one row, the parts in a scrolling row below. Four short 
 
 **The same job elsewhere**
 
-- phone: Up to three parts become a segmented control under the title. More become a list you step into. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
-- tablet: In landscape the parts may stand at the side, with the content beside them. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/down-the-side.jpg)
-- tv: A row of words at the top. Moving onto a word shows its content, without a press. See Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
+- phone: Up to three parts become a segmented control under the title. More become a list you step into. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- tablet: In landscape the parts may stand at the side, with the content beside them. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg)
+- tv: A row of words at the top. Moving onto a word shows its content, without a press. See Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 
 **Also consider**
 
-- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
-- The title is the menu (`page-headers/title-is-a-menu`): The heading says which view and which period you see, and each of its two parts opens a list to change it. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-is-a-menu.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-is-a-menu.jpg)
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg)
+- The title is the menu (`page-headers/title-is-a-menu`): The heading says which view and which period you see, and each of its two parts opens a list to change it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-is-a-menu.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-is-a-menu.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
 - wayfinding/parts-under-the-header (not in the index yet)
 
 ### 3. Title with key figures (`page-headers/title-with-figures`)
@@ -204,8 +204,8 @@ Up to four counts under the name say where the work is. A press on one shows exa
 - Gains: The usual question is answered before the list is read; Figure and filter are one thing, so there is nothing to set; The step that follows is offered for exactly the rows you see
 - Costs: The highest header, most of all on a phone; Counts must be fast and must match the rows, or trust is gone; Limited to four figures
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html (add `?state=loading`, `?state=one-missing`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html (add `?state=loading`, `?state=one-missing`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures-phone.jpg)
 
 **Anatomy**
 
@@ -264,16 +264,16 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 **The same job elsewhere**
 
-- phone: Two by two under the large title, or only the one figure that needs something. See Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- phone: Two by two under the large title, or only the one figure that needs something. See Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - watch: One figure per screen, the most urgent first. Its label opens the matching list.
-- wall screen: The same four figures fill the screen, without buttons. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- wall screen: The same four figures fill the screen, without buttons. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Asked for the plants, it says only what is above zero: fourteen to reorder and five unwell.
 
 **Also consider**
 
-- A title that answers (`page-headers/title-answers`): The heading is the answer to the question people came with, worked out from the data, and it changes as they do the work. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-answers.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-answers.jpg)
-- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- A title that answers (`page-headers/title-answers`): The heading is the answer to the question people came with, worked out from the data, and it changes as they do the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-answers.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-answers.jpg)
+- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - saved-views/views-as-tabs (not in the index yet)
 
 ### 4. A title that answers (`page-headers/title-answers`)
@@ -286,8 +286,8 @@ The heading is the answer to the question people came with, worked out from the 
 - Gains: Many visits end after one line; The good case gets a proper sentence, not an empty list; The main button is always the right one, because the answer chooses it
 - Costs: One wrong sentence and nobody believes it again; The page is harder to recognise by its heading; Every state needs its own words, in every language
 - Seen in: GitHub Status
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-answers.html (add `?state=good`, `?state=nothing-yet`, `?state=loading`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-answers.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-answers-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-answers.html (add `?state=good`, `?state=nothing-yet`, `?state=loading`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-answers.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-answers-phone.jpg)
 
 **Anatomy**
 
@@ -350,15 +350,15 @@ The heading takes the whole width and up to two lines. Reason below, then the bu
 
 - phone: The same sentence as a widget or a notification. Pressing it opens the rows. See attention-insights/do-this-next (not in the index yet)
 - watch: The sentence is the whole screen, with one button. On the watch face only the number.
-- phone: While the round is going on, the number that is left stays at the top of the screen. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: While the round is going on, the number that is left stays at the top of the screen. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - voice: The heading is already the spoken answer. Say it, then ask whether to read the list.
 - email: The heading is the subject line of the morning mail. No mail when everything is well.
 
 **Also consider**
 
-- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
+- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg)
 - attention-insights/do-this-next (not in the index yet)
-- All caught up state (`empty-states/all-done`): Says that everything is done, and asks for nothing. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/all-done.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/all-done.jpg)
+- All caught up state (`empty-states/all-done`): Says that everything is done, and asks for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg)
 
 ### 5. Shrinks and stays (`page-headers/shrinks-and-stays`)
 
@@ -370,8 +370,8 @@ While you scroll, the header becomes one slim line with the name, the progress a
 - Gains: Finish, save or add from any row without scrolling back; You always know which page you are in, also after a break; Room for one live fact, such as 31 of 96 counted
 - Costs: 56 px of every screen, which counts on a phone and more so in landscape; Can hide what the keyboard has moved to, unless you plan for it; One more thing that changes while people read
 - Seen in: Carbon for IBM Products
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/shrinks-and-stays.html (add `?state=top`, `?state=counting`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html (add `?state=top`, `?state=counting`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg)
 
 **Anatomy**
 
@@ -433,13 +433,13 @@ The app bar scrolls away and the slim line takes its place, still 56 px: name, 3
 - phone: Native: a large title that collapses into the bar. A finishing button stands at the bottom, near the thumb, above the home indicator.
 - tablet: The same line. With a keyboard attached, Enter goes to the next field here as well.
 - watch: The title fades on scrolling and the time stays. The finishing button is the last row.
-- eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/preview.jpg)
+- eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/preview.jpg)
 
 **Also consider**
 
-- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
+- Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg)
 - saving-changes/bar-when-changed (not in the index yet)
-- Priority-plus navbar (`navbars/keeps-the-important`): Links that do not fit move into a More menu, least used first. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
+- Priority-plus navbar (`navbars/keeps-the-important`): Links that do not fit move into a More menu, least used first. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg)
 
 ### 6. The title is the menu (`page-headers/title-is-a-menu`)
 
@@ -451,8 +451,8 @@ The heading says which view and which period you see, and each of its two parts 
 - Gains: The heading is always the exact description of the numbers; Any number of views in the space of one line; Changing the view keeps the period, and the other way round
 - Costs: Other views are out of sight until the heading is opened; Needs a clear arrow, or it looks like plain text; Two choices are the limit for one sentence
 - Seen in: Salesforce Lightning
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-is-a-menu.html (add `?state=open`, `?state=saved-view`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-is-a-menu.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-is-a-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-is-a-menu.html (add `?state=open`, `?state=saved-view`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-is-a-menu.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-is-a-menu-phone.jpg)
 
 **Anatomy**
 
@@ -515,14 +515,14 @@ The heading takes the whole row and breaks before the second part, never inside 
 
 **The same job elsewhere**
 
-- phone: Native: the title in the bar has a small arrow and opens a menu or a half-height sheet. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- phone: Native: the title in the bar has a small arrow and opens a menu or a half-height sheet. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 - tablet: There is room to show the first few views as tabs, with the rest in the menu. See saved-views/views-as-tabs (not in the index yet)
 - watch: Views are pages to swipe through. The period is turned with the crown.
 - voice: The heading is the question itself: how did the cottage border do in November?.
 
 **Also consider**
 
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
 - saved-views/views-in-a-menu (not in the index yet)
 - saved-views/views-as-tabs (not in the index yet)
 - date-ranges/step-through-periods (not in the index yet)
@@ -554,9 +554,9 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - order-handling (not in the index yet)
 - people-directories (not in the index yet)
 - shop-orders-screen (not in the index yet)
@@ -565,14 +565,14 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 - toolbars (not in the index yet)
 - table-filters (not in the index yet)
 - saved-views (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

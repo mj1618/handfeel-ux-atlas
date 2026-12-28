@@ -4,9 +4,9 @@
 Let someone type a few words and get to the right thing.
 
 7 options: Search field, Live list filter, Search results page, Search with autosuggest, Grouped global search, Search with filter tokens, Find in page. Most useful first. Address: `search-boxes`. Usefulness: 90 of 100. Section: Inputs. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page.
-Try them side by side: https://mj1618.github.io/handfeel/?type=search-boxes
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=search-boxes
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ A box with a magnifier: type, press Enter, get results.
 - Gains: Known to everybody; Simple to build: one request per search; Fits a header, a toolbar or a page
 - Costs: A spelling slip shows only after Enter; No hint of what can be found; Leaves the page people were on
 - Seen in: Slack, Google Drive
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/search-field.html
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/search-field.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/search-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/search-field.html
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field-phone.jpg)
 
 **Anatomy**
 
@@ -108,17 +108,17 @@ The same field at full width, 44 px high with 16 px text so the browser does not
 **The same job elsewhere**
 
 - phone: A search tab or a field at the top of a list that scrolls away and comes back when you pull down.
-- tv: Letters picked with a remote or gamepad; offer voice and results from the second letter. See Daisywheel Text Entry (`daisywheel-text-entry`): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/), [notes](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/component.json), [picture](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/preview.jpg)
+- tv: Letters picked with a remote or gamepad; offer voice and results from the second letter. See Daisywheel Text Entry (`daisywheel-text-entry`): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/), [notes](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/preview.jpg)
 - car: Voice first; the keyboard works only when parked.
 - voice: "Search for staplers", answered with the number and the top three.
 - watch: Dictate or scribble one or two words, then a list of five.
 
 **Also consider**
 
-- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ### 2. Live list filter (`search-boxes/narrows-the-list`)
 
@@ -130,8 +130,8 @@ The list below gets shorter with every letter you type.
 - Gains: The answer is there before you finish typing; Nothing to go back from; Works together with filters and sorting
 - Costs: Finds only what this list holds; Needs an answer in under half a second; Many letters mean many requests, so wait for a pause
 - Seen in: Shopify, Figma
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html (add `?state=all`, `?state=no-match`, `?state=misspelt`, `?state=slow`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html (add `?state=all`, `?state=no-match`, `?state=misspelt`, `?state=slow`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg)
 
 **Anatomy**
 
@@ -197,15 +197,15 @@ The field stays at the top while the list scrolls. The filters share the line be
 **The same job elsewhere**
 
 - phone: Same behaviour; the field slides away with the list and returns on a pull down.
-- terminal: Type to narrow a list, with a preview of the current row. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Type to narrow a list, with a preview of the current row. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - desktop: A filter field in the toolbar of a list window, focused with Ctrl F.
 - tablet: The list is the left column and narrows while the opened record stays on the right.
 
 **Also consider**
 
 - table-filters/row-of-dropdowns (not in the index yet)
-- Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/words-become-filters.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ### 3. Search results page (`search-boxes/results-page`)
 
@@ -217,8 +217,8 @@ Results get their own page, with filters, sorting and a link to share.
 - Gains: Room for filters, pictures and details; Can be linked, reloaded and reached with Back; Copes with thousands of hits
 - Costs: Leaves the page you were on; Slowest to a known item; Filters need clean product data
 - Seen in: Shopify, Google Drive, Slack
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html (add `?state=filtered`, `?state=none`, `?state=misspelt`, `?state=slow`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html (add `?state=filtered`, `?state=none`, `?state=misspelt`, `?state=slow`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page-phone.jpg)
 
 **Anatomy**
 
@@ -293,7 +293,7 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 - product-listings/grid-with-filters (not in the index yet)
 - table-filters/panel-at-the-side (not in the index yet)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 
 ### 4. Search with autosuggest (`search-boxes/suggests-as-you-type`)
 
@@ -305,8 +305,8 @@ A panel under the field suggests searches and shows top products as you type.
 - Gains: Fewer spelling slips and dead ends; Often reaches the item without a results page; Teaches visitors your words
 - Costs: Needs a fast index and good suggestions; Covers the page while open; More to get right for keyboards and screen readers
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html (add `?state=recent`, `?state=misspelt`, `?state=none`, `?state=slow`, `?state=closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html (add `?state=recent`, `?state=misspelt`, `?state=none`, `?state=slow`, `?state=closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg)
 
 **Anatomy**
 
@@ -375,14 +375,14 @@ The panel fills the screen below the field, in one column: searches, categories,
 - phone: Full-screen search with the keyboard open and one column of suggestions.
 - tv: Suggested words in a row under the letters, results below, both changing with each letter.
 - car: Last places and frequent places as large buttons before any typing.
-- desktop: A launcher window that suggests apps, files and actions. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
+- desktop: A launcher window that suggests apps, files and actions. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg)
 
 ### 5. Grouped global search (`search-boxes/everything-by-kind`)
 
@@ -394,8 +394,8 @@ One search over customers, orders, items and suppliers, grouped by kind.
 - Gains: No need to know where something is stored; Shows how a name appears across the business; An exact number goes straight to its record
 - Costs: Ranking across kinds is hard to get right; Every kind needs its own row design; Permissions must be checked per record
 - Seen in: Slack, Figma, Linear
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html (add `?state=one-kind`, `?state=exact`, `?state=none`, `?state=empty`, `?state=slow`, `?state=failed`, `?state=no-access`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html (add `?state=one-kind`, `?state=exact`, `?state=none`, `?state=empty`, `?state=slow`, `?state=failed`, `?state=no-access`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg)
 
 **Anatomy**
 
@@ -459,16 +459,16 @@ The tabs scroll sideways. Rows keep icon, name and detail at the left, and put t
 
 **The same job elsewhere**
 
-- phone: A search screen opened by pulling down, with what you used last before you type. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/phone-quick-actions.jpg)
-- desktop: The same search in a window over any page, with actions among the results. See Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
+- phone: A search screen opened by pulling down, with what you used last before you type. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions.jpg)
+- desktop: The same search in a window over any page, with actions among the results. See Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
 - watch: Recent records only, picked from a list.
 - voice: "Two customers and 41 orders. Which one?".
 
 **Also consider**
 
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg)
 
 ### 6. Search with filter tokens (`search-boxes/words-become-filters`)
 
@@ -480,8 +480,8 @@ Type status:unpaid and it turns into a filter chip inside the search field.
 - Gains: Several conditions in one line, without the mouse; The whole search can be copied and sent; Suggestions show what can be asked
 - Costs: Names of filters have to be learned; Slow to type on a phone; Every mistake needs its own explanation
 - Seen in: GitHub, Slack
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/words-become-filters.html (add `?state=typing`, `?state=empty`, `?state=invalid`, `?state=no-match`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/words-become-filters.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/words-become-filters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html (add `?state=typing`, `?state=empty`, `?state=invalid`, `?state=no-match`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters-phone.jpg)
 
 **Anatomy**
 
@@ -546,7 +546,7 @@ The same field, two or three lines high. Suggestions are 44 px rows as wide as t
 **The same job elsewhere**
 
 - phone: Pick a filter from a list, then its value; no syntax. See table-filters/add-a-filter (not in the index yet)
-- terminal: Queries over logs, with time as one more condition. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/preview.jpg)
+- terminal: Queries over logs, with time as one more condition. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
 - voice: "Unpaid orders over 200 dollars since the first", read back as conditions. See table-filters/ask-in-words (not in the index yet)
 
 **Also consider**
@@ -554,7 +554,7 @@ The same field, two or three lines high. Suggestions are 44 px rows as wide as t
 - table-filters/typed-query (not in the index yet)
 - table-filters/add-a-filter (not in the index yet)
 - table-filters/ask-in-words (not in the index yet)
-- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg)
+- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
 
 ### 7. Find in page (`search-boxes/finds-in-place`)
 
@@ -566,8 +566,8 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next.
 - Gains: Every match is seen in its context; You stay where you were reading; Shows which sections mention a word
 - Costs: One match at a time; Only searches the open document; Has to live beside the browser's own find
 - Seen in: VS Code
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/search-boxes/finds-in-place.html (add `?state=closed`, `?state=no-match`, `?state=misspelt`, `?state=in-a-closed-part`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/finds-in-place.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/finds-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/finds-in-place.html (add `?state=closed`, `?state=no-match`, `?state=misspelt`, `?state=in-a-closed-part`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg)
 
 **Anatomy**
 
@@ -629,12 +629,12 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 
 - phone: A bar over the header or above the keyboard with two large arrows.
 - tablet: The same bar, with the contents as a side panel.
-- terminal: Search in a pager: n for the next match, N for the one before. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Search in a pager: n for the next match, N for the one before. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - eink: A list of matches with the line around each, because jumping redraws the whole screen.
 
 **Also consider**
 
-- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/narrows-the-list.jpg)
+- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
 - file-viewers (not in the index yet)
 - log-explorers/stream-and-search (not in the index yet)
 
@@ -675,12 +675,12 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - table-filters (not in the index yet)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
-- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
-- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 - saved-views (not in the index yet)
 
 ## Sources

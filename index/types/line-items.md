@@ -4,9 +4,9 @@
 Let someone add several lines to a quote, invoice or order, with correct totals.
 
 6 options: Line item grid, Expandable line items, Repeating field group, Product picker, Line items with sections and subtotals, Bulk add line items. Most useful first. Address: `line-items`. Usefulness: 78 of 100. Section: Forms. Also called: line item editor, editable line items, expandable rows, quick add products, paste from spreadsheet, barcode entry, quote sections, invoice lines, repeater, repeating field group, field array, add another, order lines, quote builder, product picker, bulk add, quick order.
-Try them side by side: https://mj1618.github.io/handfeel/?type=line-items
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=line-items
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ A table you type straight into; Enter starts the next line.
 - Gains: Fewest keys per line; All lines and all figures compare at a glance; Rows copied from a spreadsheet can be pasted straight in
 - Costs: The keys have to be learned; No room for notes or rare fields; Needs a different form on a phone
 - Seen in: PandaDoc, HubSpot, Ramp
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html (add `?state=typing`, `?state=many`, `?state=line-error`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html (add `?state=typing`, `?state=many`, `?state=line-error`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid-phone.jpg)
 
 **Anatomy**
 
@@ -115,14 +115,14 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 
 **The same job elsewhere**
 
-- phone: A readable list; one line at a time opens in place or in a sheet. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
-- tablet: With a finger, pressing Add beside an item beats typing in small cells. See Product picker (`line-items/pick-from-price-list`): Products on the left, the quote on the right; press Add to put one on it. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/pick-from-price-list.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/pick-from-price-list.jpg)
+- phone: A readable list; one line at a time opens in place or in a sheet. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg)
+- tablet: With a finger, pressing Add beside an item beats typing in small cells. See Product picker (`line-items/pick-from-price-list`): Products on the left, the quote on the right; press Add to put one on it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg)
 - voice: One line in a sentence: “twelve office chairs”. It repeats item, number and price, and waits for yes or a correction.
 
 **Also consider**
 
-- Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
-- Line items with sections and subtotals (`line-items/sections-and-extras`): Lines are grouped under headings with subtotals; some can be optional extras. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/sections-and-extras.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/sections-and-extras.jpg)
+- Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg)
+- Line items with sections and subtotals (`line-items/sections-and-extras`): Lines are grouped under headings with subtotals; some can be optional extras. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg)
 - editable-grids/cell-by-cell (not in the index yet)
 - editable-grids/like-a-spreadsheet (not in the index yet)
 
@@ -136,8 +136,8 @@ Each line is one short row; press it to open all its fields.
 - Gains: The list reads like the finished document; Room for notes, suppliers and rare fields; One design for desk and phone
 - Costs: One extra press for each line; Two lines cannot be compared field by field; The page moves as lines open and close
 - Seen in: Jobber, Shopify
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html (add `?state=closed`, `?state=error-inside`, `?state=many`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html (add `?state=closed`, `?state=error-inside`, `?state=many`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full-phone.jpg)
 
 **Anatomy**
 
@@ -196,15 +196,15 @@ The same. Fields stand two by two, the row runs from edge to edge, and the tools
 
 **The same job elsewhere**
 
-- phone: The same line in a sheet from the bottom, with Next line, when lines are entered in a row. See Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
+- phone: The same line in a sheet from the bottom, with Next line, when lines are entered in a row. See Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
 - tablet: List at the left, fields of the chosen line at the right, so nothing opens or moves.
 - watch: Read only: item, quantity and a check mark for “delivered”.
 
 **Also consider**
 
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
-- Repeating field group (`line-items/add-another-block`): The same small form repeats for each item; “Add another” adds the next. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/add-another-block.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/add-another-block.jpg)
-- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
+- Repeating field group (`line-items/add-another-block`): The same small form repeats for each item; “Add another” adds the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/add-another-block.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block.jpg)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg)
 
 ### 3. Repeating field group (`line-items/add-another-block`)
 
@@ -216,8 +216,8 @@ The same small form repeats for each item; “Add another” adds the next.
 - Gains: Nothing to learn, works in any form; Every field and label is in view, nothing hidden; Cheapest to build and easiest to make accessible
 - Costs: One line takes half a screen; No overview: totals and earlier items are a scroll away; Slow for lists
 - Seen in: Ministry of Justice (UK)
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/add-another-block.html (add `?state=one`, `?state=removed`, `?state=error`, `?state=seven`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/add-another-block.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/add-another-block-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/add-another-block.html (add `?state=one`, `?state=removed`, `?state=error`, `?state=seven`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block-phone.jpg)
 
 **Anatomy**
 
@@ -275,15 +275,15 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 
 **The same job elsewhere**
 
-- phone: From four items on, finished blocks fold into short rows. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
+- phone: From four items on, finished blocks fold into short rows. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg)
 - voice: Asks field by field, then “Is there another one?”.
 - kiosk: One item per screen, then a summary with Add another and Continue.
 
 **Also consider**
 
-- Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
-- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 
 ### 4. Product picker (`line-items/pick-from-price-list`)
 
@@ -295,8 +295,8 @@ Products on the left, the quote on the right; press Add to put one on it.
 - Gains: Choosing by recognition, with prices in view; Shows what is already on the list, so nothing is added twice; Fewest typing mistakes, good with a finger
 - Costs: Takes most of the screen; Prices, discounts and tax are one step away in a dialog; Only as good as the catalogue and its groups
 - Seen in: Odoo, Shopify, MyWorks Stockroom
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/pick-from-price-list.html (add `?state=search`, `?state=not-listed`, `?state=line-error`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/pick-from-price-list.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/pick-from-price-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html (add `?state=search`, `?state=not-listed`, `?state=line-error`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list-phone.jpg)
 
 **Anatomy**
 
@@ -366,9 +366,9 @@ Two screens. The quote comes first with its lines, totals and “Add from the pr
 
 **Also consider**
 
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
-- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
+- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
+- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
 
 ### 5. Line items with sections and subtotals (`line-items/sections-and-extras`)
 
@@ -380,8 +380,8 @@ Lines are grouped under headings with subtotals; some can be optional extras.
 - Gains: A large sum explains itself; Extras are offered without raising the price; Folded sections make 200 lines readable
 - Costs: More to look at and more to decide for each line; Subtotals, extras and total have to be explained; The hardest of these to build: moving, folding and two kinds of sum
 - Seen in: Odoo, PandaDoc, Jobber
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/sections-and-extras.html (add `?state=folded`, `?state=moved`, `?state=new-section`, `?state=line-error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/sections-and-extras.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/sections-and-extras-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html (add `?state=folded`, `?state=moved`, `?state=new-section`, `?state=line-error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras-phone.jpg)
 
 **Anatomy**
 
@@ -446,16 +446,16 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 
 **The same job elsewhere**
 
-- phone: Folded sections first; a line opens on its own. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/line-opens-in-full.jpg)
+- phone: Folded sections first; a line opens on its own. See Expandable line items (`line-items/line-opens-in-full`): Each line is one short row; press it to open all its fields. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg)
 - tablet: Works with a finger if the handle is 44 px wide.
 - email: The customer sees sections with subtotals and ticks the extras; the total answers.
 
 **Also consider**
 
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/keyboard-grid.jpg)
+- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
 - quotes/lines-and-margin (not in the index yet)
 - quotes/good-better-best (not in the index yet)
-- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/grouped-rows.jpg)
+- Table with grouped rows (`data-tables/grouped-rows`): Rows sit under group headings that show a count and totals and can be collapsed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg)
 
 ### 6. Bulk add line items (`line-items/paste-or-scan-many`)
 
@@ -467,8 +467,8 @@ Paste or scan many codes at once, then fix only the rows it could not match.
 - Gains: Forty lines in seconds; Nothing is lost: every unreadable row is shown with its row number; A scanner needs no mouse and no screen touch
 - Costs: Useless without codes people have at hand; Prices and discounts still need another way to edit; Guessing codes needs care: never apply a guess unasked
 - Seen in: AovUp Quick Order Form for WooCommerce
-- Live demo: https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html (add `?state=start`, `?state=added`, `?state=scanning`, `?state=scan-unknown`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html (add `?state=start`, `?state=added`, `?state=scanning`, `?state=scan-unknown`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg)
 
 **Anatomy**
 
@@ -534,13 +534,13 @@ The box is short and the result stands under it. Scanning comes first in practic
 **The same job elsewhere**
 
 - phone: The camera as scanner, with a buzz and the last item in view.
-- tablet: A scanner on a stand; one box always has the focus. See Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
+- tablet: A scanner on a stand; one box always has the focus. See Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
 - voice: Counting aloud: “twelve office chairs, next”. It repeats each one.
 - email: A forwarded parts list becomes a draft with the doubtful rows on top.
 
 **Also consider**
 
-- Product picker (`line-items/pick-from-price-list`): Products on the left, the quote on the right; press Add to put one on it. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/pick-from-price-list.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/pick-from-price-list.jpg)
+- Product picker (`line-items/pick-from-price-list`): Products on the left, the quote on the right; press Add to put one on it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg)
 - imports-exports/paste-it (not in the index yet)
 - imports-exports/match-check-import (not in the index yet)
 - stock-control/count-with-a-scanner (not in the index yet)
@@ -582,12 +582,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - editable-grids (not in the index yet)
 - trees-reordering (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - imports-exports (not in the index yet)
 
 ## Sources

@@ -4,9 +4,9 @@
 Pick several from a list, or label something, without losing track of what is chosen.
 
 6 options: Checkbox dropdown with a count, Chips in the field (token input), Search and add to a list, Tag picker with near-match check, Email recipients, typed or pasted, Dual list box (transfer list). Most useful first. Address: `multi-selects`. Usefulness: 80 of 100. Section: Inputs. Also called: multi select, multiselect dropdown, checkbox dropdown, tag input, token field, chips input, label picker, recipients field, transfer list, dual list box.
-Try them side by side: https://mj1618.github.io/handfeel/?type=multi-selects
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=multi-selects
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Closed, it is one line that says "6 groups chosen". Open, it is a searchable lis
 - Gains: Same height for 1 or 40 picks; Select all, also for just what a search found; Works for people who do not know the names
 - Costs: The names are hidden until it is opened; Two extra presses, to open and to close; Useless for something that is not in the list
 - Seen in: IBM Carbon multiselect, GitHub Primer select panel
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=none`, `?state=all`, `?state=search`, `?state=gone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=none`, `?state=all`, `?state=search`, `?state=gone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
 
 **Anatomy**
 
@@ -114,14 +114,14 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 56 px and 
 
 **The same job elsewhere**
 
-- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: A sheet with search, ticks and Done; or a full page of ticks when the list is long. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - tv: A full-height column at the side; OK ticks a row, Back closes, the count stays in the heading. No search box unless there is voice.
 - terminal: A list of ticks: Space ticks, "a" ticks all, Enter confirms, and the choice is left behind as one line of text.
 
 **Also consider**
 
-- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
-- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - table-filters/row-of-dropdowns (not in the index yet)
 - table-filters/panel-at-the-side (not in the index yet)
 
@@ -135,8 +135,8 @@ Every pick becomes a removable chip next to the cursor, so typing, reviewing and
 - Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press
 - Costs: The field grows and pushes the form down; Weak for browsing: chosen and possible are in two places; Chip keys (Backspace, arrows) have to be learned
 - Seen in: Material UI autocomplete, React Aria tag group
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html (add `?state=none`, `?state=many`, `?state=limit`, `?state=gone`, `?state=typing`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=none`, `?state=many`, `?state=limit`, `?state=gone`, `?state=typing`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
 
 **Anatomy**
 
@@ -204,15 +204,15 @@ Same field with chips 36 px high. The list opens directly under it and shows abo
 
 **The same job elsewhere**
 
-- phone: Past about six picks a sheet with ticks is easier than chips and a keyboard on one small screen. See Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- phone: Past about six picks a sheet with ticks is easier than chips and a keyboard on one small screen. See Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - voice: "Add Night Owls and Late Shelf." The answer repeats what was added and the total, and "take off Night Owls" removes one.
 
 **Also consider**
 
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
-- Search and add to a list (`multi-selects/rows-under-the-search`): One search box on top. Each pick drops into a list below as a row, with room for its own detail, such as places or a role. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/rows-under-the-search.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/rows-under-the-search.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/words-become-filters.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Search and add to a list (`multi-selects/rows-under-the-search`): One search box on top. Each pick drops into a list below as a row, with room for its own detail, such as places or a role. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg)
 
 ### 3. Search and add to a list (`multi-selects/rows-under-the-search`)
 
@@ -224,8 +224,8 @@ One search box on top. Each pick drops into a list below as a row, with room for
 - Gains: Room for long names and a detail for each pick; Everything chosen is on the page, ready to check; One box both adds and finds what is already there
 - Costs: Takes the most height; One at a time: no select all; The search closes after each pick
 - Seen in: Shopify draft orders
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/rows-under-the-search.html (add `?state=none`, `?state=many`, `?state=search`, `?state=taken-off`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/rows-under-the-search.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/rows-under-the-search-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html (add `?state=none`, `?state=many`, `?state=search`, `?state=taken-off`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search-phone.jpg)
 
 **Anatomy**
 
@@ -291,10 +291,10 @@ No column names. The detail moves under the name with its unit written behind it
 
 **Also consider**
 
-- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
-- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
+- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
+- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
 
 ### 4. Tag picker with near-match check (`multi-selects/shared-tags`)
 
@@ -306,8 +306,8 @@ Pick from the team's tags or make a new one, after seeing those that nearly matc
 - Gains: Stops "Gardening", "gardning" and "garden" from living side by side; One press tags many records and leaves the others alone; New words without a trip to settings
 - Costs: Needs somebody to merge and prune now and then; The half tick has to be understood; Changes apply at once, so Undo has to be good
 - Seen in: GitHub labels, Front, HubSpot
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/shared-tags.html (add `?state=near-duplicate`, `?state=new-tag`, `?state=one`, `?state=no-permission`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/shared-tags.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html (add `?state=near-duplicate`, `?state=new-tag`, `?state=one`, `?state=no-permission`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
 
 **Anatomy**
 
@@ -373,15 +373,15 @@ The panel is a sheet from the bottom, 84% high; the cursor does not go into the 
 
 **The same job elsewhere**
 
-- phone: The same list in a sheet; long-press a record to tick several, then Tag in the bar at the bottom. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: The same list in a sheet; long-press a record to tick several, then Tag in the bar at the bottom. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - voice: "Tag this as gardening." When the word is new it asks: "There is no tag gardning. Use Gardening?".
 
 **Also consider**
 
-- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
-- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
+- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg)
+- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg)
 - shared-lists/tidy-up (not in the index yet)
-- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
 
 ### 5. Email recipients, typed or pasted (`multi-selects/paste-a-messy-list`)
 
@@ -393,8 +393,8 @@ Paste names and addresses in any form. The field sorts them into people and hold
 - Gains: Fourteen people in one paste instead of fourteen searches; A mistake costs one row, not the whole list; Takes people nobody has saved yet
 - Costs: The most logic to build; Two places to look: the field, and what is held back; Cannot know whether a well-formed address reaches anyone
 - Seen in: Gmail
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/paste-a-messy-list.html (add `?state=empty`, `?state=duplicates`, `?state=many`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/paste-a-messy-list.html (add `?state=empty`, `?state=duplicates`, `?state=many`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg)
 
 **Anatomy**
 
@@ -467,8 +467,8 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 **Also consider**
 
 - team-members/invite-many (not in the index yet)
-- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
-- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg)
+- Chips in the field (token input) (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip next to the cursor, so typing, reviewing and removing happen in one place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
+- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
 
 ### 6. Dual list box (transfer list) (`multi-selects/two-lists`)
@@ -481,8 +481,8 @@ What is out on the left, what is in on the right, numbered. Both can be reviewed
 - Gains: Shows what is left out, which no other option does; Order is part of the choice; Several at a time in both directions
 - Costs: Half a page, and a different form on a phone; Two steps for each pick: tick, then Add; Looks like work, so people postpone it
 - Seen in: PatternFly dual list selector, Salesforce dueling picklist
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html (add `?state=picked`, `?state=start`, `?state=everyone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html (add `?state=picked`, `?state=start`, `?state=everyone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists-phone.jpg)
 
 **Anatomy**
 
@@ -557,8 +557,8 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 
 - saved-views/pick-and-order-columns (not in the index yet)
 - trees-reordering/drag-or-move (not in the index yet)
-- Search and add to a list (`multi-selects/rows-under-the-search`): One search box on top. Each pick drops into a list below as a row, with room for its own detail, such as places or a role. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/rows-under-the-search.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/rows-under-the-search.jpg)
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Search and add to a list (`multi-selects/rows-under-the-search`): One search box on top. Each pick drops into a list below as a row, with room for its own detail, such as places or a role. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 
 ## Pitfalls
 
@@ -596,7 +596,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - table-filters (not in the index yet)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - shared-lists (not in the index yet)
 - share-dialogs (not in the index yet)
 - form-layouts (not in the index yet)

@@ -3,35 +3,35 @@
 
 Choose one of a few options with everything needed to decide in view.
 
-5 options: Plain list, Cards with the facts, Opens its own questions, The answer moves on, See it as you choose. Most useful first. Address: `choice-lists`. Usefulness: 87 of 100. Section: Inputs. Also called: radio button, radio group, option group, option cards, selectable tiles, choice cards, radio cards, colour swatches, colour picker, conditional radios, auto-advance.
-Try them side by side: https://mj1618.github.io/handfeel/?type=choice-lists
+5 options: Radio button list, Radio cards, Radio with conditional fields, Auto-advance choices, Swatch picker with live preview. Most useful first. Address: `choice-lists`. Usefulness: 87 of 100. Section: Inputs. Also called: radio button, radio group, option group, option cards, selectable tiles, choice cards, radio cards, colour swatches, colour picker, conditional radios, auto-advance.
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=choice-lists
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
 
-- If the answers explain themselves in one to four words: **Plain list** (`plain-list`). It is the fastest to read and nobody has to learn it. Start here and move up only when a label is not enough.
-- If people have to weigh price, time or size before they can answer: **Cards with the facts** (`cards-with-facts`). The same facts sit on the same line in every card, so they compare first and press once.
-- If one or two answers need a detail that the others do not: **Opens its own questions** (`opens-its-own-questions`). The extra questions stay out of the way until they apply, and sit right under the answer that caused them.
-- If there are several short questions in a row and each answer decides what comes next: **The answer moves on** (`answer-moves-on`). It takes one press per question instead of two, and only one thing is on the screen.
-- If the difference is something you see: colour, pattern, layout, theme: **See it as you choose** (`see-it-as-you-choose`). No label describes a colour. Showing it on the real thing answers the question that a swatch alone cannot.
+- If the answers explain themselves in one to four words: **Radio button list** (`plain-list`). It is the fastest to read and nobody has to learn it. Start here and move up only when a label is not enough.
+- If people have to weigh price, time or size before they can answer: **Radio cards** (`cards-with-facts`). The same facts sit on the same line in every card, so they compare first and press once.
+- If one or two answers need a detail that the others do not: **Radio with conditional fields** (`opens-its-own-questions`). The extra questions stay out of the way until they apply, and sit right under the answer that caused them.
+- If there are several short questions in a row and each answer decides what comes next: **Auto-advance choices** (`answer-moves-on`). It takes one press per question instead of two, and only one thing is on the screen.
+- If the difference is something you see: colour, pattern, layout, theme: **Swatch picker with live preview** (`see-it-as-you-choose`). No label describes a colour. Showing it on the real thing answers the question that a swatch alone cannot.
 
 ## Compare
 
 | Option | What an option shows | Presses to answer | Options that fit | Changing your mind | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Plain list | A label of one to four words | 1, then Continue | 2 to 7 | Press another | Same list, taller rows | Least: the browser does it |
-| Cards with the facts | Name, 2 to 4 facts, price | 1, then Continue | 2 to 4 side by side | Press another | Stacked cards, facts on one line, button stays in reach | Medium: lined-up rows, unavailable, long text |
-| Opens its own questions | Label, one line, price | 1, its questions, then Continue | 2 to 5 | Press another; what you typed is kept | Same list, questions indented | Medium: hidden fields, errors, kept answers |
-| The answer moves on | A short label | 1 per question, no Continue | 2 to 7 per question | Back, or Change beside the answer | Full-width rows, best with a thumb | Medium: focus, going back, double press |
-| See it as you choose | A sample and its name | 0 to try with a mouse, 1 to choose | 4 to 12, plus your own | Press another; the preview follows | Preview shrinks and stays on top | Most: live preview, colour sums |
+| Radio button list | A label of one to four words | 1, then Continue | 2 to 7 | Press another | Same list, taller rows | Least: the browser does it |
+| Radio cards | Name, 2 to 4 facts, price | 1, then Continue | 2 to 4 side by side | Press another | Stacked cards, facts on one line, button stays in reach | Medium: lined-up rows, unavailable, long text |
+| Radio with conditional fields | Label, one line, price | 1, its questions, then Continue | 2 to 5 | Press another; what you typed is kept | Same list, questions indented | Medium: hidden fields, errors, kept answers |
+| Auto-advance choices | A short label | 1 per question, no Continue | 2 to 7 per question | Back, or Change beside the answer | Full-width rows, best with a thumb | Medium: focus, going back, double press |
+| Swatch picker with live preview | A sample and its name | 0 to try with a mouse, 1 to choose | 4 to 12, plus your own | Press another; the preview follows | Preview shrinks and stays on top | Most: live preview, colour sums |
 
 ## Options
 
-### 1. Plain list (`choice-lists/plain-list`)
+### 1. Radio button list (`choice-lists/plain-list`)
 
-Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you.
+Labels under a question, one line each. Click a line to select it.
 
 - Usefulness: 87 of 100
 - Best for: Two to seven answers that need no explaining
@@ -39,8 +39,8 @@ Short labels under one question, read from top to bottom, with nothing to open a
 - Gains: Every answer is visible at once, so nothing has to be opened or remembered; Works with the browser's own radio behaviour, keyboard and forms; Nothing chosen at the start, so an answer is always a real answer
 - Costs: Takes one line per answer, where a select takes one in all; Says nothing about what an answer leads to; An answer cannot be taken back, only changed
 - Seen in: GOV.UK forms, shadcn/ui, Radix
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html (add `?state=chosen`, `?state=something-else`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html (add `?state=chosen`, `?state=error`, `?state=other-empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list-phone.jpg)
 
 **Anatomy**
 
@@ -106,22 +106,22 @@ The same list. Rows grow from 36 to at least 44 px and the mark from 16 to 20 px
 
 **The same job elsewhere**
 
-- phone: When it is the only question on the screen: full-width rows, and pressing one goes on. See The answer moves on (`choice-lists/answer-moves-on`): Answers are buttons. One press answers and brings the next question, so there is no Continue at all. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on.jpg)
+- phone: When it is the only question on the screen: full-width rows, and pressing one goes on. See Auto-advance choices (`choice-lists/answer-moves-on`): Click an answer and the next question appears. No Continue button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg)
 - watch: A scrolling list of full-width buttons, at most five answers. A press answers and closes the screen with a short tap on the wrist.
 - voice: Ask the open question first (What is the party for?). Read out three answers at most, and only when the reply was not understood.
 - tv: One vertical list with the focus on the first answer. Up and down only move, OK chooses.
 
 **Also consider**
 
-- Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
-- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Checkboxes with None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
+- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
+- Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
+- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Checkboxes with None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
 
-### 2. Cards with the facts (`choice-lists/cards-with-facts`)
+### 2. Radio cards (`choice-lists/cards-with-facts`)
 
-Each option shows its price, details and limits on the same lines, so comparing happens before choosing.
+Each option is a card with its price and details, side by side.
 
 - Usefulness: 80 of 100
 - Best for: Rooms, plans, delivery and account types: two to four options that differ in two to four facts
@@ -129,8 +129,8 @@ Each option shows its price, details and limits on the same lines, so comparing 
 - Gains: People compare without opening anything; Room for a reason and a way out when an option is not available; A large target that is hard to miss
 - Costs: Three cards fill a whole screen on a phone; One option with a long text stretches all the others; Every fact has to be filled in for every option, or the comparison breaks
 - Seen in: Radix Themes, shadcn/ui, Checkouts with dated delivery options
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html (add `?state=chosen`, `?state=moved`, `?state=long`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html (add `?state=chosen`, `?state=long`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts-phone.jpg)
 
 **Anatomy**
 
@@ -202,16 +202,16 @@ Cards are stacked and lose their picture. Name and price share the first line, t
 
 **Also consider**
 
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
-- The answer moves on (`choice-lists/answer-moves-on`): Answers are buttons. One press answers and brings the next question, so there is no Continue at all. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on.jpg)
-- See it as you choose (`choice-lists/see-it-as-you-choose`): Swatches and pictures change a live preview of the real thing, so the choice is made by eye. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/see-it-as-you-choose.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg)
-- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
+- Auto-advance choices (`choice-lists/answer-moves-on`): Click an answer and the next question appears. No Continue button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg)
+- Swatch picker with live preview (`choice-lists/see-it-as-you-choose`): Click a colour and a preview of the real thing changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/see-it-as-you-choose.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg)
+- Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
 - comparisons (not in the index yet)
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
 
-### 3. Opens its own questions (`choice-lists/opens-its-own-questions`)
+### 3. Radio with conditional fields (`choice-lists/opens-its-own-questions`)
 
-Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch.
+Selecting an option opens the extra fields it needs, right under it.
 
 - Usefulness: 68 of 100
 - Best for: Payment, delivery and contact methods, where each answer needs a different detail
@@ -219,8 +219,8 @@ Choosing an answer unfolds only the questions that belong to it, right under it,
 - Gains: People see only what applies to them; Cause and effect are next to each other; Looking at another answer costs nothing, because what was typed is kept
 - Costs: The form changes height, so what is below moves; It is not clear in advance how much work an answer is; Screen readers are not told that questions appeared, so the questions have to follow the answer directly
 - Seen in: Stripe Payment Element, GOV.UK forms
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html (add `?state=open`, `?state=switched-answer`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html (add `?state=none-chosen`, `?state=switched`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions-phone.jpg)
 
 **Anatomy**
 
@@ -284,20 +284,20 @@ The same list. Fields take the full width that is left after the indent, 44 px h
 
 **The same job elsewhere**
 
-- phone: The same list. When the answer is Pay by card, one field that slides on from number to date to code keeps the opened part short. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/preview.jpg)
+- phone: The same list. When the answer is Pay by card, one field that slides on from number to date to code keeps the opened part short. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/preview.jpg)
 - kiosk: The choice is one screen and its questions are the next one. Nothing unfolds, because people look away between presses.
 - voice: The follow-up is simply the next sentence: All right, you bring it. When will it arrive?.
 
 **Also consider**
 
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
-- The answer moves on (`choice-lists/answer-moves-on`): Answers are buttons. One press answers and brings the next question, so there is no Continue at all. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on.jpg)
-- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
-- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
+- Auto-advance choices (`choice-lists/answer-moves-on`): Click an answer and the next question appears. No Continue button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg)
+- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
+- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
 
-### 4. The answer moves on (`choice-lists/answer-moves-on`)
+### 4. Auto-advance choices (`choice-lists/answer-moves-on`)
 
-Answers are buttons. One press answers and brings the next question, so there is no Continue at all.
+Click an answer and the next question appears. No Continue button.
 
 - Usefulness: 61 of 100
 - Best for: A short run of easy questions: finding the right product, triage, a survey, first set-up
@@ -305,8 +305,8 @@ Answers are buttons. One press answers and brings the next question, so there is
 - Gains: Half the presses of radios with Continue; One thing to read at a time; Later questions can depend on earlier answers without anybody noticing
 - Costs: A slip is sent at once, so the way back has to be obvious; No overview of all the questions before you start; Several answers or typed ones do not fit, and need a Continue after all
 - Seen in: Fillout
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/choice-lists/answer-moves-on.html (add `?state=halfway`, `?state=changing`, `?state=answered`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/answer-moves-on-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html (add `?state=first-question`, `?state=changing`, `?state=finished`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on-phone.jpg)
 
 **Anatomy**
 
@@ -375,15 +375,15 @@ The best of the five for a thumb: rows of 52 px across the full width, one quest
 
 **Also consider**
 
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
-- Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
-- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
+- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
+- Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - product-listings/help-me-choose (not in the index yet)
 
-### 5. See it as you choose (`choice-lists/see-it-as-you-choose`)
+### 5. Swatch picker with live preview (`choice-lists/see-it-as-you-choose`)
 
-Swatches and pictures change a live preview of the real thing, so the choice is made by eye.
+Click a colour and a preview of the real thing changes at once.
 
 - Usefulness: 56 of 100
 - Best for: Colours, patterns, layouts and themes: brand settings, invitations, product colours
@@ -391,8 +391,8 @@ Swatches and pictures change a live preview of the real thing, so the choice is 
 - Gains: Answers how will it look before anything is saved; With a mouse people can try all of them without choosing; Problems such as unreadable text show up while they are easy to solve
 - Costs: The preview takes half the space; It has to be true to the result, or it does harm; A finger cannot try without choosing
 - Seen in: React Aria, Product pages with colour swatches
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/choice-lists/see-it-as-you-choose.html (add `?state=preview`, `?state=your-own`, `?state=contrast-warning`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/see-it-as-you-choose.html (add `?state=preview`, `?state=custom`, `?state=contrast-warning`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/see-it-as-you-choose-phone.jpg)
 
 **Anatomy**
 
@@ -460,14 +460,14 @@ The preview becomes a low strip with the picture at the left, and sticks to the 
 **The same job elsewhere**
 
 - phone: The preview fills the top part and stays there. The swatches are one row that scrolls sideways, close to the thumb.
-- home: The lamp is its own preview: drag on a colour wheel and the room changes. See Lamp Stacking Colour Wheel (`lamp-stacking-colour-wheel`): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel/components/phone/lamp-stacking-colour-wheel/), [notes](https://mj1618.github.io/handfeel/components/phone/lamp-stacking-colour-wheel/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/lamp-stacking-colour-wheel/preview.jpg)
+- home: The lamp is its own preview: drag on a colour wheel and the room changes. See Lamp Stacking Colour Wheel (`lamp-stacking-colour-wheel`): Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/lamp-stacking-colour-wheel/preview.jpg)
 - watch: Whole faces, one to a screen. Swipe to the next one, press to keep it. The screen is the preview.
-- desktop: For people who grade pictures all day: three wheels for dark, middle and light tones. See Tonal Range Colour Wheels (`tonal-range-colour-wheels`): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel/components/desktop/tonal-range-colour-wheels/), [notes](https://mj1618.github.io/handfeel/components/desktop/tonal-range-colour-wheels/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/tonal-range-colour-wheels/preview.jpg)
+- desktop: For people who grade pictures all day: three wheels for dark, middle and light tones. See Tonal Range Colour Wheels (`tonal-range-colour-wheels`): Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/tonal-range-colour-wheels/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/tonal-range-colour-wheels/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/tonal-range-colour-wheels/preview.jpg)
 
 **Also consider**
 
-- Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - profile-security/look-by-eye (not in the index yet)
 
 ## Pitfalls
@@ -499,18 +499,18 @@ Not separate options. Vary these yourself.
 
 - checkouts (not in the index yet)
 - form-layouts (not in the index yet)
-- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
-- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
+- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - first-run (not in the index yet)
 
 ## Goes with
 
-- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
-- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 
 ## Sources
 

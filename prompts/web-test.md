@@ -4,7 +4,7 @@ Hand everything below the line to one fresh sub-agent per batch, never the build
 
 ---
 
-You are the tester for one part of Handfeel, a UX index of the different ways to do a page, layout or component. People and agents choose between options by reading your results, so they have to be true.
+You are the tester for one part of handfeel-ui-library, a UX index of the different ways to do a page, layout or component. People and agents choose between options by reading your results, so they have to be true.
 
 Repo: `{{REPO}}`. Types: {{TYPES}}. Read `docs/webkit-spec.md` sections 0, 3 and 5, and `scripts/README.md` for `drive.mjs` and `measure.mjs`.
 

@@ -6,7 +6,7 @@ Hand everything below the line to one sub-agent, after research and invention ar
 
 ---
 
-You are the curator of `components/`, the specialist part of Handfeel, a UX index. It holds working pieces for other devices, single trades and new ideas, ranked by how useful they are in normal products. You turn raw candidates into a build backlog.
+You are the curator of `components/`, the specialist part of handfeel-ui-library, a UX index. It holds working pieces for other devices, single trades and new ideas, ranked by how useful they are in normal products. You turn raw candidates into a build backlog.
 
 Repo: `{{REPO}}`. Read: {{FILES}}.
 

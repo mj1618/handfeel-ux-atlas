@@ -4,9 +4,9 @@
 Know that it is coming, keep your place while it does, and know what to do when it does not.
 
 4 options: The shape of the page, Keep the old, mark it, Piece by piece, Slow, and honest about it. Most useful first. Address: `loading`. Usefulness: 86 of 100. Section: Messages and states. Also called: skeleton, skeleton screen, spinner, placeholder, shimmer, busy indicator, loader, stale while revalidate, progressive loading, pending state, slow search.
-Try them side by side: https://mj1618.github.io/handfeel/?type=loading
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=loading
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -38,8 +38,8 @@ Quick pages just appear; slow ones show their exact outline first, and nothing m
 - Gains: The page never jumps, so the first press lands where it was aimed; Quick answers have no flicker at all; Title, menu and column names can be read and used from the first moment
 - Costs: Each page needs its own outline, and it has to change when the page does; It says nothing about how long, so it wears out after about 10 seconds; Everything waits for the slowest source
 - Seen in: IBM Carbon (skeleton states for tables, tiles and lists), Atlassian Design System (skeleton)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/loading/shape-of-the-page.html (add `?state=fast`, `?state=arrived`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html (add `?state=fast`, `?state=arrived`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page-phone.jpg)
 
 **Anatomy**
 
@@ -110,10 +110,10 @@ The same outline in the phone's own form: weather first, then two-line rows with
 
 **Also consider**
 
-- Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old.jpg)
-- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
+- Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old.jpg)
+- Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
 
 ### 2. Keep the old, mark it (`loading/keep-the-old`)
 
@@ -125,8 +125,8 @@ What was there stays readable and says it is old, until the new is ready to take
 - Gains: You never lose your place or look at an empty box; If it fails, you still have something true to look at; Changing your mind costs nothing: the last press wins
 - Costs: For a moment the filter and the rows disagree, so the marker has to be clear; It needs something to keep, so a first opening still needs an outline; The list can become shorter when the answer comes
 - Seen in: React (documented pattern for search results that are still loading), SWR (keepPreviousData)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/loading/keep-the-old.html (add `?state=arrived`, `?state=failed`, `?state=weather-checking`, `?state=weather-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html (add `?state=arrived`, `?state=failed`, `?state=weather-checking`, `?state=weather-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old-phone.jpg)
 
 **Anatomy**
 
@@ -199,9 +199,9 @@ The weather becomes two columns with its age and button below. Filter and field 
 
 **Also consider**
 
-- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page.jpg)
+- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg)
 - sync-presence/newer-version-waiting (not in the index yet)
-- Loading button (`buttons/reports-its-own-progress`): The button itself says working, then done or failed, so the answer appears where the person is looking. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/reports-its-own-progress.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg)
+- Loading button (`buttons/reports-its-own-progress`): The button itself says working, then done or failed, so the answer appears where the person is looking. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/reports-its-own-progress.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg)
 
 ### 3. Piece by piece (`loading/piece-by-piece`)
 
@@ -213,8 +213,8 @@ The important part comes first and each part stands on its own, so one failure d
 - Gains: Work can start on the main part while the rest is still coming; A broken source costs one panel, and only that panel is tried again; One slow source no longer sets the speed of the page
 - Costs: Several arrivals pull at the eye, so more than four parts gets restless; Every part needs its own outline, error and Try again; Parts can disagree for a moment, for example a booking on an aircraft whose state is not known yet
 - Seen in: IBM Carbon (progressive loading in batches), React (staged reveal with Suspense)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/loading/piece-by-piece.html (add `?state=one-failed`, `?state=all`, `?state=main-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/loading/previews/piece-by-piece-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html (add `?state=one-failed`, `?state=all`, `?state=main-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece-phone.jpg)
 
 **Anatomy**
 
@@ -282,9 +282,9 @@ One column. The short weather part goes on top, then bookings, then aircraft. Al
 
 **Also consider**
 
-- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page.jpg)
-- Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/keep-the-old.jpg)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
+- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg)
+- Keep the old, mark it (`loading/keep-the-old`): What was there stays readable and says it is old, until the new is ready to take its place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/keep-the-old.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/keep-the-old.jpg)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
 
 ### 4. Slow, and honest about it (`loading/slow-and-honest`)
 
@@ -296,8 +296,8 @@ After a few seconds words replace the bare spinner: what it is doing, how long t
 - Gains: People can judge whether to wait, stop or do something else; Stopping is safe, because what was found is kept; Slow is told apart from broken
 - Costs: The usual time has to be measured, and corrected when it changes; The work has to go on without the page, and be able to stop and carry on; More words on the screen than a spinner
 - Seen in: IBM Carbon (advises a notification when a process may take minutes), Nielsen Norman Group guidance: expected time and a way to interrupt after 10 seconds
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/loading/slow-and-honest.html (add `?state=slow`, `?state=very-slow`, `?state=cancelled`, `?state=failed`, `?state=told`, `?state=arrived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/loading/previews/slow-and-honest.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/loading/previews/slow-and-honest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html (add `?state=slow`, `?state=very-slow`, `?state=cancelled`, `?state=failed`, `?state=told`, `?state=arrived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest-phone.jpg)
 
 **Anatomy**
 
@@ -372,7 +372,7 @@ The same order in one column; the third button wraps to a second line and the wa
 
 **The same job elsewhere**
 
-- phone: The wait moves out of the app into the small live area at the top of the screen, and a notification says when it is ready. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: The wait moves out of the app into the small live area at the top of the screen, and a notification says when it is ready. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - watch: Nothing while it runs. One tap on the wrist with the result: "64 flights found".
 - voice: After 3 seconds: "I'm still looking, it usually takes 20 seconds. Shall I tell you when I have it?".
 - terminal: One line that rewrites itself with seconds, count and place; Ctrl+C stops and prints what was found, with the command that carries on.
@@ -383,7 +383,7 @@ The same order in one column; the third button wraps to a second line and the wa
 - long-jobs/count-in-place (not in the index yet)
 - long-jobs/goes-to-the-tray (not in the index yet)
 - long-jobs/ready-later (not in the index yet)
-- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel/index/types/loading.md), [demo](https://mj1618.github.io/handfeel/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel/web/feedback/loading/previews/shape-of-the-page.jpg)
+- The shape of the page (`loading/shape-of-the-page`): Quick pages just appear; slow ones show their exact outline first, and nothing moves when the content lands. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/shape-of-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/shape-of-the-page.jpg)
 
 ## Pitfalls
 
@@ -413,9 +413,9 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - booking-screen (not in the index yet)
 - shop-orders-screen (not in the index yet)
 - accounting-screen (not in the index yet)
@@ -425,15 +425,15 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - long-jobs (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - table-filters (not in the index yet)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

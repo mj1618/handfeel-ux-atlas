@@ -4,9 +4,9 @@
 Get someone through a long form in parts, without losing answers or giving up.
 
 5 options: Stepper wizard, Review and submit step, One question per page, Accordion form, Task list form. Most useful first. Address: `multi-step-forms`. Usefulness: 82 of 100. Section: Forms. Also called: wizard, stepper, step form, multi-step form, form wizard, progress steps, one question per page, task list, accordion checkout, accordion wizard, review step, step-by-step form, check your answers, application form.
-Try them side by side: https://mj1618.github.io/handfeel/?type=multi-step-forms
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=multi-step-forms
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ Named steps in a line on top; you fill in one step at a time and press Next.
 - Gains: The length is clear from the first screen; Related questions stand together, so it takes few pages; A problem in another step shows without going there; A step that only some people need can appear in the line
 - Costs: Answers from earlier steps are out of sight until the review; Past about 7 steps the names do not fit across the top; Needs its own form on a phone; People skim the line and may overlook that a step was added
 - Seen in: SAP Fiori and UI5 (Wizard), Adobe React Aria (Wizard), Tax and account-opening forms described by Nielsen Norman Group
-- Live demo: https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html (add `?state=first`, `?state=error-behind`, `?state=review`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html (add `?state=first`, `?state=error-behind`, `?state=review`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps-phone.jpg)
 
 **Anatomy**
 
@@ -111,7 +111,7 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 
 **The same job elsewhere**
 
-- phone: Same steps, with one row for the step name and a sheet for the list. With many choices, one question per screen is easier still. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- phone: Same steps, with one row for the step name and a sheet for the list. With many choices, one question per screen is easier still. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - tablet: Steps down the left third as a list with states, the form on the right. In portrait, the line on top as on a desktop.
 - desktop: A native set-up assistant in one window: step list at the left, Back and Continue at the bottom right, the window never changes size.
 - kiosk: One decision per screen with 60 px buttons, steps as 3 to 5 dots, and a start again that clears everything after 60 seconds without a touch.
@@ -119,8 +119,8 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 
 **Also consider**
 
-- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
-- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - form-layouts/long-form-with-contents (not in the index yet)
 
 ### 2. Review and submit step (`multi-step-forms/check-then-send`)
@@ -133,8 +133,8 @@ All answers on one page, each with a Change button, before you send.
 - Gains: Mistakes are caught while they are cheap; One answer is put right in place, without going back through the steps; Shows what a change did: the old answer, and the new question it raised; Can stand alone when the answers are already known
 - Costs: One more page before the end; Only as good as the row labels: long questions need a short form; People skim it when it is long, so what is missing must be on top; It collects nothing by itself: the answers come from another form or a record
 - Seen in: GOV.UK services (Check answers), Shop checkouts with an order review, described by Baymard Institute
-- Live demo: https://mj1618.github.io/handfeel/web/forms/multi-step-forms/check-then-send.html (add `?state=something-missing`, `?state=changed`, `?state=editing`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html (add `?state=something-missing`, `?state=changed`, `?state=editing`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send-phone.jpg)
 
 **Anatomy**
 
@@ -200,15 +200,15 @@ Label above the answer, Change at the right with a 44 px target. The open row ta
 
 **The same job elsewhere**
 
-- phone: The same page in one column. For one risky number, show how it came about and ask for a deliberate last action. See Explained Dose Calculator (`insulin-dose-calculator`): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/), [notes](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/preview.jpg)
-- kiosk: A truthful review screen where every choice, and every empty one, can be opened again before it is cast. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/preview.jpg)
+- phone: The same page in one column. For one risky number, show how it came about and ask for a deliberate last action. See Explained Dose Calculator (`insulin-dose-calculator`): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/preview.jpg)
+- kiosk: A truthful review screen where every choice, and every empty one, can be opened again before it is cast. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/preview.jpg)
 - voice: Read back only what matters (“Business plan, call on Tuesday at 10. Shall I send it?”) and take “no, change the time” as an answer.
 - watch: One line and one button: “Send application? Call Tue 10:00”. Changes happen on the phone.
 - email: A copy of the same groups and labels goes out after sending, so people can check later what they said.
 
 **Also consider**
 
-- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
+- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
 - form-layouts/with-live-summary (not in the index yet)
 - form-layouts/already-filled-in (not in the index yet)
 
@@ -222,8 +222,8 @@ Each page asks one question, and your answer decides the next one.
 - Gains: Nothing else on the screen to misread; Room to say why you ask and to accept “I am not sure”; People only meet questions that are for them, and learn early if they cannot go on; The same design works on every screen size
 - Costs: Many pages: 11 to 14 here, where the wizard has 6 or 7; No overview: it needs Your answers to look back; Slow for experts and for copying from a paper; The total is not known at the start, only a range
 - Seen in: GOV.UK services (question pages), Typeform, SurveyMonkey (One Question at a Time)
-- Live demo: https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html (add `?state=branch`, `?state=back`, `?state=stopped`, `?state=finished`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html (add `?state=branch`, `?state=back`, `?state=stopped`, `?state=finished`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time-phone.jpg)
 
 **Anatomy**
 
@@ -301,7 +301,7 @@ Continue sticks to the bottom at full width. The numbers and “or press Enter�
 
 **Also consider**
 
-- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg)
 - first-run/questions-that-change-it (not in the index yet)
 - quizzes/learn-as-you-go (not in the index yet)
 - product-listings/help-me-choose (not in the index yet)
@@ -316,8 +316,8 @@ All steps on one page; a finished one folds to a summary and the next one opens.
 - Gains: Earlier answers stay in sight, so it needs no review page; Changing one part leaves the others as they are; All the titles are there from the start, so the length is clear; One page to build, with no moving between pages
 - Costs: The page grows and shrinks, and must be kept from jumping; Long parts push the rest out of sight; Browser Back needs extra work: people expect it to open the part before; A good summary line has to be written for every part
 - Seen in: Nike, Everlane and Gap checkouts, as shown by Baymard Institute, WooCommerce MultiStep Checkout
-- Live demo: https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html (add `?state=first`, `?state=reopened`, `?state=folded`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html (add `?state=first`, `?state=reopened`, `?state=folded`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go-phone.jpg)
 
 **Anatomy**
 
@@ -386,8 +386,8 @@ The same page. The fields of the open part start at the left edge instead of und
 
 **Also consider**
 
-- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
-- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send.jpg)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg)
+- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg)
 - checkouts/accordion-checkout (not in the index yet)
 - form-layouts/one-column (not in the index yet)
 
@@ -401,8 +401,8 @@ A list of tasks with a status each; do them in any order and come back later.
 - Gains: One missing paper does not hold up the rest; Coming back after a week takes seconds: the list says where things stand; Shows what to have ready before a task is opened; Has a place for waiting on somebody else
 - Costs: Every task costs a press in and a press back; People have to decide what to do first, so it needs a suggestion; Seven states and rules for unlocking are more work to build; Looks like a lot when it is short
 - Seen in: GOV.UK services (task list)
-- Live demo: https://mj1618.github.io/handfeel/web/forms/multi-step-forms/any-order.html (add `?state=not-started`, `?state=blocked`, `?state=ready`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/any-order.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/any-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/any-order.html (add `?state=not-started`, `?state=blocked`, `?state=ready`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/any-order-phone.jpg)
 
 **Anatomy**
 
@@ -478,7 +478,7 @@ The state goes under the name in its own line, and the main button takes the ful
 **Also consider**
 
 - setup-checklists/card-with-one-open (not in the index yet)
-- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg)
 - form-layouts/long-form-with-contents (not in the index yet)
 
 ## Pitfalls
@@ -509,7 +509,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Application with approval (`sign-up/steps-with-approval`): Apply in steps, then follow a status page until someone approves you. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/steps-with-approval.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/steps-with-approval.jpg)
+- Application with approval (`sign-up/steps-with-approval`): Apply in steps, then follow a status page until someone approves you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg)
 - checkouts (not in the index yet)
 - first-run (not in the index yet)
 - imports-exports (not in the index yet)
@@ -518,7 +518,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - saving-changes (not in the index yet)
 - form-layouts (not in the index yet)
 - setup-checklists (not in the index yet)

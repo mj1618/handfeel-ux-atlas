@@ -1,6 +1,6 @@
 export const meta = {
-  name: 'handfeel-build-wave',
-  description: 'Build, test+fix and final-test batches of Handfeel components, each stage by a different agent',
+  name: 'handfeel-ui-library-build-wave',
+  description: 'Build, test+fix and final-test batches of handfeel-ui-library components, each stage by a different agent',
   whenToUse: 'args: { repo, backlog, scratch, date, batches: [{key, ids, build?: false, backlog?, note?}] }',
   phases: [{ title: 'Build' }, { title: 'Test and fix' }, { title: 'Final test' }, { title: 'Repair' }],
 }

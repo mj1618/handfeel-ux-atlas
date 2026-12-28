@@ -4,9 +4,9 @@
 Show people what is new, and take them to it.
 
 5 options: Notification bell dropdown, Notification inbox page, Grouped notifications, Actionable notifications, While you were away summary. Most useful first. Address: `notification-centres`. Usefulness: 78 of 100. Section: Messages and states. Also called: notification bell, notification dropdown, notification panel, notification inbox, activity centre, activity feed, alerts inbox, updates panel, grouped notifications, actionable notifications, what you missed, two-pane inbox, catch-up summary, mute a thread, approve from notification.
-Try them side by side: https://mj1618.github.io/handfeel/?type=notification-centres
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=notification-centres
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ A list opens under the bell, new ones first. Press one to go there.
 - Gains: One press from every page, and everybody knows the bell; Never in the way of people who do not care; Small to build, and grouping or answers in place can be added later
 - Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished, only marked as read; A question sits among news, in order of time
 - Seen in: Jira and Confluence (drawer from the bell), SuperOffice (panel from the bell)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
 
 **Anatomy**
 
@@ -111,17 +111,17 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 
 **The same job elsewhere**
 
-- phone: On the lock screen: hold the notification to read it, then reply or dismiss it without opening the app. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/preview.jpg)
+- phone: On the lock screen: hold the notification to read it, then reply or dismiss it without opening the app. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/preview.jpg)
 - watch: One notification per screen: who, what, and two answers at most. The crown scrolls to the next; dismissing it there marks it as read everywhere.
 - tv: No list. One line in a corner for a few seconds, and the rest waits on the phone.
 - email: One mail a day with the unread rows as links, sent only if the person did not open the app.
 
 **Also consider**
 
-- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
-- Grouped notifications (`notification-centres/grouped-by-thing`): All updates about one task are one row with a count. Unfold it, or mute it. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/grouped-by-thing.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/grouped-by-thing.jpg)
-- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/under-headings.jpg)
-- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
+- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
+- Grouped notifications (`notification-centres/grouped-by-thing`): All updates about one task are one row with a count. Unfold it, or mute it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/grouped-by-thing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg)
+- Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
 
 ### 2. Notification inbox page (`notification-centres/inbox-to-work-through`)
 
@@ -133,8 +133,8 @@ A list with the open item beside it. Mark each one Done or Later.
 - Gains: Every item ends somewhere, and the list can reach zero; The whole thread is beside the list, so nothing has to be opened and closed; One key per item for people who do this every morning
 - Costs: A page people must visit and learn: Done is not the same as read; Needs room, so on a phone it becomes one item at a time; Large to build: three places, return times, undo, keys, and a detail view for every kind of item
 - Seen in: Linear (Inbox), GitHub (notification inbox with Done and Saved)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html (add `?state=open-item`, `?state=later`, `?state=many`, `?state=nothing-left`, `?state=taken-down`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html (add `?state=open-item`, `?state=later`, `?state=many`, `?state=nothing-left`, `?state=taken-down`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through-phone.jpg)
 
 **Anatomy**
 
@@ -205,18 +205,18 @@ The list is one screen, the item the next, with a back arrow and “2 of 7” on
 
 **The same job elsewhere**
 
-- phone: In the list: a short swipe for Done, the other way for Later. Keep the two buttons on the item itself. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: In the list: a short swipe for Done, the other way for Later. Keep the two buttons on the item itself. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: One item per screen with Done and Later as the only two buttons.
 - terminal: The same two panes and the same letters: J, K, E, H, Z.
 - tablet: Both panes in landscape. In portrait the list slides over the item.
 
 **Also consider**
 
-- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
+- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
 - triage-queues/one-at-a-time (not in the index yet)
 - triage-queues/later-with-a-date (not in the index yet)
 - support-inboxes/queue-talk-person (not in the index yet)
-- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 
 ### 3. Grouped notifications (`notification-centres/grouped-by-thing`)
 
@@ -228,8 +228,8 @@ All updates about one task are one row with a count. Unfold it, or mute it.
 - Gains: Hundreds of updates fit on one screen: 312 become 9 lines; A quiet task with one important question is as visible as a loud one; The way out of noise is right there: mute this one, until it ends
 - Costs: The order of single events is lost: “what happened at 9?” takes several unfoldings; The folded line must choose what to say, and a bad choice hides the important part; One more press to reach a single comment
 - Seen in: Android (notification groups)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/notification-centres/grouped-by-thing.html (add `?state=open`, `?state=muted`, `?state=hundreds`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/grouped-by-thing.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/grouped-by-thing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/grouped-by-thing.html (add `?state=open`, `?state=muted`, `?state=hundreds`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing-phone.jpg)
 
 **Anatomy**
 
@@ -300,7 +300,7 @@ The same list without the icon for the kind. The important update is cut to one 
 
 **Also consider**
 
-- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
+- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
 - timelines/repeats-folded (not in the index yet)
 - support-inboxes/one-cause-many-reports (not in the index yet)
 - notification-preferences/from-the-message (not in the index yet)
@@ -315,8 +315,8 @@ Approve, decline or reply with buttons in the row.
 - Gains: Several people stop waiting within a minute; What needs you is apart from what is only news; Each row says what you answered, so nobody wonders
 - Costs: Quick answers without reading: the row has to hold the fact that decides it; Every kind of question needs its own words and rules; Somebody else may have answered first, and the row has to deal with it
 - Seen in: SuperOffice (Accept or Decline an invitation in the panel)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg)
 
 **Anatomy**
 
@@ -383,7 +383,7 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 
 **The same job elsewhere**
 
-- phone: The same two answers under the notification on the lock screen, after unlocking. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/peek-hold-notifications/preview.jpg)
+- phone: The same two answers under the notification on the lock screen, after unlocking. See Peek and Drag Lock Screen (`peek-hold-notifications`): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/preview.jpg)
 - watch: The question, Yes and No on one screen. A no sends a usual reason from a short list.
 - voice: It reads the question and the fact, takes yes or no, and says back what it will send before it sends it.
 - email: Two links that open the request with the answer chosen, and ask for one confirming press. A mail scanner must not be able to say yes.
@@ -391,7 +391,7 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 **Also consider**
 
 - approvals/yes-no-or-ask (not in the index yet)
-- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
+- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
 - triage-queues/one-at-a-time (not in the index yet)
 
 ### 5. While you were away summary (`notification-centres/since-you-were-here`)
@@ -404,8 +404,8 @@ After days away, a few sentences say what changed and what needs you.
 - Gains: Known in 20 seconds, without a list to work through; Shows outcomes: something that broke and was fixed is one sentence; Closed in one press, with nothing left unread
 - Costs: Somebody or something has to write the sentences, and they must be right; Leaves things out by design, so the way to the sources has to be short; Of no use to daily users. It does not replace the bell
 - Seen in: Slack (Recap)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/notification-centres/since-you-were-here.html (add `?state=a-day`, `?state=a-month`, `?state=sources-open`, `?state=caught-up`, `?state=nothing`, `?state=loading`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/since-you-were-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html (add `?state=a-day`, `?state=a-month`, `?state=sources-open`, `?state=caught-up`, `?state=nothing`, `?state=loading`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here-phone.jpg)
 
 **Anatomy**
 
@@ -479,9 +479,9 @@ One column in the same order: tasks with their button at the right, sentences, t
 
 **Also consider**
 
-- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
-- Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
-- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg)
+- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
+- Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
+- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg)
 - change-history (not in the index yet)
 
 ## Pitfalls
@@ -510,7 +510,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
 - projects-screen (not in the index yet)
 - help-desk-screen (not in the index yet)
 - crm-screen (not in the index yet)
@@ -522,9 +522,9 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - notification-preferences (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - banners (not in the index yet)
-- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
 - triage-queues (not in the index yet)
 - approvals (not in the index yet)
 - popovers-tooltips (not in the index yet)

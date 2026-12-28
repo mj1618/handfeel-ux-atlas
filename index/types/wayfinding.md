@@ -4,9 +4,9 @@
 Show people where they are, and let them go up a level or jump to a part of the page.
 
 6 options: Breadcrumbs, Sticky table of contents, Back link, Sticky section navigation, Breadcrumbs with dropdowns, Guide split into pages. Most useful first. Address: `wayfinding`. Usefulness: 79 of 100. Section: Navigation. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation.
-Try them side by side: https://mj1618.github.io/handfeel/?type=wayfinding
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=wayfinding
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ One line of links from the top level down to this page.
 - Gains: Shows at once what this page belongs to; Any level above is one press away; Everybody knows it; Takes one quiet line
 - Costs: Only goes up, not sideways or down; Forgets the filter or search you came from; On a phone most of the path is hidden
 - Seen in: IBM Carbon, Atlassian Design System, GOV.UK Design System, Ant Design
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumbs.html (add `?state=open-menu`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumbs.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumbs.html (add `?state=open-menu`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs-phone.jpg)
 
 **Anatomy**
 
@@ -107,16 +107,16 @@ Under 340 px of room the line becomes a link to the parent, with a chevron, 44 p
 **The same job elsewhere**
 
 - phone: Back link with the parent's name, full path in a bottom sheet.
-- phone: The system's back gesture covers going back to where you were; the trail is still needed for going up. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/preview.jpg)
+- phone: The system's back gesture covers going back to where you were; the trail is still needed for going up. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - tablet: The full line in the wide pane; the phone form in a narrow pane or split screen, because it goes by its own width.
 - tv: No trail. The Back key goes up one level, and the name of the level stands above the row.
 - voice: "Where am I?" answers with the page, its parent and the top level, not with all eight.
 
 **Also consider**
 
-- Breadcrumbs with dropdowns (`wayfinding/breadcrumb-dropdowns`): Each level has a menu, so you can switch customer and stay on the same page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumb-dropdowns.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg)
-- Back link (`wayfinding/back-link`): One link that returns to the list you came from, with its filter and scroll place. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/back-link.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/back-link.jpg)
-- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
+- Breadcrumbs with dropdowns (`wayfinding/breadcrumb-dropdowns`): Each level has a menu, so you can switch customer and stay on the same page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumb-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg)
+- Back link (`wayfinding/back-link`): One link that returns to the list you came from, with its filter and scroll place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/back-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link.jpg)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
 - trees-reordering (not in the index yet)
 
 ### 2. Sticky table of contents (`wayfinding/sticky-table-of-contents`)
@@ -129,8 +129,8 @@ The page's headings stay beside the text, and the one you are reading is marked.
 - Gains: Shows the whole page before you read a word; Any heading is one press away; Shows how far you have come; The browser's search finds everything
 - Costs: Takes a column of about 250 px; On a phone the list hides behind one line that some people miss; The marking needs care at jumps and at the end of the page
 - Seen in: U.S. Web Design System, GitHub Docs, Preline
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-table-of-contents.html (add `?state=top`, `?state=end`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html (add `?state=top`, `?state=end`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg)
 
 **Anatomy**
 
@@ -193,15 +193,15 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 
 - phone: A sticky line with the current part and its number that opens the list in a bottom sheet.
 - tablet: Column in landscape, sticky line in portrait.
-- eink: Flip by chapter with the real place pinned, because scrolling is slow there. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/preview.jpg)
+- eink: Flip by chapter with the real place pinned, because scrolling is slow there. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/preview.jpg)
 - watch: Turn the crown through the headings; press one to read that part alone.
 - voice: "What is in it?" reads the parts five at a time. "Go to Time off" starts there.
 
 **Also consider**
 
-- Guide split into pages (`wayfinding/guide-in-pages`): One part per page, with a list of parts on top and the next part named at the end. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/guide-in-pages.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/guide-in-pages.jpg)
-- Sticky section navigation (`wayfinding/sticky-section-navigation`): A row of section links stays at the top and marks the section in view. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-section-navigation.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-navigation.jpg)
-- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md)
+- Guide split into pages (`wayfinding/guide-in-pages`): One part per page, with a list of parts on top and the next part named at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/guide-in-pages.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages.jpg)
+- Sticky section navigation (`wayfinding/sticky-section-navigation`): A row of section links stays at the top and marks the section in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-section-navigation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg)
+- Accordions and show more (`accordions`): Let people skim what there is and open only what they need. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md)
 - help-centres (not in the index yet)
 
 ### 3. Back link (`wayfinding/back-link`)
@@ -214,8 +214,8 @@ One link that returns to the list you came from, with its filter and scroll plac
 - Gains: Back means back: same filter, same place, the row you left marked; Says where it goes before you press; The same on every screen size
 - Costs: Does not say where the record belongs in the product; Has nothing to remember when somebody opens a shared link; The list and its scroll place have to be stored
 - Seen in: GOV.UK Design System
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/back-link.html (add `?state=list`, `?state=from-search`, `?state=from-a-link`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/back-link.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/back-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/back-link.html (add `?state=list`, `?state=from-search`, `?state=from-a-link`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/back-link-phone.jpg)
 
 **Anatomy**
 
@@ -273,17 +273,17 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 **The same job elsewhere**
 
 - phone: The same link in the top left corner.
-- phone: The back gesture shows the list behind the record before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/preview.jpg)
+- phone: The back gesture shows the list behind the record before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - tablet: List and record side by side, so no link is needed.
 - watch: Swipe right, or press the title, which names the list.
 - tv: The Back key returns to the list with the same item selected.
 
 **Also consider**
 
-- Breadcrumbs (`wayfinding/breadcrumbs`): One line of links from the top level down to this page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumbs.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumbs.jpg)
-- Previous and next record (`pagination/previous-and-next-record`): From an open record, go straight to the next one, with "14 of 48" beside it. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/previous-and-next-record.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/previous-and-next-record.jpg)
-- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Breadcrumbs (`wayfinding/breadcrumbs`): One line of links from the top level down to this page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumbs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs.jpg)
+- Previous and next record (`pagination/previous-and-next-record`): From an open record, go straight to the next one, with "14 of 48" beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ### 4. Sticky section navigation (`wayfinding/sticky-section-navigation`)
 
@@ -295,8 +295,8 @@ A row of section links stays at the top and marks the section in view.
 - Gains: Shows what the page has, without taking a column; The main button is always in reach; Nothing is hidden: people who only scroll miss nothing
 - Costs: Room for about seven short words, no second level; 52 px less height, all the time; Looks like tabs, so some expect the content to swap
 - Seen in: Preline
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-section-navigation.html (add `?state=scrolled`, `?state=last`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-section-navigation.html (add `?state=scrolled`, `?state=last`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg)
 
 **Anatomy**
 
@@ -355,15 +355,15 @@ The same bar at the top edge. It scrolls sideways, its edges fade to show there 
 
 - phone: The same row, scrolling sideways, with the main button in a bar at the bottom.
 - tablet: Unchanged.
-- tv: A row of sections under the title; moving down leaves it, and Back returns to it. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/preview.jpg)
+- tv: A row of sections under the title; moving down leaves it, and Back returns to it. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - watch: No bar. The sections are a list, and each opens on its own.
 - kiosk: The parts down the side as large buttons, since nobody scrolls by habit at a kiosk.
 
 **Also consider**
 
-- Sticky table of contents (`wayfinding/sticky-table-of-contents`): The page's headings stay beside the text, and the one you are reading is marked. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-table-of-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
+- Sticky table of contents (`wayfinding/sticky-table-of-contents`): The page's headings stay beside the text, and the one you are reading is marked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 - product-pages (not in the index yet)
 
 ### 5. Breadcrumbs with dropdowns (`wayfinding/breadcrumb-dropdowns`)
@@ -376,8 +376,8 @@ Each level has a menu, so you can switch customer and stay on the same page.
 - Gains: Two presses to the same page of another record; Shows what else exists at each level; Search keeps hundreds of records quick; Can replace a separate customer or project switcher
 - Costs: Two small targets for each level, side by side; Many people will only ever press the names; Every level needs its list loaded
 - Seen in: Ant Design
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumb-dropdowns.html (add `?state=four-levels`, `?state=missing-page`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumb-dropdowns.html (add `?state=four-levels`, `?state=missing-page`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg)
 
 **Anatomy**
 
@@ -447,10 +447,10 @@ Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and 
 
 **Also consider**
 
-- Breadcrumbs (`wayfinding/breadcrumbs`): One line of links from the top level down to this page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/breadcrumbs.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/breadcrumbs.jpg)
+- Breadcrumbs (`wayfinding/breadcrumbs`): One line of links from the top level down to this page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumbs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumbs.jpg)
 - switchers (not in the index yet)
-- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 
 ### 6. Guide split into pages (`wayfinding/guide-in-pages`)
 
@@ -462,8 +462,8 @@ One part per page, with a list of parts on top and the next part named at the en
 - Gains: Short pages, little scrolling; Each part has its own address, for search and sharing; The next part is named where you finish reading; Works without script
 - Costs: The browser's search misses the other parts; Two presses and a page load to a part further away; Hard to skim or compare parts
 - Seen in: GOV.UK
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/wayfinding/guide-in-pages.html (add `?state=first`, `?state=last`, `?state=one-page`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/guide-in-pages.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/guide-in-pages.html (add `?state=first`, `?state=last`, `?state=one-page`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg)
 
 **Anatomy**
 
@@ -527,15 +527,15 @@ Same order. The list is one column with 44 px a row. Previous and Next stack at 
 
 - phone: The same page, Next above Previous, both full width.
 - tablet: Same page; in landscape the list may stay open at the side.
-- eink: Turn by chapter, with your place pinned. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/preview.jpg)
+- eink: Turn by chapter, with your place pinned. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/preview.jpg)
 - watch: One card for each part; swipe for the next.
 - voice: Reads one part, then asks "Next is Pay. Go on?".
 
 **Also consider**
 
-- Sticky table of contents (`wayfinding/sticky-table-of-contents`): The page's headings stay beside the text, and the one you are reading is marked. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/sticky-table-of-contents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg)
-- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
+- Sticky table of contents (`wayfinding/sticky-table-of-contents`): The page's headings stay beside the text, and the one you are reading is marked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 - help-centres (not in the index yet)
 
 ## Pitfalls
@@ -567,20 +567,20 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - help-centres (not in the index yet)
 - file-managers (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - product-pages (not in the index yet)
 - content-screen (not in the index yet)
 - property-screen (not in the index yet)
 
 ## Goes with
 
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 ## Sources
 

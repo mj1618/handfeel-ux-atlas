@@ -4,9 +4,9 @@
 Let someone enter a date, a time or a length, and see what was understood.
 
 8 options: Date input with calendar, Time picker with durations, Day, month and year fields, Quick date menu, Segmented date and time input, Inline calendar with availability, Duration field, Time with time zone. Most useful first. Address: `date-time-fields`. Usefulness: 91 of 100. Section: Inputs. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar.
-Try them side by side: https://mj1618.github.io/handfeel/?type=date-time-fields
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=date-time-fields
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -43,8 +43,8 @@ A text field you can type a date into, with a button that opens a calendar.
 - Gains: Everybody knows it; Fast for typists: fri and Enter is enough; The full date is read back before it counts
 - Costs: Reading dates in other languages is real work; Now and then it has to ask which day was meant
 - Seen in: Todoist, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html (add `?state=typed`, `?state=unclear`, `?state=too-far-ahead`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html (add `?state=typed`, `?state=unclear`, `?state=too-far-ahead`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick-phone.jpg)
 
 **Anatomy**
 
@@ -112,16 +112,16 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 
 **The same job elsewhere**
 
-- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See Quick date menu (`date-time-fields/quick-days`): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg)
+- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See Quick date menu (`date-time-fields/quick-days`): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/quick-days.jpg)
 - voice: Say the day any way you like; the answer repeats weekday and date and asks when two days fit.
 - tablet: The same field; keep the month open beside the form when there is room.
 - terminal: The same words after a flag, such as --due fri, with the full date echoed before anything runs.
 
 **Also consider**
 
-- Quick date menu (`date-time-fields/quick-days`): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg)
-- Day, month and year fields (`date-time-fields/three-parts`): Three small boxes for day, month and year, with no calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg)
-- Inline calendar with availability (`date-time-fields/days-explained`): An always open month where each day shows seats left, Full or Closed. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/days-explained.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained.jpg)
+- Quick date menu (`date-time-fields/quick-days`): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/quick-days.jpg)
+- Day, month and year fields (`date-time-fields/three-parts`): Three small boxes for day, month and year, with no calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts.jpg)
+- Inline calendar with availability (`date-time-fields/days-explained`): An always open month where each day shows seats left, Full or Closed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/days-explained.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/days-explained.jpg)
 - date-ranges/presets-then-calendar (not in the index yet)
 
 ### 2. Time picker with durations (`date-time-fields/times-that-make-sense`)
@@ -134,8 +134,8 @@ Start and end times, where each end time in the list shows how long it makes it.
 - Gains: The length is seen before the choice; Ending after midnight just works; Moving the start keeps the length
 - Costs: Two boxes and two lists where one duration might do; A long list on a small screen
 - Seen in: Smart Date for Drupal, Atlassian Design System
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html (add `?state=ends-next-day`, `?state=typed`, `?state=too-long`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/times-that-make-sense.html (add `?state=ends-next-day`, `?state=typed`, `?state=too-long`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense-phone.jpg)
 
 **Anatomy**
 
@@ -196,14 +196,14 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 **The same job elsewhere**
 
 - phone: A system time wheel for each end, with the length in large type between them.
-- watch: Start is now; the crown sets the length and the end time follows on the face. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: Start is now; the crown sets the length and the end time follows on the face. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - voice: From nine thirty for two hours. The answer says the end time, and the day if it is the next one.
 - desktop: In a calendar, drag the lower edge of the block and read the length on it. See calendars (not in the index yet)
 
 **Also consider**
 
-- Duration field (`date-time-fields/how-long`): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/how-long.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long.jpg)
-- Segmented date and time input (`date-time-fields/fixed-parts`): One box split into day, month, year, hour and minute; type or step each part. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg)
+- Duration field (`date-time-fields/how-long`): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long.jpg)
+- Segmented date and time input (`date-time-fields/fixed-parts`): One box split into day, month, year, hour and minute; type or step each part. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg)
 - slot-pickers/day-then-time (not in the index yet)
 
 ### 3. Day, month and year fields (`date-time-fields/three-parts`)
@@ -216,8 +216,8 @@ Three small boxes for day, month and year, with no calendar.
 - Gains: No format to guess: each box says what it wants; The browser can fill in a birthday; A mistake is marked in one box and explained by name
 - Costs: Three stops instead of one; Useless for "a week on Thursday"; Each part has to be checked and put together by you
 - Seen in: GOV.UK, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html (add `?state=empty`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=too-young`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/three-parts.html (add `?state=empty`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=too-young`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
 
 **Anatomy**
 
@@ -285,9 +285,9 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 
 **Also consider**
 
-- Segmented date and time input (`date-time-fields/fixed-parts`): One box split into day, month, year, hour and minute; type or step each part. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg)
-- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
+- Segmented date and time input (`date-time-fields/fixed-parts`): One box split into day, month, year, hour and minute; type or step each part. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg)
+- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 
 ### 4. Quick date menu (`date-time-fields/quick-days`)
 
@@ -299,8 +299,8 @@ A short menu of likely days, such as Tomorrow and Next Monday, before any calend
 - Gains: Two presses for most answers; Names and dates side by side, so "next Monday" is never a guess; No date is an honest choice and not an empty field
 - Costs: A day outside the list costs one step more; Somebody has to decide which days are likely; Labels like Tomorrow grow old: they must be drawn again each day
 - Seen in: Todoist
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html (add `?state=closed`, `?state=custom`, `?state=day-has-passed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/quick-days.html (add `?state=closed`, `?state=custom`, `?state=day-has-passed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/quick-days.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/quick-days-phone.jpg)
 
 **Anatomy**
 
@@ -359,14 +359,14 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 
 **The same job elsewhere**
 
-- phone: The same list as a sheet at the thumb. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- phone: The same list as a sheet at the thumb. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 - watch: Four big rows under a reminder: Later today, Tomorrow, Friday, No date.
-- desktop: In a command menu: write "due fri" on the selected task. See Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
+- desktop: In a command menu: write "due fri" on the selected task. See Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - email: Three links under a reminder that move it to tomorrow, Friday or next week.
 
 **Also consider**
 
-- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
+- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg)
 - task-lists/by-when (not in the index yet)
 
 ### 5. Segmented date and time input (`date-time-fields/fixed-parts`)
@@ -379,8 +379,8 @@ One box split into day, month, year, hour and minute; type or step each part.
 - Gains: Only the wrong part is touched; Cannot hold something that is not a date; Compact: date and time in one line, all from the keyboard
 - Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger; Slower than words for a near day
 - Seen in: Adobe React Aria, MUI X
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
 
 **Anatomy**
 
@@ -442,15 +442,15 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 **The same job elsewhere**
 
 - phone: The system date and time wheels, opened from the same line of text.
-- watch: One part at a time, turned with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: One part at a time, turned with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - console: Left and right choose the part, up and down change it.
 - kiosk: Large plus and minus buttons above and below each part.
 
 **Also consider**
 
-- Day, month and year fields (`date-time-fields/three-parts`): Three small boxes for day, month and year, with no calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg)
-- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
-- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
+- Day, month and year fields (`date-time-fields/three-parts`): Three small boxes for day, month and year, with no calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts.jpg)
+- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg)
+- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 
 ### 6. Inline calendar with availability (`date-time-fields/days-explained`)
 
@@ -462,8 +462,8 @@ An always open month where each day shows seats left, Full or Closed.
 - Gains: The choice and its limits are seen together; A blocked day says why and offers the nearest that work; Changing the number of guests redraws what is possible
 - Costs: Takes a third of the page; Needs the state of every day before it can be drawn; One word per day is all that fits on a phone
 - Seen in: Adobe React Aria, SAP UI5 Web Components
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/days-explained.html (add `?state=blocked-day`, `?state=too-few-seats`, `?state=peak`, `?state=none`, `?state=could-not-load`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/days-explained.html (add `?state=blocked-day`, `?state=too-few-seats`, `?state=peak`, `?state=none`, `?state=could-not-load`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/days-explained.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/days-explained-phone.jpg)
 
 **Anatomy**
 
@@ -526,12 +526,12 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 
 - phone: The same month with the answer stuck to the bottom, or the next possible days as a list when fewer than eight exist. See slot-pickers/first-free (not in the index yet)
 - kiosk: The next seven days as large tiles with the same words.
-- desktop: Paint the times that suit you and see where everybody overlaps. See Availability Paint Heatmap (`availability-paint-heatmap`): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/), [notes](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/preview.jpg)
+- desktop: Paint the times that suit you and see where everybody overlaps. See Availability Paint Heatmap (`availability-paint-heatmap`): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/preview.jpg)
 - voice: Offer the two nearest possible days, never a whole month.
 
 **Also consider**
 
-- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
+- Date input with calendar (`date-time-fields/type-or-pick`): A text field you can type a date into, with a button that opens a calendar. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-or-pick.jpg)
 - slot-pickers/day-then-time (not in the index yet)
 - working-hours/why-not-this-time (not in the index yet)
 
@@ -545,8 +545,8 @@ Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 - Gains: Everybody writes it their way; One form everywhere after that, so columns can be compared; Add buttons need no keyboard
 - Costs: A bare number is a guess that has to be shown; It records a claim, not a clock
 - Seen in: Jira
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/how-long.html (add `?state=empty`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html (add `?state=empty`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long-phone.jpg)
 
 **Anatomy**
 
@@ -602,16 +602,16 @@ Full width with 16 px text. The add buttons are the quicker way there.
 
 **The same job elsewhere**
 
-- watch: Turn the crown: slow by minutes, fast to whole hours. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
-- phone: For stays of months, a dial that is dragged round. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/preview.jpg)
+- watch: Turn the crown: slow by minutes, fast to whole hours. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
+- phone: For stays of months, a dial that is dragged round. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/preview.jpg)
 - voice: Log an hour and a half. The answer repeats the length.
 - desktop: A timer that runs while you work and can be corrected afterwards. See time-tracking/timer-that-forgives (not in the index yet)
 
 **Also consider**
 
-- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
+- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 - time-tracking/fill-in-the-week (not in the index yet)
-- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
+- Number stepper (`number-fields/step-or-type`): Minus and plus buttons around a number you can also type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/step-or-type.jpg)
 
 ### 8. Time with time zone (`date-time-fields/time-and-place`)
 
@@ -623,8 +623,8 @@ One row per person with their city and local time; change one and the other foll
 - Gains: Nobody works out the difference; Bad hours show before it is sent; Clock changes are said in advance
 - Costs: Two rows where one field would do; Needs real zone data and care with clock changes; Gets long with more than four places
 - Seen in: Google Calendar
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/time-and-place.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
 
 **Anatomy**
 
@@ -688,13 +688,13 @@ The same two rows with the time at the right edge. The day takes the full width,
 
 - phone: The same rows; from a chat, a time in a message opens them.
 - watch: One line on the face: their time, with the word Asleep when it is night there.
-- desktop: A week with everybody's free hours laid over each other, for more than two people. See Availability Paint Heatmap (`availability-paint-heatmap`): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/), [notes](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/availability-paint-heatmap/preview.jpg)
+- desktop: A week with everybody's free hours laid over each other, for more than two people. See Availability Paint Heatmap (`availability-paint-heatmap`): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/preview.jpg)
 - email: Both times in the text of the invitation, each with its city.
 - voice: What time is it for Ishiko at nine? Answer with time, day and whether she is up.
 
 **Also consider**
 
-- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
+- Time picker with durations (`date-time-fields/times-that-make-sense`): Start and end times, where each end time in the list shows how long it makes it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 - event-editors/find-a-time-for-all (not in the index yet)
 - slot-pickers/week-in-columns (not in the index yet)
 
@@ -741,9 +741,9 @@ Not separate options. Vary these yourself.
 
 - date-ranges (not in the index yet)
 - form-layouts (not in the index yet)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
+- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
 
 ## Sources
 

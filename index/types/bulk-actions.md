@@ -4,9 +4,9 @@
 Change many records at once, without changing the wrong ones.
 
 5 options: Bulk action bar, Bulk edit form, Bulk action with exceptions, Batch run (choose the job first), Batch similar items (grouped approval). Most useful first. Address: `bulk-actions`. Usefulness: 79 of 100. Section: Tables. Also called: batch actions, group approve, partial selection, multi-select bar, mass update, mass edit, selection toolbar, select all, bulk edit, batch processing, bulk approve.
-Try them side by side: https://mj1618.github.io/handfeel/?type=bulk-actions
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=bulk-actions
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ Tick rows, and the table head turns into a bar with the count and the actions.
 - Gains: Nothing to learn: tick, press; No room taken until something is ticked; Rows never move, so ticking fast is safe; Small changes happen at once and can be undone
 - Costs: One change per press; Room for three or four actions, the rest go into More; Ticking 40 single rows is work: it leans on good filters; Records that could not be changed are only named afterwards
 - Seen in: Shopify, HubSpot, Ramp, Zendesk
-- Live demo: https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html (add `?state=page`, `?state=all-matching`, `?state=filter-changed`, `?state=running`, `?state=partly-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html (add `?state=page`, `?state=all-matching`, `?state=filter-changed`, `?state=running`, `?state=partly-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg)
 
 **Anatomy**
 
@@ -115,17 +115,17 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 
 **The same job elsewhere**
 
-- phone: For a handful of rows a swipe on each is faster than selecting. Keep select mode for ten and more. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: For a handful of rows a swipe on each is faster than selecting. Keep select mode for ten and more. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - phone: Native lists: Select in the top bar or a long press starts select mode, a finger drawn down the circles ticks a run, actions sit in a bottom toolbar.
 - tablet: Two fingers drawn down the rows select them, and the toolbar takes the actions. The list stays beside the open record.
-- terminal: Tab marks lines in a filtered list, Enter passes all marked ones to one command. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Tab marks lines in a filtered list, Enter passes all marked ones to one command. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - voice: Name the group, not the rows: "mark all of today's Sydney orders as packed". It answers with the number and waits for yes.
 
 **Also consider**
 
-- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
-- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg)
-- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/tick-and-act.jpg)
+- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg)
+- Bulk edit form (`bulk-actions/change-many-at-once`): One form for many records. Only the fields you touch are changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg)
+- Table with row selection and bulk actions (`data-tables/tick-and-act`): Tick rows, and the header turns into a bar of actions for everything you selected. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg)
 - toolbars/changes-with-selection (not in the index yet)
 
 ### 2. Bulk edit form (`bulk-actions/change-many-at-once`)
@@ -138,8 +138,8 @@ One form for many records. Only the fields you touch are changed.
 - Gains: Several changes in one save, and one Undo; Mixed values are shown as mixed, so nobody overwrites blindly; Can calculate: 2 days later, add to the end; The exact result is visible before saving
 - Costs: A screen away from the list; Each field needs its own verbs: set, later, add, replace, remove; Long on a phone, with the preview below the form; Useless when each record needs a different value
 - Seen in: WooCommerce, HubSpot, Zendesk
-- Live demo: https://mj1618.github.io/handfeel/web/tables/bulk-actions/change-many-at-once.html (add `?state=changed`, `?state=refused`, `?state=saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/change-many-at-once.html (add `?state=changed`, `?state=refused`, `?state=saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/change-many-at-once-phone.jpg)
 
 **Anatomy**
 
@@ -212,16 +212,16 @@ One column: fields first, then "What will change". The bar at the bottom always 
 
 **The same job elsewhere**
 
-- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: The form slides in beside the list, and the list itself shows the old and new values.
-- desktop: When the new values follow a pattern rather than being equal: type two, accept the rest. See Fill by Example Column (`fill-by-example-column`): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel/components/desktop/fill-by-example-column/), [notes](https://mj1618.github.io/handfeel/components/desktop/fill-by-example-column/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/fill-by-example-column/preview.jpg)
+- desktop: When the new values follow a pattern rather than being equal: type two, accept the rest. See Fill by Example Column (`fill-by-example-column`): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/preview.jpg)
 - terminal: One command with the changes as options and a dry run that prints old and new per record before the real one.
 
 **Also consider**
 
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - editable-grids/change-now-apply-later (not in the index yet)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 3. Bulk action with exceptions (`bulk-actions/some-cannot`)
 
@@ -233,8 +233,8 @@ Before it runs, it shows which records will go, which will not, and why.
 - Gains: No surprise afterwards: the exceptions are named before; No need to untick the wrong ones by hand; Small gaps, such as a missing postcode, are filled on the spot; What is left over stays selected as a to-do list
 - Costs: One more step whenever the selection is mixed; Every action needs a list of rules with wording; Must be recalculated on every tick
 - Seen in: Workday, Zendesk
-- Live demo: https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html (add `?state=before`, `?state=none-can`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html (add `?state=before`, `?state=none-can`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot-phone.jpg)
 
 **Anatomy**
 
@@ -307,9 +307,9 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 
 **Also consider**
 
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
-- Batch run (choose the job first) (`bulk-actions/pick-the-action-first`): Choose a job and get only the records that are ready for it, already ticked. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/pick-the-action-first.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/pick-the-action-first.jpg)
-- Disabled button with reason (`buttons/says-why-not-ready`): A button that cannot run yet stays reachable, says what is missing and takes you there. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/says-why-not-ready.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/buttons/previews/says-why-not-ready.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Batch run (choose the job first) (`bulk-actions/pick-the-action-first`): Choose a job and get only the records that are ready for it, already ticked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg)
+- Disabled button with reason (`buttons/says-why-not-ready`): A button that cannot run yet stays reachable, says what is missing and takes you there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/says-why-not-ready.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready.jpg)
 - long-jobs/partly-done (not in the index yet)
 
 ### 4. Batch run (choose the job first) (`bulk-actions/pick-the-action-first`)
@@ -322,8 +322,8 @@ Choose a job and get only the records that are ready for it, already ticked.
 - Gains: Nobody hunts for the right rows, and nothing is forgotten; No wrong records: those not ready are not there; Shows what comes out: 8 invoices from 24 orders; One press when everything is right
 - Costs: Each job is its own page to build; Only for jobs known in advance; A wrong "ready" rule hides records, so the ones left out must be findable
 - Seen in: Jobber
-- Live demo: https://mj1618.github.io/handfeel/web/tables/bulk-actions/pick-the-action-first.html (add `?state=some-out`, `?state=result`, `?state=nothing-ready`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html (add `?state=some-out`, `?state=result`, `?state=nothing-ready`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg)
 
 **Anatomy**
 
@@ -396,8 +396,8 @@ The jobs stay in one row on top. Run choices stand under each other. Each group 
 
 **Also consider**
 
-- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
-- Batch similar items (grouped approval) (`bulk-actions/alike-ones-together`): Similar requests are grouped for one decision; unusual ones are listed separately. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/alike-ones-together.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/alike-ones-together.jpg)
+- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg)
+- Batch similar items (grouped approval) (`bulk-actions/alike-ones-together`): Similar requests are grouped for one decision; unusual ones are listed separately. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg)
 - order-handling/by-next-step (not in the index yet)
 - bills-expenses/pay-together (not in the index yet)
 
@@ -411,8 +411,8 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 - Gains: 31 decisions become 3; Time goes to the few that need judgement; The reason for each doubt is written on it; The person sets the limit, so the grouping is theirs
 - Costs: Easy to approve without looking; Needs rules people understand and trust; A wrong rule is wrong many times at once; Too much for ten requests a week
 - Seen in: Workday (keeps critical items out of bulk approval and marks exceptions)
-- Live demo: https://mj1618.github.io/handfeel/web/tables/bulk-actions/alike-ones-together.html (add `?state=open`, `?state=odd-ones`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/alike-ones-together.jpg), [phone](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/alike-ones-together.html (add `?state=open`, `?state=odd-ones`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/alike-ones-together-phone.jpg)
 
 **Anatomy**
 
@@ -481,14 +481,14 @@ Each group is a block with a full-width Approve button. Opened, its table become
 
 **The same job elsewhere**
 
-- phone: For the odd ones: a card or row each, swiped to approve or to ask. Groups stay as blocks with a button. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- watch: Only the group: "19 returns, $1,116.70", scroll the largest, and approve at the end of the list. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
+- phone: For the odd ones: a card or row each, swiped to approve or to ask. Groups stay as blocks with a button. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- watch: Only the group: "19 returns, $1,116.70", scroll the largest, and approve at the end of the list. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
 - email: Daily summary with groups and totals. The link opens the group; nothing is approved from the mail.
 - voice: "Nineteen returns are in order. Refund them?" Odd ones are only announced, never decided by voice.
 
 **Also consider**
 
-- Batch run (choose the job first) (`bulk-actions/pick-the-action-first`): Choose a job and get only the records that are ready for it, already ticked. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/pick-the-action-first.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/pick-the-action-first.jpg)
+- Batch run (choose the job first) (`bulk-actions/pick-the-action-first`): Choose a job and get only the records that are ready for it, already ticked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/pick-the-action-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/pick-the-action-first.jpg)
 - approvals/yes-no-or-ask (not in the index yet)
 - bank-reconciliation/only-the-doubtful (not in the index yet)
 - triage-queues/one-at-a-time (not in the index yet)
@@ -528,13 +528,13 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - table-filters (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
 - long-jobs (not in the index yet)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 ## Sources
 

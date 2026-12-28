@@ -4,9 +4,9 @@
 Turn things on or off, or pick any number from a visible list.
 
 5 options: Instant toggle switch, Checkbox group with select all, Switch that reveals its settings, Timed switch with an end date, Checkboxes with None of these. Most useful first. Address: `checkboxes-switches`. Usefulness: 92 of 100. Section: Inputs. Also called: toggle, tick box, check list, checkbox group, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, none of the above, exclusive checkbox.
-Try them side by side: https://mj1618.github.io/handfeel/?type=checkboxes-switches
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=checkboxes-switches
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ Each switch takes effect at once, says so beside itself, and slides back with a 
 - Gains: One press and it is done; Nothing to forget to save; The switch always shows what is really true
 - Costs: Every row needs its own saving and failed state; No moment to look over several changes together; A stray press takes effect too
 - Seen in: GitHub (Primer ToggleSwitch)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html (add `?state=loading`, `?state=saving`, `?state=failed`, `?state=view-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html (add `?state=loading`, `?state=saving`, `?state=failed`, `?state=view-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg)
 
 **Anatomy**
 
@@ -105,15 +105,15 @@ One column with the group text above its rows. The save message shrinks to its i
 - phone: The same rows in the system settings style, saved at once. A short vibration when the switch lands, and a second one if it slides back.
 - watch: One full-width button per setting, filled when on, four at most, with the state as a word on it.
 - tv: A list row with the word On or Off at the end. OK flips it, and focus stays on the row.
-- car: Large rows with the state as a word. Longer explanations disappear while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
-- home: Say it: porch light off. The speaker repeats what is now true, or says why it could not. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/preview.jpg)
+- car: Large rows with the state as a word. Longer explanations disappear while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
+- home: Say it: porch light off. The speaker repeats what is now true, or says why it could not. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/preview.jpg)
 
 **Also consider**
 
-- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
-- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
-- Timed switch with an end date (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
-- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
+- Timed switch with an end date (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
+- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - saving-changes/saves-itself (not in the index yet)
 - saving-changes/bar-when-changed (not in the index yet)
 
@@ -127,8 +127,8 @@ A parent tick shows none, some or all, takes everything in one press, and gives 
 - Gains: All of a group in one press; The state of every group is readable without counting; Nothing happens until the button says how many
 - Costs: Three states are harder to explain than two; Unsaved picks are lost if the page is left; It cannot say none on purpose: an empty form is refused
 - Seen in: Carbon Design System (parent checkbox)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=back`, `?state=none`, `?state=saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=back`, `?state=none`, `?state=saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
 
 **Anatomy**
 
@@ -194,16 +194,16 @@ Groups stack with full-width rows of at least 44 px. The foot sticks to the bott
 
 - phone: The same list on a full screen. Groups longer than eight fold to their parent row, which still shows the count.
 - tablet: Two columns of groups. Drag down over the boxes to tick a run of them.
-- kiosk: Large rows, no parent tick, and a clear message when a limit is reached. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/preview.jpg)
+- kiosk: Large rows, no parent tick, and a clear message when a limit is reached. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/preview.jpg)
 - terminal: A list with [x], [ ] and [-]. Space ticks, a takes all, a again brings back your picks, Enter sends.
 
 **Also consider**
 
-- Checkboxes with None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
-- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg)
-- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
+- Checkboxes with None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg)
+- Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - permissions/grid-of-rights (not in the index yet)
 
 ### 3. Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`)
@@ -216,8 +216,8 @@ Turning it on works at once with sensible answers and unfolds them to adjust. Tu
 - Gains: People who do not need it never see its questions; Works after one press, without filling anything in; Turning it off for a week loses nothing
 - Costs: The page grows and moves what is below; Settings are out of sight until it is on; Needs defaults that are right for most people
 - Seen in: GOV.UK Design System (conditionally revealed questions, with a tick)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html (add `?state=on`, `?state=off-again`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html (add `?state=on`, `?state=off-again`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg)
 
 **Anatomy**
 
@@ -283,11 +283,11 @@ The panel is as wide as the card. Short fields stay in pairs, the longest gets i
 
 **Also consider**
 
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- Timed switch with an end date (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
-- Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Timed switch with an end date (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
+- Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
 - form-layouts/quick-then-more (not in the index yet)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 
 ### 4. Timed switch with an end date (`checkboxes-switches/on-for-a-while`)
 
@@ -299,8 +299,8 @@ Switching on asks until when, so it goes back by itself and nobody has to rememb
 - Gains: Nothing is left on by mistake; Everybody can see when it ends; What it affects is shown before the choice
 - Costs: Two presses instead of one; Needs a clock on the server, not in the page; The choices have to suit the time of day
 - Seen in: Slack (pause notifications)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html (add `?state=choosing`, `?state=on-until`, `?state=ended`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html (add `?state=choosing`, `?state=on-until`, `?state=ended`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg)
 
 **Anatomy**
 
@@ -365,15 +365,15 @@ The choices come up as a sheet from the bottom edge with rows of 48 px. The cale
 
 **The same job elsewhere**
 
-- phone: While it runs, the time left stays at the top of the screen, and holding it offers the end or more time. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
-- watch: Turn the crown to set how long, in steps that grow, then press to start. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
-- home: Say the end with it: close the hall until Monday. If no end was given, it asks for one. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/preview.jpg)
+- phone: While it runs, the time left stays at the top of the screen, and holding it offers the end or more time. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
+- watch: Turn the crown to set how long, in steps that grow, then press to start. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
+- home: Say the end with it: close the hall until Monday. If no end was given, it asks for one. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/preview.jpg)
 - email: A message a day before a long one ends, with buttons to let it end or to add a week.
 
 **Also consider**
 
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
+- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
 - notification-preferences/quiet-times (not in the index yet)
 - banners/ahead-of-time (not in the index yet)
 
@@ -387,8 +387,8 @@ A last option set apart says no on purpose, so an empty answer is never mistaken
 - Gains: No and not answered are two different things; The answer can be shown to somebody else later; People with nothing to declare need one press
 - Costs: One more option to read; It must untick the others, which can surprise; Tempts people to press it without reading the list
 - Seen in: GOV.UK Design System (checkboxes with a none option)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html (add `?state=some`, `?state=none`, `?state=error`, `?state=answered`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html (add `?state=some`, `?state=none`, `?state=error`, `?state=answered`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg)
 
 **Anatomy**
 
@@ -453,17 +453,17 @@ One column, with whole rows as targets of at least 44 px. The line about the ans
 **The same job elsewhere**
 
 - phone: One question to a screen, with None of these as the last row and Continue fixed at the bottom.
-- kiosk: A blank answer is pointed out before going on, and leaving it blank takes a second, clear press. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel/components/kiosk/ballot-contest-marker/preview.jpg)
+- kiosk: A blank answer is pointed out before going on, and leaving it blank takes a second, clear press. See Ballot Contest Marker (`ballot-contest-marker`): Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/kiosk/ballot-contest-marker/preview.jpg)
 - voice: Read the list, then ask: any of these, or none? Silence counts as not answered, and the question is asked again.
 - print: A box for None of these with a line for initials, so that a blank form can be sent back.
 
 **Also consider**
 
-- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
-- Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
-- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
+- Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 
 ## Pitfalls
 
@@ -491,7 +491,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - notification-preferences (not in the index yet)
 - permissions (not in the index yet)
 - table-filters (not in the index yet)
@@ -501,11 +501,11 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - saving-changes (not in the index yet)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
-- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - form-layouts (not in the index yet)
 
 ## Sources

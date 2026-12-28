@@ -50,6 +50,7 @@
   .load { display: block; width: 60px; height: 4px; border-radius: 2px; background: var(--wash-3); overflow: hidden; }
   .load > i { display: block; height: 100%; background: var(--text-muted); }
   .load--full > i { background: var(--warn); }
+  .stage .ui-combo > .ui-help:empty { display: none; }
   .ask { margin-top: var(--sp-2); } .ask__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
   .ask .ui-btn { height: auto; min-height: var(--_h); white-space: normal; }
 </style>
@@ -222,17 +223,17 @@
     },
     view: (q, found) => (found.length ? { groups: [{ rows: found.map((p) => row(p, q)) }], say: `${found.length} found` } : { say: 'No match', groups: [{ rows: [{ note: true, html: `<span class="ui-option__text">No people or teams match “${esc(q.trim())}”</span>` }] }] }),
     failed: () => ({ groups: [{ rows: [{ note: true, html: 'Search failed' }] }] }),
-    change: () => { ask.hidden = true; },
+    change: () => { ask.hidden = true; ask.textContent = ''; },
   });
 
   /* ---------- Somebody who is away can still be the right answer, but not by accident ---------- */
   const ask = at('ask');
   function check(p) {
-    ask.hidden = !p.back; if (!p.back) return; const [best] = suggestion();
+    if (!p.back) return; ask.hidden = false; const [best] = suggestion();
     ask.innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(p.name)} is away until ${p.back}</p><div class="ask__do"><button type="button" class="ui-btn" data-best>Assign ${esc(best.name)}</button><button type="button" class="ui-btn ui-btn--ghost" data-keep>Keep ${esc(p.name)}</button></div></div>`;
     field.tell('');
     $('[data-best]', ask).onclick = () => { field.set(best); field.input.focus(); };
-    $('[data-keep]', ask).onclick = () => { ask.hidden = true; field.tell(`Away. Back ${p.back}.`); field.input.focus(); };
+    $('[data-keep]', ask).onclick = () => { ask.hidden = true; ask.textContent = ''; field.tell(`Away. Back ${p.back}.`); field.input.focus(); };
   }
 
   /* ---------- The day goes on while the list is open: the row changes where it is, nobody moves ---------- */

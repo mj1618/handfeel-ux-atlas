@@ -1,4 +1,4 @@
-# Handfeel component spec (the contract for `components/`)
+# handfeel-ui-library component spec (the contract for `components/`)
 
 The main product is the web index in `web/`: see [webkit-spec.md](webkit-spec.md). This file covers `components/`, the specialist and
 experimental pieces for all devices, which come after it on the site and in every list.

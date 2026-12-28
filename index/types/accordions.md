@@ -4,9 +4,9 @@
 Let people skim what there is and open only what they need.
 
 4 options: Accordion, Show details link, Show more text, Accordion with value summary. Most useful first. Address: `accordions`. Usefulness: 78 of 100. Section: Records and details. Also called: accordion, disclosure, collapse, collapsible, expander, expansion panel, FAQ, expandable section, show more, read more, see more, details summary, show details, toggle section.
-Try them side by side: https://mj1618.github.io/handfeel/?type=accordions
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=accordions
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ A stack of headings. Press one to open its text below it; several can be open.
 - Gains: All topics in sight on one screen; Several answers open at once, so they can be compared; Works the same at every width
 - Costs: One press for every answer; Hidden text gets read less; The page below moves with every press
 - Seen in: GOV.UK Design System, Material UI, HyperUI
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html (add `?state=closed`, `?state=all-open`, `?state=linked`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html (add `?state=closed`, `?state=all-open`, `?state=linked`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open-phone.jpg)
 
 **Anatomy**
 
@@ -112,18 +112,18 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 **The same job elsewhere**
 
 - phone: The same stack, full width, with rows of 52 px.
-- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
-- desktop: For more than about ten topics, a list of contents beside open text works better. See Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- tablet: The same. In a two-pane layout the headings become the list and the answer fills the second pane. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
+- desktop: For more than about ten topics, a list of contents beside open text works better. See Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
 - voice: People ask the question itself. Read the first sentence of the answer, then offer the rest.
 
 **Also consider**
 
-- Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link.jpg)
-- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link.jpg)
+- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
+- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 - faq-pages/open-question-list (not in the index yet)
 
 ### 2. Show details link (`accordions/details-link`)
@@ -136,8 +136,8 @@ One small link in the page; press it and a short explanation opens right below.
 - Gains: Help stands exactly where the question comes up; Costs one line and does not leave the page; Works without any script
 - Costs: Easy to overlook, so never put anything needed in it; Some people take it for a link to another page
 - Seen in: GOV.UK Design System, NSW Design System
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/accordions/details-link.html (add `?state=closed`, `?state=open`, `?state=filled-in`, `?state=error-inside`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html (add `?state=closed`, `?state=open`, `?state=filled-in`, `?state=error-inside`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link-phone.jpg)
 
 **Anatomy**
 
@@ -195,7 +195,7 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 **The same job elsewhere**
 
-- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md)
+- phone: The same link. For more than a screenful, open a sheet from the bottom instead. See Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 - desktop: For a definition of one line, a popover beside an information icon keeps the page still. See popovers-tooltips (not in the index yet)
 - watch: Leave it out, or put it on the next screen down.
 - kiosk: Show the help beside the field at once. People there do not explore.
@@ -203,8 +203,8 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 **Also consider**
 
-- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg)
-- Show more text (`accordions/show-the-rest`): The first lines are there to read; Show more opens the rest below them. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/show-the-rest.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/show-the-rest.jpg)
+- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
+- Show more text (`accordions/show-the-rest`): The first lines are there to read; Show more opens the rest below them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg)
 - popovers-tooltips (not in the index yet)
 - form-layouts/quick-then-more (not in the index yet)
 
@@ -218,8 +218,8 @@ The first lines are there to read; Show more opens the rest below them.
 - Gains: People judge by the real beginning, not by a heading; One long text does not push the others off the screen; Short texts look normal, without a button
 - Costs: The cut falls anywhere, also in the middle of a sentence; The number of lines has to be measured again at each width
 - Seen in: ServiceTitan Anvil, Dynatrace Strato
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/accordions/show-the-rest.html (add `?state=open`, `?state=nothing-more`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/show-the-rest.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/show-the-rest-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html (add `?state=open`, `?state=nothing-more`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest-phone.jpg)
 
 **Anatomy**
 
@@ -279,17 +279,17 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 **The same job elsewhere**
 
 - phone: The same, with the words Show more under the text.
-- tablet: The same. A longer text can open in a pane beside the list. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
+- tablet: The same. A longer text can open in a pane beside the list. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - watch: No button: the text goes on and turning the crown reads further.
 - tv: Two lines, and pressing opens the whole text over the picture.
 - voice: Read the first two sentences, then ask “Shall I go on?”.
 
 **Also consider**
 
-- Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/details-link.jpg)
-- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg)
+- Show details link (`accordions/details-link`): One small link in the page; press it and a short explanation opens right below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/details-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/details-link.jpg)
+- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
 - description-lists/few-then-all (not in the index yet)
-- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md)
+- Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 
 ### 4. Accordion with value summary (`accordions/heading-with-an-answer`)
 
@@ -301,8 +301,8 @@ Each closed row shows its current value; open it to change that value.
 - Gains: Everything can be checked without opening anything; Only the part being changed shows fields; Each part is saved alone, so one mistake does not block the rest
 - Costs: Changing five things means five times open and save; Needs rules for work that was started and not saved
 - Seen in: Material Design, Android Settings
-- Live demo: https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg), [phone](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html (add `?state=closed`, `?state=changed`, `?state=not-saved`, `?state=not-set`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg)
 
 **Anatomy**
 
@@ -372,20 +372,20 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 
 **The same job elsewhere**
 
-- phone: The same rows, or rows that open a page of their own when a part has many fields. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
-- watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- phone: The same rows, or rows that open a page of their own when a part has many fields. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- tablet: Rows at the left with their values, and the fields of the chosen one at the right. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
+- watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - tv: A row shows its value, and left and right change it on the spot.
 - car: Values can be read while driving, changing them waits until the car stands.
 - voice: “Delivery is Thursday morning. Do you want to change anything?”.
 
 **Also consider**
 
-- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/questions-that-open.jpg)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - description-lists/edit-the-group (not in the index yet)
-- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
-- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
+- Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 
 ## Pitfalls
 
@@ -418,18 +418,18 @@ Not separate options. Vary these yourself.
 - help-centres (not in the index yet)
 - product-pages (not in the index yet)
 - checkouts (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - customer-account-pages (not in the index yet)
-- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md)
+- Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
 
 ## Goes with
 
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 - description-lists (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - form-layouts (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 
 ## Sources
 

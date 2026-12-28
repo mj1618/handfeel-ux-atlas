@@ -96,7 +96,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
 
   function prompt(c) {
     const r = c.review;
-    return [`Build a "${c.name}" for me, based on the Handfeel component library.`, '',
+    return [`Build a "${c.name}" for me, based on handfeel-ui-library.`, '',
       c.summary, '',
       `Metadata: ${RAW}/${c.path}/component.json`, `Working demo: ${RAW}/${c.path}/index.html`, c.reviewFile && `User test: ${RAW}/${c.reviewFile}`,
       `(In a checkout of ${REPO} these are under ${c.path}/)`, '',
@@ -211,7 +211,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     const target = refocus && dialog.querySelector(`[data-nav=${refocus}]:not(:disabled)`);
     (target || dialog.querySelector('#d-name')).focus({ preventScroll: true });
     dialog.querySelector('.d-scroll').scrollTop = 0; // showModal() may have scrolled to whatever it focused first
-    document.title = `${c.name} | Handfeel`;
+    document.title = `${c.name} | handfeel-ui-library`;
 
     if (c.web) { loadNotes(c.web.id).then((full) => { if (mine === token) fillNotes(c, full); }); return; }
     webLinks(c.id).then((links) => {

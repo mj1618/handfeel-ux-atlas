@@ -44,6 +44,7 @@
     .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
   }
   .stage { min-height: 460px; }
+  .stage .ui-combo > .ui-help:empty { display: none; }
   .pick .ui-option[data-i] > .ui-icon:first-child { flex: none; }
   .ui-help button { margin: -4px 0; padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; }
   /* The few things a new customer needs, right under the box */
@@ -268,7 +269,7 @@
   const row = (r, q, on) => customerRow(r, q, on, (x) => { hidePanel(); field.set(x); });
   const addRow = (q, same) => (state === 'cannot-add'
     ? { note: true, html: `${ui.icon('lock')}<span class="ui-two"><span>Only managers can add customers</span><small>Ask Priya Patel</small></span>` }
-    : { run: () => startAdding(q), html: `${ui.icon('plus')}<span class="ui-option__text">${same ? 'Add another' : 'Add'} <b>${esc(isMail(q) || !/\p{L}/u.test(q) ? q.trim() : tidy(q))}</b>${same ? '' : ' as a new customer'}</span>` });
+    : { run: () => startAdding(q), html: `${ui.icon('plus')}<span class="ui-option__text">${!/\p{L}/u.test(q) ? 'Add a new customer' : `${same ? 'Add another' : 'Add'} <b>${esc(isMail(q) ? q.trim() : tidy(q))}</b>${same ? '' : ' as a new customer'}`}</span>` });
 
   const field = combo(at('field'), {
     id: 'customer', name: 'customer', many: 'Customers', placeholder: 'Find or add a customer', hint: '',
@@ -281,8 +282,8 @@
       groups: [...(now ? [{ label: 'Chosen', rows: [row(now, '', true)] }] : []), { label: 'Recent', rows: recent.filter((r) => r !== now).map((r) => row(r)) }] }),
     view(q, { rows, total, near }) {
       const same = CUSTOMERS.some((r) => fold(r.name) === fold(q.trim()));
-      // "Daniel Carter" also finds Danielle Carter. Only a match on whole words is safe to take with a quick Enter; the last word may be unfinished.
-      const top = rows.find((r) => !r.stop), have = top ? split(`${top.name} ${top.company} ${top.city}`) : [], sure = top && (/\d|@/.test(q) || split(q).slice(0, -1).every((w) => have.includes(w)));
+      // "Daniel Carter" also finds Danielle Carter. A name that is a slip away from the one typed is never taken with a quick Enter.
+      const top = rows.find((r) => !r.stop), have = top ? split(`${top.name} ${top.company} ${top.city}`) : [], sure = top && (/\d|@/.test(q) || split(q).every((w) => have.includes(w)) || !almost(q).includes(top));
       return { first: !!sure || (!rows.length && !near.length), say: rows.length ? `${people(total)}, or add a new one` : near.length ? `No exact match. ${near.length} similar ${near.length === 1 ? 'name' : 'names'}.` : 'No match. Press Enter to add a new customer.',
         groups: [...(rows.length ? [{ label: total > rows.length ? `First ${rows.length} of ${count(total)}` : '', rows: rows.map((r) => row(r, q, r === field.value)) }] : []),
           ...(near.length ? [{ label: rows.length ? 'Similar names' : 'Did you mean?', rows: near.map((r) => row(r)) }] : []),

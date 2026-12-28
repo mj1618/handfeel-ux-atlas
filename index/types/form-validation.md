@@ -4,9 +4,9 @@
 Show people what is wrong in a form and how to fix it.
 
 6 options: Inline validation on blur, Error summary with links, Requirements checklist, Non-blocking warning, Cross-field validation, Partial submit with held rows. Most useful first. Address: `form-validation`. Usefulness: 90 of 100. Section: Forms. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors.
-Try them side by side: https://mj1618.github.io/handfeel/?type=form-validation
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=form-validation
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ The message appears under a field when you leave it, and goes once it is right.
 - Gains: Fixed while the answer is still in mind; The message is where the eyes are; Can suggest the likely answer in one press
 - Costs: Interrupts people who fill in first and check later; The form grows a little when a message appears; Useless for a problem that is off the screen
 - Seen in: Cloudscape forms (AWS): on leaving, then on each key while wrong, Shop checkouts reviewed by Baymard
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html (add `?state=clean`, `?state=fixed`, `?state=several-wrong`, `?state=server-refused`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html (add `?state=clean`, `?state=fixed`, `?state=several-wrong`, `?state=server-refused`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field-phone.jpg)
 
 **Anatomy**
 
@@ -114,15 +114,15 @@ One column, message under its field. Short fields such as postcode may stay two 
 **The same job elsewhere**
 
 - phone: The same, but check on Next on the keyboard too, and keep the message above the keyboard.
-- phone: Card details check each part as it is completed and move on by themselves. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/preview.jpg)
+- phone: Card details check each part as it is completed and move on by themselves. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/preview.jpg)
 - voice: Read the value back at once and offer the likely one: I heard 300 days. Did you mean 30?.
 
 **Also consider**
 
-- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
-- Requirements checklist (`form-validation/rules-that-tick-off`): The rules stand under the field and tick themselves off as you type. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-that-tick-off.jpg)
-- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type.jpg)
-- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/warn-but-allow.jpg)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg)
+- Requirements checklist (`form-validation/rules-that-tick-off`): The rules stand under the field and tick themselves off as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg)
+- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg)
+- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg)
 
 ### 2. Error summary with links (`form-validation/list-that-jumps`)
 
@@ -134,8 +134,8 @@ After Save, a list at the top names every problem and links to its field.
 - Gains: Shows the whole size of the job at once; Finds problems in closed parts and far down the page; No interruptions while filling in
 - Costs: Mistakes are found late; Every problem is written in two places that must match; The list is out of sight after the first jump, so it needs the bar
 - Seen in: GOV.UK services: error summary, Adobe React Spectrum: an inline alert that takes focus
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html (add `?state=not-sent-yet`, `?state=one-left`, `?state=fixed`, `?state=server-refused`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html (add `?state=not-sent-yet`, `?state=one-left`, `?state=fixed`, `?state=server-refused`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps-phone.jpg)
 
 **Anatomy**
 
@@ -211,9 +211,9 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 
 **Also consider**
 
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
-- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/check-then-send.jpg)
-- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
+- Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg)
+- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
 
 ### 3. Requirements checklist (`form-validation/rules-that-tick-off`)
 
@@ -225,8 +225,8 @@ The rules stand under the field and tick themselves off as you type.
 - Gains: No failed first try; Shows how far off, so the next try is the last; Good news comes at once
 - Costs: Takes room under the field; Moving ticks can distract; Needs care with screen readers: live lists are easily too chatty
 - Seen in: Password rules shown up front, as recommended by Nielsen Norman Group, U.S. Web Design System had it as a component and is withdrawing it after accessibility tests
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html (add `?state=untouched`, `?state=not-met`, `?state=all-met`, `?state=sent-empty`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-that-tick-off.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html (add `?state=untouched`, `?state=not-met`, `?state=all-met`, `?state=sent-empty`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg)
 
 **Anatomy**
 
@@ -295,9 +295,9 @@ The same order. The rules sit right under the field, so both are in view above t
 
 **Also consider**
 
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
-- Cross-field validation (`form-validation/rules-between-fields`): When two fields clash, one message joins them and offers a fix on either side. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-between-fields.jpg)
-- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
+- Cross-field validation (`form-validation/rules-between-fields`): When two fields clash, one message joins them and offers a fix on either side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
 
 ### 4. Non-blocking warning (`form-validation/warn-but-allow`)
 
@@ -309,8 +309,8 @@ An unusual value gets a warning with two buttons: change it or keep it.
 - Gains: Catches a slipped zero without blocking the rare true case; The yes is written down with a name; No dialog in the way
 - Costs: You need to know what is usual; One more press for people who meant it; Loses its force when it comes too often
 - Seen in: IBM Carbon: a warning state beside the error state, Cloudscape (AWS): warning text on a form field
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html (add `?state=kept`, `?state=two-warnings`, `?state=error`, `?state=clean`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/warn-but-allow.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/warn-but-allow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html (add `?state=kept`, `?state=two-warnings`, `?state=error`, `?state=clean`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg)
 
 **Anatomy**
 
@@ -374,16 +374,16 @@ The last bills come above the form. The box is as wide as the field and its two 
 
 **The same job elsewhere**
 
-- phone: A dose that differs from the suggested one can be given, after seeing why and confirming it. See Explained Dose Calculator (`insulin-dose-calculator`): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/), [notes](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/insulin-dose-calculator/preview.jpg)
+- phone: A dose that differs from the suggested one can be given, after seeing why and confirming it. See Explained Dose Calculator (`insulin-dose-calculator`): Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/insulin-dose-calculator/preview.jpg)
 - kiosk: One full-screen question with the figure in large type and two equal buttons: 1 ticket, 10 tickets.
 - voice: Say the figure back with the comparison and wait for yes: That is ten times your usual. Shall I?.
 
 **Also consider**
 
-- Partial submit with held rows (`form-validation/hold-only-the-doubtful`): Good rows are sent; the few that look wrong wait in a list for your answer. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/hold-only-the-doubtful.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/hold-only-the-doubtful.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
-- Cross-field validation (`form-validation/rules-between-fields`): When two fields clash, one message joins them and offers a fix on either side. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-between-fields.jpg)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Partial submit with held rows (`form-validation/hold-only-the-doubtful`): Good rows are sent; the few that look wrong wait in a list for your answer. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/hold-only-the-doubtful.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
+- Cross-field validation (`form-validation/rules-between-fields`): When two fields clash, one message joins them and offers a fix on either side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 5. Cross-field validation (`form-validation/rules-between-fields`)
 
@@ -395,8 +395,8 @@ When two fields clash, one message joins them and offers a fix on either side.
 - Gains: Shows which two answers clash; Blames neither of them; One press settles it, and it can be undone
 - Costs: The two fields must stand next to each other; Every rule needs two worked-out repairs; Takes room even when all is well
 - Seen in: Material Design names incompatible values as its own kind of error
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html (add `?state=agreeing`, `?state=resolved`, `?state=three-conflicts`, `?state=not-a-number`, `?state=sent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-between-fields.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-between-fields-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html (add `?state=agreeing`, `?state=resolved`, `?state=three-conflicts`, `?state=not-a-number`, `?state=sent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg)
 
 **Anatomy**
 
@@ -461,14 +461,14 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 
 **The same job elsewhere**
 
-- phone: One control for start and length makes the clash impossible: turn a ring and both dates follow. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/month-duration-dial/preview.jpg)
+- phone: One control for start and length makes the clash impossible: turn a ring and both dates follow. See Month Duration Dial (`month-duration-dial`): Drag a chunky knob round a ring to choose a stay of 1 to 12 months while the dates and price follow. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/month-duration-dial/preview.jpg)
 - voice: Say both and ask which to change: The end is before the start. Shall I swap them?.
 - panel: Interlocked controls: the second stops at the limit set by the first, and a lamp shows why.
 
 **Also consider**
 
-- Requirements checklist (`form-validation/rules-that-tick-off`): The rules stand under the field and tick themselves off as you type. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/rules-that-tick-off.jpg)
-- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/warn-but-allow.jpg)
+- Requirements checklist (`form-validation/rules-that-tick-off`): The rules stand under the field and tick themselves off as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg)
+- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg)
 - date-ranges (not in the index yet)
 
 ### 6. Partial submit with held rows (`form-validation/hold-only-the-doubtful`)
@@ -481,8 +481,8 @@ Good rows are sent; the few that look wrong wait in a list for your answer.
 - Gains: Three problems do not stop 197 good ones; Questions come with the facts to answer them; Can be answered while the rest still goes
 - Costs: The batch is half done for a while, and everybody must be able to see that; Every item needs its own state and history; Held ones can be forgotten
 - Seen in: Adyen: payments that match a rule wait for a person to accept or reject them
-- Live demo: https://mj1618.github.io/handfeel/web/forms/form-validation/hold-only-the-doubtful.html (add `?state=ready`, `?state=running`, `?state=stopped`, `?state=all-dealt-with`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [phone](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/hold-only-the-doubtful.html (add `?state=ready`, `?state=running`, `?state=stopped`, `?state=all-dealt-with`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg)
 
 **Anatomy**
 
@@ -550,11 +550,11 @@ One column. Each held row has customer and amount on one line, then the question
 
 - phone: One message for the lot, 197 sent, 3 need you, which opens the questions as cards one after the other.
 - watch: A single held item with the question and two answers. Anything that needs typing waits for the desk.
-- desktop: For machine answers: check a few and see how many of the rest could be wrong. See Spot-Check Until Sure (`spot-check-until-sure`): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/), [notes](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/preview.jpg)
+- desktop: For machine answers: check a few and see how many of the rest could be wrong. See Spot-Check Until Sure (`spot-check-until-sure`): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/preview.jpg)
 
 **Also consider**
 
-- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/warn-but-allow.jpg)
+- Non-blocking warning (`form-validation/warn-but-allow`): An unusual value gets a warning with two buttons: change it or keep it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg)
 - long-jobs/partly-done (not in the index yet)
 - triage-queues (not in the index yet)
 - imports-exports (not in the index yet)
@@ -586,22 +586,22 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
-- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)
 - bills-expenses (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - pay-runs (not in the index yet)
 
 ## Goes with
 
-- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md)
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
+- Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
 - date-ranges (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
+- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - saving-changes (not in the index yet)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 
 ## Sources

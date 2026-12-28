@@ -1,4 +1,4 @@
-export const SITE = 'https://mj1618.github.io/handfeel';
+export const SITE = 'https://mj1618.github.io/handfeel-ui-library';
 
 /** What gets pasted to an agent. The page it points to has every option, when to use each, and exact behaviour. */
 export function agentPrompt(t, v) {

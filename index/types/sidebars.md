@@ -4,9 +4,9 @@
 Let people move between the pages of a product and see where they are.
 
 7 options: Grouped sidebar, Collapsible icon sidebar, Expandable tree sidebar, Icon rail with second panel, Customizable sidebar, Drill-down sidebar, Contextual sidebar items. Most useful first. Address: `sidebars`. Usefulness: 96 of 100. Section: Navigation. Also called: side nav, side navigation, left nav, navigation drawer, app menu, icon rail, vertical navigation, collapsible sidebar, mini sidebar, nested navigation, workspace sidebar.
-Try them side by side: https://mj1618.github.io/handfeel/?type=sidebars
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=sidebars
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Every page in a few named groups, always open.
 - Gains: Nothing to learn, open or remember; Every place is one press away; Places keep their position, so people find them without reading
 - Costs: 248 pixels are always gone; Every new feature makes it longer for everybody; Past about 18 places the last group falls below the edge of a normal window
 - Seen in: IBM Carbon left panel, Notion
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html (add `?state=long-names`, `?state=short-window`, `?state=limited`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html (add `?state=long-names`, `?state=short-window`, `?state=limited`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list-phone.jpg)
 
 **Anatomy**
 
@@ -107,16 +107,16 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 **The same job elsewhere**
 
 - phone: Up to five places become a bar at the bottom; more go into a drawer behind a menu button. See phone-navigation/menu-drawer (not in the index yet)
-- tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
-- tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/preview.jpg)
-- voice: No list at all: people say the name of the page. See AI command bar (`launchers/ask-bar`): Type what you want in plain words, check the proposed changes, confirm. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/ask-bar.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/ask-bar.jpg)
+- tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
+- tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
+- voice: No list at all: people say the name of the page. See AI command bar (`launchers/ask-bar`): Type what you want in plain words, check the proposed changes, confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg)
 
 **Also consider**
 
-- Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folds-to-icons.jpg)
-- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg)
-- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/links-and-account.jpg)
-- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg)
+- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg)
+- Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
 
 ### 2. Collapsible icon sidebar (`sidebars/folds-to-icons`)
 
@@ -128,8 +128,8 @@ One click shrinks the menu to icons. Hover an icon to see its name.
 - Gains: Each person picks words or width, and it stays that way; Narrow laptops get a usable table without losing the menu; Places keep their order, so the hand finds them in both forms
 - Costs: Icons alone are guesses until they are learned; Groups cost a second step when folded; Every top-level group needs an icon that is clearly different from the others
 - Seen in: Slack (icons only, or icons and text), Jira, Notion (hides completely), ICDS side navigation
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/folds-to-icons.html (add `?state=icons`, `?state=hover-label`, `?state=flyout`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folds-to-icons.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folds-to-icons-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html (add `?state=icons`, `?state=hover-label`, `?state=flyout`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons-phone.jpg)
 
 **Anatomy**
 
@@ -194,15 +194,15 @@ Never folded: there is nowhere to rest a pointer. Below 768 px it is a drawer wi
 **The same job elsewhere**
 
 - phone: No icon form on a phone. Use a bar with four or five icons and their names below, or a drawer. See phone-navigation/bar-with-more (not in the index yet)
-- spatial: The strip widens to words when you look at it, so nobody has to press to read. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/preview.jpg)
-- tv: The column shows icons, and words as soon as focus enters it. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/preview.jpg)
+- spatial: The strip widens to words when you look at it, so nobody has to press to read. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
+- tv: The column shows icons, and words as soon as focus enters it. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - tablet: Upright: icons with small words below them, 76 px wide, because there is no hover. Lying down: words.
 
 **Also consider**
 
-- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/grouped-list.jpg)
-- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
-- Full-screen editor layout (`app-shells/full-screen-tool`): The document fills the screen, with tools around it that you can hide. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/full-screen-tool.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/full-screen-tool.jpg)
+- Grouped sidebar (`sidebars/grouped-list`): Every page in a few named groups, always open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/grouped-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/grouped-list.jpg)
+- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
+- Full-screen editor layout (`app-shells/full-screen-tool`): The document fills the screen, with tools around it that you can hide. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/full-screen-tool.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/full-screen-tool.jpg)
 
 ### 3. Expandable tree sidebar (`sidebars/folding-tree`)
 
@@ -214,8 +214,8 @@ Sections open in place to show the pages inside them, up to three levels deep.
 - Gains: Holds hundreds of places and still starts short; Shows where a thing belongs, not only that it exists; Several branches can be open at once, to work in two categories
 - Costs: What is folded is forgotten, unless the branch says that something waits; Long branches push everything below them away; Deep names run out of width after the third level
 - Seen in: Notion, IBM Carbon (two levels at most)
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html (add `?state=folded`, `?state=deep`, `?state=unread-inside`, `?state=load-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html (add `?state=folded`, `?state=deep`, `?state=unread-inside`, `?state=load-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree-phone.jpg)
 
 **Anatomy**
 
@@ -277,13 +277,13 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 **The same job elsewhere**
 
 - phone: One level per screen: a list, then the list inside it. See phone-navigation/one-list-then-in (not in the index yet)
-- terminal: The same folding tree drawn in characters, with the arrow keys doing all the work. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/process-tree-signal-menu/preview.jpg)
-- tablet: Two levels can stand side by side as columns instead of folding. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/three-panes.jpg)
+- terminal: The same folding tree drawn in characters, with the arrow keys doing all the work. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/preview.jpg)
+- tablet: Two levels can stand side by side as columns instead of folding. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg)
 
 **Also consider**
 
-- Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in.jpg)
-- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
+- Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg)
+- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - trees-reordering/folders-that-open (not in the index yet)
 
 ### 4. Icon rail with second panel (`sidebars/rail-and-panel`)
@@ -296,8 +296,8 @@ A narrow strip picks the area, and a second column lists its pages.
 - Gains: Room for 40 to 70 places while never showing more than ten; Every area is always one press away and brings you back to where you were; Turns into a bar below on a phone without changing the idea
 - Costs: 300 pixels with the panel open; A place in another area takes two presses, and people must know its area; Two marks for where you are: the area and the place
 - Seen in: Slack, Visual Studio Code
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html (add `?state=area-b`, `?state=panel-closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html (add `?state=area-b`, `?state=panel-closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg)
 
 **Anatomy**
 
@@ -358,16 +358,16 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 **The same job elsewhere**
 
 - phone: The rail turns into the bar below, and the panel into the first screen of each tab. See phone-navigation/bottom-bar (not in the index yet)
-- tablet: Upright: the rail stays, the panel floats in after a press. Lying down: both. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
-- spatial: A strip outside the window switches between whole windows. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/gaze-expand-tab-rail/preview.jpg)
+- tablet: Upright: the rail stays, the panel floats in after a press. Lying down: both. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
+- spatial: A strip outside the window switches between whole windows. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
 - desktop: In a desktop application the areas can also be numbered shortcuts: Command 1 to Command 7.
 
 **Also consider**
 
-- Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folds-to-icons.jpg)
-- Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in.jpg)
-- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
-- Two-row navbar (`navbars/two-rows`): Areas of the product in the top row, pages of the chosen area below it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/two-rows.jpg)
+- Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg)
+- Drill-down sidebar (`sidebars/drill-in`): Opening a section replaces the whole menu with its pages, with a Back link on top. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- Two-row navbar (`navbars/two-rows`): Areas of the product in the top row, pages of the chosen area below it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg)
 
 ### 5. Customizable sidebar (`sidebars/your-own-order`)
 
@@ -379,8 +379,8 @@ Pin, reorder and hide items. Hidden ones move under More.
 - Gains: The menu gets shorter for each person without taking anything away; Single things can be on top: one category, one customer; You no longer have to agree on one order for all roles
 - Costs: Most people never change it, so the standard menu must be good anyway; No two screens look the same when you help somebody or write instructions; Drag, arrows, hiding, undo and reset are real work to build
 - Seen in: Slack, Jira, Linear, Notion
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/your-own-order.html (add `?state=editing`, `?state=hidden-items`, `?state=new-place`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/your-own-order.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/your-own-order-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html (add `?state=editing`, `?state=hidden-items`, `?state=new-place`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order-phone.jpg)
 
 **Anatomy**
 
@@ -445,14 +445,14 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 **The same job elsewhere**
 
 - phone: Up to four places in the bar below can be chosen by the person; everything else is under More. See phone-navigation/bar-with-more (not in the index yet)
-- desktop: What somebody opens most comes first in the launcher by itself, without any arranging. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
+- desktop: What somebody opens most comes first in the launcher by itself, without any arranging. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 - watch: The order is set on the phone; the watch shows the first five.
 
 **Also consider**
 
-- Contextual sidebar items (`sidebars/there-when-needed`): An item appears in the menu only while something is waiting in it. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/there-when-needed.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/there-when-needed.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Set for all, changed here (`settings-pages/set-for-everyone-or-here`): Each value says whether it comes from the whole company or was changed here, and can be handed back to the shared one. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
+- Contextual sidebar items (`sidebars/there-when-needed`): An item appears in the menu only while something is waiting in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Set for all, changed here (`settings-pages/set-for-everyone-or-here`): Each value says whether it comes from the whole company or was changed here, and can be handed back to the shared one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
 - trees-reordering/drag-or-move (not in the index yet)
 
 ### 6. Drill-down sidebar (`sidebars/drill-in`)
@@ -465,8 +465,8 @@ Opening a section replaces the whole menu with its pages, with a Back link on to
 - Gains: Each menu is short and only about one thing; Settings can grow to thirty pages without anybody else noticing; The same on a phone as on a wide screen
 - Costs: The other sections are out of sight while you are inside; People can lose the way back, unless it is named; Comparing two sections means going in and out
 - Seen in: ICDS side navigation (drill-down item)
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/drill-in.html (add `?state=inside`, `?state=deeper`, `?state=search`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/drill-in-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html (add `?state=inside`, `?state=deeper`, `?state=search`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg)
 
 **Anatomy**
 
@@ -528,15 +528,15 @@ The best of the options for a phone: the same thing in a drawer. Going in and ba
 **The same job elsewhere**
 
 - phone: The lists are screens of their own: a list, then the list inside it, then the page. See phone-navigation/one-list-then-in (not in the index yet)
-- phone: A swipe from the edge shows the level above before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/predictive-back-peek/preview.jpg)
+- phone: A swipe from the edge shows the level above before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - watch: The only form that fits: one short list per screen, a swipe to go back.
 - tv: Right goes in, left goes back; the level above stays visible as a narrow strip.
 
 **Also consider**
 
-- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/folding-tree.jpg)
-- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/rail-and-panel.jpg)
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg)
+- Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
 
 ### 7. Contextual sidebar items (`sidebars/there-when-needed`)
 
@@ -548,8 +548,8 @@ An item appears in the menu only while something is waiting in it.
 - Gains: An ordinary day has a very short menu; A new row says more than a number that changed from 0 to 2; What you snooze has a visible home, and leaves by itself
 - Costs: People ask where the place went when it is empty, so everything must be findable by name; The menu is different from day to day; A row that slides in is easy to miss when you look at the page: it is not an alarm
 - Seen in: Gmail (labels that come out from More when something is unread)
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/there-when-needed.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html (add `?state=appeared`, `?state=finished`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg)
 
 **Anatomy**
 
@@ -609,14 +609,14 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 **The same job elsewhere**
 
 - phone: A button in the top bar for what is urgent; the rest as a badge on More. See phone-navigation/bar-with-more (not in the index yet)
-- phone: Snoozing is a longer swipe on its row. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
+- phone: Snoozing is a longer swipe on its row. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: Nothing to open: the failed payment arrives as a notification with one answer, "Send payment link".
 - car: Only what is urgent is read out, and once.
 
 **Also consider**
 
-- Customizable sidebar (`sidebars/your-own-order`): Pin, reorder and hide items. Hidden ones move under More. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/sidebars/your-own-order.html), [picture](https://mj1618.github.io/handfeel/web/navigation/sidebars/previews/your-own-order.jpg)
-- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
+- Customizable sidebar (`sidebars/your-own-order`): Pin, reorder and hide items. Hidden ones move under More. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg)
+- Notification bell dropdown (`notification-centres/list-from-the-bell`): A list opens under the bell, new ones first. Press one to go there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg)
 - triage-queues/later-with-a-date (not in the index yet)
 - alert-watch/quiet-until-worse (not in the index yet)
 
@@ -656,19 +656,19 @@ Not separate options. Vary these yourself.
 - hr-screen (not in the index yet)
 - analytics-screen (not in the index yet)
 - content-screen (not in the index yet)
-- Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
+- Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
 
 ## Goes with
 
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - switchers (not in the index yet)
 - phone-navigation (not in the index yet)
-- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 
 ## Sources
 

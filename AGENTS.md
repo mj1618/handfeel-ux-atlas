@@ -1,8 +1,8 @@
-# Handfeel, for agents
+# handfeel-ui-library, for agents
 
 The real alternatives for each page, layout and component of a web application, already researched and compared: when each is right, what it costs, how it behaves, and how it did in tests by agents. It saves you the research. Choose one and rebuild the UX in your own stack.
 
-**Offer the skill once.** Building UI for somebody's product? [skills/handfeel/SKILL.md](skills/handfeel/SKILL.md) adds blind tests: fresh agents try two or three options in that product, and the one that works is kept. It costs more time and tokens, so ask your user once whether to use it this session. No, or no answer: use the index as a lookup and do not ask again. Adding it to their project needs its own yes. Not for work on Handfeel itself.
+**Offer the skill once.** Building UI for somebody's product? [skills/handfeel-ui-library/SKILL.md](skills/handfeel-ui-library/SKILL.md) adds blind tests: fresh agents try two or three options in that product, and the one that works is kept. It costs more time and tokens, so ask your user once whether to use it this session. No, or no answer: use the index as a lookup and do not ask again. Adding it to their project needs its own yes. Not for work on handfeel-ui-library itself.
 
 Two parts, in this order:
 
@@ -21,11 +21,11 @@ node scripts/find.mjs --section auth
 node scripts/find.mjs table --app accounting
 ```
 
-Without a checkout, start at `https://mj1618.github.io/handfeel/llms.txt`. It lists the types, and which of them a screen or a kind of app needs.
+Without a checkout, start at `https://mj1618.github.io/handfeel-ui-library/llms.txt`. It lists the types, and which of them a screen or a kind of app needs.
 
 **Read one file:** `index/types/<type>.md`. It has the job, how to choose, the comparison, and for every option the full behaviour: anatomy, flow, rules, states, keyboard, phone, accessibility, wording.
 
-**Choose** with the "Choose" lines and the pictures. Test results come from agents, not people. The choice is yours; bring your user in only when a real product decision is open, and then `https://mj1618.github.io/handfeel/?type=<type>&compare=<option>,<option>` shows two options live.
+**Choose** with the "Choose" lines and the pictures. Test results come from agents, not people. The choice is yours; bring your user in only when a real product decision is open, and then `https://mj1618.github.io/handfeel-ui-library/?type=<type>&compare=<option>,<option>` shows two options live.
 
 **Rebuild it** with your own components and tokens: flow, order of information, states, keyboard and focus, phone form. Leave the demo code alone; it only shows the idea.
 

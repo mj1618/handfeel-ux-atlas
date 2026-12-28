@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'handfeel-build-web',
+  name: 'handfeel-ui-library-build-web',
   description: 'Build web index types, then have a fresh agent test all options side by side, fix and record',
   whenToUse: 'args: { repo, scratch, notes?, batches: [{ key, types: [{ id, variants }] }] }',
   phases: [{ title: 'Build' }, { title: 'Test side by side' }, { title: 'Second look' }],

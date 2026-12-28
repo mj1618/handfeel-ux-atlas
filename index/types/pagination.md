@@ -4,9 +4,9 @@
 Let someone move through a long list and find their place again.
 
 5 options: Numbered pages, Load more button, Previous and next only, Previous and next record, Infinite scroll with position. Most useful first. Address: `pagination`. Usefulness: 83 of 100. Section: Navigation. Also called: pager, page numbers, load more, show more, infinite scroll, endless scroll, next and previous, cursor pagination, keyset pagination, virtual scroll, record navigation, rows per page.
-Try them side by side: https://mj1618.github.io/handfeel/?type=pagination
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=pagination
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ The list is cut into pages, and you press a number or Next.
 - Gains: Any page is two steps away: press the gap, type the number; A page is a finished piece of work of known size; Next stays under the pointer, one press per page; Every page has an address to share
 - Costs: Rows on two pages cannot be compared; Needs an exact total, which is slow on very large data; New rows at the front push others to the next page
 - Seen in: IBM Carbon, GOV.UK, Tremor Blocks
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/numbered-pages.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/numbered-pages-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html (add `?state=middle`, `?state=last`, `?state=one-page`, `?state=slow`, `?state=failed`, `?state=page-gone`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages-phone.jpg)
 
 **Anatomy**
 
@@ -107,16 +107,16 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 **The same job elsewhere**
 
 - phone: The compact form at the bottom edge: two arrows and "Page 3 of 250", which opens the page field.
-- eink: Real pages suit a slow screen: flip ahead or pick from a grid of pages while your own place stays pinned. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel/components/eink/eink-page-flip-pin/preview.jpg)
-- tablet: For reading in order: turn half a page at a time, so the end of one and the start of the next are both in view. See Half-Page Score Turn (`half-page-score-turn`): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/), [notes](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/component.json), [picture](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/preview.jpg)
+- eink: Real pages suit a slow screen: flip ahead or pick from a grid of pages while your own place stays pinned. See E-ink Page Flip With Pinned Place (`eink-page-flip-pin`): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/), [notes](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/preview.jpg)
+- tablet: For reading in order: turn half a page at a time, so the end of one and the start of the next are both in view. See Half-Page Score Turn (`half-page-score-turn`): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/preview.jpg)
 - voice: Reads three to five items, then asks "More?". Nobody says page numbers.
 
 **Also consider**
 
-- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/next-and-previous.jpg)
-- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more.jpg)
-- Previous and next record (`pagination/previous-and-next-record`): From an open record, go straight to the next one, with "14 of 48" beside it. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/previous-and-next-record.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/previous-and-next-record.jpg)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg)
+- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg)
+- Previous and next record (`pagination/previous-and-next-record`): From an open record, go straight to the next one, with "14 of 48" beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 - table-filters (not in the index yet)
 
 ### 2. Load more button (`pagination/load-more`)
@@ -129,8 +129,8 @@ A button at the end adds the next rows under the ones you have.
 - Gains: Everything seen so far stays in one list; One large button instead of small numbers; A natural pause: people decide whether to go on; The footer stays in reach
 - Costs: Slow for anything far down; The page grows heavy after a few hundred items; Back is easy to get wrong, and a broken Back is worse than pages
 - Seen in: Lululemon, Skechers, Crutchfield
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/pagination/load-more.html (add `?state=loading`, `?state=failed`, `?state=end`, `?state=few`, `?state=all-orders`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html (add `?state=loading`, `?state=failed`, `?state=end`, `?state=few`, `?state=all-orders`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more-phone.jpg)
 
 **Anatomy**
 
@@ -190,14 +190,14 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 **The same job elsewhere**
 
 - phone: The same, with a button as wide as the screen. The form most phone listings should use.
-- watch: About ten items, and the action for the rest grows out of the lower edge at the end. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/edge-hugging-list-action/preview.jpg)
-- tv: Rows of titles. The last tile in a row is "See all", which opens a grid. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/preview.jpg)
+- watch: About ten items, and the action for the rest grows out of the lower edge at the end. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
+- tv: Rows of titles. The last tile in a row is "See all", which opens a grid. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - email: The first five and a link "See all 48". Nothing can load inside a message.
 
 **Also consider**
 
-- Infinite scroll with position (`pagination/infinite-scroll`): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/infinite-scroll.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/infinite-scroll.jpg)
-- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/numbered-pages.jpg)
+- Infinite scroll with position (`pagination/infinite-scroll`): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll.jpg)
+- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg)
 - card-grids (not in the index yet)
 - product-listings (not in the index yet)
 
@@ -211,8 +211,8 @@ Two buttons, Newer and Older, with the dates you are looking at between them.
 - Gains: As fast on the last page as on the first; New rows never move or repeat what you read; A shared link shows the same rows tomorrow; Nothing to learn
 - Costs: Does not show how far it still goes; Far places need a date or a search; People cannot say "page 7"
 - Seen in: GitLab, GOV.UK
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/pagination/next-and-previous.html (add `?state=middle`, `?state=oldest`, `?state=new-orders`, `?state=known-total`, `?state=slow`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/next-and-previous.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/next-and-previous-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html (add `?state=middle`, `?state=oldest`, `?state=new-orders`, `?state=known-total`, `?state=slow`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous-phone.jpg)
 
 **Anatomy**
 
@@ -273,16 +273,16 @@ The span sits above two buttons that share the width, 48 px high. Newest is left
 **The same job elsewhere**
 
 - phone: The same two buttons, each half the width, with the dates above them.
-- desktop: For logs: a histogram of the same span, and keys that hop from one error to the next. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/preview.jpg)
-- terminal: Page through the lines by key, and use the histogram to find the busy moment. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/preview.jpg)
+- desktop: For logs: a histogram of the same span, and keys that hop from one error to the next. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
+- terminal: Page through the lines by key, and use the histogram to find the busy moment. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
 - voice: "The last three were ... Older ones?" Time is the only position worth saying.
 
 **Also consider**
 
-- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/numbered-pages.jpg)
-- Infinite scroll with position (`pagination/infinite-scroll`): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/infinite-scroll.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/infinite-scroll.jpg)
+- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg)
+- Infinite scroll with position (`pagination/infinite-scroll`): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll.jpg)
 - log-explorers (not in the index yet)
-- A stream with an end (`stacked-lists/stream-with-an-end`): New posts wait behind a button until you ask for them, and the stream tells you when you have reached the end. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/stream-with-an-end.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end.jpg)
+- A stream with an end (`stacked-lists/stream-with-an-end`): New posts wait behind a button until you ask for them, and the stream tells you when you have reached the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg)
 
 ### 4. Previous and next record (`pagination/previous-and-next-record`)
 
@@ -294,8 +294,8 @@ From an open record, go straight to the next one, with "14 of 48" beside it.
 - Gains: No trip back to the list between two records; You see what comes next before you go; "14 of 48" says how much is left; One key per record
 - Costs: Does not replace the pages of the list itself; The filter and sort have to travel to the record page; A record opened from a link has no list, so the buttons have to go
 - Seen in: GOV.UK, Workday Canvas
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/pagination/previous-and-next-record.html (add `?state=first`, `?state=last`, `?state=deleted-record`, `?state=opened-from-a-link`, `?state=long-name`, `?state=list`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/previous-and-next-record.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/previous-and-next-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html (add `?state=first`, `?state=last`, `?state=deleted-record`, `?state=opened-from-a-link`, `?state=long-name`, `?state=list`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record-phone.jpg)
 
 **Anatomy**
 
@@ -355,16 +355,16 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 **The same job elsewhere**
 
 - phone: Two buttons at the bottom edge. Swiping sideways can be added, but it fights with the back swipe of the browser.
-- phone: When every record needs a yes or a no, a swipe answers and brings the next one in a single move. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- tv: Left and right on the remote walk along the row, and the screen shows the title you are on. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/immersive-focus-rail/preview.jpg)
-- tablet: For long pages read in order: a tap brings the top of the next one while the end of this one is still there. See Half-Page Score Turn (`half-page-score-turn`): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/), [notes](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/component.json), [picture](https://mj1618.github.io/handfeel/components/tablet/half-page-score-turn/preview.jpg)
+- phone: When every record needs a yes or a no, a swipe answers and brings the next one in a single move. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- tv: Left and right on the remote walk along the row, and the screen shows the title you are on. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
+- tablet: For long pages read in order: a tap brings the top of the next one while the end of this one is still there. See Half-Page Score Turn (`half-page-score-turn`): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/preview.jpg)
 
 **Also consider**
 
-- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/numbered-pages.jpg)
-- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
+- Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - triage-queues (not in the index yet)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ### 5. Infinite scroll with position (`pagination/infinite-scroll`)
 
@@ -376,8 +376,8 @@ Scrolling loads more by itself, and a rail shows the month you are at and lets y
 - Gains: Nothing to press while browsing; Any month in one movement; The rail tells the truth about the length; A jump can be undone
 - Costs: The most work: fixed heights, fetching around the window, focus; Needs an order people can think in, such as time or the alphabet; Whatever comes after the list is hard to reach; Find in page in the browser only sees what is drawn
 - Seen in: Google Photos
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/pagination/infinite-scroll.html (add `?state=march-2025`, `?state=after-a-jump`, `?state=loading`, `?state=failed`, `?state=end`, `?state=few`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/infinite-scroll.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/infinite-scroll-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html (add `?state=march-2025`, `?state=after-a-jump`, `?state=loading`, `?state=failed`, `?state=end`, `?state=few`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll-phone.jpg)
 
 **Anatomy**
 
@@ -442,15 +442,15 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 **The same job elsewhere**
 
 - phone: The same rail at the right edge, with a large month label beside the thumb while it is held.
-- tv: Hold right on the remote to run along with a preview, let go to land. See Trick-Play Filmstrip (`trick-play-filmstrip`): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel/components/tv/trick-play-filmstrip/), [notes](https://mj1618.github.io/handfeel/components/tv/trick-play-filmstrip/component.json), [picture](https://mj1618.github.io/handfeel/components/tv/trick-play-filmstrip/preview.jpg)
-- car: No endless lists while driving: a few rows at a time, and more when parked. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
-- watch: Two buttons walk back and forward in time, one entry at a time. See Past and Future Button Timeline (`past-future-button-timeline`): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/), [notes](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/past-future-button-timeline/preview.jpg)
+- tv: Hold right on the remote to run along with a preview, let go to land. See Trick-Play Filmstrip (`trick-play-filmstrip`): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/preview.jpg)
+- car: No endless lists while driving: a few rows at a time, and more when parked. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
+- watch: Two buttons walk back and forward in time, one entry at a time. See Past and Future Button Timeline (`past-future-button-timeline`): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/preview.jpg)
 
 **Also consider**
 
-- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/load-more.jpg)
-- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/next-and-previous.jpg)
-- A stream with an end (`stacked-lists/stream-with-an-end`): New posts wait behind a button until you ask for them, and the stream tells you when you have reached the end. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/stream-with-an-end.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/stream-with-an-end.jpg)
+- Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg)
+- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg)
+- A stream with an end (`stacked-lists/stream-with-an-end`): New posts wait behind a button until you ask for them, and the stream tells you when you have reached the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg)
 - card-grids (not in the index yet)
 
 ## Pitfalls
@@ -481,21 +481,21 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - product-listings (not in the index yet)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 - card-grids (not in the index yet)
 - log-explorers (not in the index yet)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ## Goes with
 
 - table-filters (not in the index yet)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Tables on small screens (`small-screen-tables`): Let someone find a record or compare figures from a wide table on a phone. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Tables on small screens (`small-screen-tables`): Let someone find a record or compare figures from a wide table on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md)
 
 ## Sources
 

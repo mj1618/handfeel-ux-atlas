@@ -4,9 +4,9 @@
 Tell at a glance what state something is in and whether it needs you.
 
 6 options: Quiet word, loud only when needed, State with its reason, Change it from the label, The worst one speaks for all, Two states side by side, Watching, with a plan. Most useful first. Address: `status-labels`. Usefulness: 93 of 100. Section: Elements. Also called: badge, chip, pill, tag, lozenge, status indicator, status pill, state label.
-Try them side by side: https://mj1618.github.io/handfeel/?type=status-labels
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=status-labels
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Normal states are plain words with a small mark. Only a state that needs a perso
 - Gains: The rows that need somebody are found without reading; Calm enough to repeat hundreds of times; Works in one column, on any width and without colour
 - Costs: Says what, not why; Needs a firm rule for what counts as loud, or everything becomes loud again
 - Seen in: IBM Carbon advises plain text unless the status is significant or needs action
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/quiet-dot-and-word.html (add `?state=all-quiet`, `?state=unknown`, `?state=many`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/quiet-dot-and-word-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/quiet-dot-and-word.html (add `?state=all-quiet`, `?state=unknown`, `?state=many`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word-phone.jpg)
 
 **Anatomy**
 
@@ -104,7 +104,7 @@ The label moves to the right of the name on the first line, the row button sits 
 
 **The same job elsewhere**
 
-- phone: The label ends the first line of a two-line row. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- phone: The label ends the first line of a two-line row. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - watch: Show only what needs you: one line per loud item. Quiet states are left out completely.
 - tv: A wall screen lists loud items in large type and gives the quiet ones as one number per state.
 - voice: Speak the exceptions first: 3 bikes need you, then everything else is fine.
@@ -112,9 +112,9 @@ The label moves to the right of the name on the first line, the row button sits 
 
 **Also consider**
 
-- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
-- The worst one speaks for all (`status-labels/worst-one-speaks`): One label stands for a whole group and shows its worst member, with a count. Settle that one and the next worst speaks. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/worst-one-speaks.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg)
-- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/read-and-open.jpg)
+- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
+- The worst one speaks for all (`status-labels/worst-one-speaks`): One label stands for a whole group and shows its worst member, with a count. Settle that one and the next worst speaks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg)
+- Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
 
 ### 2. State with its reason (`status-labels/state-with-reason`)
 
@@ -126,8 +126,8 @@ The label carries why and since when, so nobody opens the record just to find ou
 - Gains: Answers the second question before it is asked; Old and forgotten items show themselves by their date; The next step is one press away
 - Costs: Needs two to three times the width of a word; Somebody has to give the reason, so ask for it when the state is set
 - Seen in: Zendesk splits waiting into Pending (for the customer) and On-hold (for somebody else)
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html (add `?state=open`, `?state=long-text`, `?state=no-reason`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html (add `?state=open`, `?state=long-text`, `?state=no-reason`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason-phone.jpg)
 
 **Anatomy**
 
@@ -187,15 +187,15 @@ Name on the first line, state on the second, reason on the third at full width. 
 
 **The same job elsewhere**
 
-- phone: For one thing under way, the same state and reason live in the pill at the top of the phone. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: For one thing under way, the same state and reason live in the pill at the top of the phone. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - watch: State and reason fill the screen, with the next step as the only button.
 - email: State and reason make the subject line: Bike 12 waits for a tyre until Thursday.
 - voice: Say the state, the reason and the expected date in one sentence, then offer the next step.
 
 **Also consider**
 
-- Quiet word, loud only when needed (`status-labels/quiet-dot-and-word`): Normal states are plain words with a small mark. Only a state that needs a person gets a filled label, and it gets it by itself. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/quiet-dot-and-word.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg)
-- Change it from the label (`status-labels/change-from-the-label`): The label is also the control: press it, pick the next state from the moves that are allowed, and carry on in the list. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/change-from-the-label.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/change-from-the-label.jpg)
+- Quiet word, loud only when needed (`status-labels/quiet-dot-and-word`): Normal states are plain words with a small mark. Only a state that needs a person gets a filled label, and it gets it by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/quiet-dot-and-word.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg)
+- Change it from the label (`status-labels/change-from-the-label`): The label is also the control: press it, pick the next state from the moves that are allowed, and carry on in the list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/change-from-the-label.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label.jpg)
 - status-trackers/who-has-it-now (not in the index yet)
 
 ### 3. Change it from the label (`status-labels/change-from-the-label`)
@@ -208,8 +208,8 @@ The label is also the control: press it, pick the next state from the moves that
 - Gains: Two presses instead of opening a record; Shows which moves exist and what stops the others; One place to read and to change
 - Costs: A slip of the finger changes real data, so undo is a must; Every label takes a tab stop; People may expect every label in the product to be pressable
 - Seen in: Jira: the status at the top of a work item is a menu, and workflow rules can stop a move
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/change-from-the-label.html (add `?state=open`, `?state=blocked-move`, `?state=saving`, `?state=not-saved`, `?state=read-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/change-from-the-label.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/change-from-the-label-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/change-from-the-label.html (add `?state=open`, `?state=blocked-move`, `?state=saving`, `?state=not-saved`, `?state=read-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/change-from-the-label-phone.jpg)
 
 **Anatomy**
 
@@ -272,16 +272,16 @@ The label sits at the right of the row, 44 px high. The menu comes up from the b
 
 **The same job elsewhere**
 
-- phone: The menu becomes a sheet from the bottom edge. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
-- phone: When one move is by far the most common, a swipe on the row makes it. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- desktop: On a board, dragging the card to another column is the same change. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/wip-limit-kanban/preview.jpg)
+- phone: The menu becomes a sheet from the bottom edge. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: When one move is by far the most common, a swipe on the row makes it. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- desktop: On a board, dragging the card to another column is the same change. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/preview.jpg)
 - voice: Bike 7 is back. The answer repeats the new state and offers undo.
 
 **Also consider**
 
-- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
-- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/short-action-list.jpg)
+- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
+- Dropdown menu (`menus/short-action-list`): Press a button, and a short list of actions opens under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg)
 
 ### 4. The worst one speaks for all (`status-labels/worst-one-speaks`)
 
@@ -293,8 +293,8 @@ One label stands for a whole group and shows its worst member, with a count. Set
 - Gains: Hundreds of states fit in a few lines; A single problem cannot hide behind an average; Fine means every single part is fine
 - Costs: A small old problem keeps the whole group red until somebody settles it; Needs an agreed order from worst to best
 - Seen in: IBM Carbon: a combined status takes the colour of the one that needs most attention, GitHub: the combined commit status is a failure if any check failed, pending if any is pending, and a success only if all passed
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/worst-one-speaks.html (add `?state=open`, `?state=not-known`, `?state=all-fine`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html (add `?state=open`, `?state=not-known`, `?state=all-fine`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks-phone.jpg)
 
 **Anatomy**
 
@@ -353,15 +353,15 @@ The group label goes under the name. In an open group each problem has its name 
 
 **The same job elsewhere**
 
-- phone: A home screen widget shows the one group label at its smallest size and the problems when it is made larger. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/preview.jpg)
+- phone: A home screen widget shows the one group label at its smallest size and the problems when it is made larger. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/preview.jpg)
 - watch: One line per group, only those with a problem.
 - panel: A master alarm lamp: one lamp for the whole system, and the display shows which part set it off.
 - tv: A wall of groups, one tile each, coloured only when a part needs somebody.
 
 **Also consider**
 
-- Quiet word, loud only when needed (`status-labels/quiet-dot-and-word`): Normal states are plain words with a small mark. Only a state that needs a person gets a filled label, and it gets it by itself. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/quiet-dot-and-word.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg)
-- Two states side by side (`status-labels/several-parts-of-one-state`): Two independent facts share one label with two halves, so paid but not returned reads at once and odd pairs stand out. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/several-parts-of-one-state.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg)
+- Quiet word, loud only when needed (`status-labels/quiet-dot-and-word`): Normal states are plain words with a small mark. Only a state that needs a person gets a filled label, and it gets it by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/quiet-dot-and-word.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/quiet-dot-and-word.jpg)
+- Two states side by side (`status-labels/several-parts-of-one-state`): Two independent facts share one label with two halves, so paid but not returned reads at once and odd pairs stand out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/several-parts-of-one-state.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg)
 - status-trackers/parts-travel-apart (not in the index yet)
 
 ### 5. Two states side by side (`status-labels/several-parts-of-one-state`)
@@ -374,8 +374,8 @@ Two independent facts share one label with two halves, so paid but not returned 
 - Gains: No made-up words for every combination; Each half is only loud for its own problem; Pairs that contradict each other can be found and named
 - Costs: Takes the width of two labels; People have to learn that the left half is always money
 - Seen in: Shopify keeps separate order, payment, fulfilment and return statuses that can be filtered in combination
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/several-parts-of-one-state.html (add `?state=conflict`, `?state=long-text`, `?state=nothing-matches`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/several-parts-of-one-state.html (add `?state=conflict`, `?state=long-text`, `?state=nothing-matches`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/several-parts-of-one-state-phone.jpg)
 
 **Anatomy**
 
@@ -434,14 +434,14 @@ The label goes under the name across the full width, two equal halves of 44 px. 
 
 **The same job elsewhere**
 
-- phone: The pair takes the line under the name, across the full width. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/lists/stacked-lists/previews/two-line-rows.jpg)
+- phone: The pair takes the line under the name, across the full width. See Two-line rows (`stacked-lists/two-line-rows`): A name, one supporting line and one fact at the end, and a press anywhere on the row opens it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg)
 - tablet: Two narrow columns, one per fact, once there is room for headings.
 - receipt: Two printed lines: Paid $64.00. Bike 7 due back 5:00 pm.
 - voice: Say both facts in one sentence, joined with but when they contradict each other.
 
 **Also consider**
 
-- The worst one speaks for all (`status-labels/worst-one-speaks`): One label stands for a whole group and shows its worst member, with a count. Settle that one and the next worst speaks. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/worst-one-speaks.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg)
+- The worst one speaks for all (`status-labels/worst-one-speaks`): One label stands for a whole group and shows its worst member, with a count. Settle that one and the next worst speaks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/worst-one-speaks.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/worst-one-speaks.jpg)
 - status-trackers/parts-travel-apart (not in the index yet)
 - order-handling/by-next-step (not in the index yet)
 
@@ -455,8 +455,8 @@ A state between fine and trouble that cannot be set without saying what to look 
 - Gains: Watched things cannot be forgotten: the plan always ends in a question; The decision comes with its evidence; Saves taking something out of use on a hunch
 - Costs: Four answers to set it, where a plain label takes one; Everybody who handles the thing has to answer one more question
 - Seen in: Sentry: an issue can be archived for a time, until it happens a number of times or until it affects a number of people
-- Live demo: https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/watching-with-a-plan.html (add `?state=setting`, `?state=decide`, `?state=date-passed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [phone](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/watching-with-a-plan.html (add `?state=setting`, `?state=decide`, `?state=date-passed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/watching-with-a-plan-phone.jpg)
 
 **Anatomy**
 
@@ -524,7 +524,7 @@ One column. The number and the date go under each other, buttons share the width
 
 **Also consider**
 
-- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
+- State with its reason (`status-labels/state-with-reason`): The label carries why and since when, so nobody opens the record just to find out. Pressing it gives one more line and the next step. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/state-with-reason.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/status-labels/previews/state-with-reason.jpg)
 - triage-queues/later-with-a-date (not in the index yet)
 - alert-watch/quiet-until-worse (not in the index yet)
 
@@ -559,15 +559,15 @@ Not separate options. Vary these yourself.
 - logistics-screen (not in the index yet)
 - order-handling (not in the index yet)
 - support-inboxes (not in the index yet)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ## Goes with
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel/index/types/stacked-lists.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
 - status-trackers (not in the index yet)
 - table-filters (not in the index yet)
-- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 
 ## Sources
 

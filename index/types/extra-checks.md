@@ -4,9 +4,9 @@
 Prove it is really you, with something besides a password.
 
 5 options: One-time code input, Two-factor setup, Alternative verification methods, Step-up authentication, Push approval with number matching. Most useful first. Address: `extra-checks`. Usefulness: 78 of 100. Section: Sign-in and accounts. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you.
-Try them side by side: https://mj1618.github.io/handfeel/?type=extra-checks
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=extra-checks
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ Type or paste the 6 digits we texted you, and you are signed in.
 - Gains: Works with every phone and needs no app of yours; Often nothing to type: the phone offers the code; A wrong digit costs one press, not six; One field serves texts, emails and apps
 - Costs: Depends on a text that may be late or never come; A convincing fake page can ask for the same code; The code says nothing about what it approves, unless the text does
 - Seen in: GOV.UK services (security code by text), Base UI and similar kits (OTP field), GitHub (code from an app)
-- Live demo: https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html (add `?state=typing`, `?state=wrong`, `?state=resend`, `?state=late`, `?state=locked`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html (add `?state=typing`, `?state=wrong`, `?state=resend`, `?state=late`, `?state=locked`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field-phone.jpg)
 
 **Anatomy**
 
@@ -124,9 +124,9 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 
 **Also consider**
 
-- Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number; press the same number in the app on your phone. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
-- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/just-before-it-matters.jpg)
-- Alternative verification methods (`extra-checks/choose-another-way`): A list of every way to sign in, with what you need and how long each takes. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/choose-another-way.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/choose-another-way.jpg)
+- Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number; press the same number in the app on your phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
+- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg)
+- Alternative verification methods (`extra-checks/choose-another-way`): A list of every way to sign in, with what you need and how long each takes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg)
 - sign-in/link-by-email (not in the index yet)
 - sign-in/passkey-first (not in the index yet)
 
@@ -140,8 +140,8 @@ Scan a square with your app, type one code to test it, save ten recovery codes.
 - Gains: Nobody is locked out by a set-up that never worked; Recovery codes are met on a calm day; Stopping half-way changes nothing; The same page moves the codes to a new phone
 - Costs: About two minutes and a second device; Needs an app that some people do not know; Codes can be marked as saved and still be lost
 - Seen in: GitHub (scan, code, recovery codes, then on), Notion (method, then backup codes)
-- Live demo: https://mj1618.github.io/handfeel/web/auth/extra-checks/set-it-up.html (add `?state=key-by-hand`, `?state=confirm`, `?state=wrong`, `?state=save-codes`, `?state=codes-saved`, `?state=on`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/set-it-up.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/set-it-up-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html (add `?state=key-by-hand`, `?state=confirm`, `?state=wrong`, `?state=save-codes`, `?state=codes-saved`, `?state=on`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg)
 
 **Anatomy**
 
@@ -232,8 +232,8 @@ A list of every way to sign in, with what you need and how long each takes.
 - Gains: People pick by what they have in their hand; A failed method leaves the others in sight; The slow way is honest about its length, so nobody waits by the phone; Fewer calls that staff cannot solve anyway
 - Costs: One more screen when the usual method would have worked; Every row is also a door for an attacker, and the weakest sets the level; The slow way needs messages, a waiting period and rules for staff
 - Seen in: GitHub (more options, recovery that takes days), Notion (named methods and backup codes)
-- Live demo: https://mj1618.github.io/handfeel/web/auth/extra-checks/choose-another-way.html (add `?state=printed-code`, `?state=branch`, `?state=no-access`, `?state=support`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/choose-another-way.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/choose-another-way-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html (add `?state=printed-code`, `?state=branch`, `?state=no-access`, `?state=support`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg)
 
 **Anatomy**
 
@@ -309,8 +309,8 @@ The same rows across the full width, at least 68 px high, with the field under t
 
 **Also consider**
 
-- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
-- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - sign-in/pick-your-account (not in the index yet)
 
 ### 4. Step-up authentication (`extra-checks/just-before-it-matters`)
@@ -323,8 +323,8 @@ A dialog asks you to confirm it is you, only when you do something risky.
 - Gains: Long sessions without leaving the dangerous things open; The reason is obvious, because the act is in the question; One press with a passkey, and nothing to copy; Several changes in a row need one check
 - Costs: Somebody must decide, act by act, what is risky; For 10 minutes an open computer is an open door; Without a passkey it falls back to a code
 - Seen in: GitHub (sudo mode), GOV.UK (code again for riskier tasks)
-- Live demo: https://mj1618.github.io/handfeel/web/auth/extra-checks/just-before-it-matters.html (add `?state=everyday`, `?state=code`, `?state=passed`, `?state=expired`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/just-before-it-matters.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html (add `?state=everyday`, `?state=code`, `?state=passed`, `?state=expired`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg)
 
 **Anatomy**
 
@@ -400,9 +400,9 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 
 **Also consider**
 
-- Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number; press the same number in the app on your phone. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
-- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
-- Screen lock with PIN (`account-recovery/quick-lock`): Lock a shared screen, and unlock it or switch person with four digits. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/quick-lock.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/quick-lock.jpg)
+- Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number; press the same number in the app on your phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
+- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
+- Screen lock with PIN (`account-recovery/quick-lock`): Lock a shared screen, and unlock it or switch person with four digits. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/quick-lock.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/quick-lock.jpg)
 
 ### 5. Push approval with number matching (`extra-checks/approve-on-your-phone`)
 
@@ -414,8 +414,8 @@ The screen shows a number; press the same number in the app on your phone.
 - Gains: The phone shows amount, payee and where it was asked, so a swapped payment is seen; Two presses and nothing to copy; "This was not me" is a button, not a phone call; The number stops tired people from approving a stranger
 - Costs: You need an app, and people need it installed; Phone out of reach, flat or offline means a second path; Two screens to look at, and a clock that runs
 - Seen in: Microsoft Entra (Authenticator number matching), GitHub Mobile (numbers shown on the page)
-- Live demo: https://mj1618.github.io/handfeel/web/auth/extra-checks/approve-on-your-phone.html (add `?state=number-match`, `?state=approved`, `?state=wrong-number`, `?state=timed-out`, `?state=refused`, `?state=code`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html (add `?state=number-match`, `?state=approved`, `?state=wrong-number`, `?state=timed-out`, `?state=refused`, `?state=code`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg)
 
 **Anatomy**
 
@@ -490,8 +490,8 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 
 **Also consider**
 
-- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
-- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/just-before-it-matters.jpg)
+- One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
+- Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg)
 - sign-in/passkey-first (not in the index yet)
 
 ## Pitfalls
@@ -527,18 +527,18 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - sign-in (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
-- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
 - team-members (not in the index yet)
 
 ## Goes with
 
 - sign-in (not in the index yet)
-- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
+- Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
-- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 
 ## Sources
 

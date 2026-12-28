@@ -4,9 +4,9 @@
 Find a setting, understand what it does and who it touches, change it, and know that it took effect.
 
 5 options: Menu beside the page, Rows that show their value, Find the setting, In a window over the work, Set for all, changed here. Most useful first. Address: `settings-pages`. Usefulness: 91 of 100. Section: Settings. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings.
-Try them side by side: https://mj1618.github.io/handfeel/?type=settings-pages
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=settings-pages
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ Topics stay at the side, each opens one readable page, and a single bar saves ev
 - Gains: Settings that belong together are seen and saved together; The menu teaches what can be set at all; Nothing takes effect by accident; Room for explanations beside the fields
 - Costs: People have to guess the right topic; Unsaved changes need a bar, a question on leaving and an answer to conflicts; Two steps on a phone before a value is visible
 - Seen in: Shopify app settings (groups with a save bar), macOS System Settings (topics beside one page)
-- Live demo: https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html (add `?state=changed`, `?state=leaving`, `?state=wrong-value`, `?state=save-failed`, `?state=someone-else`, `?state=locked`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg), [phone](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html (add `?state=changed`, `?state=leaving`, `?state=wrong-value`, `?state=save-failed`, `?state=someone-else`, `?state=locked`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page-phone.jpg)
 
 **Anatomy**
 
@@ -108,17 +108,17 @@ The menu becomes the first screen: 64 px rows with the topic, its sections as a 
 
 **The same job elsewhere**
 
-- phone: The menu is a list of topics, and each row can carry its current value. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: The menu is a list of topics, and each row can carry its current value. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: The same two columns in landscape. In portrait the menu is a screen of its own, as on a phone.
 - tv: Topics at the left, options at the right, moved through with the arrows. Every choice saves at once, because a save bar is far away for a remote.
 - car: Topics at the side with at most five large rows each, saved on press, and locked while driving unless it is about driving.
 
 **Also consider**
 
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- Find the setting (`settings-pages/find-the-setting`): Search is the front door: it understands everyday words, shows the current value, and goes to the exact row and marks it. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/find-the-setting.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/find-the-setting.jpg)
-- In a window over the work (`settings-pages/in-a-window`): Your own settings open over what you were doing, the page behind shows each change at once, and Escape brings you back. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/in-a-window.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/in-a-window.jpg)
-- Set for all, changed here (`settings-pages/set-for-everyone-or-here`): Each value says whether it comes from the whole company or was changed here, and can be handed back to the shared one. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Find the setting (`settings-pages/find-the-setting`): Search is the front door: it understands everyday words, shows the current value, and goes to the exact row and marks it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg)
+- In a window over the work (`settings-pages/in-a-window`): Your own settings open over what you were doing, the page behind shows each change at once, and Escape brings you back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg)
+- Set for all, changed here (`settings-pages/set-for-everyone-or-here`): Each value says whether it comes from the whole company or was changed here, and can be handed back to the shared one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
 - saving-changes/bar-when-changed (not in the index yet)
 - saving-changes/section-by-section (not in the index yet)
 
@@ -132,8 +132,8 @@ Every topic and every setting says what it is set to now; a row opens to change 
 - Gains: Shows how things stand without opening anything; One question at a time, with room to explain each choice; Undo is exact, because each change stands alone; Works the same on a phone and a computer
 - Costs: Five changes are five times open, choose, Save; Neighbouring choices are not visible while one row is open; The one-line summary of each topic has to be written by hand and kept true
 - Seen in: GOV.UK summary list (value with a Change link)
-- Live demo: https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html (add `?state=inside`, `?state=open`, `?state=changed`, `?state=save-failed`, `?state=locked`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg), [phone](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html (add `?state=inside`, `?state=open`, `?state=changed`, `?state=save-failed`, `?state=locked`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value-phone.jpg)
 
 **Anatomy**
 
@@ -196,14 +196,14 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 **The same job elsewhere**
 
 - phone: This is the usual form of settings on a phone: a list of topics, rows with values, and a sheet or a screen to choose.
-- watch: One setting per screen with its value large, changed with the crown or a tap. Keep to the five that matter on the wrist. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: One setting per screen with its value large, changed with the crown or a tap. Keep to the five that matter on the wrist. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - tv: Rows with values, and the choices in a panel at the right. Saved on press, Back returns to the row.
 - voice: “Lessons are 30 minutes. What should it be?” One setting at a time, value first, confirmed by repeating it.
 
 **Also consider**
 
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- Find the setting (`settings-pages/find-the-setting`): Search is the front door: it understands everyday words, shows the current value, and goes to the exact row and marks it. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/find-the-setting.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/find-the-setting.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Find the setting (`settings-pages/find-the-setting`): Search is the front door: it understands everyday words, shows the current value, and goes to the exact row and marks it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg)
 - description-lists (not in the index yet)
 
 ### 3. Find the setting (`settings-pages/find-the-setting`)
@@ -216,8 +216,8 @@ Search is the front door: it understands everyday words, shows the current value
 - Gains: No need to know how settings are sorted; Answers “what is it set to” without opening anything; What people type and do not find tells you which names are wrong
 - Costs: Needs everyday words kept for every setting, or it only finds what people already know; Every name has to make sense alone; People who do not know that a setting exists still need the map or a menu
 - Seen in: Visual Studio Code (settings editor), SAP user settings dialog (optional search)
-- Live demo: https://mj1618.github.io/handfeel/web/settings/settings-pages/find-the-setting.html (add `?state=typing`, `?state=found`, `?state=none`, `?state=elsewhere`, `?state=saved`, `?state=save-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/find-the-setting.jpg), [phone](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html (add `?state=typing`, `?state=found`, `?state=none`, `?state=elsewhere`, `?state=saved`, `?state=save-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
 
 **Anatomy**
 
@@ -283,16 +283,16 @@ The box stays under the top bar and does not open the keyboard by itself. The ma
 **The same job elsewhere**
 
 - phone: A search field on top of the topic list; the result opens the screen with the row marked.
-- desktop: The same index inside the command menu of the app: type “lesson length” from anywhere and land on the row. See Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
+- desktop: The same index inside the command menu of the app: type “lesson length” from anywhere and land on the row. See Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
 - voice: “Change how late families can cancel”: the same everyday words lead to the setting; it says the value and asks for the new one.
 - tv: Search by voice, because typing with a remote is slow. Otherwise a short menu serves better.
 
 **Also consider**
 
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 
 ### 4. In a window over the work (`settings-pages/in-a-window`)
 
@@ -304,8 +304,8 @@ Your own settings open over what you were doing, the page behind shows each chan
 - Gains: You never lose your place; The effect is visible while you choose; Makes clear that this is about you and not about the company
 - Costs: Little room: about four topics with six settings each; The window hides the middle of the page it changes; On a phone it covers everything, so the effect is seen only after closing
 - Seen in: SAP user settings dialog
-- Live demo: https://mj1618.github.io/handfeel/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/in-a-window.jpg), [phone](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/in-a-window-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg)
 
 **Anatomy**
 
@@ -366,15 +366,15 @@ It fills the screen. First the four topics as rows with the line “Only for you
 
 **The same job elsewhere**
 
-- phone: A full screen of its own; show a small sample of the effect inside when the choice is about looks. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A full screen of its own; show a small sample of the effect inside when the choice is about looks. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - desktop: A separate preferences window that can stay open beside the work. There Cmd or Ctrl and comma is the expected key.
 - tv: A panel at the right while the picture goes on, for subtitles, sound and picture.
 - tablet: The same window centred in landscape; in portrait a sheet that leaves the top of the work visible.
 
 **Also consider**
 
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
-- Floating window (non-modal) (`dialogs/floats-beside-the-work`): A small window you can move and minimise while you keep using the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/floats-beside-the-work.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/floats-beside-the-work.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Floating window (non-modal) (`dialogs/floats-beside-the-work`): A small window you can move and minimise while you keep using the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg)
 - profile-security/look-by-eye (not in the index yet)
 
 ### 5. Set for all, changed here (`settings-pages/set-for-everyone-or-here`)
@@ -387,8 +387,8 @@ Each value says whether it comes from the whole company or was changed here, and
 - Gains: Explains why one place behaves differently; A shared change says whom it touches before it is saved; Exceptions can be counted, listed and undone; The owner can keep a value the same everywhere
 - Costs: Everybody has to understand two levels; Every row needs a line about where the value comes from; More than two levels become hard to follow
 - Seen in: Visual Studio Code (workspace values over personal ones), GitLab (a group can lock a project setting)
-- Live demo: https://mj1618.github.io/handfeel/web/settings/settings-pages/set-for-everyone-or-here.html (add `?state=nothing-changed`, `?state=whole-school`, `?state=editing`, `?state=only-changed`, `?state=make-it-the-same`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [phone](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html (add `?state=nothing-changed`, `?state=whole-school`, `?state=editing`, `?state=only-changed`, `?state=make-it-the-same`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg)
 
 **Anatomy**
 
@@ -458,7 +458,7 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 
 **Also consider**
 
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
 - permissions (not in the index yet)
 - switchers (not in the index yet)
 
@@ -490,7 +490,7 @@ Not separate options. Vary these yourself.
 
 - page-examples/booking-screen (not in the index yet)
 - page-examples/education-screen (not in the index yet)
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
 
 ## Goes with
 
@@ -499,8 +499,8 @@ Not separate options. Vary these yourself.
 - profile-security (not in the index yet)
 - team-members (not in the index yet)
 - permissions (not in the index yet)
-- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 
 ## Sources
 

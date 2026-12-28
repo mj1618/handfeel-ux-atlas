@@ -4,7 +4,7 @@ import path from 'node:path';
 import { webkit, listTypes, createRefs } from './web.mjs';
 import { ROOT, usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
 
-export const SITE = 'https://mj1618.github.io/handfeel/';
+export const SITE = 'https://mj1618.github.io/handfeel-ui-library/';
 // Files may be half written, so nothing is taken for granted.
 const arr = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});

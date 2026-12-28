@@ -4,9 +4,9 @@
 Let someone pick one thing from a list.
 
 5 options: Native select, Select with descriptions, Inline select, Cascading select, Tree select. Most useful first. Address: `selects`. Usefulness: 92 of 100. Section: Inputs. Also called: dropdown, drop-down, select box, picker, listbox, single select, option list, choice field.
-Try them side by side: https://mj1618.github.io/handfeel/?type=selects
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=selects
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -40,8 +40,8 @@ A styled field that opens the device's own list.
 - Gains: Works on every device, with every assistive tool, on the first day; The best list there is on a phone, at the thumb and full width; Never cut off by a dialog, a small window or a scrolling panel
 - Costs: One line of plain text per option: no second line, no price column, no icon; The open list looks different on each system and cannot be styled reliably; No search beyond the first letters
 - Seen in: GOV.UK, Tremor (Select Native)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html (add `?state=error`, `?state=no-longer-offered`, `?state=failed-to-load`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html (add `?state=error`, `?state=no-longer-offered`, `?state=failed-to-load`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list-phone.jpg)
 
 **Anatomy**
 
@@ -108,19 +108,19 @@ Nothing to do: the phone shows its own wheel or list. The field is 44 px high an
 **The same job elsewhere**
 
 - phone: The same element. iOS shows a menu or wheel, Android a dialog with radio buttons.
-- watch: Up to ten names: a list you turn through with the crown, the middle one is the choice. For numbers, the scrubber. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/crown-value-scrubber/preview.jpg)
+- watch: Up to ten names: a list you turn through with the crown, the middle one is the choice. For numbers, the scrubber. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - tv: OK opens a panel at the right edge with one name per row, focus on the current one. OK chooses, Back changes nothing.
-- car: A short list with large rows. While driving, only the six most likely and voice for the rest. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- car: A short list with large rows. While driving, only the six most likely and voice for the rest. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 - terminal: Arrow keys through a list under the question, with a mark before the current one, Enter to confirm. Letters narrow it.
-- home: Say it. If it is not clear, the speaker offers two names, never nine. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/preview.jpg)
+- home: Say it. If it is not clear, the speaker offers two names, never nine. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/preview.jpg)
 
 **Also consider**
 
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
-- Inline select (`selects/quiet-in-the-sentence`): Looks like text; click it, pick another value, and it is saved. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/quiet-in-the-sentence.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/quiet-in-the-sentence.jpg)
-- Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/plain-list.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
+- Inline select (`selects/quiet-in-the-sentence`): Looks like text; click it, pick another value, and it is saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg)
+- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
 
 ### 2. Select with descriptions (`selects/rich-rows`)
 
@@ -132,8 +132,8 @@ Each option shows a second line, a price, or why it is unavailable.
 - Gains: No trying one option after another to see what it costs; An option that is full is still seen, with the reason and the next chance; Figures stand in one column, so they compare at a glance
 - Costs: You own the list: keyboard, typing, focus, screen readers and the phone form; Fewer options fit on the screen, five or six rows and then it scrolls; The facts have to be kept true, or the list lies
 - Seen in: Ant Design (custom options and groups), Tremor Blocks (options with explanations)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html (add `?state=unavailable-reason`, `?state=long`, `?state=nothing-chosen`, `?state=error`, `?state=failed-to-load`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html (add `?state=unavailable-reason`, `?state=long`, `?state=nothing-chosen`, `?state=error`, `?state=failed-to-load`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows-phone.jpg)
 
 **Anatomy**
 
@@ -207,20 +207,20 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 
 **The same job elsewhere**
 
-- phone: A sheet from the bottom edge, one press chooses and closes. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
+- phone: A sheet from the bottom edge, one press chooses and closes. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - tablet: The same list under the field, with 48 px rows. No sheet: the hand is already near the field.
 - tv: A panel at the right with the names. The detail of the focused one is shown large beside it, so rows stay one line.
 - kiosk: No field at all: the options fill the screen as large buttons with price and reason on them.
 - watch: Name and one figure per row, reason only after pressing. Six rows at most.
-- car: The second line disappears while driving and comes back when parked. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- car: The second line disappears while driving and comes back when parked. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 
 **Also consider**
 
-- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
-- Cards with the facts (`choice-lists/cards-with-facts`): Each option shows its price, details and limits on the same lines, so comparing happens before choosing. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
-- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/tree-in-a-list.jpg)
+- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
+- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
+- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg)
 
 ### 3. Inline select (`selects/quiet-in-the-sentence`)
 
@@ -232,8 +232,8 @@ Looks like text; click it, pick another value, and it is saved.
 - Gains: The page reads as text, with no boxes and no edit mode; One value changed in two presses, saved, and undone in one more; Several can stand on one page without it looking like a form
 - Costs: People who do not know it may not notice that it can be changed; Each value needs its own saving, saved and refused state; No moment to look over several changes together
 - Seen in: Atlassian (inline edit)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/selects/quiet-in-the-sentence.html (add `?state=closed`, `?state=saved`, `?state=not-saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html (add `?state=closed`, `?state=saved`, `?state=not-saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg)
 
 **Anatomy**
 
@@ -304,7 +304,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 **The same job elsewhere**
 
-- phone: A row with the value at its end; pressing the row opens the list. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A row with the value at its end; pressing the row opens the list. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: As on a computer, with arrow and dotted line always visible, and the list at the value.
 - watch: The value is a button of full width under its name. Turning the crown changes it, pressing saves.
 - tv: No text to press: a row with the value at its end, and left and right step through it.
@@ -313,10 +313,10 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 **Also consider**
 
-- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/system-list.jpg)
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
+- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
 - description-lists/press-a-value (not in the index yet)
-- Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/edits-in-place.jpg)
+- Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg)
 - saving-changes/saves-itself (not in the index yet)
 - table-filters/a-sentence (not in the index yet)
 
@@ -330,8 +330,8 @@ Pick a level and the next one opens in a column beside it.
 - Gains: The way there and all neighbours are visible, so a wrong turn costs one press; No indents and no folding: every list is short and starts at the top; People who know the name skip all of it with the search
 - Costs: Needs about 200 px per level side by side; a phone gets another form; Slow for people who do not know which branch their thing is in; Every level must have a name that means something
 - Seen in: Ant Design (Cascader), Mantine (Cascader)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/selects/column-by-column.html (add `?state=first`, `?state=path-search`, `?state=branch-failed`, `?state=closed`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/selects/previews/column-by-column.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/selects/previews/column-by-column-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html (add `?state=first`, `?state=path-search`, `?state=branch-failed`, `?state=closed`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column-phone.jpg)
 
 **Anatomy**
 
@@ -414,9 +414,9 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 
 **Also consider**
 
-- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/tree-in-a-list.jpg)
-- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg)
+- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - file-managers/pick-one-for-here (not in the index yet)
 - trees-reordering/pick-a-new-place (not in the index yet)
 
@@ -430,8 +430,8 @@ A folder tree inside a dropdown; pick any level, wide or exact.
 - Gains: Broad and exact answers in the same field; Fits a narrow form and works the same way on a phone; Several branches can be open at once, to look before choosing
 - Costs: Two targets in one row, the arrow and the name, and people press the wrong one; A long scroll as soon as a few branches are open; People have to understand that a parent covers everything under it, so you must say it
 - Seen in: Ant Design (TreeSelect), KendoReact (DropDownTree), Mantine (TreeSelect)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/selects/previews/tree-in-a-list.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
 
 **Anatomy**
 
@@ -509,9 +509,9 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 
 **Also consider**
 
-- Cascading select (`selects/column-by-column`): Pick a level and the next one opens in a column beside it. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/column-by-column.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/column-by-column.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Cascading select (`selects/column-by-column`): Pick a level and the next one opens in a column beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - trees-reordering/folders-that-open (not in the index yet)
 - tree-tables (not in the index yet)
 
@@ -547,9 +547,9 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - table-filters (not in the index yet)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - product-editors (not in the index yet)
 - booking-screen (not in the index yet)
 - accounting-screen (not in the index yet)
@@ -557,10 +557,10 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
-- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
+- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
 - saving-changes (not in the index yet)
 - description-lists (not in the index yet)
 

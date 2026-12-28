@@ -4,9 +4,9 @@
 Find one record or person in a long list by typing a little, and pick it.
 
 5 options: Filter as you type, Add it if it is missing, Pick by who is free, Look it up in a table, Paste, scan or type a code. Most useful first. Address: `comboboxes`. Usefulness: 90 of 100. Section: Inputs. Also called: combobox, autocomplete, typeahead, lookup, people picker, assignee picker, record picker, searchable select, creatable select, barcode field.
-Try them side by side: https://mj1618.github.io/handfeel/?type=comboboxes
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=comboboxes
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ One text field: a few letters in any order leave a handful of records, and Enter
 - Gains: Fastest way to a known record, hands on the keyboard; Works the same for fifty rows and fifty thousand; One field high, fits any form
 - Costs: Useless when nobody remembers the name; Only two lines per row, so near twins need a well chosen second line; Needs care: loading, failure and unfinished text all have to be right
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups, Base UI Combobox
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html (add `?state=typing`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html (add `?state=typing`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
 
 **Anatomy**
 
@@ -114,20 +114,20 @@ The field opens a full screen: back arrow, the text box with the keyboard up, th
 **The same job elsewhere**
 
 - phone: Full screen with its own text box, count on top, rows of 60 px. Built into this option.
-- terminal: Scattered letters shrink thousands of lines, with a preview beside them. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Scattered letters shrink thousands of lines, with a preview beside them. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - watch: Recent five only, then dictation: say the name and choose from at most three.
 - tv: Letters picked with the remote are slow, so show recent and suggested first and search after two letters.
 - voice: “Book Biscuit in.” Answer with the one difference: “Priya Mehta’s beagle, or Leo Ferreira’s rabbit?”.
 
 **Also consider**
 
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel/index/types/selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel/web/inputs/selects/previews/rich-rows.jpg)
-- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
-- Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
-- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
+- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
+- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg)
+- Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg)
+- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
+- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
+- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
 
 ### 2. Add it if it is missing (`comboboxes/create-if-missing`)
 
@@ -139,8 +139,8 @@ The last row adds what you typed as a new record, but only after showing the nam
 - Gains: Nobody leaves a half-filled form to register someone; Near matches and a phone check stop most duplicates before they exist; The new record needs two facts now; the rest can wait
 - Costs: Thin records that somebody has to complete later; One more row and one more decision in every search; Near-match rules need tuning to your own names
 - Seen in: Power Apps lookup columns, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html (add `?state=near-match`, `?state=no-match`, `?state=adding`, `?state=created`, `?state=cannot-add`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html (add `?state=near-match`, `?state=no-match`, `?state=adding`, `?state=created`, `?state=cannot-add`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing-phone.jpg)
 
 **Anatomy**
 
@@ -213,8 +213,8 @@ The search is a full screen with the add row under the results. Adding closes it
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Tag picker with near-match check (`multi-selects/shared-tags`): Pick from the team's tags or make a new one, after seeing those that nearly match. Works on one record or on many. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/shared-tags.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Tag picker with near-match check (`multi-selects/shared-tags`): Pick from the team's tags or make a new one, after seeing those that nearly match. Works on one record or on many. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg)
 - form-layouts/quick-then-more (not in the index yet)
 
 ### 3. Pick by who is free (`comboboxes/who-is-free`)
@@ -227,8 +227,8 @@ People are listed with their load and absence, and one is suggested with the rea
 - Gains: The usual answer is one Enter away; Work spreads out, because a full day is visible before the choice; Nobody hands an urgent job to a person on leave by accident
 - Costs: Only as good as the live data on load and absence; Showing how busy people are is sensitive: agree on it with the team first; Takes more height than names alone
 - Seen in: Dynamics 365 Field Service schedule assistant
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/comboboxes/who-is-free.html (add `?state=open`, `?state=all-busy`, `?state=away`, `?state=team`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/who-is-free-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html (add `?state=open`, `?state=all-busy`, `?state=away`, `?state=team`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg)
 
 **Anatomy**
 
@@ -297,7 +297,7 @@ Full screen with the same groups in one scroll, 60 px rows. Status text wraps in
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - team-schedulers/who-is-here (not in the index yet)
 - triage-queues/spread-the-overdue (not in the index yet)
 - event-editors/find-a-time-for-all (not in the index yet)
@@ -312,8 +312,8 @@ A button beside the field opens a real table with columns, sorting and filters, 
 - Gains: Any fact finds the record, not only the name; Look-alikes can be compared column by column; Several records in one go, collected over several searches
 - Costs: Covers the form, so the train of thought breaks for a moment; More to read and more to build; On a phone most columns are gone, and on a tablet the table scrolls sideways
 - Seen in: Power Apps advanced lookup, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html (add `?state=open`, `?state=filtered`, `?state=nothing-found`, `?state=many-chosen`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html (add `?state=open`, `?state=filtered`, `?state=nothing-found`, `?state=many-chosen`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg)
 
 **Anatomy**
 
@@ -381,14 +381,14 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 
 - phone: Whole screen, filters behind a button, two or three facts a row. Built into this option.
 - tablet: The same dialog; the kind and branch filters are worth showing as buttons for fingers.
-- terminal: One line per record with the facts in columns, filtered by typing, full record beside it. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: One line per record with the facts in columns, filtered by typing, full record beside it. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - table-filters/row-of-dropdowns (not in the index yet)
-- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/two-lists.jpg)
+- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg)
 
 ### 5. Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`)
 
@@ -400,8 +400,8 @@ The field takes a scanner, a camera or a pasted number, and a complete code open
 - Gains: No choosing: one scan, one record; Hands and eyes stay on the thing, the beep says whether it worked; Codes with spaces, dashes or small letters all work
 - Costs: Nothing to offer somebody without a label: keep a name search nearby; A wrong or shared code needs its own careful screen; Sound and camera depend on the browser’s permission
 - Seen in: Odoo Barcode
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html (add `?state=found`, `?state=unknown`, `?state=two-records`, `?state=camera-off`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html (add `?state=found`, `?state=unknown`, `?state=two-records`, `?state=camera-off`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg)
 
 **Anatomy**
 
@@ -473,10 +473,10 @@ Same order, whole width. The camera takes the place of the scanner. After Check 
 
 **Also consider**
 
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - point-of-sale/scan-and-find (not in the index yet)
 - stock-control/count-with-a-scanner (not in the index yet)
-- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel/web/forms/line-items/previews/paste-or-scan-many.jpg)
+- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
 
 ## Pitfalls
 
@@ -507,7 +507,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md)
+- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md)
 - invoice-editors (not in the index yet)
 - booking-screen (not in the index yet)
 - health-screen (not in the index yet)
@@ -515,12 +515,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
 - address-fields (not in the index yet)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 
 ## Sources
 

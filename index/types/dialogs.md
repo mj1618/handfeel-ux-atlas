@@ -4,9 +4,9 @@
 Let someone finish one short job without leaving the page.
 
 6 options: Small form dialog, Alert dialog, Picker dialog, Scrollable dialog with sticky footer, Wizard dialog with live preview, Floating window (non-modal). Most useful first. Address: `dialogs`. Usefulness: 93 of 100. Section: Menus and overlays. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog.
-Try them side by side: https://mj1618.github.io/handfeel/?type=dialogs
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=dialogs
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ A small window with a few fields and one button that saves.
 - Gains: People stay in their list and see the new row appear; One clear job; Quick with the keyboard alone
 - Costs: The page behind cannot be used; Typed text can be lost, so closing needs care; No address: a reload loses it
 - Seen in: Atlassian Design System (modal dialog), IBM Carbon (transactional modal)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html (add `?state=open`, `?state=filled`, `?state=error`, `?state=saving`, `?state=failed`, `?state=unsaved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html (add `?state=open`, `?state=filled`, `?state=error`, `?state=saving`, `?state=failed`, `?state=unsaved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job-phone.jpg)
 
 **Anatomy**
 
@@ -114,8 +114,8 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 
 **Also consider**
 
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
+- Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
 
 ### 2. Alert dialog (`dialogs/one-thing-to-know`)
 
@@ -127,8 +127,8 @@ One important message in the middle, with a button to answer it.
 - Gains: Cannot be missed; You know who has read it, or what they answered; Shows old and new side by side
 - Costs: Interrupts whatever people came for; Wears out quickly if used often; People may click the main button without reading
 - Seen in: IBM Carbon (passive and acknowledgement modals), WAI-ARIA alert dialog pattern
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/one-thing-to-know.html (add `?state=with-choice`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-thing-to-know.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-thing-to-know.html (add `?state=with-choice`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg)
 
 **Anatomy**
 
@@ -195,8 +195,8 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 
 **Also consider**
 
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 3. Picker dialog (`dialogs/choose-from-a-list`)
 
@@ -208,8 +208,8 @@ Search a long list, tick what you want and add it all at once.
 - Gains: Adds many at once from a list of any length; Shows enough to tell two people with the same name apart; Shows who is already added
 - Costs: Covers much of the page; A search can hide what is already ticked, so the count matters; Too heavy for picking one or two
 - Seen in: Shopify (resource picker), SAP Fiori (select dialog), Carbon for IBM Products (add select)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/choose-from-a-list.html (add `?state=searching`, `?state=several`, `?state=full`, `?state=none`, `?state=loading`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/choose-from-a-list.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/choose-from-a-list.html (add `?state=searching`, `?state=several`, `?state=full`, `?state=none`, `?state=loading`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg)
 
 **Anatomy**
 
@@ -277,14 +277,14 @@ Fills the screen. The count stands above a full-width button. Cancel is left out
 **The same job elsewhere**
 
 - phone: The same list on a full screen. For photos and contacts, use the picker of the system.
-- terminal: Type letters to narrow the lines, Tab to tick several, Enter to take them. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Type letters to narrow the lines, Tab to tick several, Enter to take them. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - tv: One column of large rows, OK to tick, count and button fixed on the right, search by voice.
 - tablet: The same dialog, or a panel beside the list.
 
 **Also consider**
 
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
-- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
+- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
 
 ### 4. Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`)
 
@@ -296,8 +296,8 @@ Long text scrolls in the middle while the title and buttons stay in place.
 - Gains: The buttons are always in reach; People see that there is more, and how much; Easy to read: one column, normal text size
 - Costs: People can accept without reading; An error can be out of sight; Feels tight on a low screen
 - Seen in: IBM Carbon (modal with scrolling body), Base UI (dialog with inside scrolling)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html (add `?state=scrolled`, `?state=end`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html (add `?state=scrolled`, `?state=end`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg)
 
 **Anatomy**
 
@@ -364,9 +364,9 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 
 **Also consider**
 
-- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
+- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg)
 
 ### 5. Wizard dialog with live preview (`dialogs/preview-then-act`)
 
@@ -378,8 +378,8 @@ A large window with a few steps on the left and the result on the right.
 - Gains: People see the result before they send it; Good defaults: three clicks from start to finish; Room to work without leaving the page
 - Costs: Needs a fast and true preview, which is most of the work; Covers the page; Tight on a phone
 - Seen in: IBM Carbon (progress modal), Adobe Spectrum (full-screen dialog)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/preview-then-act.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
 
 **Anatomy**
 
@@ -450,8 +450,8 @@ Fills the screen. The preview takes the top 38 percent and the fields scroll bel
 
 **Also consider**
 
-- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/numbered-steps.jpg)
-- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
+- Stepper wizard (`multi-step-forms/numbered-steps`): Named steps in a line on top; you fill in one step at a time and press Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/numbered-steps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/numbered-steps.jpg)
+- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
 
 ### 6. Floating window (non-modal) (`dialogs/floats-beside-the-work`)
 
@@ -463,8 +463,8 @@ A small window you can move and minimise while you keep using the page.
 - Gains: The page can be scrolled, read and clicked; A click on the page can fill the window; People put it where it suits them
 - Costs: It always covers something; Two places to be, which is harder with a keyboard or screen reader; More to build: moving, edges, minimising
 - Seen in: Google Mail (writing a message), Microsoft Fluent (non-modal dialog)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/dialogs/floats-beside-the-work.html (add `?state=moved`, `?state=minimised`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html (add `?state=moved`, `?state=minimised`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg)
 
 **Anatomy**
 
@@ -528,15 +528,15 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 
 **The same job elsewhere**
 
-- phone: A sheet that rests at three heights over a page that stays usable. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- phone: A sheet that rests at three heights over a page that stays usable. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 - tablet: A window over the app that can be pushed to the side, or two apps side by side.
 - tv: Picture in picture: a small window in a corner and a button on the remote to swap.
 - spatial: A second window beside the main one, where it covers nothing.
 
 **Also consider**
 
-- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
-- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/one-short-job.jpg)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
+- Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
 
 ## Pitfalls
 
@@ -563,11 +563,11 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
-- Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

@@ -4,9 +4,9 @@
 Show one customer, order or case, and what to do next.
 
 7 options: Main column with details sidebar, Tabbed record page, Three-column record page, Record page with highlights strip, Record page with stage path, Single-page record with section navigation, Record page with previous and next. Most useful first. Address: `record-pages`. Usefulness: 87 of 100. Section: Page headers. Also called: detail page, record header, object page, profile page, show page, resource page, entity page, item view, case page.
-Try them side by side: https://mj1618.github.io/handfeel/?type=record-pages
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=record-pages
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Activity in the wide column, editable details in a sidebar next to it.
 - Gains: Activity and details in one view, no page change; Changing one fact costs two presses and never opens a form; A note, a call and a reply all start in the same box; Works for nearly every kind of record, so the whole product can share it
 - Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list; Related lists only get a link
 - Seen in: HubSpot, Sentry
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
 
 **Anatomy**
 
@@ -112,14 +112,14 @@ One column in this order: name and state, next step, four details, then the acti
 **The same job elsewhere**
 
 - phone: The same page in one column: next step, four details, activity. A bar at the bottom for call and note if people work standing.
-- tablet: In landscape the list, the activity and the details stand side by side. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/three-panes.jpg)
+- tablet: In landscape the list, the activity and the details stand side by side. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg)
 - watch: Name, state and next step with one button. The activity becomes the last line only.
 - voice: Say the name, the state and the next step, then offer "read the last message" and "add a note".
 
 **Also consider**
 
-- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg)
-- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
+- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record.jpg)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
 - customer-profiles/who-and-what-now (not in the index yet)
 - customer-profiles/panel-beside-the-work (not in the index yet)
 - description-lists/press-a-value (not in the index yet)
@@ -135,8 +135,8 @@ The header stays; messages, parts, files and money each get a tab.
 - Gains: Hundreds of related rows get search and a real table; The counts say where something is before you press; Each tab can load on its own and has its own address; Easy to give one part to another team or to lock it
 - Costs: Things that belong together are pressed apart, and people switch back and forth; On a phone the later tabs are out of sight; An overview has to be designed and kept short, or people live in one tab and miss the rest
 - Seen in: Attio, HubSpot
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html (add `?state=tab`, `?state=empty-tab`, `?state=many`, `?state=locked-tab`, `?state=archived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/tabbed-record.html (add `?state=tab`, `?state=empty-tab`, `?state=many`, `?state=locked-tab`, `?state=archived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record-phone.jpg)
 
 **Anatomy**
 
@@ -201,17 +201,17 @@ The tabs become one row that scrolls sideways and stays under the top bar. The c
 
 **The same job elsewhere**
 
-- phone: With more than five parts: an overview with one row per part and its count, each opening a page of its own. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
+- phone: With more than five parts: an overview with one row per part and its count, each opening a page of its own. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 - tablet: The tabs stay. In landscape the overview can stand beside the open tab.
 - tv: Tabs along the top, moved through with left and right, with one part on the screen at a time.
-- desktop: In a tool people have open all day, records themselves are tabs and the parts move to the side. See Closable document tabs (`tabs/open-documents`): Each record you open gets a tab you can close, pin, move and reopen. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/open-documents.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/open-documents.jpg)
+- desktop: In a tool people have open all day, records themselves are tabs and the parts move to the side. See Closable document tabs (`tabs/open-documents`): Each record you open gets a tab you can close, pin, move and reopen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg)
 
 **Also consider**
 
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
-- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
-- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-tabs.jpg)
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Single-page record with section navigation (`record-pages/sections-on-one-page`): Everything on one long page, with a list of sections beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg)
+- Title with its sections (`page-headers/title-with-tabs`): The page and its parts are one block. The name stays, and the action in the corner changes with the part you are in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
 - wayfinding/parts-under-the-header (not in the index yet)
 
 ### 3. Three-column record page (`record-pages/three-column-record-page`)
@@ -224,8 +224,8 @@ Details at the left, activity in the middle, related records at the right.
 - Gains: Details, activity and related records without a press; Contacts, parts and files can be used from the activity; Every column has its fixed place, so people stop searching; Side columns can be hidden to read
 - Costs: Dense, and hard on new users; The activity column is narrow, long emails get tall; Needs another form on laptops at half width and on phones; Teams keep adding cards to the right column
 - Seen in: HubSpot
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/three-column-record-page.html (add `?state=column-hidden`, `?state=editing`, `?state=new-job`, `?state=archived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/three-column-record-page.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/three-column-record-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/three-column-record-page.html (add `?state=column-hidden`, `?state=editing`, `?state=new-job`, `?state=archived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page-phone.jpg)
 
 **Anatomy**
 
@@ -290,15 +290,15 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 
 - phone: Three tabs under the next step: Activity, Details, Related.
 - tablet: Two columns in landscape: details with related records under them, then the activity.
-- desktop: The same three columns, with a list of records in the place of the details. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/three-panes.jpg)
+- desktop: The same three columns, with a list of records in the place of the details. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg)
 - voice: Read name, status and next step, then offer details, last activity or the customer's phone number.
 
 **Also consider**
 
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
-- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record.jpg)
 - customer-profiles/panel-beside-the-work (not in the index yet)
-- Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/three-panes.jpg)
+- Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg)
 
 ### 4. Record page with highlights strip (`record-pages/summary-strip`)
 
@@ -310,8 +310,8 @@ Six key details in a strip under the title. Click one to see more or change it.
 - Gains: Most visits end without scrolling or a second press; The same fact is in the same spot on every record, so the eye learns it; A warning takes the first place and cannot be missed; Proof and change sit right under the fact
 - Costs: Choosing the six is a real decision, and everybody wants theirs in; Long values make the strip tall; It says little about how things got here
 - Seen in: Attio, Salesforce
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/summary-strip.html (add `?state=warning`, `?state=wrapped`, `?state=missing`, `?state=not-loaded`, `?state=archived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/summary-strip.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/summary-strip-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/summary-strip.html (add `?state=warning`, `?state=wrapped`, `?state=missing`, `?state=not-loaded`, `?state=archived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip-phone.jpg)
 
 **Anatomy**
 
@@ -375,14 +375,14 @@ Two columns and three rows, all visible under the name and the two buttons, with
 - phone: The same six in two columns directly under the name, with call and the main action above them.
 - watch: One fact per screen, turned through with the crown, the warning first.
 - voice: "Is the Hartwell laptop ready?" is answered with where it stands, when it is ready and what is left to pay.
-- car: Name, one fact and a call button. Nothing opens while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel/components/car/driving-state-list/preview.jpg)
+- car: Name, one fact and a call button. Nothing opens while driving. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
 
 **Also consider**
 
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
-- Record page with stage path (`record-pages/stage-on-top`): The steps of the work across the top, with what the current step still needs. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/stage-on-top.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/stage-on-top.jpg)
-- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-with-figures.jpg)
-- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Record page with stage path (`record-pages/stage-on-top`): The steps of the work across the top, with what the current step still needs. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top.jpg)
+- Title with key figures (`page-headers/title-with-figures`): Up to four counts under the name say where the work is. A press on one shows exactly those rows, with the next step beside them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg)
+- Stat with comparison (`stat-tiles/figure-against-usual`): Each figure carries a verdict in words: better, worse or about the same, and by how much against what. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg)
 - customer-profiles/panel-beside-the-work (not in the index yet)
 
 ### 5. Record page with stage path (`record-pages/stage-on-top`)
@@ -395,8 +395,8 @@ The steps of the work across the top, with what the current step still needs.
 - Gains: Anybody can take over: what is missing is written down; Time spent in a step is visible, so stuck work shows; Moving on without something leaves a reason behind; Past steps can be opened to see who did what
 - Costs: Takes the best part of the page, even when nothing is wrong; Needs one agreed path, and exceptions feel like mistakes; Six or more steps do not fit on a phone
 - Seen in: Salesforce
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/stage-on-top.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/stage-on-top-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top-phone.jpg)
 
 **Anatomy**
 
@@ -469,8 +469,8 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 
 **Also consider**
 
-- Record page with highlights strip (`record-pages/summary-strip`): Six key details in a strip under the title. Click one to see more or change it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/summary-strip.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/summary-strip.jpg)
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Record page with highlights strip (`record-pages/summary-strip`): Six key details in a strip under the title. Click one to see more or change it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/summary-strip.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
 - pipelines/asks-at-the-door (not in the index yet)
 - status-trackers/stages-with-dates (not in the index yet)
 - timelines/next-above-past (not in the index yet)
@@ -485,8 +485,8 @@ Everything on one long page, with a list of sections beside it.
 - Gains: Nothing is hidden behind a tab, so nothing is missed; The search and print of the browser just work; A part can be edited as a whole, with one Save; It grows: a tenth part does not change the layout
 - Costs: Long, and the last parts are far away; The page loads everything at once; The next step scrolls out of sight
 - Seen in: SAP UI5
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/sections-on-one-page.html (add `?state=scrolled`, `?state=folded`, `?state=editing`, `?state=archived`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html (add `?state=scrolled`, `?state=folded`, `?state=editing`, `?state=archived`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg)
 
 **Anatomy**
 
@@ -549,16 +549,16 @@ The list becomes one line that stays under the top bar: "In this job: Parts, 5 o
 
 - phone: One page with a line on top that says where you are and opens the list of parts.
 - tablet: The list of parts folds to the line on top in portrait and stands beside the page in landscape.
-- desktop: To see two far parts of one long record together, fold away what is between them. See Squeeze-to-Compare Document (`squeeze-document-compare`): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel/components/tablet/squeeze-document-compare/), [notes](https://mj1618.github.io/handfeel/components/tablet/squeeze-document-compare/component.json), [picture](https://mj1618.github.io/handfeel/components/tablet/squeeze-document-compare/preview.jpg)
+- desktop: To see two far parts of one long record together, fold away what is between them. See Squeeze-to-Compare Document (`squeeze-document-compare`): Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tablet/squeeze-document-compare/preview.jpg)
 - voice: Read the names of the parts with their one-line answers, then read the one that is asked for.
 
 **Also consider**
 
-- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/tabbed-record.jpg)
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Tabbed record page (`record-pages/tabbed-record`): The header stays; messages, parts, files and money each get a tab. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/tabbed-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/tabbed-record.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
 - wayfinding/contents-that-follow (not in the index yet)
 - form-layouts/long-form-with-contents (not in the index yet)
-- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel/web/data-display/accordions/previews/heading-with-an-answer.jpg)
+- Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg)
 
 ### 7. Record page with previous and next (`record-pages/through-the-list`)
 
@@ -570,8 +570,8 @@ A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - Gains: No going back to the list between two records; You know how much is left; One press per decision, with Undo in place; Goes on top of any other record layout
 - Costs: It has to remember a list that changes under you; Useless without a list, so the page needs a form without it; Tempts people to decide without reading
 - Seen in: Gmail, Zendesk
-- Live demo: https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html (add `?state=first`, `?state=last`, `?state=answered`, `?state=left-the-list`, `?state=changed-list`, `?state=from-a-link`, `?state=the-list`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg), [phone](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/through-the-list.html (add `?state=first`, `?state=last`, `?state=answered`, `?state=left-the-list`, `?state=changed-list`, `?state=from-a-link`, `?state=the-list`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list-phone.jpg)
 
 **Anatomy**
 
@@ -637,18 +637,18 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 
 **The same job elsewhere**
 
-- phone: For short decisions, swipe the row in the list and skip the record page. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/two-stage-swipe-triage/preview.jpg)
-- tablet: The list stays visible at the left, so the bar is not needed. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- phone: For short decisions, swipe the row in the list and skip the record page. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
+- tablet: The list stays visible at the left, so the bar is not needed. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - watch: Turn the crown to the next one, with one button for the usual answer.
-- desktop: The table stays, and the record opens beside it and changes with the arrow keys. See Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- desktop: The table stays, and the record opens beside it and changes with the arrow keys. See Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
 
 **Also consider**
 
 - triage-queues/one-at-a-time (not in the index yet)
-- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel/web/navigation/pagination/previews/next-and-previous.jpg)
+- Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg)
 - support-inboxes/just-give-me-the-next (not in the index yet)
-- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
 
 ## Pitfalls
 
@@ -685,14 +685,14 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
-- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
+- Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - timelines (not in the index yet)
 - description-lists (not in the index yet)
-- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
-- Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel/index/types/status-labels.md)
+- Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
+- Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md)
 - comments (not in the index yet)
-- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md)
+- Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 
 ## Sources
 

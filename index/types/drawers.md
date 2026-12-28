@@ -4,9 +4,9 @@
 View or edit one record without leaving the page.
 
 5 options: Modal drawer, Push side panel, Bottom sheet with snap points, Docked bottom panel, Stacked drawers. Most useful first. Address: `drawers`. Usefulness: 79 of 100. Section: Menus and overlays. Also called: side panel, slide-over, side sheet, bottom sheet, offcanvas, flyout panel, inspector, detail panel, split panel, peek.
-Try them side by side: https://mj1618.github.io/handfeel/?type=drawers
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=drawers
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ Slides over the dimmed page. Finish or close it to go back.
 - Gains: One clear task: nothing else can be pressed by mistake; Long forms fit, with Save always in view; Same behaviour from phone to wide screen; The list, its scroll and its filters are untouched underneath
 - Costs: The page behind cannot be used, so looking something up means closing; Going through ten records costs twenty presses; Needs a proper answer for unsaved changes
 - Seen in: Fluent 2 (overlay drawer), Base UI (drawer), shadcn/ui (sheet)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
 
 **Anatomy**
 
@@ -106,15 +106,15 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 
 **The same job elsewhere**
 
-- phone: A full-screen sheet with the same fixed head and footer. Swipe back or the cross closes it and asks when there are changes. See Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
+- phone: A full-screen sheet with the same fixed head and footer. Swipe back or the cross closes it and asks when there are changes. See Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
 - tablet: The same drawer at about 480 px in landscape; in portrait a centred form sheet does the same job.
 - watch: Not an overlay: the record is the next page, one value per screen, with Back.
 
 **Also consider**
 
-- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
-- Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
-- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
+- Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg)
 - table-filters/sheet-with-a-count (not in the index yet)
 - baskets/drawer-after-adding (not in the index yet)
 
@@ -128,8 +128,8 @@ Pushes the page aside. The list stays usable and the panel follows your clicks.
 - Gains: The next record is one press or one arrow key away; The list stays readable, searchable and in place; Pin one record and hold it against another; Nothing to save or lose when the panel changes
 - Costs: The list loses width, so some columns must go; Every field has to save itself, with Undo; Two places can have the focus, which needs clear keyboard rules; Has to turn into a page on small screens
 - Seen in: Notion (side peek), Fluent 2 (inline drawer), Cloudscape (split panel)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html (add `?state=closed`, `?state=pinned`, `?state=not-in-list`, `?state=on-hold`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html (add `?state=closed`, `?state=pinned`, `?state=not-in-list`, `?state=on-hold`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page-phone.jpg)
 
 **Anatomy**
 
@@ -198,16 +198,16 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 **The same job elsewhere**
 
 - phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See phone-navigation/one-list-then-in (not in the index yet)
-- tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - desktop: An inspector pane or a second window that follows the selection.
 
 **Also consider**
 
-- Docked bottom panel (`drawers/docked-below`): Opens under the table at full width. Drag the edge to change its height. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/docked-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/docked-below.jpg)
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
-- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/through-the-list.jpg)
+- Docked bottom panel (`drawers/docked-below`): Opens under the table at full width. Drag the edge to change its height. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
+- Table with side peek (`list-and-detail/peek-from-a-table`): A wide table; press a row and a panel slides over its right side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg)
+- Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
+- Record page with previous and next (`record-pages/through-the-list`): A bar with Previous, Next and "7 of 23" walks through the list you came from. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/through-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list.jpg)
 
 ### 3. Bottom sheet with snap points (`drawers/half-open-sheet`)
 
@@ -219,8 +219,8 @@ Drag it to one of three heights, so a list and a map share the screen.
 - Gains: Map and list at once on a phone; People choose how much they see, with one thumb; The first line is always there, even at the lowest stop; Tap a pin or a row, both open the same details
 - Costs: Dragging the sheet and scrolling the list are the same finger movement: hard to build well; Three heights need three good layouts; Not obvious without the buttons that do the same; Little room for forms
 - Seen in: Google Maps (details over a map you can still move), Apple Podcasts (small player that opens fully), Base UI (snap points)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html (add `?state=peek`, `?state=full`, `?state=one-stop`, `?state=all-delivered`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html (add `?state=peek`, `?state=full`, `?state=one-stop`, `?state=all-delivered`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg)
 
 **Anatomy**
 
@@ -288,7 +288,7 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 
 **The same job elsewhere**
 
-- phone: The native version, with a map that follows the finger and a sheet you can throw and catch. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- phone: The native version, with a map that follows the finger and a sheet you can throw and catch. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 - tablet: A card at the left edge with the same stops, or a fixed list beside the map in landscape.
 - car: No dragging: a short list next to the map, and one large button for the next stop.
 - desktop: A list beside the map, both in full. There is room, so nothing has to move. See maps/list-with-map (not in the index yet)
@@ -296,9 +296,9 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 **Also consider**
 
 - maps/list-with-map (not in the index yet)
-- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
+- Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 
 ### 4. Docked bottom panel (`drawers/docked-below`)
 
@@ -310,8 +310,8 @@ Opens under the table at full width. Drag the edge to change its height.
 - Gains: No column is lost in the list; A detail table can have eight columns of its own; Height can be shared out as the work needs it; Folds to one line without losing the choice
 - Costs: Only six or seven rows of the list stay in view; Long, narrow content looks lost in it; Eyes travel up and down between row and detail; Needs a different form on a phone
 - Seen in: Cloudscape (split panel at the bottom), Browser developer tools
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/docked-below.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/docked-below-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below-phone.jpg)
 
 **Anatomy**
 
@@ -380,9 +380,9 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 
 **Also consider**
 
-- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
-- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel/web/tables/data-tables/previews/opens-in-the-row.jpg)
-- Resizable split panes (`list-and-detail/dividers-you-can-move`): Drag the line between two panes to make one wider; fold away what you do not need. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/dividers-you-can-move.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
+- Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg)
+- Resizable split panes (`list-and-detail/dividers-you-can-move`): Drag the line between two panes to make one wider; fold away what you do not need. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/dividers-you-can-move.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg)
 
 ### 5. Stacked drawers (`drawers/drawer-over-drawer`)
 
@@ -394,8 +394,8 @@ A second drawer opens on top. The first one waits at its edge, unchanged.
 - Gains: Nothing typed in the first form is lost; The new record comes back already filled in; The edge of the first drawer shows where you are
 - Costs: Two saves with different reach have to be explained; Two levels of dimming and little of the page left; On a phone the first drawer is out of sight; Invites a third level
 - Seen in: Occam by Zuora (stacked drawers inside a drawer flow), Base UI (nested drawers)
-- Live demo: https://mj1618.github.io/handfeel/web/overlays/drawers/drawer-over-drawer.html (add `?state=one`, `?state=back`, `?state=new-product`, `?state=unsaved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/drawer-over-drawer.jpg), [phone](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/drawer-over-drawer-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/drawer-over-drawer.html (add `?state=one`, `?state=back`, `?state=new-product`, `?state=unsaved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer-phone.jpg)
 
 **Anatomy**
 
@@ -461,9 +461,9 @@ The second drawer covers the first completely, so the back button must carry the
 
 **Also consider**
 
-- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/create-if-missing.jpg)
-- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/over-the-page.jpg)
-- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/beside-the-page.jpg)
+- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg)
+- Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
+- Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
 
 ## Pitfalls
 
@@ -496,19 +496,19 @@ Not separate options. Vary these yourself.
 - page-examples/shop-orders-screen (not in the index yet)
 - page-examples/crm-screen (not in the index yet)
 - page-examples/logistics-screen (not in the index yet)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - order-handling (not in the index yet)
 
 ## Goes with
 
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
-- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel/index/types/list-and-detail.md)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
+- List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - table-filters (not in the index yet)
 - form-layouts (not in the index yet)
 - saving-changes (not in the index yet)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - maps (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 ## Sources
 

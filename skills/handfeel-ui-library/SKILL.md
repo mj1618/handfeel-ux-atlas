@@ -1,23 +1,23 @@
 ---
-name: handfeel
+name: handfeel-ui-library
 description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Asks the user once before it starts. Not for backend work, copy edits or bug fixes that do not change how a screen works.
 license: MIT
 metadata:
-  homepage: https://mj1618.github.io/handfeel/
+  homepage: https://mj1618.github.io/handfeel-ui-library/
 ---
 
-# Handfeel
+# handfeel-ui-library
 
-Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
+Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ui-library/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
 
-Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel/skills/handfeel/` plus the path):
+Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/` plus the path):
 [references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md).
 
 ## Ask once
 
 Before the first UI task of the session that is more than a quick check:
 
-> Shall I use the Handfeel process for UI work this session? I build two or three researched alternatives, have fresh agents try them blind, and keep the one that works. It costs more time and tokens, mostly on new pages. Otherwise I choose from the index and build.
+> Shall I use the handfeel-ui-library process for UI work this session? I build two or three researched alternatives, have fresh agents try them blind, and keep the one that works. It costs more time and tokens, mostly on new pages. Otherwise I choose from the index and build.
 
 - **Yes** holds for every UI task this session. **No:** use the index as a lookup and do not bring it up again.
 - Starting this skill by name, or project instructions that say to use it, is already a yes. If nobody can answer, take it as a no.

@@ -4,9 +4,9 @@
 See how things are going and where to look next.
 
 8 options: KPI overview dashboard, Task-first dashboard, Dashboard with tabs by area, Customisable widget dashboard, Cross-filter dashboard, Table of all locations, Written daily summary, Wall display dashboard. Most useful first. Address: `dashboards`. Usefulness: 86 of 100. Section: Dashboards. Also called: overview page, home page, admin dashboard, KPI dashboard, control panel, command centre, widgets, cross-filtering, multi-location dashboard, TV dashboard, wallboard.
-Try them side by side: https://mj1618.github.io/handfeel/?type=dashboards
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=dashboards
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -43,8 +43,8 @@ Four key figures on top, one chart under them, one table at the end.
 - Gains: Answers "is it normal?" in one look; The same three layers for every measure, so nothing new to learn; One period and one filter for the whole page
 - Costs: Shows that something changed, not what to do; Four figures have to be chosen well: the fifth never gets seen; Compares only two periods
 - Seen in: Shopify, Power BI
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html (add `?state=new-account`, `?state=part-failed`, `?state=loading`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html (add `?state=new-account`, `?state=part-failed`, `?state=loading`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg)
 
 **Anatomy**
 
@@ -105,18 +105,18 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 **The same job elsewhere**
 
 - phone: The same page with figures in two by two. As a home screen widget: one figure and its change.
-- phone: A widget that shows more of the same figures as it is made bigger. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/preview.jpg)
+- phone: A widget that shows more of the same figures as it is made bigger. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/preview.jpg)
 - watch: One figure on the watch face, for example 469 bookings. A press opens the four figures as a list.
-- tv: Fewer and larger figures that nobody has to press. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
-- email: A morning message with the same comparison in words. See Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
+- tv: Fewer and larger figures that nobody has to press. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
+- email: A morning message with the same comparison in words. See Written daily summary (`dashboards/the-day-in-sentences`): A few sentences say how the day went. Press a phrase to see the numbers. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg)
 
 **Also consider**
 
-- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg)
-- Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`): One tab per area, such as Money or Teachers, under one shared period. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/dashboard-with-tabs-by-area.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg)
-- Cross-filter dashboard (`dashboards/press-to-narrow`): Press a bar in one chart and all the other charts show only that. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/press-to-narrow.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/press-to-narrow.jpg)
+- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg)
+- Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`): One tab per area, such as Money or Teachers, under one shared period. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg)
+- Cross-filter dashboard (`dashboards/press-to-narrow`): Press a bar in one chart and all the other charts show only that. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg)
 - analytics-screen/overview-that-opens (not in the index yet)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 
 ### 2. Task-first dashboard (`dashboards/what-needs-you`)
 
@@ -128,8 +128,8 @@ A short list of things to do, each with its button. Figures come after.
 - Gains: Most visits end with something done, without opening another page; The day’s risk is on top, with a time; Says plainly when nothing is wrong
 - Costs: Every task needs a rule, a reason and an action built for it; Trends are easy to miss; If it lists things that do not matter, people stop reading it
 - Seen in: Shopify
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html (add `?state=none`, `?state=urgent`, `?state=many`, `?state=check-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html (add `?state=none`, `?state=urgent`, `?state=many`, `?state=check-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you-phone.jpg)
 
 **Anatomy**
 
@@ -188,17 +188,17 @@ One column. Time above the title, button full width under the text, menu beside 
 **The same job elsewhere**
 
 - phone: The same list. A single urgent item also comes as a notification with its button.
-- watch: One thing at a time with two answers, on the wrist. See Heard-There Flick (`heard-there-flick`): Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was. [Demo](https://mj1618.github.io/handfeel/components/watch/heard-there-flick/), [notes](https://mj1618.github.io/handfeel/components/watch/heard-there-flick/component.json), [picture](https://mj1618.github.io/handfeel/components/watch/heard-there-flick/preview.jpg)
+- watch: One thing at a time with two answers, on the wrist. See Heard-There Flick (`heard-there-flick`): Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/heard-there-flick/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/heard-there-flick/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/heard-there-flick/preview.jpg)
 - voice: "Two classes have no teacher tonight. Shall I ask Rosamund for the first?" One item, one question, then the next.
 - email: A morning message with the same rows. Each button opens the page at that row.
-- phone: An urgent thing with a time stays on the lock screen until it is settled. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: An urgent thing with a time stays on the lock screen until it is settled. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 
 **Also consider**
 
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - triage-queues/why-its-here (not in the index yet)
 - attention-insights/do-this-next (not in the index yet)
-- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
+- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
 
 ### 3. Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`)
 
@@ -210,8 +210,8 @@ One tab per area, such as Money or Teachers, under one shared period.
 - Gains: Each tab is short enough for one screen; An area can load, fail or be hidden by role on its own; A tab can be linked to and bookmarked
 - Costs: What is in a closed tab is not seen, so tabs have to carry marks; Two areas cannot be compared side by side; Easy to grow into ten tabs
 - Seen in: Metabase, Grafana
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/dashboard-with-tabs-by-area.html (add `?state=other-tab`, `?state=part-failed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html (add `?state=other-tab`, `?state=part-failed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg)
 
 **Anatomy**
 
@@ -262,17 +262,17 @@ The period fills its own row, then the tabs. Marks shrink to the number. If the 
 
 **The same job elsewhere**
 
-- phone: The tabs stay in one row under the title, and the page under them is one column. See Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
+- phone: The tabs stay in one row under the title, and the page under them is one column. See Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
 - tv: The areas follow each other by themselves, 20 seconds each, with the name large.
 - tablet: Areas stand in a list at the left and the open one at the right.
 - watch: One area per page, a swipe goes to the next.
 
 **Also consider**
 
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
-- Customisable widget dashboard (`dashboards/arrange-it-yourself`): Add, move, resize and remove blocks until the page suits you. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/arrange-it-yourself.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/arrange-it-yourself.jpg)
-- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel/web/navigation/tabs/previews/in-one-row.jpg)
-- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Customisable widget dashboard (`dashboards/arrange-it-yourself`): Add, move, resize and remove blocks until the page suits you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/arrange-it-yourself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself.jpg)
+- Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
+- Header and sidebar layout (`app-shells/sections-on-top-pages-at-side`): The top bar picks an area, the sidebar shows the pages of that area. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg)
 
 ### 4. Customisable widget dashboard (`dashboards/arrange-it-yourself`)
 
@@ -284,8 +284,8 @@ Add, move, resize and remove blocks until the page suits you.
 - Gains: One page serves many roles; People keep what they use and drop the rest; New blocks can be added without a redesign
 - Costs: Most people never change it, so the standard page still has to be right; Colleagues see different pages, which makes help harder; Dragging, sizes, phone order and undo are a lot to build
 - Seen in: Azure portal, Grafana
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/arrange-it-yourself.html (add `?state=editing`, `?state=adding`, `?state=reset`, `?state=empty`, `?state=no-access`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/arrange-it-yourself-phone.jpg)
 
 **Anatomy**
 
@@ -347,15 +347,15 @@ Two columns for small blocks, one for all others. Arranging becomes a plain list
 
 **The same job elsewhere**
 
-- phone: Pull a widget’s corner and it changes to the next layout that fits. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/breakpoint-widget-resizer/preview.jpg)
-- phone: Drag the add button to the place where the new thing should go. See Drag-to-Place Add Button (`drag-to-place-add-button`): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/), [notes](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/drag-to-place-add-button/preview.jpg)
+- phone: Pull a widget’s corner and it changes to the next layout that fits. See Breakpoint Widget Resizer (`breakpoint-widget-resizer`): Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/breakpoint-widget-resizer/preview.jpg)
+- phone: Drag the add button to the place where the new thing should go. See Drag-to-Place Add Button (`drag-to-place-add-button`): Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/drag-to-place-add-button/preview.jpg)
 - tablet: The same grid, two columns upright. Long press lifts a block, a second finger scrolls.
 - watch: A list of small widgets in an order that is set on the phone.
 
 **Also consider**
 
-- Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`): One tab per area, such as Money or Teachers, under one shared period. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/dashboard-with-tabs-by-area.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`): One tab per area, such as Money or Teachers, under one shared period. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - report-builders/choose-the-parts (not in the index yet)
 
 ### 5. Cross-filter dashboard (`dashboards/press-to-narrow`)
@@ -368,8 +368,8 @@ Press a bar in one chart and all the other charts show only that.
 - Gains: The question can change with every press, without a filter form; Shows causes that hide in averages; Always clear how the part differs from the whole
 - Costs: People have to find out that bars can be pressed; Needs all rows at hand, or a very fast server; Small groups give wild numbers, so there must be a limit
 - Seen in: Power BI, Metabase
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/press-to-narrow.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
 
 **Anatomy**
 
@@ -427,16 +427,16 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 **The same job elsewhere**
 
 - tablet: Two charts beside each other. A finger held on a bar shows only that until it is lifted.
-- terminal: Bars over time in the terminal. Choosing one shows only the lines of that moment. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/log-histogram-time-hop/preview.jpg)
+- terminal: Bars over time in the terminal. Choosing one shows only the lines of that moment. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
 - phone: When there are more than four ways to split, a filter sheet with a live count is easier. See table-filters/sheet-with-a-count (not in the index yet)
 - voice: Ask in steps: "How many did not come?" then "Only before eight." The answer always repeats what is chosen.
 
 **Also consider**
 
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - table-filters/panel-at-the-side (not in the index yet)
 - analytics-screen/one-question (not in the index yet)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 
 ### 6. Table of all locations (`dashboards/table-of-all-locations`)
 
@@ -448,8 +448,8 @@ One row per site or client with the same figures. A press opens its dashboard.
 - Gains: Finds the odd one out in seconds; Grows from 5 to 200 rows without a new design; Every site is judged by the same figures
 - Costs: Dense: needs somebody who comes back to it; No picture over time until a row is opened; Unfair to small or new sites if totals are compared, so a share is needed too
 - Seen in: Oracle
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
 
 **Anatomy**
 
@@ -505,15 +505,15 @@ The table becomes a list: name and one figure, then what is wrong in words. A se
 
 **The same job elsewhere**
 
-- phone: Name and one figure on the first line, what is wrong on the second. See Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel/web/tables/small-screen-tables/previews/two-line-rows.jpg)
+- phone: Name and one figure on the first line, what is wrong on the second. See Two-line mobile rows (`small-screen-tables/two-line-rows`): Each row becomes a two-line list item. Press it to see every field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/two-line-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/small-screen-tables/previews/two-line-rows.jpg)
 - tablet: List of sites at the left, the open one at the right.
 - voice: "Which studio is emptiest?" Name, figure, then: "Shall I say why?".
 - email: A weekly message with only the sites that need a look.
 
 **Also consider**
 
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
-- Cross-filter dashboard (`dashboards/press-to-narrow`): Press a bar in one chart and all the other charts show only that. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/press-to-narrow.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/press-to-narrow.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Cross-filter dashboard (`dashboards/press-to-narrow`): Press a bar in one chart and all the other charts show only that. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg)
 - bar-share-charts/ranked-bars (not in the index yet)
 
 ### 7. Written daily summary (`dashboards/the-day-in-sentences`)
@@ -526,8 +526,8 @@ A few sentences say how the day went. Press a phrase to see the numbers.
 - Gains: Can be read in 15 seconds, by anybody; Says what was unusual and leaves the rest out; Works the same in an email or read aloud
 - Costs: One wrong sentence costs all trust; Hard to compare over many days; Rules, or a careful writer, are needed for every sentence
 - Seen in: Power BI, Tableau
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
 
 **Anatomy**
 
@@ -593,8 +593,8 @@ The same text at 18 px. The proof opens under the paragraph in full width, so th
 
 **Also consider**
 
-- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - attention-insights/speaks-when-it-shifts (not in the index yet)
 - report-builders/sent-by-itself (not in the index yet)
 
@@ -608,8 +608,8 @@ A few very large numbers that update by themselves, for a screen on the wall.
 - Gains: Readable from across the room; Everybody sees the same without asking; Shows by itself when it is out of date
 - Costs: Nothing can be looked up on it; Space for one main message and three figures; Needs a live source, and care about what visitors may see
 - Seen in: Geckoboard
-- Live demo: https://mj1618.github.io/handfeel/web/dashboards/dashboards/live-on-the-wall.html (add `?state=calm`, `?state=no-teacher`, `?state=stale`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [phone](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html (add `?state=calm`, `?state=no-teacher`, `?state=stale`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg)
 
 **Anatomy**
 
@@ -668,14 +668,14 @@ On a screen that hangs upright the type is larger and the classes stand in two c
 **The same job elsewhere**
 
 - tv: Open the address in the browser of the TV. The remote needs only OK for full screen.
-- phone: The next class and its number stay at the top of the phone while something else is open. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/cutout-activity-pill/preview.jpg)
+- phone: The next class and its number stay at the top of the phone while something else is open. See Cutout Activity Pill (`cutout-activity-pill`): Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/cutout-activity-pill/preview.jpg)
 - tablet: On a stand at the front desk, with the check-in list beside the numbers.
 - watch: Minutes to the next class and how many are here, on the watch face.
 
 **Also consider**
 
-- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/what-needs-you.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel/web/dashboards/dashboards/previews/figures-then-detail.jpg)
+- Task-first dashboard (`dashboards/what-needs-you`): A short list of things to do, each with its button. Figures come after. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg)
+- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - booking-screen/front-desk (not in the index yet)
 
 ## Pitfalls
@@ -713,15 +713,15 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
-- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel/index/types/stat-tiles.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
+- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
 - trend-charts (not in the index yet)
 - bar-share-charts (not in the index yet)
 - date-ranges (not in the index yet)
 - attention-insights (not in the index yet)
 - setup-checklists (not in the index yet)
-- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md)
-- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel/index/types/loading.md)
+- Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+- Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 
 ## Sources
 

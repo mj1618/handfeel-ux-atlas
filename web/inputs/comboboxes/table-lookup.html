@@ -70,7 +70,7 @@
   @media (max-width: 640px) {
     #look { height: 100dvh; } #look .ui-dialog__head { padding: var(--sp-3) var(--sp-2) 0 var(--sp-4); }
     .look__tools { grid-template-columns: minmax(0, 1fr) auto; padding: var(--sp-2) var(--sp-4) var(--sp-3); } .look__tools > .ui-control { grid-column: 1; }
-    .look__more { display: inline-flex; } .look__filters { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .look__filters:not(.is-open) { display: none; }
+    .look__more { display: inline-flex; } .look__filters { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .look__filters > input { grid-column: 1 / -1; } .look__filters:not(.is-open) { display: none; }
     .look__scroll .ui-table--reflow tbody tr { min-height: 68px; } .look__scroll :is(th, td):first-child { padding-left: 0; }
     .look__scroll .ui-table--reflow [data-m="status"] { font-size: var(--fs-13); margin-top: 0; color: var(--text-muted); }
     .look__scroll .ui-table--reflow [data-m="end"] { text-align: right; }
@@ -339,7 +339,8 @@
     at('found').textContent = shown.length ? `${people(shown.length)}. Select a row to choose.` : people(0);
   }
   let wait; const refresh = (soon) => { clearTimeout(wait); const run = () => { limit = 50; at('scroll').scrollTop = 0; draw(); hf.announce(people(shown.length)); }; if (soon) run(); else wait = setTimeout(run, 120); };
-  function openLook(q = '') { box.value = q; limit = 50; heads(); ui.open(look, at('open-look')); draw(); at('scroll').scrollTop = 0; box.focus(); if (!hf.preview) box.select(); }
+  function openLook(q = '') { box.value = q; limit = 50; heads(); ui.open(look, at('open-look')); draw(); at('scroll').scrollTop = 0; box.focus(); field.tell(field.value && field.input.value.startsWith(field.value.name) ? field_help() : ''); if (!hf.preview) box.select(); }
+  const field_help = () => `${field.value.phone} · ${esc(field.value.city)}`;
   const press = (id) => { const r = CUSTOMERS[id]; if (r.stop) return; ui.close(look); field.set(r); field.input.focus(); hf.announce(`${field.input.value} chosen`); };
 
   at('open-look').onclick = () => openLook(field.value ? '' : field.input.value.trim());

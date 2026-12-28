@@ -4,9 +4,9 @@
 Let someone open or do anything quickly, without going through menus.
 
 7 options: Command palette, Global search in the top bar, Command palette with action panel, Slash menu, Quick actions sheet, AI command bar, Multi-step command. Most useful first. Address: `launchers`. Usefulness: 84 of 100. Section: Navigation. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar.
-Try them side by side: https://mj1618.github.io/handfeel/?type=launchers
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=launchers
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -42,8 +42,8 @@ Press Cmd+K, type a few letters, and open a page or start an action.
 - Gains: One thing to learn for everything; Same few keys from every page; Teaches the direct shortcuts as people use it
 - Costs: Nobody finds it without a visible button; Actions on a record need a page change first; Ranking very different kinds of things in one list is hard to get right
 - Seen in: GitHub, Intercom
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette-phone.jpg)
 
 **Anatomy**
 
@@ -106,17 +106,17 @@ Fills the screen with the field at the top and a close button. Rows are at least
 
 **The same job elsewhere**
 
-- phone: A sheet from a button under the thumb, with likely actions first and search second. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/phone-quick-actions.jpg)
-- desktop: The same key and list outside the browser, for the whole computer. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
-- terminal: A few scattered letters shrink a long list, with a preview of the marked line. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
-- console: Eight fixed slots around a stick replace a typed list. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/preview.jpg)
-- voice: Say the name of the thing or the action, and cut in when it goes the wrong way. See Voice Barge-In Live (`voice-barge-in-live`): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/), [notes](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/preview.jpg)
+- phone: A sheet from a button under the thumb, with likely actions first and search second. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions.jpg)
+- desktop: The same key and list outside the browser, for the whole computer. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
+- terminal: A few scattered letters shrink a long list, with a preview of the marked line. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
+- console: Eight fixed slots around a stick replace a typed list. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/preview.jpg)
+- voice: Say the name of the thing or the action, and cut in when it goes the wrong way. See Voice Barge-In Live (`voice-barge-in-live`): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/preview.jpg)
 
 **Also consider**
 
-- Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
-- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
+- Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg)
 
 ### 2. Global search in the top bar (`launchers/jump-box`)
 
@@ -128,8 +128,8 @@ A search field that is always visible and finds every kind of record.
 - Gains: Found without being told; Names, numbers and words inside documents all work; A results page takes over when there are many
 - Costs: Takes a permanent place in the top bar; Does not do anything, only opens; People expect it to search everything, so gaps feel like faults
 - Seen in: Stripe, Linear
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html (add `?state=typing`, `?state=letters`, `?state=none`, `?state=results-page`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html (add `?state=typing`, `?state=letters`, `?state=none`, `?state=results-page`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box-phone.jpg)
 
 **Anatomy**
 
@@ -193,16 +193,16 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 **The same job elsewhere**
 
 - phone: The same field, opened over the whole screen with a back arrow.
-- terminal: Filter a list by letters, with a preview instead of a second line. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/fuzzy-finder-preview/preview.jpg)
+- terminal: Filter a list by letters, with a preview instead of a second line. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
 - car: Say a name; three large results, and nothing to type while moving.
 - tv: Last opened first, then voice. Letters on a remote are the last resort.
 
 **Also consider**
 
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/everything-by-kind.jpg)
-- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel/web/inputs/search-boxes/previews/results-page.jpg)
-- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- Grouped global search (`search-boxes/everything-by-kind`): One search over customers, orders, items and suppliers, grouped by kind. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg)
+- Search results page (`search-boxes/results-page`): Results get their own page, with filters, sorting and a link to share. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg)
+- Search-centred navbar (`navbars/search-in-the-middle`): A wide search field fills the middle, with only a few links beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg)
 
 ### 3. Command palette with action panel (`launchers/action-panel`)
 
@@ -214,8 +214,8 @@ Find a record, then press Cmd+K again to see everything you can do to it.
 - Gains: Acts on a record without opening its page; The first list stays short, because actions are kept apart; Every action shows its key, so people grow faster
 - Costs: Two layers to understand; Each kind of record needs its own ordered list of actions; Many shortcuts to keep free of clashes
 - Seen in: Raycast
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/action-panel.html (add `?state=list`, `?state=move-to`, `?state=nothing-found`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html (add `?state=list`, `?state=move-to`, `?state=nothing-found`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel-phone.jpg)
 
 **Anatomy**
 
@@ -278,16 +278,16 @@ The launcher fills the screen. Each row has a dots button and the foot has a lar
 
 **The same job elsewhere**
 
-- desktop: The original form, as a launcher for the whole computer. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/action-panel-launcher/preview.jpg)
-- phone: A long press on a person opens the same actions in a sheet. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/phone-quick-actions.jpg)
-- spatial: A few actions beside the hand, for the thing being looked at. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/preview.jpg)
-- console: Hold a button, flick to the action, let go. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel/components/console/slow-time-radial-wheel/preview.jpg)
+- desktop: The original form, as a launcher for the whole computer. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
+- phone: A long press on a person opens the same actions in a sheet. See Quick actions sheet (`launchers/phone-quick-actions`): On a phone, one button opens a sheet with the most likely actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/phone-quick-actions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions.jpg)
+- spatial: A few actions beside the hand, for the thing being looked at. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/preview.jpg)
+- console: Hold a button, flick to the action, let go. See Slow-Time Radial Wheel (`slow-time-radial-wheel`): Hold a shoulder button to slow the world, flick to one of eight slots, cycle inside it, and release to equip. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/), [notes](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/console/slow-time-radial-wheel/preview.jpg)
 
 **Also consider**
 
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/with-search-inside.jpg)
-- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/actions-on-the-row.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- Searchable menu (`menus/with-search-inside`): A search field on top of the menu. Type a few letters, press Enter. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg)
+- Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
 
 ### 4. Slash menu (`launchers/slash-menu`)
 
@@ -299,8 +299,8 @@ Type / while writing to put in a heading, a fact or ready text.
 - Gains: Hands stay on the keys, eyes on the line; Facts come from the record, so they are not retyped wrongly; No toolbar needed
 - Costs: The character is a secret without a hint; Exact behaviour at the cursor is demanding to build; Only works inside a text
 - Seen in: Notion, GitHub, Google Docs
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/slash-menu.html (add `?state=filtering`, `?state=nothing-found`, `?state=writing`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/slash-menu.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/slash-menu-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/slash-menu.html (add `?state=filtering`, `?state=nothing-found`, `?state=writing`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/slash-menu.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/slash-menu-phone.jpg)
 
 **Anatomy**
 
@@ -379,8 +379,8 @@ On a phone, one button opens a sheet with the most likely actions.
 - Gains: Two taps and no typing for the usual things; Everything is written out, so nothing has to be learned; Same sheet for the whole product and for one person
 - Costs: Weak guesses make the best places worthless; Covers the list behind it; A long press is invisible, so it needs a button as well
 - Seen in: Android
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/phone-quick-actions.html (add `?state=person`, `?state=typing`, `?state=closed`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/phone-quick-actions.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/phone-quick-actions-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/phone-quick-actions.html (add `?state=person`, `?state=typing`, `?state=closed`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/phone-quick-actions-phone.jpg)
 
 **Anatomy**
 
@@ -441,17 +441,17 @@ This is the phone form. On a wide screen use the command palette or the action p
 
 **The same job elsewhere**
 
-- desktop: A shortcut and typing replace the button and the guesses. See Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- desktop: The same actions for one person, with keys. See Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/action-panel.jpg)
-- phone: Three actions chosen by pulling the page down and sliding. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/pull-action-picker/preview.jpg)
-- phone: A sheet with several heights, when what is behind must stay usable. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/detent-place-sheet/preview.jpg)
+- desktop: A shortcut and typing replace the button and the guesses. See Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- desktop: The same actions for one person, with keys. See Command palette with action panel (`launchers/action-panel`): Find a record, then press Cmd+K again to see everything you can do to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/action-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/action-panel.jpg)
+- phone: Three actions chosen by pulling the page down and sliding. See Pull-Down Action Picker (`pull-action-picker`): Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/pull-action-picker/preview.jpg)
+- phone: A sheet with several heights, when what is behind must stay usable. See Three-Stop Map Sheet (`detent-place-sheet`): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/preview.jpg)
 - watch: One likely action per screen, with the reason above it.
-- spatial: A few actions beside the open hand. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel/components/spatial/palm-up-hand-menu/preview.jpg)
+- spatial: A few actions beside the open hand. See Palm-Up Hand Menu (`palm-up-hand-menu`): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/preview.jpg)
 
 **Also consider**
 
-- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel/index/types/menus.md), [demo](https://mj1618.github.io/handfeel/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel/web/overlays/menus/previews/sheet-from-below.jpg)
-- Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel/web/overlays/drawers/previews/half-open-sheet.jpg)
+- Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
+- Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 - phone-navigation/bottom-bar (not in the index yet)
 
 ### 6. AI command bar (`launchers/ask-bar`)
@@ -464,8 +464,8 @@ Type what you want in plain words, check the proposed changes, confirm.
 - Gains: Replaces filters, ticks and a bulk menu with one sentence; Shows clashes and consequences before anything happens; Works with dictation
 - Costs: Its limits cannot be seen, so people try things it cannot do; Needs a language model, checks and real undo; Reading a proposal takes longer than pressing a known button
 - Seen in: Shopify Sidekick
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/ask-bar.html (add `?state=unsure`, `?state=not-allowed`, `?state=lost`, `?state=done`, `?state=empty`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/ask-bar.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/ask-bar-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html (add `?state=unsure`, `?state=not-allowed`, `?state=lost`, `?state=done`, `?state=empty`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar-phone.jpg)
 
 **Anatomy**
 
@@ -529,15 +529,15 @@ The same order in one column. The two buttons share the width, days are listed o
 
 **The same job elsewhere**
 
-- phone: Say it aloud and cut in to correct it; still confirm on the screen. See Voice Barge-In Live (`voice-barge-in-live`): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/), [notes](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/voice-barge-in-live/preview.jpg)
-- terminal: An agent shows its plan and waits until it is approved. See Plan Approval Prompt (`plan-approval-prompt`): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel/components/terminal/plan-approval-prompt/), [notes](https://mj1618.github.io/handfeel/components/terminal/plan-approval-prompt/component.json), [picture](https://mj1618.github.io/handfeel/components/terminal/plan-approval-prompt/preview.jpg)
-- home: A speaker shows that it is listening. Limit it to changes that are easy to undo. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel/components/home/voice-attention-ring/preview.jpg)
+- phone: Say it aloud and cut in to correct it; still confirm on the screen. See Voice Barge-In Live (`voice-barge-in-live`): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/preview.jpg)
+- terminal: An agent shows its plan and waits until it is approved. See Plan Approval Prompt (`plan-approval-prompt`): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/preview.jpg)
+- home: A speaker shows that it is listening. Limit it to changes that are easy to undo. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/preview.jpg)
 
 **Also consider**
 
 - prompt-boxes/start-from-examples (not in the index yet)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
+- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 7. Multi-step command (`launchers/step-by-step-command`)
 
@@ -549,8 +549,8 @@ Pick a command, and the same box asks for each detail in turn.
 - Gains: No form opens and the hands never leave the keys; Each step only offers what is possible, such as free times; Everything chosen stays in sight
 - Costs: Slower than a form for a first try; Parts come in a fixed order; No room for notes or anything unusual
 - Seen in: Visual Studio Code, Todoist
-- Live demo: https://mj1618.github.io/handfeel/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/step-by-step-command.jpg), [phone](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/step-by-step-command.html (add `?state=choose`, `?state=taken`, `?state=check`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/step-by-step-command-phone.jpg)
 
 **Anatomy**
 
@@ -612,15 +612,15 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 
 **The same job elsewhere**
 
-- phone: One question per screen with large answers. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- phone: One question per screen with large answers. See One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
 - voice: The assistant asks for whatever is missing, then reads the whole thing back.
 - terminal: A command that asks for each missing argument in turn.
 
 **Also consider**
 
-- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
-- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg)
+- One question per page (`multi-step-forms/one-question-at-a-time`): Each page asks one question, and your answer decides the next one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/one-question-at-a-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/one-question-at-a-time.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ## Pitfalls
 
@@ -648,7 +648,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel/index/types/app-shells.md)
+- App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
 - health-screen (not in the index yet)
 - booking-screen (not in the index yet)
 - crm-screen (not in the index yet)
@@ -657,11 +657,11 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel/index/types/sidebars.md)
-- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel/index/types/search-boxes.md)
-- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel/index/types/menus.md)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
+- Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
+- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+- Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - text-editors (not in the index yet)
 - phone-navigation (not in the index yet)
 

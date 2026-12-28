@@ -1,6 +1,6 @@
 # Contributing
 
-People and agents follow the same rules. Handfeel is a UX index: people and agents come to see the genuinely different ways to do something, choose one and rebuild it themselves.
+People and agents follow the same rules. handfeel-ui-library is a UX index: people and agents come to see the genuinely different ways to do something, choose one and rebuild it themselves.
 
 | You have | Goes in | Contract |
 |---|---|---|

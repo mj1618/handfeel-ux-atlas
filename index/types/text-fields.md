@@ -4,9 +4,9 @@
 Type a short or long piece of text and know at once whether it is what was wanted.
 
 6 options: Hint first, error after, Grows, counts, never cuts off, Reads as text, edits in place, Tidies what you type, Checks as you type, Starts from a template. Most useful first. Address: `text-fields`. Usefulness: 99 of 100. Section: Inputs. Also called: input, text box, textarea, text input, form field, label and hint, character counter, inline edit, input mask, phone number field.
-Try them side by side: https://mj1618.github.io/handfeel/?type=text-fields
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=text-fields
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -41,8 +41,8 @@ Help stands above the box before you type; if the answer is wrong, the fix takes
 - Gains: Nobody is told off while still typing; Hint and error share one place, so an ordinary error moves nothing; Works without a server, with autofill, paste and password managers
 - Costs: A mistake is only seen after leaving the box; The hint is gone while the error shows, so the error has to repeat the rule; Every error has to be written by hand to be useful
 - Seen in: GOV.UK Design System (label, hint above the box, specific errors), Base UI (label, description and error tied to one control)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html (add `?state=empty`, `?state=filled`, `?state=fixed`, `?state=read-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html (add `?state=empty`, `?state=filled`, `?state=fixed`, `?state=read-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error-phone.jpg)
 
 **Anatomy**
 
@@ -108,16 +108,16 @@ Same order, full width, 16 px text so the page does not zoom, boxes 44 px high. 
 **The same job elsewhere**
 
 - phone: The same field at full width; the keyboard fits the answer and the Next key moves on.
-- tv: Avoid typing: offer a code to finish on a phone, or a letter wheel for a gamepad. See Daisywheel Text Entry (`daisywheel-text-entry`): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/), [notes](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/component.json), [picture](https://mj1618.github.io/handfeel/components/console/daisywheel-text-entry/preview.jpg)
+- tv: Avoid typing: offer a code to finish on a phone, or a letter wheel for a gamepad. See Daisywheel Text Entry (`daisywheel-text-entry`): Type with a gamepad: push the stick at one of eight petals, then press the face button that matches the letter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/), [notes](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/console/daisywheel-text-entry/preview.jpg)
 - voice: Asks one question, reads the answer back and asks again only for the part it did not catch.
 
 **Also consider**
 
-- Grows, counts, never cuts off (`text-fields/grows-and-counts`): The box grows with the text; going over the limit is allowed, the extra is marked where it stands, and one press selects it. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/grows-and-counts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/grows-and-counts.jpg)
-- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type.jpg)
-- Tidies what you type (`text-fields/tidies-what-you-type`): Type or paste it in any form; on leaving, the field reads it, writes it neatly, says what it understood and offers your own text back. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/tidies-what-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/tidies-what-you-type.jpg)
-- Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/edits-in-place.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
+- Grows, counts, never cuts off (`text-fields/grows-and-counts`): The box grows with the text; going over the limit is allowed, the extra is marked where it stands, and one press selects it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/grows-and-counts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts.jpg)
+- Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg)
+- Tidies what you type (`text-fields/tidies-what-you-type`): Type or paste it in any form; on leaving, the field reads it, writes it neatly, says what it understood and offers your own text back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg)
+- Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 
 ### 2. Grows, counts, never cuts off (`text-fields/grows-and-counts`)
 
@@ -129,8 +129,8 @@ The box grows with the text; going over the limit is allowed, the extra is marke
 - Gains: A long paste survives whole, so it can be shortened instead of typed again; You see all you wrote without scrolling in a small window; The counter is silent until it matters
 - Costs: Everything below moves down as the box grows; Marking the extra needs a copy of the text behind the box, which must match it exactly; The limit must be checked again on the server, counted in the same way
 - Seen in: GOV.UK Design System (typing past the limit is allowed, and the count can wait for a threshold)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/grows-and-counts.html (add `?state=empty`, `?state=near-limit`, `?state=long`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/grows-and-counts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/grows-and-counts-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/grows-and-counts.html (add `?state=empty`, `?state=near-limit`, `?state=long`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts-phone.jpg)
 
 **Anatomy**
 
@@ -192,13 +192,13 @@ The box grows to at most 44% of the screen height, so the line below stays above
 **The same job elsewhere**
 
 - phone: The same box, growing to under half the screen.
-- phone: For a message that is faster to say than to type. See Hold, Slide, Lock Voice Recorder (`hold-slide-lock-voice-note`): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel/components/phone/hold-slide-lock-voice-note/), [notes](https://mj1618.github.io/handfeel/components/phone/hold-slide-lock-voice-note/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/hold-slide-lock-voice-note/preview.jpg)
+- phone: For a message that is faster to say than to type. See Hold, Slide, Lock Voice Recorder (`hold-slide-lock-voice-note`): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/preview.jpg)
 - watch: Dictate it and read it back; a limit is told as "too long, shorten it on your phone".
 
 **Also consider**
 
-- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Starts from a template (`text-fields/filled-from-a-template`): A menu drops in ready text with what is known written in; Tab walks the blanks, and an unfilled one stops the send. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/filled-from-a-template.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/filled-from-a-template.jpg)
+- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg)
+- Starts from a template (`text-fields/filled-from-a-template`): A menu drops in ready text with what is known written in; Tab walks the blanks, and an unfilled one stops the send. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg)
 - message-composers/line-that-grows (not in the index yet)
 - text-editors/few-tools-in-a-form (not in the index yet)
 
@@ -212,8 +212,8 @@ The value is plain text until you press it; then the same words become a box in 
 - Gains: No edit page and no edit mode: one press, type, Enter; The screen stays calm because boxes only appear when needed; Each change is saved, undone and reported by itself
 - Costs: Newcomers do not see that text can be changed without the pencil; Saving on leaving needs an undo, or slips become data; One request for each field, and each can fail alone
 - Seen in: PatternFly (pencil, then save and cancel for a single field)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/edits-in-place.html (add `?state=editing`, `?state=error`, `?state=not-saved`, `?state=view-only`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/edits-in-place.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/edits-in-place-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html (add `?state=editing`, `?state=error`, `?state=not-saved`, `?state=view-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place-phone.jpg)
 
 **Anatomy**
 
@@ -285,10 +285,10 @@ Label above the value, result to the right of the label. The pencil is always th
 
 **Also consider**
 
-- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/record-pages/previews/story-and-facts.jpg)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel/index/types/data-tables.md)
+- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg)
+- Main column with details sidebar (`record-pages/story-and-facts`): Activity in the wide column, editable details in a sidebar next to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg)
+- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 
 ### 4. Tidies what you type (`text-fields/tidies-what-you-type`)
 
@@ -300,8 +300,8 @@ Type or paste it in any form; on leaving, the field reads it, writes it neatly, 
 - Gains: Every way of writing it is accepted, also from a letter or an email signature; Reading it back catches a wrong country or a missing digit; What is stored is clean, so search and dialling work
 - Costs: Text that changes by itself can worry people, so it must be explained and be reversible; Each kind of number needs its own rules, kept up to date; Real but unusual numbers must still get through
 - Seen in: intl-tel-input (formats international numbers as they are typed), GOV.UK advises to accept any format, and warns that a country code added by the form confused people
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/tidies-what-you-type.html (add `?state=raw`, `?state=invalid`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=raw`, `?state=invalid`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
 
 **Anatomy**
 
@@ -363,15 +363,15 @@ Telephone keyboard for the number. The result goes under the box instead of besi
 **The same job elsewhere**
 
 - phone: The same, with the number keyboard; better still, offer the number of this phone through autofill.
-- phone: Card numbers have a fixed length, so there the grouping can happen while typing. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/preview.jpg)
+- phone: Card numbers have a fixed length, so there the grouping can happen while typing. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/preview.jpg)
 - voice: Reads the number back in groups and asks "Is that right?".
 
 **Also consider**
 
-- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
+- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg)
+- Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/typed-money.jpg)
 - address-fields/search-then-check (not in the index yet)
-- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
+- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
 
 ### 5. Checks as you type (`text-fields/checks-while-you-type`)
 
@@ -383,8 +383,8 @@ The field asks the server whenever you pause and answers under the box: free, or
 - Gains: No round trip through Save to learn that a name is gone; Free suggestions turn a dead end into one press; The rest of the form stays usable during the check
 - Costs: Needs a fast, rate-limited endpoint, and still a second check on save; Anyone can use it to find out which names exist; Five states to design, two of which are about a bad connection
 - Seen in: GitHub (its public auto-check element validates an input against a server)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html (add `?state=idle`, `?state=checking`, `?state=free`, `?state=offline`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html (add `?state=idle`, `?state=checking`, `?state=free`, `?state=offline`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg)
 
 **Anatomy**
 
@@ -452,9 +452,9 @@ The fixed part of the address moves above the box inside the same frame, so the 
 
 **Also consider**
 
-- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/hint-then-error.jpg)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
+- Hint first, error after (`text-fields/hint-then-error`): Help stands above the box before you type; if the answer is wrong, the fix takes its place once you leave, and goes the moment it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/hint-then-error.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/hint-then-error.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
+- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
 ### 6. Starts from a template (`text-fields/filled-from-a-template`)
 
@@ -466,8 +466,8 @@ A menu drops in ready text with what is known written in; Tab walks the blanks, 
 - Gains: A full, polite note in a few key presses; Nobody forgets a part, and no "Dear [name]" goes out; The text stays free: every word can still be changed
 - Costs: Somebody has to write and look after the templates; Notes start to sound alike; Tab does something else inside this box until the blanks are done
 - Seen in: TextExpander (single-line, multi-line, date and pop-up menu fill-ins in snippets; there every one is optional)
-- Live demo: https://mj1618.github.io/handfeel/web/inputs/text-fields/filled-from-a-template.html (add `?state=empty`, `?state=missing-value`, `?state=finished`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/filled-from-a-template.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html (add `?state=empty`, `?state=missing-value`, `?state=finished`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg)
 
 **Anatomy**
 
@@ -535,7 +535,7 @@ No Tab key there, so "Next blank" under the box does that job. Ready answers wra
 
 **Also consider**
 
-- Grows, counts, never cuts off (`text-fields/grows-and-counts`): The box grows with the text; going over the limit is allowed, the extra is marked where it stands, and one press selects it. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/grows-and-counts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/text-fields/previews/grows-and-counts.jpg)
+- Grows, counts, never cuts off (`text-fields/grows-and-counts`): The box grows with the text; going over the limit is allowed, the extra is marked where it stands, and one press selects it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/grows-and-counts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/grows-and-counts.jpg)
 - message-composers/ready-texts (not in the index yet)
 
 ## Pitfalls
@@ -566,19 +566,19 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - message-composers (not in the index yet)
-- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel/index/types/multi-step-forms.md)
+- Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
 
 ## Goes with
 
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md)
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel/index/types/selects.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
+- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
+- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 - saving-changes (not in the index yet)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

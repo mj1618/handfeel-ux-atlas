@@ -4,7 +4,7 @@ Hand everything below the line to one sub-agent per batch.
 
 ---
 
-You are building one part of Handfeel, a UX index. Agents and people come here to see **all the genuinely different ways** to do a page, a layout
+You are building one part of handfeel-ui-library, a UX index. Agents and people come here to see **all the genuinely different ways** to do a page, a layout
 or a component, choose one fast, and rebuild its UX themselves. Nobody takes our source. The value is the right set of approaches, an honest comparison,
 a behaviour description precise enough to rebuild from, and a demo that looks and works like the best product in its field.
 

@@ -4,9 +4,9 @@
 Learn what happened, or what to watch for, right where it matters, and put it right from there.
 
 4 options: At the control, Note in the section, On the thing itself, Opens to the details. Most useful first. Address: `inline-messages`. Usefulness: 89 of 100. Section: Messages and states. Also called: alert, callout, inline alert, notice, helper message, warning box, section message, message bar, status message, infobox, inline notification, problem list.
-Try them side by side: https://mj1618.github.io/handfeel/?type=inline-messages
+Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=inline-messages
 
-Optional, and the user's decision: the [Handfeel skill](https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
+Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
 
 ## Choose
@@ -39,8 +39,8 @@ The answer to a press appears right under the button that was pressed, with the 
 - Gains: Seen without searching, because the eye is already there; Several answers can stand at once without anyone mixing them up; Reason and fix in one line, so a failure costs one more press
 - Costs: What is below moves down by one line; Needs room under every button; Not seen again after the page is left, so big results also need a record somewhere
 - Seen in: GitHub Primer (InlineMessage below a field, next to a button or in a table)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/at-the-control.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
 
 **Anatomy**
 
@@ -112,9 +112,9 @@ The answer takes the full width of the row, icon first and text left-aligned. A 
 **Also consider**
 
 - toasts/done-with-undo (not in the index yet)
-- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/beside-each-field.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 2. Note in the section (`inline-messages/note-in-the-section`)
 
@@ -126,8 +126,8 @@ A box between the heading of a section and its content, with a title, one line a
 - Gains: Read before the content it is about; Room for a reason and two choices; Reaches people who did not cause it and arrive later
 - Costs: Pushes the content down for as long as it is true; Becomes wallpaper when it stays for weeks; Names items without pointing at them, unless it can filter the list
 - Seen in: Atlassian Design System (section message), Carbon (inline notification and callout), GitHub Primer (banner inside a page)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html (add `?state=section`, `?state=several`, `?state=narrow`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html (add `?state=section`, `?state=several`, `?state=narrow`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg)
 
 **Anatomy**
 
@@ -202,9 +202,9 @@ Full width inside the section, 12 px from the edges. Actions stay under the text
 
 - banners/ahead-of-time (not in the index yet)
 - banners/several-in-one (not in the index yet)
-- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg)
-- At the control (`inline-messages/at-the-control`): The answer to a press appears right under the button that was pressed, with the way back or the way forward beside it. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/at-the-control.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/at-the-control.jpg)
-- On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/on-the-thing-itself.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/on-the-thing-itself.jpg)
+- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg)
+- At the control (`inline-messages/at-the-control`): The answer to a press appears right under the button that was pressed, with the way back or the way forward beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg)
+- On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/on-the-thing-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg)
 
 ### 3. On the thing itself (`inline-messages/on-the-thing-itself`)
 
@@ -216,8 +216,8 @@ Each affected item carries its own message and fix, and a line above counts them
 - Gains: The message sits next to the facts needed to judge it; Items keep their place, so the list can still be scanned as usual; The count falls with every fix, so it is clear when it is over
 - Costs: Marked rows are taller, so the list is less even; Useless without a summary once the list is longer than the screen; Filters can hide a problem, and that has to be said
 - Seen in: Visual Studio Code (marks on the text, a problem count, a key to the next one)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/on-the-thing-itself.html (add `?state=going`, `?state=one`, `?state=hidden`, `?state=cleared`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/on-the-thing-itself.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/on-the-thing-itself-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/on-the-thing-itself.html (add `?state=going`, `?state=one`, `?state=hidden`, `?state=cleared`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself-phone.jpg)
 
 **Anatomy**
 
@@ -280,14 +280,14 @@ The summary stays at the top of the screen with the text, the place and one 'Nex
 
 - phone: The same list with the fix under the text, and one Next button that stays at the top.
 - tablet: In two panes the marks are in the list, and the opened item repeats its own at the top.
-- desktop: When nobody knows which items are wrong yet: check a sample one by one until the rest can be trusted. See Spot-Check Until Sure (`spot-check-until-sure`): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/), [notes](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/component.json), [picture](https://mj1618.github.io/handfeel/components/desktop/spot-check-until-sure/preview.jpg)
+- desktop: When nobody knows which items are wrong yet: check a sample one by one until the rest can be trusted. See Spot-Check Until Sure (`spot-check-until-sure`): Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/spot-check-until-sure/preview.jpg)
 - print: The mark becomes a line under the item in the pick list, with a box to tick.
 
 **Also consider**
 
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/note-in-the-section.jpg)
-- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
-- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel/web/forms/form-validation/previews/list-that-jumps.jpg)
+- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
+- Error summary with links (`form-validation/list-that-jumps`): After Save, a list at the top names every problem and links to its field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg)
 - triage-queues/one-at-a-time (not in the index yet)
 - table-filters/row-of-dropdowns (not in the index yet)
 
@@ -301,8 +301,8 @@ One line says how many of how many failed, and opening it lists each case with i
 - Gains: The size of the trouble is clear before the details; Different causes get different fixes in one place; Works for four cases and for hundreds
 - Costs: The names are one press away when it arrives closed; The most to build: causes, fixes in place, groups, a record of what was left; The cases are away from the list they came from
 - Seen in: Atlassian Design System (inline message that opens to the full text), Shopify (import problems by cause, each with its own way to put it right)
-- Live demo: https://mj1618.github.io/handfeel/web/feedback/inline-messages/opens-to-the-list.html (add `?state=closed`, `?state=long`, `?state=before`, `?state=solved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html (add `?state=closed`, `?state=long`, `?state=before`, `?state=solved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg)
 
 **Anatomy**
 
@@ -379,9 +379,9 @@ The line keeps count and 'Show', and the causes wrap below. Each case is stacked
 **Also consider**
 
 - long-jobs/partly-done (not in the index yet)
-- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel/web/tables/bulk-actions/previews/some-cannot.jpg)
+- Bulk action with exceptions (`bulk-actions/some-cannot`): Before it runs, it shows which records will go, which will not, and why. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/some-cannot.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/some-cannot.jpg)
 - imports-exports/match-check-import (not in the index yet)
-- On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/on-the-thing-itself.html), [picture](https://mj1618.github.io/handfeel/web/feedback/inline-messages/previews/on-the-thing-itself.jpg)
+- On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/on-the-thing-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg)
 
 ## Pitfalls
 
@@ -408,24 +408,24 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel/index/types/record-pages.md)
+- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - form-layouts (not in the index yet)
 - stock-control (not in the index yet)
 - order-handling (not in the index yet)
 - bills-expenses (not in the index yet)
 - imports-exports (not in the index yet)
-- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel/index/types/bulk-actions.md)
+- Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 
 ## Goes with
 
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel/index/types/toasts.md)
+- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - banners (not in the index yet)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
+- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
-- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
+- Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources
 

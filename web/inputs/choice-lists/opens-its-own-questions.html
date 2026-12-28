@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opens its own questions: who brings the cake?</title>
+<title>Radio with conditional fields</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  body { background: var(--bg); }
-  main { max-width: 592px; margin-inline: auto; padding: 32px 16px; }
-  .ask { padding: 24px; }
-  .when { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .cake { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .cake > legend { padding: 0; margin-bottom: 16px; }
-  .cake > .ui-error { margin: -8px 0 12px; }
+  body { background: var(--surface); }
+  main { max-width: 560px; margin-inline: auto; padding: 32px 16px; }
+  .how { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .how > legend { padding: 0; margin-bottom: 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .how > .ui-error { margin: -4px 0 12px; }
   .list { border: 1px solid var(--line-press); border-radius: var(--r-md); }
   .opt { transition: background-color var(--dur-1); }
   .opt + .opt { border-top: 1px solid var(--line); }
@@ -27,103 +25,83 @@
   .opt > .ui-choice:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .opt > .ui-choice > .ui-radio:focus-visible { outline: 0; }
   .opt .ui-choice__text { flex: 1; } .opt .ui-choice__text > :first-child { font-weight: var(--fw-medium); }
   .kept { color: var(--text); overflow-wrap: anywhere; }
-  /* Closed questions take no room and cannot be tabbed into, but keep what was typed */
+  /* Closed fields take no room and cannot be tabbed into, but keep what was typed */
   .own { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-2) var(--ease-out), visibility var(--dur-2); }
   .own > div { overflow: hidden; min-height: 0; padding-inline: 40px 14px; }
   .own > div > .ui-stack { padding: 4px 3px 18px; margin-inline: -3px; }
   .opt:has(> .ui-choice :checked) > .own { grid-template-rows: 1fr; visibility: visible; }
-  .half { max-width: 220px; }
-  .go { margin-top: 20px; }
-  .result { display: flex; align-items: start; gap: 16px; }
-  .result > div { flex: 1; min-width: 0; }
-  .result h1 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .result h1:focus { outline: 0; }
-  .result p { margin: 0; overflow-wrap: anywhere; }
-  .next { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  .half { max-width: 240px; }
+  .go { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; } .go p { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 640px) {
     main { padding: 16px; }
-    .ask { padding: 20px 16px; }
     .own > div { padding-left: 44px; }
     .half { max-width: none; }
-    .go > .ui-btn { width: 100%; }
+    .go { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
 <body>
 <!-- handfeel:component:start -->
 <main>
-  <section class="ui-card ask">
     <form id="form" novalidate>
-      <p class="when">Party for 8, Saturday 16 January, 2:00 pm</p>
-      <fieldset class="cake" aria-describedby="error">
-        <legend><h1 class="ui-title">Who brings the cake?</h1></legend>
-        <p class="ui-error" id="error" hidden><i data-ui-icon="alert sm"></i><span>Choose who brings the cake, or No cake.</span></p>
+      <fieldset class="how" aria-describedby="error">
+        <legend>Delivery method</legend>
+        <p class="ui-error" id="error" hidden><i data-ui-icon="alert sm"></i><span>Select a delivery method</span></p>
         <div class="list">
           <div class="opt">
-            <label class="ui-choice"><input class="ui-radio" type="radio" name="cake" value="own"><span class="ui-choice__text"><span>We bring our own</span><span class="ui-small ui-muted">Plates, candles and a knife are here.</span><span class="ui-small kept" data-kept="own" hidden></span></span><span class="ui-num">Free</span></label>
-            <div class="own" role="group" aria-label="About your cake"><div><div class="ui-stack">
-              <div class="ui-field half"><label class="ui-label" for="arrives">When does it arrive?</label><span class="ui-select"><select id="arrives" aria-describedby="arrives-error"><option value="">Choose a time</option><option>1:00 pm</option><option>1:30 pm</option><option value="2:00 pm">2:00 pm, with us</option></select></span><p class="ui-error" id="arrives-error" hidden><i data-ui-icon="alert sm"></i><span>Choose when the cake arrives.</span></p></div>
-              <div class="ui-field"><label class="ui-label" for="allergies"><span>Any allergies?</span><span class="ui-label__hint">Optional</span></label><input class="ui-input" id="allergies" autocomplete="off" aria-describedby="allergies-help"><p class="ui-help" id="allergies-help">We keep it off the snack table too.</p></div>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="standard"><span class="ui-choice__text"><span>Standard delivery</span><span class="ui-small ui-muted">Arrives Tuesday 5 January</span></span><span class="ui-num">Free</span></label>
+          </div>
+          <div class="opt">
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="express"><span class="ui-choice__text"><span>Express delivery</span><span class="ui-small ui-muted">Arrives tomorrow, 29 December</span><span class="ui-small kept" data-kept="express" hidden></span></span><span class="ui-num">$12.00</span></label>
+            <div class="own" role="group" aria-label="Express delivery details"><div><div class="ui-stack">
+              <div class="ui-field half"><label class="ui-label" for="slot"><span>Delivery time</span></label><span class="ui-select"><select id="slot" aria-describedby="slot-error"><option value="">Select a time</option><option>8 am to 12 pm</option><option>12 pm to 5 pm</option><option>5 pm to 8 pm</option></select></span><p class="ui-error" id="slot-error" hidden><i data-ui-icon="alert sm"></i><span>Select a delivery time</span></p></div>
+              <div class="ui-field half"><label class="ui-label" for="phone"><span>Mobile for the driver</span><span class="ui-label__hint">Optional</span></label><input class="ui-input" id="phone" type="tel" autocomplete="tel"></div>
             </div></div></div>
           </div>
           <div class="opt">
-            <label class="ui-choice"><input class="ui-radio" type="radio" name="cake" value="ours"><span class="ui-choice__text"><span>Tinderbox orders one</span><span class="ui-small ui-muted">Serves 10, baked next door that morning.</span><span class="ui-small kept" data-kept="ours" hidden></span></span><span class="ui-num">$65</span></label>
-            <div class="own" role="group" aria-label="About the cake we order"><div><div class="ui-stack">
-              <div class="ui-field half"><label class="ui-label" for="flavour">Flavour</label><span class="ui-select"><select id="flavour" aria-describedby="flavour-error"><option value="">Choose a flavour</option><option>Chocolate</option><option>Vanilla and berry</option><option>Lemon, no nuts</option></select></span><p class="ui-error" id="flavour-error" hidden><i data-ui-icon="alert sm"></i><span>Choose a flavour.</span></p></div>
-              <div class="ui-field"><label class="ui-label" for="words"><span>Words on the cake</span><span class="ui-label__hint">Optional, 24 letters</span></label><input class="ui-input" id="words" maxlength="24" autocomplete="off"></div>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="pickup"><span class="ui-choice__text"><span>Pick up in store</span><span class="ui-small ui-muted">Ready today from 5 pm</span><span class="ui-small kept" data-kept="pickup" hidden></span></span><span class="ui-num">Free</span></label>
+            <div class="own" role="group" aria-label="Pick up details"><div><div class="ui-stack">
+              <div class="ui-field half"><label class="ui-label" for="store"><span>Store</span></label><span class="ui-select"><select id="store" aria-describedby="store-error"><option value="">Select a store</option><option>Newtown</option><option>Parramatta</option><option>Bondi Junction</option></select></span><p class="ui-error" id="store-error" hidden><i data-ui-icon="alert sm"></i><span>Select a store</span></p></div>
+              <div class="ui-field"><label class="ui-label" for="who"><span>Who will pick it up?</span><span class="ui-label__hint">Optional, if not you</span></label><input class="ui-input" id="who" maxlength="80" autocomplete="off"></div>
             </div></div></div>
-          </div>
-          <div class="opt">
-            <label class="ui-choice"><input class="ui-radio" type="radio" name="cake" value="none"><span class="ui-choice__text"><span>No cake</span><span class="ui-small ui-muted">You can still add one until Thursday 14 January.</span></span></label>
           </div>
         </div>
       </fieldset>
-      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue to the invitation</button></div>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button><p id="saved" role="status"></p></div>
     </form>
-    <div id="done" hidden>
-      <div class="result"><div><h1 id="done-title" tabindex="-1">Cake</h1><p class="ui-strong" id="done-text"></p><p id="done-more"></p></div><button class="ui-btn" type="button" id="change">Change</button></div>
-      <p class="next">Next, the invitation.</p>
-    </div>
-  </section>
 </main>
 <!-- handfeel:component:end -->
 <script>
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const val = (id) => $(`#${id}`).value.trim();
-  const NAMES = { own: 'We bring our own', ours: 'Tinderbox orders one, $65', none: 'No cake' };
-  const NEEDED = { own: 'arrives', ours: 'flavour' };
-  const told = {
-    own: () => [val('arrives') && `arrives ${val('arrives')}`, val('allergies') && `allergies: ${val('allergies')}`],
-    ours: () => [val('flavour'), val('words') && `“${val('words')}”`],
-    none: () => [],
-  };
-  const answer = (id) => told[id]().filter(Boolean).join(', ');
-  const upper = (s) => s && s[0].toUpperCase() + s.slice(1);
-  const chosen = () => $('input[name="cake"]:checked')?.value;
+  const NAMES = { standard: 'Standard delivery', express: 'Express delivery', pickup: 'Pick up in store' };
+  const NEEDED = { express: 'slot', pickup: 'store' };
+  const HAS = { standard: [], express: ['slot', 'phone'], pickup: ['store', 'who'] };
+  const details = (id) => HAS[id].map(val).filter(Boolean).join(', ');
+  const chosen = () => $('[name="how"]:checked')?.value;
 
   /* An option you left says what it still holds, so changing your mind never looks like losing work */
-  function sync() {
-    $$('[data-kept]').forEach((k) => { const id = k.dataset.kept, text = id !== chosen() && answer(id); k.hidden = !text; k.textContent = text ? `Kept: ${text}` : ''; });
-  }
+  const sync = () => $$('[data-kept]').forEach((k) => { const id = k.dataset.kept, text = id !== chosen() && details(id); k.hidden = !text; k.textContent = text ? `Kept: ${text}` : ''; });
   const fieldError = (id, on) => { $(`#${id}-error`).hidden = !on; $(`#${id}`).setAttribute('aria-invalid', on); };
 
+  $('.list').addEventListener('input', () => { $('#saved').textContent = ''; });
   $('.list').addEventListener('change', (e) => {
-    if (e.target.name === 'cake') { $('#error').hidden = true; Object.values(NEEDED).forEach((id) => fieldError(id, false)); sync(); }
+    if (e.target.name === 'how') { $('#error').hidden = true; Object.values(NEEDED).forEach((id) => fieldError(id, false)); sync(); }
     else if (e.target.matches('select') && e.target.value) fieldError(e.target.id, false);
   });
   $('#form').addEventListener('submit', (e) => {
     e.preventDefault();
     const c = chosen(), need = NEEDED[c];
-    if (!c) { $('#error').hidden = false; hf.announce('Choose who brings the cake, or No cake.'); $('input[name="cake"]').focus(); return; }
+    if (!c) { $('#error').hidden = false; hf.announce('Select a delivery method'); $('[name="how"]').focus(); return; }
     if (need && !val(need)) { fieldError(need, true); $(`#${need}`).focus(); return; }
-    $('#done-text').textContent = NAMES[c]; $('#done-more').textContent = upper(answer(c));
-    $('#form').hidden = true; $('#done').hidden = false; $('#done-title').focus();
+    $('#saved').textContent = `Saved: ${[NAMES[c], details(c)].filter(Boolean).join(', ')}`;
   });
-  $('#change').addEventListener('click', () => { $('#done').hidden = true; $('#form').hidden = false; $('input[name="cake"]:checked').focus(); });
 
-  const pick = (id) => { $(`input[value="${id}"]`).checked = true; };
-  if (ui.state === 'open') pick('own');
-  if (ui.state === 'switched-answer') { $('#arrives').value = '1:30 pm'; $('#allergies').value = 'Peanuts and sesame'; pick('ours'); }
-  if (ui.state === 'error') { pick('own'); $('#allergies').value = 'Peanuts and sesame'; fieldError('arrives', true); }
+  /* The demo opens with one answer chosen, to show what it opens */
+  const pick = (id) => { $(`[value="${id}"]`).checked = true; };
+  if (ui.state !== 'none-chosen') pick('pickup');
+  if (ui.state === 'switched') { $('#store').value = 'Newtown'; $('#who').value = 'Priya Raman'; pick('express'); }
+  if (ui.state === 'error') fieldError('store', true);
   sync();
 </script>
 </body>
