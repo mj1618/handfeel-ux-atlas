@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Small products, lists under a few hundred, and people who come rarely
-- Avoid when: A team sets the same filter every morning, or has to compare figures down a column
+- Avoid when: A team sets the same filter every morning, or has to compare figures down a column. Take data-tables/read-and-open when people read figures down a column; this one when each row reads like a line and looks the same on a phone
 - Gains: Understood at first sight; The rows of the desk are nearly the rows of the phone: one layout to build and keep; First thing to build: tabs, figures or a preview can be added later without moving anything
 - Costs: The same filter is set by hand again and again; No column heads, so sorting hides in a menu and totals are harder to compare; No ticks: giving six orders to somebody else took 22 presses, against 4 with a saved view and ticks; Fewer facts in a row than a table shows
 - Seen in: GitHub issue lists
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- /: to the search box. Escape there: clears it
+- /: to the search box, which closes an open filter panel. Arrow down there: to the first record. Escape there: clears it
 - Tab: row by row, name, then state. Enter on the name: opens it
 - Arrow down on a state button: opens the menu, letters jump inside it
 - Escape: closes the panel or menu, focus goes back to its button
@@ -101,8 +101,8 @@ Almost the same page. Filter and order become square icon buttons beside the sea
 
 ## Tested by agents, not by people
 
-- Feel: The easiest to read, and the same page on a phone. Slow once a question comes back.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 5 of 7
-- Easy: Everything on the page was understood without trying it; The phone rows show every fact of the desk rows; The state is changed in the row
-- Hard: Late ones need the filter every time; No ticks: three orders took six presses; No sum
+- Feel: The easiest to read, and the same page on a phone. Slow as soon as many orders have to change.
+- Reached 10 of 10 goals, 6 presses on average, ease 4.2 of 7
+- Easy: The order was found by reading the first two rows; Everything on the page was understood without trying it; The phone rows show every fact of the desk rows
+- Hard: No ticks: six orders for Dele took 22 presses, one order after another; The same filter has to be set again on each visit; No sum, and no column heads to compare by
 - Verdict: ship

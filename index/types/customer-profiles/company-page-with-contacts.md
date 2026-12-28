@@ -4,7 +4,7 @@
 One page per company: who to contact for what, filtered by location.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Selling to companies: wholesale, services, software, property and trade accounts
 - Avoid when: Customers are private persons, or each company has a single contact
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Header: company mark, name, one line with since when, number of contacts and who looks after them. Buttons Add contact and New order
 2. Left column, 288 px: locations as a list with address and number of contacts, All locations first. Below it the account: owes now, credit limit, pays within, open orders, bought this year
 3. Who to contact for what: four rows, Orders, Invoices and payment, Approves over $2,000, Deliveries and keys. Each has a person, a mail button and Change
-4. Contacts: search, a checkbox for people who left, then a table with name and job, location, may order, last contact
+4. Contacts: search, a checkbox for people who left, then a table with name (a link to the person) and job, location, may order, last contact
 
 ## Flow
 
@@ -32,8 +32,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - A location without its own person for a role shows the one of the whole group, marked “for the whole group”
 - Changing a role while a location is chosen changes it for that location only
-- The menu for a role lists people of the chosen location first
-- The table shows eight people, main contacts first, then a button for all. Search always looks at all of them
+- The menu for a role shows each person with job and location, and lists the chosen location first
+- A name of spaces only is refused when adding somebody. The table shows eight people, main contacts first, then a button for all. Search always looks at all of them
 - A search with no match in one location offers to look in all locations
 - People who left stay in the data, hidden behind a checkbox with their number, and can never be chosen for a role
 - The credit limit belongs to the company: a location says “Shared”
@@ -79,3 +79,11 @@ Locations become a row of buttons that scrolls sideways. Order below: roles, acc
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
 - Alternative to [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+
+## Tested by agents, not by people
+
+- Feel: Finds the right person by job. Pressing a location changes roles, money and people together.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.2 of 7
+- Easy: Who approves and who pays, without a press; A new person for a role in three presses, with Undo; A search with no match in one place offers all places
+- Hard: What is open with one person is not here; On a phone the search is far down, below roles and account
+- Verdict: ship

@@ -4,7 +4,7 @@
 One box fills the screen; press each item as it goes in, print, next box.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A tablet or an old laptop on the packing table, runs of 10 boxes or more
 - Avoid when: Orders have to be found, changed or answered, or there are only a few a day
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Before the run: a question, “Which orders do you want to pack?”, with three choices and their counts (everything that leaves today 34, express only 6, everything 52), how long it takes and when it ends, and “Pack 34 boxes”.
-2. Bar during the run: “Box 3 of 34”, progress, how many are set aside, “Courier in 3 h 12 min”, Leave.
+2. Bar during the run: “Box 4 of 34”, progress, how many are set aside, “Courier in 3 h 9 min”, Leave.
 3. Left: customer name in 28 px, number and count of items. One tile per product, the whole tile is the button: picture 120 px, product, version in 24 px bold, shelf, “0 of 2”.
 4. Right: the customer’s note in a frame, the box to take, delivery and weight, the town. No prices, no email address.
 5. Foot, 56 px buttons: “Something is missing” at the left, what is in so far, “Print label” at the right.
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Default: box 3 of 34, one item in.
+- Default: box 4 of 34, one item in.
 - Start: which orders, how long.
 - All in: grey tiles, filled print button.
 - Label: the label and the steps after it.
@@ -95,3 +95,12 @@ The note stands above the items. Tiles are 88 px high with a 72 px picture. Box,
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md): The day in five steps, from stuck orders to counting parcels with the courier.
 - Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+
+## Tested by agents, not by people
+
+- Feel: Quiet and very clear. You never choose, and you cannot print a label for a half-full box by mistake.
+- Reached 4 of 10 goals, 2.4 presses on average, ease 3.2 of 7
+- Easy: Each piece is counted, so none is left out; The version, such as Tall or Small, is the largest word; A barcode scanner works from anywhere on the screen; A missing item sets one box aside and the run goes on
+- Hard: No way to look up an order or solve a problem: that needs another page; A press for each piece is slow for boxes of ten equal things; One more press on a full tile empties it again
+- Still open: Only a second page: it has to be started from an order list
+- Verdict: ship-with-caveats

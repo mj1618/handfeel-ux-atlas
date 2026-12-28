@@ -110,7 +110,7 @@ No pane under 900 px. A press opens the record as a page with the same head: bac
 ## Tested by agents, not by people
 
 - Feel: The best for reading many records: the answer appears and the list does not move.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 5.2 of 7
-- Easy: Arrow keys walk through the records; Changes are made with the facts beside them; After a search the old record stays, marked Not in this list
-- Hard: Four columns are left of seven; On a phone it is a plain list with pages; No ticks and no sum
+- Reached 10 of 10 goals, 6 presses on average, ease 4.3 of 7
+- Easy: What was bought and why it waits stood beside the list after one press; Arrow keys go on to the next record, also right after a change in the pane; Stock is here is one press in the pane, with Undo
+- Hard: No ticks: six orders for Dele took 22 presses and keys; Four columns are left of seven; On a phone it is a plain list with pages
 - Verdict: ship

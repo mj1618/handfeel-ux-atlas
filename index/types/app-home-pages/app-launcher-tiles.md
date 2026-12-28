@@ -3,11 +3,11 @@
 
 Shows a large tile for every app, with a count of what waits inside.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Suites of separate apps, and people who come rarely or use one or two of them
-- Avoid when: The product has one main job, or people move between areas all day
+- Avoid when: The product has one main job, or people move between areas all day. Take launchers/app-launcher when people switch apps from any page; this one when choosing an app is the first page after sign-in
 - Gains: Plain to somebody who comes twice a year; No side menu, so each app gets the whole width; Shows what a person may use, and how to get the rest
 - Costs: One more press on most visits: the tile, then the thing; Says that something waits, but little about what; Large tiles hold little: past about 20 it needs search
 - Seen in: Okta, SAP Fiori
@@ -16,8 +16,8 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. A top bar with the app switcher, the name of the company, search, My work, Updates and the person. No sidebar.
-2. Title "Good morning, Tamsin" with the line about the day.
+1. A top bar with the app switcher, the name of the company, search, My work and Updates, each with the number that waits for the person, and the person. No sidebar.
+2. Title "Good morning, Tamsin" with the line about the day: "1 late, 3 due today" as a link to My work, "1 question for you" as a link to Updates, then the next meeting.
 3. Tiles in groups with names from the person’s world: Work, Customers and money. Four across, two below 720 px, so no tile stands alone in a row.
 4. A tile: icon, name, one line on what is inside, and at the bottom what waits: "4 pages to check". If nothing waits, that line is empty. Never a zero.
 5. Not open to you: rows with a lock, what the app is for, and Ask for access.
@@ -81,12 +81,13 @@ Two columns. The line on what is inside is left out, the icon, the name and what
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
-- Alternative to [App launcher grid](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
+- [App launcher grid](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/app-launcher.md) in Launchers and command menus: Press the nine-dot button and pick an app from a grid of icons.
 
 ## Tested by agents, not by people
 
-- Feel: Easy to grasp on a first visit. The counts are the useful part, the tiles themselves are one stop more.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5 of 7
-- Easy: The red count on Purchases led straight to the late quote; Areas that are closed say so and offer to ask for access
-- Hard: Changes by others took three presses on a phone, the most of all options; The last opened things are below all tiles on a phone
-- Verdict: ship
+- Feel: A clear map of the areas. The numbers do the work, the tiles are only doors.
+- Reached 12 of 12 goals, 1.7 presses on average, ease 5.4 of 7
+- Easy: The red count on a tile leads to the late quote in two presses; The question is a link in the line under the title
+- Hard: A tick takes two presses, on another page; Recent things need scrolling on a phone
+- Still open: It has no page of its own for the first day.
+- Verdict: ship-with-caveats

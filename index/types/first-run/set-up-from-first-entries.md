@@ -4,7 +4,7 @@
 Type your next few jobs, one per line; clients, services and team come from them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other ways ask for lists and settings before the first real work, or guess them. Here people type work they already have, and the lists build beside it; the second line for a service already knows its price and length. Closest: importing appointments, which needs a file with matching columns, and quick-add fields, which fill one task, not the account. It could fail for people with no work yet, for work that does not fit in a line, and when a line is read wrongly and nobody looks.
 
@@ -94,3 +94,12 @@ The pad fills the width and lines wrap. “Set up so far” comes below the butt
 - [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md): Pick a ready set-up for your trade, look inside first, or start empty.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 - Alternative to [Interactive walkthrough](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
+
+## Tested by agents, not by people
+
+- Feel: Like writing in a diary. The lists filling up beside it make the typing worth it.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.5 of 7
+- Easy: Any trade works the same, with nothing special to choose; Real jobs are in the schedule at the end
+- Hard: Most typing of all options, felt most on a phone; The order of the parts has to be learned from the example
+- Still open: Two words alone, such as “call bob”, are read as a client; A comma inside a company name has to be taken out by hand
+- Verdict: ship-with-caveats

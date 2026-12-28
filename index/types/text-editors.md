@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Basic rich text field (`rich-text-field`)
 
-A text box with five buttons on top: bold, italic, two lists and link. Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs. Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field. In the test: Like every other field: select, press, done. It says plainly what happened to pasted text.
+A text box with five buttons on top: bold, italic, two lists and link. Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs. Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field. Take toolbars/basic-toolbar when the tools act on a record or a list; this one when people write formatted text in a form. In the test: Like every other field: select, press, done. It says plainly what happened to pasted text.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/rich-text-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/rich-text-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/rich-text-field.html)
 
 ### 2. Document editor with toolbar (`document-editor`)
@@ -48,7 +48,7 @@ Every paragraph, list point and picture is a block you can add with /, move or c
 
 ### 4. Floating toolbar on selection (`selection-toolbar`)
 
-A clean page with no toolbar. Select words and a small one appears above them. Best for: Posts, news, announcements and simple pages where the page should look as it will be published. Avoid when: People format a lot, or rarely write here: they look for buttons and find none. In the test: The calmest page of the ordinary editors. For a selected word the tools are right there.
+A clean page with no toolbar. Select words and a small one appears above them. Best for: Posts, news, announcements and simple pages where the page should look as it will be published. Avoid when: People format a lot, or rarely write here: they look for buttons and find none. Take toolbars/appears-at-the-selection when you only add the small bar to a page that people read, mark or comment on; this one when you need the whole writing page. In the test: The calmest page of the ordinary editors. For a selected word the tools are right there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/previews/selection-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/text-editors/selection-toolbar.html)
 
 ### 5. Guided template editor (`guided-template`)

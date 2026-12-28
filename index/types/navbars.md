@@ -53,7 +53,7 @@ A wide search field fills the middle, with only a few links beside it. Best for:
 
 ### 5. Two-row navbar (`two-rows`)
 
-Areas of the product in the top row, pages of the chosen area below it. Best for: Work tools with three to six areas that each have pages of their own. Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. In the test: Two levels, never confused. Tables get the full width and the pages stay on top.
+Areas of the product in the top row, pages of the chosen area below it. Best for: Work tools with three to six areas that each have pages of their own. Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. Take app-shells/sections-on-top-pages-at-side when an area has more pages than fit in a row; this one when each area has up to about seven and tables need the full width. In the test: Two levels, never confused. Tables get the full width and the pages stay on top.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html)
 
 ### 6. Priority-plus navbar (`keeps-the-important`)
@@ -63,7 +63,7 @@ Links that do not fit move into a More menu, least used first. Best for: Five to
 
 ### 7. Shrinking sticky navbar (`slims-down`)
 
-Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
+Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. Take page-headers/shrinks-and-stays when the title and button of one page must stay; this one when the menu of the whole site must stay in reach. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html)
 
 ## Pitfalls

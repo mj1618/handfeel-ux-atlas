@@ -67,7 +67,7 @@ Rebuild it with the product's own components.
 - Enter or Space on a section head: folds and unfolds
 - Tab: name, then the next step, row by row
 - After a step the focus is on its Undo, in the same place. Tab goes on to the next row
-- /: to the search box. Escape there: clears it
+- /: to the search box, which closes an open filter panel. Arrow down there: to the first record. Escape there: clears it
 
 ## On a phone
 
@@ -106,8 +106,8 @@ Under the search box a line of section names with counts sticks to the top and s
 
 ## Tested by agents, not by people
 
-- Feel: Feels like a to-do list. Each row says what to press next.
-- Reached 10 of 10 goals, 3.3 presses on average, ease 5.2 of 7
-- Easy: Marking three orders shipped took three presses; The page stayed still and each line kept its own Undo; The section name says what the state means for you
-- Hard: Late orders are in four places; No sum, and no order across all sections; On a phone about four orders fit on a screen, so the sections are far apart
+- Feel: Feels like a to-do list. Each row says what to press next, and Undo is where the row was.
+- Reached 10 of 10 goals, 6.5 presses on average, ease 3.9 of 7
+- Easy: Stock is here in the row, Undo in the same place: two presses; Search finds the open and the shipped orders of a customer together; The section name says what the state means for you
+- Hard: Orders of one day are spread over five sections, so the fullest day has to be added up; Late orders are in four places, and there is no sum; No ticks: 22 presses for six orders
 - Verdict: ship

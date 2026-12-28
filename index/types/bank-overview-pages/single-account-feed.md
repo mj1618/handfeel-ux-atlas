@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders
 - Avoid when: People compare accounts: the others are behind a menu.
 - Gains: Answers "how much?" and "did it arrive?" without a press; The same column on phone and desktop; A line marks where you stopped reading last time; What is coming, waiting and done stand in the order of time
-- Costs: Other accounts are out of sight, and so is trouble in them; A long menu from about six accounts on; Wide screens stay half empty; A single balance invites people to spend what is meant for bills: what is left after them has to be worked out
+- Costs: Other accounts are out of sight, and so is trouble in them. The total takes a press too; A long menu from about six accounts on; Wide screens stay half empty; A single balance invites people to spend what is meant for bills: what is left after them has to be worked out
 - Seen in: Monzo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/single-account-feed.html (add `?state=overdrawn`, `?state=search`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 
 1. Opens on the main account. The newest payment is on the first screen
 2. Scroll: once the large amount has gone, a thin bar on top keeps name and amount
-3. Press the name: a menu with all accounts, their amounts, and a tick at this one. Choosing one changes the whole page
+3. Press the name: a menu with the total on top, then all accounts, their amounts, and a tick at this one. Choosing one changes the whole page
 4. Press a payment: day, time, account, purpose and the text of the bank
 
 ## Behaviour
@@ -86,13 +86,13 @@ Its home. The buttons share one row, the menu comes up from the bottom, the bar 
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): Every account with its balance, in groups. Press one to open its payments.
+- Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 
 ## Tested by agents, not by people
 
 - Feel: The most natural on a phone: how much, then what happened. Everything outside this account is easy to forget.
-- Reached 8 of 10 goals, 0.4 presses on average, ease 5.1 of 7
-- Easy: The amount and the newest payments need no press; The line for the last visit shows at once what is new; Search is in reach on the first screen
-- Hard: Trouble in another account is not visible; The large balance looks free to spend, though most of it was meant for bills
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.2 of 7
+- Easy: The balance and the newest payments need no press; Search is on the first screen, also at 390 px; The line for the last visit shows what is new
+- Hard: The total is hidden in the menu; Trouble in another account is not visible; The large balance looks free to spend, though most of it is meant for bills
 - Still open: The menu opens from the left edge of its centred button
 - Verdict: ship

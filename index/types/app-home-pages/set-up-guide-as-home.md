@@ -3,11 +3,11 @@
 
 Shows the set-up steps that are left until the account is ready to use.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: The first week of a new account, for the person who sets it up
-- Avoid when: People are invited into an account that already runs
+- Avoid when: People are invited into an account that already runs. Take setup-checklists/card-with-one-open when the normal home page should show below the steps; this one when the first week is only about setting up
 - Gains: A first day with a direction and an end; Each step can be finished without leaving the page; Work that has already started stays in view beside it
 - Costs: You need a second home page for afterwards; Pushes daily work to the side, and on a phone below five steps; Steps that belong to other people can stay open for weeks
 - Seen in: Shopify
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Text in a field stays when the step has a mistake in it, when another step is opened and when a task beside it is ticked. Whoever leaves the page finds the same step open.
 - The notice at the end is shown once, until it is closed.
 - Invited people never see the guide.
+- The message about a mistake goes with the next key, and the cursor stays at the end of what was typed.
 
 ## States
 
@@ -52,13 +53,14 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: the step names, and the fields of the open step
+- Enter in a field of one line: the same as the button of the step
 - Enter or Space on a step: opens or closes it
 - Escape in the menu of colleagues: closes it
 - After a step is given to a colleague the focus goes to the name of that step
 
 ## On a phone
 
-The steps run from edge to edge, the time a step takes is left out, and its button takes the full width. Tasks and recent things come under the guide. The entry to bring the guide back is in Menu. My work in the bar carries the number of tasks that wait.
+The steps run from edge to edge, the time a step takes is left out, and its button takes the full width. Tasks and recent things come under the guide. The entry to bring the guide back is in Menu. My work in the bar carries the number of tasks that wait, and Updates the number of questions to you without an answer.
 
 ## Accessibility
 
@@ -84,14 +86,14 @@ The steps run from edge to edge, the time a step takes is left out, and its butt
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
-- Alternative to [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
 
 ## Tested by agents, not by people
 
-- Feel: Clear about the next step, and it can be finished on the page. Daily work is a guest at the side.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 4.9 of 7
-- Easy: The open step says why, what to type and how long it takes; A wrong address is named, and the text stays
-- Hard: On a phone late work, tasks and recent things are all below the steps; What others changed is not on the page until set-up is finished
-- Still open: On a phone only the number on My work says that something is late
+- Feel: Very sure in the first week. Later the steps stand in front of the work.
+- Reached 12 of 12 goals, 1.3 presses on average, ease 5.3 of 7
+- Easy: The first project is made on the page: one press, a name, Enter; A mistake is explained in the field and the message goes as you correct it
+- Hard: On a phone the late job, the tasks and recent things need scrolling past the steps
+- Still open: On a phone the person’s own work is below all steps. Give the page up when the steps are done.
 - Verdict: ship-with-caveats

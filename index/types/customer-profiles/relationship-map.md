@@ -4,11 +4,11 @@
 A small chart of the customer’s people: who approves, who orders and who pays.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large sales, key accounts, families and care, with three to twenty people involved
 - Avoid when: One person orders and pays, or nobody will keep the map up to date
-- Gains: Gaps show: no approver known, or never spoken to; A new colleague understands the company in a minute; The path of an order shows who can hold it up
+- Gains: Gaps show: no approver known, or never spoken to; A new colleague sees on one page who does what; The path of an order shows who can hold it up
 - Costs: Has to be drawn by hand and kept up; More than twenty people do not fit; Says little about what is open today
 - Seen in: Microsoft Dynamics 365, Pipeliner CRM
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/relationship-map.html (add `?state=path-of-an-order`, `?state=someone-left`, `?state=list`, `?state=one-person`)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Five roles: Orders, Checks, Approves, Pays, Receives. A person can have several
-- Cards sit in levels, children centred under their parent. Nobody places cards by hand, so the map never gets untidy
+- Cards sit in levels, children centred under their parent. Nobody places cards by hand, so the map never gets untidy. All cards are as high as the fullest one needs
 - A person cannot be dropped on somebody who answers to them
 - The amount changes the path: small orders skip the check and the approval
 - People who left stay on the map, crossed out, until somebody else has their roles
@@ -78,3 +78,12 @@ Always the indented list with roles as labels, no map. A press opens the person 
 
 - [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
 - [Org chart](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.
+
+## Tested by agents, not by people
+
+- Feel: Clear picture of who decides. Changing it takes more presses than on the company page.
+- Reached 4 of 10 goals, 1 presses on average, ease 2.9 of 7
+- Easy: Who approves is the first thing seen; The path of an order names all steps in one sentence; Dragging, a field and arrow keys all do the same
+- Hard: Moving one role to somebody else takes four presses; Has to be filled in by hand
+- Still open: Roles are moved in two steps, and in between nobody has the role. A new Orders, Checks or Pays could offer to replace the old one
+- Verdict: ship-with-caveats

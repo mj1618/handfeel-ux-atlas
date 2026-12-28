@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: Near and far are clear without reading addresses; Shows what can be joined in one trip; Moving the map is a filter nobody has to learn; Visitors who do not know the towns can use it
 - Costs: Half the screen goes to the map; Time is only in the list and on single pins; Pins pile up in a town centre; Needs exact places and a map service, which costs money and speed
 - Seen in: Luma (map of nearby events), PamPam (events map, list grouped by date), The Events Calendar (map view)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/events-map-with-list.html (add `?state=place-chosen`, `?state=nothing-here`, `?state=one-evening`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/events-map-with-list.html (add `?state=place-chosen`, `?state=nothing-here`, `?state=one-day`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/event-discovery-pages/previews/events-map-with-list-phone.jpg)
 
 ## Anatomy
@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 - This weekend, all places (default)
 - One place chosen (?state=place-chosen)
 - Nothing in this part (?state=nothing-here): how many are elsewhere, “Show all 32”
-- One evening (?state=one-evening): pins with start times
+- One day (?state=one-day): pins with start times
 - Nothing that day: reason and the next day with events
 - Map did not load: the list takes the full width and works alone (not in the demo)
 - Position allowed: a dot for you, and distances from there (not in the demo)

@@ -3,7 +3,7 @@
 
 Puts one large search field in the middle, with recent items under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Thousands of records and people who arrive with a name, a number or a word
@@ -41,11 +41,12 @@ Rebuild it with the product's own components.
 - Only what the person may open is found and counted.
 - Coming back empties the field. The last three searches that led somewhere are kept, on this account only, and can be cleared in the settings.
 - The frame has no second search field on this page.
+- After an example, an earlier search or a corrected search is pressed, the best result is marked, so Enter opens it.
 
 ## States
 
 - Empty: shortcuts, last opened, last searches.
-- Typing: "harbour" with 6 results, the customer opened last week first.
+- Typing: "harbour" with 7 results, the customer opened last week first.
 - No match: "harbor dentl", with the corrected search as a button.
 - First day: three examples to press, each with what it shows: a word, two words, a first name.
 - Search is down: say so in the place of the results and keep the shortcuts. Never "No results".
@@ -60,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The title stands at the left and the field takes the full width. The keyboard does not open by itself, because it would hide the last opened things. The shortcuts are three small tiles in one row, the kinds a strip that slides sideways. My work in the bar carries the number of tasks that wait.
+The title stands at the left and the field takes the full width. The keyboard does not open by itself, because it would hide the last opened things. The shortcuts are three small tiles in one row, the kinds a strip that slides sideways. My work in the bar carries the number of tasks that wait, and Updates the number of questions to you without an answer.
 
 ## Accessibility
 
@@ -90,8 +91,8 @@ The title stands at the left and the field takes the full width. The keyboard do
 
 ## Tested by agents, not by people
 
-- Feel: Type and pick, nothing else. Calm, but it does not tell you what is new.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.4 of 7
-- Easy: The fewest presses to a record that is nowhere on the page: one at 1280 px; A misspelt name gets the right spelling as a button
-- Hard: A late task took three presses; Nothing on the page says that a colleague is waiting for an answer
+- Feel: Fast when you know a word of the name. Quiet about everything else.
+- Reached 14 of 14 goals, 1.7 presses on average, ease 5.4 of 7
+- Easy: A name that is nowhere on the page opens without a press at 1280 px; A misspelt name is met with a corrected search
+- Hard: The late job takes three presses; You have to remember what you never sent
 - Verdict: ship

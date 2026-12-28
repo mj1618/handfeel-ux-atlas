@@ -4,14 +4,14 @@
 The day in five steps, from stuck orders to counting parcels with the courier.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Order pages say “sent” when a label is printed, so a box left on the table is noticed when the customer complains. Checklists exist as text beside the shop system, and depots have forms to reconcile parcels. Here the steps are the page, fed by the real orders: solving a problem adds items to fetch, a missing item goes back to step 1, and the count decides who is told. It fails if people type the label number without counting.
 
 - Best for: Shops with one pick-up a day, 10 to 60 parcels, and helpers who change
 - Avoid when: Couriers come all day, or packing and problems are done by different people at the same time
 - Gains: Shows what comes next to somebody on their first day; The count at the door finds the box that was left behind; Customers hear “sent” when it is true
-- Costs: Made for one pick-up a day; Finding one order takes another page; The tracking email goes out later than people know from other shops; The count is only as good as the person who counts
+- Costs: Made for one pick-up a day; You can find a box for today, but not an older order or tomorrow’s; The tracking email goes out later than people know from other shops; The count is only as good as the person who counts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/daily-dispatch-checklist.html (add `?state=more-to-fetch`, `?state=packing`, `?state=count-is-off`, `?state=day-closed`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist-phone.jpg)
 
@@ -21,7 +21,7 @@ A new idea of this library, not seen in a product yet. Order pages say “sent�
 2. Five steps under each other, one open at a time: Sort out stuck orders, Fetch the items, Pack and label, Hand over to the courier, Close the day. Each line has its number or a tick, and what is left (“4 left”, “15 more items to fetch”, “14 of 38 boxes”).
 3. Step 1: one row per problem with name, reason and two answers as buttons.
 4. Step 2: one row per product for all boxes together, in the order of the shelves: tick box, shelf, picture, name, how many, “One missing”.
-5. Step 3: one row per box with contents, box size and “Print label, $9.80”, and “Print all 24 labels” on top.
+5. Step 3: one row per box with contents, box size and “Print label, $9.80”, with “Print all 24 labels” and “Find a box” on top.
 6. Step 4: labels printed as a large number, a field “Parcels the courier takes”, Compare.
 7. Step 5: sent today, stayed behind, waiting for an answer, for tomorrow.
 8. At the end of each step a button that names the next one: “Pack 38 boxes”.
@@ -48,7 +48,8 @@ A new idea of this library, not seen in a product yet. Order pages say “sent�
 - The tracking email goes out at the hand-over, only for parcels that left.
 - After the hand-over steps 1 to 4 can be read, not changed.
 - Printing or undoing a label clears the comparison.
-- Step 3 shows about ten boxes, the last three finished ones and what is next. “Show all 38 boxes” opens the rest.
+- Step 3 shows about ten boxes, the last three finished ones and what is next. “Show all 38 boxes” opens the rest, and “Find a box” looks through all of them by name, number and product.
+- “Print all 24 labels” turns into “24 labels printed” with Undo in the same place, until one label is changed by hand.
 
 ## States
 
@@ -99,3 +100,12 @@ The state stands under the name of the step. Buttons go under their text. Shelf 
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md): One box fills the screen; press each item as it goes in, print, next box.
 - [Batch picking list](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
+
+## Tested by agents, not by people
+
+- Feel: Like a good colleague who knows the order of the day. The count at the door is the best part.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: The six problems are open first, each answered in one or two presses; 35 parcels against 36 labels asks which one stayed, and only the 35 get the email; A solved order adds only its missing items to the shelf list
+- Hard: Orders from tomorrow or last week cannot be found here; A new helper may expect the customer email at the label, not at pick-up; The count helps only if the parcels are really counted
+- Still open: Made for one pick-up a day; a second courier needs a second list
+- Verdict: ship-with-caveats

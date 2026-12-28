@@ -4,7 +4,7 @@
 Write what your business does in a sentence, then correct the draft set-up.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through
 - Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet
@@ -90,3 +90,12 @@ The text on top, the draft below; the page moves to the draft when it starts. Th
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+
+## Tested by agents, not by people
+
+- Feel: One sentence gives five parts of a set-up. Checking them is the real work.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 5.8 of 7
+- Easy: An unusual trade got its own service, price and payment terms; Changes made by hand stay when it drafts again
+- Hard: Every line has to be read, because a misread one looks like the rest; On a phone the draft is several screens long
+- Still open: Plain rules stand in for the language service, so unusual sentences are read worse than a real one would
+- Verdict: ship-with-caveats

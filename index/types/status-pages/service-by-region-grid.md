@@ -21,13 +21,13 @@ Rebuild it with the product's own components.
 3. Table: services as rows (44 px), regions as columns of the same width, your region on a light background with "Your region" above its name
 4. A cell that works: a grey tick. A cell with trouble: a coloured button with mark and word. Not offered: a dash
 5. Key below the table
-6. Planned work (four) and past problems (five) side by side, each line opens to the details
+6. Planned work (four) and past problems (five) side by side, each line opens to the details; planned work has Add to calendar there
 
 ## Flow
 
 1. Read the sentence
 2. Go down your column. A coloured cell is trouble
-3. Press the cell: a panel opens under that row with what is wrong, what is being done, when the next update comes, and "Read all 3 updates"
+3. Press the cell: a panel opens under that row with what is wrong, what is being done, when the next update comes, what customers can do meanwhile, "Read all 3 updates" and "Follow this problem"
 4. Press it again, the cross or Escape to close
 
 ## Behaviour
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Your region is guessed from the time zone of the browser, can be changed and is remembered. If it is guessed wrong nothing is hidden
 - Order of regions: fixed, by size of the business, never by state
 - Only cells with trouble can be pressed
-- One panel at a time. It pushes the rows below down and stays under its row
+- One panel at a time. It pushes the rows below down, stays under its row, and leaves other opened lines open
 - A whole column in trouble turns the sentence into one about the region, and the panel says what people there can do
 - More than 10 regions: tabs for parts of the world, with a mark on tabs that hold trouble
 - Not offered is a state of its own and never looks like a problem
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-No table. The region select stays on top, below it the eight services of that region as lines with their state. Then "Other regions": one line each with "1 problem" or "Working"; pressing one switches to it.
+No table. The region select stays on top with the time of the last check, below it the eight services of that region as lines with their state. Then "Other regions": one line each with "1 problem" or "Working"; pressing one switches to it.
 
 ## Accessibility
 
@@ -86,8 +86,8 @@ No table. The region select stays on top, below it the eight services of that re
 
 ## Tested by agents, not by people
 
-- Feel: Two coloured cells in a field of ticks: where it is broken needs no reading at all.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
-- Easy: Whether it is one region or all is clear at one look; The panel opens under its own row, and Escape goes back to the cell
-- Hard: Words for customers are two presses deep; On a phone the table is gone: one region at a time, so the main strength is lost
+- Feel: Two coloured cells among ticks: where it is broken needs no reading. The rest is one press deeper.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: One service or one region is clear at one look; The panel opens under its own row and Escape goes back to the cell; Plans and past problems sit side by side below
+- Hard: What buyers can do and the follow link are inside a cell, so following took three presses; On a phone the table is gone and one region is shown at a time
 - Verdict: ship

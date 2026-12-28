@@ -4,7 +4,7 @@
 A row of cards that slides sideways; the last one is cut off to show there is more.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A side offer in little height: similar products, recent files, a few customer quotes.
 - Avoid when: Anything people must see, compare or search. Use a grid or a list: most never go past the first few.
@@ -85,3 +85,12 @@ One card and a bit of the next, moved with the thumb. The two buttons and the co
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
 - Alternative to [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+
+## Tested by agents, not by people
+
+- Feel: Light and easy to pass by. Pleasant to flick through, poor for getting to anything in particular.
+- Reached 4 of 10 goals, 1.6 presses on average, ease 3.2 of 7
+- Easy: The cut-off card shows at once that there is more; Two presses to the end at 1280, and the last card leads to the full list; It never moves by itself
+- Hard: Eight presses to the end on a phone; What is not in view cannot be known, so looking for something means going through all of it
+- Still open: Only an extra: it has no zoom, no download and no search, and should not carry anything people must find
+- Verdict: ship-with-caveats

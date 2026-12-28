@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered
 - Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none.
 - Gains: Shows trouble weeks before it happens, with the day; People can try a client who pays late, without changing the invoice; What clients owe and what waits for approval sit beside the forecast; Every figure opens into the payments behind it
-- Costs: Only as good as the bills and invoices in it; The most to read, and the most to build; The balance of today is a small line above the chart; One account is forecast; the others are only listed; Payments that arrived are one press away, after scrolling to the accounts
+- Costs: Only as good as the bills and invoices in it; The most to read, and the most to build; The balance of today is a small line above the chart; One account is forecast; the others are only listed; Payments that arrived are behind See payments, not on the page
 - Seen in: QuickBooks cash flow planner, Quicken Simplifi projected cash flow
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/business-cash-overview.html (add `?state=low-soon`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg)
@@ -19,9 +19,9 @@ Rebuild it with the product's own components.
 1. Head: "Cash flow", Hide amounts, Transfer, Pay
 2. The answer in large type: the lowest balance in the next six weeks and its day. One sentence compares it with what you want to keep
 3. Only if it is lower than that: a button with the transfer that fixes it, filled in
-4. Chart of the main account by day, in steps: four weeks back, six weeks ahead in a lighter line, a dashed line for the amount to keep, a ring at the lowest day
+4. Chart of the main account by day, in steps: four weeks back, six weeks ahead in a lighter line, a dashed line for the amount to keep, a ring at the lowest day. Above it the balance now and See payments
 5. Week by week: dates, In, Out, Left on Sunday. The week with the lowest day is marked and open
-6. At the right: To approve with the buttons right there, Clients owe you with the late ones first, Accounts
+6. At the right: To approve with the buttons right there, Clients owe you with the late ones first, Accounts with what is available in all of them
 
 ## Flow
 
@@ -29,6 +29,7 @@ Rebuild it with the product's own components.
 2. Press a week, or a day in the chart: the week opens and its band is marked in the chart
 3. At an invoice choose On time, 1, 2 or 4 weeks late: answer, chart and weeks change at once, and a message names the new lowest point, with Undo
 4. Approve, decline or remind without leaving the page
+5. See payments opens the main account at the right: balance, next payments, a search, and the transactions by day
 
 ## Behaviour
 
@@ -93,9 +94,9 @@ Answer, chart, weeks, then what is at the right. A week shows what is left, with
 
 ## Tested by agents, not by people
 
-- Feel: Answers a question nobody else on this list can: which day will be tight. For anything about today it is a detour.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 4.2 of 7
-- Easy: The hard question was answered by the headline, without a press; A client who pays late can be tried, and undone; Each week opens into its bills and invoices
-- Hard: Did it arrive? is at the bottom of the page; A long page on a phone, about three screens; A purchase cannot be typed in: compare it with the lowest day yourself
+- Feel: Tells you which day will be tight before you ask. For anything about today it is a detour.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 4.7 of 7
+- Easy: The headline answered both questions about the coming weeks, without a press; A client who pays late can be tried, and undone; Each week opens into its bills and invoices
+- Hard: The total is far down, on a phone at the very end; A purchase cannot be typed in: compare it with the lowest day yourself; A long page on a phone
 - Still open: On a narrow chart the label of the lowest day lies over the line
 - Verdict: ship

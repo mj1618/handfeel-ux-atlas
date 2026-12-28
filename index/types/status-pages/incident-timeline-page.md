@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Left, two thirds: the latest update in a grey panel with the stage as title, time and age, text of 16 px, and "Next update by 3:00 pm, even if nothing has changed"
 5. Below it: earlier updates, newest first, time at the left, stage and text at the right
 6. Right, 320 px: Affected, Still works, What you can do, then Follow this problem and Copy a note for your customers
-7. At the end three lines that open in place: the other services with their states, the next planned work with everything planned, the last problem with the four before it
+7. At the end three lines that open in place: the other services with their states, the next planned work with everything planned, the last problem with the four before it. Each planned date has Add to calendar
 
 ## Flow
 
@@ -95,8 +95,8 @@ One column in this order: title, steps (only the current one keeps its words), l
 
 ## Tested by agents, not by people
 
-- Feel: Answers the next three questions before you ask them. Best page to have open while it lasts.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.8 of 7
-- Easy: Text for customers is copied with one press, and it names no time when none is known; Follow this problem means exactly this one, until it is solved; What still works stands beside what does not
-- Hard: Everything outside this problem is folded into three lines at the end; On a phone the buttons come after a screen of text
+- Feel: Made for the hour something is broken: news on the left, what to tell buyers on the right.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.5 of 7
+- Easy: Broken, still working and what to do stand side by side; A ready note for buyers is copied with one press; Follow this problem is the one strong button on the page
+- Hard: The past and the plans are one folded line each, and open as long lists; On a phone the follow button is at the bottom edge of the first screen
 - Verdict: ship

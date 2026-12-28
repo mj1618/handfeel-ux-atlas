@@ -4,7 +4,7 @@
 A narrow panel beside the message shows who is writing and what is open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day
 - Avoid when: The work is about the customer record itself, or messages mostly come from strangers
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No match: offer to save a new customer or to link to one, with name and place read from the message
 - Insert never replaces typed text. It adds a paragraph, and the browser’s own undo takes it back
 - Folded or open is remembered for each person, not for each message
-- The panel never moves or reloads while somebody types a reply
+- The panel never moves or reloads while somebody types a reply or sends one: a part that was unfolded stays open
 - A chosen customer is remembered for this conversation. Ask before it becomes the rule for the address
 
 ## States
@@ -57,19 +57,19 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The panel becomes one line under the subject: name, how many matters are open and the first of them. A press opens the panel as a sheet. Insert closes the sheet and goes back to the reply.
+The panel becomes one line under the subject: name, the most pressing news (“New armrest tomorrow”) and how many matters are open or overdue. A press opens the panel as a sheet. Insert closes the sheet and goes back to the reply.
 
 ## Accessibility
 
 - The panel is an aside with the name Customer
 - Every Insert button says what it inserts
-- “Put into the reply” and a change of customer are announced
+- “Put into the reply”, “Reply sent” and a change of customer are announced. The sent message itself is the visible proof, so no toast
 - The fold button carries aria-expanded
 
 ## Wording
 
 - Always say how somebody was recognised: “Known by her email address”
-- Inserted sentences are complete and polite, so they can be sent as they are
+- Inserted sentences are complete and polite, so they can be sent as they are. They promise nothing the button does not do: a link to the invoice, not “here is a copy”
 
 ## The same job elsewhere
 
@@ -86,3 +86,11 @@ The panel becomes one line under the subject: name, how many matters are open an
 - Alternative to [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md) in Record pages and their headers: Details at the left, activity in the middle, related records at the right.
 - Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+
+## Tested by agents, not by people
+
+- Feel: Everything needed for the answer is beside it, and Insert saves typing it again.
+- Reached 2 of 10 goals, 0.1 presses on average, ease 2.1 of 7
+- Easy: Day and amount without leaving the message; Insert keeps what was typed and can be undone; Says how the customer was recognised, and asks when two fit
+- Hard: Whatever is not in the panel means leaving the message; On a phone the amount needs the sheet
+- Verdict: ship

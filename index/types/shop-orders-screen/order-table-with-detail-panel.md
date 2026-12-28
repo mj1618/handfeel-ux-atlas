@@ -4,7 +4,7 @@
 A table of orders by step, with the chosen order open beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One or two people at a desk who pack, answer questions and solve problems in turn, 20 to 200 orders a day
 - Avoid when: Somebody only packs, standing up, or there are five orders a day
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Tabs with counts: To pack 52, Need you 6, Sent today 16, All 74.
 4. Tools: search, and a choice for delivery (any, express, standard).
 5. Table: tick box, customer with number and day under it, contents in one line, delivery, total. In “To pack” three groups: Late (red word, with the promised day), Leaves today, Leaves tomorrow. In “Need you” the contents column becomes “Why”.
-6. Panel, 400 px, with its own scroll. Bar: order before, next order, “1 of 52”, close. Then name, number and time, the red line if late, the problem box if there is one, an unanswered message, note, items with picture and shelf, address with Copy, box and delivery, what was paid, messages.
+6. Panel, 400 px, with its own scroll. Bar: order before, next order, “1 of 52”, close. Then name, number and time, “Late: promised for Thu 24 Dec” in red or “Leaves today, 4:00 pm”, the problem box if there is one, an unanswered message, note, items with picture and shelf, address with Copy, box and delivery, what was paid, messages.
 7. Foot of the panel, always in view: one line that says what the press does, the filled button “Print label, $19.80”, and a menu with packing list, hold, cancel and refund.
 
 ## Flow
@@ -43,8 +43,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Undo stands in the foot until you open another order. For a batch it is in the message for 10 seconds.
 - Answers that need somebody else (asked, reminded, waits for stock, on hold) stay under “Need you” with that word as the reason. Their button is “Put it on today’s list”.
 - An unanswered message replaces the contents in the row with “Asked a question”, and stands at the top of the panel. After a reply the row shows its contents again.
-- Search looks at name, number and product, in the tab you are in. When nothing fits, it offers to look in all orders.
+- Search looks at name, number and product, in the tab you are in. When nothing fits, it says how many fit elsewhere: “Show 1 in all orders”.
 - A new tab drops ticks and opens its first order.
+- A half-written reply or number is kept while you look at another order.
+- After “Send 8 now, 4 later” the order keeps a note: “Still to send: 4 × Stoneware mug, Oat, on Thu 31 Dec”. Without it, “Sent” hides what is owed.
 
 ## States
 
@@ -54,15 +56,16 @@ Rebuild it with the product's own components. Not tested yet.
 - All packed: a picture, “Everything is packed”, header “Nothing left for the 4:00 pm courier”. Tabs and tools stay.
 - Loading: grey lines in the shape of rows, tabs without counts, no panel.
 - Not loaded: “The orders did not load. Nothing is lost, and orders keep coming in.” and Try again. Never the empty picture.
-- No match: what was searched and where, “Look in all orders”, “Clear”.
+- No match: what was searched and where, “Show 1 in all orders” if there is one, “Clear”.
 
 ## Keyboard
 
 - /: to the search
 - Arrow up and down on a customer name: other row, and its order opens in the panel
-- Enter on a name: opens the order
+- Enter on a name: opens the order and moves into the panel; with a mouse the focus stays on the row
 - Space on a tick box: ticks it
 - Escape: drops the ticks, or closes the panel and goes back to the row
+- Enter in the street number: saves it
 
 ## On a phone
 
@@ -97,3 +100,12 @@ The list is the page and nothing is open. Each row is a card: tick box, name and
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Order cards by ship-by date](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md): Each order is a card with pictures, address and label button, sorted by its ship-by date.
 - Alternative to [Shop overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/shop-overview-dashboard.md): First what is stuck, then sales and stock; each line opens the orders behind it.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The next step is always at the bottom of the panel, and the list stays where it was.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
+- Easy: The most overdue order is open when the page loads: one press; A problem and its label are solved in the same panel; A row you changed stays in place, so nothing slides under the pointer; Twelve orders ticked become one button with one price
+- Hard: Items are listed but cannot be ticked, so a forgotten piece is not noticed; List and panel together are a lot for somebody new; On a phone you read one order at a time and go back for the list
+- Still open: On a phone the back gesture of the browser leaves the page, not the order. Give the open order its own address
+- Verdict: ship

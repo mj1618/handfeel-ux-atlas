@@ -4,7 +4,7 @@
 Sign in and get to today’s work, or back to what you had open.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: home after sign-in, start page, welcome page, workspace home, my work page, launchpad, app home, logged-in homepage, personal home, recents page, app launcher, getting started page, activity feed home.
+8 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: home after sign-in, start page, welcome page, workspace home, my work page, launchpad, app home, logged-in homepage, personal home, recents page, app launcher, getting started page, activity feed home, drafts, unfinished work page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,57 +13,64 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people are given tasks with dates: **My work today** (`my-work-today`). One list in the order of the day answers "what now?", and most tasks are ticked off on the page. It needs due dates that are kept.
 - If there is no single reason to come, and roles differ: **Widget home** (`widget-home`). Late tasks, changes and recent things are all in sight without scrolling on a computer. On a phone it is a long page.
 - If the account is new and does not work yet: **Set-up guide as home** (`set-up-guide-as-home`). The next step is open and says what to do. Hand over to another layout as soon as it is done, because on a phone daily work is far below the steps.
-- If there are thousands of records and people know the name: **Search-first home** (`search-first-home`). People type at once and pick. It is the weakest place to see what is late or what others changed.
+- If there are thousands of records and people know the name: **Search-first home** (`search-first-home`). People type at once and pick, without a press. It is a weak place to see what is late or what others changed.
+- If people write things that count only once they are sent, and some never go out: **Unfinished work home** (`unfinished-work-home`). It names what each one still needs and opens at that field, one press from sent. Things with a due date are only one line.
 - If it is a suite of apps and most people use one or two: **App launcher tiles** (`app-launcher-tiles`). A name, a line of plain words and a count are enough for somebody who comes rarely.
 - If a small team works at different hours and must know what the others decided: **Team activity feed** (`team-activity-feed`). It is the only layout where a question from a colleague is answered on the home page itself, with one press.
 
 ## Compare
 
-| Option | Back to what I had open | What is late or due | What others changed | On the first day | What it needs | On a phone |
-|---|---|---|---|---|---|---|
-| Recent and starred | Best: one large button | One line, then two presses | On things you opened | Weak: nothing opened yet | Open history and stars | Strong: one big button |
-| My work today | Good: last four, at the side | Best: late first, then by hour | Three rows, questions included | Weak: an empty day | Due dates that are kept | Strong: one list by time |
-| Widget home | Good: a block of five | Good: a block of five | Good: four rows, questions included | Fair: other blocks first | Several sources, each may fail | Fair: a long page |
-| Set-up guide as home | Good: at the side | Good: at the side | Only in Updates until finished | Best: says what to do | Steps that notice they are done | Fair: daily work far below |
-| Search-first home | Good: last five, under the field | One line, then two presses | Not on the page | Weak: needs example searches | A fast index of everything | Good: the keyboard takes room |
-| App launcher tiles | Fair: three links at the end | Good: counts lead to the thing | Not on the page | Strong: shows what exists | One count per app | Good: large targets, no bottom bar |
-| Team activity feed | Fair: at the side | Fair: at the side | Best: answered on the page | Weak: nothing has happened | Changes written as sentences | Fair: own work far below |
+| Option | Back to what I had open | What is late or due | What others changed | On the first day | What it needs | On a phone | What I wrote and never sent |
+|---|---|---|---|---|---|---|---|
+| Recent and starred | Best: one large button | One line, then two presses | On things you opened | Fair: what the team opens | Open history and stars | Strong: one big button | Fair: a row says "not sent" |
+| My work today | Good: last four, at the side | Best: late first, then by hour | Three rows, questions included | Weak: only the meetings | Due dates that are kept | Strong: one list by time | Not shown |
+| Widget home | Good: a block of five | Good: a block of five | Good: four rows, questions included | Fair: projects, then empty blocks | Several sources, each may fail | Fair: a long page | Not shown |
+| Set-up guide as home | Good: at the side | Good: at the side | A number in the menu | Best: says what to do | Steps that notice they are done | Fair: daily work far below | Not shown |
+| Search-first home | Good: last five, under the field | One line, then two presses | A number in the menu | Fair: example searches | A fast index of everything | Good: the keyboard takes room | Only if you search for it |
+| Unfinished work home | Good: unfinished first, recent below | One line, then two presses | A number in the menu | Fair: what the team opens | Drafts that know what is missing | Fair: a long list, wide buttons | Best: names the missing step |
+| App launcher tiles | Fair: three links at the end | Good: counts lead to the thing | Only that a question waits | Strong: shows what exists | One count per app | Good: large targets, no bottom bar | Not shown |
+| Team activity feed | Fair: at the side | Fair: at the side | Best: answered on the page | Weak: only the projects followed | Changes written as sentences | Fair: own work far below | Not shown |
 
 ## Options
 
 ### 1. Recent and starred (`recent-and-starred`)
 
-Shows the last thing you had open, then what you starred, then everything recent. Best for: Files, projects, reports and records that people return to for days or weeks. Avoid when: Work arrives from others and is new each day, as in support or approvals. In the test: Straight back to yesterday’s place with one large button. Today’s work is one quiet line above it.
+Shows the last thing you had open, then what you starred, then everything recent. Best for: Files, projects, reports and records that people return to for days or weeks. Avoid when: Work arrives from others and is new each day, as in support or approvals. In the test: Straight back to yesterday’s place with one large button. What is due is one quiet line above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/recent-and-starred.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/recent-and-starred-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/recent-and-starred.html)
 
 ### 2. My work today (`my-work-today`)
 
-Lists your late tasks, today’s tasks and your meetings in the order of the day. Best for: People who are given tasks with dates by a team or a process. Avoid when: Due dates are missing or never true, or people decide themselves what to do. In the test: Reads like a day plan: late on top, then hours. You start at the first row and work down.
+Lists your late tasks, today’s tasks and your meetings in the order of the day. Best for: People who are given tasks with dates by a team or a process. Avoid when: Due dates are missing or never true, or people decide themselves what to do. In the test: Calm and complete for the day: late first, then the hours. Little reason to leave the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/my-work-today.html)
 
 ### 3. Widget home (`widget-home`)
 
-Shows short blocks for tasks, meetings, updates and recent items that you can rearrange. Best for: Products with several kinds of content and people in different roles. Avoid when: One of the blocks is why nearly everybody comes: then make that one the page. In the test: Everything needed was in sight at once on a computer. Nothing leads, so you look over the blocks first.
+Shows short blocks for tasks, meetings, updates and recent items that you can rearrange. Best for: Products with several kinds of content and people in different roles. Avoid when: One of the blocks is why nearly everybody comes: then make that one the page. In the test: A bit of everything in sight on a wide screen. On a phone it is one long column.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/widget-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/widget-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/widget-home.html)
 
 ### 4. Set-up guide as home (`set-up-guide-as-home`)
 
-Shows the set-up steps that are left until the account is ready to use. Best for: The first week of a new account, for the person who sets it up. Avoid when: People are invited into an account that already runs. In the test: Clear about the next step, and it can be finished on the page. Daily work is a guest at the side.
+Shows the set-up steps that are left until the account is ready to use. Best for: The first week of a new account, for the person who sets it up. Avoid when: People are invited into an account that already runs. Take setup-checklists/card-with-one-open when the normal home page should show below the steps; this one when the first week is only about setting up. In the test: Very sure in the first week. Later the steps stand in front of the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/set-up-guide-as-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/set-up-guide-as-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/set-up-guide-as-home.html)
 
 ### 5. Search-first home (`search-first-home`)
 
-Puts one large search field in the middle, with recent items under it. Best for: Thousands of records and people who arrive with a name, a number or a word. Avoid when: Newcomers do not know what exists, or work is handed out by others. In the test: Type and pick, nothing else. Calm, but it does not tell you what is new.
+Puts one large search field in the middle, with recent items under it. Best for: Thousands of records and people who arrive with a name, a number or a word. Avoid when: Newcomers do not know what exists, or work is handed out by others. In the test: Fast when you know a word of the name. Quiet about everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/search-first-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/search-first-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/search-first-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/search-first-home.html)
 
-### 6. App launcher tiles (`app-launcher-tiles`)
+### 6. Unfinished work home (`unfinished-work-home`)
 
-Shows a large tile for every app, with a count of what waits inside. Best for: Suites of separate apps, and people who come rarely or use one or two of them. Avoid when: The product has one main job, or people move between areas all day. In the test: Easy to grasp on a first visit. The counts are the useful part, the tiles themselves are one stop more.
+New idea, not seen in a product yet. Lists what you started and never finished, and what each thing still needs. Best for: Products where people write quotes, replies, bookings, claims or listings that only count once they are sent or published. Avoid when: Everything saves at once and nothing has a finished state, or work comes as tasks with dates. In the test: It remembers for you: each row says what is missing and takes you to that field.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/unfinished-work-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/unfinished-work-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/unfinished-work-home.html)
+
+### 7. App launcher tiles (`app-launcher-tiles`)
+
+Shows a large tile for every app, with a count of what waits inside. Best for: Suites of separate apps, and people who come rarely or use one or two of them. Avoid when: The product has one main job, or people move between areas all day. Take launchers/app-launcher when people switch apps from any page; this one when choosing an app is the first page after sign-in. In the test: A clear map of the areas. The numbers do the work, the tiles are only doors.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/app-launcher-tiles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/app-launcher-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/app-launcher-tiles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/app-launcher-tiles.html)
 
-### 7. Team activity feed (`team-activity-feed`)
+### 8. Team activity feed (`team-activity-feed`)
 
-Shows what your colleagues changed since your last visit, by project. Best for: Small teams spread over places and hours that must know each other’s decisions. Avoid when: People’s own list is already long, or hundreds of small changes happen a day. In the test: Like reading the team’s notes from last night, with an end. Good for news, slow for your own list on a phone.
+Shows what your colleagues changed since your last visit, by project. Best for: Small teams spread over places and hours that must know each other’s decisions. Avoid when: People’s own list is already long, or hundreds of small changes happen a day. In the test: You read what happened and answer in place. Your own tasks come second.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/team-activity-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/team-activity-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/team-activity-feed.html)
 
 ## Pitfalls
@@ -80,35 +87,42 @@ Shows what your colleagues changed since your last visit, by project. Best for: 
 - Two roles, two home pages and a switch between them. Put the work of both roles into one list and name the role on the row.
 - Half-typed text is lost because ticking a task draws the page again. Keep what is in every field.
 - A question from a colleague is shortened to "changed the schedule". Print the question on the row, and let people answer where it opens.
+- A half-written thing sits in Recent looking like a finished one, and its writer believes it was sent. Say "Not sent" on it wherever it is listed.
+- "Mark as read" also puts away a question that nobody answered. Keep it on the page until there is an answer, and show a number on Updates in the menu.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for People return to the same files, projects or records: **Recent and starred**. All options reopened the last thing with one press, but only here is it one large button that also says where you stopped. On a phone it needs no scrolling.
-- Best for People get tasks with dates from others: **My work today**. Two presses to settle the late thing and one to tick a task, at both widths and without scrolling. Recent and Search-first took three and two.
-- Best for Different roles, mostly on a computer: **Widget home**. As few presses as My work today, and at 1280 px tasks, changes and recent things were all in sight. On a phone the recent things were at the end of the page.
-- Best for Thousands of records that people know by name: **Search-first home**. One press to a record that was nowhere on the page, two everywhere else. It took three for the late task.
-- Best for A team that has to know and answer what others changed: **Team activity feed**. The only one with one press to answer the question. The others took two or three. On a phone your own tasks are below the whole feed.
-- Best for A new account in its first week: **Set-up guide as home**. Two steps were finished on the page without help. For daily work on a phone it did badly: late work, tasks and recent things are below the steps.
-- Best for A suite of apps, used now and then: **App launcher tiles**. The count on a tile led straight to the late quote in two presses. Changes by others took three on a phone, the most of all.
+- Best for People return to the same files, projects or records: **Recent and starred**. Every option reopened the last thing with one press, but here it is one large button that also says where you stopped, and on a phone it needs no scrolling.
+- Best for People get tasks with dates from others: **My work today**. Two presses for the late job and one for a tick, at both widths and without scrolling. Recent, Search-first and Unfinished work took three and two.
+- Best for Different roles, mostly on a computer: **Widget home**. As few presses as My work today, with changes and recent things in sight at 1280 px. On a phone the recent things need scrolling.
+- Best for A new account in its first week: **Set-up guide as home**. On the first morning a project was made with one press, a name and Enter. On a phone daily work is below the steps.
+- Best for Thousands of records that people know by name: **Search-first home**. No press at 1280 px and one on a phone to a record that was nowhere on the page. It took three for the late job.
+- Best for People write quotes, messages or forms and get interrupted: **Unfinished work home**. The forgotten quote went out with one press. Recent took two, Search-first two or three, and My work today three, with nothing on the page to say it was not sent.
+- Best for A suite of apps, used now and then: **App launcher tiles**. The count on a tile led to the late quote in two presses. A tick took two, because the tasks are on another page.
+- Best for A team that has to know and answer what others changed: **Team activity feed**. The only one with one press to answer the question; all others took two. On a phone your own tasks are below the feed.
 
 Goals:
-1. One thing has slipped. Deal with it.
-2. Get back into the cost sheet I was busy with last night.
-3. Cross off a job I have already dealt with.
-4. What did colleagues alter overnight? Answer the one who needs to hear from me.
-5. Hard: look up a coffee shop we sell to. It is nowhere on this screen, and eleven others have almost the same name.
+1. Carry on with the cost sheet from last night.
+2. Something has slipped. Deal with it.
+3. Cross off a job I have already dealt with: the agenda went out.
+4. A colleague is waiting for a yes or no from me. Give it.
+5. Hard: look up a school we sell to. It is nowhere on this screen, and many others have almost the same name.
+6. My first morning, nothing of mine in here yet: get to something worth opening, or start something.
+7. A dentist expected a price from me last week and it never went out. Get it out.
+8. One of these is no use to me any more. Get rid of it, then change your mind.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Recent and starred | 5/5 | 2 | 5/5 | 5.4 | 5/5 | 2 | 5/5 | 5.4 | 0 |
-| My work today | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
-| Widget home | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6 | 0 |
-| Set-up guide as home | 5/5 | 1.6 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 4 | 0 |
-| Search-first home | 5/5 | 1.8 | 5/5 | 5.4 | 5/5 | 2 | 5/5 | 5.4 | 0 |
-| App launcher tiles | 5/5 | 1.8 | 5/5 | 5.4 | 5/5 | 2 | 5/5 | 4.6 | 0 |
-| Team activity feed | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 4.4 | 0 |
+| Recent and starred | 8/8 | 1.8 | 8/8 | 5.6 | 7/8 | 1.5 | 7/8 | 5.1 | 0 |
+| My work today | 7/8 | 1.8 | 7/8 | 5.1 | 7/8 | 1.9 | 7/8 | 4.8 | 2 |
+| Widget home | 6/6 | 1.5 | 6/6 | 6.2 | 6/6 | 1.5 | 6/6 | 5.8 | 0 |
+| Set-up guide as home | 6/6 | 1.3 | 6/6 | 5.7 | 6/6 | 1.3 | 6/6 | 5 | 0 |
+| Search-first home | 7/7 | 1.6 | 7/7 | 5.4 | 7/7 | 1.9 | 7/7 | 5.4 | 0 |
+| Unfinished work home | 8/8 | 1.6 | 8/8 | 5.8 | 8/8 | 1.6 | 8/8 | 5.6 | 0 |
+| App launcher tiles | 6/6 | 1.7 | 6/6 | 5.5 | 6/6 | 1.7 | 6/6 | 5.3 | 0 |
+| Team activity feed | 6/6 | 1.3 | 6/6 | 5.8 | 6/6 | 1.3 | 6/6 | 5 | 0 |
 
 ## Often used with it
 

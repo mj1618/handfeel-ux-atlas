@@ -25,7 +25,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Projects: tasks, boards, plans
 
-- Screens: task-lists, project-home-pages, approvals, quotes, projects-screen, content-screen, template-gallery-pages, discussion-pages
+- Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
 - Parts: line-items, kanban, toolbars, text-editors, comments, automation-builders, budgets-forecasts, gantt
 
 ## Booking: appointments, reservations, calendars

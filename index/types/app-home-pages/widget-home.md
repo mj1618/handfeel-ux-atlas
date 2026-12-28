@@ -3,7 +3,7 @@
 
 Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of content and people in different roles
@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - Default: four blocks.
 - Customise open.
 - One part failed: "Updates did not load. The rest of the page is up to date." with Try again in that block only. Then grey lines, then the rows.
-- First day: Projects comes first, because it has something to show, and the empty blocks say in one line what will come: "What you open will wait here."
+- First day: Projects comes first, because it has something to show and each project opens, and the empty blocks say in one line what will come: "What you open will wait here."
 - Everything switched off: "Your home page is empty" with Back to the original.
 
 ## Keyboard
@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column: first the wide column, then the narrow one. Dates of tasks move under the name. The Customise panel fills nearly the whole width. My work in the bar carries the number of tasks that wait.
+One column: first the wide column, then the narrow one. Dates of tasks move under the name. The Customise panel fills nearly the whole width. My work in the bar carries the number of tasks that wait, and Updates the number of questions to you without an answer.
 
 ## Accessibility
 
@@ -82,8 +82,9 @@ One column: first the wide column, then the narrow one. Dates of tasks move unde
 
 ## Tested by agents, not by people
 
-- Feel: Everything needed was in sight at once on a computer. Nothing leads, so you look over the blocks first.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
-- Easy: The lowest press count for tasks and for reopening, without scrolling at 1280 px; Blocks can be moved with the keyboard alone, and the page follows at once
-- Hard: On a phone the last opened things are at the end of a long page
-- Verdict: ship
+- Feel: A bit of everything in sight on a wide screen. On a phone it is one long column.
+- Reached 12 of 12 goals, 1.5 presses on average, ease 6 of 7
+- Easy: As few presses as My work today for the late job, the tick and the question; On the first day the projects lead somewhere
+- Hard: Opened last is at the end of the page on a phone; Nothing marks which block matters most
+- Still open: On a phone, Customise still speaks of a left and a right column.
+- Verdict: ship-with-caveats

@@ -92,7 +92,7 @@
       const v = box(li).value.trim(), got = li.querySelector('.got'), ask = li.querySelector('.askit'); let a = '';
       if (!v) { got.innerHTML = ''; ask.innerHTML = ''; ask.dataset.h = ''; continue; }
       const j = read(v, K);
-      if (j.split) { const w = j.split, o = [...new Set([...j.named, ...[2, 1, 3].filter((i) => i < w.length).map((i) => w.slice(0, i).join(' '))])].slice(0, 3); a = `<p>Which part is the client?</p>${o.map((x) => `<button class="ui-btn ui-btn--sm" type="button" data-client="${E(x)}" ${j.named.includes(x) ? 'data-named' : ''}>${E(x)}</button>`).join('')}`; }
+      if (j.split) { const w = j.split, lead = w.join(' ').match(/^[A-Z][\w’'-]*(?: [A-Z][\w’'-]*)*/)?.[0], o = [...new Set([...j.named, ...(lead && lead.length < w.join(' ').length ? [lead] : []), ...[2, 1, 3].filter((i) => i < w.length).map((i) => w.slice(0, i).join(' '))])].slice(0, 3); a = `<p>Which part is the client?</p>${o.map((x) => `<button class="ui-btn ui-btn--sm" type="button" data-client="${E(x)}" ${j.named.includes(x) ? 'data-named' : ''}>${E(x)}</button>`).join('')}`; }
       if (j.over) { got.innerHTML = ''; a = `<p>“${E(j.over)}” is left over. Is there a comma inside a name? Take it out of the line.</p>`; if (ask.dataset.h !== a) { ask.innerHTML = a; ask.dataset.h = a; } open++; continue; }
       for (const [f, list] of [['client', 'clients'], ['service', 'services'], ['person', 'people']]) {
         if (!j[f]) continue; const same = K[list].find((x) => low(x) === low(j[f])), nb = !same && near(j[f], K[list]);

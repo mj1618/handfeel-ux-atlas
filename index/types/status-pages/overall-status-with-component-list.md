@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Header: logo with "Harrow status", Get updates at the right
-2. Overall box, the width of the page (760 px): a mark, a sentence of 24 px, one line with where and since when, one line with the expected end and the next update, "Read all 3 updates"
+2. Overall box, the width of the page (760 px): a mark, a sentence of 24 px, one line with where and since when, one with the expected end and the next update, one with what customers can do meanwhile, then "Read all 3 updates" and "Follow this problem"
 3. "Services" with "Checked 2:46 pm" at the right
 4. One line of 52 px for each service: name, a short note if something is wrong, mark and word for the state, chevron
-5. "Planned work": the coming four, with date, time and what is affected; a line opens to what stops, what keeps working and what to do before
+5. "Planned work": the coming four, with date, time and what is affected; a line opens to what stops, what keeps working, what to do before, and Add to calendar
 6. "Past problems": first a line for the quiet time ("No problems from 12 December until today"), then one line for each problem with date, title, region and length; it opens to the cause and what was changed
 7. Footer: that the page has servers of its own, the time zone, Contact support
 
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Read the sentence. Most visits end here
 2. Look for your service in the list; press it for what it covers, the state in each region and its last problem
 3. Press "Read all 3 updates" to unfold the updates in the box, newest first
-4. Press Get updates, type an email address, choose only this problem, every service or some, press Send me updates
+4. Press Follow this problem, type an email address, press Send me updates. Get updates in the header does the same for every service or for some
 
 ## Behaviour
 
@@ -76,6 +76,7 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 - "Everything else works" whenever it is true
 - "We expect to fix it by 3:15 pm. Next update by 3:00 pm."
 - For quiet days: "No problems in the last 16 days", which is easier to believe than "100% operational"
+- What to do meanwhile, in one line: "Customers can try again, or pay by wallet or bank transfer. Nobody is charged for a payment that failed."
 
 ## The same job elsewhere
 
@@ -98,8 +99,8 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 
 ## Tested by agents, not by people
 
-- Feel: Read one box and you are done. The rest of the page waits in one long, calm list.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.4 of 7
-- Easy: The first box holds what, where, since when and until when, with no press; The part with trouble stands out by colour and a note, in its usual place; Plans and past problems are plain lines that open where they are
-- Hard: What to tell customers is only in the oldest update, behind a press; No button for following just this problem in the box: it is a choice inside Get updates
+- Feel: One box answers the call before you scroll. Everything else waits below in plain lists.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.7 of 7
+- Easy: What is broken, until when and what buyers can do are all in the first box; Following just this problem starts in the same box; Each planned date opens to what stops, what to do before and Add to calendar
+- Hard: Past problems are one list for all services, so you pick out and add up yours yourself; On a phone plans and the past are a long scroll down
 - Verdict: ship

@@ -4,7 +4,7 @@
 Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Grids of photos: products, listings, job photos, attachments that are pictures.
 - Avoid when: People need to work on the file: read pages, comment or see versions. Or there is only one picture and it is already shown large.
@@ -37,6 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Fit never cuts anything off. A very wide photo fits its width; one press then fills the height
 - A press zooms to 2.5 times, or to the full height when that is more. The upper limit is 6 times
 - The wheel and two fingers zoom round the pointer or the middle of the fingers
+- A pinch that ends below 1.2 times goes back to fit, so a swipe changes the photo again
+- Download answers with one line above the name of the photo, away from the Close button
 - The photo cannot be dragged out of view: its edge stops at the edge of the screen
 - It does not go round at the ends. It says so and offers the way, so nobody sees the same photos twice without noticing
 - Load the photo before and the two after in advance. Load the sharp version when zooming starts
@@ -91,3 +93,11 @@ The photo fills the width. The count, download and close stay on top, the name a
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - Alternative to [Theatre mode page](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md) in Video and audio pages: The video fills the whole width on a dark ground. Everything else is below it.
+
+## Tested by agents, not by people
+
+- Feel: Calm and exact: the photo fills the dark screen, zoom goes to the spot you press, and closing puts you back on the same tile.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6 of 7
+- Easy: One press on the sticker makes every line of it readable; Closing always lands on the photo you stopped at, with a ring round it; The ends say so and offer the way round; A photo that did not load says so and leaves the others usable
+- Hard: From inside you cannot see what else there is: any photo further away costs three presses, by way of the grid; The keys for first and last are not shown anywhere
+- Verdict: ship

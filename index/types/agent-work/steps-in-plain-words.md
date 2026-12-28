@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One job of about 1 to 20 minutes, started by the person who will use the result.
-- Avoid when: The job takes seconds (a line of text is enough), or people start many jobs and leave.
+- Avoid when: The job takes seconds (a line of text is enough), or people start many jobs and leave. Take long-jobs/stages-with-names when the steps are always the same; this one when an AI chooses the steps and people may correct it on the way.
 - Gains: Anybody can follow it without knowing the technology; A wrong path is seen early and can be corrected in words; Stopping keeps the work and says what was kept
 - Costs: Watching it takes time that could be saved; Only as good as the names of the steps; Says what was done, not whether it is right
 - Seen in: GitHub Copilot (session log with follow-ups and stop), Linear (agent activity and plan checklist), Vercel AI Elements (task and plan components)

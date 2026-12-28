@@ -4,7 +4,7 @@
 Name on top, then what is open now, then the history with details beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The page behind every customer name in a shop admin, CRM, booking or support product
 - Avoid when: The customer is a company with many people, or staff only need two facts while they answer a message
@@ -26,14 +26,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Read the name, the facts under it and the open matters. That takes about ten seconds and no scrolling
+1. Read the name, the facts under it and the open matters. On a laptop that needs no press and no scrolling
 2. Press the button on an open matter. A reminder is sent at once, the button turns into “Reminder sent to Marta and Sunita”, and a toast offers Undo
-3. Press Call. A card shows the number and warns if this is a bad time: “It is 2:10 pm. She is with patients until 4 pm.” Buttons: Call anyway, Remind me at 4 pm
+3. Press Call. A card shows the number and warns if this is a bad time: “It is 2:10 pm. She asked for calls before 8:30 am or after 4 pm.” Buttons: Call anyway, Remind me at 4 pm
 4. Type a note and press Enter. It becomes the first entry of the history
 
 ## Behaviour
 
-- Open means somebody has to do or expect something: overdue invoice, open case, order on its way, unanswered message. Sorted by money at risk, then by date. More than three: show three and a link to the rest
+- Open means somebody has to do or expect something: overdue invoice, open case, order on its way. Sorted by money at risk, then by date. More than three: show three and a link to the rest
 - With nothing open, the section says “Nothing open” in one line and takes no more room
 - The title states the situation, not the kind: “Invoice INV-2046 is overdue”, not “Invoice”
 - A matter that was dealt with stays in its place until the page is opened again, so nothing jumps under the pointer
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Default: three open matters and a full history
 - New: first order today, no facts under the name, one matter, zero owed, consent as given at checkout
 - On hold: a red alert says why orders are stopped and who can lift it, and New order is switched off
-- Left the company: an amber alert names the person to write to instead, and open orders offer to change the contact
+- Left the company: an amber alert names the person to write to instead, open orders offer to change the contact, and the reminder for an unpaid invoice goes to finance
 - History failed: an error with Try again in place of the list. Everything else on the page still works
 
 ## Keyboard
@@ -90,3 +90,12 @@ One column in this order: name, actions in one row, facts, open matters stacked,
 - Alternative to [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
 - Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
 - Alternative to [Customer details to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md): During a call, asks you to check the three details that are old and needed soon.
+
+## Tested by agents, not by people
+
+- Feel: Name, warnings and open matters are read before any press. History is there when that is not enough.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 2.7 of 7
+- Easy: What is open, with amount and day, in one look; Calling at a bad time is caught, with a reminder at 4 pm; Every state keeps the same page: new, on hold, left the company
+- Hard: Who approves is only in an old history entry; On a phone the history starts below the first screen
+- Still open: Says nothing about how old an address or number is
+- Verdict: ship

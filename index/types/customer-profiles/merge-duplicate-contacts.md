@@ -4,12 +4,12 @@
 Two contacts side by side: choose between what differs and see the result.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One pair where both sides hold something worth keeping
 - Avoid when: There are dozens of clear pairs: use the review list. For a supplier file against your own data, compare the sources
 - Gains: Only the differences ask for a decision; The finished contact is visible before anything happens; Second emails and addresses are kept, not lost
-- Costs: A minute for each pair; Undo means keeping both originals and tracking what came after; Rules for log-ins, payments and consent take thought
+- Costs: A whole page to read for each pair; Undo means keeping both originals and tracking what came after; Rules for log-ins, payments and consent take thought
 - Seen in: Pipedrive, Cliniko, Shopify, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/merge-duplicate-contacts.html (add `?state=merged`, `?state=two-people`, `?state=cannot-merge`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg)
@@ -22,14 +22,14 @@ Rebuild it with the product's own components. Not tested yet.
 4. Under details that can have two values: a checkbox to keep both
 5. Offers by email: both answers shown, not a choice, with the rule under them
 6. “3 details are the same”, folded
-7. At the right: After merging, a live preview of the finished contact, then what moves over from the other, then Merge into one contact, They are two people, and how long it can be undone
+7. At the right: After merging, a live preview of the finished contact, a line “Not kept: …” for every value that will be lost, then what moves over from the other, then Merge into one contact, They are two people, and how long it can be undone
 
 ## Flow
 
 1. Read the reasons and the two heads
 2. Go down the rows. The value of the older, more used contact is chosen already, so most rows need nothing
 3. Watch the preview change with each choice
-4. Press Merge into one contact. A page says what is now together, with Next pair and Undo the merge
+4. Press Merge into one contact. A page says what is now together, with Next pair, Open the contact and Undo the merge
 5. Or press They are two people: the pair is never suggested again
 
 ## Behaviour
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab from row to row, arrows between the two values
 - Space: keep both on or off
 - Enter on Merge into one contact. Focus moves to the title of the result
-- After Undo, focus is back on the merge button
+- After Undo the page is back at the top with focus on its title, and the choices are as they were
 
 ## On a phone
 
@@ -83,3 +83,12 @@ Both columns stay, half the width each, with the label above each row. The two n
 - [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md): All suspected duplicates in one list: merge the certain ones together, check the rest.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+
+## Tested by agents, not by people
+
+- Feel: Calm and safe: good values are chosen already, and the finished contact is visible before the press.
+- Reached 2 of 12 goals, 0.5 presses on average, ease 1.9 of 7
+- Easy: One press when the choices already fit; What is not kept is named before merging; Undo keeps the choices made before
+- Hard: Long pages for many pairs in a row; On a phone the button is two swipes down
+- Still open: On a phone a long email address breaks in the middle of a word in the half-width choice
+- Verdict: ship

@@ -67,7 +67,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: figure by figure. Enter or Space: presses it, again lets go
-- /: to the search box. Escape there: clears it
+- /: to the search box, which closes an open filter panel. Arrow down there: to the first record. Escape there: clears it
 - Tab: row by row, name, then state. Enter on the name: opens it
 - Arrow down on a state button: opens the menu, letters jump inside it
 - Escape: closes the panel or menu, focus goes back to its button
@@ -112,8 +112,8 @@ The strip scrolls sideways, two and a half figures wide and about 90 px high; th
 
 ## Tested by agents, not by people
 
-- Feel: The only page that answered the money question at once. The rest is an ordinary table.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
-- Easy: $17,885 was there before any press; The sums follow the search and the filter; The total at the foot agrees with the figure
-- Hard: On a phone the third figure is half hidden; Rows start lower on every visit
+- Feel: The money question was answered before anything was pressed. The rest is an ordinary table with ticks.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.7 of 7
+- Easy: $19,215 stood on the page, with 8 orders, 1 unpriced under it; The total at the foot agrees with the figure, and the ticked rows are added up too; Six orders changed hands together once the filter was set
+- Hard: The filter for Tomasz and this week is set by hand each time; Rows start lower on every visit; On a phone the third figure is half hidden
 - Verdict: ship

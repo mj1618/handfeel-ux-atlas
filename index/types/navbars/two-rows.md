@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Work tools with three to six areas that each have pages of their own.
-- Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar.
+- Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. Take app-shells/sections-on-top-pages-at-side when an area has more pages than fit in a row; this one when each area has up to about seven and tables need the full width.
 - Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables; Areas, pages and account all stay in reach after scrolling, in one 48 px row
 - Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different
 - Seen in: GitHub (product above, repository below), BBC

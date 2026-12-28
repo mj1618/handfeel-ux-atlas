@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Teams that ask the same three to eight questions of a long list every day
-- Avoid when: The list is short, or people come once a month: tabs nobody made are only noise
+- Avoid when: The list is short, or people come once a month: tabs nobody made are only noise. Take saved-views/views-as-tabs when you only add saved views to a list you have; this one when you need the whole list page
 - Gains: The usual question is one press, and its count is visible before the press; Each question gets the columns it needs: waiting orders show the missing item and its day; The office and the warehouse look at the same list by the same name
 - Costs: Changed, saved, mine, everyone's: more to understand than on any other of these pages; Views pile up unless somebody tidies them; A view hides columns too: total money was missing from "Waiting for stock"; Tabs leave the screen from about seven, sooner on a phone; Counts for every tab have to be fetched and kept fresh
 - Seen in: HubSpot record index pages, Shopify admin lists (index filters), BigCommerce product list (preset views)
@@ -66,7 +66,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Left and right arrow in the tabs: to the next view, at once. Home and End: first and last
-- /: to the search box. Escape there: clears it
+- /: to the search box, which closes an open filter panel. Arrow down there: to the first record. Escape there: clears it
 - Tab: row by row, name, then state. Enter on the name: opens it
 - Arrow down on a state button: opens the menu, letters jump inside it
 - Escape: closes the panel or menu, focus goes back to its button
@@ -111,9 +111,9 @@ Tabs stay in one line that scrolls and fades at the right edge; a button beside 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick for known questions. Views, chips and Save view take a moment to understand.
-- Reached 10 of 10 goals, 4.2 presses on average, ease 5.3 of 7
-- Easy: The count on the tab answers how many before a press; Three orders were changed in one go, and one Undo took it back; The view for missing stock says what is missing and when it comes
-- Hard: No sum anywhere; A view can hide the column you need next; Changed, Reset and Save view appear as soon as a filter is touched
+- Feel: Quick for the questions a team already has. The only page where a colleague's whole week changed hands in four presses.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Easy: One saved tab held exactly what Tomasz had to send, with its count; Tick all, Assign to, Dele: six orders at once, with one Undo; The late ones and their number took one press
+- Hard: No sum: eight totals had to be added by hand; The fullest day has to be counted row by row, and the list goes on on page 2; Changed, Reset and Save view appear as soon as a filter is touched
 - Still open: On a phone the plus and Columns are gone, so views can only be used there, not made or widened.
 - Verdict: ship

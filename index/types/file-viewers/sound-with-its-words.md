@@ -4,7 +4,7 @@
 The words light up as they are spoken; press a word to hear it, search to jump there.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said.
 - Avoid when: Music, or recordings under a minute: a plain player is enough. With a picture, use a video player with transcript.
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The lanes and the player stay at the bottom, under the thumb. Find and the four choices stay on top, the text scrolls between them. Parts and promises fold into one line, In this call.
+The lanes and the player stay at the bottom, under the thumb. Find and the four choices stay on top, the text scrolls between them. Parts and promises fold into one line, In this call. Copy link and Download are two icon buttons beside the title.
 
 ## Accessibility
 
@@ -92,3 +92,12 @@ The lanes and the player stay at the bottom, under the thumb. Find and the four 
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+
+## Tested by agents, not by people
+
+- Feel: Reading a call instead of sitting through it: press a word and you hear it, and the promises are already listed.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 6.4 of 7
+- Easy: Almost every goal in one press; Scrolling ahead is respected, with a button back to the voice; A doubtful word is corrected in place, and can be undone
+- Hard: Search finds only words that were really said: "cheaper" gives Not said, although the lower rent is discussed; The lanes are thin on a phone, so a press lands within a few seconds, not on a word
+- Still open: The demo plays a clock, not a real sound, so timing against a voice was not tried
+- Verdict: ship

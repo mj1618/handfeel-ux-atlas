@@ -35,7 +35,7 @@ One card per order, newest first, with pictures, arrival day and its next action
 
 ### 2. Open orders first, then past orders (`open-orders-then-past`)
 
-Orders on the way are big with their steps; finished ones are short rows below. Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks. Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty. In the test: You have the answer about the parcel before you have read the page title. The rest is a tidy list.
+Orders on the way are big with their steps; finished ones are short rows below. Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks. Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty. Take customer-account-pages/latest-order-first when it is the first page of the account; this one when it is the list of all orders. In the test: You have the answer about the parcel before you have read the page title. The rest is a tidy list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/open-orders-then-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/previews/open-orders-then-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-history-pages/open-orders-then-past.html)
 
 ### 3. Purchased items list (`purchased-items-list`)

@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Two boxes side by side. Left "Your side": five checks with their result
 3. Right "Harrow": the eight services with their state, trouble first
 4. What to do next, which depends on the verdict. If it is us: what to tell customers, "Tell me when it is solved" and "Read all 3 updates"
-5. Two lines that open in place: the next planned work, and the last problem before today
+5. Two lines that open in place: the next planned work, and the last problem before today. Each planned date has Add to calendar
 
 ## Flow
 
@@ -60,7 +60,7 @@ One column. The box with trouble comes first, then the other. Buttons take the f
 
 ## Accessibility
 
-- The verdict is a live region and the h1
+- The verdict is a live region and the h1. It is written only when it changes, so it is not read out again at every check
 - Each result is a word with a mark
 - The spinner has a name, and progress is said as "Check 3 of 5"
 
@@ -87,8 +87,8 @@ One column. The box with trouble comes first, then the other. Buttons take the f
 
 ## Tested by agents, not by people
 
-- Feel: The only page that really answers the question people come with, in its first four words.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.9 of 7
-- Easy: "It is us, not you" is said first and shown below; What to tell customers stands there without a press; If it is your network, there are three steps and results to send on
-- Hard: Plans and the past are one folded line each; Checking again takes about 4 seconds in the demo
+- Feel: Says "It is us, not you" and shows the proof for both sides. Nothing else answers that question.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.3 of 7
+- Easy: The verdict is the title, with the expected end below it; If it is the visitor’s network, three steps and results to send on
+- Hard: On a phone what to do comes after both boxes, nearly two screens down; The past and the plans are one folded line each; Checking again took about 4 seconds in the demo
 - Verdict: ship

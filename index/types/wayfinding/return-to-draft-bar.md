@@ -87,6 +87,7 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 - tablet: Settings open beside the form, so nothing has to be left.
 - desktop: The unfinished form itself stays as a small window at the bottom edge. See [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - watch: Nothing to write there. A reminder: "Invoice for Cedar Lane Bakery is not finished".
+- Equivalent to [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
 
 ## Also consider
 

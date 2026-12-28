@@ -4,7 +4,7 @@
 Each order is a card with pictures, address and label button, sorted by its ship-by date.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small shops, makers and people who sell from home, up to about 20 orders a day
 - Avoid when: There are more than about 40 orders a day: the page gets endless and labels are bought one by one
@@ -21,26 +21,29 @@ Rebuild it with the product's own components. Not tested yet.
 3. Tools: search, sorting (Ship-by date, Same items together, Newest first), and the sentence “A printed label marks the order as sent and emails the customer.”
 4. Sections: “Late” in red with the promised day, “Send today, by 4:00 pm”, “Send tomorrow”.
 5. Card, head: name, number, day, Express if it is, total. Under it a message or note, full width.
-6. Card, three columns: items with tick box, 56 px picture, count, name, version and shelf; address with “Copy address”; “Print label, $9.80” with box and weight under it and “Change”, then Write and a menu.
+6. Card, three columns: items with tick box, 56 px picture, count, name, version and shelf; address with “Copy address”; “Print label, $9.80” with box and weight under it and “Change”, then Message and a menu.
 7. “Need you”: the card starts with a box holding the problem, the reason and the answers as buttons.
 
 ## Flow
 
-1. Take the first card. Tick each item as it goes into the box. The card gets a coloured edge and its print button is filled.
+1. Take the first card. Tick each item as it goes into the box. The card gets a coloured edge and says “1 of 2 products in the box”. With the last tick the print button is filled.
 2. Wrong box size? “Change” opens box and delivery inside the card, and the price follows.
 3. Print the label. The right column now says “Sent 12:42 pm”, the tracking number and Undo.
 4. Go to the next card. The finished one folds to one line, “Hannah Whitcombe #4801 sent 12:42 pm”.
-5. “Write” opens a text box in the card, under the customer’s own message.
+5. “Message” opens a text box in the card, under the customer’s own message.
+6. In “Need you”: press an answer. The same card says “Done”, with “Print label, $13.20” and Undo.
 
 ## Behaviour
 
-- Ticks are a help, not a gate: the label can be printed without them. They are kept while you scroll or work on another card.
-- Only cards you have started have a filled button. With nothing started, all buttons are plain.
+- Ticks are a help, not a gate: the label can be printed without them. If only some are ticked, the sent card says what was not: “Not ticked: Fig candle, Large”. They are kept while you scroll or work on another card.
+- Only a card with everything ticked has a filled button. All others are plain.
 - The finished card keeps its height until the next press on another card. So nothing slides under the pointer. Presses in the first 0.6 seconds after printing do nothing.
 - When it folds above you, the page scrolls by the same amount, and the card you are on stays where it is.
 - Tomorrow’s orders stay folded behind “Show 18 orders for tomorrow”. A search opens them.
 - “Same items together” sorts by shelf and product, for packing ten orders of the same thing.
-- One card at a time has its text box or label choices open.
+- One card at a time has its text box or label choices open. What you typed stays when the card changes or another one opens; only Cancel throws it away.
+- Search looks in the open tab. When nothing fits, it says where there is a match: “Show 1 in “To send””.
+- An order sent in part keeps a note of what is still to send, and the day.
 
 ## States
 
@@ -54,9 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - /: to the search
-- Tab: through a card in reading order: message, items, copy, print, change, write, more
+- Tab: through a card in reading order: message, items, copy, print, change, message, more
 - Space: ticks an item
 - After printing the focus stays on the card. Tab goes to Copy address, then to Undo
+- Escape: closes the message box or the label choices; the text is kept
+- Enter in the street number: saves it
 
 ## On a phone
 
@@ -87,3 +92,11 @@ One column: head, message, items, address with Copy beside it, then the print bu
 - [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
 - [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+
+## Tested by agents, not by people
+
+- Feel: Friendly and direct. You see the parcel before you pack it, and everything happens on its card.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.2 of 7
+- Easy: Nothing to open or close: goods, address and label are together; Ticks show what is in the box, and a label printed too early names what was not ticked; A search for a name shows the whole answer for a phone call; A half-written message is kept
+- Hard: Only two to four orders fit on a screen; 34 are a long scroll; Problems are sorted newest first, so an old one is far down; Each label is a press of its own
+- Verdict: ship

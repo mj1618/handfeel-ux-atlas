@@ -3,15 +3,15 @@
 
 Lists your late tasks, today’s tasks and your meetings in the order of the day.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who are given tasks with dates by a team or a process
 - Avoid when: Due dates are missing or never true, or people decide themselves what to do
 - Gains: Answers "what now?" without visiting other pages; Shows the gaps between meetings, so people see what fits; Most tasks are done or moved on the page itself
-- Costs: Useless when dates are not kept; Can greet people with a wall of red; Needs tasks from every module in one shape; What you had open sits at the side, and on a phone below the day
+- Costs: Useless when dates are not kept, and nearly empty on the first day; Can greet people with a wall of red; Needs tasks from every module in one shape; What you had open sits at the side, and on a phone below the day
 - Seen in: HubSpot, Adobe Workfront, Notion
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/my-work-today.html (add `?state=overdue`, `?state=quiet-day`, `?state=calendar-down`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/my-work-today.html (add `?state=overdue`, `?state=quiet-day`, `?state=calendar-down`, `?state=first-day`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/my-work-today-phone.jpg)
 
 ## Anatomy
@@ -45,6 +45,7 @@ Rebuild it with the product's own components.
 - Somebody with two roles gets one list, and the row names the role where the project would stand.
 - A change that comes with a question to the person prints the question on its row. Opened, it shows the answers so far, "Works for me" and, after that, "Take it back". The Updates page has the same button.
 - A half-typed new task stays in the field when another task is ticked or moved.
+- A task the person adds here says "Added by you". It has no project and nothing to open.
 
 ## States
 
@@ -53,6 +54,7 @@ Rebuild it with the product's own components.
 - Quiet day: "No task is due today. The next one is “Read the revised contract”, tomorrow." Next 7 days is open by itself.
 - Meetings did not load: a notice above the day, "Your meetings did not load. The tasks below are complete.", with Try again. The title leaves out the number of meetings instead of saying none.
 - All done: the rows stay, struck through, and the sum leaves out what is done.
+- First day: the meetings of the day, "Nobody has given you a task yet. New ones show up here by the hour.", and at the side "What you open will wait here."
 
 ## Keyboard
 
@@ -63,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column. The time column is 68 px, dates lose the weekday, and the project stays on one line. The move menu comes up from the bottom as a sheet. Opened last and Changed by others follow under the day. A moved task puts "Moved to Tue 29 Dec" and Undo on a line of their own. My work in the bar carries the number of tasks that wait.
+One column. The time column is 68 px, dates lose the weekday, and the line with the project wraps instead of being cut. The move menu comes up from the bottom as a sheet. Opened last and Changed by others follow under the day. A moved task puts "Moved to Tue 29 Dec" and Undo on a line of their own. My work in the bar carries the number of tasks that wait, and Updates the number of questions to you without an answer.
 
 ## Accessibility
 
@@ -90,14 +92,16 @@ One column. The time column is 68 px, dates lose the weekday, and the project st
 - [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
 - Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - Alternative to [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a day plan: late on top, then hours. You start at the first row and work down.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6 of 7
-- Easy: Late work is the first row, and a task is ticked in place; The field for a new task takes one after another without the mouse
-- Hard: On a phone, what you had open and what others changed are below the whole day; Nine late tasks fill the first screen, and only the button that moves them all helps
-- Verdict: ship
+- Feel: Calm and complete for the day: late first, then the hours. Little reason to leave the page.
+- Reached 14 of 16 goals, 1.8 presses on average, ease 4.9 of 7
+- Easy: The late job in two presses and a tick in one, without scrolling at both widths; Moving a task, adding one and undoing all stay on the page
+- Hard: A quote that was never sent is nowhere on it, because it has no date; On the first day there are only meetings; A task that no longer matters can only be ticked or moved
+- Still open: On the first day, finding something to open took three presses, four on a phone.
+- Verdict: ship-with-caveats

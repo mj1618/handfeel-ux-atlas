@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People and small firms who live from one payday to the next and ask "can I buy this?"
 - Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview.
 - Gains: Answers the real question. Of $25,544.85 available, only $3,146.20 was free; The sum stands under the figure, so it can be checked; An amount can be tried before it is spent; People set what they keep back, so the figure is theirs
-- Costs: A forgotten bill makes the figure wrong, and people trust it; One end day hides what comes after it. In the test a purchase looked fine once a client had paid, though the wages a few days later would not have been covered; Needs a payday or another clear end; The newest payments come second
+- Costs: A forgotten bill makes the figure wrong, and people trust it; One end day: a large bill right after it is named next to a tried amount, but not taken off; Needs a payday or another clear end; The newest payments come second
 - Seen in: Monzo left to spend, Quicken Simplifi spending plan
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/safe-to-spend-overview.html (add `?state=tight`, `?state=short`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg)
@@ -23,13 +23,13 @@ Rebuild it with the product's own components.
 5. The sum as a list: available, less bills, less what you keep back, and what is free under a double line
 6. One box that adds invoices that are due by then. Off at the start. When it is on, a line below takes off what comes in too late to be spent now
 7. Can we afford it? A field for an amount, and the answer under it
-8. The last five payments, and all accounts
+8. The last five payments with See all, and all accounts with what is available in them together
 
 ## Flow
 
 1. Read the figure
 2. Open the bills: each has day, name, amount and a tick. Take a tick away to leave that bill out this time
-3. Type an amount under Can we afford it?: "Yes, that fits. $1,946.20 would still be free until 12 Jan."
+3. Type an amount under Can we afford it?: "Yes, that fits. $1,946.20 would still be free until 12 Jan. Then Payroll takes $11,840.00 on Wed 13 Jan."
 4. Choose another end day: figure, bar, list and answer change together
 
 ## Behaviour
@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - The answer to a tried amount has four forms: fits, only with what you keep back, not yet, and not yet but it fits until the end day once a named client has paid
 - Trying an amount pays nothing and saves nothing
 - Hide amounts: one button with an eye turns every amount on the page into five dots of one width, also in charts, menus and messages. Names, dates and buttons stay. It lasts for the visit.
+- The answer to a tried amount names the largest bill of the three days after the end day, so nobody spends the wages that go out next morning
+- The amount to keep back works at every key. Only the figures change, so the field, the focus and undo stay. What is not a number is put back to the last amount on leaving
 
 ## States
 
@@ -54,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Enter in the amount to keep back: works it out
+- The figure follows each key in the amount to keep back. Tab goes on to the next choice
 - Space on a bill: count it or leave it out
 - The answer to a tried amount follows each key
 
@@ -91,9 +93,9 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 
 ## Tested by agents, not by people
 
-- Feel: The only page that answers a purchase in plain words. You trust it as far as its end day.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 4.7 of 7
-- Easy: Type an amount and read yes or no; Every part of the sum is listed and can be changed; The large figure cannot be mistaken for the balance
-- Hard: What happens after the end day is not mentioned; Older payments are in a side panel
-- Still open: The end day stops one day before the next wages, and nothing on the page says so
-- Verdict: ship-with-caveats
+- Feel: The only page that answers a purchase in plain words, and says what comes right after.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 4.6 of 7
+- Easy: Type an amount and read the answer; Every part of the sum is listed and can be changed; The large figure cannot be mistaken for the balance
+- Hard: Bills after the end day are named, not taken off; Older payments are in a side panel; The total of all accounts is easy to miss
+- Still open: When the figure turns red the transfer button appears and moves the lines below it
+- Verdict: ship

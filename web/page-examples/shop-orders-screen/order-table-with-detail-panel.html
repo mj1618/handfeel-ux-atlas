@@ -223,7 +223,7 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'), tr = e.target.closest('tr[data-id]');
-    if (tr && !e.target.closest('.is-check')) { const l = [...ticked]; if (l.length && wide()) { ticked.clear(); open = +tr.dataset.id; draw(); } show(+tr.dataset.id, !wide()); if (wide()) document.querySelector(`tr[data-id="${open}"] .go`)?.focus({ preventScroll: true }); return; }
+    if (tr && !e.target.closest('.is-check')) { const l = [...ticked]; if (l.length && wide()) { ticked.clear(); open = +tr.dataset.id; draw(); } const jump = !wide() || !e.detail; show(+tr.dataset.id, jump); if (!jump) document.querySelector(`tr[data-id="${open}"] .go`)?.focus({ preventScroll: true }); return; }
     if (!b || performance.now() < deaf && b.closest('.panel')) return;
     const o = open && order(open), d = b.dataset.do;
     if (b.dataset.act) { const a = b.dataset.act, num = by('num'); if (a === 'fix' && !num.value.trim()) { num.setAttribute('aria-invalid', 'true'); by('num-e').hidden = false; num.focus(); return; } change(o, (x) => { x.told = settle(x, a, num?.value.trim()); if (x.state === 'wait') x.waits = { ask: 'Asked for the number', remind: 'Reminder sent', hold: 'Waits until Thursday' }[a]; }); }

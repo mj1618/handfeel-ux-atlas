@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. On top: what is broken now with the expected end, "Read all 3 updates" and "Follow this problem"; or the work that is under way
+1. On top: what is broken now with the expected end and what customers can do meanwhile, "Read all 3 updates" and "Follow this problem"; or the work that is under way
 2. Title with "Next: Sunday 3 January, 2:00 to 4:00 am"; at the right Service, Time zone and Copy calendar link
 3. Left: month name with arrows, a month from Monday to Sunday, each piece of work as a small button with its start and what is affected
 4. Right, 340 px: the chosen work: what is affected, name, date and time, length and region, What stops, What keeps working, What to do before, Add to calendar, Remind me by email
@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Opens on the month of the next work, not on the present month, and chooses that work
-- Times follow the time zone of the browser. When it is changed, an entry can move to another day: 2:00 am on Sunday in Sydney is 3:00 pm on Saturday in London
+- Planned times follow the time zone of the browser. When it is changed, an entry can move to another day: 2:00 am on Sunday in Sydney is 3:00 pm on Saturday in London. News about a running problem keeps the zone of the company and says so ("3:15 pm Sydney time")
 - An entry stands on the day it starts. If it ends on another day, both days are written out
 - Finished work stays, in grey, with how long it really took
 - Work that moves leaves a dashed entry on the old day, "Moved to 12 Jan", which leads to the new one. The panel gives the reason and asks people to delete the old entry. Subscribed calendars move by themselves
@@ -90,9 +90,9 @@ No month grid. A list by month: date and time first, what is affected below. The
 
 ## Tested by agents, not by people
 
-- Feel: Clear and complete about what is coming, but the wrong page to land on when something is broken.
+- Feel: Best for the night of the sale, but a roundabout place to learn why paying fails now.
 - Reached 10 of 10 goals, 1 presses on average, ease 5.1 of 7
-- Easy: The next date, what stops and what to do before are open on arrival; One press puts a date into your own calendar; Changing the time zone moves the entries to the right day
-- Hard: Today's trouble is only a box above the calendar; Most squares are empty
+- Easy: The night in question is visible in the month, and one press says what stops; What to do before is written out, and the date goes into your calendar; Another time zone moves the entries to the right day
+- Hard: Today’s trouble is only a box above the calendar; The past is one folded line; Most squares are empty
 - Still open: Use it beside a status page, not instead of one
 - Verdict: ship-with-caveats

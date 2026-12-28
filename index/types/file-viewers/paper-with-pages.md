@@ -4,7 +4,7 @@
 Pages scroll one under another; small pages, contents and search results sit at the side.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Contracts, reports, manuals and statements that are read inside the product, from 3 to several hundred pages.
 - Avoid when: It is a page or two that people only glance at, or you own the text: then a normal web page reads better, above all on a phone.
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The place you are at is dark, all others are light. After the last comes the first
 - Zoom keeps the line you were reading in its place. Steps: 50, 67, 75, 90, 100, 125, 150, 200, 300%, plus Fit width and Fit whole page
 - A wrong page number says "This document has pages 1 to 16" right under the field and brings the old one back
+- When the panel goes back to Pages, the small page you are on is in view
 - Draw only the pages near the view, and keep their height, so 300 pages scroll like 3
 - Remember page and zoom per person and per file for some months
 - Highlights and notes are private and kept beside the file. If they are shared, say with whom
@@ -73,7 +74,7 @@ The page fits the width, and a double tap zooms to a readable size. Three button
 ## Wording
 
 - "6 of 19", "Not found"
-- Short file names from the sender are kept; long ones are cut in the middle of the bar, with the whole name on hover
+- Short file names from the sender are kept; long ones are cut off at the end
 - "Only you see these. The file itself does not change."
 
 ## The same job elsewhere
@@ -90,3 +91,12 @@ The page fits the width, and a double tap zooms to a readable size. Three button
 - [Document redaction](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/black-out-names.md): Personal details are marked for you; untick, add, check the preview, save a copy without them.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+
+## Tested by agents, not by people
+
+- Feel: Solid and familiar. Page number, contents and search each get you there, and on a phone the text view makes it readable.
+- Reached 10 of 12 goals, 1.7 presses on average, ease 5.8 of 7
+- Easy: Three ways to a clause, each in two or three presses; Search lists every place with its sentence and page; Page 99 of 16 gets a clear answer under the field
+- Hard: On a phone the page itself is too small to read; you need a double tap or Text view; A search for one word can bring up places you did not mean, such as the same word in the introduction
+- Still open: After a double tap on a phone, lines run past the edge and have to be dragged
+- Verdict: ship

@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Descriptions, answers, notes and instructions inside a form, up to a few paragraphs.
-- Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field.
+- Avoid when: The text needs headings, pictures or tables, or is one plain sentence. Then use a full editor, or a plain text field. Take toolbars/basic-toolbar when the tools act on a record or a list; this one when people write formatted text in a form.
 - Gains: Nothing to learn; Sits in a form like any other field; The result cannot look wrong
 - Costs: No headings, pictures or tables; The toolbar takes 40 px even when nobody formats; Long texts are cramped
 - Seen in: Shopify, Salesforce Lightning
@@ -83,7 +83,7 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with symbols such as ## on the left, and see the page on the right.
-- Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
+- [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
 
 ## Tested by agents, not by people
 

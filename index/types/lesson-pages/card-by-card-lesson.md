@@ -30,8 +30,9 @@ Rebuild it with the product's own components.
 2. After every three or four cards comes a question. Press an answer and it is judged at once
 3. Missed at the first try: a card is added at the end with the same question, "Once more, because you missed it"
 4. Solve the practice, or skip it
-5. The last card sums up, says what was missed or skipped, marks the lesson as done and names the next one
-6. Leave whenever you like. Next time you are on the same card
+5. The last card sums up and says what was missed. With the practice solved, the lesson is done and the next one is offered
+6. With the practice skipped, the last card says "One thing is left: the practice" and offers it first. "Next lesson" and "Mark as done" stand beside it
+7. Leave whenever you like. Next time you are on the same card
 
 ## Behaviour
 
@@ -39,6 +40,7 @@ Rebuild it with the product's own components.
 - Cards never turn by themselves
 - A question and the practice say Skip until they are answered, then Continue, now filled
 - The second wrong answer shows the right one. Nobody gets stuck
+- Done means: practice right, or "Mark as done" pressed. Reaching the last card is not enough
 - A double press turns one card, not two. The number of cards grows by one when a question comes back, and the count shows it
 - Back always works. A question you have answered still shows your answer and why, and a skipped one is open
 - "Contents" jumps to the first card of any part. A new card slides in by 32 px in 180 ms. With reduced motion it just appears
@@ -55,12 +57,13 @@ Rebuild it with the product's own components.
 - Question, missed once: that answer red, the reason, the others open
 - Resumed: the line above the card
 - Practice right: green rows, Continue filled
-- Finished: summary, Look again and Next lesson
+- Finished: "Lesson 9 is done", summary, Look again and Next lesson
+- At the end without the practice: "You have seen every card", Do the practice as the filled button
 
 ## Keyboard
 
 - Right arrow: go on. Left arrow: back
-- 1, 2, 3: choose an answer
+- A, B, C: choose the answer with that letter. 1, 2, 3 do the same
 - Enter: presses the button in focus
 - After each turn the focus is on the card, so Tab starts at its content
 - F4 with the cursor on a cell of the formula: goes round $E$2, E$2, $E2, E2, as in a spreadsheet
@@ -96,16 +99,15 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 ## Also consider
 
 - [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
+- [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
-- Alternative to [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
 - Alternative to [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md) in Quizzes and tests: See a question, recall it, turn the card, say if you knew it. It returns when due.
 
 ## Tested by agents, not by people
 
-- Feel: No doubt about what to do next, best in the hand. Many presses, and the thread is cut into pieces.
-- Reached 10 of 10 goals, 6.2 presses on average, ease 5.8 of 7
-- Easy: The main button is always at the same place near the thumb; Leaving is safe: the same card, answers and formula were there after a reload; A missed question came back before the end, and the last card said so
-- Hard: 16 presses for the hard goal, the most of all; Six presses before the cure is told; Looking something up needs the contents first, and the card stands alone
-- Still open: Going through with Skip still marks the lesson as done. The last card says what was skipped
+- Feel: Never a doubt about what to do next, and good in the hand. Many presses, and the thread is cut into pieces.
+- Reached 10 of 10 goals, 6.6 presses on average, ease 5.6 of 7
+- Easy: The main button is always in the same place; The same card and the half-typed formula were there after a reload; Skipping everything no longer counts as done, and the last card leads back to the practice
+- Hard: 18 presses for the whole lesson, the most of all; 7 presses until the cure is told; To look something up you land on one card without the others
 - Verdict: ship

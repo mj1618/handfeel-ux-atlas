@@ -3,13 +3,13 @@
 
 Shows the last thing you had open, then what you starred, then everything recent.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Files, projects, reports and records that people return to for days or weeks
 - Avoid when: Work arrives from others and is new each day, as in support or approvals
 - Gains: Most visits end after one press; Nothing to set up or to maintain, it fills itself; Says who changed the thing since you last saw it
-- Costs: What is new or late is only one line, so a late task takes three presses instead of two; Empty on the first day; A thing you have not opened for a month has to be searched
+- Costs: What is new or late is only one line, so a late task takes three presses instead of two; On the first day it can only show what the team opens most; A thing you have not opened for a month has to be searched
 - Seen in: Figma, Stripe, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/recent-and-starred.html (add `?state=first-day`, `?state=item-gone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/recent-and-starred.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/app-home-pages/previews/recent-and-starred-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Continue: one wide block for the last opened thing, with a small picture of its kind, its name, where the person stopped and when, and who changed it since. Continue at its right end is the only filled button.
 3. Starred: cards with picture, name, one line (the last change by somebody else, otherwise the project) and a filled star.
 4. Recent: rows under Today, Yesterday, Last week and Earlier in December, with icon, name, kind and project, what changed since or when it was opened, a small cross and a star. A switch above it: All, Documents, Everything else.
-5. Show 3 more, at the end of the list.
+5. Show 4 more, at the end of the list.
 
 ## Flow
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Starred things keep a fixed order and never leave by themselves.
 - The switch keeps its choice for the next visit.
 - A change that comes with a question to the person is named by the change only, as on every row here. Opened, it shows the answers so far, "Works for me" and, after that, "Take it back". The Updates page has the same button.
+- A thing that was written and never sent says so in its row: "Quote, not sent". It has no other mark here, and sinks as newer things are opened.
 
 ## States
 
@@ -56,11 +57,11 @@ Rebuild it with the product's own components.
 - Space on a star: on or off
 - Cmd or Ctrl K: search, which lists the six last opened things before anything is typed
 - Enter on the cross: takes the row off, and the focus goes to the cross of the next row
-- Enter on Show 3 more: the focus goes to the first new row
+- Enter on Show 4 more: the focus goes to the first new row
 
 ## On a phone
 
-The Continue block loses its picture and its button takes the full width. Starred cards become rows with a small picture. Rows keep the name, the project and the star. The date and the cross are left out. Home, My work, Updates and Menu are in a bar at the bottom. My work in the bar carries the number of tasks that wait.
+The Continue block loses its picture and its button takes the full width. Starred cards become rows with a small picture. Rows keep the name, the project and the star. The date and the cross are left out. Home, My work, Updates and Menu are in a bar at the bottom. My work in the bar carries the number of tasks that wait, and Updates the number of questions to you without an answer.
 
 ## Accessibility
 
@@ -86,14 +87,15 @@ The Continue block loses its picture and its button takes the full width. Starre
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
+- [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
 - Alternative to [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md) in Breadcrumbs and page contents: A clock button on every page lists the last ten records you opened.
 - Alternative to [Pinned and recent reports](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/pinned-and-recent-reports.md) in Report library pages: The few you use are tiles with their latest figure. The rest is behind search.
 - Alternative to [Template strip above recent files](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md) in Template gallery pages: One row of starters above your recent projects; a press asks for a name, and it is made.
 
 ## Tested by agents, not by people
 
-- Feel: Straight back to yesterday’s place with one large button. Today’s work is one quiet line above it.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.4 of 7
-- Easy: Continue opened the cost sheet with the last line marked; Same press count at both widths, and nothing had to be scrolled to
-- Hard: A late task took three presses, one more than on most others; A colleague’s question is only seen after opening the thing it is about
+- Feel: Straight back to yesterday’s place with one large button. What is due is one quiet line above it.
+- Reached 15 of 16 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: Reopening is one press, and the card says where you stopped and what changed since; A row says "not sent" for something you left unfinished
+- Hard: The late job takes three presses, through My work; A row says that something was not sent, but not what is missing; On a phone a row cannot be taken off the page
 - Verdict: ship

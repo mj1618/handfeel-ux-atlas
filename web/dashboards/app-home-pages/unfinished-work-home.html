@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfinished work home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The frame is the same in every option of this type; only the home page changes. */
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  h1:focus { outline: 0; }
+  .ui-main { min-height: 100dvh; } .ui-page { max-width: 1120px; }
+  .find { width: 100%; margin: 0 0 var(--sp-3); justify-content: flex-start; color: var(--text-muted); font-weight: var(--fw-regular); } .find > span { flex: 1; text-align: left; }
+  .ui-sidebar .ui-count { margin-left: auto; }
+  .me { flex: 1; min-width: 0; }
+  .ui-pagehead > nav { flex-basis: 100%; }
+  .ui-pagehead h1 { text-wrap: balance; }
+  /* one line about the day, for pages that lead with something else */
+  .dayline { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); margin: 0; }
+  .dayline a { display: inline-flex; align-items: center; min-height: 24px; color: inherit; white-space: pre; text-underline-offset: 3px; }
+  .late { color: var(--bad); font-weight: var(--fw-medium); }
+  /* a task */
+  .task { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .task__slot { flex: none; width: 20px; display: grid; place-items: center; color: var(--text-muted); }
+  .task__main { flex: 1; min-width: 0; display: grid; gap: 1px; color: inherit; text-decoration: none; }
+  .task__main > span { font-weight: var(--fw-medium); } .task__main small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  a.task__main:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+  .task__end { flex: none; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .task.is-done .task__main > span { text-decoration: line-through; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .task__due { display: none; } .side .task__due { display: inline; } .side .task:not(.is-done) .task__end > span { display: none; }
+  .task.is-moved .task__main > span { text-decoration: none; }
+  ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; } ul.plain > li:last-child, ul.plain > li:last-child > .ui-list__row { border-bottom: 0; }
+    .ui-heading .ui-link, .ui-card__head .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
+  .ui-heading .ui-link { font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .ui-page > section > .ui-heading:not(.ui-heading--rule) { margin-bottom: var(--sp-2); }
+  .facts { max-width: 720px; } .here > * { background: var(--wash-accent); }
+  .lead { max-width: 64ch; margin: 0; } .answered { display: flex; align-items: center; gap: var(--sp-2); margin: 0; min-height: 36px; }
+  .row-hits { min-height: 60px; }
+  .star[aria-pressed="true"] { background: none; color: var(--accent); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .more { justify-self: start; }
+  @media (max-width: 860px) { .ui-toasts { bottom: 72px; } }
+  .ui-tabbar > a { position: relative; } .ui-tabbar .ui-count { position: absolute; top: 4px; left: calc(50% + 10px); }
+  .task__main, .ui-two { overflow-wrap: anywhere; }
+  .asks { color: var(--text) !important; font-weight: var(--fw-medium); }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 36px; max-width: 720px; } .ask p { margin: 0; } .ask ul { flex-basis: 100%; }
+  .ui-list > li > .ask { padding: 0 0 var(--sp-3) 36px; margin-top: calc(var(--sp-1) * -1); } .ui-list > li.has-ask > .ui-list__row { border-bottom: 0; } .ui-list > li.has-ask { border-bottom: 1px solid var(--line); }
+  .cover { color: inherit; text-decoration: none; min-width: 0; } .cover::after { content: ""; position: absolute; inset: 0; } .cover:focus-visible { outline: 0; } .cover:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); } .ui-list__row .star, .ui-list__row .over { position: relative; z-index: 1; }
+  @media (max-width: 860px) { .ui-page { padding-bottom: 88px; } .facts-table { overflow-x: auto; } .ui-topbar .ui-truncate { padding-left: var(--sp-2); } }
+  @media (max-width: 640px) { .t { display: none; } .task { min-height: 60px; } .task__main > span { text-wrap: pretty; } .task__due { display: inline; } .task:not(.is-done) .task__end > span { display: none; } .ui-pagehead__actions { flex: none; } .ui-heading .ui-link, .dayline a { min-height: 44px; display: inline-flex; align-items: center; } }
+  /* what you started and did not finish: the thing, what is left, and the button that does it */
+  .left { list-style: none; margin: 0; padding: 0; } .left + .day { margin-top: var(--sp-6); } .day { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .un { display: grid; grid-template-columns: 20px minmax(0, 1fr) 96px 232px 32px; column-gap: var(--sp-4); align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .un > .ui-icon { color: var(--text-muted); } .un__main { min-width: 0; overflow-wrap: anywhere; } .un__main p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .un__main > a, .un__name { display: inline-block; min-height: 24px; line-height: 24px; font-weight: var(--fw-medium); color: inherit; text-decoration: none; } .un__main > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .un__main p.what { color: var(--text); } .un .who.late { color: var(--bad); font-weight: var(--fw-medium); }
+  .un__when { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .un__when small { display: block; font-size: inherit; } .un__in { display: none; }
+  .un > .ui-btn--icon { color: var(--text-muted); } .un > .ui-btn--icon:hover { color: var(--text); } .recent .ui-list__row { gap: var(--sp-4); }
+  .un__step { min-width: 0; } .un__step .ui-btn { width: 100%; }
+  .un.is-off .un__name { color: var(--text-muted); font-weight: var(--fw-regular); } .un.is-off.is-struck .un__name { text-decoration: line-through; }
+  details.older { margin-top: var(--sp-2); } details.older > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; cursor: pointer; font-weight: var(--fw-medium); list-style: none; } details.older > summary::-webkit-details-marker { display: none; } details.older > summary .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } details.older[open] > summary .ui-icon { rotate: 90deg; }
+  .older__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0 0; } .older__foot p { margin: 0; }
+  .finished { margin: var(--sp-4) 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .unfinished .ui-alert { margin-bottom: var(--sp-4); }
+  .finished .ui-link { display: inline-block; min-height: 24px; line-height: 24px; }
+  /* the thing itself, opened at the missing step */
+  .draft { display: grid; gap: var(--sp-5); max-width: 560px; } .draft .ui-choices { margin: 0; } .draft__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .asked { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); max-width: 560px; } .asked small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .draft__kept { margin: calc(var(--sp-3) * -1) 0 0; } .sent, .facts { overflow-wrap: anywhere; } .facts { grid-template-columns: auto minmax(0, 1fr); }
+  .draft .ui-textarea { min-height: 148px; } .then { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .then .ui-btn { max-width: 100%; } .sent { max-width: 560px; }
+  /* the button that finishes it stays in sight above the bar at the bottom, however long the form is */
+  @media (max-width: 860px) { html:has(.draft) { scroll-padding-bottom: 148px; } .draft__foot { position: sticky; bottom: calc(57px + env(safe-area-inset-bottom)); z-index: 2; flex-wrap: nowrap; margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .draft__foot .ui-btn--primary { flex: 1; min-width: 0; } .finished .ui-link { min-height: 44px; line-height: 44px; } }
+  @media (max-width: 960px) { .un { grid-template-columns: 20px minmax(0, 1fr) 216px 32px; column-gap: var(--sp-3); } .un__when { display: none; } .un__in { display: inline; } p.un__in { display: block; } }
+  @media (max-width: 640px) {
+    .un { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-2); padding: var(--sp-3) 0; } .un > .ui-icon { display: none; } .un__main { grid-column: 1 / -1; } .un__main p { font-size: var(--fs-14); }
+    .un__step:last-child { grid-column: 1 / -1; } .un__main > a { min-height: 28px; line-height: 28px; font-size: var(--fs-16); } .un.is-off { grid-template-columns: minmax(0, 1fr) auto; } .un.is-off .un__main { grid-column: 1; } .un.is-off .un__step:last-child { grid-column: 2; }
+    .older__foot .ui-btn, .then .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#home" id="skip">Skip to the page</a>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <button class="ui-switcher" data-ui-menu="companies"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">B</span><span class="ui-switcher__text"><b>Brightwell</b><small class="ui-muted">30 people</small></span><i data-ui-icon="up-down sm"></i></button>
+    <button class="ui-btn find" data-ui-dialog="find" data-ui-key="mod+k"><i data-ui-icon="search"></i><span>Search</span><kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+    <nav aria-label="Main" data-nav></nav>
+    <div class="ui-sidebar__end"><span class="ui-person me"><span class="ui-avatar ui-avatar--4" aria-hidden="true">TH</span><span class="ui-two"><span>Tamsin Hale</span><small>Project manager</small></span></span></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><span class="ui-truncate" data-title>Home</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="find" aria-label="Search"><i data-ui-icon="search"></i></button></div>
+    <div class="ui-page" id="page"></div>
+  </main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home" data-tab="home"><i data-ui-icon="home"></i><span>Home</span></a><a href="#work" data-tab="work"><i data-ui-icon="list-check"></i><span>My work</span><b class="ui-count" data-n hidden></b></a><a href="#updates" data-tab="updates"><i data-ui-icon="history"></i><span>Updates</span><b class="ui-count" data-q hidden></b></a><button data-ui-dialog="nav"><i data-ui-icon="menu"></i><span>Menu</span></button></nav>
+<div class="ui-menu" id="companies" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Brightwell</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Brightwell Print</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Brightwell</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" style="display:block"><nav aria-label="All places" data-nav></nav></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search" placeholder="Search everything" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close search"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div></div></dialog>
+<script>
+  /* ---- Brightwell, a company of 30 with six projects. The same day, records and tasks in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, icon = ui.icon, TODAY = ui.date.today(), NOW = '9:10 am';
+  const on = (n) => ui.date.addDays(TODAY, n), short = (n) => `${ui.date.DAYS[on(n).getDay()].slice(0, 3)} ${ui.date.text(on(n), false)}`;
+  const when = (n) => (n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : short(n));
+  const PROJECTS = { web: ['Website redesign', 'Launches Fri 22 Jan'], conf: ['Customer conference', 'Mon 8 and Tue 9 Feb'], price: ['Price list 2027', 'Starts Fri 12 Mar'],
+    move: ['Move all customer records and invoice history from the old system to the new one', 'Due Fri 30 Apr'], cat: ['Spring catalogue', 'Due Fri 18 Jun'], office: ['Office move', 'Fri 3 Sep'] };
+  const PEOPLE = { anouk: ['Anouk Sorrel', 'Events', 1], priya: ['Priyanka Venkataraghavan-Whitlock', 'Design', 2], joss: ['Joss Lindqvist', 'Development', 3], dele: ['Dele Okonjo', 'Accounts', 5], marg: ['Marguerite Fane', 'Project lead', 6], theo: ['Theo Banfield', 'Sales', 1], ruben: ['Ruben Achterberg', 'Operations', 2] };
+  const first = (p) => PEOPLE[p][0].split(' ')[0], initials = (p) => PEOPLE[p][0].split(' ').map((w) => w[0]).slice(0, 2).join('');
+  const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${initials(p)}</span>`;
+  const AREAS = { projects: ['Projects', 'folder', 'Plans, dates and progress'], calendar: ['Calendar', 'calendar', 'Meetings, sessions and rooms'], files: ['Files', 'file', 'Documents, plans and budgets'], team: ['Team', 'users', 'People, roles and days off'],
+    customers: ['Customers', 'building', 'Contacts, notes and history'], products: ['Products', 'box', 'Items, prices and pages'], invoices: ['Invoices', 'receipt', 'What you have billed'], purchases: ['Purchases', 'cart', 'Quotes, orders and bills'] };
+  /* id: name, kind, project, area, icon, days since you opened it, time, starred, who changed it since and what */
+  const ITEMS = Object.fromEntries([
+    ['budget', 'Website budget', 'Budget', 'web', 'files', 'table', -1, '5:40 pm', 1, 'joss', 'changed 2 lines since'],
+    ['test', 'Test schedule, 4 to 8 January', 'Schedule', 'web', 'calendar', 'calendar', -1, '4:15 pm', 1, 'marg', 'moved Thursday to 1:30 pm'],
+    ['pages', 'Menu and page list', 'Document', 'web', 'files', 'file', -1, '11:20 am', 1, 'joss', 'moved Pricing to the top'],
+    ['bakery', 'Harbour Street Bakery', 'Customer', null, 'customers', 'building', -4, '2:05 pm', 0],
+    ['roles', 'Project team and roles', 'List', 'web', 'team', 'users', -4, '10:30 am', 0],
+    ['check', 'Product pages to check', 'List', 'web', 'products', 'list-check', -5, '3:50 pm', 0, 'priya', 'added 4 to check'],
+    ['venue', 'Venue plan for the customer conference, with room layout, parking and opening times', 'Plan', 'conf', 'files', 'map-pin', -5, '9:45 am', 1],
+    ['quote', 'Printing quote, Pressworks', 'Quote', 'conf', 'purchases', 'receipt', -6, '1:10 pm', 0],
+    ['launch', 'Launch checklist', 'List', 'web', 'files', 'list-check', -7, '12:00 pm', 0],
+    ['agenda', 'Workshop agenda, Monday 28 December', 'Document', 'web', 'calendar', 'file', -9, '5:20 pm', 0, 'ruben', 'finished the draft'],
+    ['inv', 'Invoice INV-2046', 'Invoice', 'web', 'invoices', 'receipt', -10, '9:15 am', 0, 'dele', 'recorded a payment'],
+    ['notes', 'Price review notes', 'Document', 'price', 'files', 'file', -13, '6:30 pm', 0],
+    ['contract', 'Contract, revised 27 December', 'Document', 'web', 'files', 'file', null, '', 0, 'marg', 'added it yesterday'],
+    ['photo', 'Photographers, prices and dates', 'List', 'web', 'team', 'list', null, '', 0],
+  ].map(([id, name, kind, proj, area, ic, opened, at, star, by, did]) => [id, { id, name, kind, proj, area, icon: ic, opened, at, star: !!star, by, did }]));
+  /* enough customers that search has something to do */
+  const TOWNS = ['Fremantle', 'Geelong', 'Hobart', 'Newcastle', 'Ballarat', 'Cairns'];
+  const CUSTOMERS = ['Harbour Dental Group', 'Old Harbour Foods', 'Harbourside Property', 'North Harbour Plumbing', 'Blue Harbour Travel'].concat(...['Acacia', 'Bellbird', 'Corner', 'Eastside', 'Fairview', 'Greenhill', 'Riverside'].map((a) => ['Accounting', 'Bakery', 'Builders', 'Cafe', 'Dental', 'Electrical', 'Flowers', 'Garage', 'Hardware', 'Legal', 'Pharmacy', 'Primary School'].map((n) => `${a} ${n}`)));
+  CUSTOMERS.forEach((name, i) => { ITEMS[`c${i}`] = { id: `c${i}`, name, kind: 'Customer', proj: null, area: 'customers', icon: 'building', opened: null, star: false, town: TOWNS[i % 6] }; });
+  ITEMS.bakery.town = 'Fremantle';
+  const TASKS = [
+    { id: 't1', name: 'Approve the printing quote, $1,180.00', proj: 'conf', area: 'purchases', item: 'quote', by: 'anouk', due: -5, yes: 'Approve $1,180.00', done: 'Approved' },
+    { id: 't2', name: 'Send the workshop agenda to the team', proj: 'web', area: 'calendar', item: 'agenda', by: 'ruben', due: 0, at: '12:00 pm' },
+    { id: 't3', name: 'Confirm the test sessions, 4 to 8 January', proj: 'web', area: 'calendar', item: 'test', by: 'marg', due: 0, at: '5:00 pm' },
+    { id: 't4', name: 'Check 4 product pages', proj: 'web', area: 'products', item: 'check', by: 'priya', due: 0 },
+    { id: 't5', name: 'Read the revised contract', proj: 'web', area: 'files', item: 'contract', by: 'marg', due: 1 },
+    { id: 't6', name: 'Pay the deposit for the venue, $640.00', proj: 'conf', area: 'purchases', item: 'venue', by: 'anouk', due: 3 },
+    { id: 't7', name: 'Book a photographer for the launch', proj: 'web', area: 'team', item: 'photo', by: 'priya', due: 7 },
+    { id: 't8', name: 'Order name badges', proj: 'conf', area: 'purchases', item: 'venue', by: 'anouk', due: 7 },
+  ];
+  const EVENTS = [{ id: 'e1', at: '11:00 am', len: '30 min', name: 'Project meeting', where: 'Room 2' }, { id: 'e2', at: '2:00 pm', len: '1 h 30', name: 'Design workshop, website redesign', where: 'Room 1' }, { id: 'e3', at: '4:00 pm', len: '45 min', name: 'Call with Harbour Street Bakery', where: 'Online' }];
+  const UPDATES = [
+    { id: 'u1', proj: 'web', by: 'marg', at: 'Yesterday, 8:20 pm', text: 'moved Thursday’s test session to 1:30 pm', was: 'It was 2:00 pm.', item: 'test', ask: 'Can everybody make the earlier start?', replies: [['ruben', 'Fine for my team.']] },
+    { id: 'u2', proj: 'web', by: 'joss', at: 'Yesterday, 7:05 pm', text: 'moved Pricing to the top of the menu', was: 'It was the last item.', item: 'pages', replies: [] },
+    { id: 'u3', proj: 'web', by: 'joss', at: 'Yesterday, 6:50 pm', text: 'changed 2 lines in the website budget', was: 'Hosting is $180.00 more, stock photos $60.00 less.', item: 'budget', replies: [] },
+    { id: 'u4', proj: 'web', by: 'priya', at: 'Yesterday, 6:10 pm', text: 'finished 4 product pages', was: 'They wait for your check.', item: 'check', replies: [] },
+    { id: 'u5', proj: 'web', by: 'dele', at: 'Yesterday, 5:55 pm', text: 'recorded a payment for INV-2046', was: '$4,290.00, paid in full.', item: 'inv', replies: [] },
+    { id: 'u6', proj: 'conf', by: 'anouk', at: 'Yesterday, 5:45 pm', text: 'added two speakers to the conference', was: 'Ten speakers now, over two days.', item: 'venue', replies: [] },
+  ];
+  const HOME = { title: 'Home', html: () => '' };              // each option fills this in
+  const page = $('#page'), projName = (k) => PROJECTS[k][0], place = (i) => (i.proj ? projName(i.proj) : i.town);
+  const open = () => TASKS.filter((t) => !t.done_ && t.due <= 0), lateOnes = () => open().filter((t) => t.due < 0), dueToday = () => open().filter((t) => t.due === 0);
+  const recents = () => Object.values(ITEMS).filter((i) => i.opened !== null && !i.gone).sort((a, b) => b.opened - a.opened || (b.seq || 0) - (a.seq || 0) || mins(b.at) - mins(a.at));
+  const mins = (t) => { const m = /(\d+):(\d+) (am|pm)/.exec(t || ''); return m ? (m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : 1e4; };
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+  /* ---- pieces ---- */
+  const dueText = (t) => (t.due < 0 ? `<span class="late">Was due ${short(t.due)}</span>` : t.due === 0 ? (t.at ? `By ${t.at}` : 'Today') : when(t.due));
+  const taskRow = (t, { due = true, more = '' } = {}) => {
+    const name = esc(t.name), sub = `${due && !t.done_ ? `<span class="task__due">${dueText(t)}. </span>` : ''}${esc(projName(t.proj))}, for ${first(t.by)}`;
+    const end = t.done_ ? `<span>${t.done || 'Done'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="undo" data-id="${t.id}" data-f="undo-${t.id}">Undo<span class="ui-sr">: ${name}</span></button>`
+      : `${due ? `<span>${dueText(t)}</span>` : ''}${t.yes ? `<a class="ui-btn ui-btn--sm" href="#item/${t.item}" data-f="look-${t.id}">Review</a>` : ''}${more}`;
+    return `<li class="task${t.done_ ? (t.was_ === undefined ? ' is-done' : ' is-done is-moved') : ''}"><span class="task__slot">${t.done_ && t.was_ !== undefined ? icon('calendar') : t.yes ? icon('receipt') : `<input class="ui-check" type="checkbox" data-do="tick" data-id="${t.id}" data-f="tick-${t.id}" aria-label="Done: ${name}"${t.done_ ? ' checked' : ''}>`}</span><a class="task__main" href="#item/${t.item}"><span>${name}</span><small>${sub}</small></a><span class="task__end">${end}</span></li>`; };
+  const itemRow = (i, { end, star = true } = {}) => `<li><div class="ui-list__row ui-list__row--link"><i data-ui-icon="${i.icon}"></i><span class="ui-two"><a class="cover" href="#item/${i.id}"><span class="ui-truncate" style="display:block" title="${esc(i.name)}">${esc(i.name)}</span></a><small>${i.kind}, ${esc(place(i))}</small></span><span class="ui-list__end ui-small ui-muted">${end ?? (i.opened === null ? '' : `<span class="t">${when(i.opened)}, ${i.at}</span>`)}${star ? starBtn(i) : ''}</span></div></li>`;
+  const starBtn = (i) => `<button class="ui-btn ui-btn--ghost ui-btn--icon star" data-do="star" data-id="${i.id}" data-f="star-${i.id}" aria-pressed="${i.star}" aria-label="Star ${esc(i.name)}">${icon('star')}</button>`;
+  const dayline = () => { const l = lateOnes().length, d = dueToday().length;
+    return `<p class="dayline">${l || d ? `<a href="#work">${[l && `<span class="late">${l} late</span>`, d && `${d} due today`].filter(Boolean).join(', ')}</a>` : `<span>Nothing is due today</span>`}<span class="ui-muted">Project meeting at 11:00 am, Room 2</span></p>`; };
+  const answered = (u) => !u.ask || u.replies.some((r) => r[0] === 'me');
+  const questions = () => UPDATES.filter((u) => !answered(u)).length;
+  const askBox = (u) => { const mine = u.replies.find((r) => r[0] === 'me');
+    return `<div class="ask"><ul class="plain ui-small">${u.replies.map(([p, t]) => `<li><b>${p === 'me' ? 'You' : first(p)}:</b> ${esc(t)}</li>`).join('')}</ul>${mine ? `<button class="ui-btn ui-btn--sm" data-do="unanswer" data-id="${u.id}" data-f="an-${u.id}">Take it back</button>` : `<button class="ui-btn ui-btn--sm" data-do="answer" data-id="${u.id}" data-f="an-${u.id}">Works for me</button>`}</div>`; };
+  const updateLine = (u) => `<li><a class="ui-list__row" href="#item/${u.item}">${face(u.by)}<span class="ui-two ui-two--wrap"><span><b>${first(u.by)}</b> ${esc(u.text)}</span><small>${esc(projName(u.proj))}, ${u.at.toLowerCase()}</small>${u.ask ? `<small class="asks">${esc(u.ask)}</small>` : ''}</span></a></li>`;
+
+  /* ---- the pages behind home ---- */
+  const crumb = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#home">Home</a></li></ol></nav>`;
+  const LINES = [['Design', '4,840.00', '3,612.40'], ['Development', '12,400.00', '7,480.00'], ['Hosting, 12 months', '1,380.00', '1,200.00'], ['Stock photos', '240.00', '88.60'], ['Testing, 5 days', '2,700.00', '0.00'], ['Copywriting', '1,660.00', '830.00']];
+  const FACTS = { quote: [['For', 'Conference programme, 400 copies'], ['Delivery', 'By Wed 3 February'], ['Price', '$1,180.00, delivery included'], ['Left in the budget', '$2,310.00'], ['Price holds until', 'Thu 31 December']], bakery: [['Contact', 'Rosa Marchetti, owner'], ['Town', 'Fremantle'], ['Next', 'Call today at 4:00 pm'], ['Owes', '$0.00']], test: [['Mon to Wed', '2:00 to 5:00 pm, Room 1'], ['Thu', '1:30 to 5:00 pm, Room 1'], ['Fri', '10:00 am to 1:00 pm, Room 1']], check: [['Gift boxes', 'Ready to check'], ['Desk lamps', 'Ready to check'], ['Notebooks', 'Ready to check'], ['Tote bags', 'Ready to check']] };
+  const itemPage = (i) => { const t = TASKS.find((x) => x.item === i.id && x.yes), u = UPDATES.find((x) => x.item === i.id && x.ask);
+    const body = i.id === 'budget' ? `<div class="facts facts-table"><table class="ui-table"><thead><tr><th scope="col">Line</th><th scope="col" class="is-num">Planned</th><th scope="col" class="is-num">Spent</th></tr></thead><tbody>${LINES.map((l, n) => `<tr${n ? '' : ' class="here"'}><td>${l[0]}</td><td class="is-num">${l[1]}</td><td class="is-num">${l[2]}</td></tr>`).join('')}</tbody></table></div>`
+      : `<dl class="ui-dl ui-dl--start facts">${(FACTS[i.id] || [['Kind', i.kind], [i.proj ? 'Project' : 'Town', place(i)], ['Kept in', AREAS[i.area][0]]]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    return `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#home">Home</a></li><li><a href="#area/${i.area}">${AREAS[i.area][0]}</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(i.name)}</h1></div><div class="ui-pagehead__actions">${starBtn(i)}</div><p class="ui-pagehead__lead">${esc(place(i))}${i.by ? `. ${first(i.by)} ${i.did}.` : ''}</p></header>${body}${u ? `<section><p class="lead"><b>${first(u.by)} asks:</b> ${esc(u.ask)}</p>${askBox(u)}</section>` : ''}${t ? (t.done_ ? `<p class="answered">Approved $1,180.00. ${first(t.by)} can order the printing. <button class="ui-btn ui-btn--sm" data-do="undo" data-id="${t.id}" data-f="yes">Undo</button></p>` : `<div><button class="ui-btn ui-btn--primary" data-do="yes" data-id="${t.id}" data-f="yes">${t.yes}</button></div>`) : ''}`; };
+  const head = (title, lead = '', actions = '') => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${title}</h1></div>${actions ? `<div class="ui-pagehead__actions">${actions}</div>` : ''}${lead ? `<div class="ui-pagehead__lead">${lead}</div>` : ''}</header>`;
+  const section = (title, rows, link = '') => `<section><div class="ui-heading"><h2>${title}</h2>${link}</div><ul class="plain ui-list ui-list--flush">${rows}</ul></section>`;
+  const projectRow = (k) => `<li><a class="ui-list__row ui-list__row--link" href="#project/${k}"><span class="ui-two ui-two--wrap"><span>${PROJECTS[k][0]}</span><small>${PROJECTS[k][1]}</small></span></a></li>`;
+  const ROUTES = {
+    home: () => [HOME.title, HOME.html()],
+    work: () => ['My work', head('My work') + [['Late', TASKS.filter((t) => t.due < 0)], ['Today', TASKS.filter((t) => t.due === 0)], ['Next 7 days', TASKS.filter((t) => t.due > 0)]].filter((g) => g[1].length).map(([n, l]) => section(n, l.map((t) => taskRow(t)).join(''))).join('') + (TASKS.length ? '' : '<p class="ui-muted">Nothing is given to you yet. Tasks from your projects show up here.</p>')],
+    updates: () => ['Updates', head('Updates', UPDATES.length ? 'Since you left yesterday at 5:42 pm.' : 'Nothing has changed yet. What your team does shows up here.') + `<ul class="plain ui-list ui-list--flush">${UPDATES.map((u) => (u.ask ? updateLine(u).replace('<li>', '<li class="has-ask">').replace('</a></li>', `</a>${askBox(u)}</li>`) : updateLine(u))).join('')}</ul>`],
+    area: (id) => { const list = Object.values(ITEMS).filter((i) => i.area === id && !i.gone).sort((a, b) => (b.opened ?? -99) - (a.opened ?? -99)), wait = open().filter((t) => t.area === id), more = list.length - 20;
+      return [AREAS[id][0], `<div>${crumb}</div>${head(AREAS[id][0], AREAS[id][2] + '.')}${wait.length ? section('Waiting for you', wait.map((t) => taskRow(t)).join('')) : ''}${id === 'projects' ? `<ul class="plain ui-list ui-list--flush">${Object.keys(PROJECTS).map(projectRow).join('')}</ul>` : section(plural(list.length, 'record'), list.slice(0, 20).map((i) => itemRow(i)).join(''))}${more > 0 ? `<p class="ui-small ui-muted">${more} more. Search finds all of them.</p>` : ''}`]; },
+    project: (k) => { const mine_ = open().filter((t) => t.proj === k), l = Object.values(ITEMS).filter((i) => i.proj === k && !i.gone);
+      return [PROJECTS[k][0], head(PROJECTS[k][0], PROJECTS[k][1] + '.').replace('<header class="ui-pagehead">', '<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#home">Home</a></li><li><a href="#area/projects">Projects</a></li></ol></nav>') + (mine_.length ? section('Waiting for you', mine_.map((t) => taskRow(t)).join('')) : '') + (l.length ? section(plural(l.length, 'record'), l.map((i) => itemRow(i)).join('')) : '<p class="ui-muted">Nothing is kept in this project yet.</p>')]; },
+    item: (id) => { const i = ITEMS[id]; Object.assign(i, { opened: 0, at: NOW, seq: ++seq }); return [i.name, itemPage(i)]; },
+  };
+  let seq = 0, shown = '';
+  function draw(moveFocus) {
+    const [r, id] = location.hash.slice(1).split('/'), key = ROUTES[r] && (r !== 'area' || AREAS[id]) && (r !== 'item' || ITEMS[id]) && (r !== 'project' || PROJECTS[id]) ? r : 'home';
+    const f = document.activeElement?.dataset?.f, inside = page.contains(document.activeElement), [title, html] = ROUTES[key](id); page.innerHTML = html; page.dataset.route = document.body.dataset.route = key;
+    document.title = `${title}, Brightwell`; $$('[data-title]').forEach((e) => { e.textContent = title; });
+    nav(key, id); HOME.after && key === 'home' && HOME.after();
+    if (moveFocus) { scrollTo(0, 0); $('h1', page)?.focus({ preventScroll: true }); } else if (f) (page.querySelector(`[data-f="${f}"]`) || page.querySelector(`[data-f="${f.replace(/^(tick|look|undo|move)-/, 'undo-')}"]`) || page.querySelector(`[data-f="${f.replace(/^undo-/, 'tick-')}"]`) || $('h1', page))?.focus({ preventScroll: true }); else if (inside) $('h1', page)?.focus({ preventScroll: true });
+    shown = location.hash;
+  }
+  function nav(key, id) {
+    const at = (h) => (h === key || h === `${key}/${id}` ? ' aria-current="page"' : ''), n = open().length, q = questions();
+    const link = (h, name, ic, count = '') => `<li><a class="ui-nav__item" href="#${h}"${at(h)}>${icon(ic)}<span>${name}</span>${count}</a></li>`;
+    $$('[data-nav]').forEach((el) => { el.innerHTML = `<ul class="ui-nav">${link('home', 'Home', 'home')}${link('work', 'My work', 'list-check', n ? `<span class="ui-count">${n}<span class="ui-sr"> to do</span></span>` : '')}${link('updates', 'Updates', 'history', q ? `<span class="ui-count">${q}<span class="ui-sr"> ${q === 1 ? 'asks' : 'ask'} you something</span></span>` : '')}${HOME.nav ? HOME.nav(at) : ''}</ul><p class="ui-nav__label">Areas</p><ul class="ui-nav">${Object.entries(AREAS).filter(([k]) => !HOME.locked?.includes(k)).map(([k, [n2, ic]]) => link(`area/${k}`, n2, ic)).join('')}</ul>`; });
+    $('[data-n]').hidden = !n; $('[data-n]').innerHTML = `${n}<span class="ui-sr"> to do</span>`;
+    $('[data-q]').hidden = !q; $('[data-q]').innerHTML = `${q}<span class="ui-sr"> ${q === 1 ? 'asks' : 'ask'} you something</span>`;
+    $$('[data-tab]').forEach((el) => el.toggleAttribute('aria-current', false)); $(`[data-tab="${key}"]`)?.setAttribute('aria-current', 'page');
+  }
+  addEventListener('hashchange', () => { if (location.hash === shown) return; $$('dialog[open]').forEach((d) => d.close()); draw(true); });
+  $('#skip')?.addEventListener('click', (e) => { e.preventDefault(); $('h1', page)?.focus(); });
+  const DO = {
+    tick: (t) => { t.done_ = !t.done_; ui.say(t.done_ ? `Done: ${t.name}` : `Not done: ${t.name}`); },
+    answer: (id) => { UPDATES.find((u) => u.id === id).replies.push(['me', 'Works for me.']); ui.say('Your answer was sent'); },
+    unanswer: (id) => { UPDATES.find((u) => u.id === id).replies.pop(); ui.say('Your answer was taken back'); },
+    yes: (t) => { t.done_ = true; ui.say('Approved $1,180.00'); },
+    undo: (t) => { t.done_ = false; if (t.was_ !== undefined) { t.due = t.was_; delete t.was_; delete t.done; } ui.say('Undone'); },
+  };
+  page.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const t = TASKS.find((x) => x.id === b.dataset.id);
+    if (b.dataset.do === 'star') { const i = ITEMS[b.dataset.id]; i.star = !i.star; ui.say(i.star ? 'Starred' : 'Star taken off'); return draw(); }
+    if (DO[b.dataset.do]) { DO[b.dataset.do](t || b.dataset.id, b); draw(); } });
+
+  /* ---- search, the same index everywhere ---- */
+  const INDEX = () => [...Object.values(ITEMS).filter((i) => !i.gone).map((i) => ({ name: i.name, kind: i.kind, sub: place(i), icon: i.icon, to: `item/${i.id}`, w: i.opened === null ? 0 : 20 + i.opened })),
+    ...Object.entries(AREAS).filter(([k]) => !HOME.locked?.includes(k)).map(([k, a]) => ({ name: a[0], kind: 'Area', sub: a[2], icon: a[1], to: `area/${k}`, w: 12 })), ...Object.entries(PROJECTS).map(([k, p]) => ({ name: p[0], kind: 'Project', sub: p[1], icon: 'folder', to: `project/${k}`, w: 11 })), ...Object.values(PEOPLE).map((p) => ({ name: p[0], kind: 'Person', sub: p[1], icon: 'user', to: 'area/team', w: 10 }))];
+  const search = (q) => { const s = q.trim().toLowerCase(); return s ? INDEX().filter((x) => ui.matches(`${x.name} ${x.kind} ${x.sub}`, s)).map((x) => { const n = x.name.toLowerCase(); return { ...x, score: x.w + (n.startsWith(s) ? 50 : n.split(/[ ,]+/).some((w) => w.startsWith(s)) ? 40 : 0) }; }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)) : []; };
+  const hit = (x, q = '') => `<div class="ui-option row-hits" role="option" data-to="${x.to}">${icon(x.icon)}<span class="ui-two"><span>${q ? ui.mark(x.name, q) : esc(x.name)}</span><small>${esc(x.sub)}</small></span><span class="ui-option__end">${x.kind}</span></div>`;
+  { const i = $('#find-in'), l = $('#find-list'), go = (o) => { ui.close('find'); if (location.hash === `#${o.dataset.to}`) draw(true); else location.hash = o.dataset.to; }, box = ui.listbox(i, l, { first: true, pick: go });
+    const fill = () => { const r = search(i.value); l.innerHTML = i.value.trim() ? (r.length ? r.slice(0, 30).map((x) => hit(x, i.value)).join('') + (r.length > 30 ? `<p class="ui-menu__none">${r.length - 30} more. Type another word to narrow it down.</p>` : '') : `<p class="ui-menu__none">Nothing matches “${esc(i.value)}”</p>`) : `<div class="ui-listbox__label">Opened last</div>${recents().slice(0, 6).map((x) => hit({ name: x.name, sub: place(x), kind: x.kind, icon: x.icon, to: `item/${x.id}` })).join('')}`; box.refresh(); };
+    i.addEventListener('input', fill); $('#find').addEventListener('ui:open', () => { i.value = ''; fill(); }); }
+
+  /* ---- option: unfinished work home ---- */
+  /* A draft is a form with its values kept. What is left is read from the empty fields, never typed in by hand.
+     field: key, label, value, { type, noun, gap: what the row says when only this is missing, add: the start of the button } */
+  const st = ui.state, D = {}, ORDER = [];
+  const F = (k, label, v = '', o = {}) => ({ k, label, v, type: 'text', ...o });
+  const EMAIL = (v = '') => F('email', 'Customer email', v, { type: 'email', noun: 'email', gap: 'The customer has no email address.', add: 'Add email', hint: 'No address is saved for this customer. It will be saved with them too.' });
+  const DO_IT = { send: ['Not sent.', 'send', 'Sent'], publish: ['Not published.', 'publish', 'Published'], import: ['Stopped.', 'import', 'Imported'], hand: ['Not handed in.', 'hand in', 'Handed in'] };
+  const add = (id, d) => { D[id] = { id, how: 'send', ...d }; ORDER.push(id); ITEMS[id] = { id, name: d.name, kind: `${d.kind}, unfinished`, proj: d.proj || null, town: d.town, area: d.area, icon: d.icon, opened: d.stop, at: d.at, star: false }; };
+  add('q1', { name: 'Quote for Harbour Dental Group', kind: 'Quote', area: 'customers', icon: 'receipt', town: 'Fremantle', stop: -6, at: '4:50 pm', wait: [-5, 'Promised to Renee Calloway for'], button: 'Send quote',
+    fields: [F('cust', 'Customer', 'Harbour Dental Group'), F('name', 'Contact', 'Renee Calloway'), EMAIL(), F('what', 'For', 'New website, 12 pages, with online booking'), F('total', 'Total', '4,860.00', { type: 'money' }), F('until', 'Price holds until', 'Fri 29 January')] });
+  add('r1', { name: 'Reply to Bellbird Primary School', kind: 'Message', area: 'customers', icon: 'mail', town: 'Geelong', stop: -5, at: '11:35 am', wait: [-6, 'They asked on', 0], button: 'Send reply', focus: 'text',
+    asked: ['Bellbird Primary School, Tue 22 December', 'Could we start at 9:30 on the second day, and is there a way in without steps?'],
+    fields: [F('email', 'To', 'office@bellbird.example', { type: 'email', noun: 'email', gap: 'It has no address.', add: 'Add address' }), F('text', 'Your reply', 'Thank you for asking. Starting at 9:30 am on the second day is fine.\n\nThe way in without steps is at the side door on Mill Lane, next to the car park.', { type: 'area', noun: 'text', gap: 'Nothing is written yet.', add: 'Write' })] });
+  add('b1', { name: 'Studio booking for the product photos', kind: 'Booking', proj: 'web', area: 'calendar', icon: 'calendar', stop: -4, at: '2:20 pm', wait: [-7, 'Priyanka asked on', 0], button: 'Send booking', whom: 'North Light Studio',
+    fields: [F('studio', 'Studio', 'North Light Studio, half a day'), F('day', 'Day', '', { type: 'choice', noun: 'day', gap: 'No day is chosen.', add: 'Choose a day', from: ['Tue 5 January, morning', 'Thu 7 January, afternoon', 'Fri 8 January, morning'], hint: 'The studio is free on these days.' }), F('note', 'Note for the studio', '14 products, white background')] });
+  const TOWNLESS = ['Acacia Upholstery', 'Bluegum Physio', 'Corner Store Kew', 'Fairview Tennis Club', 'Marlow and Sons', 'Riverside Vet'];
+  add('i1', { name: 'Import of 214 customers', kind: 'Import', proj: 'move', area: 'customers', icon: 'upload', how: 'import', stop: -19, at: '10:05 am', button: 'Import 214 customers', lead: '208 rows are ready. These 6 have no town.',
+    some: (n) => [`${plural(n, 'row')} of 214 ${n === 1 ? 'has' : 'have'} no town.`, `Fill in ${plural(n, 'town')}`], fields: TOWNLESS.map((n, i) => F(`t${i}`, `${n}, town`, '', { noun: 'town' })) });
+  add('p1', { name: 'Product page: Walnut desk lamp', kind: 'Product', area: 'products', icon: 'box', how: 'publish', stop: -13, at: '3:30 pm', button: 'Publish',
+    fields: [F('title', 'Name', 'Walnut desk lamp'), F('text', 'Description', 'Solid walnut foot, linen shade, 46 cm high. The cable is 1.8 m long.', { type: 'area' }), F('price', 'Price', '', { type: 'money', noun: 'price', gap: 'It has no price.', add: 'Add price' })] });
+  add('e1', { name: 'Expense claim, train to Geelong, $86.40', kind: 'Expense claim', area: 'purchases', icon: 'cash', how: 'hand', stop: -11, at: '6:05 pm', button: 'Hand in claim',
+    fields: [F('what', 'What for', 'Train to Geelong and back'), F('sum', 'Amount', '86.40', { type: 'money' }), F('proj', 'Project', '', { type: 'select', noun: 'project', gap: 'No project is chosen.', add: 'Choose project', from: ['Website redesign', 'Customer conference', 'Spring catalogue'] })] });
+  add('v1', { name: 'Invoice for Old Harbour Foods', kind: 'Invoice', area: 'invoices', icon: 'receipt', town: 'Geelong', stop: -6, at: '9:40 am', taken: ['dele', -5, 'and sent it'], fields: [F('cust', 'Customer', 'Old Harbour Foods'), F('total', 'Total', '1,320.00', { type: 'money' })] });
+  const CLOSE = { type: 'text', noun: 'last day', gap: 'It has no last day.', add: 'Add last day' };
+  [['o1', 'Quote for Corner Garage', 'Quote', 'receipt', 'customers', -39, 'send', F('total', 'Total', '', { type: 'money', noun: 'total', gap: 'It has no total.', add: 'Add total' })],
+    ['o2', 'Message to Eastside Builders', 'Message', 'mail', 'customers', -41, 'send', EMAIL()],
+    ['o3', 'Import of 38 product prices', 'Import', 'upload', 'products', -45, 'import', F('from', 'Prices start on', '', { noun: 'start date', gap: 'It has no start date.', add: 'Add start date' })],
+    ['o4', 'Product page: Linen tote bag', 'Product', 'box', 'products', -47, 'publish', F('text', 'Description', '', { type: 'area', noun: 'description', gap: 'It has no description.', add: 'Describe' })],
+    ['o5', 'Job advert: Office assistant', 'Advert', 'file', 'team', -52, 'publish', F('last', 'Last day to apply', '', CLOSE)],
+    ['o6', 'Customer survey, spring', 'Survey', 'list-check', 'customers', -60, 'send', F('to', 'Who gets it', '', { noun: 'people', gap: 'Nobody is chosen to get it.', add: 'Choose people' })],
+  ].forEach(([id, name, kind, ic, area, stop, how, f]) => add(id, { name, kind, icon: ic, area, town: AREAS[area][0], stop, at: '3:15 pm', how, fields: [F('title', 'Name', name), f] }));
+  if (st === 'many') [['Quote for Riverside Accounting', 'receipt', -28], ['Quote for the owners’ association of the apartments at 118 to 126 Harbour Street, lobby and garden signs', 'receipt', -27], ['Message to Greenhill Flowers', 'mail', -24], ['Quote for Fairview Hardware', 'receipt', -21], ['Message to Acacia Legal', 'mail', -20], ['Quote for Blue Harbour Travel', 'receipt', -14], ['Message to North Harbour Plumbing', 'mail', -10], ['Quote for Bellbird Pharmacy', 'receipt', -7]]
+    .forEach(([name, ic, stop], i) => add(`m${i}`, { name, kind: ic === 'mail' ? 'Message' : 'Quote', icon: ic, area: 'customers', town: TOWNS[i % 6], stop, at: '1:45 pm', fields: [F('title', 'About', name), EMAIL(i % 3 === 2 ? 'office@customer.example' : '')] }));
+  if (st === 'nothing-left' || st === 'first-day') ORDER.forEach((id) => { delete ITEMS[id]; });
+  if (st === 'nothing-left' || st === 'first-day') ORDER.length = 0;
+  if (st === 'first-day') { TASKS.length = UPDATES.length = 0; Object.values(ITEMS).forEach((i) => { i.opened = null; i.star = false; }); }
+
+  let failed = st === 'part-failed' ? 'failed' : '', olderOpen = false, allOpen = false, news = 0;
+  const all = () => ORDER.map((id) => D[id]), empty = (d) => d.fields.filter((f) => f.noun && !f.v.trim());
+  const live = (d) => !d.sent && !d.gone && !d.taken, blank = (d) => d.isNew && d.fields.filter((f) => f.v.trim()).length < 2;
+  const hiddenNow = (d) => blank(d) || (failed && d.icon === 'mail'), old = (d) => d.stop < -30;
+  const by = (d) => d.wait[0] - (d.wait[2] === undefined && d.wait[0] < 0 ? 1000 : 0);   // a promised date that has passed, then who waits longest
+  const left = (d) => { const e = empty(d), [state, verb] = DO_IT[d.how];
+    if (!e.length) return [state, d.fields.some((f) => f.type === 'area') && d.icon === 'mail' ? `${plural(d.fields.find((f) => f.type === 'area').v.split(/[.?!](?:\s|$)/).filter((x) => x.trim()).length, 'sentence')} written.` : 'Everything is filled in.', `Check and ${verb}`];
+    if (d.some) return [state, ...d.some(e.length)];
+    if (e.length > 1) return [state, `${e.length} things are missing: ${e.map((f) => f.noun).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`, `Add ${e.length} details`];
+    return [state, e[0].gap, `${e[0].add} and ${verb}`]; };
+  const main = () => { const l = all().filter((d) => !hiddenNow(d) && !d.sent && (d.gone ? d.fresh && !d.wasOld : !old(d) || d.taken));
+    return { waits: l.filter((d) => d.wait && !d.taken).sort((a, b) => by(a) - by(b)), rest: [...l.filter((d) => !d.wait && !d.taken).sort((a, b) => a.stop - b.stop), ...l.filter((d) => d.taken)] }; };
+  const next = () => { const m = main(); return [...m.waits, ...m.rest].find(live); };
+  const promise = (d) => { if (!d.wait) return ''; const [n, text, due = 1] = d.wait; return `<p class="who${due && n < 0 ? ' late' : ''}">${text} ${short(n)}</p>`; };
+  const unRow = (d, first_) => { const name = esc(d.name);
+    if (d.gone) return `<li class="un is-off is-struck">${icon(d.icon)}<div class="un__main"><span class="un__name">${name}</span><p>Discarded. Kept for 30 days.</p></div><span class="un__when"></span><span class="un__step"><button class="ui-btn ui-btn--sm" data-do="keep" data-id="${d.id}" data-f="d-${d.id}">${d.fresh ? 'Undo' : 'Bring back'}<span class="ui-sr">: ${name}</span></button></span></li>`;
+    if (d.taken) return `<li class="un is-off">${icon(d.icon)}<div class="un__main"><a href="#item/${d.id}">${name}</a><p>${first(d.taken[0])} took this over on ${short(d.taken[1])} ${d.taken[2]}. Nothing is left for you.</p></div><span class="un__when"></span><span class="un__step"><button class="ui-btn ui-btn--sm" data-do="seen" data-id="${d.id}">Take off this list<span class="ui-sr">: ${name}</span></button></span></li>`;
+    const [state, gap, step] = left(d), stop = `${when(d.stop)}, ${d.at}`;
+    return `<li class="un">${icon(d.icon)}<div class="un__main"><a href="#item/${d.id}">${name}</a><p class="what"><b>${state}</b> ${esc(gap)}</p>${promise(d)}<p class="un__in">You stopped ${stop.replace(/^(Today|Yesterday)/, (m) => m.toLowerCase())}</p></div><span class="un__when">You stopped<small>${when(d.stop)}</small></span><span class="un__step"><a class="ui-btn${first_ ? ' ui-btn--primary' : ''}" href="#item/${d.id}" aria-label="${esc(step)}: ${name}">${esc(step)}</a></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="drop" data-id="${d.id}" data-f="d-${d.id}" data-ui-tip="Discard" aria-label="Discard: ${name}">${icon('trash', 'sm')}</button></li>`; };
+
+  Object.assign(DO, {
+    drop: (id) => { const d = D[id]; d.gone = d.fresh = true; d.wasOld = old(d); ITEMS[id].gone = ['marg', 0]; ui.say(`Discarded: ${d.name}. Undo is on the same row.`); },
+    keep: (id) => { const d = D[id]; d.gone = d.fresh = false; delete ITEMS[id].gone; ui.say(`${d.name} is back`); },
+    seen: (id) => { const d = D[id], was = ORDER.indexOf(id); ORDER.splice(was, 1); setTimeout(() => $('.older summary, .recent .cover')?.focus({ preventScroll: true }), 0); ui.toast(`${d.name} is off this list`, { action: 'Undo', onAction() { ORDER.splice(was, 0, id); draw(); } }); },
+    clear: () => { const l = all().filter((d) => live(d) && old(d)); l.forEach((d) => DO.drop(d.id)); ui.toast(`${plural(l.length, 'old thing')} discarded`, { action: 'Undo', ms: 10000, onAction() { l.forEach((d) => DO.keep(d.id)); draw(); } }); },
+    more: () => { const n = $$('.rest > .un').length; allOpen = true; setTimeout(() => $$('.rest > .un')[n]?.querySelector('a')?.focus(), 0); },
+    retry: () => { failed = 'loading'; setTimeout(() => { failed = ''; if (location.hash.slice(1).split('/')[0] in { '': 1, home: 1 }) draw(); ui.say('Unsent messages loaded'); }, 900); },
+    fresh: () => { const id = `n${++news}`; add(id, { name: 'New quote', kind: 'Quote', area: 'customers', icon: 'receipt', town: 'New', stop: 0, at: NOW, isNew: true, button: 'Send quote', focus: 'cust',
+      fields: [F('cust', 'Customer', '', { noun: 'customer', gap: 'No customer is named.', add: 'Add customer' }), { ...EMAIL(), hint: '' }, F('what', 'For', '', { noun: 'work', gap: 'It does not say what it is for.', add: 'Describe work' }), F('total', 'Total', '', { type: 'money', noun: 'total', gap: 'It has no total.', add: 'Add total' })] }); setTimeout(() => { location.hash = `item/${id}`; }, 0); },
+    dropHere: (id) => { DO.drop(id); D[id].held = true; setTimeout(() => { location.hash = 'home'; }, 0); },
+    unsend: (id) => { const d = D[id]; clearTimeout(d.timer); delete d.sent; ITEMS[id].kind = `${d.kind}, unfinished`; ui.say('Taken back. It is unfinished again.'); },
+  });
+  /* a new visit: what was discarded last time has left the list */
+  addEventListener('hashchange', (e) => all().forEach((d) => { if (d.held) d.held = false; else d.fresh = false; if (blank(d) && !e.newURL.endsWith(`/${d.id}`)) { ORDER.splice(ORDER.indexOf(d.id), 1); delete ITEMS[d.id]; } }), true);
+
+  /* ---- the thing itself, opened at the missing step ---- */
+  const field = (d, f) => { const id = `f-${f.k}`, note = f.hint && !f.v.trim() ? `<p class="ui-help" id="${id}-h">${f.hint}</p>` : '', err = `<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span></span></p>`, described = `aria-describedby="${note ? `${id}-h ` : ''}${id}-e"`, v = esc(f.v);
+    if (f.type === 'choice') return `<fieldset class="ui-choices" id="${id}" ${described}><legend>${f.label}</legend>${note}${f.from.map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" data-k="${f.k}" value="${o}"${o === f.v ? ' checked' : ''}><span>${o}</span></label>`).join('')}${err}</fieldset>`;
+    const box = f.type === 'area' ? `<textarea class="ui-textarea" id="${id}" data-k="${f.k}" ${described}>${v}</textarea>`
+      : f.type === 'select' ? `<span class="ui-select"><select id="${id}" data-k="${f.k}" ${described}><option value="">Choose a project</option>${f.from.map((o) => `<option${o === f.v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`
+      : f.type === 'money' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" data-k="${f.k}" inputmode="decimal" autocomplete="off" value="${v}" ${described}></div>`
+      : `<input class="ui-input" id="${id}" data-k="${f.k}" type="${f.type}" autocomplete="off" value="${v}" ${described}>`;
+    return `<div class="ui-field"><label class="ui-label" for="${id}">${esc(f.label)}</label>${box}${note}${err}</div>`; };
+  const to = (d) => { const v = d.fields.find((f) => f.type === 'email')?.v || d.whom; return v ? ` to ${v}` : ''; };
+  const draftPage = (d) => { const [state, gap] = left(d), n = next(), [, , did] = DO_IT[d.how];
+    const top = (lead) => `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#home">Home</a></li><li><a href="#area/${d.area}">${AREAS[d.area][0]}</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(d.name)}</h1></div>${lead ? `<p class="ui-pagehead__lead">${lead}</p>` : ''}</header>`;
+    const facts = `<dl class="ui-dl ui-dl--start facts">${d.fields.map((f) => `<dt>${esc(f.label)}</dt><dd>${f.type === 'money' && f.v ? '$' : ''}${esc(f.v)}</dd>`).join('')}</dl>`;
+    if (d.taken) return top(`${first(d.taken[0])} took this over on ${short(d.taken[1])} ${d.taken[2]}.`) + facts;
+    if (d.gone) return top('Discarded. It is kept for 30 days.') + `<div><button class="ui-btn" data-do="keep" data-id="${d.id}">Bring back</button></div>` + facts;
+    if (d.sent) return top('') + `<div class="ui-alert${d.sent === 'soon' ? '' : ' ui-alert--good'} sent">${icon(d.sent === 'soon' ? 'clock' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title" id="did">${d.sent === 'soon' ? `Sending${esc(to(d))} in 10 seconds` : `${did}${d.how === 'send' ? esc(to(d)) : ''} at ${NOW}`}</p></div>${d.sent === 'soon' || d.how !== 'send' ? `<button class="ui-btn ui-btn--sm" id="undo" data-do="unsend" data-id="${d.id}" data-f="send">Undo</button>` : ''}</div>
+      <div class="then">${n ? `<a class="ui-btn" href="#item/${n.id}"><span class="ui-truncate">Next: ${esc(n.name)}</span></a>` : ''}<a class="ui-btn ui-btn--ghost" href="#home">Back to Home</a></div>${facts}`;
+    return top(d.isNew && blank(d) ? 'Leave whenever you like. Once two details are filled in, it waits for you on Home.' : `<b>${state}</b> ${esc(d.lead && empty(d).length === 6 ? d.lead : gap)} You stopped ${/^(Today|Yesterday)/.test(when(d.stop)) ? when(d.stop).toLowerCase() : `on ${when(d.stop)}`} at ${d.at}.`)
+      + (d.asked ? `<blockquote class="asked"><small>${d.asked[0]}</small>${d.asked[1]}</blockquote>` : '')
+      + `<form class="draft" novalidate data-id="${d.id}">${d.fields.map((f) => field(d, f)).join('')}<div class="draft__foot"><button class="ui-btn ui-btn--primary" data-f="send">${d.button || DO_IT[d.how][1][0].toUpperCase() + DO_IT[d.how][1].slice(1)}</button><button class="ui-btn ui-btn--ghost" type="button" data-do="dropHere" data-id="${d.id}">Discard</button></div><p class="ui-small ui-muted draft__kept">What you type is kept.</p></form>`; };
+  const itemWas = ROUTES.item;
+  ROUTES.item = (id) => (D[id] ? [D[id].name, draftPage(D[id])] : itemWas(id));
+  const fieldBox = (d, k) => { const f = d.fields.find((x) => x.k === k); return f && (f.type === 'choice' ? $(`#f-${k} input`) : $(`#f-${k}`)); };
+  const land = () => { const [r, id] = location.hash.slice(1).split('/'), d = r === 'item' && D[id]; if (!d || !live(d)) return; const k = empty(d)[0]?.k || d.focus, el = k && fieldBox(d, k); if (!el) return; el.focus({ preventScroll: true }); if (el.matches('textarea')) el.setSelectionRange(el.value.length, el.value.length); if (el.getBoundingClientRect().bottom > innerHeight - (innerWidth > 860 ? 120 : 200)) el.scrollIntoView({ block: 'center' }); };
+  addEventListener('hashchange', land);
+  /* every key is kept, and the page is not drawn again while somebody types */
+  page.addEventListener('input', (e) => { const k = e.target.dataset.k, form = e.target.closest('.draft'); if (!k || !form) return; const d = D[form.dataset.id], f = d.fields.find((x) => x.k === k); f.v = e.target.value; d.stop = 0; d.at = NOW; if (d.isNew && k === 'cust') ITEMS[d.id].name = d.name = f.v.trim() ? `Quote for ${f.v.trim()}` : 'New quote'; wrong(f, ''); });
+  const wrong = (f, text) => { const p = $(`#f-${f.k}-e`); if (!p) return; p.hidden = !text; $('span', p).textContent = text; (f.type === 'choice' ? $(`#f-${f.k}`) : fieldBox({ fields: [f] }, f.k))?.toggleAttribute('aria-invalid', false); if (text && f.type !== 'choice') $(`#f-${f.k}`).setAttribute('aria-invalid', 'true'); };
+  const fault = (f) => (f.noun && !f.v.trim() ? { choice: 'Choose one of these days', select: 'Choose the project that pays for it', email: 'Add the address it goes to' }[f.type] || `Add the ${f.noun}` : f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.v.trim()) ? 'Write the whole address, such as name@company.example' : f.type === 'money' && f.v && !(parseFloat(f.v.replace(/[ ,]/g, '')) > 0) ? 'Write an amount, such as 120.00' : '');
+  page.addEventListener('submit', (e) => { const form = e.target.closest('.draft'); if (!form) return; e.preventDefault(); const d = D[form.dataset.id], bad = d.fields.filter((f) => { const t = fault(f); wrong(f, t); return t; });
+    if (bad.length) return fieldBox(d, bad[0].k).focus();
+    d.fields.forEach((f) => { if (f.type === 'money') f.v = ui.money(parseFloat(f.v.replace(/[ ,]/g, '')), ''); });
+    d.sent = d.how === 'send' ? 'soon' : 'done'; ITEMS[d.id].kind = d.kind; Object.assign(ITEMS[d.id], { opened: 0, at: NOW, seq: ++seq });
+    if (d.sent === 'soon') d.timer = setTimeout(() => { d.sent = 'done'; if (location.hash === `#item/${d.id}`) { const had = document.activeElement?.id === 'undo'; $('#did').textContent = `Sent${to(d)} at ${NOW}`; $('.sent').classList.add('ui-alert--good'); $('.sent > .ui-icon').outerHTML = icon('check-circle'); $('#undo')?.remove(); if (had) $('.then a')?.focus({ preventScroll: true }); ui.say('Sent'); } }, 10000);
+    draw(); scrollTo(0, 0); ui.say($('#did').textContent); });
+
+  const TEAM = ['agenda', 'test', 'pages', 'roles'];
+  HOME.title = 'Home';
+  HOME.html = () => {
+    if (st === 'first-day' && !ORDER.length) return head('Welcome, Tamsin', 'What you start and do not finish will wait for you here. Until then, this is what your team uses most.', newQuote()) + section('Used most by the website team', TEAM.map((k, n) => itemRow(ITEMS[k], { end: `<span class="t">Opened by ${[9, 8, 6, 5][n]} people this week</span>`, star: false })).join(''));
+    const { waits, rest } = main(), any = [...waits, ...rest], top = any.find(live), cut = allOpen || rest.length <= 8 ? rest : rest.slice(0, 5);
+    const olds = all().filter((d) => old(d) && !d.sent && !d.taken && !hiddenNow(d) && (!d.gone || (d.fresh && d.wasOld))).sort((a, b) => b.stop - a.stop), bin = all().filter((d) => d.gone && !d.fresh), nOld = olds.filter(live).length, ready = all().filter((d) => d.sent);
+    const list = (l, cls = '') => `<ul class="left ${cls}">${l.map((d) => unRow(d, d === top)).join('')}</ul>`;
+    const recent = recents().filter((i) => !D[i.id] || D[i.id].sent).slice(0, any.length ? 5 : 8);
+    return head(any.length || nOld || failed ? 'Finish what you started' : 'Nothing left unfinished', dayline(), newQuote()) + `<section class="unfinished" aria-label="Unfinished">
+      ${failed ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Unsent messages did not load</p><p>Some may be waiting. The rest of the list is complete.</p></div><button class="ui-btn ui-btn--sm" data-do="retry" data-f="retry"${failed === 'loading' ? ' aria-busy="true"' : ''}>Try again</button></div>` : ''}
+      ${waits.length ? `<h2 class="day">Somebody is waiting</h2>${list(waits)}` : ''}${rest.length ? `<h2 class="day">${waits.length ? 'Everything else, oldest first' : 'Oldest first'}</h2>${list(cut, 'rest')}` : ''}
+      ${cut.length < rest.length ? `<button class="ui-btn ui-btn--sm" style="margin-top:12px" data-do="more">Show ${rest.length - cut.length} more</button>` : ''}
+      ${!any.length ? (failed ? '' : `<p class="lead">${nOld ? 'Nothing from the last 30 days is unfinished. ' : ''}What you start and leave will wait here.</p>`) : ''}
+      ${ready.length ? `<p class="finished">Finished today: ${ready.map((d) => `<a class="ui-link" href="#item/${d.id}">${esc(d.name)}</a>`).join(', ')}</p>` : ''}
+      ${olds.length || bin.length ? `<details class="older"${olderOpen ? ' open' : ''}><summary data-f="older">${icon('chevron-right', 'sm')}<span>${olds.length ? `Older, ${nOld || 'none left'}` : 'Discarded'}${bin.length ? `<span class="ui-muted">${olds.length ? ` and ${bin.length} discarded` : `, ${bin.length}`}</span>` : ''}</span></summary>${list([...olds, ...bin])}<div class="older__foot">${olds.length ? '<p class="ui-small ui-muted">Not touched for more than 30 days.</p>' : ''}${nOld > 1 ? `<button class="ui-btn ui-btn--sm" data-do="clear" data-f="older">Discard all ${nOld}</button>` : ''}</div></details>` : ''}</section>
+      <section class="recent"><div class="ui-heading"><h2>Recent</h2></div><ul class="plain ui-list ui-list--flush">${recent.map((i) => itemRow(i, { star: false })).join('')}</ul></section>`;
+  };
+  const newQuote = () => '<button class="ui-btn" data-do="fresh"><i data-ui-icon="plus"></i>New quote</button>';
+  page.addEventListener('toggle', (e) => { if (e.target.matches('.older')) olderOpen = e.target.open; }, true);
+  draw(); land();
+</script>
+</body>
+</html>

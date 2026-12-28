@@ -3,7 +3,7 @@
 
 Get a new account from empty to something that fits, in a minute or two.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: welcome flow, onboarding wizard, onboarding questions, welcome survey, role selection, template picker, industry templates, workspace setup, new account setup, personalisation, sample data, demo workspace, interest picker, topic picker, cold start.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Template picker | Picks one of about ten | 3 | Services with prices | Start empty, type your own | Good, long list | Small, plus writing the set-ups |
 | Sample workspace | Looks around, tries things | 2 | Empty account, some services | Example is another trade | Good | Medium, plus keeping it fresh |
 | Describe it, get a draft | Writes a sentence, corrects a draft | 3, plus a sentence | Services, team, hours, payment terms | Takes your words as service | Fair: long draft under text | Large, plus an AI service |
-| Set up from your website | Checks facts we found | 3, plus the address | Name, contacts, services, booking page | Works, if the site says it | Good, preview far below | Large |
+| Set up from your website | Checks facts we found | 4, plus the address | Name, contacts, services, booking page | Works, if the site says it | Good, preview far below | Large |
 | Set up from your first entries | Types real jobs, line by line | 3, plus two lines | Real jobs in the schedule | Same as any other | Fair: much typing | Large: reading the lines |
 | Interest picker | Presses topics they like | 4 | Things to read, nothing set up | Topics only, no set-up | Good, preview below | Small, plus tagged content |
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Onboarding questions with live preview (`questions-that-change-it`)
 
-Answer three short questions; a preview of your workspace changes with every answer. Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words. Avoid when: Everybody gets the same product, or the answers only interest your sales team.
+Answer three short questions; a preview of your workspace changes with every answer. Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words. Avoid when: Everybody gets the same product, or the answers only interest your sales team. In the test: Quick and calm. Each press shows its result beside the question, so it never feels like a form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/questions-that-change-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/questions-that-change-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/questions-that-change-it.html)
 
 ### 2. Template picker (`choose-a-template`)
 
-Pick a ready set-up for your trade, look inside first, or start empty. Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages. Avoid when: One set-up suits everybody, or nobody will write and look after the templates.
+Pick a ready set-up for your trade, look inside first, or start empty. Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages. Avoid when: One set-up suits everybody, or nobody will write and look after the templates. In the test: The most finished account for the least work: a priced list after three presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/choose-a-template.html)
 
 ### 3. Sample workspace (`sample-workspace`)
 
-Look around a filled example company first, then start your own account. Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics. Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart.
+Look around a filled example company first, then start your own account. Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics. Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart. In the test: Pleasant to try out, but the own account behind it is nearly empty when you get there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/sample-workspace.html)
 
 ### 4. Describe it, get a draft (`describe-it`)
 
-Write what your business does in a sentence, then correct the draft set-up. Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through. Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet.
+Write what your business does in a sentence, then correct the draft set-up. Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through. Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet. In the test: One sentence gives five parts of a set-up. Checking them is the real work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/describe-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/describe-it.html)
 
 ### 5. Set up from your website (`from-your-website`)
 
-Enter your web address; name, logo, hours and services are found for you to check. Best for: Businesses with a public site, in products that show their name, logo and prices to customers. Avoid when: Most customers have no site yet, or the product shows nothing of the business to others.
+Enter your web address; name, logo, hours and services are found for you to check. Best for: Businesses with a public site, in products that show their name, logo and prices to customers. Avoid when: Most customers have no site yet, or the product shows nothing of the business to others. In the test: Checking facts feels quicker than filling in a form, as long as the site has them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/from-your-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/from-your-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/from-your-website.html)
 
 ### 6. Set up from your first entries (`set-up-from-first-entries`)
 
-New idea, not seen in a product yet. Type your next few jobs, one per line; clients, services and team come from them. Best for: New customers who switch from paper, a calendar or a chat and have this week’s work in their head. Avoid when: People come without any work yet, or an entry needs more than about six facts.
+New idea, not seen in a product yet. Type your next few jobs, one per line; clients, services and team come from them. Best for: New customers who switch from paper, a calendar or a chat and have this week’s work in their head. Avoid when: People come without any work yet, or an entry needs more than about six facts. In the test: Like writing in a diary. The lists filling up beside it make the typing worth it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/set-up-from-first-entries.html)
 
 ### 7. Interest picker (`interest-picker`)
 
-Press the topics you like; your home page fills with more of the same. Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands. Avoid when: Work tools with nothing to recommend, or so little content that every pick looks the same.
+Press the topics you like; your home page fills with more of the same. Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands. Avoid when: Work tools with nothing to recommend, or so little content that every pick looks the same. In the test: Fast and light, but it fills a reading page. The account is as empty as before.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/interest-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/interest-picker.html)
 
 ## Pitfalls
@@ -78,6 +78,35 @@ Press the topics you like; your home page fills with more of the same. Best for:
 - A set-up made by a machine that does not say what it guessed.
 - A way forward that throws away what was typed: going back, skipping the rest or trying another way must keep it.
 - A tour, a checklist and a questionnaire one after the other. Pick one, then let people work.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Different trades or teams share one product: **Onboarding questions with live preview**. Fitting menu after 5 presses, in at once with 1, and answers survived going back and skipping the rest
+- Best for Most value for the least effort, when accounts of one kind look alike: **Template picker**. 3 presses to a list of six priced services; no other option ended with as much for so little
+- Best for An unusual or mixed business: **Describe it, get a draft**. “I tune and repair pianos, just me, about $180 a visit” came out with the right service, price, team and payment terms
+- Best for People who already have work booked: **Set up from your first entries**. The only option that ended with real jobs in the schedule, and the piano tuner needed one line and two presses
+- Best for People who are not sure yet: **Sample workspace**. Trying things was safe and nothing got lost, but the own account was nearly empty after it, so combine it with another option
+- Best for The product shows the business to its customers: **Set up from your website**. Name, colour, hours and services were there to check instead of type; with a small site most had to be typed
+- Best for A first page of things to read, watch or buy: **Interest picker**. Quick to fill and to change. It reached neither goal about setting up an account, so it does not replace the others in a work tool
+
+Goals:
+1. Get a home cleaning firm with a few staff to a place it can work from
+2. Get in at once and decide nothing now
+3. Something it assumed about you is wrong: put it right
+4. Halfway through you change your mind: go another way and lose nothing
+5. Hard: you tune pianos. End up with something that fits that
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Onboarding questions with live preview | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 3.6 | 5/5 | 6.2 | 0 |
+| Template picker | 5/5 | 4.2 | 5/5 | 6.4 | 5/5 | 4.2 | 5/5 | 6 | 0 |
+| Sample workspace | 5/5 | 4 | 5/5 | 5 | 5/5 | 4 | 5/5 | 5 | 0 |
+| Describe it, get a draft | 5/5 | 4.2 | 5/5 | 6.2 | 5/5 | 4.2 | 5/5 | 5.4 | 0 |
+| Set up from your website | 5/5 | 4.6 | 5/5 | 5.8 | 5/5 | 4.6 | 5/5 | 5.6 | 0 |
+| Set up from your first entries | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5.2 | 0 |
+| Interest picker | 3/5 | 3.2 | 3/5 | 5 | 3/5 | 3.2 | 3/5 | 5 | 0 |
 
 ## Often used with it
 

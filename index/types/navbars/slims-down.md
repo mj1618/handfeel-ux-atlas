@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.
-- Avoid when: Pages are short, or people jump between pages all the time, as in a work tool.
+- Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. Take page-headers/shrinks-and-stays when the title and button of one page must stay; this one when the menu of the whole site must stay in reach.
 - Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; A menu button or a short scroll up brings the links back
 - Costs: The links and the account take one more press while you are reading; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)

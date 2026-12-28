@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Agent step log (`steps-in-plain-words`)
 
-A list of steps in plain words: done, running now and still to come. Open one to see the work. Best for: One job of about 1 to 20 minutes, started by the person who will use the result. Avoid when: The job takes seconds (a line of text is enough), or people start many jobs and leave.
+A list of steps in plain words: done, running now and still to come. Open one to see the work. Best for: One job of about 1 to 20 minutes, started by the person who will use the result. Avoid when: The job takes seconds (a line of text is enough), or people start many jobs and leave. Take long-jobs/stages-with-names when the steps are always the same; this one when an AI chooses the steps and people may correct it on the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/steps-in-plain-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/steps-in-plain-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/steps-in-plain-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/steps-in-plain-words.html)
 
 ### 2. Agent result with evidence (`done-with-proof`)
@@ -46,7 +46,7 @@ It shows its steps before it starts. You change, add or remove steps, then press
 
 ### 4. Agent task list (`all-that-is-running`)
 
-All jobs on one page: those that need you on top, then those at work, then the finished ones. Best for: People who hand over three or more jobs a day, and teams that share one assistant. Avoid when: There is one job at a time. Then show its step log where it was started.
+All jobs on one page: those that need you on top, then those at work, then the finished ones. Best for: People who hand over three or more jobs a day, and teams that share one assistant. Avoid when: There is one job at a time. Then show its step log where it was started. Take ai-screen/agent-task-dashboard when a question can only be answered with its proof beside it; this one when questions are short, or a team shares the assistant.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/all-that-is-running.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/all-that-is-running-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/all-that-is-running.html)
 
 ### 5. Task assigned to an agent (`agent-as-assignee`)

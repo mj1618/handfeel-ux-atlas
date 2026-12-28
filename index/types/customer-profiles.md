@@ -3,7 +3,7 @@
 
 Know who a customer is and what is going on with them, before you answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: customer page, contact page, contact record, customer 360, CRM record, account page, company page, context panel, customer sidebar, merge contacts, deduplicate, duplicate contacts, stakeholder map, client card.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -21,10 +21,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Answers | Opens from | Best with | Time to use | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Customer profile with highlights | What is open with this person? | Any customer name | Calls and visits | Ten seconds to read | Good, one column | Medium |
+| Customer profile with highlights | What is open with this person? | Any customer name | Calls and visits | A glance, then scroll | Good, one column | Medium |
 | Company page with contacts by role | Whom do I contact here? | Any company name | Companies with 5 to 500 people | Seconds, or a search | Good, locations scroll sideways | Medium |
 | Customer context panel | Who is writing, what is open? | By itself, with the message | Inboxes and calls | A glance | A line that opens a sheet | High: matching the sender |
-| Merge duplicate contacts | Which values do we keep? | A pair, or the profile | One pair with real differences | About a minute | Good, two narrow columns | High: moving records, undo |
+| Merge duplicate contacts | Which values do we keep? | A pair, or the profile | One pair with real differences | One page to read | Good, two narrow columns | High: moving records, undo |
 | Duplicate review list | Which contacts are there twice? | A weekly or yearly clean-up | Ten to thousands of pairs | Seconds for each pair | Good, one card each | High: matching and undo |
 | Relationship map | Who decides, and who pays? | The company page | Big sales, 3 to 20 people | Minutes to fill in | Becomes an indented list | High: map and dragging |
 | Customer details to confirm | What may be out of date? | During a call or visit | Details that go wrong quietly | A few seconds each | Good | Medium: a date per detail |
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Customer profile with highlights (`customer-profile-with-highlights`)
 
-Name on top, then what is open now, then the history with details beside it. Best for: The page behind every customer name in a shop admin, CRM, booking or support product. Avoid when: The customer is a company with many people, or staff only need two facts while they answer a message.
+Name on top, then what is open now, then the history with details beside it. Best for: The page behind every customer name in a shop admin, CRM, booking or support product. Avoid when: The customer is a company with many people, or staff only need two facts while they answer a message. In the test: Name, warnings and open matters are read before any press. History is there when that is not enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-profile-with-highlights.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-profile-with-highlights-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/customer-profile-with-highlights.html)
 
 ### 2. Company page with contacts by role (`company-page-with-contacts`)
 
-One page per company: who to contact for what, filtered by location. Best for: Selling to companies: wholesale, services, software, property and trade accounts. Avoid when: Customers are private persons, or each company has a single contact.
+One page per company: who to contact for what, filtered by location. Best for: Selling to companies: wholesale, services, software, property and trade accounts. Avoid when: Customers are private persons, or each company has a single contact. In the test: Finds the right person by job. Pressing a location changes roles, money and people together.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/company-page-with-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/company-page-with-contacts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/company-page-with-contacts.html)
 
 ### 3. Customer context panel (`customer-context-panel`)
 
-A narrow panel beside the message shows who is writing and what is open. Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day. Avoid when: The work is about the customer record itself, or messages mostly come from strangers.
+A narrow panel beside the message shows who is writing and what is open. Best for: Shared inboxes, help desks, chat and phone teams that answer many people a day. Avoid when: The work is about the customer record itself, or messages mostly come from strangers. In the test: Everything needed for the answer is beside it, and Insert saves typing it again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-context-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/customer-context-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/customer-context-panel.html)
 
 ### 4. Merge duplicate contacts (`merge-duplicate-contacts`)
 
-Two contacts side by side: choose between what differs and see the result. Best for: One pair where both sides hold something worth keeping. Avoid when: There are dozens of clear pairs: use the review list. For a supplier file against your own data, compare the sources.
+Two contacts side by side: choose between what differs and see the result. Best for: One pair where both sides hold something worth keeping. Avoid when: There are dozens of clear pairs: use the review list. For a supplier file against your own data, compare the sources. In the test: Calm and safe: good values are chosen already, and the finished contact is visible before the press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/merge-duplicate-contacts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/merge-duplicate-contacts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/merge-duplicate-contacts.html)
 
 ### 5. Duplicate review list (`duplicate-review-list`)
 
-All suspected duplicates in one list: merge the certain ones together, check the rest. Best for: Cleaning up after an import, a takeover or years of online orders. Avoid when: Duplicates turn up now and then: a banner on the contact that leads to the merge page is enough.
+All suspected duplicates in one list: merge the certain ones together, check the rest. Best for: Cleaning up after an import, a takeover or years of online orders. Avoid when: Duplicates turn up now and then: a banner on the contact that leads to the merge page is enough. In the test: Quick and steady. The reason as a title makes most pairs a decision of one look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/duplicate-review-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/duplicate-review-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/duplicate-review-list.html)
 
 ### 6. Relationship map (`relationship-map`)
 
-A small chart of the customer’s people: who approves, who orders and who pays. Best for: Large sales, key accounts, families and care, with three to twenty people involved. Avoid when: One person orders and pays, or nobody will keep the map up to date.
+A small chart of the customer’s people: who approves, who orders and who pays. Best for: Large sales, key accounts, families and care, with three to twenty people involved. Avoid when: One person orders and pays, or nobody will keep the map up to date. In the test: Clear picture of who decides. Changing it takes more presses than on the company page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/relationship-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/relationship-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/relationship-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/relationship-map.html)
 
 ### 7. Customer details to confirm (`details-to-confirm`)
 
-New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short.
+New idea, not seen in a product yet. During a call, asks you to check the three details that are old and needed soon. Best for: Teams that lose time or parcels to old addresses, numbers and invoice contacts. Avoid when: Customers keep their own details up to date in an account, or calls are rare and short. In the test: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/details-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/previews/details-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/customer-profiles/details-to-confirm.html)
 
 ## Pitfalls
@@ -79,6 +79,36 @@ New idea, not seen in a product yet. During a call, asks you to check the three 
 - Filling in the first match when two customers share an address. Ask who it is.
 - Deleting contacts who left. Keep them, mark them, and say who took over.
 - Private notes that the customer would be hurt to read. They can ask for a copy.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Every press, key and choice is counted from the open page; typing one text counts as one press; scrolling is not counted. The numbers are from the final version, after the fixes below, so the way was already known. A goal that an option does not offer is recorded as not reached, with the first press that somebody would try. The last goal was only done on the two options for duplicates., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The page behind a customer’s name: **Customer profile with highlights**. The day and the amount were read without a press at both widths, with warnings and history on the same page.
+- Best for Answering messages and calls: **Customer context panel**. The same facts without leaving the message, and one press puts them into the reply. The phone needs one press for the amount.
+- Best for Customers that are companies: **Company page with contacts by role**. Who approves in no press, and another person for a role in three. The map needed four, or six on a phone.
+- Best for One pair of duplicates: **Merge duplicate contacts**. One press, and both emails and the value that is not kept are visible before it.
+- Best for Many duplicates: **Duplicate review list**. 18 pairs in 8 presses. The merge page takes a page for each pair.
+- Best for Details that go out of date: **Customer details to confirm**. The new idea held up: only here can one see that the delivery address was last confirmed in 2022, and it takes one press to settle.
+- Best for Seeing how a company decides: **Relationship map**. Four steps of an order as one sentence, and gaps are named. For looking up one role the company page is enough.
+
+Goals:
+1. Before you answer her: which day does the replacement turn up, and how much is still not settled?
+2. Somebody has to sign off a big purchase at her firm: who is it?
+3. The one who looks after the bills there has quit: put somebody else in that place
+4. A parcel goes to her next week: is the place we have for it still true?
+5. Hard: she was entered twice by mistake. Make it one, and lose neither way of writing to her
+6. Get through the whole pile of doubles before lunch
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Customer profile with highlights | 2/5 | 0.4 | 3/5 | 2.8 | 2/5 | 0.4 | 3/5 | 2.6 | 0 |
+| Company page with contacts by role | 2/5 | 0.8 | 3/5 | 3.2 | 2/5 | 0.8 | 3/5 | 3.2 | 0 |
+| Customer context panel | 1/5 | 0 | 1/5 | 2.2 | 1/5 | 0.2 | 1/5 | 2 | 0 |
+| Merge duplicate contacts | 1/6 | 0.5 | 2/6 | 2 | 1/6 | 0.5 | 2/6 | 1.8 | 0 |
+| Duplicate review list | 2/6 | 1.5 | 2/6 | 2.7 | 2/6 | 1.5 | 2/6 | 2.7 | 0 |
+| Relationship map | 2/5 | 0.8 | 2/5 | 3 | 2/5 | 1.2 | 2/5 | 2.8 | 0 |
+| Customer details to confirm | 2/5 | 0.8 | 2/5 | 3 | 2/5 | 0.8 | 2/5 | 3 | 0 |
 
 ## Often used with it
 

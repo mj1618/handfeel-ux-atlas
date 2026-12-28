@@ -4,7 +4,7 @@
 Pick a ready set-up for your trade, look inside first, or start empty.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages
 - Avoid when: One set-up suits everybody, or nobody will write and look after the templates
@@ -92,3 +92,12 @@ One card per row, “Start empty” as a flat row on top. The inside fills the s
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md) in Template gallery pages: Names at the left, a large live preview at the right that takes your name and dates.
 - [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
 - Alternative to [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md): Type your next few jobs, one per line; clients, services and team come from them.
+
+## Tested by agents, not by people
+
+- Feel: The most finished account for the least work: a priced list after three presses.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6.2 of 7
+- Easy: Looking inside before anything is made; Words searched in vain become the first service
+- Hard: Prices can only be corrected after the set-up is taken, not while looking inside
+- Still open: The checklists and messages that come along can be read but not edited in the demo
+- Verdict: ship

@@ -4,7 +4,7 @@
 All suspected duplicates in one list: merge the certain ones together, check the rest.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Cleaning up after an import, a takeover or years of online orders
 - Avoid when: Duplicates turn up now and then: a banner on the contact that leads to the merge page is enough
@@ -17,14 +17,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title, one line “18 pairs to look at, 0 done” and a thin progress bar
-2. Block for certain pairs: how many, the rule in words, Look at them, Merge all 11
+2. Block for certain pairs: how many, the rule in words, Look at them, Merge all 11. Look at them opens the pairs, each with a tick that can be taken off
 3. “Check these 7 yourself”, with the keys at the right
 4. One card for each pair: the reason as its title, two lines with name, email, phone and orders, the matching part highlighted in both. A radio button at the front says which one is kept
-5. Buttons Merge and Two people, and a line with who is kept and a link to compare all details
+5. Buttons Merge and Two people, and a line with who is kept, what happens to the second email, and a link to compare all details
 
 ## Flow
 
-1. Press Look at them to read the certain pairs, or merge all at once. The block then says what was done and offers Undo all 11
+1. Press Look at them to read the certain pairs and untick any you doubt (the button then says Merge 10), or merge all at once. An unticked pair moves to the list below. The block then says what was done and offers Undo all 11
 2. Read the reason of the first pair and the highlighted part
 3. Press Merge or Two people. The card shrinks to one line with the outcome and Undo, and focus goes to the next open pair
 4. Go on until the count says all are done
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Certain means two exact matches, such as name and email. One match alone goes to the list to check
 - Sorted by how likely they are the same, then by number of orders
 - The contact with more orders is kept, unless somebody chooses the other
+- For half a second after a decision, presses on other pairs are ignored: the next Merge may lie under the pointer, and a double-click must not decide two pairs
 - Done pairs stay in place as one line until the page is left, so the next card does not jump under the pointer
 - A pair marked as two people comes back only if one of them changes
 - Undo works on each line, and on the whole block of certain pairs
@@ -49,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- J and K: next pair, pair before
+- J and K: next and previous pair that is still open. Done pairs are passed over
 - M: merge the pair in focus. D: two people
 - Arrows on the radio button: keep the other one
 - Keys work only when a pair has the focus, and never while typing
@@ -83,3 +84,11 @@ One card under the other, details stacked, and Two people and Merge side by side
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/merge-duplicate-tags.md) in Categories and tags: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
+
+## Tested by agents, not by people
+
+- Feel: Quick and steady. The reason as a title makes most pairs a decision of one look.
+- Reached 4 of 12 goals, 1.5 presses on average, ease 2.7 of 7
+- Easy: 18 pairs in 8 presses; J, K, M and D do it all without a mouse; A doubtful pair can be taken out of the bulk merge
+- Hard: Addresses, notes and consent are only in the full comparison; The highlight shows what is alike, and the difference has to be found by eye
+- Verdict: ship

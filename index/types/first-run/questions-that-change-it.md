@@ -4,7 +4,7 @@
 Answer three short questions; a preview of your workspace changes with every answer.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words
 - Avoid when: Everybody gets the same product, or the answers only interest your sales team
@@ -93,3 +93,12 @@ The preview becomes a strip on top: the first two lines of the page and a menu o
 - Alternative to [Step-by-step sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/step-by-step.md) in Sign-up and joining: One question per screen: account, company, then plan, with Back and what is left.
 - Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md): Look around a filled example company first, then start your own account.
 - Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Each press shows its result beside the question, so it never feels like a form.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.2 of 7
+- Easy: One press skips it all, or only what is left; Going back keeps every answer
+- Hard: With an unusual trade only the menu word fits; the examples stay general; Services and prices still have to be entered afterwards
+- Still open: On a phone the preview shows only the first job and a cut second one
+- Verdict: ship

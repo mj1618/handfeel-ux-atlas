@@ -4,12 +4,12 @@
 Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where people attach all sorts of files: projects, customer records, repairs, bookkeeping.
 - Avoid when: All files are pictures (a lightbox is simpler) or one long document is the work (use the PDF viewer).
 - Gains: Nobody has to download a file to find out what it is; Talk about a file stays with the file; One frame for every kind: name, share, download and close are always in the same place
-- Costs: Every kind of file needs its own drawing, and some will never have one; Shows less than the program the file was made with, such as formulas or layers; The panel takes a quarter of the width
+- Costs: Every kind of file needs its own drawing, and some will never have one; Shows less than the program the file was made with: no formulas or layers, and only the start of a long PDF; The panel takes a quarter of the width
 - Seen in: Box, Google Drive
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/file-preview-with-details.html (add `?state=photo`, `?state=no-preview`, `?state=loading`, `?state=locked`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details-phone.jpg)
@@ -25,13 +25,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press a file in the list. The preview covers the page
 2. Read it, look at the comments, press the right arrow for the next file
-3. Write a comment and press Comment, or Ctrl or Cmd Enter
-4. Switch the panel off to get the whole width. It stays off for the next files
-5. Close or Escape: back in the list, on the file you looked at last
+3. Press a spot in a photo to see it 2.5 times as large there. Press again to go back
+4. Write a comment and press Comment, or Ctrl or Cmd Enter
+5. Switch the panel off to get the whole width. It stays off for the next files
+6. Close or Escape: back in the list, on the file you looked at last
 
 ## Behaviour
 
-- How each kind looks: pages for PDF and text; a grid with row numbers, column letters and sheet tabs for spreadsheets; the whole picture for photos; a player for sound and film; the list of contents for zip
+- How each kind looks: the first page for a PDF, with a button that opens all pages; a grid with row numbers, column letters and sheet tabs for spreadsheets; the whole picture for photos; a player for sound and film; the list of contents for zip
 - The order of the arrows is the order of the list behind, with its filter and sorting. They stop at the ends
 - A comment you began stays with its file when you go on to another
 - Move to trash goes on to the next file and offers Undo
@@ -52,12 +53,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Left and right: file before and next, unless you are typing
 - C: write a comment
+- + and -: larger and smaller, for photos
 - Ctrl or Cmd Enter: send it
-- Escape: from the comment field to the bar, then close
+- Escape: closes one thing at a time: the menu, the enlarged photo, the comment field, then the preview
 
 ## On a phone
 
-The file fills the screen. Name, menu and Close are on top. At the foot: arrows, 1 of 9, and a button with the number of comments that opens the panel as a sheet from below. A sideways swipe goes to the next file; on a sheet that is wider than the screen it moves the sheet. Share and Download are in the menu.
+The file fills the screen. Name, menu and Close are on top. At the foot: arrows, 1 of 9, and a button with the number of comments that opens the panel as a sheet from below. A sideways swipe goes to the next file; on a sheet that is wider than the screen it moves the sheet. Download, copy link and print are in the menu. A double tap or the plus button enlarges a photo.
 
 ## Accessibility
 
@@ -86,3 +88,12 @@ The file fills the screen. Name, menu and Close are on top. At the foot: arrows,
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md): The words light up as they are spoken; press a word to hear it, search to jump there.
+
+## Tested by agents, not by people
+
+- Feel: One steady frame for a mixed bag: sheet, quote, photo, film and call all open the same way, with the talk beside them.
+- Reached 10 of 12 goals, 1.6 presses on average, ease 5.5 of 7
+- Easy: Nine files of eight kinds without downloading one; No preview, a password and a slow film each say what to do next; A comment is written and sent without leaving the file
+- Hard: From inside you cannot see which files come next, so a far one goes by way of the list; A long PDF shows only its start here
+- Still open: No zoom for sheets and pages; Download is one press further away on a phone
+- Verdict: ship

@@ -83,7 +83,7 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 - car: No strip to aim at: say the name, or turn the knob letter by letter. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
 - voice: 'Tomorrow has fourteen, the first at nine. Shall I read them?'.
 - Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
-- Equivalent to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: Every account with its balance, in groups. Press one to open its payments.
+- Equivalent to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: The total, then every account with its balance, in groups. Press one for its payments.
 
 ## Also consider
 

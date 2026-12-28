@@ -4,12 +4,12 @@
 Personal details are marked for you; untick, add, check the preview, save a copy without them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records.
 - Avoid when: You only want to limit who can open the file. Use access rights: a copy without details cannot be put right later.
 - Gains: Details really leave the file, and your own file stays whole; The software finds the ordinary cases, people decide; The last look shows exactly what the other side will see
-- Costs: Takes minutes per document, and somebody has to look at every page; What the software misses is only caught by a careful reader; Pictures and scans must be covered by hand
+- Costs: Takes minutes per document, and somebody has to look at every page; What the software misses is only caught by a careful reader; Pictures and scans must be covered by hand; Four presses at the least before a copy can be sent, six when the last look finds something
 - Seen in: Adobe Acrobat
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/black-out-names.html (add `?state=checking`, `?state=done`, `?state=scan`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/black-out-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/black-out-names-phone.jpg)
@@ -88,3 +88,12 @@ The pages use the width, and a tap on a word marks it. At the foot: the list wit
 
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+
+## Tested by agents, not by people
+
+- Feel: Careful without being slow. It does the marking, and the last look catches what you would have sent by mistake.
+- Reached 10 of 12 goals, 2.6 presses on average, ease 5.2 of 7
+- Easy: Everything that looks private is marked before you start; The last look named a first name and a picture that were still readable; Afterwards you can look for a word in the copy: the removed name was not in it
+- Hard: In a scan nothing is found for you, and a box can miss half a line without a warning; Marking an ordinary month as a name shows that somebody still has to read the list
+- Still open: A box that covers only part of a line in a scan is not pointed out; No zoom while marking
+- Verdict: ship-with-caveats

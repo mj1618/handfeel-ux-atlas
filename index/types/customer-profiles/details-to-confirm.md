@@ -4,7 +4,7 @@
 During a call, asks you to check the three details that are old and needed soon.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. A profile shows an address from 2021 and one from yesterday alike, so nobody knows which to trust, and customers are asked again for what they just said. Closest: verification cards in call centres (ServiceNow, LeadSquared), which check who is calling, not whether a detail is still true. Here each detail has the date it was last known to be right, and only those both old and soon needed come up. It fails if staff confirm without asking, or if weak reasons teach them to skip it.
 
@@ -20,14 +20,14 @@ A new idea of this library, not seen in a product yet. A profile shows an addres
 1. The usual customer header, with “On the phone now” when a call or chat is going on
 2. Title “Ask Marta these 3 before you hang up”, and one line why
 3. Up to three questions. Each: the question in the words to say, one line with when it was last confirmed and what needs it soon, then Still right, It changed, Not now
-4. Link: Ask her by email instead
+4. Link: Ask her by email instead. After an answer it says “Ask the other 2 by email”
 5. All details at the right. Under each value: when and how we last knew it was right, with a clock if that is old
 
 ## Flow
 
 1. While talking, read out the first question
 2. Press Still right. The question shrinks to one line, “Confirmed just now”, and focus goes to the next
-3. Or press It changed: the field opens with the old value selected. Type and save. The line shows the new value and the old one
+3. Or press It changed: the field opens with the old value selected. Type and save. A number that is too short or an invoice contact without an email address is refused with the reason. The line shows the new value and the old one
 4. Press Not now if it does not fit. It comes back in the next call
 5. When all are done the title says so, and nothing more is asked
 
@@ -40,7 +40,7 @@ A new idea of this library, not seen in a product yet. A profile shows an addres
 - Consent to offers is shown but never asked here
 - Confirmed details are left alone for a year
 - Every answer keeps who asked and when. Undo takes back the date as well
-- By email the customer gets the same questions with Yes or a field for the new value. Until the answer comes, the lines say “has not answered yet”
+- By email the customer gets the questions that are still open with Yes or a field for the new value. Until the answer comes, the lines say “has not answered yet”
 
 ## States
 
@@ -83,3 +83,11 @@ Questions first, all details below. Still right and It changed share the row, an
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md): A narrow panel beside the message shows who is writing and what is open.
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/personal-data-overview.md) in Privacy settings and data requests: Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+
+## Tested by agents, not by people
+
+- Feel: The questions can be read out as they stand, and each takes one press. Little to look at otherwise.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3 of 7
+- Easy: Shows for each detail when it was last known to be right; The reason for asking is beside each question; The remaining questions can go by email
+- Hard: Needs a date and a source for every detail; Nothing stops somebody from pressing Still right without asking
+- Verdict: ship

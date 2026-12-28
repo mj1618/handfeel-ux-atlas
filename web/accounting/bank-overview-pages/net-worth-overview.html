@@ -20,7 +20,7 @@
   .warn { color: var(--warn); } .bad { color: var(--bad); }
   .plain { margin: 0; padding: 0; list-style: none; }
   .h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .h > span { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); white-space: nowrap; }
-  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 2px; } .linkish:hover { text-decoration-color: currentColor; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 2px; } .linkish:hover { text-decoration-color: currentColor; } .linkish.ui-small { font-size: var(--fs-13); line-height: 20px; }
   /* one thing that waits for you */
   .needs { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 12px 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .needs > .ui-icon { flex: none; } .needs p { flex: 1; min-width: 0; margin: 0; } .needs b { font-weight: var(--fw-strong); } .needs span { color: var(--text-muted); }
   .ui-alert { align-items: flex-start; } .ui-alert p { margin: 0; } .ui-alert .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
@@ -165,7 +165,7 @@ function setUp(s) {
   if (s === 'card-blocked') acc('card').blocked = 'Reported lost by Tom today at 1:30 pm. The new card arrives by Thu 31 Dec.';
   if (s === 'low-soon') { const n = DB.next.find((x) => x.name === 'North Quay Hotel'); n.date = '2027-01-22'; n.moved = true; }
   if (s === 'new-account') { INFO.fresh = true; DB.acc = [e]; e.bal = 0; DB.tx = []; DB.next = []; DB.ok = []; DB.late = []; }
-  if (s === 'many-accounts') DB.acc.splice(2, 0, ...[['Payroll account', '2224', 'day', 1284000, 'users'], ['Client deposits, held in trust', '3318', 'day', 746000, 'user'], ['Euro account', '5548', 'day', 128050, 'globe', 'EUR']].map(more)), DB.acc.push(...[['Super savings', '2232', 'set', 582000, 'users'], ['New studio fit-out', '7748', 'set', 945000, 'building'], ['Tom’s travel card', '9042', 'owe', -38410, 'card'], ['Corner Bank savings', '0419', 'other', 310000, 'bank']].map(more));
+  if (s === 'many-accounts') DB.acc.splice(2, 0, ...[['Payroll account', '2224', 'day', 1284000, 'users'], ['Studio hire and events income', '3318', 'day', 746000, 'user'], ['Euro account', '5548', 'day', 128050, 'globe', 'EUR']].map(more)), DB.acc.push(...[['Super savings', '2232', 'set', 582000, 'users'], ['New studio fit-out', '7748', 'set', 945000, 'building'], ['Tom’s travel card', '9042', 'owe', -38410, 'card'], ['Corner Bank savings', '0419', 'other', 310000, 'bank']].map(more));
 }
 function more([name, no, group, bal, icon, cur]) { return { id: `a${no}`, name, no, group, bal, icon, cur, ...(group === 'owe' ? { limit: 200000 } : {}), ...(group === 'other' ? { linked: 'Updated today, 11:45 am' } : {}) }; }
 setUp(SHOP);
@@ -180,6 +180,9 @@ const aud = (a) => Math.round(a.bal * (a.cur === 'US' ? RATE : a.cur === 'EUR' ?
 const waiting = (id) => -DB.tx.filter((t) => t.wait && t.acc === id).reduce((n, t) => n + t.amt, 0);
 const usable = (a) => (a.limit ? a.limit + a.bal - waiting(a.id) : a.id === 'loan' || a.id === 'deposit' ? null : a.bal - waiting(a.id));
 const spend = (a) => usable(a) + (a.over ?? 0);   // with the overdraft limit, if there is one
+/* What could be used today, all accounts together. Locked money and debts are left out */
+const READY = () => DB.acc.filter((a) => a.group !== 'owe' && usable(a) !== null), ready = () => READY().reduce((n, a) => n + aud({ ...a, bal: spend(a) }), 0), locked = () => DB.acc.filter((a) => a.id === 'deposit').reduce((n, a) => n + a.bal, 0);
+const readyNote = () => [locked() ? `${round(locked())} more is locked.` : '', READY().some((a) => a.cur) ? 'Other currencies at today’s rate.' : '', READY().some((a) => a.over) ? 'With the overdraft limit.' : ''].filter(Boolean).join(' ');
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const short = (iso) => { const d = D(iso); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; }, wd = (iso) => DAYN[D(iso).getDay()].slice(0, 3);
 const day = (iso) => (iso === ISO ? 'Today' : iso === plus(ISO, 1) ? 'Tomorrow' : `${wd(iso)} ${short(iso)}`);
@@ -219,14 +222,14 @@ function about(a) {
   if (a.bal < 0) return ['Overdrawn by', cash(-a.bal), `${cash(a.over + u)} of your ${round(a.over)} limit is left`];
   return ['Available', cash(u, { cur: a.cur }), w ? `${cash(a.bal, { cur: a.cur })} in the account, ${cash(w)} waiting` : a.cur ? `About ${cash(aud(a))}` : a.linked ?? 'Nothing is waiting to be taken'];
 }
-let AQ = '', AMORE = 0;
+let AQ = '', AMORE = 0, ALLNEXT = false;
 const accList = (id) => newest(DB.tx.filter((t) => t.acc === id)).filter((t) => hit(t, AQ));
 function accRows(id, limit) { const list = accList(id), n = +limit + AMORE;
   return (days(list.slice(0, n)) || `<p class="note">${AQ ? `No payment matches “${esc(AQ)}” in ${esc(acc(id).name)}.` : 'No transactions yet.'}</p>`) + (list.length > n ? '<div class="more"><button type="button" class="ui-btn" data-older>Show older</button></div>' : ''); }
 function accFull(id, limit = 14) {
-  const a = acc(id), [l, f, s] = about(a), many = DB.tx.filter((t) => t.acc === id).length > 8, next = id === 'everyday' ? [...bills('2027-01-12'), ...invoices('2027-01-12')].sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 3) : [];
+  const a = acc(id), [l, f, s] = about(a), many = DB.tx.filter((t) => t.acc === id).length > 8, next = id === 'everyday' ? [...bills('2027-01-12'), ...invoices('2027-01-12')].sort((x, y) => (x.date < y.date ? -1 : 1)) : [];
   return `<div class="acc"><div class="acc__now"><p>${l}</p><p class="big${a.bal < 0 && !a.limit && a.id !== 'loan' ? ' is-neg' : ''}" style="color:${a.bal < 0 && !a.limit && a.id !== 'loan' ? '' : 'var(--text)'}">${f}</p><p>${s}</p>${a.blocked ? `<p class="bad">Blocked. ${a.blocked}</p>` : ''}</div>
-    ${next.length ? `<section><h3 class="day__head">Next</h3><ul class="plain">${next.map(comeRow).join('')}</ul></section>` : ''}${many ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="aq" type="search" aria-label="Search this account" placeholder="Search name, amount or note" value="${esc(AQ)}" data-ui-key="/"></div>` : ''}<div id="accRows" data-id="${id}" data-limit="${limit}">${accRows(id, limit)}</div></div>`;
+    ${next.length ? `<section><h3 class="day__head">Next<span>${cash(total(next.filter((n) => n.amt < 0)))} out by Tue 12 Jan</span></h3><ul class="plain" id="accNext">${(ALLNEXT ? next : next.slice(0, 3)).map(comeRow).join('')}</ul>${ALLNEXT || next.length < 4 ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-allnext style="margin-top:8px">Show all ${next.length}</button>`}</section>` : ''}${many ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="aq" type="search" aria-label="Search this account" placeholder="Search name, amount or note" value="${esc(AQ)}" data-ui-key="/"></div>` : ''}<div id="accRows" data-id="${id}" data-limit="${limit}">${accRows(id, limit)}</div></div>`;
 }
 const loading = () => `<div class="skels" role="status" aria-label="Loading accounts">${'<span><span class="ui-skel ui-skel--circle"></span><span class="ui-skel"></span><span></span><span class="ui-skel"></span></span>'.repeat(7)}</div>`;
 const failed = () => `<div class="ui-alert ui-alert--bad">${I('cloud', '')}<div class="ui-alert__body"><p class="ui-alert__title">Your accounts could not be loaded</p><p>Your money is safe and payments go out as planned. It last worked today at 11:45 am.</p><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-do="retry"><span>Try again</span></button></div></div></div>`;
@@ -243,7 +246,7 @@ function draw() {
   if ($('#accDlg').open) openAccount($('#accDlg').dataset.id, true);
   if (document.activeElement === document.body && (k || id)) { const el = (k && byKey(k)) || (id && document.getElementById(id)) || title(); if (el) { el.focus({ preventScroll: true }); if (at != null && el.setSelectionRange && el.type !== 'number') try { el.setSelectionRange(at, at); } catch { /* not a text field */ } } }
 }
-function openAccount(id, again) { if (!again) { AQ = ''; AMORE = 0; } if (Page.open && !again) return Page.open(id); $('#accDlg').dataset.id = id; $('#accT').textContent = acc(id).name; $('#accBody').innerHTML = accFull(id); if (!again) { ui.open('accDlg'); $('#accBody').scrollTop = 0; } }
+function openAccount(id, again) { if (!again) { AQ = ''; AMORE = 0; ALLNEXT = false; } if (Page.open && !again) return Page.open(id); $('#accDlg').dataset.id = id; $('#accT').textContent = acc(id).name; $('#accBody').innerHTML = accFull(id); if (!again) { ui.open('accDlg'); $('#accBody').scrollTop = 0; } }
 function openTx(id) { const t = DB.tx.find((x) => x.id === id), a = acc(t.acc); $('#txT').textContent = t.name;
   $('#txBody').innerHTML = `<div class="ui-stack"><p class="txsum">${cash(t.amt, { sign: true, cur: a.cur })}</p><dl class="ui-dl ui-dl--rows"><div><dt>${t.amt > 0 ? 'Came in' : t.wait ? 'Asked for' : 'Went out'}</dt><dd>${dayName(t.date)}, ${clock(t.time)}</dd></div><div><dt>Account</dt><dd>${esc(a.name)}</dd></div><div><dt>For</dt><dd>${esc(t.note)}</dd></div><div><dt>Bank text</dt><dd class="bank">${esc(t.bank)}</dd></div></dl>${t.wait ? '<p class="note">Waiting: the shop has asked for this amount and will take it within 5 days. It is already off your available money.</p>' : ''}</div>`; ui.open('txDlg'); }
 
@@ -282,6 +285,7 @@ $('#mvForm').addEventListener('submit', (e) => { e.preventDefault(); const a = a
   const was = keep(); if (MV === 'pay') { nowTx({ acc: a.id, name: to, note: 'Paid by Priya', amt: -n, wait: true, icon: 'user' }); } else { const b = acc(to); a.bal -= n; b.bal += n; nowTx({ acc: a.id, name: b.name, note: 'Own account', amt: -n }); nowTx({ acc: b.id, name: a.name, note: 'Own account', amt: n }); }
   ui.close('mvDlg'); SENT = Date.now(); draw(); ui.toast(MV === 'pay' ? `Paid ${raw(n)} to ${to.split(',')[0]}` : `Moved ${raw(n)} to ${acc(to).name}`, { action: 'Undo', onAction: back(was) }); });
 document.addEventListener('input', (e) => { const r = $('#accRows'); if (e.target.id !== 'aq' || !r) return; AQ = e.target.value; AMORE = 0; r.innerHTML = accRows(r.dataset.id, r.dataset.limit); if (AQ) sayHits(accList(r.dataset.id).length); });
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-allnext]')) return; ALLNEXT = true; draw(); const r = $$('#accNext > li')[3]; if (r) { r.tabIndex = -1; r.style.outline = '0'; r.focus({ preventScroll: true }); } });
 /* Older ones are added below; the focus goes to the first of them */
 document.addEventListener('click', (e) => { if (!e.target.closest('[data-older]')) return; const r = $('#accRows'), n = $$('.line', r).length; AMORE += 24; r.innerHTML = accRows(r.dataset.id, r.dataset.limit); $$('.line', r)[n]?.focus({ preventScroll: true }); });
 document.addEventListener('click', (e) => {
@@ -319,7 +323,7 @@ Page.draw = (at) => {
   if (GATE) { at.innerHTML = head('Net worth') + (GATE === 'loading' ? loading() : failed()); return; }
   const all = series(), now = all.at(-1), rows = ROWS = all.slice(-(SPAN + 1)), i = SEL ? all.findIndex((r) => r.m === SEL) : -1, to = i > 0 ? all[i] : now, from = i > 0 ? all[i - 1] : rows[0], diff = Object.keys(HIST).map((k) => ({ k, amt: to.p[k] - from.p[k] })).filter((d) => d.amt).sort((a, b) => Math.abs(b.amt) - Math.abs(a.amt)), up = now.net - rows[0].net;
   const old = DB.acc.filter((a) => a.old).length, inv = [...DB.late, ...DB.next.filter((n) => n.amt > 0)];
-  const part = (k, sum, whole, body, tone) => `<li><details class="part ${tone}" data-part="${k}"${OPENP.has(k) ? ' open' : ''}><summary data-k="s${k}">${I('chevron-right')}<span class="name">${NAMES[k]}</span><span class="sum">${cash(Math.abs(sum))}</span><span class="meter" aria-hidden="true"><i style="width:${Math.max(1, Math.round((Math.abs(sum) / Math.abs(whole)) * 100))}%"></i></span></summary><ul class="plain">${body}</ul></details></li>`;
+  const part = (k, sum, whole, body, tone) => `<li><details class="part ${tone}" data-part="${k}"${OPENP.has(k) ? ' open' : ''}><summary data-k="s${k}">${I('chevron-right')}<span class="ui-two"><span class="name">${NAMES[k]}</span>${k === 'bank' ? `<small>${cash(ready())} available now</small>` : ''}</span><span class="sum">${cash(Math.abs(sum))}</span><span class="meter" aria-hidden="true"><i style="width:${Math.max(1, Math.round((Math.abs(sum) / Math.abs(whole)) * 100))}%"></i></span></summary><ul class="plain">${body}</ul></details></li>`;
   at.innerHTML = `${head('Net worth')}${needs()}${staleBox()}
   <section class="worth" aria-label="Net worth now"><p>What you have, less what you owe</p><p class="big">${cash(now.net)}</p><p class="worth__sub">${up >= 0 ? 'Up' : 'Down'} ${cash(Math.abs(up))} since ${mName(rows[0].m, 'year')}.${old ? ' <span class="warn">One amount is 16 days old, so this may be a little off.</span>' : ''}</p></section>
   <div class="chartrow"><section aria-label="Month by month"><div class="ui-spread" style="margin-bottom:12px"><h2 style="margin:0;font-size:var(--fs-16);line-height:24px">Month by month</h2><span class="ui-segment" role="group" aria-label="Period" id="span"><button type="button" data-value="6" data-k="span6" aria-pressed="${SPAN === 6}">6 months</button><button type="button" data-value="12" data-k="span12" aria-pressed="${SPAN === 12}">1 year</button></span></div>

@@ -17,10 +17,10 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Same bar, with "Notes and questions" and "Contents" as drawers
-2. Left, 42% wide, own scroll: title, what you can do afterwards, three steps as short bars with names, the explanation for this step, then a box "Your task"
+2. Left, 42% wide, own scroll: title, what you can do afterwards, three steps as short bars with names, the explanation for this step, then a box "Your task", which stays at the lower edge while the explanation scrolls behind it
 3. Line between the halves that can be dragged
 4. Right, own scroll: name of the sheet, formula box, "Copy down to C6", the sheet, the answer, then "Give me a hint", "Start again" and "Ask the teacher"
-5. Foot on the right that stays: where you are, and one button. "Skip this step" while it is open, "Continue" when it is solved, "Next lesson" after the last
+5. Foot on the right that stays: where you are, and one button. "Skip this step" while it is open ("Skip to the next lesson" in the last one), "Continue" when it is solved, "Next lesson" after the last
 
 ## Flow
 
@@ -65,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-A switch under the bar, "Read" and "Work", shows one side at a time. Each step opens on Read, with "Start the task" at the bottom. On Work the task is repeated above the sheet, so nobody has to switch back to remember it. The foot button is full width near the thumb. Offer to send the lesson to a computer if the work needs a real keyboard.
+A switch under the bar, "Read" and "Work", shows one side at a time. Each step opens on Read, with "Start the task" at the bottom. On Work the task is repeated above the sheet, so nobody has to switch back to remember it. The keyboard opens by itself only in steps where something has to be typed. The foot button is full width near the thumb. Offer to send the lesson to a computer if the work needs a real keyboard.
 
 ## Accessibility
 
@@ -98,9 +98,9 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 
 ## Tested by agents, not by people
 
-- Feel: You learn by the first press. The mistake happens under your hands and the next step explains it.
-- Reached 10 of 10 goals, 4.1 presses on average, ease 5.9 of 7
-- Easy: One press shows the zeros, one more brings the reason and the cure; Every wrong formula tried got its own answer, and a formula that cannot be read says what to look for; F4 works in the box, as the lesson says
-- Hard: On a phone each step costs an extra press to change sides, 12 presses instead of 9 for the hard goal; The shortcut shares a page with two other subjects; A skipped step is easy to forget. The foot now names it
+- Feel: You learn by the first press. The mistake happens under your hands, and the next step explains it.
+- Reached 10 of 10 goals, 4 presses on average, ease 6 of 7
+- Easy: One press shows the zeros, one more brings reason and cure; Each wrong formula tried got its own answer: no equals sign, only the column fixed, one that cannot be read; "Ask the teacher" is on the first screen: 2 presses; The task stays in view on a 720 px high window
+- Hard: On a phone every step has a press to change sides, and one side hides the other; 9 presses for the whole lesson at 1280 px, 10 on a phone; The next lesson is only offered in the last step
 - Still open: The Mac key for the shortcut, Command T, belongs to the browser and cannot work in a web page
 - Verdict: ship

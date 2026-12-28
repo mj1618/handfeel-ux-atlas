@@ -68,7 +68,7 @@ Rebuild it with the product's own components.
 - Tab: card by card, name, then its menu. Enter: opens
 - Enter on a calendar name: the small card, with the focus on "Open order". Escape: back to the name
 - Escape while dragging: puts it back
-- /: to the search box. Escape there: clears it
+- /: to the search box, which closes an open filter panel. Arrow down there: to the first record. Escape there: clears it
 
 ## On a phone
 
@@ -109,9 +109,9 @@ The switch takes the full width under the search box. Table: cards of three line
 
 ## Tested by agents, not by people
 
-- Feel: The board gives the best overview of the work. On a phone much of that is lost.
-- Reached 10 of 10 goals, 3.7 presses on average, ease 4.6 of 7
-- Easy: Dragging three cards to Shipped was the shortest way; Late ones are counted in every column; The calendar shows what has no date
-- Hard: Nothing adds up; On a phone one state at a time, so results sit in several tabs; Names are cut short in the calendar
+- Feel: The calendar answers when, the board answers how far. Neither is made for changing many orders or for money.
+- Reached 10 of 10 goals, 6.4 presses on average, ease 4.6 of 7
+- Easy: The calendar showed the fullest day with one press: All 6 on Monday, and a number under each day on a phone; A card was dragged on and put back with two moves; The filter stays the same in all three shapes
+- Hard: No ticks, also not in its table: 22 presses for six orders; On a phone the late orders sit in four tabs, so the sum took six presses and adding by hand; Names are cut short in the calendar
 - Still open: On a phone the message after a change covers the menu of the lowest card until it is closed or fades; the list can be scrolled clear.
 - Verdict: ship-with-caveats

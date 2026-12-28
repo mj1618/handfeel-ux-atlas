@@ -65,7 +65,7 @@ Tasks without a time wait in a list; drag one onto a free hour of the day. Best 
 
 ### 7. Year planner (`year-planner`)
 
-Twelve months in twelve rows, with a bar for everything that lasts days or weeks. Best for: Leave, projects, school terms, campaigns, seasons and maintenance. Avoid when: Entries are meetings and calls. They are too short to see here. In the test: One look answers what the others need paging for, and nothing else.
+Twelve months in twelve rows, with a bar for everything that lasts days or weeks. Best for: Leave, projects, school terms, campaigns, seasons and maintenance. Avoid when: Entries are meetings and calls. They are too short to see here. Take leave/year-calendar-leave-planner when somebody plans their own days off and must see what is left; this one when everybody looks at one year of projects, terms or seasons. In the test: One look answers what the others need paging for, and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/year-planner.html)
 
 ### 8. Calendar of missing entries (`which-days-are-missing`)

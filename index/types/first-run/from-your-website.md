@@ -4,7 +4,7 @@
 Enter your web address; name, logo, hours and services are found for you to check.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses with a public site, in products that show their name, logo and prices to customers
 - Avoid when: Most customers have no site yet, or the product shows nothing of the business to others
@@ -92,3 +92,12 @@ The facts come first, with the name of each above its value, and the preview bel
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md) in Colour pickers: Upload your logo and choose from the colours found in it.
+
+## Tested by agents, not by people
+
+- Feel: Checking facts feels quicker than filling in a form, as long as the site has them.
+- Reached 10 of 10 goals, 4.6 presses on average, ease 5.7 of 7
+- Easy: Each fact says which page it came from; What was typed stays when changing to another way
+- Hard: A small site gives only a name and an email, and the rest is typed; On a phone the preview is far below the facts
+- Still open: Reading is played: one address gives a full site, every other one a small site
+- Verdict: ship-with-caveats

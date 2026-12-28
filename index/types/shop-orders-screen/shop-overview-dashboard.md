@@ -4,12 +4,12 @@
 First what is stuck, then sales and stock; each line opens the orders behind it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and managers of small shops who look in a few times a day
 - Avoid when: People who pack all day: for them it is one page too many
 - Gains: The most urgent thing is the title of the page; A handful of problems is solved in a drawer, without leaving the overview; Sales always stand beside what they are compared with
-- Costs: It does not replace an orders page: search, single orders and packing live elsewhere; Every line has to be true and worth a press, or people stop reading it; Figures and tasks come from different systems and load at different speeds
+- Costs: It does not replace an orders page: you can find an order, but not change, hold or message it; Packing 31 orders in a drawer is a long scroll, with nothing to tick; Every line has to be true and worth a press, or people stop reading it; Figures and tasks come from different systems and load at different speeds
 - Seen in: Shopify Home (order tasks with counts, chosen metrics)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/shop-overview-dashboard.html (add `?state=answering`, `?state=nothing-waiting`, `?state=new-shop`, `?state=no-sales`, `?state=not-loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Sidebar with words. “Orders” has the number that is open for today.
-2. Title that answers the question: “3 orders are late and 6 need an answer”. Under it day and time.
+2. Title that answers the question: “3 orders are late and 6 need an answer”. Under it day and time. At the right “Find an order”.
 3. To do, at most five lines: large number, what it is, one sentence with names or a time, one button. Late orders (red number), orders that need an answer, orders for today’s courier, a product that runs out.
 4. Sales, with a switch Today, 7 days, 28 days: total, orders and average order, each with the same figure of the period before, and one chart with both periods.
 5. Two lists side by side: “Runs out soon” with stock, sales a day and the day it ends, and “Newest orders”.
@@ -25,12 +25,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read the title. Nothing urgent? Then look at the figures and go.
-2. “Send them” opens a drawer with the three late orders: items, the customer’s question, “Print label, $19.80”.
+2. “Send them” opens a drawer with the three late orders: items with count and shelf, box, the customer’s question, “Print label, $19.80”.
 3. “Answer” opens the drawer with the six problems. Each has its reason and two ways out.
-4. Press an answer. The line says what happened, with Undo. The others do not move.
+4. Press an answer. The entry says what happened, with Undo, and shows the items and “Print label” if it can go today.
 5. Close the drawer. Title, numbers and lines are up to date.
-6. “Start packing” is the one filled button. It goes to the packing page.
+6. “Start packing” is the one filled button. It opens the drawer with all orders for the 4:00 pm courier, late ones first, each with items, shelf and “Print label”. For long runs, let it open a packing page instead.
 7. “Order 24 more” turns its line into “24 large fig candles ordered” with Undo.
+8. A customer calls: “Find an order”, type the name. The drawer shows what was bought and “Leaves today, 4:00 pm”.
 
 ## Behaviour
 
@@ -41,6 +42,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Today is a running total as a line. 7 and 28 days are bars.
 - A product turns up when it runs out before a new delivery could arrive.
 - Tasks and figures load apart. If sales fail, the to-do list still works.
+- “Find an order” and “Orders” in the navigation open the same drawer: every order, newest first, with a search for name, number and product. It is for looking; nothing can be changed there.
+- Undo goes back one step at a time: first the label, then the answer.
+- For 0.6 seconds after a press the drawer takes no other, so a double-click never prints a label.
 
 ## States
 
@@ -53,14 +57,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
+- /: opens “Find an order” with the cursor in the search
 - Tab: from line to line; each has one button
 - Enter: opens the drawer, and the focus goes into it
 - Escape: closes it, and the focus goes back to the button of that line, or to the title if the line is gone
 - Left and right in the period switch
+- Enter in the street number: saves it
 
 ## On a phone
 
-One column. In a line the button stands under the sentence. The three figures share one row above the chart. The drawer covers the whole width. Main areas in a tab bar.
+One column, with “Find an order” under the title. In a line the button stands under the sentence. The three figures share one row above the chart. The drawer covers the whole width. Main areas in a tab bar.
 
 ## Accessibility
 
@@ -89,3 +95,12 @@ One column. In a line the button stands under the sentence. The three figures sh
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md): A table of orders by step, with the chosen order open beside it.
+
+## Tested by agents, not by people
+
+- Feel: The title already answers the question. A few problems are gone in a minute, without leaving the page.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.2 of 7
+- Easy: The title says what is wrong, in words and numbers; Late orders and problems are solved in a drawer, and the page is up to date when it closes; Every figure stands beside the one it is compared with
+- Hard: Packing 31 orders in a drawer is a long scroll; A found order can be read but not held, changed or answered; On a phone the sales start under the first screen
+- Still open: Needs an orders page beside it for everything about a single order
+- Verdict: ship-with-caveats

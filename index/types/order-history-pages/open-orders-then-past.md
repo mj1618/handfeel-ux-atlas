@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, or where orders take days or weeks
-- Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty
+- Avoid when: Orders arrive the same day or are downloads. Then the top is almost always empty. Take customer-account-pages/latest-order-first when it is the first page of the account; this one when it is the list of all orders
 - Gains: The next arrival is readable from across the room; Steps for every open order without a press; What needs the customer cannot be missed; Past orders are dense: twice as many per screen as cards
 - Costs: Two parts with different looks to learn; Past orders start low when three are open, above all on a phone; With nothing under way the top has little to say
 - Seen in: Shopify customer accounts (upcoming and delivered orders)

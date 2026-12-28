@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Controls under the video, always there: play, back 10 seconds, time, name of the chapter, line with a mark at each chapter, captions, speed, full screen
 4. Title, one line on what you can do afterwards, then a row: next lesson with its minutes, "Mark as done", "Next lesson"
 5. Tabs: Transcript, Practice, Notes with number, Questions with number
-6. Practice: a formula box named C2, the button "Copy down to C6", the sheet, then the answer in a box, then "Give me a hint", "Start again" and "Ask the teacher", which opens the questions with the cursor in the box. Below it two quick questions and the sheet as a file
+6. Practice: a formula box named C2 that says "Start with =", the button "Copy down to C6", the sheet, then the answer in a box, then "Give me a hint", "Start again" and "Ask the teacher", which opens the questions with the cursor in the box. Below it two quick questions and the sheet as a file
 7. Right column, 340 px, own scroll: course contents. Modules that fold, "4 of 6" beside each; lessons with a mark for done, now or open, the title and the minutes
 
 ## Flow
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Open the lesson. The video stands still at the place where you stopped
 2. Press the large button. The words run along in the video and in the transcript
 3. Press a sentence in the transcript: the video goes there and plays
-4. Write a note. The video pauses, and the note keeps the time
+4. Open the practice or write a note. The video pauses, and a note keeps the time
 5. The video ends and offers "Open the practice" first, then "Next lesson" and "Watch again". It waits
 6. Solve the practice: the lesson is marked as done, here, in the bar and in the contents
 7. Press "Next lesson" when you like
@@ -42,7 +42,9 @@ Rebuild it with the product's own components.
 - Speeds: 0.75, 1, 1.25, 1.5 and 2. Back always goes 10 seconds
 - The sentence being said is tinted in the transcript. The page does not scroll by itself to follow it
 - Notes and questions carry a time. Pressing it goes to that place and does not start or stop the video
-- Starting to write a note pauses the video
+- Opening the practice pauses the video, and so does starting to write a note or a question
+- On a computer, when the page is scrolled while the video runs, the picture goes along at 308 px in the lower right corner, with its words and a pause button. Not beside the practice, and not at the end
+- The open tab and what is typed in the practice are kept, so after a break you are back in the exercise
 - Done means: practice right, or "Mark as done" pressed. "Mark as done" can be undone in the message and with a second press
 - Videos stay under about six minutes. Longer subjects become two lessons
 - The practice knows the usual mistakes and names each one: no equals sign, no dollar signs, only the column fixed, the wrong cell fixed, the rate typed as a number. E$2 is accepted as well, with a sentence on why it is enough
@@ -107,9 +109,8 @@ One column. The video runs edge to edge under the bar and stays there while you 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and familiar. Resume, watch, or read the words below. The practice is a tab away and easy to pass by.
-- Reached 10 of 10 goals, 3 presses on average, ease 5.7 of 7
-- Easy: One press goes on from the same second, also after leaving and reloading; Transcript finds the shortcut without playing anything; On a phone the video stays on top while you read and makes room when you practise
-- Hard: At 1280 by 820 the tabs start at the lower edge, so the exercise is below the first screen; Reading the transcript at 1280 pushes the picture out of view; Marks on the time line have no name of their own, only the current chapter is written beside the time
-- Still open: At 1280 px the video leaves the screen while the transcript is read
+- Feel: Calm and known. Press once and it is explained to you. The exercise is a tab away and easy to pass by.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.7 of 7
+- Easy: One press goes on from the same second; The answer about the key was in the Questions tab, one press away; After a reload the practice tab was open again, with the half-typed formula in it; Scrolled down, the running picture stays in the corner
+- Hard: About half a minute of watching from the resume point before the cure is said. Reading the transcript is quicker; At 1280 by 800 the tabs are below the first screen; On a phone the tabs are behind the video once you are deep in the transcript, so you scroll up to change
 - Verdict: ship

@@ -4,12 +4,12 @@
 One large picture in the page with small ones below it; press a small one to swap.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A product, a home, a room or a car: 3 to 20 pictures of one thing, looked at beside its price and facts.
 - Avoid when: The pictures are of different things (use a grid with a lightbox), or there is no room for a large picture.
 - Gains: Everybody sees how many pictures there are and what is on them; One press goes straight to the floor plan, without passing ten others; The page, the price and the button stay in view
-- Costs: Takes a lot of height near the top of the page; The large picture is still smaller than the screen, so a full-screen view is needed too; More than about 14 pictures no longer fit in one row
+- Costs: Takes a lot of height near the top of the page; The large picture is still smaller than the screen, so a full-screen view is needed too; More than about 14 pictures no longer fit in one row; Made for looking only: there is no download, and the line under it is all the text it holds
 - Seen in: SAP Fiori, Most online shops
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/image-gallery-with-thumbnails.html (add `?state=magnified`, `?state=many`, `?state=one`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press a small picture: the large one changes at once
 2. Or press an arrow, swipe, or use the arrow keys: the ring and the text follow
 3. Press the large picture to magnify it in place 2.6 times, then move the pointer to look around. Press again, or leave the picture, to go back
-4. Press the count to see it full screen. After closing, the page shows the picture you stopped at
+4. Press the count to see it full screen. There a press, a double tap or the plus button shows it 3 times as large. After closing, the page shows the picture you stopped at
 
 ## Behaviour
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Normal: picture, row, text
-- Magnified: part of the picture, pointer becomes a minus
+- Magnified: part of the picture, the pointer is a magnifying glass with a minus
 - One picture: no row, no arrows, the button says Full screen
 - None: grey area that says when pictures come, with something useful to do instead
 - Many: the row scrolls
@@ -53,18 +53,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: large picture's buttons, then one stop in the row
 - Left and right anywhere in the gallery: picture before and next
 - Home and End: first and last
-- Escape: closes the full screen
+- Escape: ends magnifying first, then closes the full screen
+- In full screen, + and -: larger and back. While larger, the arrow keys move the picture
 
 ## On a phone
 
-The picture runs from edge to edge and is swiped. The arrows are left out, the small pictures stay as a row with one cut off at the edge, and a tap opens the picture full screen instead of magnifying in place. There, swipe sideways for the next and down to close.
+The picture runs from edge to edge and is swiped. The arrows are left out, the small pictures stay as a row with one cut off at the edge, and a tap opens the picture full screen instead of magnifying in place. There, double tap to enlarge and drag to look around; swipe sideways for the next and down to close.
 
 ## Accessibility
 
 - The gallery is a section named after the thing
 - Small pictures are buttons named "Photo 4, Kitchen"; the chosen one has aria-current
 - The new picture is announced with its number and name
-- Magnifying is an extra for the mouse. Full screen gives the same to everybody
+- Magnifying is an extra for the mouse. Full screen has a plus button and keys that do the same
 
 ## Wording
 
@@ -85,3 +86,12 @@ The picture runs from edge to edge and is swiped. The arrows are left out, the s
 - [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Carousel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md): A row of cards that slides sideways; the last one is cut off to show there is more.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+
+## Tested by agents, not by people
+
+- Feel: The quickest of all for pictures: everything there is lies in one row, and any of it is one press away.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.2 of 7
+- Easy: The last picture and any other in one press at 1280; The count, the ring and the words always agree with the large picture; With 40 pictures the row scrolls and shows a cut-off one
+- Hard: On a phone only about five small pictures are in view, so the row has to be swiped first; Nothing says that a press magnifies, apart from the pointer
+- Still open: No state for a single picture that does not load
+- Verdict: ship

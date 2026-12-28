@@ -3,13 +3,13 @@
 
 Let someone look closely at a picture, document or recording without downloading it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: lightbox, image viewer, image gallery, photo gallery, carousel, slider, slideshow, PDF viewer, document viewer, file preview, quick look, attachment preview, audio player, transcript, call recording player, redaction, redact PDF, black out text.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people press a photo in a grid to see it properly: **Image lightbox** (`picture-in-full`). The photo gets the whole screen, and they come back to the same place.
+- If people press a photo in a grid to see it properly: **Image lightbox** (`picture-in-full`). The photo gets the whole screen, zoom goes in where they press, and they come back to the same place.
 - If the page is about one thing with several photos, such as a product or a home: **Image gallery with thumbnails** (`image-gallery-with-thumbnails`). All pictures can be seen and chosen while price and facts stay in view.
 - If people read, search or quote a document of more than two pages: **PDF viewer with thumbnails** (`paper-with-pages`). Page numbers, contents and search results get them to the clause they need.
 - If attachments are a mix of spreadsheets, PDFs, photos and videos: **File preview with details panel** (`file-preview-with-details`). One frame shows every kind, with comments beside it and a clear answer when there is no preview.
@@ -24,46 +24,46 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Image lightbox | Pictures, full screen | One by one | Strong: zoom anywhere | No, covers it | Very good: swipe and pinch | Medium: gestures |
 | Image gallery with thumbnails | Pictures of one thing | Straight to any picture | Good: magnify, full screen | Yes | Very good | Low to medium |
 | PDF viewer with thumbnails | Documents with pages | Pages, contents, search | Good: zoom, text view | No, needs the window | Fair, needs text view | High, or a library |
-| File preview with details panel | Any kind of file | One by one, mixed kinds | Fair: depends on kind | No, covers it | Good, comments in a sheet | High: each kind separately |
-| Carousel | Cards or slides | A few at a time | None: press to open | Yes, little height | Very good | Low |
+| File preview with details panel | Any kind of file | One by one, mixed kinds | Fair: only photos zoom | No, covers it | Good, comments in a sheet | High: each kind separately |
+| Carousel | Cards or slides | A few at a time | None: press to open | Yes, little height | Good to flick, slow to end | Low |
 | Audio player with transcript | Recorded talk with words | By word, part or speaker | Good: hear one word | Yes, as a page | Good, player at the bottom | High: needs word times |
-| Document redaction | Documents to hand over | Mark by mark | Preview of the copy | No, needs the window | Only for short papers | High: must really delete |
+| Document redaction | Documents to hand over | Mark by mark | None: text at one size | No, needs the window | Only for short papers | High: must really delete |
 
 ## Options
 
 ### 1. Image lightbox (`picture-in-full`)
 
-Press a photo and it fills the dark screen; arrows step through the set, a press zooms in. Best for: Grids of photos: products, listings, job photos, attachments that are pictures. Avoid when: People need to work on the file: read pages, comment or see versions. Or there is only one picture and it is already shown large.
+Press a photo and it fills the dark screen; arrows step through the set, a press zooms in. Best for: Grids of photos: products, listings, job photos, attachments that are pictures. Avoid when: People need to work on the file: read pages, comment or see versions. Or there is only one picture and it is already shown large. In the test: Calm and exact: the photo fills the dark screen, zoom goes to the spot you press, and closing puts you back on the same tile.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/picture-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/picture-in-full-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/picture-in-full.html)
 
 ### 2. Image gallery with thumbnails (`image-gallery-with-thumbnails`)
 
-One large picture in the page with small ones below it; press a small one to swap. Best for: A product, a home, a room or a car: 3 to 20 pictures of one thing, looked at beside its price and facts. Avoid when: The pictures are of different things (use a grid with a lightbox), or there is no room for a large picture.
+One large picture in the page with small ones below it; press a small one to swap. Best for: A product, a home, a room or a car: 3 to 20 pictures of one thing, looked at beside its price and facts. Avoid when: The pictures are of different things (use a grid with a lightbox), or there is no room for a large picture. In the test: The quickest of all for pictures: everything there is lies in one row, and any of it is one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/image-gallery-with-thumbnails-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/image-gallery-with-thumbnails.html)
 
 ### 3. PDF viewer with thumbnails (`paper-with-pages`)
 
-Pages scroll one under another; small pages, contents and search results sit at the side. Best for: Contracts, reports, manuals and statements that are read inside the product, from 3 to several hundred pages. Avoid when: It is a page or two that people only glance at, or you own the text: then a normal web page reads better, above all on a phone.
+Pages scroll one under another; small pages, contents and search results sit at the side. Best for: Contracts, reports, manuals and statements that are read inside the product, from 3 to several hundred pages. Avoid when: It is a page or two that people only glance at, or you own the text: then a normal web page reads better, above all on a phone. In the test: Solid and familiar. Page number, contents and search each get you there, and on a phone the text view makes it readable.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/paper-with-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/paper-with-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/paper-with-pages.html)
 
 ### 4. File preview with details panel (`file-preview-with-details`)
 
-Opens any kind of file over the list, with the next file one arrow away and comments beside it. Best for: Products where people attach all sorts of files: projects, customer records, repairs, bookkeeping. Avoid when: All files are pictures (a lightbox is simpler) or one long document is the work (use the PDF viewer).
+Opens any kind of file over the list, with the next file one arrow away and comments beside it. Best for: Products where people attach all sorts of files: projects, customer records, repairs, bookkeeping. Avoid when: All files are pictures (a lightbox is simpler) or one long document is the work (use the PDF viewer). In the test: One steady frame for a mixed bag: sheet, quote, photo, film and call all open the same way, with the talk beside them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/file-preview-with-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/file-preview-with-details.html)
 
 ### 5. Carousel (`row-that-slides`)
 
-A row of cards that slides sideways; the last one is cut off to show there is more. Best for: A side offer in little height: similar products, recent files, a few customer quotes. Avoid when: Anything people must see, compare or search. Use a grid or a list: most never go past the first few.
+A row of cards that slides sideways; the last one is cut off to show there is more. Best for: A side offer in little height: similar products, recent files, a few customer quotes. Avoid when: Anything people must see, compare or search. Use a grid or a list: most never go past the first few. In the test: Light and easy to pass by. Pleasant to flick through, poor for getting to anything in particular.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/row-that-slides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/row-that-slides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/row-that-slides.html)
 
 ### 6. Audio player with transcript (`sound-with-its-words`)
 
-The words light up as they are spoken; press a word to hear it, search to jump there. Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said. Avoid when: Music, or recordings under a minute: a plain player is enough. With a picture, use a video player with transcript.
+The words light up as they are spoken; press a word to hear it, search to jump there. Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said. Avoid when: Music, or recordings under a minute: a plain player is enough. With a picture, use a video player with transcript. In the test: Reading a call instead of sitting through it: press a word and you hear it, and the promises are already listed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/sound-with-its-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/sound-with-its-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/sound-with-its-words.html)
 
 ### 7. Document redaction (`black-out-names`)
 
-Personal details are marked for you; untick, add, check the preview, save a copy without them. Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records. Avoid when: You only want to limit who can open the file. Use access rights: a copy without details cannot be put right later.
+Personal details are marked for you; untick, add, check the preview, save a copy without them. Best for: Handing documents to others: applications, health and staff records, bank papers, answers to requests for records. Avoid when: You only want to limit who can open the file. Use access rights: a copy without details cannot be put right later. In the test: Careful without being slow. It does the marking, and the last look catches what you would have sent by mistake.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/black-out-names.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/black-out-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/previews/black-out-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/file-viewers/black-out-names.html)
 
 ## Pitfalls
@@ -78,6 +78,36 @@ Personal details are marked for you; untick, add, check the preview, save a copy
 - A PDF squeezed to the width of a phone with no way to read it as text.
 - Pinch and double tap that do nothing, or a page that blocks them. Many people try them first.
 - A transcript that scrolls back to the voice while somebody reads ahead.
+
+## Test results
+
+agent-driven browser session, same goals on every option, plus one goal that belongs to the redaction option and was tried on it and its two nearest neighbours. Counted from the picture each demo opens with; the locked, failed and empty cases start from their own state. Typing a phrase, a swipe, a scroll and a double tap are one press each. The numbers are from the final version, after the fixes below., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for photos in a grid that people want to see properly: **Image lightbox**. One press on the sticker made it readable, and closing landed on the same tile every time. Any other photo costs three presses.
+- Best for several pictures of one thing, beside its price and facts: **Image gallery with thumbnails**. The last picture and the washing machines took one press each at 1280, against three in the lightbox.
+- Best for long documents that people search or quote: **PDF viewer with thumbnails**. The clause was two presses away by contents, and one word in Find showed it on a phone. No other option searches a document.
+- Best for attachments of mixed kinds: **File preview with details panel**. The only one that opened sheets, photos, film, sound and zip, and it had an answer for the drawing it could not show.
+- Best for finding what was said in a recorded call: **Audio player with transcript**. The promised quote was one press away at 1280 and two on a phone, without listening.
+- Best for handing a document to somebody who may not see all of it: **Document redaction**. The only one that reached that goal: six presses, and it caught a name and a picture that were still readable.
+- Best for a side offer in little height: **Carousel**. Eight homes in the height of one, and two presses to the end at 1280. It reached only two of the five shared goals, so use it for extras.
+
+Goals:
+1. Get closer to a small detail and make it out
+2. Jump to the very last one without passing all the others
+3. Get to the one thing you came for
+4. Keep one for yourself, then be back where you were
+5. Hard: it will not show, or has no words to work with. Get on anyway
+6. Hand it to somebody else without the private bits
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Image lightbox | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 6 | 0 |
+| Image gallery with thumbnails | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 2 | 4/5 | 4.8 | 0 |
+| PDF viewer with thumbnails | 5/6 | 1.7 | 5/6 | 6 | 5/6 | 1.7 | 5/6 | 5.5 | 2 |
+| File preview with details panel | 5/6 | 1.5 | 5/6 | 5.7 | 5/6 | 1.7 | 4/6 | 5.3 | 2 |
+| Carousel | 2/5 | 0.8 | 2/5 | 3.6 | 2/5 | 2.4 | 2/5 | 2.8 | 2 |
+| Audio player with transcript | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
+| Document redaction | 5/6 | 2.2 | 5/6 | 5.3 | 5/6 | 3 | 5/6 | 5 | 0 |
 
 ## Often used with it
 

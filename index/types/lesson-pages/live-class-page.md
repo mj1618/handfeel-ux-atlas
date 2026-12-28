@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course
 - Avoid when: Learners live in distant time zones, or the same talk is held every week
-- Gains: Real answers to real questions; A date makes people come and finish; One address before, during and after the class; Needs almost no preparation of the page
-- Costs: One time for all, and it cannot be wound back while it runs. Whoever missed the start waits for the recording; Depends on the connection and on the teacher; Questions pull the eyes away from the screen; Practice has to fit between two parts of the talk
+- Gains: Real answers to real questions; A date makes people come and finish; One address before, during and after the class; Whoever comes late reads what was said and is not lost
+- Costs: One time for all, and the picture cannot be wound back while it runs. Whoever missed the start has to read; Depends on the connection and on the teacher; Questions pull the eyes away from the screen; Practice has to fit between two parts of the talk
 - Seen in: BigBlueButton, Livestorm
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/live-class-page.html (add `?state=before`, `?state=poll`, `?state=connection-lost`, `?state=recording`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg)
@@ -19,23 +19,29 @@ Rebuild it with the product's own components.
 1. Same bar, with "Contents"
 2. Line above the stage: a red "Live" with 14:20 of 45:00, how many are here, and that it is recorded
 3. Stage, 16 to 9: the shared screen, the teacher in the lower right corner, captions at the lower left
-4. Under it: Raise hand, Mute, CC, and Leave class at the far right
-5. Title, what you can do afterwards, and the plan of the class with "Now" at the current part
+4. Under it: Raise hand, Sound, CC, and Leave class at the far right. Sound and CC are tinted while they are on
+5. Title, what you can do afterwards, and the plan of the class with "Now" at the current part, "Read it" at a part that is over and "Open it" at the practice
 6. Right column, 360 px: tabs Questions, People, Files and notes. A field "Ask Jana a question" stays at its foot
 7. Question from the teacher: a framed box under the tabs, whichever tab is open, with three answers and "11 of 18 answered"
+8. Below the stage: the practice sheet that checks itself, then "What was said so far", the words of the class under the headings of the lesson
 
 ## Flow
 
 1. Before: "Starts in 4 minutes" on the stage, with "Test my sound" and "Cannot come?". Questions can be asked ahead. The class opens by itself
 2. Live: watch, vote for a question that is also yours, or ask one
-3. The teacher takes the question with the most votes. It is tinted, "being answered now"
-4. The teacher sends a question. Press an answer: you see whether it was right, why, and how many chose the right one
-5. Leave, and come back in with one press
-6. After: the same page has the recording with chapters, the questions with their time, the practice and everything that was said
+3. Came late: press "Read it" in the plan and read what was said
+4. Press "Open it" and try the practice sheet, before the teacher gets there or with her. It is judged at once
+5. The question with the most votes is tinted, "Jana takes this next", then "being answered now". Her answer is said, and stands under the question afterwards
+6. The teacher sends a question. Press an answer: you see whether it was right, why, and how many chose the right one
+7. Leave, and come back in with one press
+8. After: the same page has the recording with chapters, the questions with their time, the practice and everything that was said
 
 ## Behaviour
 
-- Order of questions: the one being answered, then open ones by votes, then answered ones with the answer written out
+- Order of questions: the one being answered or next, then open ones by votes, then answered ones with the answer written out
+- The words are written down as they are said, newest sentence tinted, always added at the end so nothing above moves
+- The practice counts during the class as well: right means done, and "Next lesson" appears under it
+- A question that was not taken in class says so in the recording. It never gets an answer that is not its own
 - One vote each, taken back with a second press. You cannot vote for your own
 - Counting down in minutes, in the last minute in seconds. Time is shown as your time, with the date
 - A question from the teacher never covers the stage, never takes the focus and never changes the tab, so a half-written note stays
@@ -43,14 +49,14 @@ Rebuild it with the product's own components.
 - Raise hand says where you are in line, and becomes Lower hand
 - If the connection drops, the page tries again by itself, keeps your place and says how much you missed
 - The recording is there one hour after the class. Pauses are cut, and an email brings the link
-- Notes keep the time of the class, and lead there once the recording is up
+- Notes and questions keep the time of the class, and lead there once the recording is up
 - After the class the lesson works like the video lesson, and counts as done when the practice is right
 - After a try on a small screen the answer scrolls into view, so it is never hidden below the sheet
 
 ## States
 
 - Before: time left, who is here, plan, questions asked ahead
-- Live: red mark, stage, controls
+- Live: red mark, stage, controls, practice and words below
 - Question from the teacher: open, answered, result
 - Connection lost: message on the stage, "Try now", questions stay readable
 - Left: "You left the class", Come back in
@@ -66,11 +72,12 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The stage runs edge to edge with the captions below it. The four controls fit in one row. A question from the teacher comes under the stage and its controls, so nobody has to look for it and no button moves under the thumb. Title, plan and tabs follow. The field to ask stays at the bottom.
+The stage runs edge to edge with the captions below it. The four controls fit in one row. A question from the teacher comes under the stage and its controls, so nobody has to look for it and no button moves under the thumb. Title, plan and tabs follow, then the practice and the words. "Read it" and "Open it" in the plan lead there. The field to ask stays at the bottom.
 
 ## Accessibility
 
 - Captions during the class, by a person or a machine, are on from the start
+- The written words are plain text and are not read out by themselves
 - A new question from the teacher is read out. New questions from learners are not, only their number changes
 - Vote buttons say "9 want to know this too"
 - The teacher says aloud what is only seen on the screen
@@ -101,9 +108,9 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 
 ## Tested by agents, not by people
 
-- Feel: The best place to ask and the worst to look something up. Everything else has to wait for the recording.
-- Reached 2 of 10 goals, 1.1 presses on average, ease 3.2 of 7
-- Easy: A question is with the teacher in 2 presses, from any tab, and stands in the list at once; Leaving and coming back in is one press each; In the recording the practice was solved with 2 presses and the words are written out below
-- Hard: What was explained before you came cannot be seen again until the recording is there; During the class the page has a file to practise with, but nothing that says whether it is right; The lesson cannot be finished before the class ends
-- Still open: The goals to understand, practise, look up and finish were not reached during the class, only on the page with the recording
+- Feel: The best place to ask. Coming late is fine now, because the words are written down. The pace is still not yours.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.3 of 7
+- Easy: A question is in the list in 2 presses, from any tab; "Read it" in the plan leads a latecomer to everything that was said; The practice checks itself during the class and counts
+- Hard: The answer about the key came after about 30 seconds of waiting. Nobody can hurry it; On a phone the stage scrolls away while you read or practise, and only the sound is left; After a break the talk has gone on
+- Still open: Tried with a drawn stage and written captions, not with a real connection, sound or teacher; On a phone the stage does not stay in view while you read or practise
 - Verdict: ship-with-caveats

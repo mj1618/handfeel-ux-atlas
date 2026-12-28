@@ -9,29 +9,29 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If people have two or more accounts and come for different ones: **Accounts list page** (`accounts-list-page`). All balances stand on one calm page, and one press opens an account. Not sure? Start here.
+- If people have two or more accounts and come for different ones: **Accounts list page** (`accounts-list-page`). The total and all balances stand on one calm page, and one press opens an account. Not sure? Start here.
 - If people work in it on a wide screen and go from account to account: **Accounts beside transactions** (`accounts-beside-transactions`). Balances and payments are both in sight, so checking the next account costs one press and no way back.
 - If nearly everything happens in one account, mostly on a phone: **Single account feed** (`single-account-feed`). Balance and newest payments answer "did it arrive?" without a press.
 - If a business must know weeks ahead if wages and rent are covered: **Cash flow overview** (`business-cash-overview`). It shows the lowest day and lets people try a client who pays late. Needs invoices and bills.
 - If the question is "can I buy this?", from one payday to the next: **Safe to spend overview** (`safe-to-spend-overview`). The balance is too high as an answer. This takes off the bills that are sure to come and shows the sum.
-- If money sits in several banks, loans and things, and people look monthly: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
+- If people ask if they are better off than last year, debts taken off, about once a month: **Net worth overview** (`net-worth-overview`). Only here do debts, invoices and other banks add up to one figure over time.
 
 ## Compare
 
 | Option | First thing you see | Did a payment arrive? | Will it last? | With 12 accounts | What it needs | On a phone |
 |---|---|---|---|---|---|---|
-| Accounts list page | Every balance, in groups | One press | Next six payments, no result | Good: groups and a search | Balances only | Good: a plain list |
+| Accounts list page | The total, then every balance | Two presses to search | Bills to come, as one sum | Good: groups and a search | Balances and known bills | Good: a plain list |
 | Accounts beside transactions | Accounts and payments together | In sight, or one press | Bills to come, as one sum | Best: switch without going back | Balances and payments | Two screens, one more press |
 | Single account feed | One balance, newest payments | In sight at once | Bills to come, as one sum | Weak: a long menu | Balances and payments | Best: made for it |
-| Cash flow overview | The lowest day ahead | One press, after scrolling | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
+| Cash flow overview | The lowest day ahead | Two presses to search | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
 | Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
-| Net worth overview | One total and its history | One press, after scrolling | No: it looks back | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
+| Net worth overview | One total and its history | Two presses, after scrolling | No: only inside an account | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
 
 ## Options
 
 ### 1. Accounts list page (`accounts-list-page`)
 
-Every account with its balance, in groups. Press one to open its payments. Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury. Avoid when: There is one account: the page would be one line and a press in the way. In the test: Calm and clear, like a statement. You see what is there, and work out for yourself what it means.
+The total, then every account with its balance, in groups. Press one for its payments. Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury. Avoid when: There is one account: the page would be one line and a press in the way. In the test: Calm and clear, like a statement. The total comes first, then where it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/accounts-list-page.html)
 
 ### 2. Accounts beside transactions (`accounts-beside-transactions`)
@@ -46,12 +46,12 @@ One balance in large type, buttons to pay, and the newest payments right below. 
 
 ### 4. Cash flow overview (`business-cash-overview`)
 
-Shows the lowest day in the next six weeks, and what comes in and goes out each week. Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered. Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none. In the test: Answers a question nobody else on this list can: which day will be tight. For anything about today it is a detour.
+Shows the lowest day in the next six weeks, and what comes in and goes out each week. Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered. Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none. In the test: Tells you which day will be tight before you ask. For anything about today it is a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/business-cash-overview.html)
 
 ### 5. Safe to spend overview (`safe-to-spend-overview`)
 
-One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview. In the test: The only page that answers a purchase in plain words. You trust it as far as its end day.
+One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview. In the test: The only page that answers a purchase in plain words, and says what comes right after.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/safe-to-spend-overview.html)
 
 ### 6. Net worth overview (`net-worth-overview`)
@@ -62,7 +62,8 @@ Everything you have less everything you owe, month by month, with each part belo
 ## Pitfalls
 
 - One figure called "Balance". People spend what they see, so show what is available and say what is waiting.
-- Adding up what does not belong together: savings, credit limits and a locked deposit are not one sum of money to spend.
+- A total that says more than is there. Leave out credit limits and locked money, say so next to it, and say that other currencies use today’s rate.
+- No total at all. "How much is there altogether?" is the first question with several accounts, and nobody should add up in their head.
 - An old balance from another bank that looks like a live one. Put its day next to it, and next to every total that contains it.
 - Showing $0.00 or "No transactions" when the bank did not answer. Say that it could not be loaded, and when it last worked.
 - What is owed on a card shown like money you have. Give debts their own group and the words "You owe".
@@ -75,30 +76,30 @@ Everything you have less everything you owe, month by month, with each part belo
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Pressed by position after looking at a picture, on the final version. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was searched with the word "rent"; "landlord" finds nothing, because search knows names, notes and bank text. The word "spend" in the hard goal is also printed on the safe to spend page., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second round by another agent, on the final version. Goals that failed at first were done again after the fixes. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was looked for by the name of a client who has one paid and one unpaid invoice., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Several accounts, and people come for different ones: **Accounts list page**. Every usable amount was read without a press, and no figure was mistaken for another. One press opened the right account.
-- Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. Three of five goals took no press at 1280 and the search one, the same as the single feed. But here every other account stays in sight, one press away.
-- Best for One main account, mostly on a phone: **Single account feed**. The balance and the payment that came in needed no press at 390 px. The accounts list and the two panes needed one.
-- Best for Will wages and rent be covered weeks from now?: **Cash flow overview**. The headline alone answered the hard goal, with the day. The two pages with a sum of bills left the subtraction to the reader.
-- Best for Can we buy this now?: **Safe to spend overview**. The only one that takes an amount and says yes or no, in one press. Check that its end day includes the next wages.
-- Best for What is it all worth, debts included?: **Net worth overview**. The only option that reached this goal. It was the worst one for what can be used today.
+- Best for Several accounts, and people come for different ones: **Accounts list page**. The total and every balance were read without a press at both widths, and one press opened the right account.
+- Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. At 1280 the total took no press and the old payment one. The accounts list and the pages with a side panel needed two for the payment.
+- Best for One main account, mostly on a phone: **Single account feed**. At 390 px the only one where an old payment was found with one press. The others needed two. The total takes a press here.
+- Best for Will wages and rent be covered weeks from now?: **Cash flow overview**. The headline alone answered two goals at both widths, with the day. The accounts pages stop before the wages and gave a wrong answer to the purchase.
+- Best for Can we buy this now?: **Safe to spend overview**. The only one that takes an amount and answers in words, after one press. It also names the wages that go out right after.
+- Best for Are we better off than last year, debts included?: **Net worth overview**. The only one that reached the hard goal, without a press. It was the weakest for the coming bills.
 
 Goals:
-1. How much could we use right this minute?
-2. The dentist swears they settled up. Has it come through, and when?
-3. How much went to the landlord last time?
-4. Add everything up and take off the debts: where do we stand?
-5. Hard: if we spend 5,000 on new computers, can the wages still go out in two weeks?
+1. A partner rings: how much could we lay our hands on today, everything put together?
+2. A client swears they settled up before Christmas. Did it land, and when?
+3. What leaves in the next two weeks, and is there enough for it?
+4. Somebody wants a machine for 4,000 today. Would that leave us short by the middle of the month?
+5. Hard: with all we have borrowed taken off, are we better off than a year ago?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Accounts list page | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 0.6 | 3/5 | 4.4 | 0 |
-| Accounts beside transactions | 4/5 | 0.2 | 4/5 | 5.4 | 4/5 | 0.8 | 4/5 | 4.8 | 0 |
-| Single account feed | 4/5 | 0.4 | 4/5 | 5.2 | 4/5 | 0.4 | 4/5 | 5 | 0 |
-| Cash flow overview | 4/5 | 0.6 | 4/5 | 4.4 | 4/5 | 0.6 | 4/5 | 4 | 0 |
-| Safe to spend overview | 4/5 | 0.6 | 4/5 | 5 | 4/5 | 0.6 | 4/5 | 4.4 | 0 |
-| Net worth overview | 4/5 | 0.8 | 3/5 | 4 | 4/5 | 0.8 | 3/5 | 3.6 | 2 |
+| Accounts list page | 3/5 | 0.4 | 3/5 | 4.2 | 3/5 | 0.4 | 3/5 | 4 | 0 |
+| Accounts beside transactions | 3/5 | 0.4 | 3/5 | 4.6 | 3/5 | 1 | 3/5 | 4.2 | 0 |
+| Single account feed | 3/5 | 0.6 | 3/5 | 4.2 | 3/5 | 0.6 | 3/5 | 4.2 | 0 |
+| Cash flow overview | 4/5 | 0.4 | 4/5 | 4.8 | 4/5 | 0.4 | 4/5 | 4.6 | 0 |
+| Safe to spend overview | 4/5 | 0.8 | 4/5 | 5 | 4/5 | 0.8 | 4/5 | 4.2 | 0 |
+| Net worth overview | 4/5 | 1 | 4/5 | 4.2 | 4/5 | 1 | 4/5 | 3.8 | 0 |
 
 ## Often used with it
 

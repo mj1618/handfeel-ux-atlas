@@ -4,7 +4,7 @@
 Look around a filled example company first, then start your own account.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics
 - Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart
@@ -85,3 +85,12 @@ The strip takes two lines, with its buttons side by side, and scrolls away with 
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to try out, but the own account behind it is nearly empty when you get there.
+- Reached 10 of 10 goals, 4 presses on average, ease 5 of 7
+- Easy: Switching between the example and the own account loses nothing; Pressing things is safe, and it says so
+- Hard: The way to a usable own account is longest: services come without prices; A piano tuner sees a cleaning company
+- Still open: A message about the example can still be on screen in the own account for a moment
+- Verdict: ship-with-caveats

@@ -3,7 +3,7 @@
 
 Get today’s paid orders packed, sent and answered before the courier comes.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: order management page, merchant admin, fulfilment screen, fulfillment page, order desk, orders dashboard, back office orders, pack and ship screen, order list page, dispatch page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -17,39 +17,39 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | You see at once | To send one order | Six stuck orders | Answer a customer | On a phone | Work to build |
+| Option | You see at once | To send one order | Six stuck orders | When a customer calls | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Order table with detail panel | A list and one open order | 1 press per open order | Own tab, solved in the panel | In the panel | List, then the order full screen | High: list, panel, batch |
-| Order cards by ship-by date | 2 to 4 whole orders | 1 press on the card | Own tab, solved on the card | On the card | Nearly the same page | Medium |
-| Shop overview dashboard | What is stuck, then sales | 2 presses, in a drawer | One line, solved in a drawer | No, in the order page | Good, one column | Medium: figures to compare |
-| Full-screen packing mode | One box | Press each item, then print | Not here, goes to the office | No | Good, one box at a time | Medium: runs and set-asides |
-| Daily dispatch checklist | Five steps of the day | 1 press, email at pick-up | First step of the day | Only to say it is late | Good, one step open | Medium: steps feed each other |
+| Order table with detail panel | A list and one open order | 1 press per open order | Own tab, solved in the panel | Search, order with reply box | List, then the order full screen | High: list, panel, batch |
+| Order cards by ship-by date | 2 to 4 whole orders | 1 press on the card | Own tab, solved on the card | Search, card has everything | Nearly the same page | Medium |
+| Shop overview dashboard | What is stuck, then sales | 2 presses, in a drawer | One line, solved in a drawer | Search, look only | Good, one column | Medium: figures to compare |
+| Full-screen packing mode | One box | Press each item, then print | Not here, goes to the office | Not possible | Good, one box at a time | Medium: runs and set-asides |
+| Daily dispatch checklist | Five steps of the day | 1 press, email at pick-up | First step of the day | Search among today’s boxes | Good, one step open | Medium: steps feed each other |
 
 ## Options
 
 ### 1. Order table with detail panel (`order-table-with-detail-panel`)
 
-A table of orders by step, with the chosen order open beside it. Best for: One or two people at a desk who pack, answer questions and solve problems in turn, 20 to 200 orders a day. Avoid when: Somebody only packs, standing up, or there are five orders a day.
+A table of orders by step, with the chosen order open beside it. Best for: One or two people at a desk who pack, answer questions and solve problems in turn, 20 to 200 orders a day. Avoid when: Somebody only packs, standing up, or there are five orders a day. In the test: Calm and complete. The next step is always at the bottom of the panel, and the list stays where it was.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-table-with-detail-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/order-table-with-detail-panel.html)
 
 ### 2. Order cards by ship-by date (`order-cards-by-ship-by-date`)
 
-Each order is a card with pictures, address and label button, sorted by its ship-by date. Best for: Small shops, makers and people who sell from home, up to about 20 orders a day. Avoid when: There are more than about 40 orders a day: the page gets endless and labels are bought one by one.
+Each order is a card with pictures, address and label button, sorted by its ship-by date. Best for: Small shops, makers and people who sell from home, up to about 20 orders a day. Avoid when: There are more than about 40 orders a day: the page gets endless and labels are bought one by one. In the test: Friendly and direct. You see the parcel before you pack it, and everything happens on its card.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/order-cards-by-ship-by-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/order-cards-by-ship-by-date.html)
 
 ### 3. Shop overview dashboard (`shop-overview-dashboard`)
 
-First what is stuck, then sales and stock; each line opens the orders behind it. Best for: Owners and managers of small shops who look in a few times a day. Avoid when: People who pack all day: for them it is one page too many.
+First what is stuck, then sales and stock; each line opens the orders behind it. Best for: Owners and managers of small shops who look in a few times a day. Avoid when: People who pack all day: for them it is one page too many. In the test: The title already answers the question. A few problems are gone in a minute, without leaving the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/shop-overview-dashboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/shop-overview-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/shop-overview-dashboard.html)
 
 ### 4. Full-screen packing mode (`full-screen-packing-mode`)
 
-One box fills the screen; press each item as it goes in, print, next box. Best for: A tablet or an old laptop on the packing table, runs of 10 boxes or more. Avoid when: Orders have to be found, changed or answered, or there are only a few a day.
+One box fills the screen; press each item as it goes in, print, next box. Best for: A tablet or an old laptop on the packing table, runs of 10 boxes or more. Avoid when: Orders have to be found, changed or answered, or there are only a few a day. In the test: Quiet and very clear. You never choose, and you cannot print a label for a half-full box by mistake.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/full-screen-packing-mode-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/full-screen-packing-mode.html)
 
 ### 5. Daily dispatch checklist (`daily-dispatch-checklist`)
 
-New idea, not seen in a product yet. The day in five steps, from stuck orders to counting parcels with the courier. Best for: Shops with one pick-up a day, 10 to 60 parcels, and helpers who change. Avoid when: Couriers come all day, or packing and problems are done by different people at the same time.
+New idea, not seen in a product yet. The day in five steps, from stuck orders to counting parcels with the courier. Best for: Shops with one pick-up a day, 10 to 60 parcels, and helpers who change. Avoid when: Couriers come all day, or packing and problems are done by different people at the same time. In the test: Like a good colleague who knows the order of the day. The count at the door is the best part.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/previews/daily-dispatch-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/shop-orders-screen/daily-dispatch-checklist.html)
 
 ## Pitfalls
@@ -64,6 +64,33 @@ New idea, not seen in a product yet. The day in five steps, from stuck orders to
 - “No orders” when the list has failed to load.
 - A dashboard of sales charts with the late orders at the bottom.
 - A packing screen that shows prices, email addresses and history. The packer needs items, box and note.
+- Eight of twelve go out and the order says “Sent”, with no word about the four still owed.
+- A half-written reply that is gone after a tick or a new box size.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One page for the whole job at a desk: **Order table with detail panel**. All five goals worked, most in the fewest screens. Problems, messages and labels are in one panel, and the list stays. Build this first.
+- Best for A small shop, or packing with a phone beside the parcels: **Order cards by ship-by date**. All five goals worked with nothing to open, and the page is nearly the same on a phone. Too long above about 40 orders a day.
+- Best for An owner who looks in between other work: **Shop overview dashboard**. The title says what is stuck, and late orders and problems are solved in two to four presses. It needs an orders page for the rest.
+- Best for Many boxes in a row without a forgotten piece: **Full-screen packing mode**. The only one that locks the label until every piece is in. It cannot find or fix an order, so it comes second, after a list.
+- Best for One pick-up a day and parcels that get left behind: **Daily dispatch checklist**. The new idea held up: the count found the box that stayed, and only parcels that left were announced. Missing address and short stock were also fastest here.
+
+Goals:
+1. Get the most overdue purchase on its way
+2. One buyer left out the house number; it is 14. Put it right so the goods can go
+3. Grace Okonkwo calls: tell her what she bought and when it goes
+4. Do two more for this afternoon and be sure no piece is left out
+5. Hard: the preschool wants a dozen and you have eight. Let them have those now and keep the rest in mind
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Order table with detail panel | 5/5 | 3 | 5/5 | 6.4 | 5/5 | 3.4 | 5/5 | 6.2 | 0 |
+| Order cards by ship-by date | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 6.2 | 0 |
+| Shop overview dashboard | 5/5 | 2.6 | 5/5 | 6.2 | 5/5 | 2.6 | 5/5 | 6.2 | 0 |
+| Full-screen packing mode | 2/5 | 2.4 | 2/5 | 3.2 | 2/5 | 2.4 | 2/5 | 3.2 | 0 |
+| Daily dispatch checklist | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

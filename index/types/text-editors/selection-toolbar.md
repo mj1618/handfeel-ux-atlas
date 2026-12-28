@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Posts, news, announcements and simple pages where the page should look as it will be published.
-- Avoid when: People format a lot, or rarely write here: they look for buttons and find none.
+- Avoid when: People format a lot, or rarely write here: they look for buttons and find none. Take toolbars/appears-at-the-selection when you only add the small bar to a page that people read, mark or comment on; this one when you need the whole writing page.
 - Gains: The page looks like the result; Tools come to the words, so the mouse travels little; Nothing distracts from writing
 - Costs: The page gives no sign that formatting exists; The toolbar covers the line above the words; Phones show their own menu in the same place
 - Seen in: YouTrack, Tiptap, CKEditor balloon editor
@@ -82,9 +82,10 @@ The place above the words belongs to the phone's own menu. So the tools sit in a
 - [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md): All buttons fade away while you type, and only the current paragraph stays dark.
 - [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
+- [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
 - Alternative to [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
-- Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+- Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md) in Colour pickers: A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
 ## Tested by agents, not by people
 

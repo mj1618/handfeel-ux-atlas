@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Savers, families and owners with money, loans and things in several places, who look once a month
 - Avoid when: People come to pay or to check a payment: nothing here is about today.
 - Gains: The only layout where debts, invoices and other banks count; Shows which part made a month better or worse; Everything folds, so twenty accounts stay readable
-- Costs: Rests on links to other banks, which break; Things like equipment are only an estimate; Payments are one press away, below the chart and the list of changes; The figure is large, and none of it says what can be spent; Accounts show what is in them, not what can be spent
+- Costs: Rests on links to other banks, which break; Things like equipment are only an estimate; Payments are two presses away, below the chart and the list of changes; The large figure is not money to spend: what is available is a small line at Money in the bank; Nothing on the page is about the coming weeks. The next bills are inside the account
 - Seen in: Monarch, MX
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/net-worth-overview.html (add `?state=bank-not-answering`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Chart by month: what you have above the line, what you owe below it, net worth as a line. 6 months or 1 year
 4. Beside it: what changed, largest first, with a total that equals the change of the figure
 5. Two columns: What you have and What you owe, each with its sum
-6. In them the parts: name, sum, a thin bar for the share. Each opens to accounts, invoices or things
+6. In them the parts: name, sum, a thin bar for the share. Money in the bank also says how much of it is available now. Each opens to accounts, invoices or things
 
 ## Flow
 
@@ -78,15 +78,15 @@ Figure, chart with every second month named, what changed, then the two lists be
 
 ## Also consider
 
-- [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): Every account with its balance, in groups. Press one to open its payments.
+- [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): The total, then every account with its balance, in groups. Press one for its payments.
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 
 ## Tested by agents, not by people
 
 - Feel: Good to look at once a month. For daily money it shows the wrong figure first.
-- Reached 8 of 10 goals, 0.8 presses on average, ease 3.8 of 7
-- Easy: The one page with everything added up, debts off; A press on a month says what moved in it; Folded parts keep many accounts short
-- Hard: The amount of an account is not what can be spent; Nothing about the coming weeks; Payments are below the chart and the changes
-- Still open: The accounts say what is in them. Nothing says that part of it is waiting to be taken
+- Reached 8 of 10 goals, 1 presses on average, ease 4 of 7
+- Easy: Up $41,526.40 since last December, debts off, read without a press; A press on a month says what moved in it; Folded parts keep many accounts short
+- Hard: Nothing on the page is about the coming weeks; What can be used today is a small line below the chart; Payments are below the chart and the changes
+- Still open: Good only for a monthly look: the coming bills are two presses away
 - Verdict: ship-with-caveats

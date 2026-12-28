@@ -98,8 +98,8 @@ One column of 17 px letters. The list of parts moves to the top of the "Contents
 
 ## Tested by agents, not by people
 
-- Feel: The quickest to use as a reader: no press to understand it, one to reach any part, and it opens where you stopped.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.1 of 7
-- Easy: The reason and the cure are found by scrolling alone; The list of parts leads to the shortcut or the exercise in one press, in two on a phone; Coming back takes the fewest presses of all: 4 for the whole hard goal
-- Hard: Long on a phone: more than three screens of text before the shortcut without the list; The box to ask is below notes and older questions in the drawer; Nothing slows down somebody who only scrolls
+- Feel: The quickest for a reader: nothing to press to understand it, and it opens where you stopped.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.1 of 7
+- Easy: Reason and cure are found by scrolling alone; Fewest presses for the whole lesson with a break: 4; The questions of others, with answers, are one press away from anywhere
+- Hard: Long on a phone. The practice comes after five parts; The field to ask is below notes and older questions; Nothing slows down somebody who only scrolls
 - Verdict: ship

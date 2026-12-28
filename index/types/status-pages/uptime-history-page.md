@@ -17,13 +17,13 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title and the period; 30 or 90 days and CSV at the right
-2. If something is wrong now: one red box with the expected end, "Read all 3 updates" and "Follow this problem"
+2. If something is wrong now: one red box with the expected end, what customers can do meanwhile, "Read all 3 updates" and "Follow this problem"
 3. One row for each service: name (210 px), a strip of bars, the percentage with the lost time below it
 4. Under the strips: first day, "Press a day to see what happened", Today
 5. Key: No problems, Slow, Partly down, Down, Planned work, Not measured yet
 6. How we count, in two sentences
 7. "Days with problems": every bad day as a line with date, title, service and length
-8. One line for the next planned work, which opens to everything planned
+8. One line for the next planned work, which opens to everything planned. Each planned date has Add to calendar
 
 ## Flow
 
@@ -46,6 +46,7 @@ Rebuild it with the product's own components.
 - Changing the period keeps the open day if it is still in view
 - The current problem counts up to this minute and is listed as "so far"
 - Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
+- Opening a day does not fold up lines somebody has opened further down
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components.
 - Left and Right: a day back or on, and open it
 - Page Up and Page Down: the problem day before or after
 - Home and End: first day, today
-- Enter: opens the current day. Escape closes the panel
+- Enter: opens the current day. Escape closes the panel from anywhere on the page and returns to the strip
 
 ## On a phone
 
@@ -97,8 +98,8 @@ Starts with 30 days. Name and percentage stand above a strip of 44 px. A finger 
 
 ## Tested by agents, not by people
 
-- Feel: You see the October day at once and one press explains it. For today it is only a red box above a chart.
-- Reached 10 of 10 goals, 1.1 presses on average, ease 5 of 7
-- Easy: The bad day of this service is visible before any press; Arrows in the panel, or Page Up and Page Down, jump from problem to problem; The keyboard reaches every day
-- Hard: On a phone it opens with 30 days, so a problem from October is not there until 90 days is pressed; What to tell customers is only in the updates; Planned work is one line at the very end
+- Feel: On a computer the record needs no press: two red bars and the total lost time. Today is a box on top.
+- Reached 10 of 10 goals, 0.9 presses on average, ease 5.1 of 7
+- Easy: The lost time since the end of September stands beside the service, already added up; One press on a bar says when, why and what was changed since
+- Hard: On a phone it opens with 30 days and shows 54 minutes, so the October day is missing until 90 days is pressed; Planned work is one folded line at the very end
 - Verdict: ship

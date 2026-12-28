@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. What was hit, if there is something to do: "7 customers have not paid yet" with a button for all and one on each line
 4. "Where you sell": each shop with its own state
 5. "Services you use", and "Show 2 you do not use"
-6. Right, 300 px: latest update with "Read all 3 updates", planned work that affects you, past problems that affected you (each line opens to the details), and who gets told
+6. Right, 300 px: latest update with "Read all 3 updates", planned work that affects you, past problems that affected you (each line opens to the details), and who gets told. Each planned date has Add to calendar
 
 ## Flow
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - If signing in or the usage data fails, the page becomes the public status and says so. It never guesses "not affected"
 - Get updates has the address of the account filled in and needs no confirming link: the toast says "Saved. We write to" and the address. It offers this problem, every service, or some
 - "Who we tell" says that the address hears when something breaks and when it works again, so most people need not press anything
+- Sending a link changes only the list of orders; updates or plans somebody has opened stay open
 
 ## States
 
@@ -88,9 +89,9 @@ One column: answer, unpaid orders with a full-width button on each, shops, servi
 
 ## Tested by agents, not by people
 
-- Feel: Talks about your shop, not about a service. The unpaid orders make it a place to act.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.5 of 7
-- Easy: Your own numbers in the first sentence; The address is filled in, so following needs no typing; Only plans and past problems that touch your account
-- Hard: On a phone the latest news comes after orders, shops and services; The bell has no word beside it
+- Feel: Speaks about your own shop: how many payments failed, and which buyers to write to.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.4 of 7
+- Easy: Your own numbers are in the first sentence; One press sends every unpaid order a payment link, with Undo; The address is filled in, so following needs no typing
+- Hard: On a phone the news, plans and past come after orders, shops and services; The bell has no word beside it; That you are told anyway stands at the very end
 - Still open: Needs a public page behind it for the hours in which signing in fails. The signed-out state shows how
 - Verdict: ship-with-caveats
