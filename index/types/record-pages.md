@@ -80,6 +80,6 @@ A bar with Previous, Next and "7 of 23" walks through the list you came from. Be
 
 ## Often used with it
 
-[Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
+[Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=record-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.json

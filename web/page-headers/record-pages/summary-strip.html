@@ -73,6 +73,10 @@
   @media (max-width: 860px) { .low { grid-template-columns: minmax(0, 1fr); } .more { display: none; } .head__do { width: 100%; } .head__do > .ui-btn:not(.more) { flex: 1; } }
   @media (max-width: 600px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell { padding: 10px 10px 12px 12px; border-left: 1px solid var(--line) !important; } .cell:nth-child(odd) { border-left: 0 !important; } .cell:nth-child(n + 3) { border-top: 1px solid var(--line); } .cell__v { font-size: var(--fs-16); line-height: 22px; } }
   .head__do { display: flex; gap: var(--sp-2); }
+  .jot { display: flex; align-items: flex-start; gap: var(--sp-2); max-width: 640px; } .jot .ui-textarea { flex: 1; min-height: 36px; padding-block: 7px; field-sizing: content; resize: none; } .jot + div:not(:empty) { margin-top: var(--sp-5); }
+  @media (max-width: 860px) { .jot .ui-textarea { min-height: 44px; padding-block: 10px; } }
+  #jot:not(:empty) { margin-bottom: var(--sp-5); }
+  .head__meta > span:has(> .ui-link) { display: flex; gap: 4px; min-width: 0; } .head__meta .ui-link { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -87,7 +91,7 @@
   <header class="head" id="head"></header>
   <div id="gone" hidden></div>
   <section class="strip" id="strip" aria-label="Six facts about this job"></section>
-  <div class="low"><section aria-labelledby="last-t"><div class="ui-heading"><h2 id="last-t">Latest activity</h2></div><div id="last"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="all" aria-expanded="false" style="margin:12px 0 0 26px"></button></section><section aria-labelledby="rest-t"><div class="ui-heading"><h2 id="rest-t">Other details</h2></div><dl class="ui-dl ui-dl--rows" id="rest"></dl></section></div>
+  <div class="low"><section aria-labelledby="last-t"><div class="ui-heading"><h2 id="last-t">Latest activity</h2></div><div id="jot"></div><div id="last"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="all" aria-expanded="false" style="margin:12px 0 0 26px"></button></section><section aria-labelledby="rest-t"><div class="ui-heading"><h2 id="rest-t">Other details</h2></div><dl class="ui-dl ui-dl--rows" id="rest"></dl></section></div>
   <div id="pops"></div>
 </main>
 <!-- handfeel:component:end -->
@@ -141,7 +145,7 @@
   /* change something, say so, and offer the way back */
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
-    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => $(focus)?.focus({ preventScroll: true }), 60);
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('h1'))?.focus({ preventScroll: true }), 60);
     noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
@@ -159,7 +163,7 @@
   const lines = () => `<table class="lines"><tbody>${job.lines.map(([n, q, a]) => `<tr><td>${n}${q > 1 ? `, ${q}` : ''}</td><td>${money(a)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(price())}</td></tr></tbody></table>`;
 
   document.body.insertAdjacentHTML('beforeend', `
-  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
+  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="answer" id="m-fix">${icon('edit')}<span>Correct their answer</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
   <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
     <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
       <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
@@ -167,9 +171,9 @@
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
       <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
-    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save their yes</button></div></form></dialog>
+    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save yes</button></div></form></dialog>
   <dialog class="ui-dialog ui-dialog--lg" id="d-shot" aria-labelledby="d-shot-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-shot-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="d-shot-p"></div></div></dialog>`);
-  const ANSWERS = { agreed: ['Save their yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save their no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
+  const ANSWERS = { agreed: ['Save yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
   $('#d-answer').addEventListener('change', (e) => { if (e.target.name === 'a') $('#a-save').textContent = ANSWERS[e.target.value][0]; });
   $('#d-answer form').addEventListener('submit', (e) => { const a = $('input[name=a]:checked').value, by = $('#a-who').value.trim() || who(job.contact); change((j) => { j.step = a === 'agreed' && j.card ? 'ordered' : a; tell('call', `${by} ${ANSWERS[a][1]}.`); }, ANSWERS[a][2]); });
   const ACTS = {
@@ -181,7 +185,7 @@
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) e.preventDefault();
+    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
     if (b && ACTS[b.dataset.do]) ACTS[b.dataset.do](b);
     if (s) { $('#d-shot-t').textContent = DRAW[s.dataset.shot][0]; $('#d-shot-p').innerHTML = drawing(s.dataset.shot); ui.open('d-shot', s); }
   });
@@ -194,6 +198,12 @@
   }
 
   /* ---- this option ---- */
+  /* a note for the team; what is typed survives a redraw */
+  let jotted = '';
+  const jot = () => job.archived ? '' : `<form class="jot"><textarea class="ui-textarea" rows="1" aria-label="Note for the team" placeholder="Add a note for the team">${h(jotted)}</textarea><button class="ui-btn">Add note</button></form>`;
+  document.addEventListener('input', (e) => { if (e.target.closest('.jot')) jotted = e.target.value; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.closest('.jot')) { e.preventDefault(); e.target.form.requestSubmit(); } });
+  document.addEventListener('submit', (e) => { if (!e.target.matches('.jot')) return; e.preventDefault(); e.stopPropagation(); const text = jotted.trim(); if (!text) return $('textarea', e.target).focus(); jotted = ''; change(() => tell('note', text), 'Note added', '.jot textarea'); });
   let all = false, late = ui.state === 'warning', told = false, money_ = 'ok', since = 'Since Mon 9 March';
   const SHELVES = ['Bay 1, bench', 'Bay 2, shelf A', 'Bay 3, shelf A', 'Bay 3, shelf B', 'Test room', 'Van'], TEAM = ['mirela', 'dev', 'ottilie'];
   const pick = (id, list, now) => `<span class="ui-select"><select id="${id}">${list.map(([v, n]) => `<option value="${v}"${v === now ? ' selected' : ''}>${n}</option>`).join('')}</select></span>`;
@@ -210,13 +220,14 @@
   });
   const ORDER = () => late ? ['warn', 'now', 'wanted', 'price', 'owed', 'shelf'] : ['now', 'wanted', 'price', 'owed', 'shelf', 'carer'];
   function render() {
+    $('#m-fix').hidden = !(!job.archived && job.step !== 'asked');
     const F = FACTS(), s = step();
     $('#head').innerHTML = `<ol class="ui-crumbs"><li><a href="#">Jobs</a></li><li aria-current="page">Repair ${job.no}</li></ol><div class="head__row"><div class="head__id"><h1 tabindex="-1">${h(job.item)}</h1><div class="head__meta">${job.archived ? mark() : ''}<span>For <a class="ui-link" href="#">${h(job.customer)}</a></span><span><a class="ui-link" href="tel:0491570006">${job.phone}</a></span></div></div><div class="head__do">${late && !told ? '<button class="ui-btn ui-btn--primary" data-tell>Tell Tomas</button>' : ''}${job.archived || !s.act ? '' : `${s.also ? `<button class="ui-btn" data-do="${s.also[1]}">${s.also[0]}</button>` : ''}<button class="ui-btn ui-btn--primary" id="main" data-do="${s.act[1]}">${s.act[0]}</button>`}<button class="ui-btn ui-btn--icon more" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this job">${icon('more')}</button></div></div>`;
     $('#gone').hidden = !job.archived; $('#gone').innerHTML = gone();
     $('#strip').innerHTML = ORDER().map((k) => { const [l, v, sub, pop, tone] = F[k]; return `<button class="cell${tone ? ` cell--${tone}` : ''}" id="c-${k}" ${pop ? `data-ui-popover="pop-${k}"` : `data-retry${money_ === 'wait' ? ' aria-busy="true"' : ''}`}><span class="cell__l">${tone === 'bad' ? icon('alert', 'sm').replace('class="', 'style="margin:0" class="') : ''}${l}${icon(pop ? 'chevron-down' : 'refresh', 'sm')}</span><span class="cell__v">${h(v)}</span><span class="cell__s">${sub}</span></button>`; }).join('');
     $('#pops').innerHTML = ORDER().filter((k) => F[k][3]).map((k) => `<div class="ui-popover${k === 'wanted' && !job.archived ? ' ui-popover--cal' : ''}" popover id="pop-${k}" aria-label="${F[k][0]}"><div class="ui-stack">${F[k][3]}</div></div>`).join('');
-    $('#last').innerHTML = job.story.slice(0, all ? 99 : 3).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join(''); $('#all').textContent = all ? 'Show the last three' : `All ${job.story.length}, back to 6 March`; $('#all').hidden = job.story.length <= 3; $('#all').setAttribute('aria-expanded', all);
-    $('#rest').innerHTML = [['Fault', h(job.fault)], ...(late ? [['Assigned to', who(job.carer)]] : []), ['Contact', `${who(job.contact)}<br><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`], ['Serial number', job.serial], ['Warranty', job.warranty], ['Condition', h(job.condition)], ['Came in', `${day(job.arrived)}, taken in by Dev`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('#jot').innerHTML = jot(); $('#last').innerHTML = job.story.slice(0, all ? 99 : 3).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join(''); $('#all').textContent = all ? 'Show the last 3' : `Show all ${job.story.length}`; $('#all').hidden = job.story.length <= 3; $('#all').setAttribute('aria-expanded', all);
+    $('#rest').innerHTML = [['Fault', h(job.fault)], ...(late ? [['Assigned to', who(job.carer)]] : []), ['Contact', `${who(job.contact)}<br><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a>`], ['Serial number', job.serial], ['Warranty', job.warranty], ['Condition', h(job.condition)], ['Repaired before', 'Screen, October 2024. Charger, June 2022.'], ['Came in', `${day(job.arrived)}, taken in by Dev`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   }
   const put = (k, v, name, say) => { ui.close(`pop-${k}`); change((j) => { tell('change', `changed ${name} from ${say(j[k]) || 'nothing'} to ${say(v)}`); j[k] = v; if (k === 'shelf') since = 'Moved just now'; }, `${name}: ${say(v)}`, `#c-${k}`); };
   $('#pops').addEventListener('change', (e) => { if (e.target.id === 's-shelf' && e.target.value) put('shelf', e.target.value, 'Location', (v) => v); if (e.target.id === 's-carer' && e.target.value) put('carer', e.target.value, 'Assigned to', (v) => v && who(v)); });

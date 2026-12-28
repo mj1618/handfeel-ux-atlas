@@ -83,3 +83,4 @@ The contents become one line that stays at the top: "4 of 8, Content, 2 to fix".
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.

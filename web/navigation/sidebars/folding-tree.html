@@ -24,6 +24,9 @@
   .side .ui-nav__item:focus-visible { outline-offset: -2px; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; font-weight: var(--fw-strong); }
   .brand > span:last-child { flex: 1; min-width: 0; }
+  a.brand { color: inherit; text-decoration: none; border-radius: var(--r-md); }
+  a.brand:hover { background: var(--wash-1); }
+  a.brand:focus-visible { outline-offset: -2px; }
   .drawer { background: var(--bg); }
   .drawer .side { position: static; width: 100%; height: 100%; border: 0; }
   .side__x { display: none; }
@@ -84,7 +87,7 @@
 <a class="ui-btn skip" href="#" data-skip>Skip to the page</a>
 <div class="app">
   <nav class="side" id="side" aria-label="Main">
-    <div class="side__top"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fernhill Home</span></div><button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div>
+    <div class="side__top"><a class="brand" href="#home" aria-label="Fernhill Home, go to Home"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fernhill Home</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div>
     <div class="side__scroll"><ul class="tree" id="tree"></ul></div>
     <div class="side__end"><ul class="ui-nav"><li><a class="ui-nav__item" href="#settings" data-place="settings"><i data-ui-icon="gear"></i><span>Settings</span></a></li></ul></div>
   </nav>
@@ -135,7 +138,7 @@ const PLACES = {
   visitors: { name: 'Visitors', icon: 'eye', lead: 'Who came to the shop this month, and from where.', cols: ['Source', '#Visits', '#Orders'], rows: [['Search', 'Unpaid', '6,120', '148'], ['Email', 'Your campaigns', '2,940', '131'], ['Direct', 'Typed the address', '2,210', '93']] },
   taxreport: { name: 'Tax', icon: 'percent', lead: 'Tax you collected, per quarter.', cols: ['Quarter', '#Sales', '#Tax'], rows: [['October to December', 'Until today', '$100,835.00', '$9,166.80'], ['July to September', 'Paid on 21 October', '$74,110.00', '$6,737.27']] },
   returnrate: { name: 'Returns', icon: 'undo', lead: 'How often products come back.', cols: ['Product', '#Sold', '#Returned'], rows: [['Linen duvet cover, queen', 'Most common reason: colour', '28', '4'], ['Enamel mug', 'Most common reason: broken', '96', '3']] },
-  settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now', 'Changed'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home', 'March 2026'], ['Currency', 'For all prices', 'US dollar', 'January 2024'], ['Shipping', 'Free above $75', '2 zones', 'October 2026']] },
+  settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now', 'Changed'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home', 'March 2026'], ['Currency', 'For all prices', 'US dollar', 'January 2024'], ['Shipping', 'Free above $75', '3 zones', 'October 2026']] },
   profile: { name: 'Your profile', icon: 'user', lead: 'What your team and customers see.', cols: ['Detail', 'Now'], rows: [['Name', 'On every message you send', 'Helen Marsh'], ['Email', 'For signing in', 'helen@fernhill.example'], ['Language', 'Of the menus', 'English']] },
 };
 const GROUPS = [
@@ -218,7 +221,7 @@ function mark() {
 }
 const seeCurrent = () => { const c = $('.side__scroll [aria-current]', side); if (c?.offsetParent) { const s = c.closest('.side__scroll'), a = c.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.top < b.top + 8 || a.bottom > b.bottom - 8) s.scrollTop += a.top - b.top - s.clientHeight / 2; } edges(); };
 addEventListener('hashchange', () => { const phone = drawer?.open; if (phone) drawer.close(); show(phone); if (document.activeElement === document.body) $('.page h1', main)?.focus({ focusVisible: false }); }); // the link that was pressed may be gone
-side.addEventListener('click', (e) => { const a = e.target.closest('a[data-place]'); if (a && a.dataset.place === at && drawer?.open) { drawer.close(); $('.page h1', main).focus({ focusVisible: false }); } });
+side.addEventListener('click', (e) => { const a = e.target.closest('a[data-place], a.brand'); if (a && a.hash === `#${at}` && drawer?.open) { drawer.close(); $('.page h1', main).focus({ focusVisible: false }); } });
 
 /* ---- the menu: a line shows when more is hidden above or below, and on a phone it lives in a drawer ---- */
 function edges() { const s = $('.side__scroll', side); if (!s) return; side.toggleAttribute('data-up', s.scrollTop > 4); side.toggleAttribute('data-down', s.scrollTop + s.clientHeight < s.scrollHeight - 4); }
@@ -277,7 +280,7 @@ function fold(id, to = !open.has(id)) {
   if (!quiet) remember.set('open', [...open]); draw();
 }
 side.addEventListener('click', (e) => {
-  const f = e.target.closest('[data-fold]'), a = e.target.closest('[data-again]'); if (f) fold(f.dataset.fold);
+  const f = e.target.closest('[data-fold]'), a = e.target.closest('[data-again]'); if (f && e.detail < 2) fold(f.dataset.fold); // a double-click opens once, it does not close again
   if (a) { fetchTypes(a.dataset.again); draw(); $(`[data-key="t-${a.dataset.again}"]`)?.focus(); }
 });
 side.addEventListener('keydown', (e) => {

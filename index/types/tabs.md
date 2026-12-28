@@ -3,7 +3,7 @@
 
 Switch between sections of the same page or record.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: tab bar, tabbed panel, underline tabs, vertical tabs, document tabs, closable tabs, overflow tabs, responsive tabs, tab strip, underline nav, tab accordion.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,46 +11,46 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If there are two to six parts with short names: **Horizontal tabs** (`in-one-row`). Everything can be seen and is one press away. Start here, and leave it only for a reason
 - If there are seven or more, or the row shares its width with a side panel: **Tabs with a More menu** (`rest-under-more`). It fits any width, and the part somebody uses comes to the row and stays
-- If it is mostly read, as often on a phone as on a desk, or shown in a narrow panel: **Tabs that become an accordion** (`becomes-a-list-on-phone`). When narrow, all names and their short answers can be seen, and several can be open
-- If names are long, fall into groups, or each part has to be completed: **Vertical tabs** (`down-the-side`). Only a list has room for full names, group headings and a tick at each
+- If it is mostly read, as often on a phone as on a desk, or shown in a narrow panel: **Tabs that become an accordion** (`becomes-a-list-on-phone`). When narrow, all names and a one-line answer under each can be seen, often without a press
+- If names are long, fall into groups, or each part has to be completed: **Vertical tabs** (`down-the-side`). Only a list has room for full names, group headings and a tick at each. On a phone it costs an extra press per change
 - If the tabs are records people opened themselves and go between all day: **Closable document tabs** (`open-documents`). Then they must be able to close, pin and get them back, which fixed tabs never need
 - If people have to compare the sections, or read them in order: **Single-page record with section navigation** (`record-pages/sections-on-one-page`). Tabs hide all but one. Headings on one page hide nothing
 
 ## Compare
 
-| Option | How many sections | Names in view | Presses to a section | On a phone | Marks on a name | Work to build |
+| Option | How many sections | Names in view | Presses to another section | On a phone | Marks on a name | Work to build |
 |---|---|---|---|---|---|---|
 | Horizontal tabs | 2 to 6, short names | All | 1 | Row slides sideways | Count, alert | Little |
 | Tabs with a More menu | Any number, short names | Those that fit | 1, or 2 under More | Three or four names, then More | Count, alert, also on More | Medium: measure and fold |
-| Tabs that become an accordion | 2 to 8 | All | 1 | Accordion | A line of text when narrow | Medium: two forms |
-| Vertical tabs | 6 to 20, long names, groups | All | 1 | List, then one screen each | Tick, alert and reason | Medium: second form for phones |
-| Closable document tabs | About 10 open at once | Open ones, shortened when many | 1 when open | One name, sheet for the rest | Not saved, pinned | Much: close, reopen, order, restore |
+| Tabs that become an accordion | 2 to 8 | All | 1, heading may answer already | Accordion | A line of text when narrow | Medium: two forms |
+| Vertical tabs | 6 to 20, long names, groups | All | 1, on a phone 2 | List, then one screen each | Tick, alert and reason | Medium: second form for phones |
+| Closable document tabs | About 10 open at once | Open ones, shortened when many | 1 when open, on a phone 2 | One name, sheet for the rest | Not saved, pinned | Much: close, reopen, order, restore |
 
 ## Options
 
 ### 1. Horizontal tabs (`in-one-row`)
 
-Section names in one row; press one to show its content below. Best for: Two to six parts of one record that people look at one at a time. Avoid when: People must compare the parts or read them in order: put them on one page under headings.
+Section names in one row; press one to show its content below. Best for: Two to six parts of one record that people look at one at a time. Avoid when: People must compare the parts or read them in order: put them on one page under headings. In the test: Nothing to learn. One press, the content changes, the row stays still. All five names also fit a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html)
 
 ### 2. Tabs with a More menu (`rest-under-more`)
 
-Tabs that do not fit go into a More menu at the end of the row. Best for: Seven or more parts, or a width that changes, such as a page with a side panel. Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones.
+Tabs that do not fit go into a More menu at the end of the row. Best for: Seven or more parts, or a width that changes, such as a page with a side panel. Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones. In the test: Like a plain row until you need the eighth part. Then one more press, and that part stays in the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/rest-under-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/rest-under-more.html)
 
 ### 3. Tabs that become an accordion (`becomes-a-list-on-phone`)
 
-Tabs on a wide screen, an accordion of the same sections on a narrow one. Best for: Records and product pages that are read on phones as often as on desks, or shown in a side panel. Avoid when: Tools where only one part is used at a time, or parts that are several screens long.
+Tabs on a wide screen, an accordion of the same sections on a narrow one. Best for: Records and product pages that are read on phones as often as on desks, or shown in a side panel. Avoid when: Tools where only one part is used at a time, or parts that are several screens long. In the test: On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html)
 
 ### 4. Vertical tabs (`down-the-side`)
 
-Section names in a list on the left, with groups and a tick when complete. Best for: Eight to twenty parts with long names, above all when each has to be completed. Avoid when: The content needs the full width, or there are fewer than six parts.
+Section names in a list on the left, with groups and a tick when complete. Best for: Eight to twenty parts with long names, above all when each has to be completed. Avoid when: The content needs the full width, or there are fewer than six parts. In the test: A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html)
 
 ### 5. Closable document tabs (`open-documents`)
 
-Each record you open gets a tab you can close, pin, move and reopen. Best for: People who work on several records at once and jump between them all day. Avoid when: The parts are fixed, or people do one thing and leave.
+Each record you open gets a tab you can close, pin, move and reopen. Best for: People who work on several records at once and jump between them all day. Avoid when: The parts are fixed, or people do one thing and leave. In the test: Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/open-documents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html)
 
 ## Pitfalls
@@ -58,12 +58,38 @@ Each record you open gets a tab you can close, pin, move and reopen. Best for: P
 - Tabs for things people need to compare or do in order
 - Two rows of tabs, where the chosen one no longer touches its panel
 - Losing typed text or the scroll position when somebody looks into another tab
+- A lost press: leaving a field redraws the tabs or shifts the page while the pointer is down, so the press on a tab does nothing. Redraw only what changed, and show the error after the press ends
 - A mistake in a hidden tab that nobody is told about: the button simply does nothing
 - The page jumps to the top, or the row moves, on every change
 - The chosen tab is not in the address, so a link or a reload lands on the first one
 - A disabled tab without a reason. Leave it out, or let it open and explain
 - Tabs that go to other pages but are built as tabs, or the other way round
 - Arrow keys that open slow panels one after the other
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most records and pages with two to six parts: **Horizontal tabs**. Every goal took the fewest or near the fewest presses, 1 to 3, at both widths, with nothing to learn
+- Best for Records that are read on phones: **Tabs that become an accordion**. The only one that answered a goal with no press: the late amount stands under the closed heading. Checking another part took 2 presses, against 3 to 5
+- Best for Seven or more parts, or a row next to a side panel: **Tabs with a More menu**. Eleven parts on one line at any width, for one extra press, and only for parts under More
+- Best for Long parts that each have to be completed, on a desk: **Vertical tabs**. The unfinished part was named, with its reason, in the list itself. Not when people switch a lot on a phone: 5 presses there and back
+- Best for Working on several records at once, all day: **Closable document tabs**. Half-finished work was marked by a dot and one press away. For finding a sum over records it was the slowest
+
+Goals:
+1. See what this customer bought last
+2. Find out how much of their money is late
+3. Half-write something, check another part, come back and find it intact
+4. Give a colleague a link to exactly this part
+5. Something was left unfinished in a part that is not showing: find it and finish it
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Horizontal tabs | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.8 | 0 |
+| Tabs with a More menu | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6.2 | 0 |
+| Tabs that become an accordion | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 6.8 | 0 |
+| Vertical tabs | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 5.4 | 0 |
+| Closable document tabs | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

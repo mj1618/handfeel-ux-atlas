@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Product page: draft and publish</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .head { display: flex; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--line); }
+  .head__t { flex: 1; min-width: 0; } .head h1 { margin: 0 0 2px; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .facts b { color: var(--text); font-weight: var(--fw-medium); }
+  .due .ui-alert__body { flex: 1 1 260px; } .due { border-inline: 0; border-top: 0; border-radius: 0; padding: 10px var(--sp-6); align-items: center; }
+  .work { display: grid; grid-template-columns: 420px minmax(0, 1fr); align-items: start; }
+  .edit { padding: var(--sp-6); display: grid; gap: var(--sp-6); border-right: 1px solid var(--line); min-height: 640px; } .edit h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; }
+  .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .look { position: sticky; top: 0; padding: var(--sp-5) var(--sp-6) var(--sp-8); background: var(--bg); min-height: calc(100dvh - 52px); }
+  .look__bar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); min-height: 32px; } .look__bar p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
+  .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); max-width: 760px; margin-inline: auto; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .page__pic { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .page__pic .ui-icon { width: 32px; height: 32px; }
+  .page p { margin: 0; } .page__cat { font-size: var(--fs-13); color: var(--text-muted); } .page h2 { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  .page__price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .page__price s { color: var(--text-muted); font-size: var(--fs-16); }
+  .page .page__about { margin-block: var(--sp-4) var(--sp-6); line-height: 22px; text-wrap: pretty; white-space: pre-wrap; }
+  .page__buy { display: inline-block; padding: 10px 18px; border-radius: var(--r-md); background: var(--text); color: var(--surface); font-weight: var(--fw-medium); } .page__left .chg { padding-block: 3px; } .page .page__left { margin-top: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .chg { padding: 1px 3px; margin: -1px 0; text-decoration: none; border: 0; border-radius: 4px; background: color-mix(in oklab, var(--warn) 15%, var(--surface)); color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .chg:hover { background: color-mix(in oklab, var(--warn) 25%, var(--surface)); }
+  #pub-h { outline: 0; } .diff { margin: 0; padding: 0; list-style: none; } .diff li { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--sp-3); padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .diff p { margin: 0; line-height: 22px; overflow-wrap: anywhere; } .diff s { color: var(--text-muted); text-decoration-thickness: 1px; } .diff b { font-weight: var(--fw-medium); } .diff .ui-icon { display: inline-block; vertical-align: -3px; color: var(--text-muted); margin-inline: 2px; }
+  .when { margin-top: var(--sp-3); padding-left: 28px; } .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
+  .phone, .foot { display: none; }
+  @media (min-width: 861px) and (max-width: 1080px) { .work { grid-template-columns: 340px minmax(0, 1fr); } .page { padding: 20px; gap: 20px; } .head, .edit, .look { padding-inline: var(--sp-5); } }
+  @media (max-width: 860px) {
+    .head { padding: var(--sp-4); } .head .ui-btn { display: none; } .due { padding-inline: var(--sp-4); flex-wrap: wrap; }
+    .phone { position: sticky; top: 0; z-index: 4; display: block; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); } .phone .ui-segment { display: flex; } .phone .ui-segment button { flex: 1; height: 40px; }
+    .work { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; } .edit { border: 0; padding: var(--sp-5) var(--sp-4); } .look { position: static; padding: var(--sp-4); min-height: calc(100dvh - 240px); } .look__bar .ui-segment { display: none; } .page { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 24px; gap: 16px; } .page__pic { aspect-ratio: 3 / 2; }
+    .work[data-tab="edit"] .look, .work:not([data-tab="edit"]) .edit { display: none; }
+    .foot { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .foot p { flex: 1; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+    html { scroll-padding: 72px 0 88px; }
+  }
+  @media (max-width: 640px) { .diff li { grid-template-columns: minmax(0, 1fr) auto; } .diff li > p { grid-column: 1; grid-row: 2; } .diff li > .ui-btn { grid-column: 2; grid-row: 1 / 3; align-self: center; } }
+  @media (max-width: 860px) { .ui-toasts { bottom: 84px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products" data-go><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" data-go>Orders</a><a class="ui-tab" href="#products" data-go aria-current="page">Products</a><a class="ui-tab" href="#customers" data-go>Customers</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go aria-label="Back to products"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate">Product page</span></header>
+<div class="head"><div class="head__t"><h1 id="h1"></h1><p class="facts" id="facts"></p></div><button class="ui-btn ui-btn--primary" type="button" data-pub></button></div>
+<div class="ui-alert ui-alert--info due" id="due" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title" id="due-t"></p><p>What you change before then goes with it.</p></div><button class="ui-btn ui-btn--sm" type="button" id="due-change">Change the time</button><button class="ui-btn ui-btn--sm" type="button" id="due-stop">Do not publish</button></div>
+<div class="phone"><span class="ui-segment" role="group" aria-label="View" id="tabs"><button type="button" aria-pressed="true" value="edit">Edit</button><button type="button" aria-pressed="false" value="draft">Draft</button><button type="button" aria-pressed="false" value="live">Live now</button></span></div>
+<main class="work" id="work" data-tab="edit">
+  <form class="edit" id="form" novalidate aria-label="Draft of the product page">
+    <section><h2>Product</h2><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="title"><span>Name</span><span class="ui-label__hint ui-num" id="title-was"></span></label><input class="ui-input" id="title" autocomplete="off" aria-describedby="title-was title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="sku"><span>SKU</span><span class="ui-label__hint ui-num" id="sku-was"></span></label><input class="ui-input" id="sku" autocomplete="off" aria-describedby="sku-was sku-e"><p class="ui-error" id="sku-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cat"><span>Category</span><span class="ui-label__hint ui-num" id="cat-was"></span></label><span class="ui-select"><select id="cat" aria-describedby="cat-was"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option><option>Home</option><option>Office</option></select></span></div></div></section><section><h2>Price and stock</h2><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="price"><span>Price</span><span class="ui-label__hint ui-num" id="price-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-was price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="compare"><span>List price</span><span class="ui-label__hint ui-num" id="compare-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="compare" inputmode="decimal" autocomplete="off" aria-describedby="compare-was compare-e"></div><p class="ui-error" id="compare-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cost"><span>Cost per item</span><span class="ui-label__hint ui-num" id="cost-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off" aria-describedby="cost-was cost-e"></div><p class="ui-error" id="cost-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="stock"><span>In stock</span><span class="ui-label__hint ui-num" id="stock-was"></span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="stock-was stock-e"><p class="ui-error" id="stock-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></section><section><h2 class="ui-sr">Online store</h2><div class="ui-stack ui-stack--lg"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="about"><span>Description</span><span class="ui-label__hint ui-num" id="about-was"></span></label><textarea class="ui-textarea" id="about" rows="5" aria-describedby="about-was"></textarea></div></div><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="online"><span class="ui-choice__text"><span>Sell in the online store</span><span class="ui-small ui-muted" id="online-was"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="left"><span class="ui-choice__text"><span>Show how many are left</span><span class="ui-small ui-muted" id="left-was"></span></span></label></div></div></section></form>
+  <section class="look" aria-label="How the page looks"><div class="look__bar"><span class="ui-segment" role="group" aria-label="Which version" id="which"><button type="button" aria-pressed="true" value="draft">Draft</button><button type="button" aria-pressed="false" value="live">Live now</button></span><p id="hint"></p></div><div id="view"></div></section>
+</main>
+<div class="foot"><p id="foot"></p><button class="ui-btn ui-btn--primary" type="button" data-pub></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="pub" aria-labelledby="pub-h"><button class="ui-sheet__grip" type="button" data-ui-close></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pub-h" tabindex="-1" autofocus></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div id="stop" hidden></div><ul class="diff" id="diff" aria-label="What changes"></ul><p class="note" id="note"></p>
+    <fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend class="ui-label" style="padding:0;margin-bottom:8px">When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now" checked><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="later"><span>Later, by itself</span></label></fieldset>
+    <div class="when ui-fields" id="when" hidden><div class="ui-field is-half is-keep"><label class="ui-label" for="wd">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="wd" autocomplete="off" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="wt">Time</label><div class="ui-combo" data-ui-time="30" data-min="6am" data-max="10pm"><div class="ui-control"><input class="ui-input" id="wt" autocomplete="off" data-value="9:00 am"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show times"><i data-ui-icon="chevron-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="drop">Throw the draft away</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+/* The clock starts at 10:42 am and runs on. */
+const born = performance.now();
+const clock = (ago = 0) => { const m = 642 + Math.floor((performance.now() - born) / 60000) - ago, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const n = (count, one, many = one + 's') => `${count} ${count === 1 ? one : many}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* What a product is made of: how to read, fill, compare and show each part. */
+const FIELDS = [['title', 'Name', 'line'], ['sku', 'SKU', 'line'], ['cat', 'Category', 'line'], ['price', 'Price', 'money'], ['compare', 'List price', 'money'], ['cost', 'Cost per item', 'money'], ['stock', 'In stock', 'count'], ['about', 'Description', 'text'], ['online', 'Sell in the online store', 'flag'], ['left', 'Show how many are left', 'flag']].map(([id, name, kind]) => ({ id, name, kind }));
+const lowName = (f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase());
+const field = (id) => FIELDS.find((f) => f.id === id);
+const PRODUCT = { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', compare: '24.00', cost: '7.20', stock: '240', about: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range. Made from stoneware, glazed inside and out, so it is easy to clean.', online: true, left: false };
+const tidy = (f, v) => { if (f.kind === 'flag') return !!v; v = String(v ?? '').trim(); if (f.kind === 'money' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (f.kind === 'count' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = (f) => tidy(f, f.kind === 'flag' ? by(f.id).checked : by(f.id).value);
+const fill = (f, v) => { if (f.kind === 'flag') by(f.id).checked = v; else by(f.id).value = v; };
+const readAll = () => Object.fromEntries(FIELDS.filter((f) => by(f.id)).map((f) => [f.id, read(f)]));
+const show = (f, v) => (f.kind === 'flag' ? (v ? 'On' : 'Off') : v === '' ? 'Empty' : f.kind === 'money' && !isNaN(v) ? '$' + v : v);
+/* What the page can check by itself, and what only the server knows. */
+function faults(v) {
+  const e = {};
+  if (v.title === '') e.title = 'Give the product a name';
+  if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
+  for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
+  if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  return e;
+}
+const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
+const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
+
+/* Which words differ: [kind, text] with kind '' same, '-' only in a, '+' only in b. */
+function words(a, b) {
+  const x = a.split(/(?<=\s)/), y = b.split(/(?<=\s)/), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)), out = [];
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i].trim() === y[j].trim() ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const add = (k, s) => { if (out.at(-1)?.[0] === k) out.at(-1)[1] += s; else out.push([k, s]); };
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i].trim() === y[j].trim()) { add('', y[j]); i++; j++; } else if (j >= y.length || (i < x.length && t[i + 1][j] >= t[i][j + 1])) add('-', x[i++]); else add('+', y[j++]); }
+  /* One or two equal words between two changes read better as part of the change. */
+  const runs = []; let gone = '', come = ''; const flush = () => { if (gone) runs.push(['-', gone]); if (come) runs.push(['+', come]); gone = come = ''; };
+  out.forEach(([k, s], at) => { if (k === '-') gone += s; else if (k === '+') come += s; else if ((gone || come) && at < out.length - 1 && s.trim().split(/\s+/).length < 3) { gone += s; come += s; } else { flush(); runs.push([k, s]); } }); flush();
+  return runs;
+}
+/* A long text as its changed words with a few around them; anything else as before and after. */
+function beforeAfter(f, a, b) {
+  if (f.kind !== 'text' || !a || !b) return `<s><span class="ui-sr">was </span>${esc(show(f, a))}</s> ${ui.icon('arrow-right', 'sm')} <b><span class="ui-sr">now </span>${esc(show(f, b))}</b>`;
+  const w = words(a, b);
+  return w.map(([k, s], i) => { if (k) return k === '-' ? `<s>${esc(s.trim())}</s> ` : `<b>${esc(s.trim())}</b> `; const p = s.trim().split(/\s+/); if (p.length <= 8) return esc(s); return (i ? esc(p.slice(0, 4).join(' ')) + ' ' : '') + '… ' + (i < w.length - 1 ? esc(p.slice(-4).join(' ')) + ' ' : ''); }).join('');
+}
+
+/* One message at a time: the Undo of an older one would undo the wrong thing. */
+let lastToast;
+const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', lastToast)?.click(); lastToast = ui.toast(...a); return lastToast; };
+
+  let live = { ...PRODUCT }, since = 'Monday 21 December', may = ui.state !== 'no-permission', asked = '', due = null, saved = '10:38 am', timer, which = 'draft', errors = {};
+  const diff = () => { const d = readAll(); return FIELDS.filter((f) => !live || d[f.id] !== live[f.id]); };
+  const put = (v) => { for (const f of FIELDS) fill(f, v[f.id]); };
+
+  /* The page as the public sees it. In both versions the parts that differ are marked, and lead to their field. */
+  function pageHtml(v, other) {
+    const m = (id, html) => (other && other[id] !== v[id] ? `<button class="chg" type="button" data-to="${id}" aria-label="${esc(field(id).name)}, changed. Go to the field">${html}</button>` : html);
+    const about = other && other.about !== v.about ? words(which === 'draft' ? other.about : v.about, which === 'draft' ? v.about : other.about).filter(([k]) => k !== (which === 'draft' ? '-' : '+')).map(([k, s]) => (k ? `<a class="chg" href="#about" data-to="about" aria-label="${esc(s.trim())}. Changed, go to the field">${esc(s.trimEnd())}</a>${s.slice(s.trimEnd().length)}` : esc(s))).join('') : esc(v.about);
+    const old = v.compare && +v.compare > +v.price;
+    return `<article class="page"><div class="page__pic"><i data-ui-icon="image"></i><span class="ui-sr">Product photo</span></div><div><p class="page__cat">${m('cat', esc(v.cat))}</p><h2>${m('title', esc(v.title) || 'No name yet')}</h2><p class="page__price"><b>${m('price', esc(show(field('price'), v.price)))}</b>${old ? ` <s>${m('compare', esc(show(field('compare'), v.compare)))}</s>` : ''}</p><p class="page__about">${about}</p>${v.online ? '<span class="page__buy">Add to cart</span>' : `<p>${m('online', 'Not sold online')}</p>`}${v.left ? `<p class="page__left">${m('left', `${esc(v.stock)} left`)}</p>` : ''}</div></article>`;
+  }
+  const dueText = (d) => `${ui.date.DAYS[ui.date.fromIso(d.day).getDay()]} ${ui.date.fromIso(d.day).getDate()} ${ui.date.MONTHS[ui.date.fromIso(d.day).getMonth()]}, ${d.time}`;
+  function paint() {
+    const list = diff(), d = readAll(), k = list.length;
+    by('h1').textContent = d.title || 'No name yet';
+    for (const f of FIELDS) { const on = live && list.includes(f); by(f.id + '-was').textContent = !on ? '' : f.kind === 'text' ? 'Not live yet' : `Live: ${f.kind === 'flag' ? show(f, live[f.id]).toLowerCase() : show(f, live[f.id])}`; fault(f.id, errors[f.id]); }
+    by('facts').innerHTML = (live ? `<span>Live since <b>${since}</b></span>` : '<span><b>Not published yet.</b> Only the team can see it</span>') + (live ? (k ? `<span><b>${n(k, 'change')}</b> not live yet</span>` : '<span>Nothing waiting</span>') : '') + `<span id="kept">${saved === '...' ? 'Saving the draft' : `Draft saved ${saved}`}</span>`;
+    by('foot').textContent = !live ? 'Not published yet' : k ? `${n(k, 'change')} not live yet` : 'Nothing waiting';
+    $$('[data-pub]').forEach((b) => { b.textContent = asked ? 'Asked ' + asked : !may ? 'Ask to publish' : live ? 'Publish' : 'Publish page'; b.hidden = (live && !k) || !!due; b.disabled = !!asked; b.classList.toggle('ui-btn--primary', !asked); });
+    if (due) by('foot').textContent = `Goes live ${dueText(due)}`; if (asked) by('foot').textContent = 'Emma Clarke can publish it';
+    by('due').hidden = !due; if (due) by('due-t').textContent = `${n(k, 'change')} ${k === 1 ? 'goes' : 'go'} live ${dueText(due)}`;
+    const liveNow = which === 'live';
+    by('hint').textContent = liveNow ? (live ? (k ? 'What people see today. Marked: what will change' : 'What people see today') : '') : !live ? 'Only you and the team see this' : k ? 'Marked: not live yet. Press one to edit it' : 'The same as the live page';
+    const html = liveNow && !live ? `<div class="ui-empty"><i data-ui-art="search"></i><h3>Nobody can see this page yet</h3><p>It will be at northfield.example/ceramic-mug.</p></div>` : liveNow ? pageHtml(live, d) : pageHtml(d, live);
+    if (by('view').dataset.html !== html) { by('view').dataset.html = html; by('view').innerHTML = html; }
+    $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.value === which)); const tab = by('work').dataset.tab; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.value === tab));
+    if (by('pub').open) sheet();
+  }
+  const setWhich = (v) => { which = v; if (by('work').dataset.tab !== 'edit') by('work').dataset.tab = v; paint(); };
+  by('which').addEventListener('ui:change', (e) => setWhich(e.detail.value));
+  by('tabs').addEventListener('ui:change', (e) => { by('work').dataset.tab = e.detail.value; if (e.detail.value !== 'edit') which = e.detail.value; paint(); scrollTo(0, 0); });
+  const jump = (id) => { by('work').dataset.tab = 'edit'; paint(); by(id).closest('.ui-field, .ui-choice').scrollIntoView({ block: 'center' }); by(id).focus({ preventScroll: true }); };
+  by('view').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { e.preventDefault(); jump(b.dataset.to); } });
+
+  /* The draft saves itself. Only publishing asks. */
+  function touched(e) { const id = e?.target.closest?.('.ui-field, .ui-choice')?.querySelector('input, textarea')?.id; delete errors[id]; saved = '...'; clearTimeout(timer); timer = setTimeout(() => { saved = clock(); paint(); }, 900); paint(); }
+  for (const k of ['input', 'ui:change']) by('form').addEventListener(k, touched);
+  by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); setTimeout(paint); }); by('form').addEventListener('submit', (e) => e.preventDefault());
+  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(diff().length ? 'You can leave: the draft is saved and the live page is as it was' : 'You can leave: nothing is waiting', { kind: 'info' }); }));
+
+  /* ---- publish: what changes, for whom, and when ---- */
+  const later = () => $('[name="w"]:checked').value === 'later';
+  const problems = () => { const d = readAll(), e = faults(d); if (!d.about) e.about = 'Write a short description'; if (!e.sku && taken(d.sku)) e.sku = `Already used by ${taken(d.sku)}`; return e; };
+  function sheet() {
+    const list = diff(), d = readAll(), k = list.length, bad = Object.entries(problems()); if (!k && live) return ui.close('pub');
+    by('pub-h').textContent = live ? `Put ${n(k, 'change')} live` : 'Put this page live';
+    by('stop').innerHTML = bad.length ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Fix ${n(bad.length, 'thing')} first</p>${bad.map(([id, t]) => `<p>${field(id).name}: ${t}. <button class="ui-btn ui-btn--link" type="button" data-fix="${id}">Go to it</button></p>`).join('')}</div></div>` : ''; by('stop').hidden = !bad.length;
+    by('diff').hidden = !live; if (live) by('diff').innerHTML = list.map((f) => `<li><span>${f.name}</span><p>${beforeAfter(f, live[f.id], d[f.id])}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-one="${f.id}" aria-label="Undo ${f.name}">Undo</button></li>`).join('');
+    const price = list.some((f) => f.id === 'price');
+    by('note').textContent = !live ? `Anybody with the address northfield.example/ceramic-mug will see it.` : price ? 'Orders already placed keep the old price.' : ''; by('note').hidden = !by('note').textContent;
+    by('when').hidden = !later(); const w = { day: $('[data-ui-date]', by('when')).uiValue, time: by('wt').value }; by('go').textContent = later() && w.day ? `Publish ${dueText(w)}` : live ? 'Publish now' : 'Publish page now'; by('drop').hidden = !live;
+  }
+  const open = (b, at) => { $(`[name="w"][value="${at ? 'later' : 'now'}"]`).checked = true; sheet(); ui.open('pub', b); };
+  $$('[data-pub]').forEach((b) => b.addEventListener('click', () => { if (may) return open(b); asked = clock(); paint(); toast('Emma Clarke has been asked to publish it', { action: 'Undo', onAction() { asked = ''; paint(); } }); }));
+  by('due-change').onclick = (e) => open(e.target, true); by('due-stop').onclick = () => { const was = due; due = null; paint(); $('[data-pub]:not([hidden])')?.focus(); toast('It stays a draft', { action: 'Undo', onAction() { due = was; paint(); } }); };
+  by('pub').addEventListener('change', sheet); by('when').addEventListener('ui:change', () => setTimeout(sheet));
+  by('pub').addEventListener('click', (e) => {
+    const one = e.target.closest('[data-one]')?.dataset.one, fix = e.target.closest('[data-fix]')?.dataset.fix;
+    if (one) { const i = $$('#diff [data-one]').findIndex((b) => b.dataset.one === one); fill(field(one), live[one]); touched(); ($$('#diff [data-one]')[i] ?? $$('#diff [data-one]').at(-1) ?? document.body).focus({ focusVisible: false }); if (!diff().length) toast('Nothing left to publish', { kind: 'info' }); }
+    if (fix) { errors = problems(); by('pub').addEventListener('close', () => setTimeout(() => jump(fix)), { once: true }); ui.close('pub'); }
+  });
+  by('go').onclick = async () => {
+    const b = by('go'); if (b.getAttribute('aria-busy')) return; if (Object.keys(problems()).length) { $('[data-fix]').focus(); return ui.say('Fix this first'); }
+    if (later()) { const day = $('[data-ui-date]', by('when')).uiValue; if (!day || !/\d (am|pm)$/.test(by('wt').value)) return by(day ? 'wt' : 'wd').focus(); due = { day, time: by('wt').value }; ui.close('pub'); paint(); ui.say(by('due-t').textContent); return; }
+    b.innerHTML = `<span>${b.textContent}</span>`; b.setAttribute('aria-busy', 'true'); await wait(800); b.removeAttribute('aria-busy');
+    const old = live, was = since, k = diff().length, hadDue = due; live = readAll(); since = `today, ${clock()}`; due = null; asked = ''; ui.close('pub'); paint();
+    toast(old ? `${n(k, 'change')} ${k === 1 ? 'is' : 'are'} live` : 'The page is live', { action: 'Undo', onAction() { live = old; since = was; due = hadDue; paint(); ui.say(old ? 'The page from before is live again. Your changes are in the draft' : 'The page is hidden again'); } });
+  };
+  by('drop').onclick = () => { const kept = readAll(), k = diff().length, hadDue = due; ui.close('pub'); put(live); due = null; errors = {}; touched(); toast(`${n(k, 'change')} thrown away`, { kind: 'info', action: 'Undo', onAction() { put(kept); due = hadDue; touched(); } }); };
+
+  /* ---- states ---- */
+  put(PRODUCT); const change = (o) => { for (const [k, v] of Object.entries(o)) fill(field(k), v); };
+  if (ui.state !== 'published' && ui.state !== 'first-draft') change({ price: '19.50', compare: '26.00', about: PRODUCT.about.replace('so it is easy to clean.', 'and safe in the dishwasher and the microwave.'), left: true });
+  if (ui.state === 'published') { since = 'today, 10:41 am'; saved = '10:41 am'; }
+  if (ui.state === 'first-draft') { live = null; }
+  if (ui.state === 'scheduled') due = { day: '2027-01-01', time: '9:00 am' };
+  if (ui.state === 'something-missing') change({ price: '' });
+  paint();
+  if (ui.state === 'review' || ui.state === 'something-missing') open($('.head [data-pub]'));
+});
+</script>
+</body>
+</html>

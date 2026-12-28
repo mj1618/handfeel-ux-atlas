@@ -27,7 +27,7 @@
   .wait { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 308px; } .wait p { margin: 0; color: var(--text-muted); }
   .s16 { width: 16px; height: 16px; } .s32 { width: 32px; height: 32px; border-width: 3px; } .ui-spinner { flex: none; }
   .line { display: flex; align-items: center; gap: 8px; min-height: 24px; } .line .ui-icon { color: var(--good); } .small .is-bad { color: var(--bad); }
-  .note { color: var(--text-muted); font-size: var(--fs-13); } .field .ui-help { min-height: 18px; margin: 0; } .field .slot { display: grid; place-items: center; width: 16px; flex: none; }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } #count { margin: 6px 0 0; } .field .ui-help { min-height: 18px; margin: 0; } .field .slot { display: grid; place-items: center; width: 16px; flex: none; }
   .sizes { display: flex; align-items: end; gap: 24px; } .sizes > span { display: grid; justify-items: center; align-content: end; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); }
   @media (max-width: 640px) {
     main { padding: 16px 12px 24px; }
@@ -56,7 +56,7 @@
   <div><p class="cap">In a button</p><div class="line"><button type="button" class="ui-btn ui-btn--primary" id="save"><span>Save changes</span></button><span class="note" id="saved"></span></div></div>
   <div><p class="cap">In a field</p><div class="ui-field field"><label class="ui-label" for="find">Customer</label><div class="ui-control"><input class="ui-input" id="find" type="text" autocomplete="off" value="harbour" aria-describedby="found"><span class="slot" id="slot"></span></div><p class="ui-help" id="found"></p></div></div>
   <div><p class="cap">Beside text</p><div class="line" id="pay"></div></div>
-  <div><p class="cap">At the end of a list</p><button type="button" class="ui-btn" id="more"><span>Show more</span></button><p class="note" id="count" style="margin:6px 0 0"></p></div>
+  <div><p class="cap">At the end of a list</p><button type="button" class="ui-btn" id="more"><span>Show more</span></button><p class="note" id="count" tabindex="-1"></p></div>
   <div><p class="cap">Sizes</p><div class="sizes"><span><i class="ui-spinner s16"></i>16 px</span><span><i class="ui-spinner"></i>20 px</span><span><i class="ui-spinner s32"></i>32 px</span></div></div>
 </div>
 </div>
@@ -126,7 +126,7 @@ let typing; $('#find').addEventListener('input', () => { clearTimeout(typing); t
 const pay = loader({ wait() { $('#pay').innerHTML = '<span class="ui-spinner s16" aria-hidden="true"></span><span>Checking payment</span>'; },
   done() { $('#pay').innerHTML = `${ui.icon('check')}<span>Payment received</span>`; }, failed() { $('#pay').innerHTML = '<span class="is-bad">Payment could not be checked</span>'; } });
 let n = 12; const count = () => { $('#count').textContent = `${n} of 48 customers`; $('#more').hidden = n >= 48; };
-const more = loader({ wait() { busy($('#more'), true); }, done() { busy($('#more'), false); n = Math.min(48, n + 12); count(); hf.announce(`${n} of 48 customers`); }, failed() { busy($('#more'), false); $('#count').textContent = 'No more loaded. Try again.'; } });
+const more = loader({ wait() { busy($('#more'), true); }, done() { busy($('#more'), false); n = Math.min(48, n + 12); const had = document.activeElement === $('#more'); count(); if (had && $('#more').hidden) $('#count').focus({ preventScroll: true }); hf.announce(`${n} of 48 customers`); }, failed() { busy($('#more'), false); $('#count').textContent = 'No more loaded. Try again.'; } });
 $('#more').addEventListener('click', (e) => { if (!e.currentTarget.dataset.on) ask(more, e.currentTarget); });
 /* A second press while the first is on its way does nothing. */
 function ask(what, b, o) { b.dataset.on = 1; what.ask(null, o); clearTimeout(b.free); b.free = setTimeout(() => delete b.dataset.on, Math.max(takes(), QUIET)); }

@@ -90,3 +90,4 @@ One column. Try again and Leave it for later take the full width, one under the 
 
 - [Error inside one section](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working.
 - [Maintenance page with live status](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md): It gives a time to come back, lets people read and write on their device meanwhile, and opens by itself when the work is over.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.

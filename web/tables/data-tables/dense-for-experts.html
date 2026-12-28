@@ -60,7 +60,7 @@ body { overflow: hidden; }
 .foot { display: flex; align-items: center; gap: 6px 20px; min-height: 28px; padding: 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .foot b { color: var(--text); font-weight: var(--fw-medium); } .foot #where { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; align-items: center; } .keys dt { display: flex; gap: 4px; justify-content: flex-end; } .keys dd { margin: 0; }
-#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; }
+#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; grid-template-columns: 132px minmax(0, 1fr); gap: 0 var(--sp-3); } #product .ui-dl--rows dt { grid-column: auto; font-size: inherit; }
 @media (max-width: 640px) {
   .desk-top { padding: 8px 0 0; } .desk-top .ui-toolbar, .foot { padding-inline: 16px; } .desk-top .ui-control { width: auto; flex: 1; }
   .frame { margin: 0; } .cells { --_r: 40px; } .cells thead th { height: 40px; } .foot { min-height: 52px; }
@@ -110,7 +110,7 @@ const PRODUCTS = (() => {
     ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
     ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
   ];
-  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
   return all.slice(0, 340).map((k, i) => {
@@ -200,7 +200,7 @@ function paint() {
   $('sums').innerHTML = text;
 }
 
-function sortBy(c) { sort = [c.k, sort[0] === c.k ? -sort[1] : c.num != null ? -1 : 1]; const l = rows[at[0]]; draw(); go([l ? rows.indexOf(l) : at[0], at[1]]); ui.say(`Sorted by ${c.name.toLowerCase()}, ${sort[1] > 0 ? 'lowest or A first' : 'highest or Z first'}`); }
+function sortBy(c) { sort = [c.k, sort[0] === c.k ? -sort[1] : c.num != null ? -1 : 1]; draw(); go([0, COLS.indexOf(c)]); ui.say(`Sorted by ${c.name.toLowerCase()}, ${c.raw ? (sort[1] > 0 ? 'oldest first' : 'newest first') : c.rank ? (sort[1] > 0 ? 'active first' : 'archived first') : c.num != null ? (sort[1] > 0 ? 'lowest first' : 'highest first') : sort[1] > 0 ? 'A to Z' : 'Z to A'}`); } // to the top: whoever sorts wants to see what comes first
 function width(i, w) { COLS[i].w = clamp(Math.round(w), 44, 460); $('grid').querySelectorAll('col')[i].style.width = `${COLS[i].w}px`; total(); paint(); }
 const pen = document.createElement('canvas').getContext('2d');
 const fit = (i) => { pen.font = getComputedStyle($('grid')).font; const c = COLS[i]; width(i, Math.max(...rows.map((l) => pen.measureText(show(c, l)).width), pen.measureText(`${c.name} ${c.unit ?? ''}`).width + 18) + (c.html ? 34 : 20)); };
@@ -268,6 +268,8 @@ $('product').addEventListener('close', () => cell(at)?.focus({ preventScroll: tr
 $('key-list').innerHTML = [[['↑', '↓', '←', '→'], 'Move, with Shift choose a block'], [['mod+→'], 'Go to the edge'], [['0–9'], 'Go to a product by its SKU'], [['mod+c'], 'Copy, ready for a spreadsheet'], [['S'], 'Sort by this column, again to turn it around'], [['[', ']', '='], 'Narrower, wider, as wide as its text'], [['shift+space', 'mod+space'], 'Whole row, whole column'], [['Enter'], 'Open the product'], [['/'], 'Search'], [['Esc'], 'Back to one cell, then clear the search']]
   .map(([k, t]) => `<dt>${k.map((x) => `<kbd class="ui-kbd">${/\+/.test(x) ? ui.keyText(x.replace('→', 'right').replace('space', 'Space')) : x}</kbd>`).join('')}</dt><dd>${t}</dd>`).join('');
 addEventListener('resize', paint);
+/* A header keeps room for its arrow, so sorting never cuts its name */
+pen.font = `500 13px ${getComputedStyle(document.body).fontFamily}`; COLS.forEach((c) => { c.w = Math.max(c.w, Math.ceil(pen.measureText(`${c.name} ${c.unit ?? ''}`.trim()).width) + 36); });
 draw();
 if (ui.state === 'focus-cell' || ui.state === 'default') at = from = [rows.findIndex((l) => l.name.length > 40), 1];
 if (ui.state === 'block') { from = [3, 10]; at = [16, 10]; }

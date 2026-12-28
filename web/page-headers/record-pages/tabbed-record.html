@@ -60,7 +60,7 @@
   .panel { padding-top: var(--sp-6); display: grid; gap: var(--sp-6); align-content: start; } .panel:focus-visible { outline-offset: 4px; }
   .over { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-12); }
   .part { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; }
-  .part > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 32px; padding-top: var(--sp-2); border-top: 1px solid var(--line-press); }
+  .part > header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 38px; padding-top: var(--sp-2); border-top: 1px solid var(--line-press); }
   .part h2, .part h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .part .ui-dl { gap: 8px var(--sp-4); grid-template-columns: 128px minmax(0, 1fr); } .part .ui-dl dd { text-align: left; display: flex; flex-wrap: wrap; gap: 0 6px; }
   .said { max-width: 60ch; } .said + p { color: var(--text-muted); font-size: var(--fs-13); }
@@ -81,6 +81,11 @@
   @container ui-table (max-width: 640px) { .small { display: inline; } .ui-table--reflow [data-m="end"] { width: auto; } .ui-table--reflow tbody tr { padding-inline: 0; } .ui-table--reflow :is([data-m="title"], [data-m="meta"], [data-m="status"]) { margin-left: -14px; } }
   .tabsbar .ui-tabs { scroll-padding: 24px; }
   .bar__do { display: flex; gap: var(--sp-2); }
+  .jot { display: flex; align-items: flex-start; gap: var(--sp-2); max-width: 640px; } .jot .ui-textarea { flex: 1; min-height: 36px; padding-block: 7px; field-sizing: content; resize: none; } .jot + div:not(:empty) { margin-top: var(--sp-5); }
+  @media (max-width: 860px) { .jot .ui-textarea { min-height: 44px; padding-block: 10px; } }
+  .pick { display: inline-flex; align-items: center; gap: 4px; margin: -4px -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .pick .ui-icon { color: var(--text-muted); }
+  @media (max-width: 860px) { .pick { min-height: 44px; margin-block: -12px; } }
+  .head__meta > span:has(> .ui-link) { display: flex; gap: 4px; min-width: 0; } .head__meta .ui-link { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -148,7 +153,7 @@
   /* change something, say so, and offer the way back */
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
-    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => $(focus)?.focus({ preventScroll: true }), 60);
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('h1'))?.focus({ preventScroll: true }), 60);
     noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
@@ -166,7 +171,7 @@
   const lines = () => `<table class="lines"><tbody>${job.lines.map(([n, q, a]) => `<tr><td>${n}${q > 1 ? `, ${q}` : ''}</td><td>${money(a)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(price())}</td></tr></tbody></table>`;
 
   document.body.insertAdjacentHTML('beforeend', `
-  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
+  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="answer" id="m-fix">${icon('edit')}<span>Correct their answer</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
   <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
     <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
       <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
@@ -174,9 +179,9 @@
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
       <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
-    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save their yes</button></div></form></dialog>
+    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save yes</button></div></form></dialog>
   <dialog class="ui-dialog ui-dialog--lg" id="d-shot" aria-labelledby="d-shot-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-shot-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="d-shot-p"></div></div></dialog>`);
-  const ANSWERS = { agreed: ['Save their yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save their no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
+  const ANSWERS = { agreed: ['Save yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
   $('#d-answer').addEventListener('change', (e) => { if (e.target.name === 'a') $('#a-save').textContent = ANSWERS[e.target.value][0]; });
   $('#d-answer form').addEventListener('submit', (e) => { const a = $('input[name=a]:checked').value, by = $('#a-who').value.trim() || who(job.contact); change((j) => { j.step = a === 'agreed' && j.card ? 'ordered' : a; tell('call', `${by} ${ANSWERS[a][1]}.`); }, ANSWERS[a][2]); });
   const ACTS = {
@@ -188,7 +193,7 @@
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) e.preventDefault();
+    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
     if (b && ACTS[b.dataset.do]) ACTS[b.dataset.do](b);
     if (s) { $('#d-shot-t').textContent = DRAW[s.dataset.shot][0]; $('#d-shot-p').innerHTML = drawing(s.dataset.shot); ui.open('d-shot', s); }
   });
@@ -201,6 +206,16 @@
   }
 
   /* ---- this option ---- */
+  /* a note for the team; what is typed survives a redraw */
+  let jotted = '';
+  const jot = () => job.archived ? '' : `<form class="jot"><textarea class="ui-textarea" rows="1" aria-label="Note for the team" placeholder="Add a note for the team">${h(jotted)}</textarea><button class="ui-btn">Add note</button></form>`;
+  document.addEventListener('input', (e) => { if (e.target.closest('.jot')) jotted = e.target.value; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.closest('.jot')) { e.preventDefault(); e.target.form.requestSubmit(); } });
+  document.addEventListener('submit', (e) => { if (!e.target.matches('.jot')) return; e.preventDefault(); e.stopPropagation(); const text = jotted.trim(); if (!text) return $('textarea', e.target).focus(); jotted = ''; change(() => tell('note', text), 'Note added', '.jot textarea'); });
+  /* who does the work: press the name, choose another */
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu ui-menu--sheet" id="m-who" popover aria-label="Assign to"></div>');
+  const pickWho = () => { $('#m-who').innerHTML = ['mirela', 'dev', 'ottilie'].map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === job.carer}" data-who="${p}">${icon('check')}<span>${who(p)}</span></button>`).join(''); return job.archived ? who(job.carer) : `<button class="pick" data-ui-menu="m-who" aria-label="Assigned to: ${who(job.carer)}. Change">${who(job.carer)}${icon('chevron-down', 'sm')}</button>`; };
+  document.addEventListener('click', (e) => { const p = e.target.closest('[data-who]')?.dataset.who; if (p && p !== job.carer) change((j) => { tell('change', `changed Assigned to from ${who(j.carer)} to ${who(p)}`); j.carer = p; }, `Assigned to ${who(p)}`, '.pick'); });
   let office = true, lent = null, first_look = true, loadedJobs = false, shown = 25, find = '';
   /* 412 earlier jobs, made up from a short list so that searching and loading more are real */
   const THINGS = [['Office laptop', 'Does not switch on', 'Screen is cracked'], ['Barcode scanner', 'Will not charge', 'Button stuck'], ['Office printer', 'Paper jams', 'Prints faint pages'], ['Headset', 'Broken plug', 'One ear silent'], ['Docking station', 'Loose USB port', 'No picture'], ['Desktop computer', 'Very slow to start', 'Fan is loud'], ['Monitor', 'Flickers', 'Stays dark'], ['Network switch', 'Yearly check', 'Port 4 dead'], ['Tablet', 'Battery lasts an hour', 'Screen is cracked'], ['Desk phone', 'No sound', 'Display is dark']];
@@ -209,19 +224,19 @@
   const talk = () => job.story.filter((e) => ['in', 'out', 'reply'].includes(e.kind));
   const TABS = () => [['overview', 'Overview'], ['messages', 'Messages', talk().length], ['parts', 'Parts', 3, job.card || job.step === 'refused' ? '' : 'one to order'], ['files', 'Files', 6], ['money', 'Money', null, '', !office], ['loan', 'On loan', lent ? 1 : 0], ['earlier', 'Other jobs', 412], ['history', 'History', job.story.length]];
   let tab = { tab: 'parts', 'empty-tab': 'loan', 'locked-tab': 'money', many: 'earlier' }[ui.state] ?? (TABS().some(([id]) => `#${id}` === location.hash) ? location.hash.slice(1) : 'overview');
-  if (ui.state === 'locked-tab') office = false; if (ui.state === 'archived') job.archived = true;
+  if (ui.state === 'locked-tab') office = false; if (ui.state === 'archived') { job.archived = true; job.step = 'refused'; }
 
   const go = (id, name) => `<button class="ui-btn ui-btn--link ui-btn--sm" data-go="${id}">${name}</button>`;
   const part = (name, body, link = '') => `<section class="part"><header><h2>${name}</h2>${link}</header>${body}</section>`;
-  const PARTS = () => [['Memory module', 2, 1, job.card ? 'One here, one due Wed 18 March' : 'One here, one to order', job.card ? 'ui-status--part ui-status--info' : 'ui-status--part ui-status--warn', 'Shelf C4'], ['Fan cable', 1, 1, 'Here', 'ui-status--done', 'Shelf C2'], ['F7 key', 1, 1, 'Here', 'ui-status--done', 'Drawer 9']];
+  const PARTS = () => [['Memory module', 2, 1, job.card ? 'One here, one due Wed 18 March' : 'One here, one to order', job.card ? 'ui-status--part ui-status--info' : 'ui-status--part ui-status--warn', 'Shelf C4'], ['Fan cable', 1, 1, 'In stock', 'ui-status--done', 'Shelf C2'], ['F7 key', 1, 1, 'In stock', 'ui-status--done', 'Drawer 9']];
   const PANEL = {
     overview: () => { const last = talk().find((e) => e.kind !== 'out'), p = PARTS()[0]; return `${next()}<div class="over">
       ${part('Last message', `<p class="said">${h(last.text)}</p><p>${who(last.by)}, ${last.t === 'just now' ? 'just now' : `${day(last.d)}, ${last.t}`}</p>`, go('messages', 'All messages'))}
-      ${part('The job', `<dl class="ui-dl"><dt>Fault</dt><dd>${h(job.fault)}</dd><dt>Assigned to</dt><dd>${who(job.carer)}</dd><dt>Location</dt><dd>${job.shelf}</dd></dl>`)}
-      ${part('Parts', `<dl class="ui-dl"><dt>${p[0]}</dt><dd>${p[3]}</dd><dt>The other two</dt><dd>Here</dd></dl>`, go('parts', 'All parts'))}
+      ${part('The job', `<dl class="ui-dl"><dt>Fault</dt><dd>${h(job.fault)}</dd><dt>Assigned to</dt><dd>${pickWho()}</dd><dt>Location</dt><dd>${job.shelf}</dd><dt>Repaired before</dt><dd>Screen, October 2024. Charger, June 2022.</dd></dl>`)}
+      ${part('Parts', `<dl class="ui-dl"><dt>${p[0]}</dt><dd>${p[3]}</dd><dt>Fan cable</dt><dd>In stock</dd><dt>F7 key</dt><dd>In stock</dd></dl>`, go('parts', 'All parts'))}
       ${part('Money', office ? `<dl class="ui-dl"><dt>Price</dt><dd>${priceText()}</dd><dt>Paid</dt><dd>${num(job.paid)}</dd><dt>Balance due</dt><dd>${owedText()}</dd></dl>` : '<p class="ui-muted">Only the office sees prices.</p>', office ? go('money', 'How it adds up') : '')}
       ${part('Last photos', `<div class="shots">${shot('card')}${shot('desk')}</div>`, go('files', 'All files'))}
-      ${part('Latest activity', `<div>${job.story.slice(0, 2).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join('')}</div>`, go('history', 'Full history'))}</div>`; },
+      ${part('Latest activity', `${jot()}<div>${job.story.slice(0, 2).map((e) => entry(e, e.t === 'just now' ? e.t : day(e.d).slice(4))).join('')}</div>`, go('history', 'Full history'))}</div>`; },
     messages: () => `${job.archived ? '' : `<form class="ui-stack ui-stack--sm" id="reply" style="max-width:640px"><label class="ui-sr" for="r">Reply to Tomas</label><textarea class="ui-textarea" id="r" placeholder="Reply to Tomas"></textarea><div class="ui-spread"><span class="ui-small ui-muted">Goes to ${job.email}</span><button class="ui-btn ui-btn--primary">Send to Tomas</button></div></form>`}<div>${talk().map((e) => entry(e, e.t === 'just now' ? e.t : `${day(e.d).slice(4)}, ${e.t}`)).join('')}</div>`,
     parts: () => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Part</th><th class="is-num">Needed</th><th>Where it is</th><th>State</th><th class="is-tight"><span class="ui-sr">Order</span></th></tr></thead><tbody>${PARTS().map(([n, q, , s, c, w], i) => `<tr><td data-m="title">${n}</td><td class="is-num" data-m="meta-end"><span class="small">Needed </span>${q}</td><td data-m="meta">${w}</td><td data-m="status"><span class="ui-status ${c}">${s}</span></td><td class="is-tight" data-m="end">${!i && !job.card && !job.archived ? '<button class="ui-btn ui-btn--sm" data-one>Order one</button>' : ''}</td></tr>`).join('')}</tbody></table></div>`,
     files: () => `<div class="files">${shotsAll.map(([k, by]) => `<figure>${shot(k)}<figcaption>${DRAW[k][0]}<small>${by}</small></figcaption></figure>`).join('')}${[['Price for repair 2207', '10 March, Ottilie'], ['Receipt, $85.00', '6 March, Ottilie']].map(([n, by]) => `<figure><div class="paper">${icon('file')}</div><figcaption>${n}<small>${by}</small></figcaption></figure>`).join('')}</div>`,
@@ -230,7 +245,7 @@
     earlier: () => { if (!loadedJobs) return `<div class="ui-stack" aria-busy="true" aria-label="Loading">${'<div class="ui-row" style="gap:32px;height:28px"><i class="ui-skel" style="width:48px"></i><i class="ui-skel" style="flex:1"></i><i class="ui-skel" style="width:88px"></i></div>'.repeat(8)}</div>`;
       const hit = JOBS.filter((j) => ui.matches(`${j.no} ${j.item} ${j.wrong} ${j.date.getFullYear()}`, find)), rows = hit.slice(0, shown);
       return `<div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a job for Hartwell" placeholder="Thing, fault, number or year" value="${h(find)}"></div><p role="status">${hit.length === 412 ? '412 since 2004, newest first' : `${hit.length} of 412`}</p></div>${rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Repair</th><th>What</th><th>Fault</th><th>Finished</th><th class="is-num">Price</th></tr></thead><tbody>${rows.map((j) => `<tr><td data-m="meta-end" class="ui-num">${j.no}</td><td data-m="title"><a class="ui-link ui-link--quiet" href="#">${j.item}</a></td><td data-m="meta">${j.wrong}</td><td class="ui-num">${ui.date.text(j.date)}</td><td class="is-num" data-m="end">${money(j.cost)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty"><h3>No job matches “${h(find)}”</h3><p>Try fewer words, or the year it came in.</p></div>`}${hit.length > shown ? `<div class="ui-row"><button class="ui-btn" data-more>Show 25 more</button><span class="ui-muted ui-num">${shown} of ${hit.length} shown</span></div>` : ''}`; },
-    history: () => `<div>${job.story.map((e) => entry(e, e.t === 'just now' ? e.t : `${day(e.d).slice(4)}, ${e.t}`)).join('')}</div>`
+    history: () => `${jot()}<div>${job.story.map((e) => entry(e, e.t === 'just now' ? e.t : `${day(e.d).slice(4)}, ${e.t}`)).join('')}</div>`
   };
   function drawTabs() { $('#tabs').innerHTML = TABS().map(([id, name, n, note, locked]) => `<button class="ui-tab" role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}">${name}${locked ? icon('lock', 'sm') : ''}${n === null || n === undefined ? '' : `<span class="ui-tab__n">${n}</span>`}${note ? `<span class="dot"></span><span class="ui-sr">${note}</span>` : ''}</button>`).join(''); seeTab(); }
   function seeTab() { const l = $('#tabs'), t = $(`#t-${tab}`); if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: t.offsetLeft - l.offsetLeft - (l.clientWidth - t.offsetWidth) / 2 }); }
@@ -241,6 +256,7 @@
   function show(id, focus) { tab = id; history.replaceState(null, '', `${location.search}#${id}`); drawTabs(); drawPanel(); const top = innerWidth > 860 ? 52 : $('#bar').offsetTop + $('#bar').offsetHeight - 56; if (scrollY > top) scrollTo({ top }); if (focus) $(`#t-${id}`).focus({ preventScroll: true }); }
   $('#tabs').addEventListener('ui:change', (e) => { const id = e.detail.value.slice(2); if (id !== tab) show(id, true); });
   function render() {
+    $('#m-fix').hidden = !(!job.archived && job.step !== 'asked');
     $('#bar').innerHTML = `<header class="head"><ol class="ui-crumbs"><li><a href="#">Jobs</a></li><li aria-current="page">Repair ${job.no}</li></ol><div class="head__row"><div class="head__id"><h1 tabindex="-1">${h(job.item)}</h1><div class="head__meta">${mark()}<span>For <a class="ui-link" href="#">${h(job.customer)}</a></span><span>Due back ${day(job.wanted)}</span></div></div><div class="bar__do"><button class="ui-btn ui-btn--icon more" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this job">${icon('more')}</button></div></div></header>`;
     $('#gone').hidden = !job.archived; $('#gone').innerHTML = gone(); $('#gone').style.paddingTop = '24px'; drawTabs(); drawPanel();
   }
@@ -252,7 +268,7 @@
     if (t.closest('[data-ask]')) { const b = t.closest('[data-ask]'); b.outerHTML = '<p role="status">Asked just now. Ottilie gets a message.</p>'; }
     if (t.closest('[data-one]')) { ACTS.order(); $('#t-parts').focus({ preventScroll: true }); }; });
   $('#panels').addEventListener('input', (e) => { if (e.target.id !== 'find') return; find = e.target.value; shown = 25; const at0 = e.target.selectionStart; drawPanel(); const i = $('#find'); i.focus({ preventScroll: true }); i.setSelectionRange(at0, at0); });
-  $('#panels').addEventListener('submit', (e) => { e.preventDefault(); const text = $('#r').value.trim(); if (!text) return $('#r').focus(); change(() => tell('reply', text), 'Sent to Tomas', '#r', false); });
+  $('#panels').addEventListener('submit', (e) => { if (e.target.id !== 'reply') return; e.preventDefault(); const text = $('#r').value.trim(); if (!text) return $('#r').focus(); change(() => tell('reply', text), 'Sent to Tomas', '#r', false); });
   if (tab === 'earlier') loadedJobs = true;
   render();
 }

@@ -4,7 +4,7 @@
 Tabs on a wide screen, an accordion of the same sections on a narrow one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records and product pages that are read on phones as often as on desks, or shown in a side panel
 - Avoid when: Tools where only one part is used at a time, or parts that are several screens long
@@ -38,10 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - If the focus was on a heading it goes to the matching tab, and the other way round
 - The line under the name stays while the part is open, and is not repeated inside it
 - When printed, all parts are open under their headings
+- The part opened last is in the address. A link opens the record with that part open, in either form
 
 ## States
 
-- Default: the first section open. The demo shows the wide and the narrow form next to each other, and a slider changes the width of the first
+- Default: the first section open. The demo shows the wide and the narrow form of the same record next to each other, and a slider changes the width of the first
 - Several open
 - All closed: five headings that sum up the record
 - Problem inside: triangle on the closed heading, its line says what is wrong
@@ -82,3 +83,11 @@ This is the phone form: 60 px headings over the full width, open parts between t
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+
+## Tested by agents, not by people
+
+- Feel: On a phone the closed headings already read like a summary. On a wide screen it is ordinary tabs.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.7 of 7
+- Easy: The late amount could be read on a phone with no press at all; Two parts open together, so half-typed text stayed in view; The line No billing email under the heading showed what was missing
+- Hard: With several parts open the page gets long, and the next headings move far down
+- Verdict: ship

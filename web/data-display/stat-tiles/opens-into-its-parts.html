@@ -92,7 +92,11 @@
   });
   orders.flatMap((g) => g.records).sort((x, y) => x.day - y.day).forEach((r, i) => { r.no = 5501 + i; });
   /* A return belongs to an order from at least three days before; a discount to the order it was given on, once each */
-  returns.flatMap((g) => g.records).forEach((r) => { const top = 5501 + sum(DAYS.orders[0].slice(0, Math.max(0, r.day - 2))); r.no = top - 1 - Math.floor(rnd() * 90); });
+  const sold = orders[0].records.filter((x) => x.day < 25), taken = new Set(); let older = 5500;
+  returns.flatMap((g) => g.records).sort((x, y) => y.amount - x.amount).forEach((r) => {
+    const from = sold.filter((x) => x.day <= r.day - 3 && x.amount >= r.amount && !taken.has(x.no)).sort((x, y) => y.no - x.no)[0];
+    if (from) { taken.add(from.no); r.no = from.no; r.who = from.who; } else r.no = older -= 7; // sold in November
+  });
   const free = orders.map((g) => [...g.records].sort((x, y) => (x.no * 7919) % 613 - (y.no * 7919) % 613));
   off.forEach((g, i) => g.records.forEach((r) => { const from = free[i ? 0 : 1].shift(); Object.assign(r, { no: from.no, who: from.who, day: from.day }); }));
 
@@ -116,7 +120,7 @@
     if (is && p.records) {
       const sorted = [...p.records].sort((x, y) => y[t.k] - x[t.k] || y.day - x.day || y.no - x.no), n = more[path] ?? STEP, shown = sorted.slice(0, n), rest = sorted.slice(n);
       h += `<ul aria-label="${p.name}">${shown.map((r, i) => `<li><button type="button" class="row is-record" style="--d:${d + 1}" data-rec="${path}:${p.records.indexOf(r)}" aria-haspopup="dialog"><span></span><span class="t">${ui.escape(r.who)}</span><span class="n">${r.no}, ${dayName(r.day)}</span><span class="v">${sign}${t.f(r[t.k])}</span></button></li>`).join('')}
-        ${rest.length ? `<li><div class="row is-more" style="--d:${d + 1}"><span></span><span class="t">${n0(rest.length)} more, each ${t.f(rest[0][t.k])} or less<button type="button" class="ui-btn ui-btn--sm" data-more="${path}">Show ${Math.min(rest.length, 20)} more</button></span><span class="n"></span><span class="v">${sign}${t.f(add(rest, t.k))}</span></div></li>` : ''}</ul>`;
+        ${rest.length ? `<li><div class="row is-more" style="--d:${d + 1}"><span></span><span class="t">${n0(rest.length)} more${t.k === 'amount' ? `, each ${t.f(rest[0][t.k])} or less` : ''}<button type="button" class="ui-btn ui-btn--sm" data-more="${path}">Show ${Math.min(rest.length, 20)} more</button></span><span class="n"></span><span class="v">${sign}${t.f(add(rest, t.k))}</span></div></li>` : ''}</ul>`;
     }
     return `${h}</li>`;
   }

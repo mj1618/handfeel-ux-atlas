@@ -62,6 +62,7 @@
 
   .ptop { display: none; }
   .sheetlist { padding: 0 var(--sp-2) var(--sp-5); } .sheetlist li { display: flex; align-items: center; } .sheetlist ul { margin: 0; padding: 0; list-style: none; } .sheetlist .rowb { flex: 1; min-width: 0; min-height: 52px; }
+  .badge.is-un { position: relative; } .badge.is-un::after { content: ''; position: absolute; top: -5px; right: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
   .badge { min-width: 24px; height: 24px; display: inline-grid; place-items: center; padding: 0 5px; border: 1.5px solid currentColor; border-radius: 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 1; }
   @media (max-width: 760px) {
     .app { display: block; height: auto; } .shelf, .bar { display: none; } .page { overflow: visible; }
@@ -192,8 +193,8 @@
     $('#all').innerHTML = `${open.length ? `${open.length} open` : 'Closed'}${ui.icon('chevron-down', 'sm')}`; $('#all').setAttribute('aria-label', open.length ? `${open.length} open, show all` : 'Recently closed');
     const item = (id) => `<button type="button" class="ui-menu__item" data-open="${id}">${iconOf(id)}<span>${DOCS[id].tab}${unsaved(id) ? ' <span class="ui-muted">not saved</span>' : ''}</span>${id === on ? `${ui.icon('check', 'sm')}<span class="ui-sr">, in front</span>` : ''}</button>`;
     $('#allmenu').innerHTML = `${open.map((o) => item(o[0])).join('')}${past.length ? `${open.length ? '<div class="ui-menu__sep"></div>' : ''}<div class="ui-menu__label">Recently closed</div>${past.slice(0, 5).map(item).join('')}` : ''}`;
-    $('#ptitle').textContent = on ? DOCS[on].tab : 'Nothing open'; $('#pbtn').innerHTML = `<span class="badge">${open.length}</span>`; $('#pbtn').setAttribute('aria-label', `${open.length} open records, show them`);
-    const shelfRow = (id) => `<button type="button" class="rowb" data-open="${id}" ${id === on ? 'aria-current="true"' : ''}>${iconOf(id, '')}<span class="ui-two"><span>${DOCS[id].tab}</span><small ${unsaved(id) ? 'class="un"' : ''}>${unsaved(id) ? 'Not saved' : DOCS[id].sub}</small></span></button>`;
+    $('#ptitle').textContent = on ? DOCS[on].tab : 'Nothing open'; const other = IDS.some((id) => id !== on && unsaved(id)); $('#pbtn').innerHTML = `<span class="badge ${other ? 'is-un' : ''}">${open.length}</span>`; $('#pbtn').setAttribute('aria-label', `${open.length} open records${other ? ', another one is not saved' : ''}, show them`);
+    const shelfRow = (id) => `<button type="button" class="rowb" data-open="${id}" ${id === on ? 'aria-current="true"' : ''}>${iconOf(id, '')}<span class="ui-two"><span>${DOCS[id].tab}</span><small ${unsaved(id) ? 'class="un"' : ''}>${unsaved(id) ? 'Not saved' : (DOCS[id].late ? 'Overdue, ' : '') + DOCS[id].sub}</small></span></button>`;
     const part = (k, t, h) => `<${h}>${t}</${h}>${IDS.filter((id) => DOCS[id].kind === k && (h === 'h2' || !isOpen(id))).map(shelfRow).join('')}`;
     const at = $('#shelf').scrollTop; $('#shelf').innerHTML = part('customer', 'Customers', 'h2') + part('invoice', 'Invoices', 'h2') + part('product', 'Products', 'h2'); $('#shelf').scrollTop = at;
     $('#sheetlist').innerHTML = `<ul>${open.map(([id]) => `<li>${shelfRow(id)}<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-close="${id}" aria-label="Close ${DOCS[id].tab}">${ui.icon('x')}</button></li>`).join('')}</ul>${['customer', 'invoice', 'product'].map((k, i) => (IDS.some((id) => DOCS[id].kind === k && !isOpen(id)) ? part(k, ['Customers', 'Invoices', 'Products'][i], 'h3') : '')).join('')}`;

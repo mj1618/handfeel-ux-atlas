@@ -74,6 +74,8 @@
         <div class="ui-field" id="name-f"><label class="ui-label" for="who">Your name</label><input class="ui-input" id="who" autocomplete="name" value="Emma Walsh" aria-describedby="who-h who-e"><p class="ui-help" id="who-h">As Daniel wrote it. Change it if you like.</p><p class="ui-error" id="who-e" hidden></p></div>
         <div class="ui-field"><label class="ui-label" for="pw" id="pw-l">Create a password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pw-h pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="pw-h">At least 10 characters. A few words in a row work well.</p><p class="ui-error" id="pw-e" hidden></p></div>
         <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="join"><span>Join Brightside Studio</span></button>
+        <button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="link" hidden><span>Email me a link instead</span></button>
+        <p class="fine" id="link-say" role="status" hidden></p>
       </form>
       <button class="ui-btn ui-btn--ghost ui-btn--block" id="no">No, thank you</button>
     </div>
@@ -127,14 +129,32 @@
   const set = (f, text) => { const i = id(f), e = id(`${f}-e`), h = id(`${f}-h`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; } else i.removeAttribute('aria-invalid'); if (h && f !== 'mail') h.hidden = !!text || known; return !text; };
   for (const f of ['mail', 'who', 'pw']) id(f).addEventListener('input', () => id(f).getAttribute('aria-invalid') && set(f, ''));
 
-  id('other').addEventListener('click', () => { other = true; id('mail-fixed').hidden = true; id('mail').hidden = false; id('mail-h').hidden = false; id('mail').focus(); });
+  /* The same judgement as on the open sign-up page: what would somebody try first? */
+  function easy(pw, mail) {
+    let rest = pw.toLowerCase(); const found = [], take = (re, label) => { const n = rest.replace(re, ' '); if (n !== rest) { rest = n; found.push(label); } };
+    take(/plain\s?book|invoice|bright\s?side/g, 'the name of the team or the product');
+    for (const part of mail.toLowerCase().split(/[^a-z]+/).filter((p) => p.length > 3 && p !== 'example')) take(new RegExp(part, 'g'), 'your email address');
+    take(/passw[o0]rd|qwerty|letmein|welcome|iloveyou|abc123|12345\d*/g, 'a password everybody knows'); take(/(19|20)\d\d/g, 'a year');
+    const why = [...new Set(found)], left = rest.replace(/\s/g, '');
+    if (left.length + why.length < 8 && why.length) return `Easy to guess. Somebody would start with ${why.length > 1 ? `${why.slice(0, -1).join(', ')} and ${why.at(-1)}` : why[0]}.`;
+    return new Set(left).size < 4 ? 'Easy to guess. It is the same key over and over.' : '';
+  }
+  /* The address has an account: ask for that password, not for a new one */
+  function hasAccount(yes) {
+    known = yes; id('name-f').hidden = yes; id('pw-l').textContent = yes ? 'Your password' : 'Create a password'; id('pw').autocomplete = yes ? 'current-password' : 'new-password'; id('pw').value = ''; set('pw', '');
+    $('#join span').textContent = yes ? 'Sign in and join' : 'Join Brightside Studio'; id('link').hidden = !yes; id('link-say').hidden = true; $('#link span').textContent = 'Email me a link instead';
+    $('#mail-l .ui-label__hint')?.remove(); if (yes) id('mail-l').insertAdjacentHTML('beforeend', '<span class="ui-label__hint">You have an account</span>'); id('mail-h').hidden = !other || yes;
+  }
+  id('mail').addEventListener('input', () => { if (known) hasAccount(false); });
+  id('link').addEventListener('click', () => busy(id('link'), 600, () => { const p = id('link-say'); p.textContent = `Sent to ${other ? id('mail').value.trim() : INVITED}. Open it and you are in the team.`; p.hidden = false; $('#link span').textContent = 'Send it again'; }));
+  id('other').addEventListener('click', () => { hasAccount(false); other = true; id('mail-fixed').hidden = true; id('mail').hidden = false; id('mail-h').hidden = false; id('mail').focus(); });
   id('accept').addEventListener('submit', (e) => {
     e.preventDefault();
     const mail = id('mail').value.trim(), pw = id('pw').value;
     const a = !other || set('mail', !mail ? 'Type the address you want to use.' : !/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(mail) ? 'Type a whole address, such as name@company.example' : '');
     const b = known || set('who', id('who').value.trim() ? '' : 'Type the name you go by.');
-    const c = set('pw', known ? (pw.length < 8 ? (pw ? 'That is not the password for this account.' : 'Type your password.') : '') : pw.length < 10 ? (pw ? `${10 - pw.length} more ${10 - pw.length === 1 ? 'character' : 'characters'}. Another word would do it.` : 'Choose a password with at least 10 characters.') : '');
-    if (!a) return id('mail').focus(); if (!b) return id('who').focus(); if (!c) return id('pw').focus();
+    const c = set('pw', known ? (pw.length < 8 ? (pw ? 'That is not the password for this account.' : 'Type your password.') : '') : pw.length < 10 ? (pw ? `${10 - pw.length} more ${10 - pw.length === 1 ? 'character' : 'characters'}. Another word would do it.` : 'Choose a password with at least 10 characters.') : easy(pw, other ? mail : INVITED));
+    if (!a) return id('mail').focus(); if (other && !known && mail.toLowerCase() === HERE) { hasAccount(true); id('pw').focus(); return hf.announce('This address has an account. Type its password to join.'); } if (!b) return id('who').focus(); if (!c) return id('pw').focus();
     busy(id('join'), 700, () => enter(other ? mail : INVITED));
   });
   id('no').addEventListener('click', () => view('v-no'));
@@ -150,11 +170,11 @@
   const JOBS = [{ name: 'Harbour Print', sub: 'Bill for business cards, due Thursday 31 December', sum: '$420.00' }, { name: 'City Office Supplies', sub: 'Bill for December, due Monday 11 January', sum: '$1,286.40' }, { name: 'Miller Construction', sub: 'Payment with no invoice number', sum: '$7,730.00' }];
   const draw = () => { id('jobs').innerHTML = JOBS.map((j, i) => `<div class="job"><div><b>${j.name}</b><small>${j.sub}</small></div><div class="sum ui-num">${j.sum}</div>${j.mine ? '<span class="ui-status ui-status--done ui-status--good">Checked</span>' : `<button class="ui-btn" data-job="${i}" aria-label="Mark as checked: ${j.name}">Check off</button>`}</div>`).join(''); };
   id('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; const j = JOBS[+b.dataset.job]; j.mine = true; draw(); ui.toast(`${j.name} checked`, { action: 'Undo', onAction: () => { j.mine = false; draw(); $(`[data-job="${JOBS.indexOf(j)}"]`)?.focus(); } }); });
-  function enter(mail, lead, focus) { id('in-lead').textContent = lead ?? `You are in as a bookkeeper, with ${mail}.${other ? ' We sent a link there. Open it by Monday 4 January.' : ''}`; draw(); view('inside', focus); }
+  function enter(mail, lead, focus) { id('in-lead').textContent = lead ?? `You are in as a bookkeeper, with ${mail}.${other && !known ? ' We sent a link there. Open it by Monday 4 January.' : ''}`; draw(); view('inside', focus); }
 
   document.addEventListener('DOMContentLoaded', () => {
     const s = new URLSearchParams(location.search).get('state');
-    if (s === 'has-account') { known = true; id('name-f').hidden = true; id('pw-l').textContent = 'Your password'; id('pw').autocomplete = 'current-password'; set('pw', ''); $('#join span').textContent = 'Sign in and join'; id('other').hidden = true; $('#mail-l').insertAdjacentHTML('beforeend', '<span class="ui-label__hint">You have an account</span>'); }
+    if (s === 'has-account') hasAccount(true);
     if (s === 'expired') view('v-expired', false); if (s === 'wrong-account') view('v-wrong', false); if (s === 'already-in') view('v-in', false); if (s === 'joined') enter(INVITED, undefined, false);
   });
 </script>

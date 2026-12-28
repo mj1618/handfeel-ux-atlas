@@ -62,7 +62,7 @@
   .rel__head { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 4px; } .rel__head h3, #facts h3 { margin: 0; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); } .rel__head h3 span { margin-left: 4px; font-weight: var(--fw-regular); color: var(--text-muted); }
   .rel p { margin: 0; } .rel p > .ui-link { display: inline-block; padding: 3px 0; } .rel__row > .ui-link { display: inline-block; padding: 2px 0; } .rel__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); padding: 3px 0; } .rel__row > :last-child { flex: none; color: var(--text-muted); font-size: var(--fs-13); } .rel__row a { color: inherit; }
   .rel .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 0; } .rel .shot { width: 100%; }
-  .fact { grid-template-columns: 96px minmax(0, 1fr) !important; }
+  .fact { grid-template-columns: 98px minmax(0, 1fr) !important; }
   .fact__v > span:first-child { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
   .side__head .ui-btn[aria-expanded] { background: none; } .side__head .ui-btn[aria-expanded]:hover { background: var(--wash-2); }
   .fact__v > span:first-child { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
@@ -110,6 +110,7 @@
     .no-left #facts > :not(.side__head), .no-right #rel > :not(.side__head) { display: revert; }
     .fact { grid-template-columns: 112px minmax(0, 1fr) !important; } .fact__v { min-height: 44px; align-items: center; } .fact dt { padding: 12px 0; } button.fact__v > .ui-icon { opacity: 1; margin: 0; } .rel__row { padding: 11px 0; }
   }
+  .head__meta > span:has(> .ui-link) { display: flex; gap: 4px; min-width: 0; } .head__meta .ui-link { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -187,7 +188,7 @@
   /* change something, say so, and offer the way back */
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
-    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => $(focus)?.focus({ preventScroll: true }), 60);
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('h1'))?.focus({ preventScroll: true }), 60);
     noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
@@ -205,7 +206,7 @@
   const lines = () => `<table class="lines"><tbody>${job.lines.map(([n, q, a]) => `<tr><td>${n}${q > 1 ? `, ${q}` : ''}</td><td>${money(a)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(price())}</td></tr></tbody></table>`;
 
   document.body.insertAdjacentHTML('beforeend', `
-  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
+  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="answer" id="m-fix">${icon('edit')}<span>Correct their answer</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
   <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
     <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
       <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
@@ -213,9 +214,9 @@
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
       <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
-    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save their yes</button></div></form></dialog>
+    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save yes</button></div></form></dialog>
   <dialog class="ui-dialog ui-dialog--lg" id="d-shot" aria-labelledby="d-shot-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-shot-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="d-shot-p"></div></div></dialog>`);
-  const ANSWERS = { agreed: ['Save their yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save their no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
+  const ANSWERS = { agreed: ['Save yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
   $('#d-answer').addEventListener('change', (e) => { if (e.target.name === 'a') $('#a-save').textContent = ANSWERS[e.target.value][0]; });
   $('#d-answer form').addEventListener('submit', (e) => { const a = $('input[name=a]:checked').value, by = $('#a-who').value.trim() || who(job.contact); change((j) => { j.step = a === 'agreed' && j.card ? 'ordered' : a; tell('call', `${by} ${ANSWERS[a][1]}.`); }, ANSWERS[a][2]); });
   const ACTS = {
@@ -227,7 +228,7 @@
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) e.preventDefault();
+    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
     if (b && ACTS[b.dataset.do]) ACTS[b.dataset.do](b);
     if (s) { $('#d-shot-t').textContent = DRAW[s.dataset.shot][0]; $('#d-shot-p').innerHTML = drawing(s.dataset.shot); ui.open('d-shot', s); }
   });
@@ -257,7 +258,8 @@
     ['The laptop', [
       ['serial', 'Serial number', () => h(job.serial), 'text'],
       ['warranty', 'Warranty', () => h(job.warranty)],
-      ['condition', 'Condition', () => h(job.condition) || '<span class="ui-muted">Not noted</span>', 'long']]]];
+      ['condition', 'Condition', () => h(job.condition) || '<span class="ui-muted">Not noted</span>', 'long'],
+      ...(fresh ? [] : [['before', 'Repaired before', () => 'Screen, October 2024. Charger, June 2022.']])]]];
   const NAMES = { wanted: 'Due back', carer: 'Assigned to', shelf: 'Location', serial: 'Serial number', condition: 'Condition' };
   const asText = (k, v) => k === 'wanted' ? day(v) : k === 'carer' ? (v ? who(v) : 'nobody') : v || 'nothing';
 
@@ -272,17 +274,17 @@
     const groups = FACTS();
     $('#facts').innerHTML = sideHead('left', 'Details') + groups.map(([name, rows]) => `<section class="grp"><h3>${name}</h3>${rows ? `<dl>${rows.map(([k, l, show, kind]) => `<div class="fact"><dt>${l}</dt><dd>${editing === k ? editor(k, kind) : kind && !job.archived ? `<button class="fact__v" data-fact="${k}" aria-label="${l}: ${h(asText(k, job[k]))}. Change"><span>${show()}</span>${icon('edit', 'sm')}</button>${said?.k === k ? `<div class="fact__said">${icon('check')}<span>Saved</span><button class="ui-btn ui-btn--link ui-btn--sm" data-undo>Undo</button></div>` : ''}` : `<div class="fact__v"><span>${show()}</span></div>`}</dd></div>`).join('')}</dl>` : '<p class="ui-muted">Only the office sees prices. Ask Ottilie if you need one.</p>'}</section>`).join('');
   }
-  const off = { left: false, right: false };
+  const off = { left: false, right: false }; let every = false;
   const sideHead = (side, name) => `<div class="side__head"><h2>${name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-side="${side}" aria-expanded="${!off[side]}" aria-label="${off[side] ? 'Show' : 'Hide'} ${name.toLowerCase()}">${icon((side === 'left') === off[side] ? 'chevron-right' : 'chevron-left', 'sm')}</button></div>`;
   function drawRelated() {
     const group = (name, n, body, act = '') => `<section class="rel"><div class="rel__head"><h3>${name}${n === null ? '' : ` <span class="ui-num">${n}</span>`}</h3>${act}</div>${body}</section>`, row = (a, b) => `<div class="rel__row"><a class="ui-link ui-link--quiet" href="#">${a}</a><span>${b}</span></div>`;
     $('#rel').innerHTML = sideHead('right', 'Related')
       + group('Customer', null, `<p><a class="ui-link" href="#">${h(job.customer)}</a></p><p>${who(job.contact)}, office manager</p><p><a class="ui-link" href="tel:0491570006">${job.phone}</a></p><p style="overflow-wrap:anywhere"><a class="ui-link" href="mailto:${h(job.email)}">${h(job.email)}</a></p>`)
       + (fresh ? group('Parts', 0, '<p class="ui-muted">Listed here once the fault is found.</p>') : group('Parts', 3, row('2 memory modules', job.card ? 'One due 18 March' : 'One to order') + row('Fan cable', 'In stock') + row('F7 key', 'In stock'), job.card || job.archived ? '' : '<button class="ui-btn ui-btn--sm" data-do="order">Order one</button>'))
-      + (fresh ? group('Files', 0, '<p class="ui-muted">No photos or papers yet.</p>') : group('Files', 6, `<div class="shots">${shot('card')}${shot('desk')}</div>${row('Quote for repair 2207', '10 March')}<p><a class="ui-link" href="#">View all 6</a></p>`))
+      + (fresh ? group('Files', 0, '<p class="ui-muted">No photos or papers yet.</p>') : group('Files', 6, `<div class="shots">${(every ? ['card', 'desk', 'plate', 'side'] : ['card', 'desk']).map(shot).join('')}</div>${row('Quote for repair 2207', '10 March')}${every ? row('Receipt, $85.00', '6 March') : ''}<p><button class="ui-link" style="padding:3px 0;border:0;background:none;cursor:pointer" id="every" aria-expanded="${every}">${every ? 'Show fewer' : 'View all 6'}</button></p>`))
       + group('Other jobs', 412, row('Docking station, no picture', 'In repair') + row('Office printer, paper jams', 'Ready') + row('Headset, broken plug', '2 March') + '<p><a class="ui-link" href="#">View all 412</a></p>');
   }
-  $('#rec').addEventListener('click', (e) => { const b = e.target.closest('[data-side]'); if (b) { const s = b.dataset.side; off[s] = !off[s]; render(); $(`[data-side="${s}"]`).focus(); } });
+  $('#rec').addEventListener('click', (e) => { if (e.target.closest('#every')) { every = !every; drawRelated(); $('#every').focus({ preventScroll: true }); } const b = e.target.closest('[data-side]'); if (b) { const s = b.dataset.side; off[s] = !off[s]; render(); $(`[data-side="${s}"]`).focus(); } });
   $('#tabs').addEventListener('click', () => setTimeout(() => { $('#rec').dataset.tab = $('#tabs [aria-pressed=true]').dataset.value; }));
   function save(k, v) {
     if (v === job[k]) { editing = null; drawFacts(); return back(k); }
@@ -313,6 +315,7 @@
     $('#list').innerHTML = days.map((d) => `<section class="daygroup"><h3>${heading(d)}</h3>${list.filter((e) => e.d === d).map((e) => entry(e)).join('')}</section>`).join('') || '<p class="ui-muted">Nothing of this kind yet.</p>';
   }
   function render() {
+    $('#m-fix').hidden = !(!job.archived && job.step !== 'asked');
     $('#head').innerHTML = `<ol class="ui-crumbs"><li><a href="#">Jobs</a></li><li aria-current="page">Repair ${job.no}</li></ol><div class="head__row"><div class="head__id"><h1 tabindex="-1">${h(job.item)}</h1><div class="head__meta">${mark()}<span>For <a class="ui-link" href="#">${h(job.customer)}</a></span></div><p>${h(job.fault)}</p></div><div class="ui-pagehead__actions ui-noprint"><button class="ui-btn ui-btn--icon more" data-ui-menu="m-more" data-ui-align="end" aria-label="More for this job">${icon('more')}</button></div></div>`;
     $('#gone').hidden = !job.archived; $('#gone').innerHTML = gone(); $('#write').hidden = job.archived; $('#next-slot').innerHTML = next(); drawFacts(); drawRelated(); drawStory();
     $('#rec').classList.toggle('no-left', off.left); $('#rec').classList.toggle('no-right', off.right);
@@ -340,6 +343,7 @@
   ACTS.give = () => change((j) => { j.carer = 'mirela'; j.step = 'agreed'; STEPS.agreed = { mark: 'ui-status--part ui-status--info', word: 'Being checked', title: () => 'Mirela finds out what is wrong', why: () => 'She has an hour free at 2 pm today.' }; tell('change', 'gave this job to Mirela Kos'); }, 'Given to Mirela');
   STATES[ui.state]?.();
   render();
+  if (editing) { $('#rec').dataset.tab = 'facts'; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'facts')); }
   if (editing) addEventListener('load', () => { if (ui.state !== 'save-failed') $('[data-edit] input')?.focus({ preventScroll: true }); });
 }
 </script>

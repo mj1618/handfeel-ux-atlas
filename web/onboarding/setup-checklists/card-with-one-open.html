@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup checklist card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The mark in front of a step: empty ring, tick, clock, lock, dash, alert */
+  .mark { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-field); color: var(--text-muted); }
+  .mark .ui-icon { width: 14px; height: 14px; }
+  .mark--done { border-color: var(--strong); background: var(--strong); color: var(--on-strong); } .mark--done .ui-icon { stroke-width: 2.5; }
+  .mark--waiting, .mark--locked, .mark--problem { border-color: transparent; } .mark:is(.mark--waiting, .mark--locked, .mark--problem) .ui-icon { width: 18px; height: 18px; }
+  .mark--problem { color: var(--bad); }
+  .mark--locked .ui-icon { width: 16px; height: 16px; }
+  @media (prefers-reduced-motion: no-preference) { .is-new .mark--done { animation: tick var(--dur-3) var(--ease-spring); } @keyframes tick { from { scale: .4; } } }
+  .home { width: min(880px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); display: grid; gap: var(--sp-6); }
+  body { background: var(--bg); }
+  .home h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .guide__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-5) var(--sp-4) var(--sp-4) var(--sp-5); }
+  .guide__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .guide__head h2:focus { outline: 0; } #toggle[aria-expanded="true"]:not(:hover) { background: none; }
+  .guide__count { display: flex; align-items: center; gap: var(--sp-3); grid-column: 1 / -1; margin-top: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; padding-right: 4px; }
+  .guide__count progress { flex: 1; }
+  .steps { list-style: none; margin: 0; padding: 0 var(--sp-2) var(--sp-2); }
+  .step { border-radius: var(--r-md); }
+  .step + .step { margin-top: 2px; }
+  .step.is-open { background: var(--bg); }
+  .step h3 { margin: 0; font: inherit; }
+  .step__head { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); text-align: left; cursor: pointer; }
+  .step__head:hover { background: var(--wash-1); }
+  .step__name { flex: 1; min-width: 0; font-weight: var(--fw-medium); }
+  .is-done .step__name, .is-skipped .step__name, .is-locked .step__name { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .is-open .step__name { font-weight: var(--fw-strong); color: var(--text); }
+  .step__meta { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .is-problem .step__meta { color: var(--bad); }
+  .step__body { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-6); align-items: start; padding: 0 var(--sp-5) var(--sp-5) 44px; }
+  .step__body p { margin: 0 0 var(--sp-4); max-width: 52ch; text-wrap: pretty; } .step__body p + p { margin-top: calc(var(--sp-2) * -1); }
+  .step__body p:last-child { margin-bottom: 0; }
+  .step__body .ui-art { width: 176px; height: 124px; margin-top: -12px; }
+  .step__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (prefers-reduced-motion: no-preference) { .step.is-just .step__body { animation: open var(--dur-2) var(--ease-out); } @keyframes open { from { opacity: 0; translate: 0 -4px; } } }
+  .slim { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 10px 10px var(--sp-5); } .slim p { flex: 1; min-width: 0; margin: 0; }
+  .end { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-6); align-items: center; padding: var(--sp-5) var(--sp-6); }
+  .end h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .end h2:focus { outline: 0; } .end p { margin: 0 0 var(--sp-3); max-width: 52ch; text-wrap: pretty; } .end .ui-art { width: 176px; height: 132px; }
+  @media (max-width: 640px) {
+    .home { padding: var(--sp-5) var(--sp-3) var(--sp-10); gap: var(--sp-4); } .home h1 { font-size: 22px; line-height: 28px; padding-left: 4px; }
+    .guide__head { padding: var(--sp-4) var(--sp-2) var(--sp-3) var(--sp-4); } .guide__count { padding-right: 8px; }
+    .steps { padding: 0 4px 4px; }
+    .step__head { min-height: 52px; } .step__body { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; } .step__body .ui-art { display: none; } .step__go .ui-btn { flex: 1 1 100%; min-height: 44px; }
+    .step__head { flex-wrap: wrap; row-gap: 0; } .step__name { flex: 1 1 calc(100% - 40px); } .step__meta { padding-left: 32px; flex: 1 1 100%; white-space: normal; } .is-open .step__meta { display: none; }
+    .slim { flex-wrap: wrap; padding: 12px 8px 12px 16px; }
+    .end { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); } .end .ui-art { order: -1; width: 144px; height: 108px; margin-bottom: -12px; }
+  }
+</style>
+</head>
+<body>
+<main class="home">
+  <h1>Home</h1>
+  <section class="ui-card" id="guide" aria-labelledby="g-t"></section>
+  <dl class="ui-stats" id="figs"></dl>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="do" data-ui-strict aria-labelledby="do-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="doform" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="do-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body" id="do-b"></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="do-go"></button></div>
+  </form>
+</dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon;
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); }; // one message at a time
+  const NARROW = matchMedia('(max-width: 640px)');
+
+  /* ---- the small forms behind the steps ---- */
+  const customers = [];
+  const text = (id, label, value = '', more = '', err = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" name="${id}" value="${E(value)}" autocomplete="off" ${more}>${err ? `<p class="ui-error" id="${id}-e" hidden>${I('alert', 'sm')}<span>${err}</span></p>` : ''}</div>`;
+  const pick = (id, label, options, err = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}" name="${id}">${options.map((o) => Array.isArray(o) ? `<option value="${E(o[0])}">${E(o[1])}</option>` : `<option>${E(o)}</option>`).join('')}</select></span>${err ? `<p class="ui-error" id="${id}-e" hidden>${I('alert', 'sm')}<span>${err}</span></p>` : ''}</div>`;
+  const radios = (name, legend, rows) => `<fieldset class="ui-choices ui-choices--list" style="margin:0"><legend>${legend}</legend>${rows.map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</fieldset>`;
+  const mail = (v) => /^\S+@\S+\.\S+$/.test(v), filled = (v) => v.trim() !== '';
+  const FORMS = {
+    business: { title: 'Add your business details', go: 'Save details', body: () => `<div class="ui-fields">${text('bname', 'Business name', 'Brightwater Electrical', 'data-check="filled" aria-describedby="bname-e"', 'Enter the business name')}${text('street', 'Address', '18 Foundry Lane, Preston 3072')}${text('phone', 'Phone for customers', '', 'inputmode="tel"')}</div>` },
+    customers: { title: 'Add a customer', go: 'Add customer', body: () => `<div class="ui-fields">${text('cname', 'Customer name', '', 'autofocus data-check="filled" aria-describedby="cname-e"', 'Enter a name')}${text('cmail', 'Email for invoices', '', 'type="email" data-check="mail" aria-describedby="cmail-e"', 'Enter an email address, such as office@acme.example')}</div>` },
+    bank: { title: 'Connect your bank account', go: 'Connect account', body: () => `<div class="ui-fields">${pick('bankname', 'Bank', [['', 'Choose your bank'], 'Harbour Bank', 'Southern Mutual', 'Union Street Credit'], 'Choose your bank')}${text('holder', 'Account holder', 'Brightwater Electrical', 'data-check="filled" aria-describedby="holder-e"', 'Enter the name on the account')}</div><p class="ui-help" style="margin:16px 0 0">Your bank confirms the account, usually within 1 business day.</p>` },
+    cards: { title: 'Turn on card payments', go: 'Turn on', body: () => `<p style="margin:0 0 16px">Customers get a Pay now button on every invoice. Each payment costs 1.7% plus 30 cents.</p>${radios('fee', 'Who pays the fee?', [['us', 'We pay it', 'The customer pays the invoice total'], ['them', 'The customer pays it', 'Added to the total when they pay by card']])}` },
+    invoice: { title: 'Send your first invoice', go: 'Send invoice', body: () => `<div class="ui-fields">${pick('icust', 'Customer', customers)}${text('ifor', 'What is it for?', '', 'autofocus data-check="filled" placeholder="Switchboard repair" aria-describedby="ifor-e"', 'Say what the invoice is for')}<div class="ui-field"><label class="ui-label" for="iamt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="iamt" name="iamt" inputmode="decimal" placeholder="0.00" data-check="amount" aria-describedby="iamt-e"></div><p class="ui-error" id="iamt-e" hidden>${I('alert', 'sm')}<span>Enter an amount above 0</span></p></div></div>` },
+    team: { title: 'Invite a colleague', go: 'Send invitation', body: () => `<div class="ui-fields">${text('tmail', 'Email', '', 'type="email" autofocus data-check="mail" aria-describedby="tmail-e"', 'Enter an email address, such as sam@brightwater.example')}${pick('role', 'Can', ['Create and send invoices', 'Do everything', 'Only look'])}</div>` },
+  };
+  const CHECKS = { filled, mail, amount: (v) => +v.replace(/[,$\s]/g, '') > 0 };
+  let doing = null, after = null;
+  function openStep(id, by, then) {
+    const f = FORMS[id]; doing = id; after = then;
+    $('#do-t').textContent = f.title; $('#do-b').innerHTML = f.body(); $('#do-go').textContent = f.go;
+    const sel = $('#bankname'); if (sel) { sel.dataset.check = 'filled'; sel.setAttribute('aria-describedby', 'bankname-e'); }
+    ui.open('do', by); ($('#do-b [autofocus]') ?? $('#do-b input, #do-b select'))?.focus();
+  }
+  const bad = (el, wrong) => { el.setAttribute('aria-invalid', wrong); const e = document.getElementById(el.id + '-e'); if (e) e.hidden = !wrong; };
+  $('#doform').onsubmit = (e) => {
+    e.preventDefault(); if (!doing) return;
+    const wrong = $$('[data-check]', e.target).filter((el) => { const w = !CHECKS[el.dataset.check](el.value); bad(el, w); return w; });
+    if (wrong.length) return wrong[0].focus();
+    const id = doing, data = Object.fromEntries(new FormData(e.target)), then = after; doing = null;
+    if (id === 'customers') customers.push(data.cname.trim());
+    ui.close('do', 'done'); then(id, data);
+  };
+  $('#doform').addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') bad(e.target, !CHECKS[e.target.dataset.check](e.target.value)); });
+
+  /* ---- the steps ---- */
+  const art = (body) => `<svg class="ui-art" viewBox="24 2 124 96" aria-hidden="true">${body}</svg>`;
+  const sheet = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.5"/>`, bar = (x, y, w, c = 'soft', h = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="var(--a-${c})"/>`;
+  const PICS = {
+    business: art(sheet(46, 10, 80, 82) + `<rect x="56" y="20" width="16" height="16" rx="4" fill="var(--a-main)"/>` + bar(78, 22, 36, 'line') + bar(78, 30, 24) + bar(56, 46, 60) + bar(56, 54, 48) + bar(56, 70, 28, 'shade') + bar(98, 70, 18, 'line') + bar(56, 79, 22, 'shade') + bar(98, 79, 18, 'line')),
+    customers: art(sheet(38, 14, 96, 74) + [[26, 'main'], [46, 'warm'], [66, 'leaf']].map(([y, c]) => `<circle cx="54" cy="${y + 5}" r="7" fill="var(--a-${c})"/>` + bar(68, y, 40, 'line') + bar(68, y + 7, 28)).join('') + `<circle cx="130" cy="82" r="13" fill="var(--a-main)"/><path d="M130 76v12M124 82h12" stroke="var(--a-paper)" stroke-width="3" stroke-linecap="round"/>`),
+    bank: art(`<path d="M86 12l44 22H42z" fill="var(--a-main)"/><path d="M50 40h12v34H50zM80 40h12v34H80zM110 40h12v34h-12z" fill="var(--a-soft)"/><rect x="42" y="34" width="88" height="6" fill="var(--a-main)"/><rect x="40" y="74" width="92" height="7" rx="2" fill="var(--a-main)"/><rect x="34" y="81" width="104" height="7" rx="2" fill="var(--a-line)"/><circle cx="86" cy="26" r="4" fill="var(--a-paper)"/>`),
+    cards: art(`<rect x="38" y="22" width="86" height="56" rx="7" fill="var(--a-main)"/><rect x="38" y="34" width="86" height="10" fill="var(--a-ink)"/>` + bar(48, 60, 26, 'soft', 6) + `<rect x="92" y="54" width="46" height="34" rx="6" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.5"/><path d="M106 71l6 6 12-13" fill="none" stroke="var(--a-leaf)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+    invoice: art(sheet(40, 10, 74, 82) + bar(50, 21, 30, 'main', 6) + bar(50, 36, 54) + bar(50, 44, 40) + bar(50, 60, 26, 'shade') + bar(88, 60, 16, 'line') + `<path d="M50 74h54" stroke="var(--a-line)" stroke-width="1"/>` + bar(80, 80, 24, 'main', 5) + `<circle cx="122" cy="32" r="15" fill="var(--a-warm)"/><path d="M114 32h15M123 26l6 6-6 6" fill="none" stroke="var(--a-paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
+    team: art(`<circle cx="66" cy="38" r="15" fill="var(--a-main)"/><path d="M38 86c0-17 12-27 28-27s28 10 28 27z" fill="var(--a-main)"/><circle cx="110" cy="46" r="12" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M99 86c-1-6-3-11-6-15 4-4 10-7 17-7 14 0 23 9 23 22z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M110 41v10M105 46h10" stroke="var(--a-main)" stroke-width="2.500" stroke-linecap="round"/>`),
+  };
+  const STEPS = [
+    { id: 'business', name: 'Add your business details', time: '2 min', why: 'They are printed at the top of every invoice.', go: 'Add details', did: 'Brightwater Electrical, 18 Foundry Lane, Preston 3072.' },
+    { id: 'customers', name: 'Add your first customer', time: '1 min', why: 'You need a customer before you can send an invoice. You can import the rest from a spreadsheet later.', go: 'Add a customer' },
+    { id: 'bank', name: 'Connect your bank account', time: '2 min, then 1 business day', why: 'This is where your money arrives. Your bank confirms the account, usually within 1 business day. You can carry on with the other steps.', go: 'Connect account' },
+    { id: 'cards', name: 'Turn on card payments', time: '1 min', needs: 'bank', lock: 'You can do this when your bank has confirmed the account.', short: 'Needs your bank account', why: 'Customers can press Pay now on an invoice. Each payment costs 1.7% plus 30 cents.', go: 'Turn on card payments' },
+    { id: 'invoice', name: 'Send your first invoice', time: '2 min', needs: 'customers', lock: 'Add a customer first. Then you can send them an invoice.', short: 'Needs a customer', why: 'Write what it is for and how much. We email it and tell you when it has been opened.', go: 'Create an invoice' },
+    { id: 'team', name: 'Invite your team', time: '1 min', optional: true, why: 'Colleagues can send invoices under their own name. You choose what each of them can do.', go: 'Invite a colleague' },
+  ];
+  const step = (id) => STEPS.find((s) => s.id === id);
+  let at = {}, open = null, hidden = false, gone = false, sent = null, just = null;   // at[id] = { state, by, text }
+  const state = (s) => at[s.id]?.state ?? (s.needs && at[s.needs]?.state !== 'done' ? 'locked' : 'todo');
+  const settled = (s) => ['done', 'skipped'].includes(state(s));
+  const next = () => STEPS.find((s) => state(s) === 'problem') ?? STEPS.find((s) => state(s) === 'todo');
+  const MARK = { done: 'check', waiting: 'clock', locked: 'lock', problem: 'alert', skipped: 'minus' };
+  const SAY = { done: 'Done', waiting: 'Waiting', locked: 'Cannot start yet', problem: 'Needs a fix', skipped: 'Skipped', todo: 'Not done' };
+  const mark = (st) => `<span class="mark mark--${st}">${MARK[st] ? I(MARK[st], 'sm') : ''}</span><span class="ui-sr">${SAY[st]}: </span>`;
+  const meta = (s) => { const st = state(s), a = at[s.id]; return st === 'todo' ? (s.optional ? `Optional, ${s.time}` : s.time) : st === 'locked' ? s.short : st === 'skipped' ? 'Skipped' : a.by ?? { done: '', waiting: 'Waiting for your bank', problem: 'Needs a fix' }[st]; };
+  function inside(s) {
+    const st = state(s), a = at[s.id], btn = (label, kind = '') => `<button class="ui-btn ${kind}" data-do="${s.id}">${label}</button>`;
+    if (st === 'locked') return `<p>${s.lock}</p><div class="step__go"><button class="ui-btn" data-show="${s.needs}">${at[s.needs]?.state === 'waiting' ? 'See where it is' : `Go to “${step(s.needs).name}”`}</button></div>`;
+    if (st === 'done') return `<p>${E(a.text ?? s.did ?? 'Done.')}</p>${s.id === 'customers' || s.id === 'team' ? `<div class="step__go">${btn(s.id === 'team' ? 'Invite another' : 'Add another')}</div>` : ''}`;
+    if (st === 'waiting') return `<p>Sent to ${E(a.bank)} today at 10:24 am. Banks usually answer within 1 business day, so by Tuesday 29 December.</p><p class="ui-muted">Nothing for you to do. We email you when it is confirmed.</p>`;
+    if (st === 'problem') return `<p>${E(a.bank)} could not match the account holder “${E(a.holder)}”. Enter the name exactly as it is on your bank statement.</p><div class="step__go">${btn('Correct the name', 'ui-btn--primary')}</div>`;
+    if (st === 'skipped') return `<p>You skipped this. You can still do it here, or later in Settings.</p><div class="step__go">${btn(s.go)}</div>`;
+    return `<p>${s.why}</p><div class="step__go">${btn(s.go, 'ui-btn--primary')}${s.optional ? `<button class="ui-btn ui-btn--ghost" data-skip="${s.id}">Skip this step</button>` : ''}</div>`;
+  }
+  function draw(focus) {
+    const g = $('#guide'), n = STEPS.filter((s) => state(s) === 'done').length, all = STEPS.every(settled), nx = next();
+    g.hidden = gone;
+    if (all) g.innerHTML = `<div class="end"><div><h2 id="g-t" tabindex="-1">Your account is set up</h2><p>${sent ? `Your first invoice is on its way to ${E(sent.to)}. We email you when it has been opened, and again when it is paid.` : 'You can send invoices and take payments.'}</p>${STEPS.filter((s) => state(s) === 'skipped').map((s) => `<p class="ui-muted">Skipped: “${s.name}”. You can still do it in Settings.</p>`).join('')}<div class="step__go" style="margin-top:16px"><button class="ui-btn ui-btn--primary" id="shut">Close the guide</button></div></div>${ui.art('done')}</div>`;
+    else if (hidden) g.innerHTML = `<div class="slim"><p><b id="g-t">Set up your account</b> <span class="ui-muted">${n} of ${STEPS.length} done${nx ? `. Next: ${nx.name.toLowerCase()}` : ''}</span></p><button class="ui-btn ui-btn--sm" id="toggle" aria-expanded="false">Show steps</button></div>`;
+    else g.innerHTML = `<header class="guide__head"><h2 id="g-t" tabindex="-1">Set up your account</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="toggle" aria-expanded="true">Hide steps</button><div class="guide__count"><span class="ui-num">${n} of ${STEPS.length} done</span><progress class="ui-progress" max="${STEPS.length}" value="${n}" aria-label="Steps done"></progress></div></header>
+      <ol class="steps">${STEPS.map((s) => { const st = state(s), on = open === s.id; return `<li class="step is-${st}${on ? ' is-open' : ''}${just === s.id ? ' is-new' : ''}${on && just ? ' is-just' : ''}"><h3><button class="step__head" id="h-${s.id}" data-open="${s.id}" aria-expanded="${on}" aria-controls="b-${s.id}">${mark(st)}<span class="step__name">${s.name}</span><span class="step__meta">${E(meta(s))}</span></button></h3><div class="step__body" id="b-${s.id}" ${on ? '' : 'hidden'}><div>${on ? inside(s) : ''}</div>${on ? PICS[s.id] : ''}</div></li>`; }).join('')}</ol>`;
+    $('#figs').innerHTML = [['Waiting to be paid', sent ? ui.money(sent.sum) : '$0.00', sent ? '1 invoice' : 'No invoices yet'], ['Overdue', '$0.00', ''], ['Paid this month', '$0.00', '']].map(([a, b, c]) => `<div class="ui-stat"><dt>${a}</dt><dd>${b}${c ? ` <span class="ui-delta">${c}</span>` : ''}</dd></div>`).join('');
+    just = null; if (focus) document.getElementById(focus)?.focus({ focusVisible: false });
+  }
+  const setOpen = (id) => { open = id; };
+  function finished(id, data) {
+    const s = step(id), was = at[id];
+    const texts = { customers: `${customers.length === 1 ? '1 customer' : customers.length + ' customers'}: ${customers.slice(-3).join(', ')}.`, cards: 'Customers can pay your invoices by card.', invoice: `Sent to ${data.icust} for ${ui.money(+(data.iamt ?? '0').replace(/[,$\s]/g, ''))}.`, team: `Invitation sent to ${data.tmail}.` };
+    if (id === 'bank') { at.bank = { state: 'waiting', bank: data.bankname, holder: data.holder }; setTimeout(confirmed, 9000); } else at[id] = { state: 'done', text: texts[id] };
+    if (id === 'invoice') sent = { to: data.icust, sum: +data.iamt.replace(/[,$\s]/g, '') };
+    if (was?.state !== 'done') { just = id; const n = next(); setOpen(n ? n.id : STEPS.find((x) => !settled(x))?.id ?? null); }
+    const all = STEPS.every(settled); if (all) hidden = false;
+    draw(all ? 'g-t' : 'h-' + (open ?? id));
+    ui.say(`${s.name}: ${id === 'bank' ? 'waiting for your bank' : 'done'}. ${STEPS.filter((x) => state(x) === 'done').length} of ${STEPS.length} done.${open && !all ? ' Next: ' + step(open).name : ''}`);
+  }
+  /* The bank answers later. In the demo that takes 9 seconds. Nothing on the page moves but its own row. */
+  function confirmed() {
+    if (at.bank?.state !== 'waiting') return;
+    const f = document.activeElement?.id; at.bank = { state: 'done', text: `${at.bank.bank}, confirmed today.` }; just = 'bank';
+    const idle = open === 'bank' || !open || state(step(open)) !== 'todo'; if (idle) setOpen(next()?.id ?? null);
+    draw(f && f !== 'do' ? f : undefined); note('Your bank account is confirmed', idle ? {} : { action: 'Turn on cards', onAction() { setOpen('cards'); draw('h-cards'); } });
+  }
+  $('#guide').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'toggle') { hidden = !hidden; draw('toggle'); }
+    else if (b.id === 'shut') { gone = true; draw(); const h = $('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus(); note('Setup guide closed', { action: 'Undo', onAction() { gone = false; draw('g-t'); } }); }
+    else if (b.dataset.open) { setOpen(open === b.dataset.open ? null : b.dataset.open); draw(b.id); }
+    else if (b.dataset.show) { setOpen(b.dataset.show); draw('h-' + b.dataset.show); }
+    else if (b.dataset.do) { openStep(b.dataset.do, b, finished); const a = at[b.dataset.do]; if (a?.holder) { $('#bankname').value = a.bank; $('#holder').value = a.holder; $('#holder').select(); } }
+    else if (b.dataset.skip) { const id = b.dataset.skip, before = open; at[id] = { state: 'skipped' }; setOpen(next()?.id ?? STEPS.find((x) => !settled(x))?.id ?? null); draw(STEPS.every(settled) ? 'g-t' : 'h-' + (open ?? id)); note(`Skipped “${step(id).name}”`, { action: 'Undo', onAction() { delete at[id]; gone = false; setOpen(before); draw('h-' + id); } }); }
+  };
+  function start(name) {
+    at = { business: { state: 'done' } }; hidden = gone = false; sent = null; customers.length = 0;
+    const cust = () => { customers.push('Bellbird Primary School', 'Okafor Property Management'); at.customers = { state: 'done', by: 'Done by Marcus Lee', text: 'Marcus Lee added Bellbird Primary School and Okafor Property Management yesterday.' }; };
+    if (name === 'half') { cust(); at.team = { state: 'done', text: 'Marcus Lee has joined.' }; }
+    if (name === 'waiting') { cust(); at.bank = { state: 'waiting', bank: 'Harbour Bank', holder: 'Brightwater Electrical' }; at.team = { state: 'done', text: 'Marcus Lee has joined.' }; sent = { to: 'Bellbird Primary School', sum: 480 }; at.invoice = { state: 'done', text: 'Sent to Bellbird Primary School for $480.00.' }; }
+    if (name === 'problem') { cust(); at.bank = { state: 'problem', bank: 'Harbour Bank', holder: 'Brightwater Electric' }; at.team = { state: 'done', text: 'Marcus Lee has joined.' }; }
+    if (name === 'hidden') { hidden = true; cust(); }
+    if (name === 'done') { cust(); at.bank = { state: 'done' }; at.cards = { state: 'done' }; at.invoice = { state: 'done' }; at.team = { state: 'skipped' }; sent = { to: 'Bellbird Primary School', sum: 480 }; }
+    open = name === 'waiting' ? 'cards' : next()?.id ?? null; draw();
+  }
+  document.addEventListener('ui:state', (e) => start(e.detail.state)); start(ui.state);
+</script>
+</body>
+</html>

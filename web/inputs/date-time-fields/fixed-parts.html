@@ -20,7 +20,7 @@
   .wrap { --w: 420px; }
   .seg { padding: 0 7px; gap: 0; cursor: text; font-variant-numeric: tabular-nums; }
   .seg > span { color: var(--text-muted); white-space: pre; user-select: none; }
-  .seg > input { min-width: 24px; width: calc(var(--n) * 1ch + 5px); height: 24px; padding: 0 2px; border: 0; border-radius: 4px; outline: 0; background: none; text-align: center; font-size: inherit; line-height: 24px; font-variant-numeric: inherit; caret-color: transparent; appearance: none; }
+  .seg > input { margin: 0 1px; min-width: 24px; width: calc(var(--n) * 1ch + 5px); height: 24px; padding: 0 2px; border: 0; border-radius: 4px; outline: 0; background: none; text-align: center; font-size: inherit; line-height: 24px; font-variant-numeric: inherit; caret-color: transparent; appearance: none; }
   .seg > input::placeholder { color: var(--text-muted); opacity: 1; } .seg > input:hover { background: var(--wash-2); }
   .seg > input:focus { background: var(--primary); color: var(--on-primary); } .seg > input:focus::placeholder { color: var(--on-primary); } .seg > input::selection { background: transparent; color: inherit; }
   .seg > .gap { flex: 1; } .seg > [data-k="h"] { text-align: right; } .seg > [data-k="p"] { margin-left: 3px; width: calc(2ch + 12px); }
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = PARTS.map(([k, name, hint, n], i) => `${['', '/', '/', '   ', ':', ''][i] ? `<span aria-hidden="true">${['', '/', '/', '   ', ':', ''][i]}</span>` : ''}<input id="${id}-${k}" data-k="${k}" role="spinbutton" aria-label="${name}" inputmode="${k === 'p' ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" placeholder="${hint}" style="--n:${n}"${i ? ' tabindex="0"' : ''}>`).join('') + '<span class="gap"></span>';
     const inputs = $$('input', el), spec = (k) => PARTS.find((x) => x[0] === k), days = () => (v.m ? make(v.y ?? 2024, v.m, 0).getDate() : 31);
     const text = (k) => (v[k] == null ? '' : k === 'p' ? ['am', 'pm'][v[k]] : k === 'y' ? String(v[k]) : k === 'h' ? String(v[k]) : pad(v[k]));
-    const time = () => (PARTS.every(([k]) => v[k] != null) ? new Date(v.y, v.m - 1, v.d, (v.h % 12) + v.p * 12, v.i) : null);
+    const time = () => (PARTS.every(([k]) => v[k] != null) && v.d <= days() ? new Date(v.y, v.m - 1, v.d, (v.h % 12) + v.p * 12, v.i) : null);
     function draw() {
       for (const i of inputs) { const k = i.dataset.k, [, , , , lo, hi] = spec(k); i.value = buffer && i === document.activeElement ? buffer : text(k); if (v[k] == null) i.removeAttribute('aria-valuenow'); else i.setAttribute('aria-valuenow', v[k]); i.setAttribute('aria-valuemin', lo); i.setAttribute('aria-valuemax', k === 'd' ? days() : hi); i.setAttribute('aria-valuetext', v[k] == null ? 'empty' : k === 'm' ? D.MONTHS[v[k] - 1] : text(k)); }
       judge();
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (n > hi) { buffer = c; n = +c; }
       v[k] = k === 'y' ? (buffer.length === 4 ? n : null) : k === 'i' ? n : n || null;
       const full = buffer.length === len || (k !== 'y' && n * 10 > (k === 'h' ? 23 : hi)); draw(); // no second figure could follow: go on
-      if (full) { buffer = ''; if (k !== 'y' || v.y) fit(); draw(); if (!go(i, 1)) i.select(); }
+      if (full) { buffer = ''; if (k === 'y' && v.y) fit(); draw(); /* not before the year: 29 02 may still be a leap year */ if (!go(i, 1)) i.select(); }
     }
     el.addEventListener('keydown', (e) => {
       const i = e.target, k = i.dataset.k; if (!k) return; const by = { ArrowUp: 1, ArrowDown: -1, PageUp: 15, PageDown: -15 }[e.key];
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (e.key === 'Home') { e.preventDefault(); inputs[0].focus(); } else if (e.key === 'End') { e.preventDefault(); inputs.at(-1).focus(); }
       else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); if (v[k] == null && !buffer) go(i, -1); else { v[k] = null; buffer = ''; note = ''; draw(); } }
       else if (e.key === 'Enter') { e.preventDefault(); i.blur(); }
-      else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (/[/.:, -]/.test(e.key)) { if (buffer) { buffer = ''; fit(); go(i, 1); draw(); } } else digit(i, e.key); }
+      else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (/[/.:, -]/.test(e.key)) { if (buffer) { buffer = ''; go(i, 1); draw(); } } else digit(i, e.key); }
     });
     /* Phone keyboards send text and no keys */
     el.addEventListener('beforeinput', (e) => { if (!e.target.dataset.k) return; e.preventDefault(); if (e.data) [...e.data].forEach((c) => digit(document.activeElement, c)); else if (e.inputType.startsWith('delete')) { v[e.target.dataset.k] = null; buffer = ''; draw(); } });
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const when = (t) => `${long(t)}, ${clock(t.getHours() * 60 + t.getMinutes())}`;
   function judge() {
     if (!A || !B) return; const a = A.time(), b = B.time(), miss = (f) => PARTS.filter(([k]) => f.v[k] == null).map(([k, n]) => (k === 'p' ? 'am or pm' : `the ${n.toLowerCase()}`));
-    const put = (f, id, html, bad) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && !inside; p.className = `back${show ? ' is-bad' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${html}</span>` : bad ? '' : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
+    const put = (f, id, html, bad) => { f.bad = bad; const p = $(`#b-${id}`), inside = f.el.contains(document.activeElement), show = bad && !inside; p.className = `back${show ? ' is-bad' : ''}`; const h = show ? `${icon('alert', 'sm')}<span>${f.note ? `${f.note} ` : ''}${html}</span>` : bad ? f.note : html; if (p.innerHTML !== h) p.innerHTML = h; for (const i of $$('input', f.el)) { if (show) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); } };
     const line = (f, id, t, extra) => (!t ? put(f, id, `Add ${miss(f).join(' and ')}.`, true) : t > NOW ? put(f, id, `${when(t)} is still to come.`, true) : put(f, id, `${f.note ? `${f.note} ` : ''}${when(t)}${extra ?? ''}`, false));
     line(A, 'in', a); if (a && b && b <= a) put(B, 'out', `That is before the clock-in, ${when(a)}.`, true); else line(B, 'out', b, a && b && !A.bad ? b - a > 864e5 ? `. That is ${Math.round((b - a) / 864e5)} ${b - a < 129.6e6 ? 'day' : 'days'} after the clock-in. Check the dates.` : `. ${length((b - a) / 6e4)} worked.` : '');
   }

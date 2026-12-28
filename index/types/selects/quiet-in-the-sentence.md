@@ -97,6 +97,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 - [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
 
 ## Tested by agents, not by people

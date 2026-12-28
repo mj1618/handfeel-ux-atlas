@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizontal timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* the line: a mark, what happened, and the time */
+  .day { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .day + .tl { margin-bottom: var(--sp-5); }
+  .tl { margin: 0; padding: 0; list-style: none; }
+  .tl > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding-bottom: var(--sp-4); }
+  .tl > li::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 2px; background: var(--line); }
+  .tl > li:last-child::before { display: none; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .mark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 3px var(--surface); color: var(--text-muted); }
+  .mark .ui-icon { width: 16px; height: 16px; }
+  .mark--warn { color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn) inset, 0 0 0 3px var(--surface); }
+  .mark .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .what { min-width: 0; padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; }
+  .what b { font-weight: var(--fw-strong); }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at { padding-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .is-new { animation: arrive 1.8s; border-radius: var(--r-md); } @keyframes arrive { from { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  .wrap { max-width: 1160px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .tools > .ui-row { gap: 4px; }
+  .line { position: relative; height: 300px; margin-top: var(--sp-2); touch-action: pan-y; }
+  .axis { position: absolute; left: 0; right: 0; bottom: 44px; height: 2px; background: var(--line-press); }
+  .axis i { position: absolute; left: 0; top: 0; height: 2px; background: var(--text); }
+  .tick { position: absolute; bottom: 8px; padding-left: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; }
+  .tick::before { content: ""; position: absolute; left: 0; bottom: 4px; height: 26px; width: 1px; background: var(--line); }
+  .today { position: absolute; bottom: 44px; top: 0; width: 0; border-left: 2px solid var(--accent); } .today span { position: absolute; top: 0; left: 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); color: var(--accent); background: var(--surface); }
+  .today.is-flip span { left: auto; right: 6px; }
+  .pt { position: absolute; bottom: 45px; width: 0; }
+  .pt__stem { position: absolute; bottom: 0; left: -.5px; width: 1px; background: var(--line-press); }
+  .pt__dot { position: absolute; left: -12px; bottom: -12px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: inherit; font-size: 12px; font-weight: var(--fw-strong); cursor: pointer; border-radius: 50%; }
+  .pt__dot::before { content: ""; position: absolute; inset: 5px; border: 2px solid var(--text); border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--surface); }
+  .pt__dot span { position: relative; }
+  .is-next .pt__dot::before { background: var(--surface); }
+  .is-many .pt__dot::before { display: none; } .is-many .pt__dot span { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--text); border-radius: 50%; background: var(--text); color: var(--surface); box-shadow: 0 0 0 3px var(--surface); }
+  .is-many.is-next .pt__dot span { background: var(--surface); color: var(--text); }
+  [aria-pressed="true"].pt__dot::before { border-color: var(--accent); background: var(--accent); } .is-many .pt__dot[aria-pressed="true"] span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .pt__lab { position: absolute; left: -10px; width: 150px; padding: 4px 8px 4px 9px; border: 0; border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .pt__lab b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: var(--fw-strong); } .pt__lab span { color: var(--text-muted); }
+  .pt__lab:hover { background: var(--wash-1); } .is-on > .pt__lab { background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+  .is-next .pt__lab b { font-weight: var(--fw-medium); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: start; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 104px; }
+  .card h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .card li h2 { font-size: var(--fs-14); line-height: 20px; }
+  .key { display: flex; gap: var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 12px; height: 12px; border: 2px solid var(--text); border-radius: 50%; background: var(--text); } .key span + span i { background: var(--surface); }
+  @media (max-width: 720px) { .line { height: 104px; } .pt__lab, .pt__stem { display: none; } .pt__dot { width: 44px; height: 44px; left: -22px; bottom: -22px; } .pt__dot::before { inset: 14px; } .tools { justify-content: space-between; } .card { grid-template-columns: minmax(0, 1fr); } .card .ui-row { order: -1; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <div class="top"><h1>Harbour Bakery</h1>
+    <div class="tools"><div class="ui-row"><button class="ui-btn ui-btn--icon ui-btn--sm" id="prevw" aria-label="Earlier"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--sm" id="today">Today</button><button class="ui-btn ui-btn--icon ui-btn--sm" id="nextw" aria-label="Later"><i data-ui-icon="chevron-right sm"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="How much time" id="zoom"><button aria-pressed="true" data-value="month">Month</button><button aria-pressed="false" data-value="quarter">Quarter</button><button aria-pressed="false" data-value="year">Year</button></span></div></div>
+  <div class="line" id="line" role="group" aria-label="Events by date, arrow keys move from event to event"></div>
+  <section class="card" id="card" aria-live="polite" aria-label="Chosen event"></section>
+  <p class="key"><span><i></i>Happened</span><span><i></i>Planned</span></p>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const NOW = '2026-12-28T14:52';
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const daysTo = (at) => Math.round((dOf(at) - ui.date.today()) / 864e5);
+  const minsTo = (at) => daysTo(at) * 1440 + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) - (14 * 60 + 52);
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const dayName = (at) => { const n = daysTo(at), d = dOf(at); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : `${WEEK[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() === 2026 || n > 0 ? '' : ' ' + d.getFullYear()}`; };
+  const shortDay = (at) => { const d = dOf(at); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], malik: ['Malik Osei', 'MO', 2], nina: ['Nina Castellano', 'NC', 4] };
+  const who = (p) => PEOPLE[p][0], face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const byDay = (list) => list.reduce((g, e) => { const k = e.at.slice(0, 10), last = g[g.length - 1]; if (last && last.k === k) last.items.push(e); else g.push({ k, items: [e] }); return g; }, []);
+  /* id, when, kind (message, order, money, file), icon, who, what happened, words or detail */
+  const EVENTS = [
+    ['inv', '2026-12-28T11:05', 'money', 'receipt', 'priya', 'Invoice INV-2046 sent to Nina Castellano', '$1,980.00 for PO 7731, due Monday 11 January'],
+    ['po', '2026-12-28T10:32', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Thanks, the chairs look great. Could you put our PO number, 7731, on the invoice before you send it?'],
+    ['scratch', '2026-12-28T10:15', 'message', 'edit', 'malik', 'Note', 'One chair has a scratched backrest. A replacement is packed and goes out on Wednesday.'],
+    ['done', '2026-12-28T09:50', 'order', 'check', '', 'Order #1048 delivered', 'Signed for by Nina Castellano'],
+    ['held', '2026-12-28T08:05', 'order', 'alert', '', 'Delivery stopped for 40 minutes', 'Harbour Road was closed'],
+    ['left', '2026-12-28T06:10', 'order', 'truck', '', 'Order #1048 left the warehouse', '4 boxes'],
+    ['packed', '2026-12-24T14:20', 'order', 'box', 'malik', 'Order #1048 packed', '24 café chairs in 4 boxes'],
+    ['deposit', '2026-12-24T11:30', 'money', 'bank', '', 'Deposit of $1,980.00 received', 'Bank transfer for order #1048'],
+    ['call', '2026-12-24T09:12', 'message', 'phone', 'priya', 'Call with Nina Castellano, 6 minutes', 'She needs the delivery before 10 am. After that the lane is closed to vans.'],
+    ['confirm', '2026-12-23T16:06', 'order', 'mail', '', 'Order confirmation emailed to Nina Castellano', ''],
+    ['placed', '2026-12-23T16:05', 'order', 'cart', 'nina', 'Order #1048 placed', '24 café chairs, $3,960.00'],
+    ['quote', '2026-12-21T13:40', 'file', 'file', 'priya', 'Quote Q-318.pdf added', '24 café chairs, 212 KB'],
+    ['ask', '2026-12-21T10:18', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'We are opening a second room in January. What would 24 of the oak café chairs cost, delivered?'],
+    ['m1', '2026-11-26T15:10', 'money', 'bank', '', 'Payment of $2,340.00 received', 'INV-1987, paid in full'],
+    ['m2', '2026-11-19T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1987, due in 7 days'],
+    ['o1', '2026-11-13T08:40', 'order', 'check', '', 'Order #1031 delivered', 'Signed for by Theo Marsh'],
+    ['m3', '2026-11-12T16:20', 'money', 'receipt', 'priya', 'Invoice INV-1987 sent', '$2,340.00, due 26 November'],
+    ['o2', '2026-11-10T11:02', 'order', 'cart', 'nina', 'Order #1031 placed', '6 round tables, $2,340.00'],
+    ['c1', '2026-11-09T14:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 11 minutes', 'Talked through table sizes. 70 cm fits along the window.'],
+    ['f1', '2026-10-22T10:05', 'file', 'image', 'nina', 'Floor plan.png added', 'Sent with an email, 1.4 MB'],
+    ['c2', '2026-10-22T10:04', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Here is the floor plan. The window side is 6.2 metres long.'],
+    ['n1', '2026-10-14T12:15', 'message', 'edit', 'malik', 'Note', 'Deliveries go through the back lane, not the shop door.'],
+    ['m4', '2026-09-30T09:30', 'money', 'bank', '', 'Payment of $864.00 received', 'INV-1902, paid in full'],
+    ['o3', '2026-09-18T13:25', 'order', 'check', '', 'Order #1019 delivered', 'Left with the front counter'],
+    ['m5', '2026-09-16T10:10', 'money', 'receipt', 'priya', 'Invoice INV-1902 sent', '$864.00, due 30 September'],
+    ['o4', '2026-09-15T17:45', 'order', 'cart', 'nina', 'Order #1019 placed', '12 seat cushions, $864.00'],
+    ['c3', '2026-08-27T11:20', 'message', 'phone', 'priya', 'Call with Nina Castellano, 4 minutes', 'Happy with the stools. Will need cushions before winter ends.'],
+    ['m6', '2026-07-31T10:00', 'money', 'undo', 'priya', 'Refund of $95.00 sent', 'One stool returned, order #1002'],
+    ['n2', '2026-07-29T09:40', 'message', 'edit', 'priya', 'Note', 'Return agreed: one stool has a loose leg. No need to send it back.'],
+    ['f2', '2026-07-28T16:55', 'file', 'image', 'nina', 'Loose leg.jpg added', 'Sent with an email, 2.1 MB'],
+    ['c4', '2026-07-28T16:54', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'One of the stools wobbles, photo attached. Can we send it back?'],
+    ['m7', '2026-07-14T09:15', 'money', 'bank', '', 'Payment of $1,140.00 received', 'INV-1836, 5 days late'],
+    ['m8', '2026-07-10T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1836, 1 day late'],
+    ['o5', '2026-06-29T08:30', 'order', 'check', '', 'Order #1002 delivered', 'Signed for by Nina Castellano'],
+    ['m9', '2026-06-25T15:00', 'money', 'receipt', 'priya', 'Invoice INV-1836 sent', '$1,140.00, due 9 July'],
+    ['o6', '2026-06-24T10:35', 'order', 'cart', 'nina', 'Order #1002 placed', '12 bar stools, $1,140.00'],
+    ['c5', '2026-05-19T14:00', 'message', 'calendar', 'priya', 'Meeting with Nina Castellano and Theo Marsh', 'Visited the showroom. Interested in stools for the counter first.'],
+    ['f3', '2026-04-08T11:30', 'file', 'file', 'priya', 'Trade agreement.pdf added', 'Signed by both, 340 KB'],
+    ['c6', '2026-04-07T09:50', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Signed copy attached. Looking forward to working with you.'],
+    ['m10', '2026-03-20T10:20', 'money', 'bank', '', 'Payment of $410.00 received', 'INV-1744, paid in full'],
+    ['o7', '2026-03-12T09:05', 'order', 'check', '', 'Order #987 delivered', 'Signed for by Theo Marsh'],
+    ['m11', '2026-03-11T16:40', 'money', 'receipt', 'priya', 'Invoice INV-1744 sent', '$410.00, due 25 March'],
+    ['o8', '2026-03-10T12:12', 'order', 'cart', 'nina', 'Order #987 placed', '2 sample chairs, $410.00'],
+    ['c7', '2026-03-05T10:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 14 minutes', 'First call. Wants two sample chairs before ordering more.'],
+    ['new', '2026-03-02T09:14', 'message', 'user-plus', 'priya', 'Customer created', 'From the enquiry form'],
+  ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
+  const DAY = 864e5, t = (at) => dOf(at).getTime() + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) * 6e4, NOWT = t(NOW);
+  const NAMES = { inv: 'Balance invoiced', done: 'Delivered', packed: 'Packed', deposit: 'Deposit paid', placed: 'Order #1048 placed', ask: 'Asked for a quote', m6: 'Refund of $95', c5: 'Showroom visit', f3: 'Trade agreement', c7: 'First call', new: 'Customer created', m1: '$2,340 paid', m7: '$1,140 paid', c1: 'Call about tables', call: 'Call with Nina', quote: 'Quote sent' };
+  let items = EVENTS.filter((e) => ['done', 'deposit', 'placed', 'ask'].includes(e.id) || (e.at < '2026-12' && (e.kind === 'order' || ['m6', 'c5', 'f3', 'c7', 'new', 'm1', 'm7', 'c1'].includes(e.id)))).map((e) => ({ ...e, name: NAMES[e.id] || e.title }));
+  items.push({ id: 'n1x', at: '2026-12-30T07:00', name: 'Replacement chair', text: 'Courier booked, 7:00 to 8:00 am', plan: 1 }, { id: 'n2x', at: '2027-01-11T09:00', name: 'INV-2046 due', text: '$1,980.00', plan: 1 }, { id: 'n3x', at: '2027-01-15T10:00', name: 'Visit the second room', text: 'Malik Osei, 10:00 am', plan: 1 });
+  items.sort((a, b) => t(a.at) - t(b.at));
+  const SPAN = { month: 35, quarter: 98, year: 371 }, STEP = { month: 28, quarter: 90, year: 180 };
+  let zoom = SPAN[ui.state] ? ui.state : 'month', from, on = 'done', groups = [];
+  const home = () => { from = NOWT - SPAN[zoom] * DAY * (zoom === 'year' ? .84 : zoom === 'quarter' ? .66 : .3); };
+  const nice = (e) => `${dayName(e.at)}, ${clock(e.at)}`;
+  const line = $('#line');
+  const draw = (focus) => {
+    const W = line.clientWidth, span = SPAN[zoom] * DAY, x = (ms) => (ms - from) / span * W, narrow = matchMedia('(max-width: 720px)').matches;
+    const gap = narrow ? 40 : 22, seen = items.filter((e) => x(t(e.at)) > 6 && x(t(e.at)) < W - 6);
+    /* events closer than a finger or a dot become one numbered dot; done and planned never mix */
+    groups = []; for (const e of seen) { const g = groups[groups.length - 1], px = x(t(e.at)); if (g && px - g.end < gap && !!g.items[0].plan === !!e.plan) { g.items.push(e); g.end = px; } else groups.push({ items: [e], x: px, end: px }); }
+    groups.forEach((g, i) => { g.x = (g.x + g.end) / 2; if (i && g.x - groups[i - 1].x < gap + 4) g.x = groups[i - 1].x + gap + 4; });
+    /* from the right: a label sits above every later label it reaches over, so no stem ever crosses words */
+    const RH = 62, max = 4;
+    for (let i = groups.length - 1; i >= 0; i--) { const g = groups[i], w = Math.min(150, W - g.x + 8, Math.max((g.items.length > 1 ? 9 : g.items[0].name.length) * 7.2, g.items.length > 1 ? 110 : 44) + 20), over = groups.slice(i + 1).filter((q) => q.row >= 0 && q.x - 12 < g.x + w); g.w = w; g.row = W - g.x < 76 ? -1 : over.length ? Math.max(...over.map((q) => q.row)) + 1 : 0; if (g.row >= max) g.row = -1; }
+    const ticks = []; const d = new Date(from); d.setHours(0, 0, 0, 0);
+    if (zoom === 'month') { while (d.getDay() !== 1) d.setDate(d.getDate() + 1); for (; d.getTime() < from + span; d.setDate(d.getDate() + 7)) ticks.push([d.getTime(), `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`]); }
+    else { d.setDate(1); d.setMonth(d.getMonth() + 1); for (let i = 0; d.getTime() < from + span; d.setMonth(d.getMonth() + 1), i++) if (!(narrow && zoom === 'year' && i % 3)) ticks.push([d.getTime(), `${MONTHS[d.getMonth()].slice(0, 3)}${d.getMonth() === 0 || !i ? ` ${d.getFullYear()}` : ''}`]); }
+    const nx = x(NOWT), top = Math.max(...groups.map((g) => g.row), 0);
+    if (!narrow) line.style.height = `${Math.max(3, top + 1) * RH + 104}px`; else line.style.height = '';
+    line.innerHTML = `${nx > 0 && nx < W ? `<div class="today${nx > W - 60 ? ' is-flip' : ''}" style="left:${nx}px"><span>Today</span></div>` : ''}<div class="axis"><i style="width:${Math.max(0, Math.min(W, nx))}px"></i></div>${ticks.filter(([ms]) => x(ms) < W - 44).map(([ms, s]) => `<span class="tick" style="left:${x(ms)}px">${s}</span>`).join('')}`
+      + groups.map((g, i) => { const a = g.items[0], many = g.items.length > 1, is = g.items.some((e) => e.id === on), y = 34 + g.row * RH, name = many ? `${g.items.length} events` : a.name, when = many ? `${shortDay(a.at)}${shortDay(g.items[g.items.length - 1].at) !== shortDay(a.at) ? ` to ${shortDay(g.items[g.items.length - 1].at)}` : ''}` : shortDay(a.at);
+        return `<div class="pt${a.plan ? ' is-next' : ''}${many ? ' is-many' : ''}${is ? ' is-on' : ''}" style="left:${g.x}px">${g.row < 0 ? '' : `<span class="pt__stem" style="height:${y}px"></span><button class="pt__lab" tabindex="-1" aria-hidden="true" data-g="${i}" style="bottom:${y - 4}px;width:${g.w}px"><b>${h(name)}</b><span>${when}</span></button>`}<button class="pt__dot" data-g="${i}" aria-pressed="${is}" tabindex="${is ? 0 : -1}" aria-label="${h(name)}, ${when}${a.plan ? ', planned' : ''}"><span>${many ? g.items.length : ''}</span></button></div>`; }).join('');
+    if (!$('.pt__dot[tabindex="0"]')) $('.pt__dot')?.setAttribute('tabindex', 0);
+    if (focus) $('.pt__dot[aria-pressed="true"]')?.focus();
+    const g = groups.find((q) => q.items.some((e) => e.id === on)), list = g ? g.items : items.filter((e) => e.id === on), at = items.findIndex((e) => e.id === list[0]?.id), last = items.findIndex((e) => e.id === list[list.length - 1]?.id);
+    const one = (e) => `<h2>${h(e.title || e.name)}</h2><p class="ui-muted">${nice(e)}${e.plan ? ', planned' : ''}</p>${e.text ? `<p>${h(e.text)}</p>` : ''}`;
+    $('#card').innerHTML = `<div>${list.length > 1 ? `<ul>${list.slice(0, 4).map((e) => `<li>${one(e)}</li>`).join('')}</ul>${list.length > 4 ? `<p class="ui-muted" style="margin-top:12px">and ${list.length - 4} more</p>` : ''}${zoom !== 'month' ? `<button class="ui-btn ui-btn--sm" style="margin-top:12px" id="closer">Zoom in on these ${list.length}</button>` : ''}` : list.length ? one(list[0]) : ''}</div><div class="ui-row"><button class="ui-btn ui-btn--sm" id="prev" ${at <= 0 ? 'disabled' : ''}>Previous</button><button class="ui-btn ui-btn--sm" id="next" ${last >= items.length - 1 ? 'disabled' : ''}>Next</button></div>`;
+  };
+  const reveal = (id) => { const ms = t(items.find((e) => e.id === id).at), span = SPAN[zoom] * DAY; if (ms < from + span * .04) from = ms - span * .3; if (ms > from + span * .94) from = ms - span * .7; };
+  const step = (n, focus, back) => { const g = groups.find((q) => q.items.some((e) => e.id === on)), list = g ? g.items : [items.find((e) => e.id === on)]; const i = n > 0 ? items.indexOf(list[list.length - 1]) + 1 : items.indexOf(list[0]) - 1; if (!items[i]) return; on = items[i].id; reveal(on); draw(focus); if (back) { const b = $(back); (b.disabled ? $(back === '#next' ? '#prev' : '#next') : b).focus(); } };
+  const pan = (n) => { from += n * STEP[zoom] * DAY; const lo = t(items[0].at) - SPAN[zoom] * DAY * .1, hi = t(items[items.length - 1].at) - SPAN[zoom] * DAY * .8; from = Math.max(Math.min(lo, hi), Math.min(Math.max(lo, hi), from)); draw(); };
+  line.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { on = groups[b.dataset.g].items[0].id; draw(true); } });
+  line.addEventListener('keydown', (e) => { if (!e.target.closest('.pt__dot')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1, true); } if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); on = items[e.key === 'Home' ? 0 : items.length - 1].id; reveal(on); draw(true); } });
+  document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'prev') step(-1, false, '#prev'); if (id === 'next') step(1, false, '#next'); if (id === 'prevw') pan(-1); if (id === 'nextw') pan(1); if (id === 'today') { home(); draw(); }
+    if (id === 'closer') setZoom(zoom === 'year' ? 'quarter' : 'month', true); });
+  const setZoom = (z, focus) => { zoom = z; $$('#zoom button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === z)); const ms = t(items.find((e) => e.id === on).at), span = SPAN[z] * DAY; home(); if (ms < from + span * .05 || ms > from + span * .95) from = ms - span / 2; draw(focus); };
+  $('#zoom').addEventListener('ui:change', () => setZoom($('#zoom [aria-pressed="true"]').dataset.value));
+  let w = 0; new ResizeObserver(() => { if (line.clientWidth !== w) { w = line.clientWidth; draw(); } }).observe(line);
+  if (ui.state === 'few') { items = items.filter((e) => ['done', 'n2x'].includes(e.id)); }
+  setZoom(zoom);
+}
+</script>
+</body>
+</html>

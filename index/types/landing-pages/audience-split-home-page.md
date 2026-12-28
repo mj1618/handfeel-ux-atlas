@@ -18,22 +18,22 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header: name, Sign in. After a choice also the switch: For managers, For employees, For payroll
 2. First screen: a headline that is true for all, one sentence with what it is that ends in the question "Which one are you?"
-3. Three equal doors in a row. Each: "I manage a team" as title, what they can do here, two facts they want to know first (price, what is needed), and where it leads: "For managers"
+3. Three equal choices in a row. Each: "I manage a team" as title, what they can do here, two facts they want to know first (price, what is needed), and where it leads: "For managers"
 4. "Something else?" with phone and email for everybody else
 5. The page of a group: headline, sentence, its own main action on the first screen, three points, a picture made for them, three questions of that group
 6. Actions: managers "Start free for 30 days"; employees their mobile number and "Text me the link"; payroll "Download a sample file"
 
 ## Flow
 
-1. The visitor reads three titles and presses one. The whole door can be pressed
+1. The visitor reads three titles and presses one. The whole box can be pressed
 2. The page of the group opens at the top. The switch appears in the header, with this group marked
-3. Wrong door: press another in the switch. No way back is needed
+3. Wrong choice: press another in the switch. No way back is needed
 4. Next visit: the page of the last choice opens at once, with one line on top: "You are on the page for managers, like last time. Choose another"
 5. A link in a letter or an advert leads straight to the page of the group, and the question is never seen
 
 ## Behaviour
 
-- Two to four doors. With more, group by task instead
+- Two to four choices. With more, group by task instead
 - Titles in the first person and exclusive: "I manage a team", "I work shifts", "I run payroll". No "Solutions for enterprises"
 - Order: the largest group first. All three look the same; none is the "right" one
 - The choice is kept on the device, not in an account, and changes with every use of the switch. The name in the header always leads back to the question
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: the doors in order, each one link
+- Tab: the choices in order, each one link
 - Enter: open
 - After opening: focus is on the headline of the new page
 - Back in the browser: the question again
@@ -60,11 +60,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The doors are three rows with title, one sentence and the link; the two facts are left out so that all three fit on the first screen and a half. After the choice the switch is a row of three tabs under the header and stays there. The number field opens the number keys.
+The choices are three rows with title, one sentence and the link; the two facts are left out so that all three fit on the first screen and a half. After the choice the switch is a row of three tabs under the header and stays there. The number field opens the number keys.
 
 ## Accessibility
 
-- Each door is one link; its name begins with the title
+- Each choice is one link; its name begins with the title
 - The switch is a nav named "Pages for", the current one has aria-current
 - The title of the browser tab changes with the group
 - The line about the last visit comes before the main content and does not move it later
@@ -74,7 +74,7 @@ The doors are three rows with title, one sentence and the link; the two facts ar
 - Question: "Which one are you?" straight before the choices
 - Choices: "I work shifts" and below it "See your shifts, swap them and ask for leave."
 - Always with "for": "For employees" is about them; "Employees" could be a list of people
-- Answer the first worry on the door: "Free for employees"
+- Answer the first worry in the choice: "Free for employees"
 
 ## The same job elsewhere
 

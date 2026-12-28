@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared onboarding checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The mark in front of a step: empty ring, tick, clock, lock, dash, alert */
+  .mark { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-field); color: var(--text-muted); }
+  .mark .ui-icon { width: 14px; height: 14px; }
+  .mark--done { border-color: var(--strong); background: var(--strong); color: var(--on-strong); } .mark--done .ui-icon { stroke-width: 2.5; }
+  .mark--waiting, .mark--locked, .mark--problem { border-color: transparent; } .mark:is(.mark--waiting, .mark--locked, .mark--problem) .ui-icon { width: 18px; height: 18px; }
+  .mark--problem { color: var(--bad); }
+  .mark--locked .ui-icon { width: 16px; height: 16px; }
+  @media (prefers-reduced-motion: no-preference) { .is-new .mark--done { animation: tick var(--dur-3) var(--ease-spring); } @keyframes tick { from { scale: .4; } } }
+  .page { width: min(1040px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); display: grid; gap: var(--sp-6); }
+  body { background: var(--surface); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: start; }
+  .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top h1:focus { outline: 0; } .top p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .sides { display: flex; gap: var(--sp-6); } .side { display: grid; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .grp { min-width: 0; } .grp__head { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp__head:focus { outline: 0; } .grp__head span { font-weight: var(--fw-regular); font-size: var(--fs-14); color: var(--text-muted); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 176px 112px 132px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px; border-bottom: 1px solid var(--line); }
+  .row:hover { background: var(--wash-1); }
+  .row__open { padding: 0; border: 0; background: none; color: var(--text); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .row__open::after { content: ""; position: absolute; inset: 0; } .row__open:focus-visible { outline: 0; } .row__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+  .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .row.is-done .row__open, .row.is-locked .row__open { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .row .ui-person { min-width: 0; } .row .ui-person > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row__due { font-variant-numeric: tabular-nums; white-space: nowrap; } .is-late .row__due { color: var(--bad); font-weight: var(--fw-medium); }
+  .row__act { justify-self: end; position: relative; z-index: 1; white-space: nowrap; } .row__act.ui-small { z-index: 0; color: var(--text-muted); }
+  .fold > .ui-btn { margin-left: -10px; } #fold[aria-expanded="true"]:not(:hover) { background: none; }
+  .talk { display: grid; gap: var(--sp-4); } .talk h3, .facts h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .facts { display: grid; gap: var(--sp-5); align-content: start; } .facts p { margin: 0; text-wrap: pretty; }
+  .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .design { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-raised); } .design text { fill: var(--text); font: 400 9px/1 var(--font-ui); } .design .q { fill: var(--text-muted); } .design .b { font-weight: 600; } .design path { stroke: var(--line-press); } .design rect { fill: var(--c1); }
+  .filed { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .filed .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 760px) {
+    .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 22px; line-height: 28px; }
+    .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-3) 0; align-items: start; } .row:hover { background: none; } .row > .mark { grid-row: 1 / 3; }
+    .row .ui-person { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .row__due { grid-column: 3; grid-row: 1; font-size: var(--fs-13); line-height: 20px; } .row__act { grid-column: 2 / -1; justify-self: start; margin-top: 8px; } .row__act.ui-btn { min-height: 44px; } .row small { display: none; } .row__act.ui-small { margin-top: 2px; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="task" aria-labelledby="t-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body facts" id="t-b"></div>
+  <div class="ui-dialog__foot" id="t-f"></div>
+</dialog>
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date;
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+
+  /* ---- two sides, one page ---- */
+  const WHO = { dana: ['Dana Whitlock', 'DW', 5, 'us'], marcus: ['Marcus Lee', 'ML', 2, 'us'], priya: ['Priya Nair', 'PN', 1, 'them'], tomas: ['Tomas Berg', 'TB', 3, 'them'] };
+  const SIDE = { us: 'Brightwater Electrical', them: 'the setup team' };
+  const NOW = D.today(), day = (s) => D.fromIso(s), short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`, long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+  const between = (a, b) => Math.round((b - a) / 864e5);
+  const START = () => [
+    { id: 'kick', name: 'First call', who: 'priya', due: '2026-12-14', done: '2026-12-14', about: 'We went through how you send invoices today and agreed this plan.' },
+    { id: 'details', name: 'Send the business details', who: 'dana', due: '2026-12-17', done: '2026-12-16', about: 'Name, address and tax number.' },
+    { id: 'accounts', name: 'Create accounts for the team', who: 'priya', due: '2026-12-18', done: '2026-12-18', about: 'Dana and Marcus can sign in.' },
+    { id: 'list', name: 'Send the customer list', who: 'dana', due: '2026-12-30', act: 'Upload list', upload: true, about: 'A spreadsheet with one row for each customer: name, email and phone. Tomas imports it for you.', blocks: 'Import the customers', talk: [['priya', 'Mon 21 Dec', 'An export from your old system is fine. Do not tidy it up first, Tomas does that.']] },
+    { id: 'design', name: 'Approve the invoice design', who: 'marcus', due: '2026-12-31', act: 'Approve design', row: 'See design', pic: true, about: 'Tomas has made a design with your logo. Say yes, or write what should change.', talk: [] },
+    { id: 'bank', name: 'Connect the bank account', who: 'dana', due: '2027-01-04', act: 'Mark as done', about: 'Your bank confirms it, usually in 1 business day. Do it before customers get their first invoice.', talk: [] },
+    { id: 'tax', name: 'Set up invoice numbers and tax', who: 'tomas', due: '2026-12-29', act: 'Mark as done', about: 'Numbers carry on from INV-2046 in your old system. 10% GST on every line.', talk: [] },
+    { id: 'import', name: 'Import the customers', who: 'tomas', due: '2027-01-05', act: 'Mark as done', needs: 'list', about: 'Takes one day once the list is here.', talk: [] },
+    { id: 'check', name: 'Check the imported customers', who: 'marcus', due: '2027-01-07', act: 'Mark as done', needs: 'import', about: 'Look at ten customers you know well.', talk: [] },
+    { id: 'train', name: 'Training call, 45 minutes', who: 'priya', due: '2027-01-08', act: 'Mark as done', needs: 'import', about: 'With your own customers in the system. Marcus and Dana are invited.', talk: [] },
+  ];
+  const BASE = '2027-01-11';
+  let me = 'dana', tasks = [], file = null, folded = true, reminded = new Set(), openId = null;
+  const T = (id) => tasks.find((t) => t.id === id), side = (t) => WHO[t.who][3], mine = () => WHO[me][3];
+  const locked = (t) => !t.done && t.needs && !T(t.needs).done, late = (t) => !t.done && !locked(t) && !pushed(t) && day(t.due) < NOW;
+  const work = (d) => { while ([0, 6].includes(d.getDay())) d = D.addDays(d, 1); return d; };
+  /* Going live moves by as many days as the slowest open task has slipped from the first plan */
+  const slip = (list = tasks) => Math.max(0, ...list.filter((t) => !t.done).map((t) => Math.max(between(day(t.plan), day(t.due)), between(day(t.plan), NOW))), ...list.map((t) => t.slipped ?? 0));
+  /* A task that waits for a late one gets the new date as well */
+  const pushed = (t) => { const p = t.needs && T(t.needs); return p ? Math.max(p.slipped ?? 0, p.done ? 0 : Math.max(between(day(p.plan), day(p.due)), between(day(p.plan), NOW)), pushed(p)) : 0; };
+  const due = (t) => t.done || !pushed(t) ? day(t.due) : work(D.addDays(day(t.due), pushed(t)));
+  const live = (list) => work(D.addDays(day(BASE), slip(list)));
+  const name = (w) => w === me ? 'You' : WHO[w][0], face = (w, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${WHO[w][2]}" aria-hidden="true">${WHO[w][1]}</span>`;
+  const dueText = (t) => t.done ? short(day(t.done)) : late(t) ? `${between(day(t.due), NOW)} ${between(day(t.due), NOW) === 1 ? 'day' : 'days'} late` : due(t) - NOW === 0 ? 'Today' : short(due(t));
+
+  function row(t, first) {
+    const st = t.done ? 'done' : locked(t) ? 'locked' : 'todo', yours = side(t) === mine();
+    const act = t.done || locked(t) ? '' : t.who === me ? `<button class="ui-btn ${first ? 'ui-btn--primary' : ''} row__act" ${t.act === 'Mark as done' ? 'data-done' : 'data-open'}="${t.id}" aria-label="${t.row ?? t.act}: ${t.name}">${t.row ?? t.act}</button>` : reminded.has(t.id) ? '<span class="row__act ui-small">Reminded today</span>' : late(t) || yours ? `<button class="ui-btn ui-btn--ghost row__act" data-remind="${t.id}" aria-label="Remind ${WHO[t.who][0]}: ${t.name}">Remind</button>` : '';
+    const sub = t.done ? '' : locked(t) ? `After “${T(t.needs).name.toLowerCase()}”` : t.blocks ? `Needed for “${t.blocks.toLowerCase()}”` : '';
+    return `<li class="row is-${st}${late(t) ? ' is-late' : ''}"><span class="mark mark--${st}">${st === 'done' ? I('check', 'sm') : st === 'locked' ? I('lock', 'sm') : ''}</span><span class="ui-sr">${{ done: 'Done', locked: 'Cannot start yet', todo: 'Open' }[st]}</span><div><button class="row__open" id="r-${t.id}" data-open="${t.id}">${t.name}</button>${sub ? `<small>${sub}</small>` : ''}</div><span class="ui-person">${face(t.who, 'xs')}<span>${name(t.who)}</span></span><span class="row__due">${dueText(t)}</span>${act}</li>`;
+  }
+  function draw(focus) {
+    const open = tasks.filter((t) => !t.done && !locked(t)), wait = tasks.filter(locked), done = tasks.filter((t) => t.done), other = mine() === 'us' ? 'them' : 'us';
+    const my = open.filter((t) => t.who === me).sort((a, b) => a.due.localeCompare(b.due)), by = (s) => open.filter((t) => side(t) === s).sort((a, b) => a.due.localeCompare(b.due)), moved = slip(), l = live(), worst = tasks.filter(late).sort((a, b) => a.due.localeCompare(b.due))[0];
+    const grp = (id, title, list, empty) => list.length || empty ? `<section class="grp" aria-labelledby="${id}"><h2 class="grp__head" id="${id}" tabindex="-1">${title} <span>${list.length || ''}</span></h2>${list.length ? `<ul class="list">${list.map((t) => row(t, t === my[0])).join('')}</ul>` : `<p class="ui-muted" style="margin:0">${empty}</p>`}</section>` : '';
+    const all = done.length === tasks.length;
+    $('#page').innerHTML = `<header class="top"><div><h1 id="h" tabindex="-1">${all ? `Everything is ready for ${long(l)}` : `Going live on ${long(l)}`}</h1><p>${all ? 'All 10 tasks are done. Priya stays your contact until the end of January.' : `${done.length} of ${tasks.length} tasks done. ${my.length ? `${my.length === 1 ? '1 task is' : `${my.length} tasks are`} yours, the next one ${late(my[0]) ? 'is late' : 'is due ' + (day(my[0].due) - NOW === 0 ? 'today' : long(day(my[0].due)))}.` : 'Nothing is waiting for you.'}`}</p></div>
+      <div class="sides"><div class="side"><span>Brightwater Electrical</span><span class="ui-avatars">${face('dana')}${face('marcus')}</span></div><div class="side"><span>Setup team</span><span class="ui-avatars">${face('priya')}${face('tomas')}</span></div></div></header>
+      ${moved && !all ? `<div class="ui-alert ui-alert--bad">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Going live has moved from ${short(day(BASE))} to ${short(l)}</p><p>${worst ? `“${worst.name}” was due ${short(day(worst.due))}. Every day it waits costs another day.` : 'The plan has less room than before. The dates below are the new ones.'}</p></div></div>` : ''}
+      ${all ? '' : grp('g-me', `Waiting for ${SIDE[mine()]}`, by(mine()), `Nothing. It is ${other === 'us' ? SIDE.us : 'the setup team'}’s turn, and you get an email when that changes.`) + grp('g-them', `Waiting for ${SIDE[other]}`, by(other)) + grp('g-later', 'Later', wait)}
+      <section class="fold">${all ? '<h2 class="ui-sr">Done</h2>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="fold" aria-expanded="${!folded}" aria-controls="g-done">${I(folded ? 'chevron-right' : 'chevron-down', 'sm')}Done <span class="ui-muted">${done.length}</span></button>`}<ul class="list" id="g-done" style="margin-top:8px" ${folded && !all ? 'hidden' : ''}>${done.map((t) => row(t)).join('')}</ul></section>`;
+    if (focus) document.getElementById(focus)?.focus({ focusVisible: false });
+  }
+
+  /* ---- one task ---- */
+  function fill() {
+    const t = T(openId), own = side(t) === mine(), team = Object.keys(WHO).filter((w) => WHO[w][3] === side(t));
+    $('#t-t').textContent = t.name;
+    $('#t-b').innerHTML = `<p>${t.about}</p>
+      ${t.done ? `<dl class="ui-dl ui-dl--start"><dt>Done by</dt><dd>${name(t.who)}</dd><dt>On</dt><dd>${long(day(t.done))}</dd></dl>` : own ? `<div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="t-who">Who does it</label><span class="ui-select"><select id="t-who">${team.map((w) => `<option value="${w}" ${w === t.who ? 'selected' : ''}>${WHO[w][0]}${w === me ? ' (you)' : ''}</option>`).join('')}</select></span></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="t-due">Due</label><div class="ui-control" data-ui-date id="t-date"><input class="ui-input" id="t-due" data-value="${D.iso(due(t))}" data-min="${D.iso(NOW)}" aria-describedby="t-move"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${I('calendar')}</button></div></div></div><p class="ui-help" id="t-move" role="status" style="margin-top:-12px">${effect(t, t.due)}</p>`
+        : `<dl class="ui-dl ui-dl--start"><dt>Who</dt><dd>${WHO[t.who][0]}</dd><dt>Due</dt><dd>${late(t) ? `<span style="color:var(--bad)">${dueText(t)}</span>` : long(due(t))}</dd></dl>`}
+      ${t.upload && !t.done && own ? `<div id="up">${file ? `<div class="filed">${I('file')}<span class="ui-two"><span>${E(file)}</span><small>Ready to send</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="unfile" aria-label="Remove the file">${I('x', 'sm')}</button></div>` : `<label class="ui-drop ui-drop--sm">${I('upload')}<b>Drop your list here</b><span>.xlsx or .csv, up to 10 MB</span><input type="file" id="f" accept=".xlsx,.xls,.csv" aria-label="Choose your customer list"></label><p style="margin:8px 0 0">No file ready? <button class="ui-btn ui-btn--link" type="button" id="sample">Use a sample list</button></p>`}<p class="ui-error" id="f-e" style="margin-top:8px" hidden>${I('alert', 'sm')}<span></span></p></div>` : ''}
+      ${t.pic ? `<svg class="design" viewBox="0 0 300 210" role="img" aria-label="Invoice design: logo and name on the left, total on the right, two lines and the bank details below"><rect x="20" y="18" width="20" height="20" rx="4"/><text x="48" y="32" class="b" style="font-size:11px">Brightwater Electrical</text><text x="280" y="28" text-anchor="end" class="b" style="font-size:12px">$480.00</text><text x="280" y="41" text-anchor="end" class="q">Due 11 January</text><text x="20" y="66" class="q">Invoice INV-2047 for Bellbird Primary School</text><path d="M20 78h260M20 102h260M20 126h260"/><text x="20" y="93">Switchboard repair</text><text x="280" y="93" text-anchor="end">$400.00</text><text x="20" y="117">Call-out</text><text x="280" y="117" text-anchor="end">$80.00</text><text x="20" y="146" class="b">Total, with GST</text><text x="280" y="146" text-anchor="end" class="b">$480.00</text><text x="20" y="178" class="q">Pay by bank transfer to Harbour Bank. Questions: 03 5550 0100</text><text x="20" y="192" class="q">18 Foundry Lane, Preston 3072</text></svg>` : ''}
+      ${t.done && t.file ? `<div class="filed">${I('file')}<span class="ui-two"><span>${E(t.file)}</span><small>Sent ${long(day(t.done))}</small></span></div>` : ''}
+      <section class="talk"><h3>Messages</h3>${(t.talk ?? []).map(([w, when, what]) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--${WHO[w][2]}">${WHO[w][1]}</span><div class="ui-comment__head"><b>${name(w)}</b><time>${when}</time></div><p class="ui-comment__body">${E(what)}</p></div>`).join('') || '<p class="ui-muted">None yet. Both sides can read and write here.</p>'}
+        <form class="say" id="say"><input class="ui-input" id="msg" aria-label="Message" placeholder="Ask or answer" autocomplete="off"><button class="ui-btn">Send</button></form></section>`;
+    $('#t-f').innerHTML = t.done ? `<button class="ui-btn" id="undo">Not done after all</button>` : locked(t) ? `<p class="ui-muted" style="margin:0 auto 0 0">Can start after “${T(t.needs).name.toLowerCase()}”</p>` : own ? `<button class="ui-btn ui-btn--primary" id="fin">${t.upload ? `Send to Tomas` : t.act}</button>` : `<button class="ui-btn" id="nudge" ${reminded.has(t.id) ? 'disabled' : ''}>${reminded.has(t.id) ? 'Reminded today' : `Remind ${WHO[t.who][0].split(' ')[0]}`}</button>`;
+  }
+  function effect(t, due) { const l = live(tasks.map((x) => x === t ? { ...x, due } : x)), base = live(tasks.map((x) => x === t ? { ...x, due: x.plan } : x)); return l > base ? `Moves going live to ${long(l)}.` : `Going live stays on ${long(l)}.`; }
+  function openTask(id, by) { openId = id; fill(); ui.open('task', by); }
+  function finish() {
+    const t = T(openId), was = JSON.stringify(tasks), oldFile = file;
+    if (t.upload && !file) { const e = $('#f-e'); e.hidden = false; $('span', e).textContent = 'Add the list first'; $('#f').focus(); return; }
+    t.slipped = Math.max(0, between(day(t.plan), NOW)); t.done = D.iso(NOW); if (t.upload) { t.file = file; file = null; }
+    const freed = tasks.filter((x) => x.needs === t.id); if ($('#task').open) ui.close('task'); draw('g-me');
+    note(freed.length ? `Done. ${WHO[freed[0].who][0].split(' ')[0]} can start: ${freed[0].name.toLowerCase()}` : `Done: ${t.name.toLowerCase()}`, { action: 'Undo', onAction() { tasks = JSON.parse(was); file = oldFile; draw('r-' + t.id); } });
+  }
+  function remind(id) { reminded.add(id); const t = T(id); note(`Email sent to ${WHO[t.who][0]} about “${t.name.toLowerCase()}”`); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'fold') { folded = !folded; draw('fold'); }
+    else if (b.dataset.done) { openId = b.dataset.done; finish(); }
+    else if (b.dataset.open) openTask(b.dataset.open, document.getElementById('r-' + b.dataset.open));
+    else if (b.dataset.remind) { remind(b.dataset.remind); draw('r-' + b.dataset.remind); }
+    else if (b.id === 'nudge') { remind(openId); fill(); draw(); $('#msg').focus(); }
+    else if (b.id === 'fin') finish();
+    else if (b.id === 'undo') { const t = T(openId); t.done = null; ui.close('task'); draw('r-' + t.id); ui.say(`${t.name} is open again`); }
+    else if (b.id === 'sample') { file = 'customers-2026.xlsx'; fill(); $('#fin').focus(); }
+    else if (b.id === 'unfile') { file = null; fill(); $('#f').focus(); }
+  });
+  $('#task').addEventListener('change', (e) => {
+    const t = T(openId);
+    if (e.target.id === 't-who') { t.who = e.target.value; draw(); note(`${WHO[t.who][0]} does this now${t.who === me ? '' : ' and gets an email'}`); fill(); $('#t-who').focus(); }
+    if (e.target.id === 'f') { const f = e.target.files[0]; if (!f) return; if (!/\.(xlsx?|csv)$/i.test(f.name)) { const x = $('#f-e'); x.hidden = false; $('span', x).textContent = `${f.name} is not a spreadsheet. Choose an .xlsx or .csv file`; e.target.value = ''; return; } file = f.name; fill(); $('#fin').focus(); }
+  });
+  $('#task').addEventListener('ui:change', (e) => { if (e.target.id !== 't-date' || !e.detail.value) return; const t = T(openId);
+    if (e.detail.value < D.iso(NOW)) { const on = D.addMonths(day(e.detail.value), 12), ok = on >= NOW ? D.iso(on) : t.due; e.target.uiSet(ok); e.detail.value = ok; } // “5 jan” means the coming one
+    $('#t-move').textContent = effect(t, e.detail.value); t.due = e.detail.value; draw(); });
+  $('#task').addEventListener('submit', (e) => { if (e.target.id !== 'say') return; e.preventDefault(); const v = $('#msg').value.trim(); if (!v) return; const t = T(openId); (t.talk ??= []).push([me, 'Now', v]); fill(); $('#msg').focus(); ui.say('Message sent'); });
+  $('#task').addEventListener('close', () => { if (!$('#page').contains(document.activeElement)) document.getElementById('r-' + openId)?.focus({ focusVisible: false }); });
+
+  function start(name) {
+    tasks = START().map((t) => ({ ...t, plan: t.due })); me = 'dana'; file = null; folded = true; reminded = new Set();
+    if (name === 'theirs') me = 'tomas';
+    if (name === 'late') { const t = T('list'); t.due = t.plan = '2026-12-23'; t.talk.push(['tomas', 'Thu 24 Dec', 'Hi Dana, I can start as soon as the list is here.']); }
+    if (name === 'nothing') for (const id of ['list', 'design', 'bank']) T(id).done = '2026-12-28';
+    if (name === 'done') tasks.forEach((t) => { t.done ??= t.id === 'train' ? '2026-12-28' : '2026-12-23'; });
+    draw();
+  }
+  document.addEventListener('ui:state', (e) => start(e.detail.state)); start(ui.state);
+</script>
+</body>
+</html>

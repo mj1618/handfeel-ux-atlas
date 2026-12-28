@@ -28,7 +28,7 @@
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
   .wait { display: grid; gap: var(--sp-4); max-width: 460px; margin-top: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .wait h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .wait h3 + p { margin-top: 2px; }
   .codes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .codes .ui-input--code { width: 200px; } .codes .ui-btn { font-variant-numeric: tabular-nums; }
-  .fail { margin-top: 2px; }
+  .linkish { position: relative; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } .linkish::after { content: ""; position: absolute; inset: -12px -8px; }
 
   /* The person's own mail program, not part of the page */
   .ping { position: fixed; inset: 16px 16px auto auto; width: min(340px, calc(100vw - 32px)); margin: 0; padding: 12px 12px 12px 14px; border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); }
@@ -136,9 +136,9 @@
     if (c.value !== code) { tries--; c.select(); return wrong(c, tries > 0 ? `That is not the code. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code.'); }
     const old = A.email; A.email = wait; wait = null; hush();
     note = { email: `Changed. We told ${esc(old)}, with a link to undo it for 7 days.` }; draw(); back('email'); ui.say('Your email is now ' + A.email);
-    setTimeout(() => ping(old, 'Your sign-in email was changed. Not you? <span class="ui-link">Undo it</span> within 7 days.'), 600);
+    setTimeout(() => ping(old, 'Your sign-in email was changed. Not you? <button class="ui-link linkish" type="button" id="revert">Undo it</button> within 7 days.', () => { A.email = old; open = null; note = { email: 'Changed back. Choose a new password too, if it was not you.' }; draw(); hush(); back('email'); ui.say('Your email is ' + old + ' again'); }), 600);
   }
-  const ping = (to, html) => { const p = id('ping'); p.innerHTML = `${I('mail')}<div><p class="ui-small ui-muted">New mail for ${esc(to)}</p><p>${html}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Close message">${I('x', 'sm')}</button>`; p.showPopover(); $('button', p).onclick = hush; };
+  const ping = (to, html, undo) => { const p = id('ping'); p.innerHTML = `${I('mail')}<div><p class="ui-small ui-muted">New mail for ${esc(to)}</p><p>${html}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Close message">${I('x', 'sm')}</button>`; p.showPopover(); $('.ui-btn', p).onclick = hush; if (undo) id('revert').onclick = undo; };
   const hush = () => { if (id('ping').matches(':popover-open')) id('ping').hidePopover(); };
 
   draw();

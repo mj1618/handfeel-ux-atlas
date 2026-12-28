@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The days: Today, Tomorrow, This Friday (Monday to Wednesday only), Next Monday, In two weeks, End of the month. Swap one for a day that belongs to the work, such as the day before an event.
 - No day appears twice. When two names fall on one day, the plainest stays.
 - Setting a day is saved at once, without a second button.
+- Another day opens the month under the pointer, so presses on it are ignored for 0.4 seconds: a double press must not pick a day.
 - The button shows Yesterday, Today and Tomorrow by name and everything else as Fri 21 May.
 - Late is red and says the day; it is the only colour. A finished task is never late.
 - In the written box, "next fri" takes the nearer Friday and names the other one.
@@ -44,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Late: "Yesterday" in red.
 - No date: the words, in grey, never an empty space.
 - Another day: the day understood under the box and marked in the month.
-- A day that has passed: "Mon 10 May has passed.", and Enter does nothing.
+- A day that has passed: "Mon 10 May has passed." Enter turns the line red and selects the text; nothing is set.
 
 ## Keyboard
 

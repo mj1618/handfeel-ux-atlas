@@ -4,12 +4,12 @@
 Section names in a list on the left, with groups and a tick when complete.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Eight to twenty parts with long names, above all when each has to be completed
 - Avoid when: The content needs the full width, or there are fewer than six parts
 - Gains: All names can be read at once, whatever their length; Groups make a long list quick to search; Room for a tick, a problem or a second line at each name
-- Costs: Takes about 260 px from the content on every part; People take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top
+- Costs: Takes about 260 px from the content on every part; People take it for the main menu when the app already has one at the side; Names at the side are overlooked more easily than names on top; On a phone every change of part goes through the list: two presses
 - Seen in: IBM Carbon, Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html (add `?state=one-problem`, `?state=all-complete`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Going to another part never marks anything as complete. People do
 - A part that has changed so that it is no longer complete loses its tick by itself
 - It does not look like the main menu: no icons, no filled background, and a line that joins it to the panel
-- The chosen part is in the address. Text and scroll are kept for each part
+- The chosen part is in the address. Text is kept for each part
 
 ## States
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Not side by side. The names are a list of 52 px lines with their marks and an arrow. Each opens as a screen with its own title, a Back button to all sections, and at the end a line that leads to the next part. Back returns to the same place in the list.
+Not side by side. The names are a list of 52 px lines with their marks and an arrow. Each opens as a screen with its own title, a button back to all sections, and at the end a line that leads to the next part. The Back of the browser also returns to the list, not out of the record.
 
 ## Accessibility
 
@@ -70,7 +70,7 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 
 - Names say it in full: Delivery and billing addresses, not Addresses
 - Groups by what they are about: Company, Billing, Account
-- Reasons are short: Billing email is missing
+- Reasons are short and exact: Billing email is missing, or Billing email is not complete when it is half typed
 
 ## The same job elsewhere
 
@@ -86,3 +86,12 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md): Tabs that do not fit go into a More menu at the end of the row.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+
+## Tested by agents, not by people
+
+- Feel: A check list that opens. What is done and what is missing is plain, but on a phone you go in and out a lot.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.7 of 7
+- Easy: The list itself says which part is unfinished and why; Eleven long names and three groups can be read at once; Pressing Mark as complete too early puts the cursor in the missing field
+- Hard: On a phone, looking at another part and returning took 5 presses, against 2 to 4 in the other tabs for fixed parts; Eleven names have to be read before the first press
+- Verdict: ship

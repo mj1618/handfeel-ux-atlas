@@ -66,6 +66,6 @@ A second drawer opens on top. The first one waits at its edge, unchanged. Best f
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=drawers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.json

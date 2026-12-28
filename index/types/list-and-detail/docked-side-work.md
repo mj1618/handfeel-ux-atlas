@@ -89,3 +89,4 @@ A window fills the screen. Minimised, all of them are one bar at the bottom with
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
+- [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.

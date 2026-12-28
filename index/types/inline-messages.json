@@ -111,6 +111,7 @@
  "pitfalls": [
   "The title says only 'Error' or 'Warning'. Say what happened: 'We could not load new orders'.",
   "A message with no way out. Nearly every problem has a next step, even if it is only 'Try again'.",
+  "A reason stays on the page after it was solved somewhere else: 'Book the courier first' next to 'Booked'.",
   "A result that disappears after a few seconds. Somebody who looked away never learns what happened.",
   "Colour alone tells a warning from an error. Use the words and a different icon as well.",
   "A box in every section, so nobody reads any of them. One per section at most.",
@@ -281,7 +282,8 @@
      "A warning with a deadline cannot be closed, only put off to a date before the deadline. On that day the full box is back.",
      "Closed information is remembered for that person on every device, and does not come back.",
      "A success box is shown once and is gone on the next visit.",
-     "A button that has just appeared ignores presses for 500 ms, so a double-click cannot hit it by accident."
+     "A button that has just appeared ignores presses for 500 ms, so a double-click cannot hit it by accident.",
+     "A second press while a button is working does nothing, and focus stays on the button."
     ],
     "states": [
      "Information: something to know, can be closed.",
@@ -376,6 +378,7 @@
     ],
     "costs": [
      "Needs free room beside or below every button",
+     "No total: with several failures, people count the messages themselves",
      "Missed when the person has already scrolled on",
      "Gone after the page is left, so big results also need a record"
     ]
@@ -400,11 +403,11 @@
     ],
     "behaviour": [
      "One message per button. A new one replaces the old one in the same place.",
-     "No timer. A message stays until that button is used again or the page is left.",
+     "No timer. A message stays until that button is used again, its reason is solved elsewhere, or the page is left.",
      "Room for the message is kept free from the start, so nothing on the page moves on a wide screen.",
      "An action that has just appeared ignores presses for 500 ms, so a double-click cannot undo or repeat anything.",
      "Undo is offered only when it really takes everything back. A sent email has no Undo.",
-     "A button that depends on another one can still be pressed, and answers why: 'Not printed. Book the courier first.'",
+     "A button that depends on another one can still be pressed, and answers why: 'Not printed. Book the courier first.' As soon as the courier is booked, that line changes to 'The courier is booked. You can print now.'",
      "When several things are wrong, show only the first one that has to be solved."
     ],
     "states": [
@@ -624,7 +627,8 @@
     "costs": [
      "The names are one press away when it arrives closed",
      "The most to build: causes, fixes in place, groups",
-     "The failures are away from the list they came from"
+     "The failures are away from the list they came from",
+     "A resent email or text cannot be taken back, so there is no Undo"
     ]
    },
    "seenIn": [
@@ -636,6 +640,7 @@
      "Place: where the action was started, above the content of the page.",
      "Line: icon, '4 of 60 emails were not sent' in bold, '56 went out at 10:42 am' below, and at the end 'Show' or 'Hide' with an arrow. The whole line is the button.",
      "Failure: customer and order at the left, the reason in the middle, its own fix at the right ('Add email', 'Fix email', 'Try again', 'Send text').",
+     "Field for a correction: opens under the reason and lines up with it, with Cancel and 'Save and send' at its right. More than one can be open.",
      "Over five failures: groups by cause, each with its count and, when one fix suits all of them, 'Text all 14'. Three per group show, 'Show 11 more' opens the rest.",
      "Foot: 'Copy list' at the left, 'Leave these 4 unsent' at the right."
     ],
@@ -742,5 +747,229 @@
  "path": "web/feedback/inline-messages",
  "doc": "index/types/inline-messages.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session (Chromium), same goals on every option. Presses count clicks, taps and command keys, not typed letters or scrolling. 0 presses means the answer was already on the screen. Presses were made partly by position, partly by name. The hard goal used the state with the most problems: several, failed, the normal list, long.",
+  "date": "2026-12-28",
+  "tester": "Claude agent (web test pass, did not build the demos)",
+  "goals": [
+   "Something went wrong. Find out what and why.",
+   "Put the worst thing right.",
+   "That was a mistake, take it back.",
+   "I know about this already, get it off my screen.",
+   "Hard: plenty is wrong at the same time. Find every one and know how many remain."
+  ],
+  "options": {
+   "note-in-the-section": {
+    "feel": "Read in one glance. The answer to a press appears in the same box, so there is nothing to look for.",
+    "easy": [
+     "Warning and error stand out because only they are tinted",
+     "Five problems fit in one box with a count that falls after each fix"
+    ],
+    "hard": [
+     "It names orders 1043 and 1047 but they are further down the list, unless you press Show them",
+     "With five lines open on a phone the box takes about 40% of the screen before the list starts"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      }
+     }
+    }
+   },
+   "at-the-control": {
+    "feel": "The quickest to repair: the reason and the fix are on the same line as the button you just pressed.",
+    "easy": [
+     "One press on Use postcode 2010 corrects the address and books the courier",
+     "Undo sits right after the result"
+    ],
+    "hard": [
+     "There is no total when several buttons failed",
+     "A message cannot be closed"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.5,
+     "wrongTurns": 1,
+     "firstPressRight": 8,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.6
+      }
+     }
+    }
+   },
+   "on-the-thing-itself": {
+    "feel": "You see at once which order is meant, and the count on top tells you when you are finished.",
+    "easy": [
+     "The one blocked order is red, the late ones are not",
+     "N and Enter go through all problems without the mouse",
+     "A search that hides a problem says so, with Show all"
+    ],
+    "hard": [
+     "A warning you already know about stays until it is solved",
+     "On a phone each problem makes its row more than twice as tall"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.5,
+     "wrongTurns": 1,
+     "firstPressRight": 8,
+     "ease": 6.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 6.2
+      }
+     }
+    }
+   },
+   "opens-to-the-list": {
+    "feel": "A calm work list: each failure has its own fix, and focus moves on to the next one by itself.",
+    "easy": [
+     "4 of 60 says at once how bad it is",
+     "Text all 14 solves the largest group in one press",
+     "A wrong address is explained under the field"
+    ],
+    "hard": [
+     "What was sent cannot be taken back",
+     "With all 23 names open, the last groups are far down on a phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.4
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A message about a whole page, form or list",
+    "option": "note-in-the-section",
+    "why": "The only option where all five goals were reached at both widths. Several problems fit in one box with a count."
+   },
+   {
+    "for": "The result of a button somebody has just pressed",
+    "option": "at-the-control",
+    "why": "Fixing and undoing took one press each at both widths, on the same line as the button."
+   },
+   {
+    "for": "A list where a few rows need something",
+    "option": "on-the-thing-itself",
+    "why": "Every problem and the total were visible without a press, and each fix or Undo took one press."
+   },
+   {
+    "for": "One action on many things where some failed",
+    "option": "opens-to-the-list",
+    "why": "23 failures with three causes stayed readable: the total on top, every name after two presses, one press for a group of 14."
+   },
+   {
+    "for": "News that people may close",
+    "option": "note-in-the-section",
+    "why": "One press removed it. Messages beside a button and on a row could not be closed at all."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "at-the-control",
+    "severity": "major",
+    "what": "After the courier was booked, the line beside Print label still said Not printed. Book the courier first.",
+    "fix": "The line changes to The courier is booked. You can print now. It is cleared again when the booking is undone"
+   },
+   {
+    "option": "note-in-the-section",
+    "severity": "minor",
+    "what": "A double press on Try again lost the keyboard focus and selected text in another box",
+    "fix": "A second press while a button is working is ignored and focus stays on the button. The same guard is in the row and expandable alerts"
+   },
+   {
+    "option": "opens-to-the-list",
+    "severity": "minor",
+    "what": "The email field started left of the reason above it",
+    "fix": "The field starts in the reason column and ends with the buttons of the other rows"
+   },
+   {
+    "option": "opens-to-the-list",
+    "severity": "minor",
+    "what": "Two open email fields shared one id, so the second label and error pointed to the first field",
+    "fix": "Each field has its own id"
+   }
+  ]
+ }
 }

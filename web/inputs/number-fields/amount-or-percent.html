@@ -134,7 +134,7 @@
   }
 
   const el = $('off'); let start;
-  el.addEventListener('focus', () => { start = { v: { ...v }, text: el.value }; });
+  el.addEventListener('focus', () => { if (!error || !start) start = { v: { ...v }, text: el.value }; }); // after a mistake, Escape still goes back to the last good number
   el.addEventListener('input', () => { other = null; el.removeAttribute('aria-invalid'); read(false); });
   leaving.on(el, () => read(true)); pickAll(el);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { read(true); el.select(); } else if (e.key === 'Escape' && (error || el.value !== start.text)) { e.preventDefault(); v = { ...start.v }; error = ''; el.value = show(v); draw(); say(); el.select(); } });

@@ -87,3 +87,4 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md): Six key details in a strip under the title. Click one to see more or change it.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
+- [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.

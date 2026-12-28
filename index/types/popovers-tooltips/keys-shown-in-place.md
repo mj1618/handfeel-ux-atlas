@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The tabs keep the same letters on every page.
 - The page does not move when the letters appear.
 - A letter that belongs to nothing does nothing, and the letters stay.
+- When the letters were kept with one press of Alt, they also work while the cursor is in a field.
 - A mouse press, or going to another window, hides the letters.
 - Read the key by its position, not by the character it types: on a Mac, Option with a letter types a special sign.
 - Do not use a letter that the browser needs with Alt, such as Alt and D in browsers on Windows.

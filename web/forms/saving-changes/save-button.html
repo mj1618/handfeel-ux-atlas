@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Edit product: Save and Cancel buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .all { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: var(--sp-12); max-width: 1160px; margin: 0 auto; padding: var(--sp-8); align-items: start; }
+  .live { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .live h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+  .do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); } .do .ui-btn { min-width: 72px; }
+  .after { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .after:empty { display: none; } .after.is-bad { color: var(--bad); } .after.is-good .ui-icon { color: var(--good); } .after .ui-icon { flex: none; } .after button { border: 0; background: none; padding: 2px 4px; font: inherit; cursor: pointer; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); margin: 0; padding: 0; list-style: none; }
+  .states h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .states .do { margin-top: var(--sp-3); } .states .after { flex-basis: 100%; margin: 0; min-height: 20px; }
+  .ui-label__hint { white-space: nowrap; }
+  @media (max-width: 960px) { .all { grid-template-columns: minmax(0, 1fr); } .live { max-width: 560px; } }
+  @media (max-width: 640px) { .all { padding: var(--sp-4); gap: var(--sp-8); } .live { padding: var(--sp-4); } .live .do .ui-btn { flex: 1; } .live .after { flex-basis: 100%; margin: 4px 0 0; } .after button { min-height: 44px; } }
+  @media (max-width: 480px) { .states { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="all">
+  <form class="live" id="form" novalidate aria-labelledby="h"><h1 id="h">Edit product</h1><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="title"><span>Name</span><span class="ui-label__hint ui-num" id="title-was"></span></label><input class="ui-input" id="title" autocomplete="off" aria-describedby="title-was title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="sku"><span>SKU</span><span class="ui-label__hint ui-num" id="sku-was"></span></label><input class="ui-input" id="sku" autocomplete="off" aria-describedby="sku-was sku-e"><p class="ui-error" id="sku-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cat"><span>Category</span><span class="ui-label__hint ui-num" id="cat-was"></span></label><span class="ui-select"><select id="cat" aria-describedby="cat-was"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option><option>Home</option><option>Office</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="price"><span>Price</span><span class="ui-label__hint ui-num" id="price-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-was price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="stock"><span>In stock</span><span class="ui-label__hint ui-num" id="stock-was"></span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="stock-was stock-e"><p class="ui-error" id="stock-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+    <div class="do"><button class="ui-btn ui-btn--primary" type="submit" id="save"><span>Save</span></button><button class="ui-btn" type="button" id="cancel">Cancel</button><p class="after" id="after" role="status"></p></div></form>
+  <ul class="states" id="states" aria-label="Each state of the buttons"></ul>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+/* The clock starts at 10:42 am and runs on. */
+const born = performance.now();
+const clock = (ago = 0) => { const m = 642 + Math.floor((performance.now() - born) / 60000) - ago, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const n = (count, one, many = one + 's') => `${count} ${count === 1 ? one : many}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* What a product is made of: how to read, fill, compare and show each part. */
+const FIELDS = [['title', 'Name', 'line'], ['sku', 'SKU', 'line'], ['cat', 'Category', 'line'], ['price', 'Price', 'money'], ['compare', 'List price', 'money'], ['cost', 'Cost per item', 'money'], ['stock', 'In stock', 'count'], ['about', 'Description', 'text'], ['online', 'Sell in the online store', 'flag'], ['left', 'Show how many are left', 'flag']].map(([id, name, kind]) => ({ id, name, kind }));
+const lowName = (f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase());
+const field = (id) => FIELDS.find((f) => f.id === id);
+const PRODUCT = { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', compare: '24.00', cost: '7.20', stock: '240', about: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range. Made from stoneware, glazed inside and out, so it is easy to clean.', online: true, left: false };
+const tidy = (f, v) => { if (f.kind === 'flag') return !!v; v = String(v ?? '').trim(); if (f.kind === 'money' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (f.kind === 'count' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = (f) => tidy(f, f.kind === 'flag' ? by(f.id).checked : by(f.id).value);
+const fill = (f, v) => { if (f.kind === 'flag') by(f.id).checked = v; else by(f.id).value = v; };
+const readAll = () => Object.fromEntries(FIELDS.filter((f) => by(f.id)).map((f) => [f.id, read(f)]));
+const show = (f, v) => (f.kind === 'flag' ? (v ? 'On' : 'Off') : v === '' ? 'Empty' : f.kind === 'money' && !isNaN(v) ? '$' + v : v);
+/* What the page can check by itself, and what only the server knows. */
+function faults(v) {
+  const e = {};
+  if (v.title === '') e.title = 'Give the product a name';
+  if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
+  for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
+  if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  return e;
+}
+const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
+const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
+
+/* Which words differ: [kind, text] with kind '' same, '-' only in a, '+' only in b. */
+function words(a, b) {
+  const x = a.split(/(?<=\s)/), y = b.split(/(?<=\s)/), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)), out = [];
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i].trim() === y[j].trim() ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const add = (k, s) => { if (out.at(-1)?.[0] === k) out.at(-1)[1] += s; else out.push([k, s]); };
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i].trim() === y[j].trim()) { add('', y[j]); i++; j++; } else if (j >= y.length || (i < x.length && t[i + 1][j] >= t[i][j + 1])) add('-', x[i++]); else add('+', y[j++]); }
+  /* One or two equal words between two changes read better as part of the change. */
+  const runs = []; let gone = '', come = ''; const flush = () => { if (gone) runs.push(['-', gone]); if (come) runs.push(['+', come]); gone = come = ''; };
+  out.forEach(([k, s], at) => { if (k === '-') gone += s; else if (k === '+') come += s; else if ((gone || come) && at < out.length - 1 && s.trim().split(/\s+/).length < 3) { gone += s; come += s; } else { flush(); runs.push([k, s]); } }); flush();
+  return runs;
+}
+/* A long text as its changed words with a few around them; anything else as before and after. */
+function beforeAfter(f, a, b) {
+  if (f.kind !== 'text' || !a || !b) return `<s><span class="ui-sr">was </span>${esc(show(f, a))}</s> ${ui.icon('arrow-right', 'sm')} <b><span class="ui-sr">now </span>${esc(show(f, b))}</b>`;
+  const w = words(a, b);
+  return w.map(([k, s], i) => { if (k) return k === '-' ? `<s>${esc(s.trim())}</s> ` : `<b>${esc(s.trim())}</b> `; const p = s.trim().split(/\s+/); if (p.length <= 8) return esc(s); return (i ? esc(p.slice(0, 4).join(' ')) + ' ' : '') + '… ' + (i < w.length - 1 ? esc(p.slice(-4).join(' ')) + ' ' : ''); }).join('');
+}
+
+/* One message at a time: the Undo of an older one would undo the wrong thing. */
+let lastToast;
+const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', lastToast)?.click(); lastToast = ui.toast(...a); return lastToast; };
+
+  const EDIT = FIELDS.filter((f) => by(f.id)), tell = (el, kind, html) => { el.className = 'after' + (kind ? ' is-' + kind : ''); el.innerHTML = html; };
+  let saved = Object.fromEntries(EDIT.map((f) => [f.id, PRODUCT[f.id]])), busy = false, down = ui.state === 'failed', back = null, held = ui.state === 'saving';
+  const put = (v) => { for (const f of EDIT) fill(f, v[f.id]); }, diff = () => { const now = readAll(); return EDIT.filter((f) => now[f.id] !== saved[f.id]); };
+  const hints = () => { const list = diff(); for (const f of EDIT) by(f.id + '-was').textContent = list.includes(f) && f.kind !== 'line' ? `Was ${show(f, saved[f.id])}` : ''; };
+  const refuse = (e) => { for (const f of EDIT) fault(f.id, e[f.id]); const ids = Object.keys(e); tell(by('after'), 'bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
+  async function save() {
+    if (busy) return; const v = readAll(), list = diff(); for (const f of EDIT) fault(f.id);
+    if (!list.length) return tell(by('after'), '', 'Nothing has changed');
+    const e = faults(v); if (Object.keys(e).length) return refuse(e);
+    busy = true; by('save').setAttribute('aria-busy', 'true'); tell(by('after'), '', ''); if (held) return;
+    await wait(900); busy = false; by('save').removeAttribute('aria-busy');
+    if (down) { down = false; return tell(by('after'), 'bad', 'Not saved: no answer from the server. Try again'); }
+    if (taken(v.sku)) return refuse({ sku: `Already used by ${taken(v.sku)}` });
+    saved = v; for (const f of EDIT) if (f.kind !== 'line') fill(f, v[f.id]); hints(); tell(by('after'), 'good', `${ui.icon('check', 'sm')}Saved ${clock()}`);
+  }
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+  /* Cancel puts the saved values back. On a page of its own it also goes back to the list. */
+  by('cancel').onclick = () => { if (busy) return; const list = diff(); back = readAll(); put(saved); for (const f of EDIT) fault(f.id); hints(); tell(by('after'), '', list.length ? `${n(list.length, 'change')} dropped <button class="ui-link" type="button" id="undo">Undo</button>` : 'Nothing has changed'); };
+  by('after').addEventListener('click', (e) => { if (e.target.id === 'undo') { put(back); hints(); tell(by('after'), '', ''); by('save').focus({ focusVisible: false }); } });
+  by('form').addEventListener('input', (e) => { fault(e.target.id); hints(); if (!busy) tell(by('after'), '', ''); });
+  by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); save(); } });
+  if (self === top) addEventListener('beforeunload', (e) => { if (diff().length) e.preventDefault(); });
+
+  /* ---- the same buttons in every state, next to each other. Save plays its state again ---- */
+  const STATES = [['Nothing changed', '18.00', '', 'Nothing has changed'], ['Changed', '19.50', '', ''], ['Saving', '19.50', 'busy', ''], ['Saved', '19.50', 'good', `${ui.icon('check', 'sm')}Saved 10:42 am`], ['Something to fix', '19,5o', 'bad', 'Not saved. 1 answer to fix'], ['No answer from the server', '19.50', 'bad', 'Not saved: no answer from the server. Try again']];
+  by('states').innerHTML = STATES.map(([name, value, kind], i) => { const wrong = i === 4; return `<li data-i="${i}"><h2>${name}</h2><div class="ui-field"><label class="ui-label" for="p${i}"><span>Price</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${i}" inputmode="decimal" autocomplete="off" value="${value}"${wrong ? ` aria-invalid="true" aria-describedby="p${i}-e"` : ''}></div>${wrong ? `<p class="ui-error" id="p${i}-e">${ui.icon('alert', 'sm')}<span>Use numbers, such as 18.00</span></p>` : ''}</div><div class="do"><button class="ui-btn ui-btn--primary" type="button" data-save aria-label="Save, example: ${name}"><span>Save</span></button><button class="ui-btn" type="button" data-cancel aria-label="Cancel, example: ${name}">Cancel</button><p class="after" role="status"></p></div></li>`; }).join('');
+  const settle = (li) => { const [, value, kind, words] = STATES[li.dataset.i]; $('input', li).value = value; if (kind === 'busy') $('[data-save]', li).setAttribute('aria-busy', 'true'); else tell($('.after', li), kind, li.dataset.i === '0' ? '' : words); };
+  $$('#states li').forEach(settle);
+  by('states').addEventListener('click', async (e) => {
+    const li = e.target.closest('li'), b = e.target.closest('button'); if (!b || b.getAttribute('aria-busy')) return;
+    if ('cancel' in b.dataset) return settle(li);
+    if (li.dataset.i === '0' && $('input', li).value === '18.00') return tell($('.after', li), '', STATES[0][3]);
+    tell($('.after', li), '', ''); b.setAttribute('aria-busy', 'true'); await wait(900); b.removeAttribute('aria-busy');
+    if (+li.dataset.i < 2) tell($('.after', li), 'good', `${ui.icon('check', 'sm')}Saved ${clock()}`); else settle(li);
+  });
+
+  /* ---- states of the form ---- */
+  put(saved); const change = (o) => { for (const [k, v] of Object.entries(o)) fill(field(k), v); hints(); };
+  if (['saving', 'saved', 'failed'].includes(ui.state)) { change({ price: '19.50' }); save(); }
+  if (ui.state === 'refused') { change({ sku: 'MUG-400' }); save(); }
+});
+</script>
+</body>
+</html>

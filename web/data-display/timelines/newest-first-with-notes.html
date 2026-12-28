@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity timeline with notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* the line: a mark, what happened, and the time */
+  .day { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .day + .tl { margin-bottom: var(--sp-5); }
+  .tl { margin: 0; padding: 0; list-style: none; }
+  .tl > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding-bottom: var(--sp-4); }
+  .tl > li::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 2px; background: var(--line); }
+  .tl > li:last-child::before { display: none; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .mark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 3px var(--surface); color: var(--text-muted); }
+  .mark .ui-icon { width: 16px; height: 16px; }
+  .mark--warn { color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn) inset, 0 0 0 3px var(--surface); }
+  .mark .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .what { min-width: 0; padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; }
+  .what b { font-weight: var(--fw-strong); }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at { padding-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .is-new { animation: arrive 1.8s; border-radius: var(--r-md); } @keyframes arrive { from { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  .write { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: start; }
+  .write > .ui-avatar { width: 28px; height: 28px; margin-top: 8px; font-size: 11px; }
+  .box { border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); }
+  .box:has(textarea:focus-visible) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .box textarea { display: block; width: 100%; min-height: 44px; padding: 11px 14px; border: 0; outline: 0; background: none; color: inherit; font: inherit; line-height: 20px; resize: none; field-sizing: content; }
+  .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box__foot { display: none; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 8px; border-top: 1px solid var(--line); }
+  .box.is-open .box__foot { display: flex; } .box.is-open textarea { min-height: 72px; }
+  .box__say { flex: 1; min-width: 120px; font-size: var(--fs-13); color: var(--text-muted); }
+  .box__say .ui-icon { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  /* people get a card, the system gets a line */
+  .said { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 14px 12px; min-width: 0; grid-column: 2 / -1; }
+  .said--note { background: var(--surface-2); border-color: transparent; }
+  .said__head { display: flex; align-items: center; gap: 2px 8px; min-height: 24px; line-height: 20px; }
+  .said__head > span:first-child { flex: 1; min-width: 0; } .said__head b { font-weight: var(--fw-strong); }
+  .said__head .ui-btn--icon { margin: -4px -8px -4px 0; }
+  .said p { margin-top: 2px; line-height: 20px; overflow-wrap: anywhere; white-space: pre-line; }
+  .said p.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .said .ui-textarea { margin-top: 6px; background: var(--surface); } .said__do { display: flex; gap: 8px; margin-top: 8px; }
+  .said__bad { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; color: var(--bad); font-size: var(--fs-13); }
+  .said__bad .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  .when { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 20px; min-height: 24px; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .when:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .when--at { margin-top: 2px; align-self: start; }
+  .what { color: var(--text-muted); } .what b { color: var(--text); font-weight: var(--fw-medium); }
+  .pop { display: grid; gap: 2px; font-size: var(--fs-13); line-height: 20px; max-width: 300px; } .pop b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .end { display: flex; align-items: center; gap: var(--sp-3); }
+  @media (max-width: 640px) { .when { min-height: 44px; margin: -12px 0; } .when--at { margin: -8px 0; } .write { grid-template-columns: minmax(0, 1fr); } .write > .ui-avatar { display: none; } .box__say { flex-basis: 100%; order: -1; padding-inline: 6px; } .box__foot .ui-btn--primary { margin-left: auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <div class="top"><h1>Harbour Bakery</h1>
+    <button class="ui-btn ui-btn--sm" data-ui-menu="kinds" data-ui-align="end"><span data-ui-label>All activity</span><i data-ui-icon="chevron-down sm"></i></button>
+    <div class="ui-menu" id="kinds" popover aria-label="Show">
+      <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-show="all"><i data-ui-icon="check"></i><span>All activity</span></button>
+      <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-show="people"><i data-ui-icon="check"></i><span>Notes and messages</span></button>
+      <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-show="system"><i data-ui-icon="check"></i><span>Orders and money</span></button>
+    </div></div>
+  <form class="write" id="write"><span class="ui-avatar ui-avatar--5" aria-hidden="true">PR</span>
+    <div class="box" id="box"><label class="ui-sr" for="w">Write a note or log a call</label><textarea id="w" rows="1" placeholder="Write a note or log a call"></textarea>
+      <div class="box__foot"><span class="ui-segment" role="group" aria-label="Kind" id="kind"><button type="button" aria-pressed="true" data-value="note">Note</button><button type="button" aria-pressed="false" data-value="call">Call</button></span>
+        <span class="ui-select ui-select--sm" id="ago" hidden><select aria-label="When was the call"><option value="0">Just now</option><option value="60">1 hour ago</option><option value="day">Yesterday</option></select></span>
+        <span class="box__say"><i data-ui-icon="lock"></i>Only your team sees this</span><button class="ui-btn ui-btn--primary" id="post">Add note</button></div></div></form>
+  <div id="list"></div>
+</main>
+<div class="ui-popover" id="exact" popover aria-label="Exact time"></div>
+<div class="ui-menu" id="own" popover><button class="ui-menu__item" data-own="edit"><i data-ui-icon="edit"></i><span>Edit note</span></button><button class="ui-menu__item ui-menu__item--danger" data-own="delete"><i data-ui-icon="trash"></i><span>Delete note</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const NOW = '2026-12-28T14:52';
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const daysTo = (at) => Math.round((dOf(at) - ui.date.today()) / 864e5);
+  const minsTo = (at) => daysTo(at) * 1440 + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) - (14 * 60 + 52);
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const dayName = (at) => { const n = daysTo(at), d = dOf(at); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : `${WEEK[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() === 2026 || n > 0 ? '' : ' ' + d.getFullYear()}`; };
+  const shortDay = (at) => { const d = dOf(at); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], malik: ['Malik Osei', 'MO', 2], nina: ['Nina Castellano', 'NC', 4] };
+  const who = (p) => PEOPLE[p][0], face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const byDay = (list) => list.reduce((g, e) => { const k = e.at.slice(0, 10), last = g[g.length - 1]; if (last && last.k === k) last.items.push(e); else g.push({ k, items: [e] }); return g; }, []);
+  /* id, when, kind (message, order, money, file), icon, who, what happened, words or detail */
+  const EVENTS = [
+    ['inv', '2026-12-28T11:05', 'money', 'receipt', 'priya', 'Invoice INV-2046 sent to Nina Castellano', '$1,980.00 for PO 7731, due Monday 11 January'],
+    ['po', '2026-12-28T10:32', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Thanks, the chairs look great. Could you put our PO number, 7731, on the invoice before you send it?'],
+    ['scratch', '2026-12-28T10:15', 'message', 'edit', 'malik', 'Note', 'One chair has a scratched backrest. A replacement is packed and goes out on Wednesday.'],
+    ['done', '2026-12-28T09:50', 'order', 'check', '', 'Order #1048 delivered', 'Signed for by Nina Castellano'],
+    ['held', '2026-12-28T08:05', 'order', 'alert', '', 'Delivery stopped for 40 minutes', 'Harbour Road was closed'],
+    ['left', '2026-12-28T06:10', 'order', 'truck', '', 'Order #1048 left the warehouse', '4 boxes'],
+    ['packed', '2026-12-24T14:20', 'order', 'box', 'malik', 'Order #1048 packed', '24 café chairs in 4 boxes'],
+    ['deposit', '2026-12-24T11:30', 'money', 'bank', '', 'Deposit of $1,980.00 received', 'Bank transfer for order #1048'],
+    ['call', '2026-12-24T09:12', 'message', 'phone', 'priya', 'Call with Nina Castellano, 6 minutes', 'She needs the delivery before 10 am. After that the lane is closed to vans.'],
+    ['confirm', '2026-12-23T16:06', 'order', 'mail', '', 'Order confirmation emailed to Nina Castellano', ''],
+    ['placed', '2026-12-23T16:05', 'order', 'cart', 'nina', 'Order #1048 placed', '24 café chairs, $3,960.00'],
+    ['quote', '2026-12-21T13:40', 'file', 'file', 'priya', 'Quote Q-318.pdf added', '24 café chairs, 212 KB'],
+    ['ask', '2026-12-21T10:18', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'We are opening a second room in January. What would 24 of the oak café chairs cost, delivered?'],
+    ['m1', '2026-11-26T15:10', 'money', 'bank', '', 'Payment of $2,340.00 received', 'INV-1987, paid in full'],
+    ['m2', '2026-11-19T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1987, due in 7 days'],
+    ['o1', '2026-11-13T08:40', 'order', 'check', '', 'Order #1031 delivered', 'Signed for by Theo Marsh'],
+    ['m3', '2026-11-12T16:20', 'money', 'receipt', 'priya', 'Invoice INV-1987 sent', '$2,340.00, due 26 November'],
+    ['o2', '2026-11-10T11:02', 'order', 'cart', 'nina', 'Order #1031 placed', '6 round tables, $2,340.00'],
+    ['c1', '2026-11-09T14:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 11 minutes', 'Talked through table sizes. 70 cm fits along the window.'],
+    ['f1', '2026-10-22T10:05', 'file', 'image', 'nina', 'Floor plan.png added', 'Sent with an email, 1.4 MB'],
+    ['c2', '2026-10-22T10:04', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Here is the floor plan. The window side is 6.2 metres long.'],
+    ['n1', '2026-10-14T12:15', 'message', 'edit', 'malik', 'Note', 'Deliveries go through the back lane, not the shop door.'],
+    ['m4', '2026-09-30T09:30', 'money', 'bank', '', 'Payment of $864.00 received', 'INV-1902, paid in full'],
+    ['o3', '2026-09-18T13:25', 'order', 'check', '', 'Order #1019 delivered', 'Left with the front counter'],
+    ['m5', '2026-09-16T10:10', 'money', 'receipt', 'priya', 'Invoice INV-1902 sent', '$864.00, due 30 September'],
+    ['o4', '2026-09-15T17:45', 'order', 'cart', 'nina', 'Order #1019 placed', '12 seat cushions, $864.00'],
+    ['c3', '2026-08-27T11:20', 'message', 'phone', 'priya', 'Call with Nina Castellano, 4 minutes', 'Happy with the stools. Will need cushions before winter ends.'],
+    ['m6', '2026-07-31T10:00', 'money', 'undo', 'priya', 'Refund of $95.00 sent', 'One stool returned, order #1002'],
+    ['n2', '2026-07-29T09:40', 'message', 'edit', 'priya', 'Note', 'Return agreed: one stool has a loose leg. No need to send it back.'],
+    ['f2', '2026-07-28T16:55', 'file', 'image', 'nina', 'Loose leg.jpg added', 'Sent with an email, 2.1 MB'],
+    ['c4', '2026-07-28T16:54', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'One of the stools wobbles, photo attached. Can we send it back?'],
+    ['m7', '2026-07-14T09:15', 'money', 'bank', '', 'Payment of $1,140.00 received', 'INV-1836, 5 days late'],
+    ['m8', '2026-07-10T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1836, 1 day late'],
+    ['o5', '2026-06-29T08:30', 'order', 'check', '', 'Order #1002 delivered', 'Signed for by Nina Castellano'],
+    ['m9', '2026-06-25T15:00', 'money', 'receipt', 'priya', 'Invoice INV-1836 sent', '$1,140.00, due 9 July'],
+    ['o6', '2026-06-24T10:35', 'order', 'cart', 'nina', 'Order #1002 placed', '12 bar stools, $1,140.00'],
+    ['c5', '2026-05-19T14:00', 'message', 'calendar', 'priya', 'Meeting with Nina Castellano and Theo Marsh', 'Visited the showroom. Interested in stools for the counter first.'],
+    ['f3', '2026-04-08T11:30', 'file', 'file', 'priya', 'Trade agreement.pdf added', 'Signed by both, 340 KB'],
+    ['c6', '2026-04-07T09:50', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Signed copy attached. Looking forward to working with you.'],
+    ['m10', '2026-03-20T10:20', 'money', 'bank', '', 'Payment of $410.00 received', 'INV-1744, paid in full'],
+    ['o7', '2026-03-12T09:05', 'order', 'check', '', 'Order #987 delivered', 'Signed for by Theo Marsh'],
+    ['m11', '2026-03-11T16:40', 'money', 'receipt', 'priya', 'Invoice INV-1744 sent', '$410.00, due 25 March'],
+    ['o8', '2026-03-10T12:12', 'order', 'cart', 'nina', 'Order #987 placed', '2 sample chairs, $410.00'],
+    ['c7', '2026-03-05T10:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 14 minutes', 'First call. Wants two sample chairs before ordering more.'],
+    ['new', '2026-03-02T09:14', 'message', 'user-plus', 'priya', 'Customer created', 'From the enquiry form'],
+  ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
+  const LONG = 'Visited the bakery to look at the second room.\n\nThe floor slopes a little toward the back, so tables need adjustable feet. They want 24 seats now and room for 8 more by winter. The window side should stay clear for prams. Nina likes the oak finish and does not want black metal anywhere.\n\nDeliveries only work before 10 am, through the back lane. Theo Marsh opens the gate from 6 am and can sign for anything up to $5,000. Above that Nina signs herself.\n\nThey may open a third shop in autumn. Ask again in March.';
+  let events = EVENTS.map((e) => ({ ...e })), show = 'all', shown = 11, editing = null, failNext = false, fresh = null, n = 0;
+  events.find((e) => e.id === 'scratch').was = { text: 'One chair has a scratched backrest. Will look for a replacement.', at: '2026-12-28T10:21' };
+  const isTalk = (e) => e.kind === 'message' && e.id !== 'new';
+  const passes = (e) => show === 'all' || (show === 'people') === isTalk(e);
+  const when = (e, extra = '') => `<button class="when ${extra}" type="button" data-when="${e.id}"><time datetime="${e.at}">${clock(e.at)}</time><span class="ui-sr">, exact time</span></button>`;
+  const talk = (e) => {
+    const note = e.ic === 'edit', call = e.ic === 'phone' || e.ic === 'calendar', mine = e.by === 'priya' && (note || e.own);
+    const head = note ? `<b>${h(who(e.by))}</b> <span class="ui-muted">Team note</span>` : call ? `<b>${h(who(e.by))}</b> <span class="ui-muted">${h(e.title)}</span>` : `<b>${h(who(e.by))}</b> <span class="ui-muted">Email</span>`;
+    const long = e.text.length > 320;
+    return `<li data-id="${e.id}" tabindex="-1"><span class="mark">${face(e.by)}</span><article class="said${note || call ? ' said--note' : ''}${fresh === e.id ? ' is-new' : ''}">
+      <div class="said__head"><span>${head}</span>${e.was ? `<button class="when" type="button" data-was="${e.id}">Edited</button>` : ''}${when(e)}${mine && !e.failed ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-more="${e.id}" aria-label="More for your note, ${clock(e.at)}">${icon('more')}</button>` : ''}</div>
+      ${editing === e.id ? `<form data-save="${e.id}"><textarea class="ui-textarea" aria-label="Edit note">${h(e.text)}</textarea><div class="said__do"><button class="ui-btn ui-btn--sm ui-btn--primary">Save</button><button class="ui-btn ui-btn--sm" type="button" data-cancel>Cancel</button></div></form>`
+        : `<p class="${long && !e.open ? 'is-cut' : ''}" id="p-${e.id}">${h(e.text)}</p>${long ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" style="margin:4px 0 -4px -10px" type="button" data-open="${e.id}" aria-expanded="${!!e.open}" aria-controls="p-${e.id}">${e.open ? 'Show less' : 'Show more'}</button>` : ''}`}
+      ${e.failed ? `<div class="said__bad"><span>${icon('alert', 'sm')} Not saved. Only you can see this.</span><button class="ui-btn ui-btn--sm" type="button" data-retry="${e.id}">Try again</button></div>` : ''}</article></li>`; };
+  const line = (e) => `<li data-id="${e.id}" tabindex="-1"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what"><b>${h(e.title)}</b>${e.text ? `<small>${h(e.text)}</small>` : ''}</div>${when(e, 'when--at')}</li>`;
+  const draw = () => {
+    const all = events.filter(passes), list = all.slice(0, shown), left = all.length - list.length;
+    $('#list').innerHTML = byDay(list).map((g) => `<h2 class="day">${dayName(g.k)}</h2><ol class="tl">${g.items.map((e) => isTalk(e) ? talk(e) : line(e)).join('')}</ol>`).join('')
+      + (left > 0 ? `<div class="end"><button class="ui-btn" id="older">Show ${Math.min(20, left)} earlier</button><span class="ui-small ui-muted">${list.length} of ${all.length}</span></div>` : all.length > 1 ? '<p class="ui-small ui-muted">Customer since 2 March 2026. Nothing earlier.</p>' : '');
+    fresh = null;
+  };
+  const byId = (id) => events.find((e) => e.id === id), sort = () => events.sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+  const focusOn = (id) => $(`[data-id="${id}"]`)?.focus();
+
+  /* writing */
+  const box = $('#box'), w = $('#w'), kind = () => $('#kind [aria-pressed="true"]').dataset.value;
+  w.addEventListener('focus', () => box.classList.add('is-open'));
+  $('#write').addEventListener('focusout', () => setTimeout(() => { if (!w.value.trim() && !$('#write').contains(document.activeElement)) box.classList.remove('is-open'); }, 120));
+  $('#kind').addEventListener('ui:change', () => { const call = kind() === 'call'; $('#ago').hidden = !call; $('#post').textContent = call ? 'Log call' : 'Add note'; w.placeholder = call ? 'What was said, and what did you agree?' : 'Write a note or log a call'; });
+  w.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#write').requestSubmit(); } if (e.key === 'Escape') { box.classList.remove('is-open'); $('#post').blur(); w.blur(); } });
+  $('#write').onsubmit = (ev) => {
+    ev.preventDefault(); const text = w.value.trim(); if (!text) { w.focus(); return; }
+    const call = kind() === 'call', ago = $('#ago select').value, id = 'my' + (++n);
+    const at = !call || ago === '0' ? NOW : ago === '60' ? '2026-12-28T13:52' : '2026-12-27T14:52';
+    events.push({ id, at, kind: 'message', ic: call ? 'phone' : 'edit', by: 'priya', own: true, title: 'Call with Nina Castellano', text, failed: failNext }); sort(); failNext = false;
+    if (show === 'system') setShow('all'); fresh = id; shown++; w.value = ''; box.classList.remove('is-open'); if (call) $('#kind [data-value="note"]').click(); draw(); focusOn(id); ui.say(byId(id).failed ? 'Not saved' : call ? 'Call logged' : 'Note added');
+  };
+  const setShow = (v) => { show = v; shown = 11; $$('[data-show]').forEach((b) => b.setAttribute('aria-checked', b.dataset.show === v)); $('[data-ui-label]').textContent = $(`[data-show="${v}"] span`).textContent; draw(); };
+  $$('[data-show]').forEach((b) => b.addEventListener('click', () => { setShow(b.dataset.show); ui.say(`${events.filter(passes).length} events`); }));
+
+  let target = null;
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, pop = $('#exact');
+    if (d.when) { const e = byId(d.when), day = dOf(e.at), m = -minsTo(e.at);
+      pop.innerHTML = `<div class="pop"><b>${WEEK[day.getDay()]} ${day.getDate()} ${MONTHS[day.getMonth()]} ${day.getFullYear()}, ${clock(e.at)}</b><span class="ui-muted">Sydney time (UTC+${/-(1[0-2]|0[1-3])-/.test(e.at) ? 11 : 10}), ${m < 1 ? 'just now' : m < 60 ? `${m} minutes ago` : m < 1440 ? `${Math.floor(m / 60)} hours ago` : `${Math.max(1, -daysTo(e.at))} days ago`}</span><span class="ui-muted">${e.by === 'nina' && e.ic === 'mail' ? 'Added from the mailbox' : e.by && e.by !== 'nina' ? `Added by ${h(who(e.by))}` : 'Added by the system'}</span></div>`; ui.show(pop, b); }
+    if (d.was) { const e = byId(d.was); pop.innerHTML = `<div class="pop"><b>Edited ${clock(e.was.at)} by ${h(who(e.by))}</b><span class="ui-muted">Before that it said:</span><span>${h(e.was.text)}</span></div>`; ui.show(pop, b); }
+    if (d.more) { target = d.more; ui.show($('#own'), b, { align: 'end' }); }
+    if (d.own === 'edit') { editing = target; draw(); const t = $(`[data-save="${target}"] textarea`); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    if (d.own === 'delete') { const gone = byId(target); events = events.filter((e) => e !== gone); draw(); $('#w').blur(); $('#list li')?.focus(); toast(gone.ic === 'edit' ? 'Note deleted' : 'Call deleted', { action: 'Undo', onAction() { events.push(gone); sort(); fresh = gone.id; draw(); focusOn(gone.id); } }); }
+    if ('cancel' in d) { const id = editing; editing = null; draw(); $(`[data-more="${id}"]`)?.focus(); }
+    if (d.open) { const e = byId(d.open); e.open = !e.open; draw(); $(`[data-open="${d.open}"]`).focus(); }
+    if (d.retry) { byId(d.retry).failed = false; draw(); focusOn(d.retry); ui.say('Note saved'); }
+    if (b.id === 'older') { const at = shown; shown += 20; draw(); $$('#list .tl > li')[at]?.focus(); }
+  });
+  document.addEventListener('submit', (ev) => { const id = ev.target.dataset.save; if (!id) return; ev.preventDefault(); const e = byId(id), text = $('textarea', ev.target).value.trim(); if (!text) return; if (text !== e.text) { e.was = { text: e.text, at: NOW }; e.text = text; } editing = null; draw(); $(`[data-more="${id}"]`)?.focus(); ui.say('Note saved'); });
+  document.addEventListener('keydown', (e) => { if (editing && e.key === 'Escape') $('[data-cancel]')?.click(); });
+
+  const start = () => { if (start.for === ui.state) return; start.for = ui.state;
+    const s = ui.state;
+    if (s === 'adding') { box.classList.add('is-open'); w.value = 'Nina rang back. The replacement can come any time before 10 am, and Theo will sign for it.'; }
+    if (s === 'filtered') setShow('people');
+    if (s === 'long') { events.unshift({ id: 'visit', at: '2026-12-28T12:40', kind: 'message', ic: 'edit', by: 'priya', own: true, title: 'Note', text: LONG }); shown = 31; }
+    if (s === 'one') events = events.slice(-1);
+    if (s === 'not-saved') events.unshift({ id: 'bad', at: NOW, kind: 'message', ic: 'edit', by: 'priya', own: true, title: 'Note', text: 'Nina will be away from 4 January. Ask for Theo Marsh instead.', failed: true });
+    draw();
+  };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

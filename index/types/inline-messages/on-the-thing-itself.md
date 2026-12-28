@@ -4,7 +4,7 @@
 Each row with a problem shows its own warning and fix. A line on top counts them.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Working lists where a few items need something: orders, invoices, stock, shipments, tasks.
 - Avoid when: The problem belongs to no single row, or most rows have it.
@@ -84,3 +84,11 @@ The count stays at the top of the screen with the text, the position and one 'Ne
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md): One line says how many failed. Open it to see each one with its reason and fix.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+
+## Tested by agents, not by people
+
+- Feel: You see at once which order is meant, and the count on top tells you when you are finished.
+- Reached 8 of 10 goals, 0.5 presses on average, ease 6.1 of 7
+- Easy: The one blocked order is red, the late ones are not; N and Enter go through all problems without the mouse; A search that hides a problem says so, with Show all
+- Hard: A warning you already know about stays until it is solved; On a phone each problem makes its row more than twice as tall
+- Verdict: ship

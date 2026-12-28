@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Order: out of stock, low, drafts, then the rest. The order is fixed while the page is open, so a card never jumps away after a press
 - The state line and the foot stand at the same height in every card of a row
+- The name is cut after two lines
 - Only one button per card. Everything else goes in the menu
 - After success the place of the button holds text, not a new button, so a second press does nothing
 - A switch that cannot be saved goes back by itself and says so in the card: "Not saved. It is still in the shop."

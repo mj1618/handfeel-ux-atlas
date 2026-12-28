@@ -26,8 +26,8 @@
   .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 116px; gap: 4px 16px; align-items: center; min-height: 56px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
   .case > .ui-btn, .case > .case__end { justify-self: end; }
   .case p { margin: 0; text-wrap: pretty; } .case.is-done p { color: var(--text-muted); } .case > p > .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--good); }
-  .case__form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 8px 0; }
-  .case__form .ui-field { width: 280px; } .case__form .ui-btn { height: var(--h-lg); margin-top: 26px; }
+  .case__form { grid-column: 2 / -1; display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; }
+  .case__form .ui-field { flex: 1; min-width: 0; } .case__form .ui-btn { height: var(--h-lg); margin-top: 26px; }
   .group { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .group > span { flex: 1; } .group small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; }
   .more { padding: 4px 14px; border-bottom: 1px solid var(--line); }
@@ -39,7 +39,7 @@
     main { padding: 0 0 32px; } .start { padding: 24px 16px; justify-items: stretch; }
     .ui-card { border-inline: 0; border-top: 0; border-radius: 0; } .rep__line { border-radius: 0; align-items: flex-start; } .ui-card__foot { border-radius: 0; }
     .case { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; } .case > .ui-two { grid-column: 1 / -1; } .case .ui-two > * { white-space: normal; } .case > p { font-size: var(--fs-13); } .case.is-bare > .ui-two { grid-column: 1; } .case.is-bare > p { display: none; }
-    .case__form { justify-content: stretch; } .case__form .ui-field { width: 100%; } .case__form .ui-btn { flex: 1; margin-top: 0; }
+    .case__form { grid-column: 1 / -1; flex-wrap: wrap; } .case__form .ui-field { flex: 1 0 100%; } .case__form .ui-btn { flex: 1; margin-top: 0; }
     .group { flex-wrap: wrap; }
   }
 </style>
@@ -68,6 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
     quiet: { head: 'Asked not to get emails', line: 'asked not to get emails', say: () => 'Asked not to get emails', fix: 'Send text', all: 'Text all' },
     twice: { head: 'Still full', line: 'with a mailbox that is still full', say: () => 'Still full at 10:44 am', fix: 'Send text' },
   };
+  /* A quick second press while a button is busy lands behind it: keep the focus and select no text */
+  document.addEventListener('mousedown', (e) => { if (e.detail > 1 && $('[aria-busy]')) e.preventDefault(); });
   let cases = [], shown = {}, isOpen = false, away = false;
   const left = () => cases.filter((c) => !c.ok).length;
 
@@ -105,14 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function edit(li, c, i) {
     li.querySelector('[data-fix]').style.visibility = 'hidden';
     const f = document.createElement('form'); f.className = 'case__form'; f.noValidate = true;
-    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="mail">Email address</label><input class="ui-input" id="mail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${c.mail ?? ''}"><p class="ui-error" id="mail-e" hidden></p></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button>`;
+    f.innerHTML = `<div class="ui-field"><label class="ui-label" for="mail-${i}">Email address</label><input class="ui-input" id="mail-${i}" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${c.mail ?? ''}"><p class="ui-error" id="mail-e-${i}" hidden></p></div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">Save and send</button>`;
     li.append(f); const inp = f.querySelector('input'); inp.focus(); { const v = inp.value; inp.value = ''; inp.value = v; }
     const quit = () => { f.remove(); const b = li.querySelector('[data-fix]'); b.style.visibility = ''; b.focus(); };
     f.querySelector('[type=button]').onclick = quit; f.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); quit(); } };
     f.onsubmit = (e) => {
-      e.preventDefault(); const d = inp.value.trim(), err = f.querySelector('#mail-e');
+      e.preventDefault(); const d = inp.value.trim(), err = f.querySelector('.ui-error');
       const bad = !d ? 'Type an email address.' : !/^[^\s@]+@[^\s@]+$/.test(d) ? 'An email address has one @ and no spaces.' : !/\.[^\s@.]{2,}$/.test(d) ? 'The ending is missing, such as .com.' : '';
-      if (bad) { err.hidden = false; err.innerHTML = `${ui.icon('x-circle', 'sm')}${bad}`; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'mail-e'); inp.focus(); hf.announce(bad); return; }
+      if (bad) { err.hidden = false; err.innerHTML = `${ui.icon('x-circle', 'sm')}${bad}`; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', `mail-e-${i}`); inp.focus(); hf.announce(bad); return; }
       wait(f.querySelector('.ui-btn--primary'), () => { done(c, `Saved, and sent at ${NOW}`); onward(i); });
     };
   }

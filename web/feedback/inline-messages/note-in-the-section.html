@@ -53,6 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' }, KIND = { info: 'Information', good: 'Success', warn: 'Warning', bad: 'Error' };
   const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 650); };
 
+  /* A quick second press while a button is busy lands behind it: keep the focus and select no text */
+  document.addEventListener('mousedown', (e) => { if (e.detail > 1 && $('[aria-busy]')) e.preventDefault(); });
+
   /* One alert in one place. A change after a press is read out and keeps the focus. */
   function put(slot, n, first) {
     const had = slot.contains(document.activeElement), cap = slot.parentElement.querySelector('figcaption'); slot.replaceChildren();

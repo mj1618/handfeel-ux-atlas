@@ -87,5 +87,6 @@ The state goes under the name in its own line, and the main button takes the ful
 
 ## Also consider
 
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.

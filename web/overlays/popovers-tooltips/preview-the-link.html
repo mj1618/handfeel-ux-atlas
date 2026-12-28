@@ -24,7 +24,7 @@
   .only-touch { display: none; }
   .record { display: grid; gap: 20px; max-width: 440px; } .record h1 { margin: 0; } .record header { display: flex; align-items: center; gap: 12px; } .record .ui-btn { justify-self: start; }
   .card.is-sheet { inset: auto 0 0 !important; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .card.is-sheet .card__in { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); gap: 16px; }
-  .card.is-sheet::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); } .card.is-sheet .only-touch { display: flex; gap: 8px; } .only-touch > .ui-btn { flex: 1; }
+  .card.is-sheet::backdrop { background: color-mix(in srgb, black 44%, transparent); } .card.is-sheet .only-touch { display: flex; gap: 8px; } .only-touch > .ui-btn { flex: 1; }
   @media (max-width: 640px) { main { padding: 20px 16px; min-height: 720px; } .notes p { line-height: 30px; } .notes a { padding-block: 4px; } }
 </style>
 </head>
@@ -84,6 +84,7 @@
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType === 'touch' || small.matches || mode === 'sheet' && at) return;
     const a = e.target.closest('a[data-ref]');
+    if (card.contains(e.target)) posed = false;
     if (a === at && a || card.contains(e.target)) { clearTimeout(bye); return; }
     clearTimeout(timer); if (a) { const y = e.clientY; clearTimeout(bye); if (at) bye = setTimeout(hide, CLOSE); timer = setTimeout(() => show(a, { y }), at ? NEXT : OPEN); } else if (at && !posed) { clearTimeout(bye); bye = setTimeout(hide, CLOSE); }
     if (a) posed = false;
@@ -91,7 +92,7 @@
   let posed = false, finger = false;
   document.addEventListener('focusin', (e) => { const a = e.target.closest('a[data-ref]'); if (a && a.matches(':focus-visible') && !small.matches) { posed = false; clearTimeout(timer); if (at && at !== a) hide(); timer = setTimeout(() => show(a), OPEN); } });
   document.addEventListener('focusout', (e) => { if (e.target.closest('a[data-ref]') && mode === 'hover') { clearTimeout(timer); hide(); } });
-  document.addEventListener('pointerdown', (e) => { finger = e.pointerType === 'touch'; if (at && !card.contains(e.target) && !e.target.closest('a[data-ref]')) { if (mode === 'sheet') shut = true; hide(); } }); let shut = false;
+  document.addEventListener('pointerdown', (e) => { shut = false; finger = e.pointerType === 'touch'; if (at && !card.contains(e.target) && (mode === 'sheet' || !e.target.closest('a[data-ref]'))) { if (mode === 'sheet') shut = true; hide(); } }); let shut = false;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { clearTimeout(timer); if (at) { e.preventDefault(); hide(mode === 'sheet'); } } });
   document.addEventListener('click', (e) => {
     if (shut) { shut = false; e.preventDefault(); return; } // the press that closes the sheet does nothing else

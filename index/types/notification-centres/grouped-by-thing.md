@@ -84,3 +84,4 @@ The same list without the icon for the kind. The important update is cut to one 
 ## Also consider
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+- [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.

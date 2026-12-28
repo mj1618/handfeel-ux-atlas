@@ -68,6 +68,6 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 
 ## Often used with it
 
-[Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
+[Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=account-recovery. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.json

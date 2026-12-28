@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A day that is possible but costs more stays possible and is marked: Peak, with one sentence in the panel.
 - Ten seats or fewer turn to the warning colour, when they are still enough for the group.
 - Changing Guests redraws the month at once and keeps the day being looked at.
+- A booking stays until it is replaced. Looking at another day says "You have Thu 27 May booked for 8." and the button becomes "Move to Sun 16 May", or "Change to 7 guests".
 - Arrow keys go over every day, also the impossible ones, and the panel follows. There is no hover text.
 - The month arrows stop at the first month and at the last one that is open for booking.
 

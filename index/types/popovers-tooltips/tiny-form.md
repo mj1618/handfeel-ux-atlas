@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A part payment is allowed: the row shows the amount recorded and what is still left.
 - Undo in the row puts the old amount back. It stays until the page is left.
 - The row does not move or disappear after saving, so nothing jumps under the pointer.
-- If the row is near the bottom of the window, the popover opens above the button.
+- If the row is near the bottom of the window, the popover opens above the button. No room there either: to the left of it, so the row stays in view.
 - Only one is open at a time.
 
 ## States

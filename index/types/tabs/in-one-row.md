@@ -4,7 +4,7 @@
 Section names in one row; press one to show its content below.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to six parts of one record that people look at one at a time
 - Avoid when: People must compare the parts or read them in order: put them on one page under headings
@@ -36,8 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The row sticks to the top while a long panel scrolls. Changing tab while it is stuck shows the new panel from its top, or from where it was left
 - The chosen tab is written into the address (#parts) by replacing the entry, so a link opens the same tab and Back leaves the record. If the tabs are pages with an address of their own, make them links and let Back go from tab to tab
 - A count says how many things are inside, for every tab in the row or only where the number matters (Invoices 3). It means the same in the whole row. Counts arrive together, so names shift once at most
-- The red mark appears only after somebody tried to go on and could not, not while they are still filling in. It goes the moment the cause is fixed
+- The red mark appears only after somebody tried to go on and could not, not while they are still filling in. It goes the moment the cause is fixed, while typing, without leaving the field
 - A small dot marks a tab with text that has not been sent or saved
+- A value typed halfway is kept. After leaving the field it is marked with the reason below it (This address is not complete), and the press that left the field still counts
 
 ## States
 
@@ -91,3 +92,11 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md): Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. One press, the content changes, the row stays still. All five names also fit a phone.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.8 of 7
+- Easy: Every section was one press away at both widths; The alert led straight to the missing field in the other tab; Arrows, Home and End work and wrap at both ends
+- Hard: With no mark on a tab, nothing says what is inside the ones that are closed
+- Verdict: ship

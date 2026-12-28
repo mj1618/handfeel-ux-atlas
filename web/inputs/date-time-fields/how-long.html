@@ -18,7 +18,7 @@
   @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
 
   .field { display: grid; gap: 6px; } .field .ui-input { font-variant-numeric: tabular-nums; }
-  .field .ui-btn--link { height: auto; font-size: var(--fs-13); }
+  .field .ui-btn--link { height: auto; outline-offset: 0; font-size: var(--fs-13); }
   .add { display: flex; flex-wrap: wrap; gap: 8px; }
   .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .try > span { margin-right: 4px; }
   .try .ui-btn { font-variant-numeric: tabular-nums; }
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   /* On leaving: write it back in one clear form. The second reading of a bare number stays on offer until the next change. */
   function settle() {
-    if (!touched) return; const v = readLength(input.value); touched = false;
-    if (v.bad) return fail(`“${ui.escape(input.value.trim())}” does not read as a length. Try 1h 30 or 90m.`); if (v.min > DAY) return;
+    if (!touched) return; const v = readLength(input.value), t = input.value.trim(); touched = false;
+    if (v.bad) return fail(`“${ui.escape(t.length > 20 ? `${t.slice(0, 20)}…` : t)}” does not read as a length. Try 1h 30 or 90m.`); if (v.min > DAY) return;
     put(v.min); if (v.other) quiet(`From “${v.other}”. Did you mean ${swap(v.other)}?`);
   }
   function put(n) { min = n; input.value = n === null ? '' : length(n); quiet(); }

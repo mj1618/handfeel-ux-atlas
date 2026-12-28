@@ -4,19 +4,19 @@
 Each record you open gets a tab you can close, pin, move and reopen.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who work on several records at once and jump between them all day
 - Avoid when: The parts are fixed, or people do one thing and leave
 - Gains: Going back to half-finished work takes one press; Two or more records can be used at once without losing the place in any; Closing is safe, so people keep the row tidy
-- Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built
+- Costs: Another thing to look after: tabs pile up; Competes with the tabs of the browser itself; Closing, pinning, moving and overflow all have to be built; Nothing adds up over records: what a customer owes has to be found invoice by invoice
 - Seen in: Visual Studio Code, IBM Carbon, Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/open-documents.html (add `?state=unsaved`, `?state=overflow`, `?state=restored`, `?state=none-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/open-documents-phone.jpg)
 
 ## Anatomy
 
-1. Left: the list of records to open, with a line that says who it is for, or Not saved
+1. Left: the list of records to open, with a line that says who it is for and first what matters (Overdue), or Not saved
 2. On top of the work area a bar, 44 px: pinned tabs first, then the others in the order they were opened
 3. A tab: icon for the kind of record, name, and at its end a close button. 200 px wide, down to 132 px when many are open. The one in front has the colour of the page and a dark line on top
 4. A dot in place of the close button when something in it is not saved. Pointing at it shows the close button again
@@ -37,13 +37,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - After closing the one in front, the one used before it comes to the front, not the neighbour
 - Closing never loses anything, so it never asks. Unsaved text stays with the record, and the list on the left says Not saved until it is saved. If text cannot be kept, then ask: Save, Do not save, Cancel
-- Pinned tabs stand first, stay through Close the others, and cannot be mixed with the rest when dragging
+- Pinned tabs stand first, stay through Close the others, and cannot be mixed with the rest when dragging. A pinned one that was closed comes back pinned
 - Tabs get narrower down to 132 px, then the bar scrolls. A mouse wheel over the bar scrolls it. The tab in front is always brought into view
 - Right click on a tab: Pin, Move left, Move right, Close, Close the others, Close those to the right, Reopen
 - A press with the middle button closes
 - The last ten closed are kept, and the list shows five
 - On the next visit the same tabs are open in the same order, with a line that says so and offers to close them all.
 - Only one message at a time: closing three in a row shows the last
+- The record in front is in the address, so a link opens it. The other tabs belong to the person and are not in the link
 
 ## States
 
@@ -57,14 +58,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: enters the bar at the tab in front, the next Tab goes to the list of all open
 - Left, Right, Home, End: move and bring to the front
-- Delete or Backspace on a tab: closes it, focus goes to the one that comes to the front
+- Delete or Backspace on a tab: closes it, focus goes to the one that comes to the front, after the last one to the button that reopens it
 - Alt+Shift+Left or Right on a tab: moves it
 - Shift+F10 or the menu key: the menu of the tab
 - Alt+W: closes the one in front. Alt+Shift+T: reopens the last closed. The browser keeps Ctrl or Cmd with W and T for itself
 
 ## On a phone
 
-No bar of tabs. On top is the name of what is open and a button with the number of open records. It opens a sheet: the open ones, each with a close button, and below them everything that can be opened. A record closed there drops into the list below, so no message is needed. Moving and pinning are left out.
+No bar of tabs. On top is the name of what is open and a button with the number of open records, with a dot when another one is not saved. It opens a sheet: the open ones, each with a close button, and below them everything that can be opened. A record closed there drops into the list below, so no message is needed. Moving and pinning are left out.
 
 ## Accessibility
 
@@ -94,3 +95,12 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+
+## Tested by agents, not by people
+
+- Feel: Like a browser inside the app. Quick between records you have open, too much for a few fixed parts.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
+- Easy: A dot, and Not saved in the list, led straight to unfinished work; Closing never asked, and Reopen brought the text back; Closing, reopening and pinning all worked with keys only
+- Hard: No place adds up what a customer owes; On a phone every change of record goes through the sheet
+- Still open: Reloading the demo keeps the record in front but not the other open tabs or unsaved text. Restoring is only shown as a prepared state
+- Verdict: ship-with-caveats

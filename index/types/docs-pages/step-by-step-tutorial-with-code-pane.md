@@ -88,3 +88,4 @@ Under 980 px the file goes. Each step shows only its new lines in a box, with Wh
 ## Also consider
 
 - [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md): One question per page: the working answer first, the explanation below it.
+- [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.

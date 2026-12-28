@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* The days as the booking system knows them: seats taken by date, closed days and peak prices. */
   const TAKEN = { '05-11': 30, '05-12': 14, '05-13': 22, '05-14': 6, '05-15': 30, '05-16': 9, '05-18': 4, '05-19': 0, '05-20': 0, '05-21': 11, '05-22': 30, '05-23': 24, '05-25': 25, '05-26': 8, '05-27': 0, '05-28': 27, '05-29': 30, '05-30': 12, '07-01': 4, '07-02': 18, '07-03': 30, '07-04': 6, '07-09': 25, '07-10': 30, '07-16': 12, '07-17': 0, '07-23': 21, '07-24': 30, '07-30': 9, '07-31': 26 };
   const PEAK = [make(YEAR, 4, 20), make(YEAR, 6, 18)];
-  let people = 8, shown = null, booked = null, loaded = new Set(['4']), failing = S === 'could-not-load';
+  let people = 8, shown = null, booked = null, had = null, loaded = new Set(['4']), failing = S === 'could-not-load';
   const left = (d) => SEATS - (TAKEN[iso(d).slice(5)] ?? 3), peak = (d) => PEAK.some((m) => Math.abs(gap(m, d)) <= 1);
   const known = (d) => loaded.has(String(d.getMonth()));
   /* Why a night cannot be chosen, in the order that matters: a closed day is closed however many seats it has */
@@ -128,10 +128,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const near = (d) => { const all = days(today, LAST), i = all.findIndex((x) => x > d), at = i < 0 ? all.length : i; return all.slice(clamp(at - 1, 0, Math.max(0, all.length - 2))).slice(0, 2); };
   const nearHtml = (d) => { const n = near(d); return n.length ? `<div class="near"><p class="ui-muted">Nearest with room for ${people}</p>${n.map((x) => `<button type="button" class="ui-btn" data-to="${iso(x)}">${short(x)}<small>${peak(x) ? 'peak' : `${left(x)} left`}</small></button>`).join('')}</div>` : `<p class="ui-muted">No day has room for ${people} yet. Try fewer guests.</p>`; };
 
+  const guests = (n) => `${n} ${n === 1 ? 'guest' : 'guests'}`;
   function tell() {
     const v = cal.view, m = D.MONTHS[v.getMonth()];
-    if (booked) { side.innerHTML = `<h2>${long(booked)}</h2><p class="told">${icon('check-circle')}<span>Booked for ${people} guests.</span></p><div><button type="button" class="ui-btn" id="undo">Undo</button></div>`; return; }
-    if (!known(v)) { side.innerHTML = failing ? `<h2>We could not check ${m}</h2><p>The days are there, but not which ones are free.</p><div><button type="button" class="ui-btn" id="again">Try again</button></div>` : `<p class="ui-muted">Checking ${m}</p>`; return; }
+    if (booked && shown && iso(shown) === iso(booked.d) && booked.people === people && v.getMonth() === shown.getMonth()) { side.innerHTML = `<h2>${long(booked.d)}</h2><p class="told">${icon('check-circle')}<span>Booked for ${guests(people)}.</span></p><div><button type="button" class="ui-btn" id="undo">Undo</button></div>`; return; }
+    if (!known(v)) { side.innerHTML = failing ? `<h2>We could not check ${m}</h2><p>You can see the month, but not which days are free.</p><div><button type="button" class="ui-btn" id="again">Try again</button></div>` : `<p class="ui-muted">Checking ${m}</p>`; return; }
     if (v.getMonth() === 5) { side.innerHTML = `<h2>Closed in June</h2><p>The restaurant is being renovated. It opens again on Thursday 1 July.</p><div><button type="button" class="ui-btn" data-to="2027-07-01">Go to July</button></div>`; return; }
     if (!shown || shown.getMonth() !== v.getMonth()) {
       const free = days(v, make(YEAR, v.getMonth() + 1, 0));
@@ -139,20 +140,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const no = cal.no(shown), n = left(shown), h = `<h2>${long(shown)}</h2>`;
     if (no) side.innerHTML = `${h}<p>${{ past: 'This day has passed.', full: 'All 30 seats are taken.', closed: 'Closed every Monday.', small: `Only ${n} ${n === 1 ? 'seat' : 'seats'} left, and you are ${people}.` }[no]}</p>${nearHtml(shown)}`;
-    else side.innerHTML = `${h}${peak(shown) ? '<p>Prices are 10% higher on peak days.</p>' : ''}<dl class="ui-dl"><dt>Seats left</dt><dd class="ui-num">${n}</dd><dt>Price</dt><dd>${peak(shown) ? 'Peak, +10%' : 'Standard'}</dd></dl><button type="button" class="ui-btn ui-btn--primary" id="book">Book ${short(shown)}</button>`;
+    else side.innerHTML = `${h}${peak(shown) ? '<p>Prices are 10% higher on peak days.</p>' : ''}<dl class="ui-dl"><dt>Seats left</dt><dd class="ui-num">${n}</dd><dt>Price</dt><dd>${peak(shown) ? 'Peak, +10%' : 'Standard'}</dd></dl><button type="button" class="ui-btn ui-btn--primary" id="book">${!booked ? `Book ${short(shown)}` : iso(booked.d) === iso(shown) ? `Change to ${guests(people)}` : `Move to ${short(shown)}`}</button>${booked ? `<p class="ui-muted">You have ${short(booked.d)} booked for ${booked.people}.</p>` : ''}`;
   }
-  function look(d) { booked = null; shown = d; if (known(d)) cal.set(d); if (cal.no(d)) cal.unset(); tell(); }
+  function look(d) { shown = d; if (known(d)) cal.set(d); if (cal.no(d)) cal.unset(); tell(); }
   function load(v) {
     if (known(v)) return tell(); tell(); if (failing) return;
-    setTimeout(() => { loaded.add(String(v.getMonth())); const f = document.activeElement?.dataset?.day; cal.draw(!!f); if (cal.view.getMonth() === v.getMonth()) tell(); }, 500);
+    setTimeout(() => { loaded.add(String(v.getMonth())); const f = document.activeElement?.dataset?.day; cal.draw(!!f); if (cal.view.getMonth() === v.getMonth()) { if (shown?.getMonth() === v.getMonth()) look(shown); else tell(); } }, 500);
   }
   const cal = calendar($('#cal'), { last: LAST, why, cell, at: make(YEAR, 4, 14), onPick: (d) => look(d), onMove: (d) => look(d), onMonth: (v) => setTimeout(() => load(v)) });
   /* Fewer or more guests changes which days are possible, so the whole month is drawn again. */
-  size.addEventListener('change', () => { people = clamp(Math.round(+size.value) || 1, 1, SEATS); size.value = people; booked = null; if (shown && !cal.no(shown)) cal.set(shown); else { cal.unset(); } tell(); });
+  size.addEventListener('change', () => { people = clamp(Math.round(+size.value) || 1, 1, SEATS); size.value = people; if (shown && !cal.no(shown)) cal.set(shown); else { cal.unset(); } tell(); });
   side.addEventListener('click', (e) => {
     const t = e.target.closest('[data-to]');
     if (t) { const d = from(t.dataset.to); cal.move(d); if (known(d)) { look(d); cal.focus(); } else { shown = d; setTimeout(() => { look(d); cal.focus(); }, 650); } }
-    else if (e.target.closest('#book')) { booked = shown; tell(); $('#undo').focus(); } else if (e.target.closest('#undo')) { booked = null; tell(); $('#book').focus(); }
+    else if (e.target.closest('#book')) { had = booked; booked = { d: shown, people }; tell(); $('#undo').focus(); } else if (e.target.closest('#undo')) { booked = had; had = null; if (booked) { people = booked.people; size.value = people; look(booked.d); cal.focus(); } else { tell(); $('#book').focus(); } }
     else if (e.target.closest('#again')) { failing = false; cal.draw(); load(cal.view); }
   });
 

@@ -55,6 +55,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
 .sets tfoot > tr > :first-child { padding-left: 36px; border-bottom-left-radius: var(--r-lg); } .sets tfoot > tr > :last-child { border-bottom-right-radius: var(--r-lg); }
 .sets tbody:last-of-type tr:last-child > * { border-bottom: 0; }
 @media (min-width: 641px) { .sets { table-layout: fixed; min-width: 640px; } .sets th:nth-child(1) { width: 32%; } .sets th:nth-child(3) { width: 140px; } .sets th:nth-child(4) { width: 104px; } .sets th:nth-child(5) { width: 128px; } .sets th:nth-child(6) { width: 112px; } }
+.sets small.phone { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } @media (max-width: 640px) { .sets small.phone { display: block; line-height: 18px; } }
 .by { display: flex; align-items: center; gap: var(--sp-2); }
 @container ui-table (max-width: 640px) {
   .sets.ui-table--reflow tfoot, .sets.ui-table--reflow tfoot tr { display: block; }
@@ -66,6 +67,11 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
   .sets.ui-table--reflow tbody tr:not(.set) > :first-child { padding-left: 0; }
 }
 @media (max-width: 640px) { #shut { margin-left: -12px; } .by { width: 100%; } .by > .ui-segment { flex: 1; } .by .ui-segment > button { flex: 1; padding: 0 4px; } .by > span:first-child { display: none; } .ui-toolbar__end { margin-left: 0; } }
+/* The name opens the product at the side; the table stays as it is behind it */
+.opens { display: inline-block; max-width: 100%; padding: 4px 0; margin: -4px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; cursor: pointer; border-radius: 2px; }
+tr[data-n] { cursor: pointer; } tr[data-n]:hover .opens { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+tr[data-n]:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .opens:focus-visible { outline: 0; }
+#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; grid-template-columns: 132px minmax(0, 1fr); gap: 0 var(--sp-3); } #product .ui-dl--rows dt { grid-column: auto; font-size: inherit; }
 </style>
 </head>
 <body>
@@ -82,6 +88,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
     </table></div>
   </section>
 </main>
+<dialog class="ui-dialog ui-dialog--drawer" id="product"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="product-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="product-facts"></dl></div></dialog>
 
 <script>
 /* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
@@ -112,7 +119,7 @@ const PRODUCTS = (() => {
     ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
     ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
   ];
-  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
   return all.slice(0, 340).map((k, i) => {
@@ -165,8 +172,8 @@ if (ui.state === 'collapsed') groups().forEach((g) => shut.add(g.id));
 if (ui.state === 'empty-group') groups().slice(0, 3).forEach((g) => shut.add(g.id));
 
 function row(l) {
-  return `<tr data-n="${l.n}"><td data-m="title">${esc(l.name)}</td><td class="ui-truncate" data-m="meta">${by === 'supplier' ? l.category : esc(l.supplier)}</td><td class="ui-truncate" data-m="status">${by === 'state' ? l.category : stateMark(l)}</td>
-    <td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td><td class="is-num">${l.sold == null ? none('Not on sale yet') : num(l.sold)}</td><td class="is-num" data-m="end">${l.sales == null ? none('Not on sale yet') : `<span class="phone">$</span>${num(l.sales)}`}</td></tr>`;
+  return `<tr data-n="${l.n}"><td data-m="title"><button class="opens" type="button">${esc(l.name)}</button></td><td class="ui-truncate" data-m="meta">${by === 'supplier' ? l.category : esc(l.supplier)}</td><td class="ui-truncate" data-m="status">${by === 'state' ? l.category : stateMark(l)}</td>
+    <td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td><td class="is-num">${l.sold == null ? none('Not on sale yet') : num(l.sold)}</td><td class="is-num" data-m="end">${l.sales == null ? none('Not on sale yet') : `<span class="phone">$</span>${num(l.sales)}<span class="phone"> sales</span>`}</td></tr>`;
 }
 function draw() {
   const all = groups();
@@ -177,9 +184,9 @@ function draw() {
     const name = esc(BY[by].name(g.key)), open = !shut.has(g.id), some = full.has(g.id) || g.list.length <= FIRST + 2 ? g.list : g.list.slice(0, FIRST);
     if (!g.list.length) return `<tbody><tr class="set is-none"><th scope="rowgroup" colspan="6" data-m="title"><span class="fold"><span>${name}, ${BY[by].none}</span></span></th></tr></tbody>`;
     return `<tbody data-i="${i}" data-id="${esc(g.id)}"><tr class="set${open ? '' : ' is-shut'}"><th scope="rowgroup" colspan="3" data-m="title"><button class="fold" type="button" aria-expanded="${open}">${ui.icon('chevron-right', 'sm')}<span>${name}</span><small>${products(g.list.length)}</small></button></th>
-      <td class="is-num">${num(g.stock)}</td><td class="is-num">${num(g.sold)}</td><td class="is-num" data-m="end"><span class="phone">$</span>${num(g.sales)}</td></tr>
+      <td class="is-num">${num(g.stock)}</td><td class="is-num">${num(g.sold)}</td><td class="is-num" data-m="end"><span class="phone">$</span>${num(g.sales)}<span class="phone"> sales</span><small class="phone">${num(g.stock)} in stock</small></td></tr>
       ${open ? some.map(row).join('') + (some.length < g.list.length ? `<tr class="rest"><td colspan="6" data-m="title"><button class="ui-btn ui-btn--link ui-btn--sm" type="button">Show ${g.list.length - some.length} more<span class="ui-sr"> from ${name}</span></button></td></tr>` : '') : ''}</tbody>`;
-  }).join('') + `<tfoot><tr><th scope="row" colspan="3">${products(PRODUCTS.length)}</th><td class="is-num">${num(sum(PRODUCTS, 'stock'))}</td><td class="is-num">${num(sum(PRODUCTS, 'sold'))}</td><td class="is-num"><span class="phone">$</span>${num(sum(PRODUCTS, 'sales'))}</td></tr></tfoot>`);
+  }).join('') + `<tfoot><tr><th scope="row" colspan="3">${products(PRODUCTS.length)}</th><td class="is-num">${num(sum(PRODUCTS, 'stock'))}</td><td class="is-num">${num(sum(PRODUCTS, 'sold'))}</td><td class="is-num"><span class="phone">$</span>${num(sum(PRODUCTS, 'sales'))}<span class="phone"> sales</span><small class="phone">${num(sum(PRODUCTS, 'stock'))} in stock</small></td></tr></tfoot>`);
   $('shut-l').textContent = all.some((g) => g.list.length && !shut.has(g.id)) ? 'Collapse all' : 'Expand all';
 }
 const bodyOf = (id) => [...document.querySelectorAll('#table > tbody')].find((b) => b.dataset.id === id);
@@ -194,7 +201,7 @@ function setAll(fold) { groups().forEach((g) => (fold ? shut.add(g.id) : shut.de
 $('table').addEventListener('click', (e) => {
   const body = e.target.closest('tbody[data-id]'); if (!body) return; const id = body.dataset.id;
   if (e.target.closest('.rest button')) {
-    full.add(id); draw(); const next = bodyOf(id).querySelectorAll('tr[data-n]')[FIRST]; next.tabIndex = -1; next.focus({ preventScroll: true, focusVisible: false });
+    full.add(id); draw(); const next = bodyOf(id).querySelectorAll('tr[data-n]')[FIRST]; next.querySelector('.opens').focus({ preventScroll: true, focusVisible: false });
     ui.say(`${bodyOf(id).querySelectorAll('tr[data-n]').length} products shown`);
   } else if (e.target.closest('.set') && !String(getSelection())) keep(id, () => { const fold = !shut.has(id); if (e.altKey) setAll(fold); else fold ? shut.add(id) : shut.delete(id); });
 });
@@ -209,6 +216,17 @@ $('shut').addEventListener('click', () => { setAll($('shut-l').textContent === '
 $('by').addEventListener('click', (e) => { const to = e.target.closest('button')?.dataset.value; if (!to || to === by) return; by = to; draw(); scrollTo(0, 0); ui.say(`${groups().length} groups`); });
 document.querySelectorAll('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by));
 draw();
+/* A press on a row opens the product at the side, and closing it returns to that row. Marking text is not a press. */
+function openProduct(l, by) {
+  const fact = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('product-title').textContent = l.name;
+  $('product-facts').innerHTML = [['Status', stateMark(l)], ['SKU', l.sku], ['Category', l.category], ['Supplier', esc(l.supplier)], ['Price', money(l.price)], ['Cost', money(l.cost)], ['Margin', `${num(l.margin, 1)}%`], ['In stock', num(l.stock)], ...(l.sizes.length > 1 ? [['By size', l.sizes.map((x) => `${x.name} ${x.stock}`).join(', ')]] : []), ...(l.onOrder ? [['On order', `${l.onOrder}, due ${dayText(l.due)}`]] : []), ...(l.sold == null ? [] : [['Sold, 30 days', num(l.sold)], ['Sales, 30 days', money(l.sales)], ['Returns', `${num(l.returns, 1)}%`], ['Rating', `${num(l.rating, 1)} (${l.reviews})`]])].map(fact).join('');
+  ui.open('product', by);
+}
+$('table').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-n]'); if (!tr || e.target.closest('input, .is-check') || String(getSelection())) return;
+  openProduct(PRODUCTS.find((l) => l.n === +tr.dataset.n), tr.querySelector('.opens'));
+});
 </script>
 </body>
 </html>

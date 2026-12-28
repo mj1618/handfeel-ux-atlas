@@ -59,7 +59,7 @@
   .panel b { font-size: var(--fs-14); font-weight: var(--fw-strong); } .panel small { font-size: var(--fs-13); color: var(--text-muted); }
   .panel .p { padding: 9px 0; border-top: 1px solid var(--line); } .panel .p:first-of-type { margin-top: 10px; } .panel .p > span { font-weight: var(--fw-medium); } .panel .p.no > span { color: var(--text-muted); font-weight: var(--fw-regular); }
   .panel .p { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; } .panel .p small { grid-column: 1; font-size: var(--fs-12); line-height: 18px; } .panel .p .btnish { grid-column: 2; grid-row: 1 / span 2; }
-  .sms { margin-top: 12px; padding: 10px 12px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); } .sms--me { background: var(--wash-accent); border-radius: 12px 12px 4px 12px; margin-left: auto; width: max-content; }
+  .sms { display: block; margin-top: 12px; padding: 10px 12px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); } .sms--me { background: var(--wash-accent); border-radius: 12px 12px 4px 12px; margin-left: auto; width: max-content; }
   .panel .note { margin-top: 12px; color: var(--text-muted); }
   .day { display: none; padding: 4px 16px 10px; } .day .r { display: grid; grid-template-columns: 84px 1fr; padding: 8px 0; align-items: start; } .day .r + .r { border-top: 1px solid var(--line); } .day small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .day .r > span:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .day .who, .day .slot { margin: 0; } .day b { font-weight: var(--fw-medium); }
   .app .d-only { display: none; }
@@ -172,7 +172,10 @@
   });
   byId('view-change').addEventListener('click', () => { byId('view-ask').hidden = false; byId('view-done').hidden = true; byId('mail').focus(); byId('mail').select(); });
   const inView = new Set(), own = [...document.querySelectorAll('#main [data-cta]')], head = document.querySelector('.site__cta'), bar = document.querySelector('.bar');
-  const see = new IntersectionObserver((list) => { list.forEach((x) => (x.isIntersecting ? inView.add(x.target) : inView.delete(x.target))); const need = !inView.size && !document.body.classList.contains('is-view'); head?.classList.toggle('ui-btn--primary', need); bar?.classList.toggle('is-on', need && scrollY > 200); }, { rootMargin: '-60px 0px 0px' });
+  const markCta = () => { const need = !inView.size && !document.body.classList.contains('is-view'); head?.classList.toggle('ui-btn--primary', need); bar?.classList.toggle('is-on', need && scrollY > 200); };
+  addEventListener('scroll', markCta, { passive: true });
+  new MutationObserver(markCta).observe(document.body, { attributeFilter: ['class'] });
+  const see = new IntersectionObserver((list) => { list.forEach((x) => (x.isIntersecting ? inView.add(x.target) : inView.delete(x.target))); markCta(); }, { rootMargin: '-60px 0px 0px' });
   own.forEach((b) => see.observe(b));
   /* Three moments of the same screen. Nothing plays by itself. */
   const TALE = { gap: 'Thursday evening has an open shift. The list shows who is free.', ask: 'Ines gets a text message. If she does not reply by 4 pm, the next person is asked.', done: 'Ines said yes. The schedule is updated and everyone on the shift is told.' };

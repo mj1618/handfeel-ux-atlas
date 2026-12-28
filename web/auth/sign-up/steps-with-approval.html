@@ -16,7 +16,6 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
   .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
   .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
-  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
   .linkish { border: 0; background: none; padding: 0; cursor: pointer; }
   .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -69,6 +68,7 @@
       <form class="step" data-step="0" novalidate>
         <div class="ui-field"><label class="ui-label" for="full">Full name</label><input class="ui-input" id="full" autocomplete="name" aria-describedby="full-e"><p class="ui-error" id="full-e" hidden></p></div>
         <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h">The answer goes here, and a link to come back to this page.</p><p class="ui-error" id="mail-e" hidden></p></div>
+        <div class="ui-alert ui-alert--info" id="have" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">You already have an account</p><p id="have-p">Keep going. We add this application to it as soon as you open the link we send you.</p><div id="have-act" style="padding-top:8px"><button class="ui-btn ui-btn--sm" type="button" id="have-go"><i data-ui-icon="mail"></i><span>Email me the link</span></button></div></div></div>
         <fieldset class="dob" aria-describedby="dob-h dob-e"><legend>Date of birth</legend><label>Day<input class="ui-input" id="dd" inputmode="numeric" maxlength="2" autocomplete="bday-day"></label><label>Month<input class="ui-input" id="mm" inputmode="numeric" maxlength="2" autocomplete="bday-month"></label><label>Year<input class="ui-input" id="yy" inputmode="numeric" maxlength="4" autocomplete="bday-year"></label><p class="ui-help" id="dob-h">We have to check who you are. You must be 18 or older.</p><p class="ui-error" id="dob-e" hidden></p></fieldset>
         <div class="ui-alert ui-alert--info" id="young" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The account holder must be 18 or older</p><p>Ask a parent or partner in the business to apply. This link keeps what you typed.</p><div style="padding-top:8px"><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://plainbook.example/apply/7f4k"><i data-ui-icon="link"></i>Copy the link</button></div></div></div>
         <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Next: photo ID</button></div>
@@ -159,8 +159,12 @@
     if (new Date(y + 18, m - 1, d) > now) { id('young').hidden = false; ui.say('You are under 18. The account holder must be 18 or older.'); return false; }
     return true;
   }
-  ['dd', 'mm', 'yy'].forEach((k, i) => id(k).addEventListener('input', () => { id(k).value = id(k).value.replace(/\D/g, ''); if (i < 2 && id(k).value.length === 2) id(['mm', 'yy'][i]).focus(); dob(); }));
+  ['dd', 'mm', 'yy'].forEach((k) => id(k).addEventListener('input', () => { id(k).value = id(k).value.replace(/\D/g, ''); dob(); }));
   for (const f of ['dd', 'mm', 'yy', 'rel', 'med']) id(f).addEventListener('change', () => { keep(); saveNote(); });
+  /* The email has an account: say so and offer the link, but never stop the form */
+  const KNOWN = 'emma@walsh.example', have = () => { id('have').hidden = data.mail.toLowerCase() !== KNOWN; };
+  id('mail').addEventListener('change', () => { keep(); have(); if (!id('have').hidden) ui.say('You already have an account. We add this application to it.'); });
+  id('have-go').addEventListener('click', () => { id('have-p').textContent = `Link sent to ${data.mail}. Open it when you like, and keep going here meanwhile.`; id('have-act').hidden = true; ui.say('Link sent'); id('dd').focus(); });
   for (const f of ['full', 'mail', 'who', 'tel']) { id(f).addEventListener('input', () => { err(f, ''); keep(); saveNote(); }); id(f).addEventListener('change', () => { keep(); saveNote(); }); }
 
   function check(n) {
@@ -170,7 +174,7 @@
     if (n === 2) { need(err('who', data.who ? '' : 'Type the name of your business.'), id('who')); need(err('tel', data.tel.replace(/\D/g, '').length >= 8 ? '' : data.tel ? 'That number looks too short.' : 'Type a phone number.'), id('tel')); }
     bad?.focus(); return !bad;
   }
-  forms.forEach((f, i) => f.addEventListener('submit', (e) => { e.preventDefault(); if (i < 3 && !check(i)) return; if (i < 3) return go(i + 1); const b = id('apply-go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); try { sessionStorage.removeItem(STORE); } catch { /* private window */ } after('in-review'); }, 800); }));
+  forms.forEach((f, i) => f.addEventListener('submit', (e) => { e.preventDefault(); if (i < 3 && !check(i)) return; if (i < 3) return go(i + 1); const b = id('apply-go'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); after('in-review'); }, 800); }));
 
   /* ---- the ID and its file ---- */
   const nest = () => { const v = $('[name=proof]:checked')?.value; document.querySelectorAll('[data-for]').forEach((n) => { n.hidden = n.dataset.for !== v; }); err('proof', '', null); };
@@ -194,6 +198,7 @@
   const LINE = (sent, reading, fee) => `<li class="is-done"><span>Sent</span><time>Monday 28 December</time></li>${reading}${fee}`;
   const li = (c, t, s) => `<li class="${c}"><span>${t}</span><time>${s}</time></li>`;
   function after(state, focus = true) {
+    if (!asked) try { sessionStorage.setItem(STORE, JSON.stringify({ data, at: 3, reached: 3, born: ['dd', 'mm', 'yy'].map((k) => id(k).value), sent: state })); } catch { /* private window */ }
     id('apply').hidden = true; id('after').hidden = false; id('saved').textContent = 'Application 2291'; id('sentlist').innerHTML = dl(facts().flatMap((f) => f[2])); id('need').hidden = state !== 'more-needed';
     const first = data.full.split(' ')[0], say = (t, l) => { id('after-t').textContent = t; id('after-l').textContent = l; };
     rows = VISIT; id('mean-t').textContent = 'What you can do meanwhile'; id('leave').hidden = false; $('#withdraw').textContent = 'Withdraw application';
@@ -212,7 +217,7 @@
     const s = asked, fill = (born) => { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) id(k).value = data[k]; ['dd', 'mm', 'yy'].forEach((k, i) => { id(k).value = born[i]; }); id('later').checked = data.later; if (data.proof) { $(`[value=${data.proof}]`).checked = true; nest(); } if (data.file) take({ name: data.file, size: 1840000 }, id('filebox'), id('drop'), 'proof', (n) => { data.file = n; }); document.activeElement?.blur?.(); };
     if (s) { Object.assign(data, { full: 'Emma Walsh', mail: 'emma.walsh@brightside.example', dob: '14 March 1991', proof: 'paper', file: 'licence.jpg', who: 'Brightside Studio', rel: 'Company', tel: '0491 570 156', med: 'Websites and photos for small businesses' }); fill([14, 3, 1991]); }
     let old; if (!s) try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
-    if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; return go(old.at, false); }
+    if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; have(); go(old.at, false); if (old.sent) after(old.sent, false); return; }
     go(0, false);
     if (s === 'check') go(3, false); if (['in-review', 'more-needed', 'waiting-list', 'approved'].includes(s)) after(s, false);
   });

@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
     [1047, 'Sofia Marchetti', 'Ready', LATE], [1048, 'Liam O’Connor', 'Shipped'],
   ].map(([no, who, state, trouble], i) => ({ i, name: `Order ${no}`, who, state, trouble, open: !!trouble }));
   let now = -1;
+  /* A quick second press while a button is busy lands behind it: keep the focus and select no text */
+  document.addEventListener('mousedown', (e) => { if (e.detail > 1 && $('[aria-busy]')) e.preventDefault(); });
   const row = (t) => $(`#t-${t.i}`), open = () => T.filter((t) => t.open), seen = () => open().filter((t) => !row(t).hidden);
 
   $('#tools').innerHTML = T.map((t) => `<li class="thing" id="t-${t.i}"><div class="ui-two"><span>${t.name}</span><small>${t.who}</small></div><span class="state"></span></li>`).join('');

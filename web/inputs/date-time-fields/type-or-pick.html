@@ -19,7 +19,7 @@
 
   .wrap { --w: 760px; }
   .forms { grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; padding: 24px 28px 28px; }
-  .big { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
+  .big.has-room { min-height: 452px; } .rest { display: grid; gap: 14px; align-content: space-between; }
   .rest > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; }
   .cap { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .big > .cap { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .which { display: grid; gap: 8px; padding-top: 2px; } .which > p { margin: 0; } .which > div { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -28,7 +28,7 @@
   .pop .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .pop .ui-cal__day[aria-disabled]:hover { background: none; }
   .pop > p { margin: 8px 0 0; padding: 8px 4px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); max-width: 252px; min-height: 29px; }
   @media (max-width: 760px) { .wrap { --w: 440px; } .forms { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-  @media (max-width: 640px) { .forms { padding: 16px; } .big { min-height: 510px; } .rest > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); } .pop > p { max-width: 308px; } }
+  @media (max-width: 640px) { .forms { padding: 16px; } .big.has-room { min-height: 510px; } .rest > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); } .pop > p { max-width: 308px; } }
 </style>
 </head>
 <body>
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('focus', () => { if (date) input.select(); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) btn.click(); else cal.focus(); }
-      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (settle()) { shut(); input.select(); } else if (asking) $('.which button', root).focus(); else input.select(); }
     });
     input.addEventListener('blur', (e) => { const t = e.relatedTarget; if (!t || !ours(t) || t === x) settle(); });
     back.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // leaving the box must not redraw the choice under the press
@@ -211,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bad = dateField('deliver', { label: 'Delivery date' }); bad.type('31 june'); bad.settle();
   const off = dateField('renew', { label: 'Renewal date', hint: 'Set by the contract', off: true }); off.input.value = long(make(YEAR, 5, 30));
   $('#which').textContent = { typed: 'Being typed', unclear: 'Two days fit', 'too-far-ahead': 'Outside the range' }[S] ?? 'Open';
+  $('.big').classList.toggle('has-room', S === 'forms'); // the calendar is open at the start: room for it, so that it covers nothing
   if (S === 'forms') { due.take(make(YEAR, 4, 14)); due.open(false); }
   if (S === 'typed') due.type('in 2 weeks');
   if (S === 'unclear') due.type('6/7');

@@ -61,6 +61,9 @@
     .foot { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-3); padding: 8px var(--sp-4) calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .foot[hidden] { display: none; } .foot .ui-btn { --_h: 44px; } .foot span { white-space: nowrap; }
     .ask { padding: var(--sp-4); } .ask__do { width: 100%; } .ask__do > .ui-btn { flex: 1; }
   }
+  .pick { display: inline-flex; align-items: center; gap: 4px; margin: -4px -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .pick .ui-icon { color: var(--text-muted); }
+  @media (max-width: 860px) { .pick { min-height: 44px; margin-block: -12px; } }
+  @media (max-width: 480px) { .two .ui-dl--rows dd { grid-column: 1 / -1; justify-self: start; text-align: left; } }
 </style>
 </head>
 <body>
@@ -126,7 +129,7 @@
   /* change something, say so, and offer the way back */
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
-    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => $(focus)?.focus({ preventScroll: true }), 60);
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('h1'))?.focus({ preventScroll: true }), 60);
     noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
@@ -144,7 +147,7 @@
   const lines = () => `<table class="lines"><tbody>${job.lines.map(([n, q, a]) => `<tr><td>${n}${q > 1 ? `, ${q}` : ''}</td><td>${money(a)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(price())}</td></tr></tbody></table>`;
 
   document.body.insertAdjacentHTML('beforeend', `
-  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
+  <div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More for this job"><button class="ui-menu__item" data-do="print">${icon('printer')}<span>Print the job card</span></button><button class="ui-menu__item" data-do="answer" id="m-fix">${icon('edit')}<span>Correct their answer</span></button><button class="ui-menu__item" data-do="copy">${icon('link')}<span>Copy a link to this job</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${icon('archive')}<span>Archive this job</span></button></div>
   <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
     <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
       <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
@@ -152,9 +155,9 @@
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
       <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
-    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save their yes</button></div></form></dialog>
+    <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save" id="a-save">Save yes</button></div></form></dialog>
   <dialog class="ui-dialog ui-dialog--lg" id="d-shot" aria-labelledby="d-shot-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-shot-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div id="d-shot-p"></div></div></dialog>`);
-  const ANSWERS = { agreed: ['Save their yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save their no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
+  const ANSWERS = { agreed: ['Save yes', 'said yes to $486.00', 'They said yes. The repair can start.'], refused: ['Save no', 'said no to $486.00', 'They said no. The laptop goes back as it is.'], later: ['Save and remind me', 'has not decided yet', 'We will remind you on Mon 16 March.'] };
   $('#d-answer').addEventListener('change', (e) => { if (e.target.name === 'a') $('#a-save').textContent = ANSWERS[e.target.value][0]; });
   $('#d-answer form').addEventListener('submit', (e) => { const a = $('input[name=a]:checked').value, by = $('#a-who').value.trim() || who(job.contact); change((j) => { j.step = a === 'agreed' && j.card ? 'ordered' : a; tell('call', `${by} ${ANSWERS[a][1]}.`); }, ANSWERS[a][2]); });
   const ACTS = {
@@ -166,7 +169,7 @@
     copy: () => { navigator.clipboard?.writeText(location.href).catch(() => {}); toast('Link copied'); }
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) e.preventDefault();
+    const b = e.target.closest('[data-do]'), s = e.target.closest('[data-shot]'); if (e.target.closest('a[href="#"]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); }
     if (b && ACTS[b.dataset.do]) ACTS[b.dataset.do](b);
     if (s) { $('#d-shot-t').textContent = DRAW[s.dataset.shot][0]; $('#d-shot-p').innerHTML = drawing(s.dataset.shot); ui.open('d-shot', s); }
   });
@@ -198,7 +201,7 @@
     ["Document scanner", "Greenline Logistics", "Suri Maddox", "2026-04-07", "Pulls in two pages.", "Rollers", 24, 142.5, "", 2219],
     ["Wireless router", "Bluebird Marketing", "Amara Quill", "2026-04-09", "Drops the connection.", "Aerial board", 132, 95, "", 2220],
     ["Desktop computer", "Dover Street Books", "Remy Sato", "2026-04-13", "Very slow to start.", "Drive", 44, 95, "", 2221]];
-  const make = (r) => ({ item: r[0], customer: r[1], ask: r[2], wanted: r[3], fault: r[4], lines: [[r[5], r[6]], ['Work', r[7]]], word: r[8], no: r[9], price: r[6] + r[7], answer: null, by: 'You', notes: [], draft: '' });
+  const make = (r) => ({ item: r[0], customer: r[1], ask: r[2], wanted: r[3], fault: r[4], lines: [[r[5], r[6]], ['Work', r[7]]], word: r[8], no: r[9], price: r[6] + r[7], answer: null, by: 'You', notes: [], draft: '', carer: r[9] % 3 === 2 ? 'mirela' : r[9] % 3 ? 'dev' : 'ottilie', before: r[9] === 2207 ? 'Screen, October 2024. Charger, June 2022.' : r[9] % 4 ? 'First time here' : 'Checked, May 2025' });
   const list = RAW.map(make), S = ui.state;
   let at = { first: 0, last: 22 }[S] ?? 6, view = S === 'the-list' ? 'list' : 'one', joined = S === 'changed-list', link = S === 'from-a-link';
   const ANS = { yes: ['said yes', 'The repair can start.'], no: ['said no', 'It goes back unrepaired and they pay nothing more.'], later: ['has not decided', 'It stays on this list and we ask again in 3 days.'] };
@@ -207,7 +210,7 @@
   const nav = (dir, phone) => { const back = dir < 0, off = back ? at === 0 : at === list.length - 1; return `<button class="ui-btn" data-step="${dir}" ${off ? 'aria-disabled="true"' : ''} id="${phone ? 'p' : 'w'}-${back ? 'prev' : 'next'}">${back ? icon(phone ? 'chevron-left' : 'arrow-up', 'sm') : ''}${back ? 'Previous' : 'Next'}${phone ? back ? '' : icon('chevron-right', 'sm') : `${back ? '' : icon('arrow-down', 'sm')}<kbd class="ui-kbd" aria-hidden="true">${back ? 'K' : 'J'}</kbd>`}</button>`; };
   function render() {
     const r = list[at], on = view === 'one', end = at === list.length - 1;
-    $('#p-back').hidden = !on; $('#foot').hidden = !on || link; $('#walk').hidden = !on;
+    $('#p-back').hidden = !on; $('.top-phone span').textContent = on ? 'No answer yet' : 'Jobs'; $('#foot').hidden = !on || link; $('#walk').hidden = !on;
     if (!on) {
       $('#page').innerHTML = `<div class="listhead"><h1 tabindex="-1">No answer yet</h1><p class="ui-muted">${left()} jobs wait for a yes or a no. Soonest wanted first.</p></div><div class="rows"><ul class="ui-list">${list.map((x, i) => `<li><button class="ui-list__row${i === at ? ' was-here' : ''}${isGone(x) ? ' is-gone' : ''}" data-open="${i}"><span class="ui-two"><span>${h(x.item)}</span><small>${i === at ? 'You were here. ' : ''}${h(x.customer)}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${money(x.price)}</span><small>${isGone(x) ? `${x.answer === 'yes' ? 'Yes' : 'No'}, today` : `by ${ui.date.text(at_(x.wanted), false)}`}</small></span></span></button></li>`).join('')}</ul></div>`; return;
     }
@@ -218,15 +221,18 @@
     $('#walk').innerHTML = link ? `<div class="walk__in"><span class="walk__say">You opened this from a link. It is also number 7 of 23 in No answer yet.</span><button class="ui-btn ui-btn--sm" data-walk>Go through that list</button></div>`
       : `<div class="walk__in"><button class="ui-btn ui-btn--ghost walk__back" data-back>${icon('arrow-left', 'sm')}No answer yet</button><span class="walk__sep"></span><span class="walk__n ui-num">${n}</span><span class="walk__say">${news}</span>${end ? '' : `<span class="walk__next" id="up-next">Next: ${h(list[at + 1].item)}</span>`}<span class="ui-row walk__go">${nav(-1)}${nav(1)}</span></div>`;
     $('#foot').innerHTML = `${nav(-1, true)}<span class="ui-num ui-strong">${n}</span>${nav(1, true)}`;
-    const first_ = r.ask.split(' ')[0];
+    menuWho(); const first_ = r.ask.split(' ')[0];
     $('#page').innerHTML = `<header class="head"><h1 tabindex="-1">${h(r.item)}</h1><div class="head__meta"><span>Repair ${r.no} for <a class="ui-link" href="#">${h(r.customer)}</a></span><span>Due back ${day(r.wanted)}, ${away(r.wanted)}</span></div></header>
       ${r.answer ? `<section class="ask ask--done" aria-label="Their answer"><div><h2 tabindex="-1">${icon(r.answer === 'yes' ? 'check-circle' : r.answer === 'no' ? 'x-circle' : 'clock')}${h(first_)} ${ANS[r.answer][0]}</h2><p>${ANS[r.answer][1]}${isGone(r) ? '<span class="on-phone"> It has left this list.</span>' : ''} ${r.by === 'You' ? '<button class="ui-btn ui-btn--link" data-undo>Undo</button>' : `Saved by ${r.by}.`}</p></div></section>` : `<section class="ask" aria-label="Their answer"><div><h2 tabindex="-1">Did ${h(first_)} say yes to ${money(r.price)}?</h2><p>${r.word ? 'They wrote back, but not a clear yes or no.' : 'Nothing heard yet.'} <a class="ui-link" href="tel:0491570006">Call ${h(first_)}</a></p></div><div class="ask__do"><button class="ui-btn" data-ans="yes">Yes</button><button class="ui-btn" data-ans="no">No</button><button class="ui-btn" data-ans="later">Not yet</button></div></section>`}
       <div class="two"><div><section><h2>What they wrote last</h2>${r.word ? `<div class="word">${h(r.word)}</div><p>${h(r.ask)}, by email</p>` : '<p class="ui-muted">No reply to the price so far.</p>'}</section>
         <section class="note"><label class="ui-strong" for="note">Note for the team</label>${r.notes.map((x) => `<p>${h(x)} <span class="ui-muted">You, just now</span></p>`).join('')}<textarea class="ui-textarea" id="note" style="min-height:64px" placeholder="What did you hear?">${h(r.draft)}</textarea><div class="ui-row"><button class="ui-btn ui-btn--sm" id="note-go">Add note</button><span class="ui-small ui-muted" id="note-say">${r.draft ? 'Not added yet. It stays here while you look at the others.' : ''}</span></div></section></div>
         <div><section><h2>The price</h2><table class="lines"><tbody>${r.lines.map(([a, b]) => `<tr><td>${a}</td><td>${money(b)}</td></tr>`).join('')}<tr class="is-sum"><td>Total with GST</td><td>${money(r.price)}</td></tr></tbody></table></section>
-        <section><h2>The job</h2><dl class="ui-dl ui-dl--rows"><div><dt>Fault</dt><dd>${h(r.fault)}</dd></div><div><dt>Contact</dt><dd>${h(r.ask)}</dd></div><div><dt>Phone</dt><dd><a class="ui-link" href="tel:0491570006">0491 570 006</a></dd></div></dl></section></div></div>`;
+        <section><h2>The job</h2><dl class="ui-dl ui-dl--rows"><div><dt>Fault</dt><dd>${h(r.fault)}</dd></div><div><dt>Repaired before</dt><dd>${r.before}</dd></div><div><dt>Assigned to</dt><dd><button class="pick" data-ui-menu="m-who" aria-label="Assigned to: ${who(r.carer)}. Change">${who(r.carer)}${icon('chevron-down', 'sm')}</button></dd></div><div><dt>Contact</dt><dd>${h(r.ask)}</dd></div><div><dt>Phone</dt><dd><a class="ui-link" href="tel:0491570006">0491 570 006</a></dd></div></dl></section></div></div>`;
   }
   const at_ = (iso) => ui.date.fromIso(iso);
+  document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu ui-menu--sheet" id="m-who" popover aria-label="Assign to"></div>');
+  const menuWho = () => { $('#m-who').innerHTML = ['mirela', 'dev', 'ottilie'].map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === list[at].carer}" data-who="${p}">${icon('check')}<span>${who(p)}</span></button>`).join(''); };
+  document.addEventListener('click', (e) => { const p = e.target.closest('[data-who]')?.dataset.who, r = list[at]; if (!p || p === r.carer) return; const was = r.carer, put = (v) => { r.carer = v; render(); $('.pick')?.focus({ preventScroll: true }); }; put(p); noted?.remove(); noted = toast(`Assigned to ${who(p)}`, { action: 'Undo', onAction: () => put(was) }); });
   function step_(dir, by) { const to = at + dir; if (view !== 'one' || link) return; if (to < 0 || to >= list.length) return ui.say(dir < 0 ? 'This is the first one' : 'This is the last one'); const id = document.activeElement?.id; at = to; render(); scrollTo(0, 0); if (id && /-(prev|next)$/.test(id)) $(`#${id}`)?.focus({ preventScroll: true }); ui.say(`${at + 1} of ${list.length}, ${list[at].item}${isGone(list[at]) ? ', answered' : ''}`); }
   const toList = () => { view = 'list'; render(); $('.was-here').scrollIntoView({ block: 'center' }); $('.was-here').focus({ preventScroll: true }); };
   document.addEventListener('click', (e) => { const t = e.target, s = t.closest('[data-step]'), a = t.closest('[data-ans]'), o = t.closest('[data-open]');
@@ -236,7 +242,7 @@
     if (o) { at = +o.dataset.open; view = 'one'; render(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
     if (t.closest('[data-back]')) toList();
     if (t.closest('[data-walk]')) { link = false; render(); $(innerWidth > 860 ? '#w-next' : '#p-next').focus({ preventScroll: true }); }
-    if (t.closest('[data-join]')) { joined = false; list.push(make(['Radio headset', 'Harbour Lights Festival', 'Suri Maddox', '2026-04-14', 'Hiss on the left.', 'Ear pad and coil', 27, 47.5, '', 2222]), make(['Smoke machine', 'Moth & Lantern Cabaret', 'Ines Falk', '2026-04-15', 'Leaks from the tank.', 'Seal', 11, 47.5, '', 2223])); render(); ui.say('25 in this list now'); $(innerWidth > 860 ? '#w-next' : '#p-next').focus({ preventScroll: true }); }
+    if (t.closest('[data-join]')) { joined = false; list.push(make(['Radio headset', 'Harbour Street Dental', 'Suri Maddox', '2026-04-14', 'Hiss on the left.', 'Ear pad and coil', 27, 47.5, '', 2222]), make(['Office shredder', 'Bright Path Accounting', 'Ines Falk', '2026-04-15', 'Jams on every sheet.', 'Blade', 11, 47.5, '', 2223])); render(); ui.say('25 in this list now'); $(innerWidth > 860 ? '#w-next' : '#p-next').focus({ preventScroll: true }); }
     if (t.closest('#note-go')) { const v = $('#note').value.trim(); if (!v) return $('#note').focus(); list[at].notes.push(v); list[at].draft = ''; render(); $('#note').focus({ preventScroll: true }); ui.say('Note added'); } });
   $('#page').addEventListener('input', (e) => { if (e.target.id === 'note') list[at].draft = e.target.value; });
   addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, dialog')) return; const k = e.key.toLowerCase(); if (k === 'j') step_(1); else if (k === 'k') step_(-1); else if (k === 'u' && view === 'one' && !link) toList(); });

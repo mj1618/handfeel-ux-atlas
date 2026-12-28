@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     draw();
     return {
       no, draw, paint, reveal,
-      set(x, y, show = true) { a = x; b = y; aim = null; if (y ?? x) at = y ?? x; if (show && (y ?? x)) { if (!reveal(y ?? x, true)) paint(); } else paint(); },
+      set(x, y, show = true) { a = x; b = y; aim = null; if (y ?? x) at = y ?? x; if (show && x && !y) { view = monthStart(x); draw(); } else if (show && y) { if (!reveal(y, true)) paint(); } else paint(); },
       at(d) { at = d; if (!reveal(d)) paint(); },
       focus() { $('.ui-cal__day[tabindex="0"]', el).focus({ focusVisible: true }); },
     };
@@ -137,10 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const near = (d, test) => { let x, z; for (let i = 1; i < 40 && !(x && z); i++) { const p = add(d, -i), n = add(d, i); if (!x && !test(p)) x = p; if (!z && n <= LAST && !test(n)) z = n; } return [x, z].filter(Boolean); };
 
   const cal = rangeCal($('#cal'), {
-    min: today, max: LAST, why: (d) => { const r = no(d); return (r?.early ? noArrival(d) : r) ? 'no' : ''; },
+    min: today, max: LAST, why: (d) => { if (a && b && d >= a && d <= b) return ''; const r = no(d); return (r?.early ? noArrival(d) : r) ? 'no' : ''; },
     cell(d, r) {
       const leaving = turn === 'b' && a && d > a, k = d < today ? null : leaving ? noLeaving(d) : noArrival(d), t = taken(d), show = d >= today && !t && d <= LAST && !(b && iso(d) === iso(b)), mine = a && b && d >= a && d <= b;
-      return { html: show ? `<small>${price(d)}</small>` : '', cls: `${t && (!leaving || k) ? 'is-taken' : ''}${!k && d >= today && leaving && !b ? ' is-ok' : ''}${mine ? ' is-mine' : ''}`, label: mine ? (iso(d) === iso(b) ? 'check out' : `$${price(d)} a night`) : k ? (k.why ?? '') : leaving ? `check out, ${nights(gap(a, d))}` : `$${price(d)} a night` };
+      return { html: show ? `<small>${price(d)}</small>` : '', cls: `${t && !mine && (!leaving || k) ? 'is-taken' : ''}${!k && d >= today && leaving && !b ? ' is-ok' : ''}${mine ? ' is-mine' : ''}`, label: mine ? (iso(d) === iso(b) ? 'check out' : `$${price(d)} a night`) : k ? (k.why ?? '') : leaving ? `check out, ${nights(gap(a, d))}` : `$${price(d)} a night` };
     },
     onPick(d, r) {
       done = false; const x = no(d);

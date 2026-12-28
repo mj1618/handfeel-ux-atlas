@@ -4,7 +4,7 @@
 You choose where the contents go, then it is deleted.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Folders, teams, categories and people who leave, with contents still in use.
 - Avoid when: The container is empty, or its contents are worthless without it.
@@ -89,3 +89,11 @@ A sheet of nearly full height. Each choice moves under its row, the count stands
 - [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
+
+## Tested by agents, not by people
+
+- Feel: More of a small job than a question, but nothing is lost at the end of it.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
+- Easy: Put it all in one project fills every part at once; The locked button jumps to the first part without a place; After a failure it says what has moved and goes on from there
+- Hard: Up to ten presses when every part goes somewhere else; On a phone the list by list view needs scrolling
+- Verdict: ship

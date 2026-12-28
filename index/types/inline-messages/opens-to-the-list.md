@@ -4,12 +4,12 @@
 One line says how many failed. Open it to see each one with its reason and fix.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: What is left over after sending, importing or changing many things at once.
 - Avoid when: All failures have the same cause, or only one thing failed. Then an alert box with one button is enough.
 - Gains: The size of the problem is clear before the details; Different causes get different fixes in one place; Works for four failures and for hundreds
-- Costs: The names are one press away when it arrives closed; The most to build: causes, fixes in place, groups; The failures are away from the list they came from
+- Costs: The names are one press away when it arrives closed; The most to build: causes, fixes in place, groups; The failures are away from the list they came from; A resent email or text cannot be taken back, so there is no Undo
 - Seen in: Atlassian Design System (inline message that opens to the full text), Shopify (import problems by cause, each with its own way to put it right)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html (add `?state=closed`, `?state=long`, `?state=before`, `?state=solved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg)
@@ -19,8 +19,9 @@ Rebuild it with the product's own components. Not tested yet.
 1. Place: where the action was started, above the content of the page.
 2. Line: icon, '4 of 60 emails were not sent' in bold, '56 went out at 10:42 am' below, and at the end 'Show' or 'Hide' with an arrow. The whole line is the button.
 3. Failure: customer and order at the left, the reason in the middle, its own fix at the right ('Add email', 'Fix email', 'Try again', 'Send text').
-4. Over five failures: groups by cause, each with its count and, when one fix suits all of them, 'Text all 14'. Three per group show, 'Show 11 more' opens the rest.
-5. Foot: 'Copy list' at the left, 'Leave these 4 unsent' at the right.
+4. Field for a correction: opens under the reason and lines up with it, with Cancel and 'Save and send' at its right. More than one can be open.
+5. Over five failures: groups by cause, each with its count and, when one fix suits all of them, 'Text all 14'. Three per group show, 'Show 11 more' opens the rest.
+6. Foot: 'Copy list' at the left, 'Leave these 4 unsent' at the right.
 
 ## Flow
 
@@ -90,3 +91,11 @@ The line keeps the count and 'Show', and the causes wrap below. Each failure is 
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
+
+## Tested by agents, not by people
+
+- Feel: A calm work list: each failure has its own fix, and focus moves on to the next one by itself.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.3 of 7
+- Easy: 4 of 60 says at once how bad it is; Text all 14 solves the largest group in one press; A wrong address is explained under the field
+- Hard: What was sent cannot be taken back; With all 23 names open, the last groups are far down on a phone
+- Verdict: ship

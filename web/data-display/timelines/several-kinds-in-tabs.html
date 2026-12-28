@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline with type tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* the line: a mark, what happened, and the time */
+  .day { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .day + .tl { margin-bottom: var(--sp-5); }
+  .tl { margin: 0; padding: 0; list-style: none; }
+  .tl > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding-bottom: var(--sp-4); }
+  .tl > li::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 2px; background: var(--line); }
+  .tl > li:last-child::before { display: none; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .mark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 3px var(--surface); color: var(--text-muted); }
+  .mark .ui-icon { width: 16px; height: 16px; }
+  .mark--warn { color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn) inset, 0 0 0 3px var(--surface); }
+  .mark .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .what { min-width: 0; padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; }
+  .what b { font-weight: var(--fw-strong); }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at { padding-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .is-new { animation: arrive 1.8s; border-radius: var(--r-md); } @keyframes arrive { from { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  .wrap { padding-top: 0; gap: 0; min-height: 100vh; align-content: start; }
+  .bar { position: sticky; top: 0; z-index: 5; margin: 0 calc(-1 * var(--sp-2)); padding: var(--sp-5) var(--sp-2) 0; background: var(--surface); }
+  .bar .top { margin-bottom: var(--sp-2); }
+  .month { margin: 0; padding: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .what b { font-weight: var(--fw-medium); }
+  .panel .here { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--accent); font-weight: var(--fw-medium); } .here::after { content: ""; flex: 1; height: 1px; background: var(--accent); }
+  .panel:focus-visible { outline-offset: 4px; }
+  .foot { padding: var(--sp-6) 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .room { height: 60vh; }
+  .ui-menu { max-height: 320px; overflow: auto; }
+  .at i { font-style: normal; }
+  @media (max-width: 640px) { .at { text-align: right; } .at i { display: none; } .at span { display: block; } .bar { margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <div class="bar" id="bar"><div class="top"><h1>Harbour Bakery</h1><button class="ui-btn ui-btn--sm" data-ui-menu="months" data-ui-align="end"><i data-ui-icon="calendar sm"></i><span id="where">December 2026</span><i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="ui-tabs" role="tablist" aria-label="Show" id="tabs"></div></div>
+  <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="months" popover aria-label="Go to a month"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const NOW = '2026-12-28T14:52';
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const daysTo = (at) => Math.round((dOf(at) - ui.date.today()) / 864e5);
+  const minsTo = (at) => daysTo(at) * 1440 + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) - (14 * 60 + 52);
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const dayName = (at) => { const n = daysTo(at), d = dOf(at); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : `${WEEK[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() === 2026 || n > 0 ? '' : ' ' + d.getFullYear()}`; };
+  const shortDay = (at) => { const d = dOf(at); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], malik: ['Malik Osei', 'MO', 2], nina: ['Nina Castellano', 'NC', 4] };
+  const who = (p) => PEOPLE[p][0], face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const byDay = (list) => list.reduce((g, e) => { const k = e.at.slice(0, 10), last = g[g.length - 1]; if (last && last.k === k) last.items.push(e); else g.push({ k, items: [e] }); return g; }, []);
+  /* id, when, kind (message, order, money, file), icon, who, what happened, words or detail */
+  const EVENTS = [
+    ['inv', '2026-12-28T11:05', 'money', 'receipt', 'priya', 'Invoice INV-2046 sent to Nina Castellano', '$1,980.00 for PO 7731, due Monday 11 January'],
+    ['po', '2026-12-28T10:32', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Thanks, the chairs look great. Could you put our PO number, 7731, on the invoice before you send it?'],
+    ['scratch', '2026-12-28T10:15', 'message', 'edit', 'malik', 'Note', 'One chair has a scratched backrest. A replacement is packed and goes out on Wednesday.'],
+    ['done', '2026-12-28T09:50', 'order', 'check', '', 'Order #1048 delivered', 'Signed for by Nina Castellano'],
+    ['held', '2026-12-28T08:05', 'order', 'alert', '', 'Delivery stopped for 40 minutes', 'Harbour Road was closed'],
+    ['left', '2026-12-28T06:10', 'order', 'truck', '', 'Order #1048 left the warehouse', '4 boxes'],
+    ['packed', '2026-12-24T14:20', 'order', 'box', 'malik', 'Order #1048 packed', '24 café chairs in 4 boxes'],
+    ['deposit', '2026-12-24T11:30', 'money', 'bank', '', 'Deposit of $1,980.00 received', 'Bank transfer for order #1048'],
+    ['call', '2026-12-24T09:12', 'message', 'phone', 'priya', 'Call with Nina Castellano, 6 minutes', 'She needs the delivery before 10 am. After that the lane is closed to vans.'],
+    ['confirm', '2026-12-23T16:06', 'order', 'mail', '', 'Order confirmation emailed to Nina Castellano', ''],
+    ['placed', '2026-12-23T16:05', 'order', 'cart', 'nina', 'Order #1048 placed', '24 café chairs, $3,960.00'],
+    ['quote', '2026-12-21T13:40', 'file', 'file', 'priya', 'Quote Q-318.pdf added', '24 café chairs, 212 KB'],
+    ['ask', '2026-12-21T10:18', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'We are opening a second room in January. What would 24 of the oak café chairs cost, delivered?'],
+    ['m1', '2026-11-26T15:10', 'money', 'bank', '', 'Payment of $2,340.00 received', 'INV-1987, paid in full'],
+    ['m2', '2026-11-19T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1987, due in 7 days'],
+    ['o1', '2026-11-13T08:40', 'order', 'check', '', 'Order #1031 delivered', 'Signed for by Theo Marsh'],
+    ['m3', '2026-11-12T16:20', 'money', 'receipt', 'priya', 'Invoice INV-1987 sent', '$2,340.00, due 26 November'],
+    ['o2', '2026-11-10T11:02', 'order', 'cart', 'nina', 'Order #1031 placed', '6 round tables, $2,340.00'],
+    ['c1', '2026-11-09T14:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 11 minutes', 'Talked through table sizes. 70 cm fits along the window.'],
+    ['f1', '2026-10-22T10:05', 'file', 'image', 'nina', 'Floor plan.png added', 'Sent with an email, 1.4 MB'],
+    ['c2', '2026-10-22T10:04', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Here is the floor plan. The window side is 6.2 metres long.'],
+    ['n1', '2026-10-14T12:15', 'message', 'edit', 'malik', 'Note', 'Deliveries go through the back lane, not the shop door.'],
+    ['m4', '2026-09-30T09:30', 'money', 'bank', '', 'Payment of $864.00 received', 'INV-1902, paid in full'],
+    ['o3', '2026-09-18T13:25', 'order', 'check', '', 'Order #1019 delivered', 'Left with the front counter'],
+    ['m5', '2026-09-16T10:10', 'money', 'receipt', 'priya', 'Invoice INV-1902 sent', '$864.00, due 30 September'],
+    ['o4', '2026-09-15T17:45', 'order', 'cart', 'nina', 'Order #1019 placed', '12 seat cushions, $864.00'],
+    ['c3', '2026-08-27T11:20', 'message', 'phone', 'priya', 'Call with Nina Castellano, 4 minutes', 'Happy with the stools. Will need cushions before winter ends.'],
+    ['m6', '2026-07-31T10:00', 'money', 'undo', 'priya', 'Refund of $95.00 sent', 'One stool returned, order #1002'],
+    ['n2', '2026-07-29T09:40', 'message', 'edit', 'priya', 'Note', 'Return agreed: one stool has a loose leg. No need to send it back.'],
+    ['f2', '2026-07-28T16:55', 'file', 'image', 'nina', 'Loose leg.jpg added', 'Sent with an email, 2.1 MB'],
+    ['c4', '2026-07-28T16:54', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'One of the stools wobbles, photo attached. Can we send it back?'],
+    ['m7', '2026-07-14T09:15', 'money', 'bank', '', 'Payment of $1,140.00 received', 'INV-1836, 5 days late'],
+    ['m8', '2026-07-10T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1836, 1 day late'],
+    ['o5', '2026-06-29T08:30', 'order', 'check', '', 'Order #1002 delivered', 'Signed for by Nina Castellano'],
+    ['m9', '2026-06-25T15:00', 'money', 'receipt', 'priya', 'Invoice INV-1836 sent', '$1,140.00, due 9 July'],
+    ['o6', '2026-06-24T10:35', 'order', 'cart', 'nina', 'Order #1002 placed', '12 bar stools, $1,140.00'],
+    ['c5', '2026-05-19T14:00', 'message', 'calendar', 'priya', 'Meeting with Nina Castellano and Theo Marsh', 'Visited the showroom. Interested in stools for the counter first.'],
+    ['f3', '2026-04-08T11:30', 'file', 'file', 'priya', 'Trade agreement.pdf added', 'Signed by both, 340 KB'],
+    ['c6', '2026-04-07T09:50', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Signed copy attached. Looking forward to working with you.'],
+    ['m10', '2026-03-20T10:20', 'money', 'bank', '', 'Payment of $410.00 received', 'INV-1744, paid in full'],
+    ['o7', '2026-03-12T09:05', 'order', 'check', '', 'Order #987 delivered', 'Signed for by Theo Marsh'],
+    ['m11', '2026-03-11T16:40', 'money', 'receipt', 'priya', 'Invoice INV-1744 sent', '$410.00, due 25 March'],
+    ['o8', '2026-03-10T12:12', 'order', 'cart', 'nina', 'Order #987 placed', '2 sample chairs, $410.00'],
+    ['c7', '2026-03-05T10:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 14 minutes', 'First call. Wants two sample chairs before ordering more.'],
+    ['new', '2026-03-02T09:14', 'message', 'user-plus', 'priya', 'Customer created', 'From the enquiry form'],
+  ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
+  const KINDS = [['all', 'All'], ['message', 'Messages'], ['order', 'Orders'], ['money', 'Money'], ['file', 'Files']];
+  const NONE = ui.state === 'no-files';
+  const list = (k) => EVENTS.filter((e) => (k === 'all' || e.kind === k) && !(NONE && e.kind === 'file'));
+  const mName = (k) => `${MONTHS[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
+  const first = { messages: 'message', money: 'money', files: 'file', 'no-files': 'file' }[ui.state] || 'all';
+  let kind = first, here = null, back = null, quiet = 0;
+  $('#tabs').innerHTML = KINDS.map(([k, name]) => `<button class="ui-tab" role="tab" data-value="${k}" aria-selected="${k === first}">${name} <span class="ui-tab__n">${list(k).length}</span></button>`).join('');
+  const draw = () => {
+    const g = list(kind).reduce((m, e) => { const k = e.at.slice(0, 7); (m[k] ||= []).push(e); return m; }, {});
+    const has = Object.keys(g);
+    $('#panel').innerHTML = Object.entries(g).map(([k, items]) => `<section data-month="${k}"><h2 class="month">${mName(k)}</h2><ol class="tl">${items.map((e) => `<li data-at="${e.at}" data-id="${e.id}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what"><b>${h(e.title)}</b>${e.text ? `<small>${h(e.text)}</small>` : ''}</div><time class="at" datetime="${e.at}">${shortDay(e.at)}<i>, </i><span>${clock(e.at)}</span></time></li>`).join('')}</ol></section>`).join('')
+      + `<p class="foot">${!has.length ? 'No files yet. Quotes, photos and signed papers will show up here.' : kind === 'all' ? 'Customer since 2 March 2026. Nothing earlier.' : { message: 'No earlier messages.', order: 'No earlier orders.', money: 'Nothing earlier about money.', file: 'No earlier files.' }[kind]}</p><div class="room"></div>`;
+    $('#panel').setAttribute('aria-label', KINDS.find((x) => x[0] === kind)[1]);
+    $('[data-ui-menu="months"]').hidden = !has.length; $('#months').innerHTML = has.map((k) => `<button class="ui-menu__item" data-go="${k}"><span>${mName(k)}</span><span class="ui-option__end">${g[k].length}</span></button>`).join('');
+  };
+  const barH = () => $('#bar').offsetHeight;
+  /* the event at the top of the reading area is the place in time */
+  const top = () => { const b = barH() + 8; return $$('#panel li').find((li) => li.getBoundingClientRect().bottom > b + 20); };
+  const where = () => { const t = top(); $('#where').textContent = mName((t?.dataset.at || EVENTS[EVENTS.length - 1].at).slice(0, 7)); };
+  const scrollToEl = (el, gap = 56) => { quiet = Date.now() + 200; scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - barH() - gap)); where(); };
+  const land = (at, id) => {
+    const lis = $$('#panel li'), same = id && lis.find((li) => li.dataset.id === id), hit = same || lis.find((li) => li.dataset.at <= at) || lis[lis.length - 1];
+    if (!same && hit) { const d = dOf(at), t = `You were at ${d.getDate()} ${MONTHS[d.getMonth()]}`; const p = document.createElement('p'); p.className = 'here'; p.textContent = t; const ol = hit.closest('ol'), before = [...ol.children].indexOf(hit);
+      if (before === 0) ol.closest('section').before(p); else { const second = ol.cloneNode(false); second.append(...[...ol.children].slice(before)); ol.after(p, second); p.style.marginTop = 'var(--sp-5)'; }
+      scrollToEl(p, 8); ui.say(`${KINDS.find((x) => x[0] === kind)[1]}, from ${shortDay(hit.dataset.at)}`); } else if (hit) scrollToEl(hit);
+  };
+  $('#tabs').addEventListener('ui:change', (e) => { if (e.detail.value === kind) return; const atTop = scrollY < 24, t = top(); if (!here) here = t && { at: t.dataset.at, id: t.dataset.id };
+    kind = e.detail.value; draw(); if (atTop) { quiet = Date.now() + 200; scrollTo(0, 0); where(); here = null; } else if (here) land(here.at, here.id); });
+  /* scrolling by hand gives up the remembered place */
+  addEventListener('scroll', () => { where(); if (Date.now() > quiet) here = null; }, { passive: true });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { here = null; scrollToEl($(`[data-month="${b.dataset.go}"]`), 0); } });
+  const start = () => { draw(); if (kind === 'all' || NONE) { where(); return; } $('#where').textContent = 'July 2026'; requestAnimationFrame(() => { here = { at: '2026-07-29T09:40', id: 'n2' }; land(here.at, here.id); }); };
+  document.fonts.ready.then(start); draw();
+}
+</script>
+</body>
+</html>

@@ -78,7 +78,7 @@
       if (g.now > g.goal) return { ...r, over: true, mark: false, tone: 'bad', icon: 'alert', word: `Over the limit by ${say(g, g.now - g.goal)}`, more: ended ? `It ended on ${g.by} December.` : pace };
       if (ended) return { ...r, done: true, mark: false, tone: 'good', icon: 'check-circle', word: 'Stayed under', more: `${say(g, g.goal - g.now)} to spare on ${g.by} December.` };
       if (diff > 0 && !close) return { ...r, mark: true, tone: 'warn', icon: 'alert', word: 'Going too fast', more: `${say(g, g.goal - g.now)} left until ${g.by} December. ${pace}` };
-      return { ...r, mark: true, tone: '', icon: 'check', word: 'Within the limit, just', more: `${say(g, g.goal - g.now)} left until ${g.by} December.` };
+      return { ...r, mark: true, tone: '', icon: 'check', word: close ? 'Within the limit, just' : 'Within the limit', more: `${say(g, g.goal - g.now)} left until ${g.by} December.` };
     }
     if (g.now >= g.goal) { const early = g.by - (g.hit ?? today - 1) - 1; return { ...r, done: true, mark: false, tone: 'good', icon: 'check-circle', word: `Reached on ${dayName(g.hit ?? today - 1, true)}`, more: early > 0 ? `${plural(early, 'day')} early${g.now > g.goal ? `, and ${say(g, g.now - g.goal)} over since` : ''}.` : 'On the last day.' }; }
     if (ended) return { ...r, mark: false, tone: 'bad', icon: 'x-circle', word: `Missed by ${say(g, g.goal - g.now)}`, more: `It ended on ${dayName(g.by - 1, true)} at ${Math.round(r.full * 100)}%.` };
@@ -102,22 +102,24 @@
         <p class="said"${w.mark ? '' : ' style="margin-top:-16px"'}><b class="${w.tone ? `is-${w.tone}` : ''}">${ui.icon(w.icon, 'sm')}${w.word}</b>${w.more}</p></section>`;
     }).join('');
     $('#pops').innerHTML = goals.map((g) => `<div class="ui-popover edit" id="edit-${g.id}" popover aria-label="Goal for ${g.name.toLowerCase()}"><form data-g="${g.id}" novalidate>
-      <div class="ui-field"><label class="ui-label" for="n-${g.id}">${g.kind === 'under' ? 'Stay under' : 'Reach'}</label><div class="ui-control">${g.pre ? `<span class="ui-control__affix">${g.pre}</span>` : ''}<input class="ui-input" id="n-${g.id}" inputmode="numeric" autocomplete="off" value="${g.goal ? n0(g.goal) : ''}" autofocus>${g.unit ? `<span class="ui-control__affix">${g.unit.trim()}</span>` : ''}</div><p class="ui-error" id="e-${g.id}" hidden>Type a number above 0.</p></div>
+      <div class="ui-field"><label class="ui-label" for="n-${g.id}">${g.kind === 'under' ? 'Stay under' : 'Reach'}</label><div class="ui-control">${g.pre ? `<span class="ui-control__affix">${g.pre}</span>` : ''}<input class="ui-input" id="n-${g.id}" inputmode="numeric" autocomplete="off" value="${g.goal ? n0(g.goal) : ''}" autofocus>${g.unit ? `<span class="ui-control__affix">${g.unit.trim()}</span>` : ''}</div><p class="ui-error" id="e-${g.id}" hidden>Type a number from 1 to 999,999,999.</p></div>
       <div class="ui-field"><label class="ui-label" for="d-${g.id}">By</label><span class="ui-select"><select id="d-${g.id}">${[...new Set([g.by ?? 31, 29, 30, 31])].sort().map((d) => `<option value="${d}"${d === (g.by ?? 31) ? ' selected' : ''}>${dayName(d - 1, true)}</option>`).join('')}</select></span></div>
       ${g.likeLast ? `<fieldset class="ui-choices"><legend>Where it should be on the way</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="p-${g.id}" value="even"${g.plan === 'even' ? ' checked' : ''}><span>The same amount every day</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="p-${g.id}" value="last"${g.plan === 'last' ? ' checked' : ''}><span>Spread like last December</span></label></fieldset>` : ''}
       <div class="acts"><button class="ui-btn ui-btn--primary">${g.goal ? 'Change goal' : 'Set goal'}</button><button type="button" class="ui-btn" data-ui-close>Cancel</button></div></form></div>`).join('');
   }
+  /* 56000, 56,000 and $56 000 are all fine. A minus, letters or a slip of the finger to billions are not */
+  const amount = (s) => { const n = /^[\s$]*\d[\d\s,]*(\.\d+)?\s*$/.test(s) ? Number(s.replace(/[^\d.]/g, '')) : 0; return n >= 1 && n < 1e9 ? n : 0; };
   $('#pops').addEventListener('submit', (e) => {
-    e.preventDefault(); const g = goals.find((x) => x.id === e.target.dataset.g), i = $(`#n-${g.id}`), n = Number(i.value.replace(/[^\d.]/g, '')), was = { ...g };
+    e.preventDefault(); const g = goals.find((x) => x.id === e.target.dataset.g), i = $(`#n-${g.id}`), n = amount(i.value), was = { ...g };
     if (!n) { i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `e-${g.id}`); $(`#e-${g.id}`).hidden = false; return i.focus(); }
     g.goal = n; g.by = Number($(`#d-${g.id}`).value); g.plan = $(`[name="p-${g.id}"]:checked`)?.value ?? 'even';
     if (g.by !== 31) g.plan = 'even'; // last December is only known for the whole month
     const back = () => { draw(); $(`#change-${g.id}`).focus(); };
     $(`#edit-${g.id}`).hidePopover(); back();
-    ui.toast(`${g.name}: ${work(g).word.toLowerCase()} with the ${was.goal ? 'new' : 'first'} goal`, { action: 'Undo', onAction: () => { Object.keys(g).forEach((k) => delete g[k]); Object.assign(g, was); back(); } });
+    ui.toast(`${g.name}: ${work(g).word.replace(/^./, (c) => c.toLowerCase())} with the ${was.goal ? 'new' : 'first'} goal`, { action: 'Undo', onAction: () => { Object.keys(g).forEach((k) => delete g[k]); Object.assign(g, was); back(); } });
   });
 
-  $('#pops').addEventListener('input', (e) => { if (Number(e.target.value.replace(/[^\d.]/g, ''))) { e.target.removeAttribute('aria-invalid'); $('.ui-error', e.target.closest('form')).hidden = true; } });
+  $('#pops').addEventListener('input', (e) => { if (amount(e.target.value)) { e.target.removeAttribute('aria-invalid'); $('.ui-error', e.target.closest('form')).hidden = true; } });
 
   if (ui.state === 'first-days') { NOW = 1.61; today = 2; $('#span').textContent = 'Day 2 of 31, up to 2:40 pm today'; const two = (k) => sum(DAYS[k][0].slice(0, 2)); Object.assign(goals[0], { now: two('sales') }); Object.assign(goals[1], { now: two('items') }); Object.assign(goals[2], { now: 4, hit: undefined }); goals[3].now = 1; goals[3].goal = 30; }
   if (ui.state === 'ended') { goals[0].by = 24; goals[0].goal = 44000; goals[0].now = sum(DAYS.sales[0].slice(0, 24)); goals[0].hit = 23; goals[1].by = 24; goals[1].now = sum(DAYS.items[0].slice(0, 24)); goals[1].goal = 4000; Object.assign(goals[2], { by: 24, now: 60, hit: 23 }); Object.assign(goals[3], { goal: 25 }); }

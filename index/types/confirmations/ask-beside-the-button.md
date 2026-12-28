@@ -4,7 +4,7 @@
 A small question opens right at the delete button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Medium risk in rows, cards and toolbars, where one sentence is enough.
 - Avoid when: The loss needs a list to explain, or a single slip would hurt for months.
@@ -83,3 +83,11 @@ Stays beside the button, that is the point of it: same 300 px panel with 40 px b
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+
+## Tested by agents, not by people
+
+- Feel: Quick and close by. You never lose sight of the row.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.5 of 7
+- Easy: The marked row and the question are seen together; Pressing another bin moves the question there in one press; It opens above the button when there is no room below
+- Hard: One sentence cannot carry guests and members; It covers the next one or two rows and their bins; No way to delete several together
+- Verdict: ship

@@ -34,6 +34,7 @@
   #pw-say { min-height: 36px; }
   #pw-say b { color: var(--text); font-weight: var(--fw-medium); }
   #pw-say.is-bad, #pw-say.is-bad b { color: var(--bad); }
+  #pw-say.is-bad { display: flex; gap: 6px; } #pw-say .ui-icon { flex: none; margin-top: 1px; }
 
   /* A quiet look at the product. Decoration: it says nothing the form does not */
   .ui-signin__pic { display: grid; place-items: center; background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
@@ -89,13 +90,15 @@
     <section id="v-exists" class="ui-stack ui-stack--lg" hidden>
       <div><h1 tabindex="-1">You already have an account</h1><p class="lead">Sign in with your password to go on.</p></div>
       <form id="signin" novalidate>
-        <div class="who"><i data-ui-icon="mail"></i><span id="ex-mail"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>Change</button></div>
+        <div class="ui-field" id="ex-ask" hidden><label class="ui-label" for="ex-in">Email</label><input class="ui-input" id="ex-in" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="ex-in-e"><p class="ui-error" id="ex-in-e" hidden></p></div>
+        <div class="who" id="ex-who"><i data-ui-icon="mail"></i><span id="ex-mail"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>Change</button></div>
         <div class="ui-field"><label class="ui-label" for="old">Your password</label>
           <div class="ui-control"><input class="ui-input" id="old" type="password" autocomplete="current-password" aria-describedby="old-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="old" aria-label="Show password"><i data-ui-icon="eye"></i></button></div>
           <p class="ui-error" id="old-e" hidden></p></div>
         <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block"><span>Sign in</span></button>
         <button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="send-link"><span>Email me a link instead</span></button>
         <p class="fine" id="link-sent" role="status" hidden></p>
+        <button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="ex-new" data-back hidden>Create an account instead</button>
       </form>
     </section>
 
@@ -152,7 +155,7 @@
   const mailHtml = (m) => ui.escape(m).replace('@', '<wbr>@');
   const busy = (b, ms, then) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
   const checkMail = (input, e) => { const w = mailWrong(input.value.trim()); if (w) fail(input, e, w); else clear(input, e); return !w; };
-  for (const [i, e] of [['email', 'email-e'], ['mail2', 'mail2-e'], ['mail3', 'mail3-e'], ['old', 'old-e'], ['name', 'name-e']]) {
+  for (const [i, e] of [['email', 'email-e'], ['mail2', 'mail2-e'], ['mail3', 'mail3-e'], ['old', 'old-e'], ['ex-in', 'ex-in-e'], ['name', 'name-e']]) {
     id(i).addEventListener('input', () => { if (id(i).getAttribute('aria-invalid')) clear(id(i), id(e)); });
     if (i === 'email') id(i).addEventListener('change', () => id(i).value.trim() && checkMail(id(i), id(e)));
   }
@@ -180,8 +183,9 @@
     const list = (w) => w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0];
     const text = !j.level ? RULE : j.short ? `<b>${j.short} more ${j.short === 1 ? 'character' : 'characters'}.</b> Another word would do it.`
       : j.level === 1 ? `<b>Easy to guess.</b> Somebody trying to get in would start with ${list(j.why)}.` : j.level === 2 ? '<b>Good.</b> Hard to guess.' : '<b>Very good.</b> This would take years to guess.';
-    p.innerHTML = insist && !j.level ? 'Choose a password with at least 10 characters.' : text;
+    
     const bad = j.level === 1 && !j.short || !!insist && j.level < 2; p.classList.toggle('is-bad', bad);
+    const words = insist && !j.level ? 'Choose a password with at least 10 characters.' : text; p.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${words}</span>` : words;
     if (insist && bad) id('pw').setAttribute('aria-invalid', 'true'); else id('pw').removeAttribute('aria-invalid');
     clearTimeout(sayTimer); if (id('pw').value) sayTimer = setTimeout(() => hf.announce(p.textContent), 900);
     return j.level >= 2;
@@ -197,11 +201,12 @@
     if (!okMail) return id('email').focus(); if (!okPw) return id('pw').focus();
     busy(id('go'), 700, () => enter(mail));
   });
-  function exists(mail, focus = true, asked = false) { me.email = mail; id('ex-mail').innerHTML = mailHtml(mail); $('h1', id('v-exists')).textContent = asked ? 'Welcome back' : 'You already have an account'; $('.lead', id('v-exists')).textContent = asked ? 'Sign in to your books.' : 'Sign in with your password to go on.'; id('old').value = ''; clear(id('old'), id('old-e')); id('link-sent').hidden = true; view('v-exists', false); if (focus) { id('old').focus(); if (!asked) hf.announce('You already have an account. Type your password to sign in.'); } }
-  id('to-signin').addEventListener('click', (e) => { e.preventDefault(); const m = id('email').value.trim(); exists(mailWrong(m) ? KNOWN[0] : m, true, true); });
+  function exists(mail, focus = true, asked = false) { me.email = mail; id('ex-ask').hidden = !!mail; id('ex-who').hidden = !mail; id('ex-new').hidden = !!mail; clear(id('ex-in'), id('ex-in-e')); id('ex-mail').innerHTML = mailHtml(mail); $('h1', id('v-exists')).textContent = asked ? 'Welcome back' : 'You already have an account'; $('.lead', id('v-exists')).textContent = asked ? 'Sign in to carry on.' : 'Sign in with your password to go on.'; id('old').value = ''; clear(id('old'), id('old-e')); id('link-sent').hidden = true; view('v-exists', false); id('send-link').firstElementChild.textContent = 'Email me a link instead'; if (focus) { id(mail ? 'old' : 'ex-in').focus(); if (!asked) hf.announce('You already have an account. Type your password to sign in.'); } }
+  id('to-signin').addEventListener('click', (e) => { e.preventDefault(); const m = id('email').value.trim(); exists(mailWrong(m) ? '' : m, true, true); });
   document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { view('v-join', false); id('email').focus(); id('email').select(); }));
-  id('signin').addEventListener('submit', (e) => { e.preventDefault(); const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = true; me.name = 'Emma Walsh'; enter(me.email); }); });
-  id('send-link').addEventListener('click', (e) => busy(e.currentTarget, 600, () => { const p = id('link-sent'); p.textContent = `Sent to ${me.email}. The link works once, for 30 minutes.`; p.hidden = false; id('send-link').firstElementChild.textContent = 'Send it again'; }));
+  const whoIs = () => { if (id('ex-ask').hidden) return true; if (!checkMail(id('ex-in'), id('ex-in-e'))) { id('ex-in').focus(); return false; } me.email = id('ex-in').value.trim(); return true; };
+  id('signin').addEventListener('submit', (e) => { e.preventDefault(); if (!whoIs()) return; const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = true; me.name = { 'emma@walsh.example': 'Emma Walsh', 'daniel@brightside.example': 'Daniel Kim' }[me.email.toLowerCase()] ?? ''; enter(me.email); }); });
+  id('send-link').addEventListener('click', (e) => whoIs() && busy(e.currentTarget, 600, () => { const p = id('link-sent'); p.textContent = `Sent to ${me.email}. The link works once, for 30 minutes.`; p.hidden = false; id('send-link').firstElementChild.textContent = 'Send it again'; }));
   document.querySelectorAll('[data-provider]').forEach((b) => b.addEventListener('click', () => busy(b, 900, () => { if (b.dataset.provider === 'work') { me.name = 'Emma Walsh'; me.known = true; enter('emma.walsh@brightside.example'); } else { view('v-mail', false); id('mail2').focus(); hf.announce('Passkey saved. Type your email to go on.'); } })));
   id('addmail').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail2'), id('mail2-e'))) return id('mail2').focus(); busy(e.submitter ?? $('button.ui-btn--primary', e.target), 700, () => enter(id('mail2').value.trim())); });
 

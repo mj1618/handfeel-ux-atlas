@@ -4,7 +4,7 @@
 A dialog lists what will be lost and who is affected before you confirm.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Deleting something that takes other things or people with it, now and then.
 - Avoid when: The act is trivial or can be undone. Asked every day, it is clicked away unread.
@@ -91,3 +91,11 @@ The window is a sheet from the bottom with a handle, at most the height of the s
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. You know exactly what you are agreeing to, at the price of one interruption.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.6 of 7
+- Easy: One look shows the 41 tasks, the two guests, the 8 members and what stays; Several at once are added up in one dialog, and the locked project is named with the reason; A second click or a second Enter never lands on the red button
+- Hard: The dialog covers the row it is about; Long for a project with little in it, though an empty one gets a single sentence
+- Verdict: ship

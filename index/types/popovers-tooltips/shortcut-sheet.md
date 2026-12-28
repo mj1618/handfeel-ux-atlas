@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Every action in the list also exists as a button or menu row.
 - Letters do nothing while somebody types in a field.
 - After G there are 3 seconds for the second key. Any other key cancels it.
-- The switch turns off all shortcuts without Ctrl, ⌘, Enter or Escape, including ?. They are crossed out in the list, the button still opens it, and the choice is remembered for the account.
+- The switch turns off all shortcuts without Ctrl, ⌘, Enter or Escape, including ?. The letters are crossed out in the list, the button still opens it, and the choice is remembered for the account.
 
 ## States
 
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: all groups.
 - Searched: hits with the found letters marked.
 - Nothing found: No shortcut for export. It may still be a button on the page. Button: Show all shortcuts.
-- Single letters off: those rows are grey and crossed out.
+- Single letters off: the letters are crossed out and their rows are grey.
 - Waiting for the second key: a dark bar with Go to, and H Home, I Invoices, C Customers, R Reports.
 
 ## Keyboard

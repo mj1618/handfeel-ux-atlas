@@ -3,7 +3,7 @@
 
 Tell someone what happened or what needs attention, inside the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 4 options, most useful first. Usefulness 89 of 100, which is how likely a normal product needs this. Also called: alert, inline message, callout, inline alert, notice, section message, warning box, info box, message bar, status message, inline notification, error summary.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -28,28 +28,29 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Alert box (`note-in-the-section`)
 
-A box above the content with an icon, a title, one line of text and an action. Best for: Anything that is true for a whole page, form or list: a deadline, missing data, a finished job, a rule to know. Avoid when: It is about one row or one button, or every section would have a box.
+A box above the content with an icon, a title, one line of text and an action. Best for: Anything that is true for a whole page, form or list: a deadline, missing data, a finished job, a rule to know. Avoid when: It is about one row or one button, or every section would have a box. In the test: Read in one glance. The answer to a press appears in the same box, so there is nothing to look for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html)
 
 ### 2. Message beside the button (`at-the-control`)
 
-The result appears next to the button you pressed, with Undo or a fix. Best for: Results of one small action: save, send, book, refund, mark as done. Avoid when: The result concerns the whole page, or the button goes away with the thing it acted on (then use a toast).
+The result appears next to the button you pressed, with Undo or a fix. Best for: Results of one small action: save, send, book, refund, mark as done. Avoid when: The result concerns the whole page, or the button goes away with the thing it acted on (then use a toast). In the test: The quickest to repair: the reason and the fix are on the same line as the button you just pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html)
 
 ### 3. Alert on the row (`on-the-thing-itself`)
 
-Each row with a problem shows its own warning and fix. A line on top counts them. Best for: Working lists where a few items need something: orders, invoices, stock, shipments, tasks. Avoid when: The problem belongs to no single row, or most rows have it.
+Each row with a problem shows its own warning and fix. A line on top counts them. Best for: Working lists where a few items need something: orders, invoices, stock, shipments, tasks. Avoid when: The problem belongs to no single row, or most rows have it. In the test: You see at once which order is meant, and the count on top tells you when you are finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/on-the-thing-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/on-the-thing-itself.html)
 
 ### 4. Expandable alert (`opens-to-the-list`)
 
-One line says how many failed. Open it to see each one with its reason and fix. Best for: What is left over after sending, importing or changing many things at once. Avoid when: All failures have the same cause, or only one thing failed. Then an alert box with one button is enough.
+One line says how many failed. Open it to see each one with its reason and fix. Best for: What is left over after sending, importing or changing many things at once. Avoid when: All failures have the same cause, or only one thing failed. Then an alert box with one button is enough. In the test: A calm work list: each failure has its own fix, and focus moves on to the next one by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html)
 
 ## Pitfalls
 
 - The title says only 'Error' or 'Warning'. Say what happened: 'We could not load new orders'.
 - A message with no way out. Nearly every problem has a next step, even if it is only 'Try again'.
+- A reason stays on the page after it was solved somewhere else: 'Book the courier first' next to 'Booked'.
 - A result that disappears after a few seconds. Somebody who looked away never learns what happened.
 - Colour alone tells a warning from an error. Use the words and a different icon as well.
 - A box in every section, so nobody reads any of them. One per section at most.
@@ -57,6 +58,30 @@ One line says how many failed. Open it to see each one with its reason and fix. 
 - Messages that were there when the page opened are announced as urgent. Announce only what is new.
 - A warning can be closed for good and the deadline passes unseen. Offer a reminder date instead.
 - The message says 4 failed but not which 4.
+
+## Test results
+
+agent-driven browser session (Chromium), same goals on every option. Presses count clicks, taps and command keys, not typed letters or scrolling. 0 presses means the answer was already on the screen. Presses were made partly by position, partly by name. The hard goal used the state with the most problems: several, failed, the normal list, long., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A message about a whole page, form or list: **Alert box**. The only option where all five goals were reached at both widths. Several problems fit in one box with a count.
+- Best for The result of a button somebody has just pressed: **Message beside the button**. Fixing and undoing took one press each at both widths, on the same line as the button.
+- Best for A list where a few rows need something: **Alert on the row**. Every problem and the total were visible without a press, and each fix or Undo took one press.
+- Best for One action on many things where some failed: **Expandable alert**. 23 failures with three causes stayed readable: the total on top, every name after two presses, one press for a group of 14.
+- Best for News that people may close: **Alert box**. One press removed it. Messages beside a button and on a row could not be closed at all.
+
+Goals:
+1. Something went wrong. Find out what and why.
+2. Put the worst thing right.
+3. That was a mistake, take it back.
+4. I know about this already, get it off my screen.
+5. Hard: plenty is wrong at the same time. Find every one and know how many remain.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Alert box | 5/5 | 1 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 6.4 | 0 |
+| Message beside the button | 4/5 | 0.6 | 4/5 | 5.6 | 4/5 | 0.4 | 4/5 | 5.6 | 1 |
+| Alert on the row | 4/5 | 0.6 | 4/5 | 6.2 | 4/5 | 0.4 | 4/5 | 6 | 1 |
+| Expandable alert | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.2 | 0 |
 
 ## Often used with it
 

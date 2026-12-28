@@ -80,6 +80,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 ## Also consider
 
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
 
 ## Tested by agents, not by people

@@ -21,14 +21,14 @@
   .row:hover { background: var(--wash-1); } .row > .ui-num { text-align: right; } .row .due { color: var(--text-muted); } .row .late { color: var(--bad); }
   .foot { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 640px) { .top { padding: 0 8px; gap: 4px; } main { padding: 20px 16px 32px; } .head { flex-wrap: wrap; } .head h1 { flex: 1 0 100%; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; min-height: 64px; } .row .due { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .mark, .row .ui-two { grid-row: 1 / span 2; } .row .left { grid-column: 3; grid-row: 1; } }
-  .row.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 2px; } .tick { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px; cursor: pointer; } .row a { color: inherit; text-decoration: none; }
+  .row.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 2px; } .tick { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px; cursor: pointer; } .row a { color: inherit; text-decoration: none; line-height: 24px; }
   .card-row { display: flex; justify-content: space-between; padding: 14px 20px; }
-  #keys { width: min(760px, calc(100vw - 32px)); height: min(600px, calc(100dvh - 48px)); overflow: hidden; } #keys[open] { display: flex; flex-direction: column; }
+  #keys { width: min(760px, calc(100vw - 32px)); height: min(668px, calc(100dvh - 40px)); overflow: hidden; } #keys[open] { display: flex; flex-direction: column; }
   #keys .ui-dialog__head { align-items: center; padding: 16px 16px 12px 24px; } #keys .find { padding: 0 24px 16px; border-bottom: 1px solid var(--line); }
   .list { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 24px; } .cols { columns: 2; column-gap: 48px; } .list:focus-visible { outline-offset: -2px; }
   .list section { break-inside: avoid; margin-bottom: 24px; } .list h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); }
   .list dl { margin: 0; } .list dl > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; } .list dt { min-width: 0; } .list dd { display: flex; align-items: center; gap: 4px; flex: none; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
-  .list .ui-kbd { min-width: 24px; height: 24px; color: var(--text); } .list.is-off .single dt { color: var(--text-muted); } .list.is-off .single .ui-kbd { color: var(--text-muted); text-decoration: line-through; }
+  .list .ui-kbd { min-width: 24px; height: 24px; color: var(--text); } .list.is-off .single dt { color: var(--text-muted); } .list.is-off .ui-kbd.is-letter { color: var(--text-muted); text-decoration: line-through; }
   .is-found .cols { columns: 1; } .none { margin: 0; padding: 40px 0; text-align: center; } .none p { margin: 0 0 4px; }
   .foot2 .ui-choice { width: 100%; justify-content: space-between; }
   .foot2 { padding: 12px 24px; border-top: 1px solid var(--line); }
@@ -65,7 +65,7 @@
   ];
   const keys = $('#keys'), find = $('#find'), list = $('#list'), single = $('#single');
   let place = 'Invoices', on = 0, ticked = new Set(), undo = null, going = 0;
-  const kbd = (k) => k.split('|').map((o) => o.split(' ').map((x) => `<kbd class="ui-kbd">${ui.escape(ui.keyText(x))}</kbd>`).join('<span>then</span>')).join('<span>or</span>');
+  const kbd = (k) => k.split('|').map((o) => o.split(' ').map((x) => `<kbd class="ui-kbd${x.length === 1 ? ' is-letter' : ''}">${ui.escape(ui.keyText(x))}</kbd>`).join('<span>then</span>')).join('<span>or</span>');
   const letters = (k) => !/mod|enter|escape/.test(k);
   function draw() {
     $('#nav').innerHTML = Object.values(PLACES).map((p) => `<a class="ui-tab" href="#${p}"${p === place ? ' aria-current="page"' : ''}>${p}</a>`).join('');
@@ -78,7 +78,7 @@
     const q = find.value.trim(), hit = ([what, k, more]) => !q || ui.matches(`${what} ${more} ${q.length < 3 ? k.replace(/[|+]/g, ' ') : ''}`, q);
     const groups = KEYS.map(([page, name, rows]) => [page && page !== place ? page : name, rows.filter(hit), page === place]).filter((g) => g[1].length).sort((a, b) => b[2] - a[2]);
     list.classList.toggle('is-found', !!q); list.classList.toggle('is-off', !single.checked); list.scrollTop = 0;
-    list.innerHTML = groups.length ? `<div class="cols">${groups.map(([name, rows]) => `<section><h3>${name}</h3><dl>${rows.map(([what, k]) => `<div${letters(k) ? ' class="single"' : ''}><dt>${ui.mark(what, q)}</dt><dd>${kbd(k)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
+    list.innerHTML = groups.length ? `<div class="cols">${groups.map(([name, rows]) => `<section><h3>${name}</h3><dl>${rows.map(([what, k]) => `<div${letters(k) && !k.includes('|') ? ' class="single"' : ''}><dt>${ui.mark(what, q)}</dt><dd>${kbd(k)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
       : `<div class="none"><p><b>No shortcut for “${ui.escape(q)}”</b></p><p class="ui-muted">It may still be a button on the page.</p><button type="button" class="ui-btn ui-btn--sm" id="all" style="margin-top:12px">Show all shortcuts</button></div>`;
   }
   const open = () => { find.value = ''; drawList(); ui.open('keys'); };

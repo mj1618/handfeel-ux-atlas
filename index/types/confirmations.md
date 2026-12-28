@@ -3,7 +3,7 @@
 
 Delete something without losing the wrong thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: delete dialog, delete confirmation, are you sure, destructive action, confirm dialog, confirmation modal, undo delete, undo toast, trash, popconfirm, inline confirm, type to confirm, typed confirmation, danger zone, soft delete, reassign and delete, transfer ownership, grace period, scheduled deletion, pending deletion.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Confirm dialog with consequences (`say-what-it-does`)
 
-A dialog lists what will be lost and who is affected before you confirm. Best for: Deleting something that takes other things or people with it, now and then. Avoid when: The act is trivial or can be undone. Asked every day, it is clicked away unread.
+A dialog lists what will be lost and who is affected before you confirm. Best for: Deleting something that takes other things or people with it, now and then. Avoid when: The act is trivial or can be undone. Asked every day, it is clicked away unread. In the test: Calm and complete. You know exactly what you are agreeing to, at the price of one interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html)
 
 ### 2. Undo instead of confirm (`do-it-and-offer-undo`)
 
-It is deleted at once, and the row offers Undo. Best for: Things people remove often and that can be put back: rows, messages, drafts, files. Avoid when: The act leaves the building and cannot be recalled: money paid, an email delivered, a record erased by law.
+It is deleted at once, and the row offers Undo. Best for: Things people remove often and that can be put back: rows, messages, drafts, files. Avoid when: The act leaves the building and cannot be recalled: money paid, an email delivered, a record erased by law. In the test: The fastest by far. Nothing moves, and Undo sits where you are already looking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html)
 
 ### 3. Popover confirm (`ask-beside-the-button`)
 
-A small question opens right at the delete button. Best for: Medium risk in rows, cards and toolbars, where one sentence is enough. Avoid when: The loss needs a list to explain, or a single slip would hurt for months.
+A small question opens right at the delete button. Best for: Medium risk in rows, cards and toolbars, where one sentence is enough. Avoid when: The loss needs a list to explain, or a single slip would hurt for months. In the test: Quick and close by. You never lose sight of the row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html)
 
 ### 4. Type to confirm (`type-its-name`)
 
-The delete button stays locked until you type the name. Best for: Whole projects, workspaces and accounts: rare, large and impossible to repair. Avoid when: It is done weekly, or there is a way back. Then the typing becomes a habit and protects nobody.
+The delete button stays locked until you type the name. Best for: Whole projects, workspaces and accounts: rare, large and impossible to repair. Avoid when: It is done weekly, or there is a way back. Then the typing becomes a habit and protects nobody. In the test: Slow on purpose. By the time the button turns red you have read what you are deleting.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/type-its-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/type-its-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/type-its-name.html)
 
 ### 5. Reassign before delete (`move-things-first`)
 
-You choose where the contents go, then it is deleted. Best for: Folders, teams, categories and people who leave, with contents still in use. Avoid when: The container is empty, or its contents are worthless without it.
+You choose where the contents go, then it is deleted. Best for: Folders, teams, categories and people who leave, with contents still in use. Avoid when: The container is empty, or its contents are worthless without it. In the test: More of a small job than a question, but nothing is lost at the end of it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/move-things-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/move-things-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/move-things-first.html)
 
 ### 6. Scheduled deletion with grace period (`wait-then-gone`)
 
-It is erased on a set date, and anyone can stop it until then. Best for: Accounts, workspaces and large archives that belong to several people. Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting.
+It is erased on a set date, and anyone can stop it until then. Best for: Accounts, workspaces and large archives that belong to several people. Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting. In the test: Relaxed. A date and one button make it easy to change your mind, or for a colleague to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/wait-then-gone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/wait-then-gone.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ It is erased on a set date, and anyone can stop it until then. Best for: Account
 - A window that can be closed while it works, so nobody knows whether it was cancelled.
 - Leaving out in silence what could not be deleted. Say which and why.
 - The same heavy question for everything. The weight of the check has to follow the weight of the loss.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Everyday deleting of things that can be put back: **Undo instead of confirm**. 1 press against 2 or more everywhere else, and a slip took 1 more press to repair. Three together took 4 presses.
+- Best for Deleting something other people depend on: **Confirm dialog with consequences**. The only option that listed tasks, guests and members before anything happened, and that also added up several projects in one dialog (5 presses).
+- Best for A quick check in a table row or card: **Popover confirm**. 2 presses close together with the row in view. It did not mention the guests or members, so use it only when one sentence is the whole story.
+- Best for Erasing a whole project or account for good: **Type to confirm**. Two presses and the typed name. One wrong letter kept the button locked, and Enter only said what was missing.
+- Best for Removing a container whose contents are still needed: **Reassign before delete**. 4 presses moved 41 tasks, 12 files, a meeting and 8 members to another project. After a failure halfway, one press moved the rest.
+- Best for Shared things that a colleague may want to save: **Scheduled deletion with grace period**. 2 presses to set the date and 1 press, from the notice or the row, to stop it.
+
+Goals:
+1. Get rid of one thing you have finished with.
+2. You hit the wrong one. Make sure nothing is gone.
+3. Find out beforehand what and who would suffer, and if there is any way back.
+4. Clear out three together, although one of them is not yours to remove.
+5. The connection drops at the first try. Get it done all the same.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Confirm dialog with consequences | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Undo instead of confirm | 4/5 | 1.8 | 4/5 | 5.8 | 4/5 | 1.8 | 4/5 | 5.6 | 2 |
+| Popover confirm | 4/5 | 2.2 | 5/5 | 5.6 | 4/5 | 2.2 | 5/5 | 5.4 | 0 |
+| Type to confirm | 5/5 | 2.2 | 5/5 | 5.2 | 5/5 | 2.2 | 5/5 | 5 | 0 |
+| Reassign before delete | 5/5 | 3 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.4 | 0 |
+| Scheduled deletion with grace period | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

@@ -33,7 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 - An empty part starts from the present moment when it is stepped.
 - Typing 21 in the hour gives 9 and pm, so the hour waits after a 1 or a 2.
 - A figure that is too high starts the part again with that figure.
-- When the month changes and the day no longer exists, the day goes back to the last one, and the line says so: "April has 30 days, so the 31st became the 30th."
+- When the month is stepped and the day no longer exists, the day goes back to the last one, and the line says so: "April has 30 days, so the 31st became the 30th."
+- While typing, 31 02 stays as written until the year is in or the box is left, because 29 02 may still become a leap year. Then it is corrected in the same way, with the same line.
 - Backspace empties a part; in an empty part it goes back one. Typing / . : or a space goes on to the next.
 - Pasting 7/5/2027 9:15pm or 2027-05-07 fills the parts it contains.
 - Checks across fields wait until the person leaves the box.

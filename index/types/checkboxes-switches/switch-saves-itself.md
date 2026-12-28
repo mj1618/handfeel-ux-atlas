@@ -84,3 +84,5 @@ The same rows at full width, at least 64 px high and pressed anywhere. The messa
 - [Switch that reveals settings](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
 - [Timed switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md): Choose for how long when you turn it on; it turns itself off again.
 - [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.

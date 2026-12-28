@@ -69,7 +69,8 @@
 <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="keep" aria-labelledby="keep-t"><button class="ui-sheet__grip" type="button"></button>
   <form id="keep-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="keep-t">Save this invoice</h2></div>
     <div class="ui-dialog__body"><div class="recap"><i data-ui-icon="file"></i><span id="recap"></span></div>
-      <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h"></p><p class="ui-error" id="mail-e" hidden></p></div></div>
+      <div class="ui-field" id="to-f" hidden><label class="ui-label" for="to">Customer's email</label><input class="ui-input" id="to" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden></p></div>
+      <div class="ui-field" id="mail-f"><label class="ui-label" for="mail" id="mail-l">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h"></p><p class="ui-error" id="mail-e" hidden></p></div></div>
     <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="keep-go"><span>Save invoice</span></button></div></form>
   <div id="keep-known" hidden><div class="ui-dialog__head"><h2 class="ui-dialog__title" tabindex="-1" id="known-t" style="outline:0">You already have an account</h2></div>
     <div class="ui-dialog__body"><p>We sent a sign-in link to <b id="known-mail" style="color:var(--text);font-weight:500"></b>. Open it and this invoice is added to your account. Your other invoices do not change.<span id="known-send" hidden> Then we email it to your customer.</span></p></div>
@@ -97,12 +98,12 @@
     id('tot').innerHTML = [['Subtotal', net()], ['GST 10%', total() - net()], ['Total', total()]].map(([k, v]) => `<div><dt>${k}</dt><dd>${money(v)}</dd></div>`).join('');
     const none = !s.inv.cust && !net();
     id('signin').hidden = !!s.mail; id('acct').hidden = !s.mail; id('me-mail').textContent = s.mail; id('again').hidden = none;
-    const b = id('keep-btn'); b.hidden = !!s.mail || none; id('send').hidden = none; b.classList.toggle('ui-btn--primary', s.touched && !s.waiting);
-    id('lead').textContent = s.mail ? 'INV-0001 is a draft until you send it.' : none ? 'Fill it in, and save it when you are ready. You do not need an account.' : 'Try it with this example, or start empty. You do not need an account.';
+    const b = id('keep-btn'); b.hidden = !!s.mail || none; id('send').hidden = !net(); b.classList.toggle('ui-btn--primary', s.touched && !s.waiting);
+    id('lead').textContent = s.mail ? s.sent ? `INV-0001 was sent to ${s.sent}.` : 'INV-0001 is a draft until you send it.' : none || s.own ? 'Fill it in, and save it when you are ready. You do not need an account.' : 'Try it with this example, or start empty. You do not need an account.';
     id('bar-text').innerHTML = s.mail ? `<b class="ui-strong">Saved.</b> We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January to keep your account.` : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to save this invoice. Until then it is only in this browser.` : none ? 'There is nothing to save yet.' : s.touched ? '<b class="ui-strong">Not saved yet.</b> This invoice is only in this browser.' : 'Change anything. Nothing is saved until you say so.';
     store();
   }
-  const undoable = (text, fn, focus) => { const before = JSON.stringify(s.inv), was = s.touched; fn(); s.touched = true; draw(); $(focus)?.focus(); ui.toast(text, { action: 'Undo', onAction: () => { s.inv = JSON.parse(before); s.touched = was; draw(); } }); };
+  const undoable = (text, fn, focus) => { const before = JSON.stringify(s.inv), was = s.touched, own = !!s.own; fn(); s.touched = true; draw(); $(focus)?.focus(); ui.toast(text, { action: 'Undo', onAction: () => { s.inv = JSON.parse(before); s.touched = was; s.own = own; draw(); } }); };
   id('cust').addEventListener('input', () => { s.inv.cust = id('cust').value; s.touched = true; sums(); });
   id('due').addEventListener('change', () => { s.inv.due = id('due').value; s.touched = true; sums(); });
   const num = (v) => Math.max(0, parseFloat(v.replace(/[^\d.]/g, '')) || 0);
@@ -112,20 +113,27 @@
   id('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-drop]'); if (!b) return; const i = +b.dataset.drop; undoable('Line removed', () => { s.inv.lines.splice(i, 1); if (!s.inv.lines.length) s.inv.lines = EMPTY().lines; }, `[data-drop="${Math.max(0, Math.min(i, s.inv.lines.length - 2))}"]`); });
   const addLine = () => { s.inv.lines.push({ what: '', n: 1, p: 0 }); s.touched = true; draw(); const f = $(`[data-l="${s.inv.lines.length - 1}"]`); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); };
   id('add').addEventListener('click', addLine);
-  id('again').addEventListener('click', () => undoable('Invoice cleared', () => { s.inv = EMPTY(); }, '#cust'));
+  id('again').addEventListener('click', () => undoable('Invoice cleared', () => { s.inv = EMPTY(); s.own = true; s.to = ''; s.sent = ''; }, '#cust'));
 
   /* Keep it */
-  const TEXT = { keep: ['Save this invoice', 'Save invoice', 'We create your account and send you a link. No password needed.'], send: ['Where can your customer reply?', 'Save and send', 'We save the invoice to an account with this address, then send it.'], signin: ['Sign in', 'Email me a link', 'This invoice comes with you.'], fix: ['Change your email', 'Send the link', 'The invoice stays as it is.'] };
+  const TEXT = { keep: ['Save this invoice', 'Save invoice', 'We create your account and send you a link. No password needed.'], send: ['Email to customer', 'Save and send', 'Your customer replies here. We save the invoice to an account with this address, no password needed.'], post: ['Email to customer', 'Send invoice', ''], signin: ['Sign in', 'Email me a link', 'This invoice comes with you.'], fix: ['Change your email', 'Send the link', 'The invoice stays as it is.'] };
   function offer(m, by) { mode = m; const [t, b, h] = TEXT[m]; id('keep-t').textContent = t; $('#keep-go span').textContent = b; id('mail-h').textContent = h; id('keep-f').hidden = false; id('keep-known').hidden = true; bad('');
-    id('recap').textContent = recap(); $('.recap').hidden = !net() || m === 'fix'; if (m === 'fix') id('mail').value = s.mail; ui.open('keep', by); id('mail').focus(); }
+    id('recap').textContent = recap(); $('.recap').hidden = !net() || m === 'fix'; if (m === 'fix') id('mail').value = s.mail;
+    const post = m === 'send' || m === 'post'; id('to-f').hidden = !post; id('mail-f').hidden = m === 'post'; id('mail-l').textContent = m === 'send' ? 'Your email' : 'Email'; id('to').value = s.to ?? ''; badTo('');
+    ui.open('keep', by); id(post ? 'to' : 'mail').focus(); }
+  const WHOLE = /^\S+@[^\s@.]+(\.[^\s@.]+)+$/;
+  const badTo = (t) => { id('to-e').hidden = !t; if (t) { id('to').setAttribute('aria-invalid', 'true'); id('to-e').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; } else id('to').removeAttribute('aria-invalid'); return !t; };
+  id('to').addEventListener('input', () => id('to').getAttribute('aria-invalid') && badTo(''));
   const bad = (t) => { id('mail-e').hidden = !t; id('mail-h').hidden = !!t; if (t) { id('mail').setAttribute('aria-invalid', 'true'); id('mail-e').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; id('mail').focus(); } else id('mail').removeAttribute('aria-invalid'); };
   id('mail').addEventListener('input', () => id('mail').getAttribute('aria-invalid') && bad(''));
   id('keep-btn').addEventListener('click', (e) => offer('keep', e.currentTarget)); id('signin').addEventListener('click', (e) => offer('signin', e.currentTarget)); id('fix').addEventListener('click', () => setTimeout(() => offer('fix', id('acct'))));
-  const sent = () => { ui.toast(`Sent to ${s.inv.cust || 'your customer'}: ${money(total())}`); };
-  id('send').addEventListener('click', (e) => { if (s.mail) sent(); else offer('send', e.currentTarget); });
+  const sent = () => { s.sent = s.to; sums(); ui.toast(`Sent to ${s.to}`); };
+  id('send').addEventListener('click', (e) => { offer(s.mail ? 'post' : 'send', e.currentTarget); });
   id('resend').addEventListener('click', () => ui.toast(`Sent again to ${s.mail}`));
   id('keep-f').addEventListener('submit', (e) => { e.preventDefault(); const go = id('keep-go'), m = id('mail').value.trim(); if (go.getAttribute('aria-busy')) return;
-    if (!/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.');
+    if (mode === 'send' || mode === 'post') { const to = id('to').value.trim(), ok = badTo(WHOLE.test(to) ? '' : to ? 'Type a whole address, such as name@company.example' : 'Type the email of your customer.'); s.to = to; if (!ok) { if (mode === 'send' && !WHOLE.test(m)) bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); return id('to').focus(); } }
+    if (mode === 'post') { go.setAttribute('aria-busy', 'true'); return setTimeout(() => { go.removeAttribute('aria-busy'); ui.close(id('keep')); store(); sent(); }, 700); }
+    if (!WHOLE.test(m)) return bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.');
     go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); if (m.toLowerCase() === KNOWN || mode === 'signin') return known(m); s.mail = m; s.waiting = ''; ui.close(id('keep')); sums(); if (mode === 'send') sent(); else ui.toast(mode === 'fix' ? `Link sent to ${m}` : 'Invoice saved'); id('acct').focus(); }, 700); });
   function known(m) { s.waiting = m; sums(); id('known-mail').textContent = m; id('known-send').hidden = mode !== 'send'; id('known-t').textContent = m.toLowerCase() === KNOWN ? 'You already have an account' : 'Check your email'; id('keep-f').hidden = true; id('keep-known').hidden = false; id('known-t').focus(); }
   id('known-other').addEventListener('click', () => { offer(mode === 'signin' ? 'keep' : mode); id('mail').select(); });

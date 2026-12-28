@@ -4,7 +4,7 @@
 A box above the content with an icon, a title, one line of text and an action.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything that is true for a whole page, form or list: a deadline, missing data, a finished job, a rule to know.
 - Avoid when: It is about one row or one button, or every section would have a box.
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Closed information is remembered for that person on every device, and does not come back.
 - A success box is shown once and is gone on the next visit.
 - A button that has just appeared ignores presses for 500 ms, so a double-click cannot hit it by accident.
+- A second press while a button is working does nothing, and focus stays on the button.
 
 ## States
 
@@ -93,3 +94,11 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 - [Error inside one section](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working.
 - [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md): The result appears next to the button you pressed, with Undo or a fix.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md): Each row with a problem shows its own warning and fix. A line on top counts them.
+
+## Tested by agents, not by people
+
+- Feel: Read in one glance. The answer to a press appears in the same box, so there is nothing to look for.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.4 of 7
+- Easy: Warning and error stand out because only they are tinted; Five problems fit in one box with a count that falls after each fix
+- Hard: It names orders 1043 and 1047 but they are further down the list, unless you press Show them; With five lines open on a phone the box takes about 40% of the screen before the list starts
+- Verdict: ship

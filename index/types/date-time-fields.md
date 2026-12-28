@@ -20,12 +20,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What you enter | How | Best range | Effort for a usual answer | On a phone |
 |---|---|---|---|---|---|
-| Date input with calendar | One date | Type, or pick from a month | Today to a year ahead | 3 keys or 2 presses | Good: field first |
+| Date input with calendar | One date | Type, or pick from a month | Today to a year ahead | 4 keys or 2 presses | Good: field first |
 | Time picker with durations | Start and end time | Type or pick from a list | One day or night | 2 presses each | Good: tall list rows |
-| Day, month and year fields | One known date | Type into three boxes | Any year | 6 to 8 keys | Very good: number keys |
+| Day, month and year fields | One known date | Type into three boxes | Any year | 8 to 10 keys | Very good: number keys |
 | Quick date menu | One near date | Pick a named day | The next few weeks | 2 presses | Very good: bottom sheet |
 | Segmented date and time input | Exact date and time | Type or step each part | Any moment | 1 or 2 keys to correct | Fair: small parts |
-| Inline calendar with availability | One possible day | Press a day in the month | One to three months | 1 press | Good: answer at the bottom |
+| Inline calendar with availability | One possible day | Press a day in the month | One to three months | 1 press, then Book | Good: answer at the bottom |
 | Duration field | A length | Type it any way | Minutes to a day | 2 to 5 keys | Good: add buttons help |
 | Time with time zone | One time, two places | Type on either clock | One moment or weekly | 1 to 4 keys | Good: two rows |
 

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Edit product: someone else saved first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-crumbs a { display: inline-block; padding-block: 2px; margin-block: -2px; }
+  body { background: var(--surface); }
+  .ui-page { max-width: 976px; margin-inline: auto; width: 100%; gap: 0; padding-bottom: 104px; } html { scroll-padding: 24px 0 104px; }
+  .ui-pagehead { padding-bottom: var(--sp-5); gap: 4px var(--sp-4); } .crumb { flex-basis: 100%; } .ui-pagehead h1 { overflow-wrap: anywhere; }
+  #news { margin-bottom: var(--sp-5); } #news:empty { display: none; } #news .ui-alert { flex-wrap: wrap; } #news .ui-alert__body { flex: 1 1 280px; } #news .ui-btn { flex: none; }
+  .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hers { color: var(--text) !important; }
+  .bar { position: fixed; inset: auto 0 0; z-index: 6; border-top: 1px solid var(--line-press); background: var(--surface); padding-bottom: env(safe-area-inset-bottom); }
+  .bar > div { display: flex; align-items: center; gap: var(--sp-2); max-width: 976px; min-height: 64px; margin-inline: auto; padding-inline: var(--sp-8); } .bar p { flex: 1; margin: 0; }
+
+  /* Both versions, side by side. Each difference is one question with two answers. */
+  .cmp { display: grid; } .row { display: grid; grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) 0; border: 0; border-top: 1px solid var(--line); margin: 0; min-width: 0; }
+  .row--head { border: 0; padding: 0 0 var(--sp-3); align-items: end; } .side { display: flex; align-items: center; gap: var(--sp-3); } .side .ui-two { flex: 1; } .side small { white-space: normal; }
+  .what { padding-top: 12px; } .what b { display: block; font-weight: var(--fw-medium); } .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .row .ui-choice--card { align-items: flex-start; height: 100%; } .row:not(:has(.both)) .ui-choice--card { align-items: center; } .row .ui-choice__text { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; line-height: 22px; } .row .who { display: none; } .row mark { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: inherit; border-radius: 2px; font-weight: inherit; text-decoration: none; }
+  .row.is-asked .ui-choice--card { border-color: var(--bad); } .row .ui-error { grid-column: 2 / -1; margin: 0; } .row .both { grid-column: 2 / -1; display: grid; gap: var(--sp-2); justify-items: start; } .row .both .ui-field { width: 100%; }
+  .joined { margin: 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); } .joined h2 { margin: 0 0 2px; font-size: var(--fs-14); line-height: 20px; } .joined ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .joined li { display: grid; grid-template-columns: 176px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 6px 0; } .joined s { color: var(--text-muted); text-decoration-thickness: 1px; } .joined li b { font-weight: var(--fw-medium); } .joined .ui-icon { display: inline-block; vertical-align: -3px; margin-inline: 2px; color: var(--text-muted); } .joined li > span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .crumb { display: none; } .bar > div { padding-inline: var(--sp-4); } }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .row > * { grid-column: 1 !important; } .what { padding: 0; display: flex; justify-content: space-between; gap: var(--sp-3); } .row .who { display: block; font-size: var(--fs-13); color: var(--text-muted); line-height: 18px; }
+    .row--head { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-4); } .row--head > * { grid-column: auto !important; } .row--head > :first-child, .row--head .ui-avatar, .row--head .ui-two { display: none; } .row--head .ui-btn { width: 100%; height: 40px; }
+    .joined li { grid-template-columns: minmax(0, 1fr) auto; } .joined li > :nth-child(2) { grid-column: 1; grid-row: 2; } .bar p { font-size: var(--fs-13); line-height: 18px; }
+  }
+  .ui-toasts { bottom: 84px; }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#products" data-go><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" data-go>Orders</a><a class="ui-tab" href="#products" data-go aria-current="page">Products</a><a class="ui-tab" href="#customers" data-go>Customers</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="top-back" aria-label="Back"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="top-title">Edit product</span></header>
+<main class="ui-page">
+  <div id="edit"><div class="ui-pagehead"><nav class="crumb" aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#products" data-go>Products</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h1"></h1></div><p class="ui-pagehead__lead ui-small" id="last"></p></div>
+    <div id="news" role="status"></div>
+    <form id="form" novalidate aria-label="Product"><section class="ui-section"><div class="ui-section__intro"><h2>Product</h2><p>The name is what customers see. The SKU is for you.</p></div><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="title"><span>Name</span><span class="ui-label__hint ui-num" id="title-was"></span></label><input class="ui-input" id="title" autocomplete="off" aria-describedby="title-was title-e"><p class="ui-error" id="title-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="sku"><span>SKU</span><span class="ui-label__hint ui-num" id="sku-was"></span></label><input class="ui-input" id="sku" autocomplete="off" aria-describedby="sku-was sku-e"><p class="ui-error" id="sku-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cat"><span>Category</span><span class="ui-label__hint ui-num" id="cat-was"></span></label><span class="ui-select"><select id="cat" aria-describedby="cat-was"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option><option>Home</option><option>Office</option></select></span></div></div></section><section class="ui-section"><div class="ui-section__intro"><h2>Price and stock</h2><p>A new price applies to new orders only.</p></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="price"><span>Price</span><span class="ui-label__hint ui-num" id="price-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="price-was price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="compare"><span>List price</span><span class="ui-label__hint ui-num" id="compare-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="compare" inputmode="decimal" autocomplete="off" aria-describedby="compare-was compare-e"></div><p class="ui-error" id="compare-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="cost"><span>Cost per item</span><span class="ui-label__hint ui-num" id="cost-was"></span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off" aria-describedby="cost-was cost-e"></div><p class="ui-error" id="cost-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="stock"><span>In stock</span><span class="ui-label__hint ui-num" id="stock-was"></span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="stock-was stock-e"><p class="ui-error" id="stock-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></section><section class="ui-section"><div class="ui-section__intro"><h2>Online store</h2><p>What customers read before they buy.</p></div><div class="ui-stack ui-stack--lg"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="about"><span>Description</span><span class="ui-label__hint ui-num" id="about-was"></span></label><textarea class="ui-textarea" id="about" rows="5" aria-describedby="about-was"></textarea></div></div><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="online"><span class="ui-choice__text"><span>Sell in the online store</span><span class="ui-small ui-muted" id="online-was"></span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="left"><span class="ui-choice__text"><span>Show how many are left</span><span class="ui-small ui-muted" id="left-was"></span></span></label></div></div></section></form></div>
+  <div id="settle" hidden><div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="settle-h" style="outline:0"></h1></div><p class="ui-pagehead__lead">Emma Clarke saved Ceramic mug 350 ml at <span id="her-time"></span>, while you were changing it. Choose which one to keep for each. Nothing is saved until you press Save.</p></div>
+    <div class="cmp" id="cmp"></div><section class="joined" id="joined" aria-labelledby="joined-h"></section></div>
+</main>
+<div class="bar" id="bar" role="region" aria-label="Save"><div><p id="say" role="status"></p><button class="ui-btn" type="button" id="no"></button><button class="ui-btn ui-btn--primary" type="button" id="save"><span>Save</span></button></div></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+/* The clock starts at 10:42 am and runs on. */
+const born = performance.now();
+const clock = (ago = 0) => { const m = 642 + Math.floor((performance.now() - born) / 60000) - ago, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const n = (count, one, many = one + 's') => `${count} ${count === 1 ? one : many}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* What a product is made of: how to read, fill, compare and show each part. */
+const FIELDS = [['title', 'Name', 'line'], ['sku', 'SKU', 'line'], ['cat', 'Category', 'line'], ['price', 'Price', 'money'], ['compare', 'List price', 'money'], ['cost', 'Cost per item', 'money'], ['stock', 'In stock', 'count'], ['about', 'Description', 'text'], ['online', 'Sell in the online store', 'flag'], ['left', 'Show how many are left', 'flag']].map(([id, name, kind]) => ({ id, name, kind }));
+const lowName = (f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase());
+const field = (id) => FIELDS.find((f) => f.id === id);
+const PRODUCT = { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', compare: '24.00', cost: '7.20', stock: '240', about: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range. Made from stoneware, glazed inside and out, so it is easy to clean.', online: true, left: false };
+const tidy = (f, v) => { if (f.kind === 'flag') return !!v; v = String(v ?? '').trim(); if (f.kind === 'money' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (f.kind === 'count' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = (f) => tidy(f, f.kind === 'flag' ? by(f.id).checked : by(f.id).value);
+const fill = (f, v) => { if (f.kind === 'flag') by(f.id).checked = v; else by(f.id).value = v; };
+const readAll = () => Object.fromEntries(FIELDS.filter((f) => by(f.id)).map((f) => [f.id, read(f)]));
+const show = (f, v) => (f.kind === 'flag' ? (v ? 'On' : 'Off') : v === '' ? 'Empty' : f.kind === 'money' && !isNaN(v) ? '$' + v : v);
+/* What the page can check by itself, and what only the server knows. */
+function faults(v) {
+  const e = {};
+  if (v.title === '') e.title = 'Give the product a name';
+  if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
+  for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
+  if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  return e;
+}
+const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
+const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
+
+/* Which words differ: [kind, text] with kind '' same, '-' only in a, '+' only in b. */
+function words(a, b) {
+  const x = a.split(/(?<=\s)/), y = b.split(/(?<=\s)/), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)), out = [];
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i].trim() === y[j].trim() ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const add = (k, s) => { if (out.at(-1)?.[0] === k) out.at(-1)[1] += s; else out.push([k, s]); };
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i].trim() === y[j].trim()) { add('', y[j]); i++; j++; } else if (j >= y.length || (i < x.length && t[i + 1][j] >= t[i][j + 1])) add('-', x[i++]); else add('+', y[j++]); }
+  /* One or two equal words between two changes read better as part of the change. */
+  const runs = []; let gone = '', come = ''; const flush = () => { if (gone) runs.push(['-', gone]); if (come) runs.push(['+', come]); gone = come = ''; };
+  out.forEach(([k, s], at) => { if (k === '-') gone += s; else if (k === '+') come += s; else if ((gone || come) && at < out.length - 1 && s.trim().split(/\s+/).length < 3) { gone += s; come += s; } else { flush(); runs.push([k, s]); } }); flush();
+  return runs;
+}
+/* A long text as its changed words with a few around them; anything else as before and after. */
+function beforeAfter(f, a, b) {
+  if (f.kind !== 'text' || !a || !b) return `<s><span class="ui-sr">was </span>${esc(show(f, a))}</s> ${ui.icon('arrow-right', 'sm')} <b><span class="ui-sr">now </span>${esc(show(f, b))}</b>`;
+  const w = words(a, b);
+  return w.map(([k, s], i) => { if (k) return k === '-' ? `<s>${esc(s.trim())}</s> ` : `<b>${esc(s.trim())}</b> `; const p = s.trim().split(/\s+/); if (p.length <= 8) return esc(s); return (i ? esc(p.slice(0, 4).join(' ')) + ' ' : '') + '… ' + (i < w.length - 1 ? esc(p.slice(-4).join(' ')) + ' ' : ''); }).join('');
+}
+
+/* One message at a time: the Undo of an older one would undo the wrong thing. */
+let lastToast;
+const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', lastToast)?.click(); lastToast = ui.toast(...a); return lastToast; };
+
+  /* Three versions: what both of you started from, what is saved now (hers), and what is in the form (yours). */
+  const HER = 'Emma Clarke', her = 'Emma', herTime = '10:40 am';
+  const MINE = { cat: 'Kitchen', price: '19.50', cost: '7.50', left: true, about: PRODUCT.about.replace('so it is easy to clean.', 'and safe in the dishwasher and the microwave.') };
+  const HERS = { cat: 'Gifts', price: '19.00', cost: '7.50', stock: '220', about: PRODUCT.about.replace('wide handle.', 'wide handle, now in four colours.') };
+  let base = { ...PRODUCT }, saved = { ...PRODUCT }, news = false, pick = {}, both = '', asked = false, busy = false, done = null, before = null, gone = false, took = {}, last = 'Saved Thursday 24 December, 4:10 pm, by Emma Clarke';
+  const put = (v) => { for (const f of FIELDS) fill(f, v[f.id]); };
+  const touched = (v) => FIELDS.filter((f) => v[f.id] !== base[f.id]);
+  /* A question only where both changed the same thing to something different. */
+  const split = () => { const known = (f) => f.id in took && readAll()[f.id] === saved[f.id], m = readAll(), mine = FIELDS.filter((f) => m[f.id] !== base[f.id]), hers = FIELDS.filter((f) => saved[f.id] !== base[f.id]); return { m, clash: mine.filter((f) => saved[f.id] !== base[f.id] && saved[f.id] !== m[f.id]), same: mine.filter((f) => saved[f.id] === m[f.id]), mine: mine.filter((f) => saved[f.id] === base[f.id]), hers: FIELDS.filter((f) => known(f) || (hers.includes(f) && m[f.id] === base[f.id])) }; };
+  /* What only she changed goes straight into the form. Changing it after that is your own choice, not a clash. */
+  const arrive = () => { news = true; for (const f of split().hers) if (!(f.id in took)) { took[f.id] = base[f.id]; base[f.id] = saved[f.id]; fill(f, saved[f.id]); } };
+  const list = (fs) => fs.map(lowName).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+  /* ---- the form ---- */
+  function paint() {
+    const settling = !by('settle').hidden, m = readAll(), mine = touched(m), s = split();
+    by('h1').textContent = m.title || 'No name yet'; by('last').textContent = last;
+    for (const f of FIELDS) { const w = by(f.id + '-was'), isMine = mine.includes(f), clash = news && s.clash.includes(f), fromHer = (done?.hers ?? []).includes(f.id) || (f.id in took && !isMine); w.textContent = clash ? (f.kind === 'text' ? `${her} changed it too` : `Hers: ${show(f, saved[f.id])}`) : fromHer ? 'Hers' : isMine ? (f.kind === 'text' ? 'Changed' : `Was ${f.kind === 'flag' ? show(f, base[f.id]).toLowerCase() : show(f, base[f.id])}`) : ''; w.classList.toggle('hers', clash); }
+    if (settling) return paintSettle();
+    by('bar').hidden = !mine.length && !busy; by('say').textContent = busy ? 'Checking and saving' : gone ? 'Your changes are only on this screen' : n(mine.length, 'unsaved change'); by('no').textContent = 'Discard'; by('save').hidden = by('no').hidden = gone;
+    const alert = (kind, icon, title, text, buttons = '') => `<div class="ui-alert ui-alert--${kind}"><i data-ui-icon="${icon}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${buttons}</div>`;
+    const html = gone ? alert('bad', 'alert', `${HER} deleted this product at ${herTime}`, `Your ${n(mine.length, 'change')} cannot be saved to it. What you see here is still yours.`, '<button class="ui-btn ui-btn--sm" type="button" data-do="copy">Copy my changes</button><button class="ui-btn ui-btn--sm" type="button" data-do="again">Save as a new product</button>')
+      : done ? alert('good', 'check-circle', `Saved ${done.at}, ${her}'s changes are in too`, done.text, '<button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button>')
+        : news && s.clash.length ? alert('warn', 'users', `${HER} saved this page at ${herTime}`, `You both changed ${list(s.clash)}.${s.hers.length ? ` ${list(s.hers).replace(/^./, (c) => c.toUpperCase())} ${s.hers.length === 1 ? 'was' : 'were'} only hers and ${s.hers.length === 1 ? 'is' : 'are'} in already.` : ''}`, '<button class="ui-btn ui-btn--sm" type="button" data-do="settle">Compare</button>') : '';
+    if (by('news').dataset.html !== html) { by('news').dataset.html = html; by('news').innerHTML = html; }
+  }
+
+  /* ---- settling ---- */
+  /* Words that are not in the other version are marked. */
+  const marked = (f, a, b) => (f.kind !== 'text' ? esc(show(f, a)) : words(b, a).filter(([k]) => k !== '-').map(([k, t]) => (k ? `<mark>${esc(t.trimEnd())}</mark>${t.slice(t.trimEnd().length)}` : esc(t))).join(''));
+  function settle() {
+    pick = {}; both = ''; asked = false; const { m, clash, same, mine, hers } = split();
+    by('settle-h').textContent = `${n(clash.length, 'difference')} to settle`; by('her-time').textContent = herTime;
+    by('cmp').innerHTML = `<div class="row row--head"><span></span><div class="side"><span class="ui-avatar ui-avatar--sm ui-avatar--5" aria-hidden="true">ST</span><span class="ui-two"><span class="ui-strong">Yours</span><small>Not saved yet</small></span><button class="ui-btn ui-btn--sm" type="button" data-all="mine">Keep all of mine</button></div><div class="side"><span class="ui-avatar ui-avatar--sm ui-avatar--2" aria-hidden="true">EC</span><span class="ui-two"><span class="ui-strong">${her}'s</span><small>Saved ${herTime}</small></span><button class="ui-btn ui-btn--sm" type="button" data-all="hers">Keep all of hers</button></div></div>`
+      + clash.map((f) => `<div class="row" role="radiogroup" aria-labelledby="q-${f.id}" data-q="${f.id}"><div class="what" id="q-${f.id}"><b>${f.name}</b><small>${f.kind === 'text' ? 'Marked: what differs' : `Was ${show(f, base[f.id])}`}</small></div>${[['mine', 'Yours', m, saved], ['hers', `${her}'s`, saved, m]].map(([v, who, a, b]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p-${f.id}" value="${v}" aria-describedby="x-${f.id}"><span class="ui-choice__text"><span class="who">${who}</span><span><span class="ui-sr">${who}: </span>${marked(f, a[f.id], b[f.id])}</span></span></label>`).join('')}${f.kind === 'text' ? `<div class="both"><button class="ui-btn ui-btn--sm" type="button" data-both>Write it from both</button><div class="ui-field" hidden><label class="ui-label" for="both">Your wording, starting from both</label><textarea class="ui-textarea" id="both" rows="6"></textarea></div></div>` : ''}<p class="ui-error" id="x-${f.id}" hidden>${ui.icon('alert', 'sm')}<span>Choose one</span></p></div>`).join('');
+    const line = (f, who, v) => `<li><span>${f.name}</span><span>${beforeAfter(f, took[f.id] ?? base[f.id], v)}</span><span>${who}</span></li>`, rest = FIELDS.flatMap((f) => (hers.includes(f) ? line(f, her, saved[f.id]) : mine.includes(f) ? line(f, 'You', m[f.id]) : same.includes(f) ? line(f, 'You both', m[f.id]) : []));
+    by('joined').hidden = !rest.length; by('joined').innerHTML = `<h2 id="joined-h">${n(rest.length, 'other change')} ${rest.length === 1 ? 'fits' : 'fit'} together</h2><p class="ui-muted" style="margin:0">Nobody else touched these, or you agreed. They are kept.</p><ul>${rest.join('')}</ul>`;
+    by('edit').hidden = true; by('settle').hidden = false; by('bar').hidden = false; by('top-title').textContent = 'Settle differences'; scrollTo(0, 0); by('settle-h').focus({ focusVisible: false, preventScroll: true }); paint();
+  }
+  const ids = () => $$('[data-q]').map((q) => q.dataset.q);
+  function paintSettle() {
+    const all = ids(), left = all.filter((id) => !pick[id]); if (!busy) by('say').textContent = left.length ? `${all.length - left.length} of ${all.length} settled` : 'All settled, not saved yet'; by('no').textContent = 'Back to editing'; by('no').hidden = by('save').hidden = false;
+    for (const id of all) { const bad = asked && !pick[id], q = $(`[data-q="${id}"]`); q.classList.toggle('is-asked', bad); by('x-' + id).hidden = !bad; $$('input[type="radio"]', q).forEach((r) => { r.checked = pick[id] === r.value; }); const w = $('.both', q); if (w) { const on = pick[id] === 'both'; $('[data-both]', w).hidden = on; $('.ui-field', w).hidden = !on; } }
+  }
+  function leaveSettle() { by('settle').hidden = true; by('edit').hidden = false; by('top-title').textContent = 'Edit product'; scrollTo(0, 0); }
+  by('cmp').addEventListener('change', (e) => { const q = e.target.closest('[data-q]')?.dataset.q; if (q && e.target.type === 'radio') { pick[q] = e.target.value; paint(); } });
+  by('cmp').addEventListener('input', (e) => { if (e.target.id === 'both') both = e.target.value; });
+  by('cmp').addEventListener('click', (e) => {
+    const all = e.target.closest('[data-all]')?.dataset.all; if (all) { for (const id of ids()) pick[id] = all; paint(); ui.say(`All ${ids().length} set to ${all === 'mine' ? 'yours' : her + "'s"}`); }
+    if (e.target.closest('[data-both]')) { both ||= `${read(field('about'))}\n\n${saved.about}`; pick.about = 'both'; paint(); by('both').value = both; by('both').focus(); }
+  });
+
+  /* ---- save: always checked against what is saved now, never simply on top of it ---- */
+  async function save() {
+    if (busy) return; const settling = !by('settle').hidden;
+    if (settling) { const first = ids().find((id) => !pick[id]); if (first) { asked = true; paint(); const r = $(`[data-q="${first}"] input`); $(`[data-q="${first}"]`).scrollIntoView({ block: 'center' }); r.focus({ preventScroll: true }); return ui.say(`Choose one for ${field(first).name.toLowerCase()}`); } }
+    if (!settling) { const e = faults(readAll()); for (const f of FIELDS) fault(f.id, e[f.id]); const bad = Object.keys(e); if (bad.length) { ui.say(e[bad[0]]); return by(bad[0]).focus(); } }
+    busy = true; done = null; const b = by('save'); b.setAttribute('aria-busy', 'true'); by('say').textContent = 'Checking and saving'; await wait(700); busy = false; b.removeAttribute('aria-busy');
+    if (!settling) arrive(); const s = split(); if (!settling && s.clash.length) return settle();
+    const next = { ...saved }; for (const f of s.mine) next[f.id] = s.m[f.id]; for (const f of s.clash) next[f.id] = pick[f.id] === 'mine' ? s.m[f.id] : pick[f.id] === 'both' ? both.trim() : saved[f.id];
+    const hers = [...s.hers, ...s.clash.filter((f) => pick[f.id] === 'hers')], mine = [...s.mine, ...s.clash.filter((f) => pick[f.id] === 'mine')], inOrder = (a) => FIELDS.filter((f) => a.includes(f));
+    before = { base, saved, m: s.m, last, took }; took = {}; base = next; saved = { ...next }; put(next); last = `Saved today, ${clock()}, by you`; news = false;
+    done = { at: clock(), hers: hers.map((f) => f.id), text: [hers.length && `From ${her}: ${list(inOrder(hers))}.`, mine.length && `From you: ${list(inOrder(mine))}.`, s.same.length && `The same from both: ${list(s.same)}.`, pick.about === 'both' && 'The description is written from both.'].filter(Boolean).join(' ') };
+    pick = {}; if (settling) leaveSettle(); paint(); ui.say(`Saved ${done.at}`); scrollTo({ top: 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  }
+  by('save').onclick = save; by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+  const backToEdit = () => { leaveSettle(); paint(); ($('[data-do="settle"]') ?? by('save')).focus({ focusVisible: false, preventScroll: true }); };
+  by('no').onclick = () => { if (!by('settle').hidden) return backToEdit(); const kept = readAll(), was = { base, news, took }; base = { ...saved }; took = {}; news = false; put(saved); last = `Saved today, ${herTime}, by ${HER}`; paint(); toast(`Your changes are dropped. This is what ${her} saved`, { kind: 'info', action: 'Undo', onAction() { ({ base, news, took } = was); put(kept); paint(); } }); };
+  by('news').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-do]')?.dataset.do;
+    if (b === 'settle') settle();
+    if (b === 'undo') { ({ base, saved, last, took } = before); put(before.m); done = null; news = true; paint(); toast(`Taken back. ${her}'s version is the saved one, and your changes are in the form`, { kind: 'info' }); }
+    if (b === 'again') { gone = false; base = readAll(); saved = { ...base }; last = `Made today, ${clock()}, by you`; paint(); toast('Saved as a new product, with your changes. Past orders stay with the old one', { kind: 'warn', ms: 0 }); }
+    if (b === 'copy') { const m = readAll(), text = touched(m).map((f) => `${f.name}: ${show(f, m[f.id])}`).join('\n'); try { await navigator.clipboard.writeText(text); toast('Your changes are copied'); } catch { toast('This browser does not let the page copy', { kind: 'bad' }); } }
+  });
+  for (const k of ['input', 'ui:change']) by('form').addEventListener(k, (e) => { fault(e.target.id); if (done && touched(readAll()).length) done = null; paint(); });
+  by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); setTimeout(paint); });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); if (!by('bar').hidden && !gone) save(); } });
+  const away = (e) => { e.preventDefault(); if (!by('settle').hidden) return backToEdit(); const k = touched(readAll()).length; toast(k ? `Save or discard first: ${n(k, 'change')} would be lost` : 'You can leave: everything is saved', { kind: k ? 'warn' : 'info' }); };
+  $$('[data-go]').forEach((a) => a.addEventListener('click', away)); by('top-back').onclick = away;
+  if (self === top) addEventListener('beforeunload', (e) => { if (touched(readAll()).length) e.preventDefault(); });
+
+  /* ---- states ---- */
+  const setup = (mine, hers) => { put({ ...PRODUCT, ...mine }); saved = { ...PRODUCT, ...hers }; };
+  if (ui.state === 'no-clash') { setup({ price: '19.50', left: true }, { stock: '220', cost: '7.50' }); paint(); save(); }
+  else if (ui.state === 'found-on-save') { setup(MINE, HERS); paint(); }
+  else if (ui.state === 'deleted') { setup(MINE, {}); gone = true; paint(); }
+  else {
+    setup(MINE, HERS); arrive(); paint();
+    if (ui.state !== 'notice') settle();
+    if (ui.state === 'not-all-chosen') { pick = { cat: 'hers' }; save(); }
+    if (ui.state === 'saved') { pick = { cat: 'hers', price: 'mine', about: 'both' }; both = PRODUCT.about.replace('wide handle.', 'wide handle, now in four colours.').replace('so it is easy to clean.', 'and safe in the dishwasher and the microwave.'); save(); }
+  }
+});
+</script>
+</body>
+</html>

@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return d && gap(today, d) >= 0 ? d : null;
     };
     word.addEventListener('input', say1);
-    word.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); cal.focus(); } if (e.key === 'Enter') { e.preventDefault(); const d = say1(); if (d) pick(d); else if (word.value.trim() && !readDate(word.value).d) { heard.textContent = readDate(word.value).lost ? 'That does not read as a day. Try 3 june.' : readDate(word.value).bad; heard.classList.add('is-bad'); } } });
+    word.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); cal.focus(); } if (e.key === 'Enter') { e.preventDefault(); const d = say1(); if (d) pick(d); else if (word.value.trim() && readDate(word.value).d) { heard.classList.add('is-bad'); word.select(); } else if (word.value.trim()) { heard.textContent = readDate(word.value).lost ? 'That does not read as a day. Try 3 june.' : readDate(word.value).bad; heard.classList.add('is-bad'); } } });
     word.value = text; say1(); ui.place(pop, by(), { align: 'end' }); if (focus) word.focus();
   }
   const by = () => $(`[data-due="${at}"]`);
@@ -194,9 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
   list.addEventListener('click', (e) => { const b = e.target.closest('[data-due]'); if (b) { if (was === +b.dataset.due && e.detail) { was = null; return; } open(+b.dataset.due); } });
   list.addEventListener('change', (e) => { const i = e.target.dataset.done; tasks[i].done = e.target.checked; draw(); $(`[data-done="${i}"]`).focus(); });
   pop.addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('[data-due]').forEach((b) => b.setAttribute('aria-expanded', false)); });
+  /* The second press of a double press on Another day would land on a day of the month that has just opened: it is ignored. */
+  let opened = 0; for (const t of ['mousedown', 'click']) pop.addEventListener(t, (e) => { if (e.target.closest('#cal') && performance.now() - opened < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
   pop.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pick]');
-    if (p) pick(p.dataset.pick ? from(p.dataset.pick) : null); else if (e.target.closest('[data-other]')) other(); else if (e.target.closest('[data-back]')) { menu(); } else if (e.target.closest('[data-shut]')) { pop.hidePopover(); by().focus(); }
+    if (p) pick(p.dataset.pick ? from(p.dataset.pick) : null); else if (e.target.closest('[data-other]')) { opened = performance.now(); other(); } else if (e.target.closest('[data-back]')) { menu(); } else if (e.target.closest('[data-shut]')) { pop.hidePopover(); by().focus(); }
   });
   pop.addEventListener('keydown', (e) => {
     const all = $$('[role^="menuitem"]', pop), i = all.indexOf(document.activeElement); if (i < 0) return;

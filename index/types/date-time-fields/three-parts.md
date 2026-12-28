@@ -30,10 +30,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The cursor never jumps to the next box by itself.
+- The first press or Tab into a box selects what is in it, so typing replaces it.
+- The cursor does not jump to the next box while a part is typed.
 - The month takes 3, 03, mar or March. The example shows figures, because they are quicker.
 - A two-figure year becomes the latest one that is not in the future, and is written out in full on leaving: 88 becomes 1988.
-- A whole date pasted into any box is shared out over the three.
+- A whole date pasted into any box, or typed into the first one (5/11/1975 or 05111975), is shared out over the three.
 - When the month is over 12 and the day would fit as a month, a button offers the turned date: "Use 27 March 1988".
 - The age is shown, since a wrong year is easiest to spot as a wrong age.
 - An age limit is checked on the whole date: "9 August 2013 makes you 13. Members must be 16 or over."

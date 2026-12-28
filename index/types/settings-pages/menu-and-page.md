@@ -90,3 +90,5 @@ The menu becomes the first screen: 64 px rows with the topic, its sections as a 
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Settings dialog](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md): Settings open in a dialog, and the page behind shows each change at once.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md): Each store follows the shared settings, and every row says what was changed there.
+- [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.

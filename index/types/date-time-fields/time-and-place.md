@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Differences come from the zone rules for that date, never from a stored number of hours.
 - If the clocks change within seven days of a single call, one line says so and that the call is not affected.
 - For a weekly call the notice names the date of the change and the new time, and asks which clock the call keeps: yours or theirs. When the two places change on different dates, it names the calls in between: "On Thursday 4 November only".
+- While one time is written the other follows. Escape, or something that is not a time, puts both back to what they were.
 - A time the clocks jump over is moved forward, and that is said.
 - Invitations carry each person's own time.
 
@@ -54,6 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Up and Down in a time: 15 minutes, both rows move
 - Enter: take the time
+- Escape: both times go back
 - In the place search: arrows and Enter; Escape closes it
 
 ## On a phone

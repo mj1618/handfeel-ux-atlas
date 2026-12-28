@@ -4,7 +4,7 @@
 It is erased on a set date, and anyone can stop it until then.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accounts, workspaces and large archives that belong to several people.
 - Avoid when: People need it gone now, for privacy or cost, or the list would fill with things in waiting.
@@ -91,3 +91,12 @@ The window is a sheet from the bottom. The notice stands first on the page, its 
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
 - [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md): The delete button stays locked until you type the name.
 - [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+
+## Tested by agents, not by people
+
+- Feel: Relaxed. A date and one button make it easy to change your mind, or for a colleague to.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.7 of 7
+- Easy: The date is on the button, in the notice and in the row; Keep the project works from the notice and from the row; The plan says what happens today, on the reminder day and on the last day
+- Hard: Notices pile up when several wait at the same time; The project stays in the list until the date
+- Still open: From about three waiting projects on, one notice that lists them all would be better than one each
+- Verdict: ship-with-caveats

@@ -28,7 +28,7 @@
   .key { position: absolute; z-index: 4; left: 50%; bottom: -16px; translate: -50%; display: none; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font: 600 13px/1 var(--font-ui); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
   .show-keys .key { display: inline-flex; } .show-keys.in-menu .key { display: none; } .show-keys.in-menu .ui-menu .key { display: inline-flex; }
   .row .key { position: static; translate: none; box-shadow: none; } .row .slot { width: 22px; height: 22px; } .ui-tab .key { bottom: -13px; }
-  .ui-menu__item .key { position: static; translate: none; margin-left: auto; box-shadow: none; } .ui-menu__item > span { flex: 1; }
+  .ui-menu .ui-menu__item > .key { flex: none; position: static; translate: none; margin-left: auto; box-shadow: none; } .ui-menu__item > span:not(.key) { flex: 1; }
   .top .ui-tabs { overflow: visible; } .head { margin-bottom: 8px; }
   @media (max-width: 640px) { .top { flex-wrap: wrap; padding: 0 8px 12px; } .top .ui-tabs { flex: 1 0 100%; } .top .ui-control { width: auto; flex: 1; margin: 0 8px; } .head { row-gap: 12px; } .row { grid-template-columns: 24px minmax(0, 1fr) auto; } }
 </style>
@@ -70,17 +70,16 @@
   const sync = () => { root.classList.toggle('show-keys', on); root.classList.toggle('in-menu', menuOpen()); };
   const show = (v, keep = false) => { clearTimeout(timer); on = v; kept = v && keep; sync(); };
   function press(k) {
-    const within = $('#one').open ? null : menuOpen() ? $('#ways') : document, c = within && $$('[data-k]', within).find((x) => x.dataset.k === k && (within !== document || !x.closest('#ways'))); if (!c) return false;
+    const within = menuOpen() ? $('#ways') : document, c = within && $$('[data-k]', within).find((x) => x.dataset.k === k && (within !== document || !x.closest('#ways'))); if (!c) return false;
     if (c.matches('.ui-control')) { show(false); $('input', c).focus(); $('input', c).select(); return true; }
     const opens = c.id === 'filter'; if (!c.matches('.ui-menu__item')) c.focus({ focusVisible: false, preventScroll: true }); c.click(); if (opens) show(true, true); else show(false); return true;
   }
   /* The key is read from its place on the keyboard: on a Mac, Option and a letter types a special character. */
   const letter = (e) => /^(Key|Digit)(.)$/.exec(e.code)?.[2].toLowerCase() ?? e.key.toLowerCase();
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Alt') { e.preventDefault(); if (e.repeat) return; used = false; downAt = performance.now(); if (kept) { show(false); used = true; } else { clearTimeout(timer); timer = setTimeout(() => show(true), HOLD); } return; }
+    if (e.key === 'Alt') { e.preventDefault(); if (e.repeat || $('#one').open) return; used = false; downAt = performance.now(); if (kept) { show(false); used = true; } else { clearTimeout(timer); timer = setTimeout(() => show(true), HOLD); } return; }
     if (e.key === 'Escape' && on) { if (menuOpen()) { e.preventDefault(); e.stopPropagation(); ui.hide($('#ways')); $('#filter').focus({ focusVisible: false }); show(true, true); } else { e.preventDefault(); show(false); } used = true; return; }
-    if (e.ctrlKey || e.metaKey || !(e.altKey || kept)) return;
-    if (!e.altKey && e.target.matches('input')) { show(false); return; }
+    if (e.ctrlKey || e.metaKey || $('#one').open || !(e.altKey || kept)) return;
     const k = letter(e); if (!/^[a-z0-9]$/.test(k)) return; used = true; clearTimeout(timer);
     e.preventDefault(); e.stopPropagation(); if (!press(k)) { const t = `Nothing on ${ALT} ${k.toUpperCase()}`; ui.say(t); }
   }, true);

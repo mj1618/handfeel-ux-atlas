@@ -4,7 +4,7 @@
 It is deleted at once, and the row offers Undo.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things people remove often and that can be put back: rows, messages, drafts, files.
 - Avoid when: The act leaves the building and cannot be recalled: money paid, an email delivered, a record erased by law.
@@ -86,3 +86,12 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
+
+## Tested by agents, not by people
+
+- Feel: The fastest by far. Nothing moves, and Undo sits where you are already looking.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.7 of 7
+- Easy: One press to delete and one to take it back; The row keeps its height, so no other bin slides under the pointer; After the line has closed, the project is still in Deleted projects for 30 days
+- Hard: It never says who else is affected; On a phone a long name is cut off in the Undo line
+- Still open: The failed state is shown as it looks afterwards. The demo does not play the row going away and coming back.
+- Verdict: ship

@@ -21,7 +21,7 @@
   .list { min-width: 224px; }
   .list .ui-option { font-variant-numeric: tabular-nums; } .list .ui-option[aria-selected="true"] > b { color: var(--accent); }
   .list .ui-option > b { font-weight: var(--fw-regular); } .list .ui-option[aria-selected="true"] > b { font-weight: var(--fw-strong); }
-  .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: -6px 0 0; min-height: 20px; }
+  .sum { text-wrap: pretty; margin: -6px 0 0; min-height: 20px; }
   .sum b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum span { color: var(--text-muted); }
   .sum.is-bad, .sum.is-bad span { color: var(--bad); }
   @media (max-width: 640px) { .list .ui-option { min-height: 44px; } }
@@ -76,8 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const day = (m) => D.addDays(DAY, Math.floor(m / 1440));
   function result(note = '') {
     const bad = end - start > MOST; boxes.forEach((b) => b.input.removeAttribute('aria-invalid'));
-    if (bad) { boxes[1].input.setAttribute('aria-invalid', true); return tell(`<b>${length(end - start)}</b><span>is too long. The longest is ${length(MOST)}.</span>`, true); }
-    tell(`<b>${length(end - start)}</b><span>${[end >= 1440 && `ends ${long(day(end))}`, note].filter(Boolean).join(', ')}</span>`);
+    if (bad) { boxes[1].input.setAttribute('aria-invalid', true); return tell(end >= 1440 ? `<span>That is before the start, or ${length(end - start)} if it ends the next day. The longest is ${length(MOST)}.</span>` : `<b>${length(end - start)}</b> <span>is too long. The longest is ${length(MOST)}.</span>`, true); }
+    tell(`<b>${length(end - start)}</b> <span>${[end >= 1440 && `ends ${long(day(end))}`, note].filter(Boolean).join(', ')}</span>`);
   }
 
   /* One box with its list. Typing never filters: it moves to that time, and puts it in the list when it is not there. */
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function settle() {
       if (typed === null) return; const text = typed, m = read(text); typed = null;
       if (!text.trim()) { input.value = clock(value()); return; } // cleared: the time that was there comes back
-      if (m === null) { typed = text; input.setAttribute('aria-invalid', true); tell(`<b>${ui.escape(text)}</b><span>does not read as a time. ${bad}</span>`, true); return; }
+      if (m === null) { typed = text; input.setAttribute('aria-invalid', true); tell(`<b>${ui.escape(text.length > 20 ? `${text.slice(0, 20)}…` : text)}</b> <span>does not read as a time. ${bad}</span>`, true); return; }
       set(m);
     }
     input.addEventListener('input', () => { typed = input.value; input.removeAttribute('aria-invalid'); const m = read(typed); if (m === null) { if (isOpen()) nav.set(null); } else show(m); });

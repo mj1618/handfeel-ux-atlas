@@ -4,12 +4,12 @@
 The result appears next to the button you pressed, with Undo or a fix.
 
 One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Results of one small action: save, send, book, refund, mark as done.
 - Avoid when: The result concerns the whole page, or the button goes away with the thing it acted on (then use a toast).
 - Gains: Seen without searching, because the eye is already there; Several results can stand at once without a mix-up; Reason and fix on one line, so a failure costs one more press
-- Costs: Needs free room beside or below every button; Missed when the person has already scrolled on; Gone after the page is left, so big results also need a record
+- Costs: Needs free room beside or below every button; No total: with several failures, people count the messages themselves; Missed when the person has already scrolled on; Gone after the page is left, so big results also need a record
 - Seen in: GitHub Primer (InlineMessage next to a button, below a field or in a table)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html (add `?state=before`, `?state=failed`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control-phone.jpg)
@@ -33,11 +33,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - One message per button. A new one replaces the old one in the same place.
-- No timer. A message stays until that button is used again or the page is left.
+- No timer. A message stays until that button is used again, its reason is solved elsewhere, or the page is left.
 - Room for the message is kept free from the start, so nothing on the page moves on a wide screen.
 - An action that has just appeared ignores presses for 500 ms, so a double-click cannot undo or repeat anything.
 - Undo is offered only when it really takes everything back. A sent email has no Undo.
-- A button that depends on another one can still be pressed, and answers why: 'Not printed. Book the courier first.'
+- A button that depends on another one can still be pressed, and answers why: 'Not printed. Book the courier first.' As soon as the courier is booked, that line changes to 'The courier is booked. You can print now.'
 - When several things are wrong, show only the first one that has to be solved.
 
 ## States
@@ -86,3 +86,11 @@ The message moves below its button, 8 px under it, and what is below moves down.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
+
+## Tested by agents, not by people
+
+- Feel: The quickest to repair: the reason and the fix are on the same line as the button you just pressed.
+- Reached 8 of 10 goals, 0.5 presses on average, ease 5.6 of 7
+- Easy: One press on Use postcode 2010 corrects the address and books the courier; Undo sits right after the result
+- Hard: There is no total when several buttons failed; A message cannot be closed
+- Verdict: ship

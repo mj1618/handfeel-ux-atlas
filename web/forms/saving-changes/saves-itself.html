@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Product description: autosave with a status line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-2); height: 56px; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top__name { flex: none; max-width: 40%; font-weight: var(--fw-strong); }
+  /* The status line never changes height, so nothing below it moves while somebody types. */
+  .stat { min-width: 0; font-weight: var(--fw-regular); color: var(--text-muted); padding-inline: 8px; } .stat > span { overflow: hidden; text-overflow: ellipsis; } .stat .ui-icon { flex: none; } .stat .ui-spinner { width: 14px; height: 14px; margin: 1px; }
+  .stat.is-warn { color: var(--warn); font-weight: var(--fw-medium); } .stat.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  #desk { max-width: 800px; margin: 32px auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .sheet { min-height: 420px; padding: 36px 56px 96px; display: grid; align-content: start; gap: var(--sp-4); }
+  .sheet :is(input, textarea) { width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; outline: 0; resize: none; overflow: hidden; caret-color: var(--accent); }
+  .sheet :is(input, textarea):focus-visible { box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--line-press); }
+  .sheet .big { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .sheet .words { font-size: var(--fs-16); line-height: 27px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; } .sheet textarea.words { white-space: pre-wrap; }
+  .sheet .words mark { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: inherit; border-radius: 2px; }
+  html { scroll-padding: 80px 0 120px; }
+  /* What needs an answer waits at the bottom, over room that is kept free: it must not push the text. */
+  .tell { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); animation: up var(--dur-2) var(--ease-out); }
+  .tell p { margin: 0; text-wrap: pretty; max-width: 62ch; } .tell p span { color: var(--text-muted); } .tell > .ui-icon { flex: none; color: var(--text-muted); } .tell.is-bad > .ui-icon { color: var(--bad); } .tell.is-warn > .ui-icon { color: var(--warn); } .tell__do { display: flex; gap: var(--sp-2); flex: none; }
+  @keyframes up { from { transform: translateY(100%); } }
+  .files { max-width: 720px; margin: 32px auto; padding: 0 var(--sp-4); } .files h1 { margin: 0 0 var(--sp-1); font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .files ul { margin-top: var(--sp-5); }
+  .files .is-warn { color: var(--warn); } .files .is-bad { color: var(--bad); }
+  .vers { width: 340px; }
+  @media (max-width: 720px) {
+    body { background: var(--surface); } #desk { margin: 0; border: 0; border-radius: 0; } .top { border-radius: 0; } .sheet { padding: 24px 20px 160px; min-height: calc(100dvh - 56px); }
+    .top { padding: 0 var(--sp-1); } .top__name { display: none; } .stat { flex: 0 1 auto; padding-inline: 4px; font-size: var(--fs-14); } .vers { width: auto; }
+    .tell { flex-wrap: wrap; justify-content: flex-start; gap: var(--sp-2) var(--sp-3); padding-block: 12px calc(12px + env(safe-area-inset-bottom)); } .tell p { flex: 1; } .tell__do { flex-basis: 100%; } .tell__do .ui-btn { flex: 1; }
+  }
+  .ui-toasts { bottom: 84px; }
+</style>
+</head>
+<body>
+<div id="desk">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to all texts"><i data-ui-icon="arrow-left"></i></button><span class="top__name ui-truncate" id="name"></span><button class="ui-btn ui-btn--ghost stat" type="button" id="stat" data-ui-menu="vers"></button></header>
+  <main class="sheet"><div id="write" class="ui-stack"><input class="big" id="t" aria-label="Title" autocomplete="off"><textarea class="words" id="b" aria-label="Text" rows="4" placeholder="Describe the product"></textarea></div>
+    <article id="old" hidden tabindex="-1"><h1 class="big" id="old-t" style="margin:0 0 16px"></h1><p class="words" id="old-b"></p></article></main>
+  <div class="tell" id="tell" role="region" aria-label="About saving" hidden></div>
+  <div class="ui-menu ui-menu--sheet vers" id="vers" popover aria-label="Earlier versions"></div>
+</div>
+<main class="files" id="files" hidden><h1 tabindex="-1" id="files-h">Texts</h1><p class="ui-muted" style="margin:0">Ceramic mug 350 ml</p><ul class="ui-list ui-list--flush" id="rows"></ul></main>
+<dialog class="ui-dialog ui-dialog--sm" id="sign" aria-labelledby="sign-h"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sign-h">Sign in to save</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0">You were signed out after two hours. Your words are still here.</p><input type="text" autocomplete="username" value="sam@northfield.example" hidden aria-label="Email"><div class="ui-field"><label class="ui-label" for="pw">Password for sam@northfield.example</label><input class="ui-input" id="pw" type="password" autocomplete="current-password" autofocus required></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="submit" value="in">Sign in and save</button></div></form></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+/* The clock starts at 10:42 am and runs on. */
+const born = performance.now();
+const clock = (ago = 0) => { const m = 642 + Math.floor((performance.now() - born) / 60000) - ago, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const n = (count, one, many = one + 's') => `${count} ${count === 1 ? one : many}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/* What a product is made of: how to read, fill, compare and show each part. */
+const FIELDS = [['title', 'Name', 'line'], ['sku', 'SKU', 'line'], ['cat', 'Category', 'line'], ['price', 'Price', 'money'], ['compare', 'List price', 'money'], ['cost', 'Cost per item', 'money'], ['stock', 'In stock', 'count'], ['about', 'Description', 'text'], ['online', 'Sell in the online store', 'flag'], ['left', 'Show how many are left', 'flag']].map(([id, name, kind]) => ({ id, name, kind }));
+const lowName = (f) => (f.id === 'sku' ? 'SKU' : f.name.toLowerCase());
+const field = (id) => FIELDS.find((f) => f.id === id);
+const PRODUCT = { title: 'Ceramic mug 350 ml', sku: 'MUG-350', cat: 'Drinkware', price: '18.00', compare: '24.00', cost: '7.20', stock: '240', about: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range. Made from stoneware, glazed inside and out, so it is easy to clean.', online: true, left: false };
+const tidy = (f, v) => { if (f.kind === 'flag') return !!v; v = String(v ?? '').trim(); if (f.kind === 'money' && /^\$?[\d,]*\.?\d+$/.test(v)) return (+v.replace(/[$,]/g, '')).toFixed(2); if (f.kind === 'count' && /^[\d,]+$/.test(v)) return String(+v.replace(/,/g, '')); return v; };
+const read = (f) => tidy(f, f.kind === 'flag' ? by(f.id).checked : by(f.id).value);
+const fill = (f, v) => { if (f.kind === 'flag') by(f.id).checked = v; else by(f.id).value = v; };
+const readAll = () => Object.fromEntries(FIELDS.filter((f) => by(f.id)).map((f) => [f.id, read(f)]));
+const show = (f, v) => (f.kind === 'flag' ? (v ? 'On' : 'Off') : v === '' ? 'Empty' : f.kind === 'money' && !isNaN(v) ? '$' + v : v);
+/* What the page can check by itself, and what only the server knows. */
+function faults(v) {
+  const e = {};
+  if (v.title === '') e.title = 'Give the product a name';
+  if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
+  for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
+  if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  return e;
+}
+const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
+const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
+
+/* Which words differ: [kind, text] with kind '' same, '-' only in a, '+' only in b. */
+function words(a, b) {
+  const x = a.split(/(?<=\s)/), y = b.split(/(?<=\s)/), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)), out = [];
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i].trim() === y[j].trim() ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const add = (k, s) => { if (out.at(-1)?.[0] === k) out.at(-1)[1] += s; else out.push([k, s]); };
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i].trim() === y[j].trim()) { add('', y[j]); i++; j++; } else if (j >= y.length || (i < x.length && t[i + 1][j] >= t[i][j + 1])) add('-', x[i++]); else add('+', y[j++]); }
+  /* One or two equal words between two changes read better as part of the change. */
+  const runs = []; let gone = '', come = ''; const flush = () => { if (gone) runs.push(['-', gone]); if (come) runs.push(['+', come]); gone = come = ''; };
+  out.forEach(([k, s], at) => { if (k === '-') gone += s; else if (k === '+') come += s; else if ((gone || come) && at < out.length - 1 && s.trim().split(/\s+/).length < 3) { gone += s; come += s; } else { flush(); runs.push([k, s]); } }); flush();
+  return runs;
+}
+/* A long text as its changed words with a few around them; anything else as before and after. */
+function beforeAfter(f, a, b) {
+  if (f.kind !== 'text' || !a || !b) return `<s><span class="ui-sr">was </span>${esc(show(f, a))}</s> ${ui.icon('arrow-right', 'sm')} <b><span class="ui-sr">now </span>${esc(show(f, b))}</b>`;
+  const w = words(a, b);
+  return w.map(([k, s], i) => { if (k) return k === '-' ? `<s>${esc(s.trim())}</s> ` : `<b>${esc(s.trim())}</b> `; const p = s.trim().split(/\s+/); if (p.length <= 8) return esc(s); return (i ? esc(p.slice(0, 4).join(' ')) + ' ' : '') + '… ' + (i < w.length - 1 ? esc(p.slice(-4).join(' ')) + ' ' : ''); }).join('');
+}
+
+/* One message at a time: the Undo of an older one would undo the wrong thing. */
+let lastToast;
+const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', lastToast)?.click(); lastToast = ui.toast(...a); return lastToast; };
+
+  const P1 = 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly with the rest of the range.', P2 = 'The stoneware is fired twice, so it keeps a drink warm and does not chip easily. Every mug is glazed by hand, and no two are exactly the same.', P3 = 'Safe in the dishwasher and the microwave. Delivered in a recycled box that is strong enough to send on as a present.';
+  const DOCS = [
+    { title: 'Ceramic mug 350 ml', name: 'Product description', body: [P1, P2, P3].join('\n\n'), saved: '10:42 am', vers: [
+      { day: 'Today', at: '9:15 am', who: 'You', what: 'Dishwasher and delivery added', body: [P1, P3].join('\n\n') },
+      { day: 'Thursday 24 December', at: '4:10 pm', who: 'Emma Clarke', what: 'Opening rewritten', body: [P1, 'Safe in the dishwasher. Delivered in a strong box.'].join('\n\n') },
+      { day: 'Thursday 24 December', at: '9:40 am', who: 'You', what: 'First version', body: 'A mug for every day.\n\nSafe in the dishwasher.' }] },
+    { title: 'Care instructions', name: 'Care instructions', body: 'Wash before first use. Do not put a hot mug in cold water.', saved: 'Thu 24 Dec', vers: [] },
+    { title: 'Shipping and returns', name: 'Shipping and returns', body: 'Sent within two working days. Send it back within 30 days if it is not right.', saved: 'Mon 21 Dec', vers: [] },
+  ];
+  /* net: ok, offline, failing, out (signed out). The three texts: what you see, what is kept on this device, what the server has. */
+  let doc = DOCS[0], net = 'ok', phase = 'saved', pause, longest, sending = false, look = null, since = '', count = 0, tick, lost = null, slow;
+  for (const d of DOCS) d.server = { title: d.title, body: d.body };
+  const same = (d) => d.server.title === d.title && d.server.body === d.body;
+  const grow = () => { by('b').style.height = 'auto'; by('b').style.height = by('b').scrollHeight + 'px'; };
+  const load = () => { by('t').value = doc.title; by('b').value = doc.body; by('name').textContent = doc.name; grow(); };
+
+  function status() {
+    const [icon, text, kind] = look ? ['history', 'An earlier version', ''] : { saved: ['check', `Saved ${doc.saved}`, ''], saving: ['', 'Saving', ''], slow: ['', 'Still saving, keep this page open', ''], offline: ['offline', 'Not saved yet: no connection', 'is-warn'], failing: ['alert', `Not saved since ${since}`, 'is-bad'], out: ['alert', `Not saved since ${since}`, 'is-bad'] }[phase];
+    const s = by('stat'), html = `${icon ? ui.icon(icon, 'sm') : '<span class="ui-spinner" aria-hidden="true"></span>'}<span>${text}</span>`;
+    if (s.dataset.text !== text) { s.dataset.text = text; s.innerHTML = html; s.classList.remove('is-warn', 'is-bad'); if (kind) s.classList.add(kind); s.setAttribute('aria-label', `${text}. Earlier versions`); if (phase !== 'saving') ui.say(text); }
+    tell();
+  }
+  const say = (kind, icon, html, buttons) => { const t = by('tell'); t.className = 'tell ' + kind; const next = `${ui.icon(icon)}<p>${html}</p><div class="tell__do">${buttons.map(([id, text, main]) => `<button class="ui-btn${main ? ' ui-btn--primary' : ''}" type="button" data-do="${id}">${text}</button>`).join('')}</div>`; if (t.dataset.key !== next) { const had = t.contains(document.activeElement) && document.activeElement.dataset.do; t.dataset.key = next; t.innerHTML = next; if (had) $(`[data-do="${had}"]`, t)?.focus(); } t.hidden = false; };
+  function tell() {
+    if (look) return say('', 'history', `You are reading ${look.day === 'Today' ? 'today' : look.day}, ${look.at}, by ${look.who === 'You' ? 'you' : look.who}. <span>What is marked is not in the text now.</span>`, [['now', 'Back to now'], ['restore', 'Bring this one back', 1]]);
+    if (lost) return say('is-warn', 'mobile', `This device has newer words than the saved text. <span>${n(lost.more, 'word')} more, typed today at 9:58 am before the connection was lost.</span>`, [['drop', 'Leave them out'], ['take', 'Put them in', 1]]);
+    if (phase === 'offline') return say('is-warn', 'offline', `Everything you type is kept on this device. <span>It saves by itself when you are connected again.</span>`, [['try', 'Try now']]);
+    if (phase === 'failing') return say('is-bad', 'alert', `The server is not answering. <span>Your words are kept on this device. Next try in <span class="ui-num">${count} s</span>.</span>`, [['copy', 'Copy the text'], ['try', 'Try now', 1]]);
+    if (phase === 'out') return say('is-bad', 'lock', 'You were signed out. <span>Your words are kept on this device until you are back in.</span>', [['copy', 'Copy the text'], ['sign', 'Sign in to save', 1]]);
+    by('tell').hidden = true; by('tell').dataset.key = '';
+  }
+
+  /* ---- saving: a second after the last key, or every 10 seconds while somebody types on ---- */
+  function typed() {
+    doc.title = by('t').value; doc.body = by('b').value; grow();
+    if (net === 'ok') { if (same(doc) && !sending) { clearTimeout(pause); phase = 'saved'; return status(); } phase = 'saving'; status(); clearTimeout(pause); pause = setTimeout(send, 1000); longest ??= setTimeout(send, 10000); }
+    else { since ||= doc.saved; phase = net === 'failing' ? 'failing' : net; if (net === 'failing' && !tick) again(20); status(); }
+  }
+  async function send() {
+    clearTimeout(pause); clearTimeout(longest); longest = null; if (sending) return; const d = doc, sent = { title: d.title, body: d.body };
+    if (same(d) && net === 'ok') { phase = 'saved'; return status(); }
+    sending = true; phase = 'saving'; status(); slow = setTimeout(() => { phase = 'slow'; status(); }, 5000); await wait(ui.state === 'saving' ? 9e6 : 600); clearTimeout(slow); sending = false;
+    /* "Saved" is written only after the server has answered, and only if nothing was typed meanwhile. */
+    d.server = sent; d.saved = clock(); since = ''; if (same(d)) { phase = 'saved'; status(); } else typed();
+  }
+  function again(s) { count = s; clearInterval(tick); tick = setInterval(() => { count--; if (count <= 0) { clearInterval(tick); tick = null; net = 'ok'; send(); } else tell(); }, 1000); }
+  const cut = (how) => { clearTimeout(pause); clearTimeout(longest); longest = null; net = how; since = doc.saved; phase = how; if (how === 'failing') again(20); status(); };
+  addEventListener('offline', () => { net = 'offline'; if (!same(doc)) cut('offline'); }); addEventListener('online', () => { if (net === 'offline') { net = 'ok'; if (!same(doc)) send(); } });
+  for (const id of ['t', 'b']) by(id).addEventListener('input', typed);
+  by('t').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); by('b').focus(); by('b').setSelectionRange(0, 0); } });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); if (look) return; if (net === 'ok' && !same(doc)) send(); else ui.say(by('stat').dataset.text); } if (e.key === 'Escape' && look && !by('vers').matches(':popover-open')) back(); });
+
+  by('tell').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-do]')?.dataset.do;
+    if (b === 'try') { clearInterval(tick); tick = null; net = 'ok'; await send(); by('b').focus({ preventScroll: true }); }
+    if (b === 'copy') { try { await navigator.clipboard.writeText(`${doc.title}\n\n${doc.body}`); toast('The text is copied'); } catch { by('b').select(); toast('Press ' + ui.keyText('mod+c') + ' to copy', { kind: 'info' }); } }
+    if (b === 'sign') ui.open('sign', e.target);
+    if (b === 'now') back();
+    if (b === 'restore') restore(look);
+    if (b === 'take') { doc.body = lost.body; lost = null; load(); by('b').focus({ preventScroll: true }); typed(); }
+    if (b === 'drop') { const l = lost; lost = null; tell(); toast('Left out', { action: 'Undo', onAction() { lost = l; tell(); } }); by('b').focus({ preventScroll: true }); }
+  });
+  by('sign').addEventListener('close', () => { if (by('sign').returnValue !== 'in') return; by('pw').value = ''; net = 'ok'; send(); by('b').focus({ preventScroll: true }); });
+
+  /* ---- earlier versions, behind the status line ---- */
+  by('vers').addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return; let day = '';
+    const now = `<div class="ui-menu__label">Today</div><button class="ui-menu__item" role="menuitemradio" aria-checked="${!look}" data-v="-1"><i data-ui-icon="check"></i><span class="ui-two"><span>Now</span><small>${phase === 'saved' ? 'Saved ' + doc.saved : 'Not all saved yet'}</small></span></button>`; day = 'Today';
+    by('vers').innerHTML = now + (doc.vers.length ? doc.vers.map((v, i) => { const h = v.day !== day ? `<div class="ui-menu__label">${v.day}</div>` : ''; day = v.day; return `${h}<button class="ui-menu__item" role="menuitemradio" aria-checked="${look === v}" data-v="${i}"><i data-ui-icon="check"></i><span class="ui-two"><span>${v.at}, ${v.who}</span><small>${esc(v.what)}</small></span></button>`; }).join('') : '<p class="ui-menu__none">Nothing older yet. A version is kept each time you stop for 10 minutes.</p>');
+  });
+  by('vers').addEventListener('click', (e) => { const i = e.target.closest('[data-v]')?.dataset.v; if (i === undefined) return; if (i === '-1') return back(); view(doc.vers[i]); });
+  function view(v) {
+    if (net === 'ok' && !same(doc)) send(); look = v; by('write').hidden = true; by('old').hidden = false; by('old-t').textContent = v.title ?? doc.title;
+    by('old-b').innerHTML = words(v.body, doc.body).filter(([k]) => k !== '+').map(([k, s]) => (k ? `<mark>${esc(s.trimEnd())}</mark>${s.slice(s.trimEnd().length)}` : esc(s))).join('');
+    status(); scrollTo(0, 0); requestAnimationFrame(() => by('old').focus({ focusVisible: false, preventScroll: true }));
+  }
+  function back() { if (!look) return; look = null; by('write').hidden = false; by('old').hidden = true; grow(); status(); by('b').focus({ preventScroll: true }); }
+  /* Bringing an old one back never throws the newest away: it becomes a version itself. */
+  function restore(v) {
+    const kept = { day: 'Today', at: clock(), who: 'You', what: `Before ${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} came back`, body: doc.body }; doc.vers.unshift(kept); look = null; doc.body = v.body; by('write').hidden = false; by('old').hidden = true; load(); typed(); send(); scrollTo(0, 0);
+    toast(`${v.day === 'Today' ? '' : v.day.split(' ')[0] + ', '}${v.at} is back`, { action: 'Undo', onAction() { doc.vers.shift(); doc.body = kept.body; load(); typed(); send(); } }); by('b').focus({ preventScroll: true });
+  }
+
+  /* ---- leaving never asks: what is not on the server is on this device ---- */
+  function files() {
+    by('desk').hidden = true; by('files').hidden = false; scrollTo(0, 0); by('files-h').focus({ focusVisible: false });
+    const draw = () => { by('rows').innerHTML = DOCS.map((d, i) => { const s = same(d) ? [`Saved ${d.saved}`, ''] : net === 'ok' ? ['Saving', ''] : ['Not saved yet, kept on this device', net === 'offline' ? 'is-warn' : 'is-bad']; return `<li><button class="ui-list__row" type="button" data-doc="${i}" style="width:100%;text-align:left"><span class="ui-two"><span>${esc(d.name)}</span><small class="${s[1]}">${s[0]}</small></span><span class="ui-list__end">${ui.icon('chevron-right', 'sm')}</span></button></li>`; }).join(''); };
+    draw(); if (net === 'ok' && !same(doc)) send().then(() => { if (!by('files').hidden) draw(); });
+  }
+  by('back').onclick = () => { if (look) back(); files(); };
+  by('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-doc]'); if (!b) return; doc = DOCS[b.dataset.doc]; lost = null; phase = same(doc) ? 'saved' : net === 'ok' ? 'saving' : net; by('files').hidden = true; by('desk').hidden = false; load(); by('stat').dataset.text = ''; status(); by('b').focus({ preventScroll: true }); });
+  addEventListener('resize', grow);
+
+  /* ---- states ---- */
+  load(); const extra = ' Comes in four colours.';
+  const add = () => { by('b').value = doc.body.replace('of the range.', 'of the range.' + extra); };
+  if (['offline', 'failing', 'signed-out'].includes(ui.state)) { doc.saved = '10:38 am'; doc.server = { title: doc.title, body: doc.body }; add(); doc.body = by('b').value; cut({ offline: 'offline', failing: 'failing', 'signed-out': 'out' }[ui.state]); }
+  else if (ui.state === 'saving') { add(); typed(); }
+  else if (ui.state === 'recovered') { doc.body = doc.server.body = [P1, P3].join('\n\n'); doc.vers.shift(); doc.saved = '9:51 am'; lost = { body: [P1, P2, P3].join('\n\n'), more: P2.split(' ').length }; load(); status(); }
+  else status();
+  if (ui.state === 'earlier-version') view(doc.vers[1]);
+  if (ui.state === 'versions') setTimeout(() => by('stat').click(), 60);
+  grow();
+});
+</script>
+</body>
+</html>

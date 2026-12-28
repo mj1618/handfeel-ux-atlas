@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: "Skip to the page" first, then header, first button, link, parts in order
+- Tab: "Skip to content" first, then header, first button, link, parts in order
 - Enter: follow a link, press a button
 - Enter or Space on a question: open or close
 - After following a header link, Tab goes on from that part

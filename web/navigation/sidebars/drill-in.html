@@ -24,6 +24,9 @@
   .side .ui-nav__item:focus-visible { outline-offset: -2px; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; font-weight: var(--fw-strong); }
   .brand > span:last-child { flex: 1; min-width: 0; }
+  a.brand { color: inherit; text-decoration: none; border-radius: var(--r-md); }
+  a.brand:hover { background: var(--wash-1); }
+  a.brand:focus-visible { outline-offset: -2px; }
   .drawer { background: var(--bg); }
   .drawer .side { position: static; width: 100%; height: 100%; border: 0; }
   .side__x { display: none; }
@@ -88,7 +91,7 @@
 <a class="ui-btn skip" href="#" data-skip>Skip to the page</a>
 <div class="app">
   <nav class="side" id="side" aria-label="Main">
-    <div class="side__top"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fernhill Home</span></div><button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div>
+    <div class="side__top"><a class="brand" href="#home" aria-label="Fernhill Home, go to Home"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span>Fernhill Home</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon side__x" data-ui-close aria-label="Close the menu"><i data-ui-icon="x"></i></button></div>
     <div class="side__find"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input id="find" type="search" class="ui-input" placeholder="Find a page" aria-label="Find a page" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"></div></div>
     <div class="side__scroll slide" id="list"></div>
   </nav>
@@ -139,7 +142,7 @@ const PLACES = {
   visitors: { name: 'Visitors', icon: 'eye', lead: 'Who came to the shop this month, and from where.', cols: ['Source', '#Visits', '#Orders'], rows: [['Search', 'Unpaid', '6,120', '148'], ['Email', 'Your campaigns', '2,940', '131'], ['Direct', 'Typed the address', '2,210', '93']] },
   taxreport: { name: 'Tax', icon: 'percent', lead: 'Tax you collected, per quarter.', cols: ['Quarter', '#Sales', '#Tax'], rows: [['October to December', 'Until today', '$100,835.00', '$9,166.80'], ['July to September', 'Paid on 21 October', '$74,110.00', '$6,737.27']] },
   returnrate: { name: 'Returns', icon: 'undo', lead: 'How often products come back.', cols: ['Product', '#Sold', '#Returned'], rows: [['Linen duvet cover, queen', 'Most common reason: colour', '28', '4'], ['Enamel mug', 'Most common reason: broken', '96', '3']] },
-  settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now', 'Changed'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home', 'March 2026'], ['Currency', 'For all prices', 'US dollar', 'January 2024'], ['Shipping', 'Free above $75', '2 zones', 'October 2026']] },
+  settings: { name: 'Settings', icon: 'gear', lead: 'How the shop works, for everybody on the team.', cols: ['Setting', 'Now', 'Changed'], rows: [['Store name', 'On receipts and emails', 'Fernhill Home', 'March 2026'], ['Currency', 'For all prices', 'US dollar', 'January 2024'], ['Shipping', 'Free above $75', '3 zones', 'October 2026']] },
   profile: { name: 'Your profile', icon: 'user', lead: 'What your team and customers see.', cols: ['Detail', 'Now'], rows: [['Name', 'On every message you send', 'Helen Marsh'], ['Email', 'For signing in', 'helen@fernhill.example'], ['Language', 'Of the menus', 'English']] },
 };
 const GROUPS = [
@@ -222,7 +225,7 @@ function mark() {
 }
 const seeCurrent = () => { const c = $('.side__scroll [aria-current]', side); if (c?.offsetParent) { const s = c.closest('.side__scroll'), a = c.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.top < b.top + 8 || a.bottom > b.bottom - 8) s.scrollTop += a.top - b.top - s.clientHeight / 2; } edges(); };
 addEventListener('hashchange', () => { const phone = drawer?.open; if (phone) drawer.close(); show(phone); if (document.activeElement === document.body) $('.page h1', main)?.focus({ focusVisible: false }); }); // the link that was pressed may be gone
-side.addEventListener('click', (e) => { const a = e.target.closest('a[data-place]'); if (a && a.dataset.place === at && drawer?.open) { drawer.close(); $('.page h1', main).focus({ focusVisible: false }); } });
+side.addEventListener('click', (e) => { const a = e.target.closest('a[data-place], a.brand'); if (a && a.hash === `#${at}` && drawer?.open) { drawer.close(); $('.page h1', main).focus({ focusVisible: false }); } });
 
 /* ---- the menu: a line shows when more is hidden above or below, and on a phone it lives in a drawer ---- */
 function edges() { const s = $('.side__scroll', side); if (!s) return; side.toggleAttribute('data-up', s.scrollTop > 4); side.toggleAttribute('data-down', s.scrollTop + s.clientHeight < s.scrollHeight - 4); }
@@ -243,7 +246,7 @@ const begin = () => { mount(); show(); if (hf.preview && narrow.matches && drawe
 /* ---- Drill-down: a big section replaces the whole menu with its own, and a named way back. ---- */
 const page = (name, lead, cols, rows, icon) => ({ name, lead, cols, rows, icon });
 Object.assign(PLACES, {
-  's-company': page('Store details', 'Shown on receipts, invoices and emails.', ['Detail', 'Now'], [['Name', 'On every receipt', 'Fernhill Home'], ['Address', 'For returns', '4 Canal Street'], ['Email', 'For customers', 'hello@fernhill.example']]),
+  's-company': page('Store details', 'Shown on receipts, invoices and emails.', ['Detail', 'Now'], [['Name', 'On every receipt', 'Fernhill Home'], ['Address', 'For returns', '4 Canal Street'], ['Email', 'For customers', 'hello@fernhill.example'], ['Currency', 'For all prices', 'US dollar']]),
   's-people': page('Team members', 'Who works here, and what each person can open.', ['Person', 'Role', 'Last seen'], [['Helen Marsh', 'You', 'Owner', 'Now'], ['Joan Carver', 'joan@fernhill.example', 'Warehouse', 'Today'], ['Peter Lund', 'peter@fernhill.example', 'Finance', 'Yesterday']]),
   's-plan': page('Plan and billing', 'What you pay for this product.', ['Item', 'Now'], [['Plan', 'Billed each month', 'Standard, $79.00'], ['Next invoice', 'Card ending 4417', '1 January'], ['Team members', 'Up to 5 included', '3 used']]),
   's-shipping': page('Shipping', 'What customers pay for delivery.', ['Zone', 'Delivery', '#Price'], [['Domestic', 'Free above $75.00', '2 to 3 days', '$5.90'], ['Domestic express', 'Order before 14:00', 'Next day', '$12.90'], ['International', '31 countries', '5 to 9 days', '$18.50']]),
@@ -292,17 +295,20 @@ document.addEventListener('app:go', (e) => {
 let pointer = false; addEventListener('pointerdown', () => { pointer = true; }, true); addEventListener('keydown', () => { pointer = false; }, true);
 /* In the drawer of a phone, going into a section or back keeps the drawer open: you are still choosing */
 let stay = false; const shutDrawer = drawer.close.bind(drawer); drawer.close = (v) => { if (stay) { stay = false; return; } shutDrawer(v); };
-side.addEventListener('click', (e) => { const a = e.target.closest('[data-in], [data-back]'); stay = !!a && drawer.open && a.hash !== `#${at}`; }, true);
+side.addEventListener('click', (e) => {
+  if (e.detail > 1 && e.target.closest('#list a')) { e.preventDefault(); e.stopPropagation(); return; } // the second press of a double-click would land on a row of the new menu
+  const a = e.target.closest('[data-in], [data-back]'); stay = !!a && drawer.open && a.hash !== `#${at}`; }, true);
 side.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && e.target.dataset?.in) { e.preventDefault(); e.target.click(); } if ((e.key === 'ArrowLeft' || e.key === 'Escape') && level !== 'root' && e.target.closest?.('#list') && !drawer.open) { e.preventDefault(); $('[data-back]').click(); } });
 
 /* ---- find: every page on every level, with the way to it ---- */
 const find = $('#find'), ALL = [...new Set([...MENU.lists.flatMap((l) => l[1]).filter((p) => p[0] !== '>'), ...Object.keys(IN).flatMap((k) => IN[k].lists.flatMap((l) => l[1])).filter((p) => p[0] !== '>')])];
+const WORDS = { refunds: 'money back', stock: 'inventory low', invoices: 'unpaid overdue owed', payouts: 'bank money', discounts: 'coupons codes', 's-company': 'currency address', 's-people': 'staff users permissions', 's-shipping': 'delivery postage', 's-payments': 'cards', 's-tax': 'vat gst' }; // what people call a page when they do not know its name
 let on = 0, hits = [];
 const where = (id) => pathOf(levelOf(id)).map((k) => IN[k].name).join(', ');
 function searching() {
   const q = find.value.trim(); find.setAttribute('aria-expanded', !!q); if (!q) { find.removeAttribute('aria-activedescendant'); return draw('is-still'); }
   const names = (id) => own[id] ?? PLACES[id].name, starts = (id) => names(id).toLowerCase().startsWith(q.toLowerCase());
-  hits = ALL.filter((id) => ui.matches(`${names(id)} ${where(id)}`, q)).sort((a, b) => ui.matches(names(b), q) - ui.matches(names(a), q) || starts(b) - starts(a) || depth(levelOf(a)) - depth(levelOf(b))).slice(0, 12); on = 0;
+  hits = ALL.filter((id) => ui.matches(`${names(id)} ${where(id)} ${WORDS[id] ?? ''}`, q)).sort((a, b) => ui.matches(names(b), q) - ui.matches(names(a), q) || starts(b) - starts(a) || depth(levelOf(a)) - depth(levelOf(b))).slice(0, 12); on = 0;
   $('#list').innerHTML = `<div class="hits"><div role="listbox" id="hits" aria-label="Pages found">${hits.map((id, i) => `<a class="ui-nav__item ${i ? '' : 'is-on'}" role="option" aria-selected="${!i}" id="h${i}" href="#${id}" tabindex="-1"><span class="ui-two"><span>${ui.mark(names(id), q)}</span>${where(id) ? `<small>${esc(where(id))}</small>` : ''}</span></a>`).join('')}</div>${hits.length ? '' : `<p>No page is called “${esc(q)}”. Try one word, such as tax or stock.</p>`}</div>`;
   find.setAttribute('aria-activedescendant', hits.length ? 'h0' : ''); $('#list').scrollTop = 0; edges(); hf.announce(hits.length ? `${hits.length} ${hits.length === 1 ? 'page' : 'pages'}` : 'No page found');
 }

@@ -37,7 +37,7 @@ input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box
 /* The table fills the window and scrolls inside itself, so head, first column and totals can stay */
 body { overflow: hidden; }
 .fit { height: 100dvh; padding: var(--sp-6) var(--sp-8); gap: var(--sp-3); grid-template-rows: auto auto minmax(0, 1fr); }
-.frame { display: grid; min-height: 0; }
+.frame { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; max-height: 100%; align-self: start; }
 .scroll { overflow: auto; overscroll-behavior: contain; scroll-padding: 40px 0 44px 240px; }
 .scroll:focus-visible { outline-offset: -2px; border-radius: var(--r-lg); }
 .wide { border-collapse: separate; border-spacing: 0; --_row: 36px; font-size: var(--fs-13); }
@@ -65,13 +65,19 @@ body { overflow: hidden; }
 .order .ui-chip .ui-icon { width: 14px; height: 14px; }
 @media (max-width: 640px) {
   .fit { padding: var(--sp-4) var(--sp-4) 0; }
-  .wide .pin { width: 160px; min-width: 160px; max-width: 160px; padding-left: 16px; line-height: 18px; white-space: normal; } .wide tbody .pin > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wide .pin { width: 160px; min-width: 160px; max-width: 160px; padding-left: 16px; line-height: 18px; white-space: normal; } .wide tbody .pin > .opens { white-space: normal; padding: 0; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .fit > .ui-toolbar .ui-control { order: 1; }
   .wide { --_row: 48px; } .wide thead th { height: 44px; } .wide .ui-sort { min-height: 40px; }
   .scroll { scroll-padding-left: 160px; }
   .frame { border-bottom: 0; }
   .order { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4); scrollbar-width: none; } .order > * { flex: none; }
 }
+/* The name opens the product at the side; the table stays as it is behind it */
+.opens { display: inline-block; max-width: 100%; padding: 4px 0; margin: -4px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; cursor: pointer; border-radius: 2px; }
+tr[data-n] { cursor: pointer; } tr[data-n]:hover .opens { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+tr[data-n]:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .opens:focus-visible { outline: 0; }
+.wide tr[data-n]:has(.opens:focus-visible) { outline: 0; } .wide .pin:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } /* the fixed name would cover a ring around the whole row */
+#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; grid-template-columns: 132px minmax(0, 1fr); gap: 0 var(--sp-3); } #product .ui-dl--rows dt { grid-column: auto; font-size: inherit; }
 </style>
 </head>
 <body>
@@ -92,6 +98,7 @@ body { overflow: hidden; }
     <div class="more" id="more"></div>
   </section>
 </main>
+<dialog class="ui-dialog ui-dialog--drawer" id="product"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="product-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="product-facts"></dl></div></dialog>
 <div class="ui-menu ui-menu--sheet" id="then" popover aria-label="Then sort by"></div>
 
 <script>
@@ -123,7 +130,7 @@ const PRODUCTS = (() => {
     ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
     ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
   ];
-  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes, price, costAt: cost, grams })); }));
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
   return all.slice(0, 340).map((k, i) => {
@@ -159,7 +166,7 @@ const $ = (id) => document.getElementById(id);
 const total = (k) => (list) => list.reduce((a, l) => a + (l[k] ?? 0), 0);
 const per = (k, by) => (list) => { const n = total(by)(list); return n ? list.reduce((a, l) => a + (l[k] ?? 0) * (l[by] ?? 0), 0) / n : null; }; // an average that counts big sellers for more
 const COLS = [
-  { k: 'name', name: 'Product', cell: (l) => `<span>${ui.mark(l.name, view.q)}</span>`, text: 1 },
+  { k: 'name', name: 'Product', cell: (l) => `<button class="opens" type="button" tabindex="-1">${ui.mark(l.name, view.q)}</button>`, text: 1 },
   { k: 'category', name: 'Category', text: 1 },
   { k: 'price', name: 'Price', unit: '$', num: 2 },
   { k: 'sold', name: 'Sold', unit: '30 days', num: 0, foot: total('sold') },
@@ -200,14 +207,14 @@ function draw() {
     const at = sort.findIndex(([k]) => k === c.k), dir = sort[at]?.[1];
     return `<th scope="col" class="${kls(c, i)}"${at === 0 ? ` aria-sort="${dir === 'up' ? 'ascending' : 'descending'}"` : ''}><button class="ui-sort" data-k="${c.k}"${dir ? ' style="color:var(--text)"' : ''}><span>${c.name}${c.unit ? ` <small>${c.unit}</small>` : ''}</span><svg class="ui-icon" aria-hidden="true"${dir ? ` style="opacity:1;rotate:${dir === 'up' ? 180 : 0}deg"` : ''}><use href="#i-arrow-down"/></svg>${sort.length > 1 && at >= 0 ? `<sup>${at + 1}</sup>` : ''}${at > 0 ? `<span class="ui-sr">sorted ${at === 1 ? 'second' : 'third'}, ${way(c, dir)}</span>` : ''}</button></th>`;
   }).join('')}</tr>`;
-  $('rows').innerHTML = list.length ? list.map((l) => `<tr>${COLS.map((c, i) => (i ? `<td class="${kls(c, i)}"${/long/.test(kls(c, i)) && String(l[c.k] ?? '').length > 27 ? ` title="${esc(l[c.k])}"` : ''}>${val(c, l)}</td>` : `<th scope="row" class="${kls(c, i)}"${l.name.length > 32 ? ` title="${esc(l.name)}"` : ''}>${val(c, l)}</th>`)).join('')}</tr>`).join('')
+  $('rows').innerHTML = list.length ? list.map((l) => `<tr data-n="${l.n}">${COLS.map((c, i) => (i ? `<td class="${kls(c, i)}"${/long/.test(kls(c, i)) && String(l[c.k] ?? '').length > 27 ? ` title="${esc(l[c.k])}"` : ''}>${val(c, l)}</td>` : `<th scope="row" class="${kls(c, i)}"${l.name.length > 32 ? ` title="${esc(l.name)}"` : ''}>${val(c, l)}</th>`)).join('')}</tr>`).join('')
     : `<tr><td colspan="${COLS.length}" style="height:160px"><span class="ui-row" style="position:sticky;left:12px;width:max-content">No product matches. <button class="ui-btn ui-btn--sm" id="clear">Show every product</button></span></td></tr>`;
   $('foot').innerHTML = `<tr>${COLS.map((c, i) => {
     const v = c.foot?.(list) ?? null, a = c.avg?.(list) ?? null;
     const say = !i ? products(list.length) : v !== null ? num(v, c.num) : a !== null ? `<small>avg</small>${num(a, c.num)}` : '';
     return i ? `<td class="${kls(c, i)}">${say}</td>` : `<th scope="row" class="pin${sort[0]?.[0] === 'name' ? ' by-1' : ''}">${say}</th>`;
   }).join('')}</tr>`;
-  drawOrder(); edges();
+  $('rows').querySelector('.opens')?.setAttribute('tabindex', 0); drawOrder(); edges();
 }
 function drawOrder() {
   $('order').innerHTML = `<span>Sorted by</span>${sort.length ? sort.map(([k, dir], i) => `${i ? '<span>then</span>' : ''}<span class="ui-chip" style="color:var(--text)"><button type="button" data-flip="${k}" aria-label="${col(k).name}, ${way(col(k), dir)}. Turn around">${col(k).name} <b>${way(col(k), dir)}</b>${ui.icon('up-down')}</button><button type="button" data-drop="${k}" aria-label="Stop sorting by ${col(k).name}">${ui.icon('x', 'sm')}</button></span>`).join('') : '<b style="font-weight:500">name</b>'}
@@ -235,12 +242,28 @@ $('then').addEventListener('click', (e) => { const k = e.target.closest('[data-k
 $('q').addEventListener('input', () => { view.q = $('q').value.trim(); draw(); $('scroll').scrollTop = 0; });
 $('cat').addEventListener('change', () => { view.cat = $('cat').value; draw(); $('scroll').scrollTop = 0; ui.say($('foot').querySelector('th').textContent); });
 $('rows').addEventListener('click', (e) => { if (e.target.id === 'clear') { view.q = $('q').value = ''; view.cat = $('cat').value = ''; draw(); $('q').focus(); } });
+/* The names are one Tab stop; Up and Down go from name to name */
+$('rows').addEventListener('keydown', (e) => {
+  if (!e.target.matches('.opens')) return; const all = [...$('rows').querySelectorAll('.opens')], at = all.indexOf(e.target), to = { ArrowDown: all[at + 1], ArrowUp: all[at - 1], Home: all[0], End: all.at(-1) }[e.key]; if (!to) return;
+  e.preventDefault(); const x = $('scroll').scrollLeft; e.target.tabIndex = -1; to.tabIndex = 0; to.focus({ preventScroll: true }); to.closest('tr').scrollIntoView({ block: 'nearest' }); $('scroll').scrollLeft = x;
+});
 /* The column that leads the order is never out of view */
 function lead() { const s = $('scroll'), th = $('head').querySelector('.by-1:not(.pin)'), pin = $('head').querySelector('.pin').offsetWidth; if (!th) return; const x = th.offsetLeft; if (x < s.scrollLeft + pin || x + th.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = x - pin; }
 /* A line beside the first column once something is under it, and a shade where more columns follow */
 function edges() { const s = $('scroll'); s.classList.toggle('is-moved', s.scrollLeft > 0); $('more').classList.toggle('is-on', s.scrollLeft + s.clientWidth < s.scrollWidth - 2); }
 $('scroll').addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
 draw(); lead();
+/* A press on a row opens the product at the side, and closing it returns to that row. Marking text is not a press. */
+function openProduct(l, by) {
+  const fact = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('product-title').textContent = l.name;
+  $('product-facts').innerHTML = [['Status', stateMark(l)], ['SKU', l.sku], ['Category', l.category], ['Supplier', esc(l.supplier)], ['Price', money(l.price)], ['Cost', money(l.cost)], ['Margin', `${num(l.margin, 1)}%`], ['In stock', num(l.stock)], ...(l.sizes.length > 1 ? [['By size', l.sizes.map((x) => `${x.name} ${x.stock}`).join(', ')]] : []), ...(l.onOrder ? [['On order', `${l.onOrder}, due ${dayText(l.due)}`]] : []), ...(l.sold == null ? [] : [['Sold, 30 days', num(l.sold)], ['Sales, 30 days', money(l.sales)], ['Returns', `${num(l.returns, 1)}%`], ['Rating', `${num(l.rating, 1)} (${l.reviews})`]])].map(fact).join('');
+  ui.open('product', by);
+}
+$('table').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-n]'); if (!tr || e.target.closest('input, .is-check') || String(getSelection())) return;
+  openProduct(PRODUCTS.find((l) => l.n === +tr.dataset.n), tr.querySelector('.opens'));
+});
 </script>
 </body>
 </html>

@@ -74,6 +74,6 @@ One narrow column: picture, one line and a short list of large links. Best for: 
 
 ## Often used with it
 
-[Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
+[Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=public-profile-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.json

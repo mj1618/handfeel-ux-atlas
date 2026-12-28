@@ -4,7 +4,7 @@
 The delete button stays locked until you type the name.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Whole projects, workspaces and accounts: rare, large and impossible to repair.
 - Avoid when: It is done weekly, or there is a way back. Then the typing becomes a habit and protects nobody.
@@ -89,3 +89,11 @@ A sheet from the bottom. The focus starts on Keep the project, not in the field,
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+
+## Tested by agents, not by people
+
+- Feel: Slow on purpose. By the time the button turns red you have read what you are deleting.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.1 of 7
+- Easy: Capitals and extra spaces do not matter; The locked button says what is missing when it is pressed; A long name asks for a short word instead
+- Hard: Typing on a phone, where the keyboard takes half the screen; Several in a row is tiring
+- Verdict: ship

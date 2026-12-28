@@ -104,7 +104,8 @@ function phase(q, step, ran) {
   started = performance.now() - ran; clearInterval(clock); if (hf.preview) started = null;
   const secs = () => Math.round(started === null ? ran / 1000 : (performance.now() - started) / 1000);
   const words = [[`Loading ${named(q)}`], [`Still loading ${named(q)}`, `This usually takes about ${USUAL} seconds.`], ['This is taking longer than usual', `It usually takes about ${USUAL} seconds.`]][step];
-  if (!$('.wait', box)) box.innerHTML = '<div class="wait"><span class="ui-spinner" aria-hidden="true"></span><p class="ui-strong" id="w1"></p><p id="w2"></p><p class="ui-muted ui-num" id="w3"></p><div class="wait__acts" id="acts"></div></div>';
+  if (!step) told = false; // another request starts from the beginning
+  if (!step || !$('.wait', box)) box.innerHTML = '<div class="wait"><span class="ui-spinner" aria-hidden="true"></span><p class="ui-strong" id="w1"></p><p id="w2"></p><p class="ui-muted ui-num" id="w3"></p><div class="wait__acts" id="acts"></div></div>';
   $('#w1').textContent = words[0]; $('#w2').textContent = words[1] ?? ''; hf.announce(words.join('. '));
   if (!step) return;
   const tick = () => { const el = $('#w3'); if (el) el.textContent = `${secs()} seconds so far`; }; tick(); if (!hf.preview) clock = setInterval(tick, 1000);

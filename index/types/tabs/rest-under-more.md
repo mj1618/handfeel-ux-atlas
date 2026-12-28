@@ -4,7 +4,7 @@
 Tabs that do not fit go into a More menu at the end of the row.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Seven or more parts, or a width that changes, such as a page with a side panel
 - Avoid when: Five short names always fit, or the hidden parts matter as much as the first ones
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Right, Left: through the tabs that can be seen, then More, then round to the first. Tabs open at once, More only gets the focus
 - Down, Enter or Space on More: opens the menu with the first line focused
 - Up, Down in the menu: move. A letter jumps to a name. Enter picks: the focus goes to the tab, now in the row
-- Escape: closes the menu, focus back on More
+- Escape: closes the menu, focus back on More. Moving along the tabs also closes it
 - Home, End: first tab, More
 
 ## On a phone
@@ -86,3 +86,11 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md): Section names in one row; press one to show its content below.
 - [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
 - [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+
+## Tested by agents, not by people
+
+- Feel: Like a plain row until you need the eighth part. Then one more press, and that part stays in the row.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: The mark on More and on the line in the menu led to the failed payment; A part picked from More stays one press away; At full width all eleven names stand in the row and More is gone
+- Hard: With no mark, you must open More to learn what is there; On a phone 7 of 11 parts are under More
+- Verdict: ship

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared event across timelines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* the line: a mark, what happened, and the time */
+  .day { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .day + .tl { margin-bottom: var(--sp-5); }
+  .tl { margin: 0; padding: 0; list-style: none; }
+  .tl > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding-bottom: var(--sp-4); }
+  .tl > li::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 2px; background: var(--line); }
+  .tl > li:last-child::before { display: none; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .mark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 3px var(--surface); color: var(--text-muted); }
+  .mark .ui-icon { width: 16px; height: 16px; }
+  .mark--warn { color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn) inset, 0 0 0 3px var(--surface); }
+  .mark .ui-avatar { width: 28px; height: 28px; font-size: 11px; }
+  .what { min-width: 0; padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; }
+  .what b { font-weight: var(--fw-strong); }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at { padding-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .is-new { animation: arrive 1.8s; border-radius: var(--r-md); } @keyframes arrive { from { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  .rec { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .rec .ui-avatar { flex: none; }
+  .rec h1 { overflow-wrap: anywhere; } .rec p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .back { justify-self: start; margin: 0 0 -8px -10px; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .also > span { font-size: var(--fs-13); color: var(--text-muted); margin-right: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px 3px 8px; border: 1px solid var(--line-press); border-radius: 14px; color: var(--text); font-size: var(--fs-13); line-height: 20px; text-decoration: none; background: var(--surface); }
+  .chip:hover { background: var(--wash-1); } .chip .ui-icon { width: 14px; height: 14px; color: var(--text-muted); flex: none; }
+  .also .ui-btn { --_h: 28px; }
+  .what b { font-weight: var(--fw-medium); } .tl > li { padding-bottom: var(--sp-5); }
+  .tl > li:focus { outline: 0; } .is-same { border-radius: var(--r-md); background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); }
+  .is-same .mark { box-shadow: 0 0 0 1.5px var(--accent) inset; color: var(--accent); } .is-same::before { display: none; }
+  .ui-dialog__title:focus { outline: 0; }
+  #least { color: var(--bad); }
+  .gone .what { color: var(--text-muted); }
+  .opts { display: grid; gap: 2px; margin: var(--sp-3) 0 0; max-height: 300px; overflow: auto; }
+  .opt { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px 8px; border-radius: var(--r-md); cursor: pointer; } .opt:hover { background: var(--wash-1); }
+  .opt .ui-two { flex: 1; } .opt > .ui-icon { color: var(--text-muted); flex: none; }
+  .quote { padding: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .quote b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .also > span { flex: 1 1 55%; } .also .ui-btn { order: 1; margin-right: -8px; } .also .chip { order: 2; } .chip { min-height: 44px; border-radius: 22px; padding-inline: 12px 14px; } .also .ui-btn { --_h: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <button class="ui-btn ui-btn--ghost ui-btn--sm back" id="back" hidden><i data-ui-icon="arrow-left sm"></i><span></span></button>
+  <div class="rec" id="rec"></div>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit"><form id="editf"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" tabindex="-1" autofocus>Show on these timelines</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="quote" id="quote"></p>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a customer, person, order or invoice" placeholder="Find a customer, person, order or invoice"></div>
+    <div class="opts" id="opts" role="group" aria-label="Timelines"></div>
+    <p class="ui-error" id="least" hidden><i data-ui-icon="alert sm"></i><span>Keep it on at least one timeline</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same customer in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape;
+  const NOW = '2026-12-28T14:52';
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const daysTo = (at) => Math.round((dOf(at) - ui.date.today()) / 864e5);
+  const minsTo = (at) => daysTo(at) * 1440 + (+at.slice(11, 13) * 60 + +at.slice(14, 16)) - (14 * 60 + 52);
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const dayName = (at) => { const n = daysTo(at), d = dOf(at); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : `${WEEK[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() === 2026 || n > 0 ? '' : ' ' + d.getFullYear()}`; };
+  const shortDay = (at) => { const d = dOf(at); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const PEOPLE = { priya: ['Priya Raghunathan', 'PR', 5], malik: ['Malik Osei', 'MO', 2], nina: ['Nina Castellano', 'NC', 4] };
+  const who = (p) => PEOPLE[p][0], face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const byDay = (list) => list.reduce((g, e) => { const k = e.at.slice(0, 10), last = g[g.length - 1]; if (last && last.k === k) last.items.push(e); else g.push({ k, items: [e] }); return g; }, []);
+  /* id, when, kind (message, order, money, file), icon, who, what happened, words or detail */
+  const EVENTS = [
+    ['inv', '2026-12-28T11:05', 'money', 'receipt', 'priya', 'Invoice INV-2046 sent to Nina Castellano', '$1,980.00 for PO 7731, due Monday 11 January'],
+    ['po', '2026-12-28T10:32', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Thanks, the chairs look great. Could you put our PO number, 7731, on the invoice before you send it?'],
+    ['scratch', '2026-12-28T10:15', 'message', 'edit', 'malik', 'Note', 'One chair has a scratched backrest. A replacement is packed and goes out on Wednesday.'],
+    ['done', '2026-12-28T09:50', 'order', 'check', '', 'Order #1048 delivered', 'Signed for by Nina Castellano'],
+    ['held', '2026-12-28T08:05', 'order', 'alert', '', 'Delivery stopped for 40 minutes', 'Harbour Road was closed'],
+    ['left', '2026-12-28T06:10', 'order', 'truck', '', 'Order #1048 left the warehouse', '4 boxes'],
+    ['packed', '2026-12-24T14:20', 'order', 'box', 'malik', 'Order #1048 packed', '24 café chairs in 4 boxes'],
+    ['deposit', '2026-12-24T11:30', 'money', 'bank', '', 'Deposit of $1,980.00 received', 'Bank transfer for order #1048'],
+    ['call', '2026-12-24T09:12', 'message', 'phone', 'priya', 'Call with Nina Castellano, 6 minutes', 'She needs the delivery before 10 am. After that the lane is closed to vans.'],
+    ['confirm', '2026-12-23T16:06', 'order', 'mail', '', 'Order confirmation emailed to Nina Castellano', ''],
+    ['placed', '2026-12-23T16:05', 'order', 'cart', 'nina', 'Order #1048 placed', '24 café chairs, $3,960.00'],
+    ['quote', '2026-12-21T13:40', 'file', 'file', 'priya', 'Quote Q-318.pdf added', '24 café chairs, 212 KB'],
+    ['ask', '2026-12-21T10:18', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'We are opening a second room in January. What would 24 of the oak café chairs cost, delivered?'],
+    ['m1', '2026-11-26T15:10', 'money', 'bank', '', 'Payment of $2,340.00 received', 'INV-1987, paid in full'],
+    ['m2', '2026-11-19T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1987, due in 7 days'],
+    ['o1', '2026-11-13T08:40', 'order', 'check', '', 'Order #1031 delivered', 'Signed for by Theo Marsh'],
+    ['m3', '2026-11-12T16:20', 'money', 'receipt', 'priya', 'Invoice INV-1987 sent', '$2,340.00, due 26 November'],
+    ['o2', '2026-11-10T11:02', 'order', 'cart', 'nina', 'Order #1031 placed', '6 round tables, $2,340.00'],
+    ['c1', '2026-11-09T14:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 11 minutes', 'Talked through table sizes. 70 cm fits along the window.'],
+    ['f1', '2026-10-22T10:05', 'file', 'image', 'nina', 'Floor plan.png added', 'Sent with an email, 1.4 MB'],
+    ['c2', '2026-10-22T10:04', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Here is the floor plan. The window side is 6.2 metres long.'],
+    ['n1', '2026-10-14T12:15', 'message', 'edit', 'malik', 'Note', 'Deliveries go through the back lane, not the shop door.'],
+    ['m4', '2026-09-30T09:30', 'money', 'bank', '', 'Payment of $864.00 received', 'INV-1902, paid in full'],
+    ['o3', '2026-09-18T13:25', 'order', 'check', '', 'Order #1019 delivered', 'Left with the front counter'],
+    ['m5', '2026-09-16T10:10', 'money', 'receipt', 'priya', 'Invoice INV-1902 sent', '$864.00, due 30 September'],
+    ['o4', '2026-09-15T17:45', 'order', 'cart', 'nina', 'Order #1019 placed', '12 seat cushions, $864.00'],
+    ['c3', '2026-08-27T11:20', 'message', 'phone', 'priya', 'Call with Nina Castellano, 4 minutes', 'Happy with the stools. Will need cushions before winter ends.'],
+    ['m6', '2026-07-31T10:00', 'money', 'undo', 'priya', 'Refund of $95.00 sent', 'One stool returned, order #1002'],
+    ['n2', '2026-07-29T09:40', 'message', 'edit', 'priya', 'Note', 'Return agreed: one stool has a loose leg. No need to send it back.'],
+    ['f2', '2026-07-28T16:55', 'file', 'image', 'nina', 'Loose leg.jpg added', 'Sent with an email, 2.1 MB'],
+    ['c4', '2026-07-28T16:54', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'One of the stools wobbles, photo attached. Can we send it back?'],
+    ['m7', '2026-07-14T09:15', 'money', 'bank', '', 'Payment of $1,140.00 received', 'INV-1836, 5 days late'],
+    ['m8', '2026-07-10T09:00', 'money', 'bell', '', 'Payment reminder emailed', 'INV-1836, 1 day late'],
+    ['o5', '2026-06-29T08:30', 'order', 'check', '', 'Order #1002 delivered', 'Signed for by Nina Castellano'],
+    ['m9', '2026-06-25T15:00', 'money', 'receipt', 'priya', 'Invoice INV-1836 sent', '$1,140.00, due 9 July'],
+    ['o6', '2026-06-24T10:35', 'order', 'cart', 'nina', 'Order #1002 placed', '12 bar stools, $1,140.00'],
+    ['c5', '2026-05-19T14:00', 'message', 'calendar', 'priya', 'Meeting with Nina Castellano and Theo Marsh', 'Visited the showroom. Interested in stools for the counter first.'],
+    ['f3', '2026-04-08T11:30', 'file', 'file', 'priya', 'Trade agreement.pdf added', 'Signed by both, 340 KB'],
+    ['c6', '2026-04-07T09:50', 'message', 'mail', 'nina', 'Email from Nina Castellano', 'Signed copy attached. Looking forward to working with you.'],
+    ['m10', '2026-03-20T10:20', 'money', 'bank', '', 'Payment of $410.00 received', 'INV-1744, paid in full'],
+    ['o7', '2026-03-12T09:05', 'order', 'check', '', 'Order #987 delivered', 'Signed for by Theo Marsh'],
+    ['m11', '2026-03-11T16:40', 'money', 'receipt', 'priya', 'Invoice INV-1744 sent', '$410.00, due 25 March'],
+    ['o8', '2026-03-10T12:12', 'order', 'cart', 'nina', 'Order #987 placed', '2 sample chairs, $410.00'],
+    ['c7', '2026-03-05T10:30', 'message', 'phone', 'priya', 'Call with Nina Castellano, 14 minutes', 'First call. Wants two sample chairs before ordering more.'],
+    ['new', '2026-03-02T09:14', 'message', 'user-plus', 'priya', 'Customer created', 'From the enquiry form'],
+  ].map(([id, at, kind, ic, by, title, text]) => ({ id, at, kind, ic, by, title, text }));
+  const R = { cust: ['Harbour Bakery', 'Customer', 'building'], nina: ['Nina Castellano', 'Contact at Harbour Bakery', 'user'], o1048: ['Order #1048', 'Order, $3,960.00', 'box'], i2046: ['INV-2046', 'Invoice, $1,980.00', 'receipt'], i1987: ['INV-1987', 'Invoice, paid', 'receipt'], theo: ['Theo Marsh', 'Contact at Harbour Bakery', 'user'], cafe: ['Harbour Café', 'Customer', 'building'], cafemail: ['Tess Lindgren', 'Contact at Harbour Café', 'user'], o1044: ['Order #1044', 'Order for Harbour Café', 'box'] };
+  const ON = { inv: 'cust o1048 i2046', po: 'cust nina i2046', scratch: 'cust o1048', done: 'cust o1048', held: 'o1048', left: 'o1048', packed: 'o1048', deposit: 'cust o1048', call: 'cust nina o1048', confirm: 'nina o1048', placed: 'cust nina o1048', quote: 'cust', ask: 'cust nina' };
+  const AUTO = { inv: 'o1048 i2046', po: 'nina i2046', deposit: 'o1048', placed: 'cust nina', done: 'cust' };
+  let events = [...EVENTS.slice(0, 13).map((e) => ({ ...e, on: ON[e.id].split(' '), auto: (AUTO[e.id] || '').split(' ') })),
+    { id: 'wrong', at: '2026-12-28T13:20', ic: 'mail', title: 'Email from Tess Lindgren', text: 'Can you move our Friday delivery to Monday? We are closed for the long weekend.', on: ['cust'], auto: ['cust'] }].sort((a, b) => a.at < b.at ? 1 : -1);
+  let at = 'cust', trail = [], same = null, editing = null, opener = null;
+  const chip = (r, id) => `<a class="chip" href="#${r}" data-to="${r}" data-ev="${id}">${icon(R[r][2])}${h(R[r][0])}</a>`;
+  const draw = () => {
+    const [name, sub, ic] = R[at], list = events.filter((e) => e.on.includes(at) || e.left === at);
+    $('#rec').innerHTML = `<span class="ui-avatar ui-avatar--lg ui-avatar--square" aria-hidden="true">${icon(ic)}</span><div class="top"><div><h1 tabindex="-1">${h(name)}</h1><p>${h(sub)}</p></div></div>`;
+    const b = $('#back'), from = trail[trail.length - 1]; b.hidden = !from; if (from) $('span', b).textContent = `Back to ${R[from.at][0]}`;
+    $('#list').innerHTML = byDay(list).map((g) => `<h2 class="day">${dayName(g.k)}</h2><ol class="tl">${g.items.map((e) => {
+      if (e.left === at) return `<li class="gone" data-id="${e.id}" tabindex="-1"><span class="mark">${icon('arrow-right')}</span><div class="what">${h(e.title)} was moved to ${e.on.map((r) => `<a class="ui-link" href="#${r}" data-to="${r}" data-ev="${e.id}">${h(R[r][0])}</a>`).join(' and ')}<small>By you, ${clock(NOW)}</small><button class="ui-btn ui-btn--sm" style="margin-top:8px" data-undo="${e.id}">Undo</button></div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`;
+      const others = e.on.filter((r) => r !== at);
+      return `<li data-id="${e.id}" tabindex="-1" class="${same === e.id ? 'is-same' : ''}"><span class="mark${e.id === 'held' ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what"><b>${h(e.title)}</b>${e.text ? `<small>${h(e.text)}</small>` : ''}<div class="also"><span>${others.length ? 'Also on' : 'Only on this timeline'}</span>${others.map((r) => chip(r, e.id)).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${e.id}" aria-label="Change the timelines of: ${h(e.title)}">Change</button></div></div><time class="at" datetime="${e.at}">${clock(e.at)}</time></li>`; }).join('')}</ol>`).join('') || '<p class="ui-muted">Nothing here yet.</p>';
+  };
+  const show = (id) => { const li = $(`[data-id="${id}"]`); if (li) { li.scrollIntoView({ block: 'center' }); li.focus({ preventScroll: true }); } };
+  const opt = (r, e, on) => `<label class="opt">${icon(R[r][2])}<span class="ui-two"><span>${h(R[r][0])}</span><small>${h(R[r][1])}${e.auto.includes(r) && e.on.includes(r) ? ', added automatically' : ''}</small></span><input class="ui-check" type="checkbox" value="${r}"${on ? ' checked' : ''}></label>`;
+  let chosen = new Set(), order = [];
+  const list = () => { const q = $('#find').value.trim(), e = events.find((x) => x.id === editing);
+    const hits = q ? Object.keys(R).filter((r) => ui.matches(R[r].slice(0, 2).join(' '), q)) : order;
+    $('#opts').innerHTML = hits.map((r) => opt(r, e, chosen.has(r))).join('') || `<p class="ui-muted ui-small" style="padding:8px">Nothing matches “${h(q)}”</p>`; };
+  const edit = (id) => { editing = id; const e = events.find((x) => x.id === id); chosen = new Set(e.on); order = [...e.on, ...['cust', 'nina', 'o1048', 'i2046'].filter((r) => !e.on.includes(r))]; $('#find').value = ''; $('#least').hidden = true;
+    $('#quote').innerHTML = `<b>${h(e.title)}</b>${h(e.text || '')}`; list(); ui.open('edit', opener); };
+  $('#find').addEventListener('input', list);
+  $('#find').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (e.target.value.trim()) $('#opts input')?.click(); });
+  $('#opts').addEventListener('change', (ev) => { const c = ev.target; c.checked ? chosen.add(c.value) : chosen.delete(c.value); if (!order.includes(c.value)) order.unshift(c.value); $('#least').hidden = chosen.size > 0; });
+  $('#editf').onsubmit = (ev) => { ev.preventDefault(); if (!chosen.size) { $('#least').hidden = false; return; }
+    const e = events.find((x) => x.id === editing), before = e.on, left = !chosen.has(at); if ([...chosen].sort().join() === [...before].sort().join()) { ui.close('edit'); return; }
+    e.on = Object.keys(R).filter((r) => chosen.has(r)); e.was = before; if (left) e.left = at; ui.close('edit'); draw(); show(e.id);
+    if (!left) toast('Timelines changed', { action: 'Undo', onAction() { e.on = before; draw(); show(e.id); } }); else ui.say(`Moved to ${e.on.map((r) => R[r][0]).join(' and ')}`); };
+  const go = (r, ev) => { trail.push({ at, ev }); at = r; same = ev; draw(); show(ev); ui.say(`Timeline of ${R[r][0]}, at the same event`); };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-to]'); if (a) { ev.preventDefault(); go(a.dataset.to, a.dataset.ev); return; }
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.edit) { opener = b; edit(b.dataset.edit); }
+    if (b.dataset.undo) { const e = events.find((x) => x.id === b.dataset.undo); e.on = e.was; delete e.left; draw(); show(e.id); }
+    if (b.id === 'back') { const t = trail.pop(); at = t.at; same = null; draw(); show(t.ev); } });
+  const start = () => { if (start.for === ui.state) return; start.for = ui.state; const s = ui.state;
+    if (s === 'other-timeline') { trail = [{ at: 'cust', ev: 'call' }]; at = 'o1048'; same = 'call'; }
+    if (s === 'moved') { const e = events.find((x) => x.id === 'wrong'); e.was = e.on; e.on = ['cafe', 'o1044']; e.left = 'cust'; }
+    draw(); if (s === 'other-timeline') show('call'); if (s === 'editing') { opener = $('[data-edit="call"]'); setTimeout(() => edit('call'), 60); } };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

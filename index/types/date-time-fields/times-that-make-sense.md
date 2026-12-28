@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Without am or pm, a start is read as daytime, 7 am to 7 pm. An end is the next time the clock shows it: after a 10 am start, 1 is 1 pm.
 - In the end box a length works too: 2h, 1h 30, 90min, +45.
 - Typing never filters the list. It moves to the time meant, so the neighbours stay in view.
-- An end at or before the start on the clock means the next day.
+- An end at or before the start on the clock means the next day, as long as that stays within the longest length. Beyond it, the message names both readings.
 - The longest length is 12 h; set your own.
 - Clearing a box and leaving brings back the time that was there.
 - Arrow keys put the highlighted time in the box at once, so Tab takes it too.
@@ -45,8 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Filled: "1 h 30 min".
 - Typed: the exact time highlighted in the list.
 - Ends next day: "8 h ends Saturday 15 May".
-- Too long: end box marked, "23 h is too long. The longest is 12 h."
-- Not a time: "9x does not read as a time. Try 9, 9.10am or 14:30."
+- Too long, or before the start: end box marked, "That is before the start, or 23 h if it ends the next day. The longest is 12 h."
+- Not a time: "9x does not read as a time. Try 11, 1.30pm, or a length such as 2h."
 
 ## Keyboard
 

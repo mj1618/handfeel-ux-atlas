@@ -51,7 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
     book: { label: 'Book courier', off: 'Booked',
       run: () => (postcode ? { ok: true, text: 'The courier comes on Tuesday 29 December.', undo: 'Booking cancelled.' }
         : { lead: 'Not booked.', text: 'The address has no postcode.', fix: 'Use postcode 2010', solve: () => { postcode = true; } }),
-      after: (on) => { courier = on; } },
+      after: (on) => {
+        courier = on; const m = $('#m-label');
+        /* A reason that is no longer true must not stay on the page */
+        if (on && m.classList.contains('msg--bad')) say('label', 'hint', { text: 'The courier is booked. You can print now.' }, null, true);
+        else if (!on && m.classList.contains('msg--hint')) { m.className = 'msg'; m.replaceChildren(); }
+      } },
     mail: { label: 'Send invoice', hint: 'Last sent on Monday 21 December.',
       run: () => (offline ? { lead: 'Not sent.', text: 'The connection was lost.', fix: 'Try again', solve: () => { offline = false; } }
         : { ok: true, text: `Sent to daniel.lopez@mail.example at ${NOW}.` }) },
