@@ -91,9 +91,9 @@ Lines put the status under the subject. In a request the needed thing is on the 
 
 ## Tested by agents, not by people
 
-- Feel: Whose turn it is, in one look. It answers one question very well and no other.
-- Reached 4 of 10 goals, 2 presses on average, ease 3.6 of 7
-- Easy: State, amount and day were on the first screen; Without a photo it said to type the number instead, and that worked
-- Hard: No articles: a new problem becomes a request at once; What was tried before has to be typed
-- Still open: Not a help centre by itself: use it together with one of the start pages
+- Feel: You see whose turn it is before you press anything. It answers that one question and no other.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 3.4 of 7
+- Easy: What was needed from me stood first, with the reason; Writing in a solved request opens it again
+- Hard: No articles at all: three goals ended in a new request and waiting
+- Still open: Not a help centre by itself: link it from one of the start pages
 - Verdict: ship-with-caveats

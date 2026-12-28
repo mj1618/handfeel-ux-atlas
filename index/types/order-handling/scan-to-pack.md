@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike.
-- Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker.
+- Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker. Take shop-orders-screen/full-screen-packing-mode when there is no scanner: each item is pressed on a tablet; this one when products have barcodes and items look alike.
 - Gains: Wrong size or colour is caught before the box is closed; Hands stay on the parcel, not on a mouse; New staff can pack from pictures on the first day
 - Costs: Needs barcodes, a scanner and a label printer; Every item must be handled one by one; Missing codes slow it down, so counting by hand must work
 - Seen in: Ordoro, Starshipit
@@ -85,9 +85,10 @@ The scan field and its message stay on top, the order below. The camera or a sma
 - [Batch picking list](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/batch-picking.md): Fetch items for 20 orders in one walk; the screen says which box gets how many.
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 - Alternative to [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
-- Alternative to [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 - Alternative to [Bulk shipping labels](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/bulk-labels.md): Buy and print all labels at once; only orders with a problem ask you something.
+- Alternative to [Return inspection](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-inspection.md) in Returns and refunds: Compare each item with what was announced; its condition sets refund and shelf.
 
 ## Tested by agents, not by people
 

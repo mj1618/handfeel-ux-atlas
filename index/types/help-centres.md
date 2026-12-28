@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If you have more than about 30 articles and need one start page: **Search-first help centre** (`ask-first`). Two typed words showed the answer without opening an article. It needs synonyms, or it finds nothing.
+- If you have more than about 30 articles and need one start page: **Search-first help centre** (`ask-first`). A few words in people’s own language showed the answer without opening an article. It needs synonyms, or it finds nothing.
 - If people do not know the right word, or want to see what help exists: **Help topics grid** (`help-topics-grid`). The top articles of eight topics are one press away, without typing. On a phone it is two.
 - If you choose the page for an article: **Help article with side navigation** (`help-article-with-side-navigation`). Most readers come from a search engine and see only this page. The list beside it puts a wrong landing right.
 - If questions come up while people use the product: **Help widget** (`in-the-corner`). The answer stands beside the work, and the page already says what it is about.
@@ -37,37 +37,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Search-first help centre (`ask-first`)
 
-One large search field on top; the best answer appears in full while you type. Best for: Thirty articles or more, and visitors who arrive with a problem in mind. Avoid when: You have ten questions. Then a page with folding answers is less work and faster to read: faq-pages. In the test: Quickest when you can say it: the answer opens under the field while you type.
+One large search field on top; the best answer appears in full while you type. Best for: Thirty articles or more, and visitors who arrive with a problem in mind. Avoid when: You have ten questions. Then a page with folding answers is less work and faster to read: faq-pages. In the test: Say it in your own words and the steps are there. Fastest way in for people who can name the problem.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/ask-first.html)
 
 ### 2. Help topics grid (`help-topics-grid`)
 
-Eight topics as cards, each with the three articles people read most. Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called. Avoid when: You have only a handful of articles, or so many that a topic holds more than about 30. In the test: Everything is in one look on a wide screen, and one press opens it. On a phone it is a plain topic list.
+Eight topics as cards, each with the three articles people read most. Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called. Avoid when: You have only a handful of articles, or so many that a topic holds more than about 30. In the test: Calm and complete: the right article was in sight before the first press. On a phone it is a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-topics-grid.html)
 
 ### 3. Help widget (`in-the-corner`)
 
-A Help button in the corner opens answers for this page, and a person if they fail. Best for: Products and shops where questions come up in the middle of something, with staff to answer. Avoid when: Nobody can answer within a day, or the corner already holds an important button. In the test: Help beside the work. No leads straight to a person who already knows the page and the article.
+A Help button in the corner opens answers for this page, and a person if they fail. Best for: Products and shops where questions come up in the middle of something, with staff to answer. Avoid when: Nobody can answer within a day, or the corner already holds an important button. In the test: Help beside the work, and No leads to a person who already knows what you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/in-the-corner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/in-the-corner.html)
 
 ### 4. Help article with side navigation (`help-article-with-side-navigation`)
 
-The article stands between a list of all articles and the headings of this page. Best for: Readers who come from a search engine, and topics of 4 to 15 articles that belong together. Avoid when: The article is a task done by hand, or it is shown inside the product. In the test: Calm to read, and a wrong landing is put right in two presses from the list at the left.
+The article stands between a list of all articles and the headings of this page. Best for: Readers who come from a search engine, and topics of 4 to 15 articles that belong together. Avoid when: The article is a task done by hand, or it is shown inside the product. In the test: Quiet page for reading. A wrong landing is put right from the list or the search beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-article-with-side-navigation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-article-with-side-navigation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-article-with-side-navigation.html)
 
 ### 5. Step-by-step help article (`steps-to-follow`)
 
-Every step has a picture; the current one is marked and a bar takes you to the next. Best for: Something done with the hands or in another window, in 3 to 12 steps. Avoid when: The article explains or compares, or the whole task is a single press. In the test: You never lose your place: one button, always in the same spot, and one framed step.
+Every step has a picture; the current one is marked and a bar takes you to the next. Best for: Something done with the hands or in another window, in 3 to 12 steps. Avoid when: The article explains or compares, or the whole task is a single press. In the test: You can look away and come back: one framed step and one button that never moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html)
 
 ### 6. Help with an order (`start-from-your-order`)
 
-Pick the order it is about, then what is wrong. The answer has your dates and amounts. Best for: Shops, delivery, travel and tickets, where most questions are about one order or booking. Avoid when: Your system cannot look up the order and act on it, or questions are mostly about how to use something. In the test: It feels like talking to somebody who has your order open: dates, amounts, one button.
+Pick the order it is about, then what is wrong. The answer has your dates and amounts. Best for: Shops, delivery, travel and tickets, where most questions are about one order or booking. Avoid when: Your system cannot look up the order and act on it, or questions are mostly about how to use something. In the test: Like talking to somebody who has your order open: dates, amounts, one button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/start-from-your-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/start-from-your-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/start-from-your-order.html)
 
 ### 7. My support requests (`your-own-requests`)
 
-Everything you asked support, sorted by whose turn it is, with the thing they need on top. Best for: Matters that take days: repairs, refunds, claims, account changes, business customers. Avoid when: Questions are answered in minutes, or visitors have no account. In the test: Whose turn it is, in one look. It answers one question very well and no other.
+Everything you asked support, sorted by whose turn it is, with the thing they need on top. Best for: Matters that take days: repairs, refunds, claims, account changes, business customers. Avoid when: Questions are answered in minutes, or visitors have no account. In the test: You see whose turn it is before you press anything. It answers that one question and no other.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/your-own-requests.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/your-own-requests-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/your-own-requests.html)
 
 ### 8. Help centre by product or audience (`help-centre-by-product-or-audience`)
@@ -77,7 +77,7 @@ First pick your product or your role; then you see only the articles that fit. B
 
 ### 9. Guided troubleshooter (`guided-troubleshooter`)
 
-One question at a time leads to the likely cause and its cure, or to a person. Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves. Avoid when: General questions, or a fault with one usual cure. Then say the cure. In the test: Only looking and answering. A person who takes over gets everything you said.
+One question at a time leads to the likely cause and its cure, or to a person. Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves. Avoid when: General questions, or a fault with one usual cure. Then say the cure. In the test: Only looking and answering, one thing at a time. Slow if you already know the cause.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html)
 
 ## Pitfalls
@@ -95,36 +95,36 @@ One question at a time leads to the likely cause and its cure, or to a person. B
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, not typed letters. Buttons were pressed by name, in the first run partly by position., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, on the final version, second round. Presses count clicks, taps and Enter, not typed letters. Buttons were mostly pressed by name after the page had been looked at., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One start page for many articles: **Search-first help centre**. The fault and the return were each answered after one press in the field and a few typed words, on both widths, without opening an article.
-- Best for People who do not know the word: **Help topics grid**. Three goals took one press each at 1280 px and two on a phone, with no typing.
-- Best for Help inside a product, with staff to answer: **Help widget**. The shortest way to a person: two presses and one line, with the page and the article passed on.
-- Best for The page for an ordinary article: **Help article with side navigation**. The other articles were two presses away at 1280 px and three on a phone, without going back to a start page.
-- Best for A task done with both hands: **Step-by-step help article**. One press per step, the place was never lost, and being stuck at step 2 led to a message that named the step.
-- Best for Returns, refunds and late parcels: **Help with an order**. The only option that finished the return: three presses to a label with last day and amount. The others explain it.
-- Best for Matters that take days: **My support requests**. The only option that said where the complaint stands, in one press. All eight others failed that goal.
-- Best for Several products with different steps: **Help centre by product or audience**. After choosing the model only the right one of two similar articles was listed.
-- Best for A fault nobody can name: **Guided troubleshooter**. Four answers led to the cause, and asking a person needed no typing because all answers went along.
+- Best for One start page for many articles: **Search-first help centre**. Three goals were answered after one press and a few everyday words, at both widths, without opening an article.
+- Best for People who do not know the word, or want to see what there is: **Help topics grid**. Three goals took one press each at 1280 px and two on a phone, with no typing.
+- Best for Help inside a product, with staff to answer: **Help widget**. The best way to a person: four presses to an answer from somebody who named the article that had not helped.
+- Best for The page for an ordinary article: **Help article with side navigation**. From the wrong article to the right one in one or two presses at 1280 px and up to three on a phone, without a start page.
+- Best for A task done with both hands: **Step-by-step help article**. The only one that kept the place: one press per step in the same spot, and help for the step that goes wrong.
+- Best for Returns, refunds and late parcels: **Help with an order**. The only one that finished the return: three presses to a label, a last day and an amount. Five others only explain it.
+- Best for Matters that take days: **My support requests**. The only one that said where the complaint stands and what is expected, before the first press. Not enough alone: it has no articles.
+- Best for Several products with different steps: **Help centre by product or audience**. After the model was chosen, only the ink article that fits it was listed. It costs one press more on every goal.
+- Best for A fault nobody can name: **Guided troubleshooter**. Four answers led to the cause without reading or typing. It does nothing for a task, a return or an old complaint.
 
 Goals:
-1. Your laptop says the machine at the front desk is gone. Get it going again.
-2. The black has run dry in the small one at your house. Fit a fresh one, doing it as you read.
-3. What came ten days ago is no good. Get rid of it and be paid back.
-4. You did all it says and it is still dead. Get hold of somebody, without telling it all twice.
-5. Hard: last week you complained about a wet carton. Find out where that stands.
+1. Our internet box was swapped on Friday and since then nothing comes out when we send something. Get it going again.
+2. The blue has run out. Put a fresh one in while your hands are busy, without losing your place.
+3. The machine that came ten days ago is the wrong one. Get our money back.
+4. Hard: it makes an awful sound and what you suggested did not work. Get a human on it who already knows what I tried.
+5. I complained about something earlier. What is happening with it, and does anybody expect something from me?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Search-first help centre | 4/5 | 1.6 | 4/5 | 5.6 | 4/5 | 1.6 | 4/5 | 5.6 | 2 |
-| Help topics grid | 4/5 | 1.6 | 4/5 | 5.6 | 4/5 | 2.4 | 4/5 | 5 | 2 |
-| Help widget | 4/5 | 1.6 | 4/5 | 5.8 | 4/5 | 1.6 | 4/5 | 5.8 | 2 |
-| Help article with side navigation | 4/5 | 1.8 | 4/5 | 5 | 4/5 | 2.4 | 4/5 | 4.6 | 2 |
-| Step-by-step help article | 2/5 | 2.6 | 2/5 | 3.2 | 2/5 | 2.8 | 2/5 | 3.2 | 6 |
-| Help with an order | 4/5 | 2.8 | 4/5 | 5 | 4/5 | 2.8 | 4/5 | 5 | 2 |
-| My support requests | 2/5 | 2 | 3/5 | 3.6 | 2/5 | 2 | 3/5 | 3.6 | 6 |
-| Help centre by product or audience | 4/5 | 2.4 | 4/5 | 5.2 | 4/5 | 3.2 | 4/5 | 4.6 | 2 |
-| Guided troubleshooter | 2/5 | 2.6 | 2/5 | 3.8 | 2/5 | 2.6 | 2/5 | 3.8 | 6 |
+| Search-first help centre | 4/5 | 1.8 | 5/5 | 5.6 | 4/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Help topics grid | 4/5 | 1.6 | 5/5 | 5.6 | 4/5 | 2.4 | 5/5 | 5.2 | 0 |
+| Help widget | 4/5 | 2.2 | 4/5 | 5.6 | 4/5 | 2.2 | 4/5 | 5.6 | 2 |
+| Help article with side navigation | 4/5 | 2.4 | 4/5 | 5 | 4/5 | 3 | 4/5 | 4.6 | 2 |
+| Step-by-step help article | 2/5 | 2.6 | 2/5 | 2.8 | 2/5 | 2.6 | 2/5 | 2.8 | 6 |
+| Help with an order | 4/5 | 2.6 | 5/5 | 5.4 | 4/5 | 2.6 | 5/5 | 5.4 | 0 |
+| My support requests | 2/5 | 1.4 | 2/5 | 3.4 | 2/5 | 1.4 | 2/5 | 3.4 | 6 |
+| Help centre by product or audience | 4/5 | 2.4 | 5/5 | 5.4 | 4/5 | 3.2 | 5/5 | 4.6 | 0 |
+| Guided troubleshooter | 2/5 | 2.2 | 2/5 | 3 | 2/5 | 2.2 | 2/5 | 3 | 6 |
 
 ## Often used with it
 

@@ -104,8 +104,8 @@ No card: the same column on the whole screen, field and button 44 px high or mor
 ## Tested by agents, not by people
 
 - Feel: Very little to do and nothing to invent. All the doubt is in the wait for the email, and the page answers most of it.
-- Reached 14 of 16 goals, 4.6 presses on average, ease 5.3 of 7
-- Easy: One field; New and returning people do exactly the same; A slip in the ending or the mail service is questioned before anything is sent
-- Hard: Two of the four presses happen outside the page; Nothing leads to colleagues; The next visit needs the mailbox again, unless a passkey is added
+- Reached 10 of 12 goals, 2.2 presses on average, ease 5.5 of 7
+- Easy: One field; New and returning people do exactly the same; Send again, junk mail and a code for another device are all on the waiting page
+- Hard: Two of the four presses happen outside the page; Send again rests for 30 seconds first; Nothing leads to colleagues
 - Still open: Open your inbox shows for every address in the demo. A product should show it only for mail services it knows
 - Verdict: ship

@@ -3,15 +3,15 @@
 
 Show what goes with a product, or could replace it, without getting in the way.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: upsell, cross-sell, frequently bought together, recommendations, product recommendations, you may also like, customers also bought, add-ons, product bundle, complementary products, accessories, compare with similar items, complete the set.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need one thing for every product page: **Recommendation row** (`recommendation-row`). It suits any product, can fill itself, and stays out of the way of the buy button.
-- If the product cannot be used without another part: **Required accessory check** (`required-accessory-check`). It asks before the order, and people who own the part do not buy a second one.
-- If the same three things are nearly always bought together: **Frequently bought together** (`frequently-bought-together`). One total and one press replace three product pages.
+- If the product cannot be used without another part: **Required accessory check** (`required-accessory-check`). It was the only one that told an owner of a battery that it fits, and sold just the charger.
+- If the same three things are nearly always bought together: **Frequently bought together** (`frequently-bought-together`). In our test the whole set took two presses, with the total known before.
 - If the extras are cheap and easily forgotten: **Basket add-ons** (`basket-add-ons`). Everybody passes the basket, and one press adds it without leaving.
 - If people hesitate between near versions and decide by figures: **Compare with similar products** (`compare-with-similar-products`). The differences stand side by side, including what is cheaper.
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Recommendation row (`recommendation-row`)
 
-A row of product cards under the page, with a heading that says why they are there. Best for: Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way. Avoid when: The person must have something to use the product, or needs figures to choose. A row is easy to scroll past.
+A row of product cards under the page, with a heading that says why they are there. Best for: Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way. Avoid when: The person must have something to use the product, or needs figures to choose. A row is easy to scroll past and asks nothing. In the test: Calm and familiar. Every card says why it is there, and nothing asks for an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/recommendation-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/recommendation-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/recommendation-row.html)
 
 ### 2. Frequently bought together (`frequently-bought-together`)
 
-This product plus two or three others with tick boxes, one total and one button. Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card. Avoid when: The extras are only loosely related, or one of them is required. Then use a row, or the required accessory check.
+This product plus two or three others with tick boxes, one total and one button. Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card. Avoid when: The extras are only loosely related, or one of them is required. Then use a row, or the required accessory check. In the test: Quick and clear: tick, watch the total, add. The number on the button removes doubt.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/frequently-bought-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/frequently-bought-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/frequently-bought-together.html)
 
 ### 3. Basket add-ons (`basket-add-ons`)
 
-Up to three small extras under a line in the basket, each added with one press. Best for: Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price. Avoid when: The extra is costly, needs reading, or is an alternative to what is in the basket. That sends people back to choosing.
+Up to three small extras under a line in the basket, each added with one press. Best for: Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price. Avoid when: The extra is costly or an alternative to what is in the basket, or the product does not work without it: this group says nothing about a missing part. In the test: Light: three small rows, one press each, and the total follows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/basket-add-ons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/basket-add-ons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/basket-add-ons.html)
 
 ### 4. Compare with similar products (`compare-with-similar-products`)
 
-A table with this product first and three similar ones beside it, line by line. Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans. Avoid when: The choice is by eye or taste, or people buy several of them, as with clothes. Then a row of pictures is better.
+A table with this product first and three similar ones beside it, line by line. Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans. Avoid when: The choice is by eye or taste, or people buy several of them, as with clothes. Then a row of pictures is better. In the test: Settles which one to buy. It reads like a good answer from shop staff.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/compare-with-similar-products.html)
 
 ### 5. Required accessory check (`required-accessory-check`)
 
-Lists what the product cannot run without; for each, add one that fits or say you have it. Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base. Avoid when: The product works out of the box. A list of nice extras dressed up as "needed" costs trust.
+Lists what the product cannot run without; for each, add one that fits or say you have it. Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base. Avoid when: The product works out of the box. A list of nice extras dressed up as "needed" costs trust. In the test: Two honest questions and then a clear "You have everything to start.".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/required-accessory-check.html)
 
 ## Pitfalls
@@ -60,11 +60,38 @@ Lists what the product cannot run without; for each, add one that fits or say yo
 - No reason on the card. "10 cm shorter" is worth more than a third picture.
 - Names cut off with dots, or prices left out, so every card has to be opened.
 - Guessing a size to save a press. The wrong gloves come back.
+- A green "In your basket" that cannot be pressed, with Undo only in a note that goes away. Leave a Remove where the button was.
+- Answers that can be changed after adding, with a button that then adds everything a second time.
 - Offering what is already in the basket, or was bought last week.
 - Adding an extra that moves the checkout button under the finger.
 - Made-up urgency: timers, "3 people are looking", a set price that is always on.
 - Alternatives in the basket or the checkout. They reopen a decision that was made.
 - Suggestions that load late and push the page down while somebody reads.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Buying a product that does not run by itself: **Required accessory check**. The only one that reached the hard goal: it said the owned battery fits and sold only the charger, $234 instead of $338. Buying everything took 3 presses.
+- Best for The fastest way to a complete set: **Frequently bought together**. Tool, battery and charger in 2 presses at both widths, with the total shown before. Required accessory check needed 3.
+- Best for Deciding whether another version suits better: **Compare with similar products**. The lighter one was found and added in 1 press, with weight, price and use side by side. In the row it was also 1 press, but that opens its page.
+- Best for One thing that suits every product page: **Recommendation row**. Reached 4 of 5 goals, more than any other option, because it holds replacements and extras. It never asks or warns.
+- Best for Small forgotten extras just before paying: **Basket add-ons**. Adding or removing takes 1 press, 4 for gloves with a missed size, and the total stays in view. Not for required parts: it did not warn when the battery was removed.
+
+Goals:
+1. Buy this tool with everything it takes to run it, in one go.
+2. This one is too tiring to hold. Pick one that is easier on the arms and take that instead.
+3. Protect my hands while I work, medium.
+4. I took one thing too many. A minute later, take just that one out again.
+5. Hard: I already own a power pack from the same maker's drill. Find out if it works here, and pay only for what I lack.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Recommendation row | 4/5 | 1 | 4/5 | 5 | 4/5 | 1 | 4/5 | 5 | 0 |
+| Frequently bought together | 3/5 | 1.6 | 3/5 | 4.2 | 3/5 | 1.6 | 3/5 | 4.2 | 2 |
+| Basket add-ons | 2/5 | 1 | 2/5 | 3.4 | 2/5 | 1 | 2/5 | 3.4 | 2 |
+| Compare with similar products | 2/5 | 0.4 | 2/5 | 3.8 | 2/5 | 0.4 | 2/5 | 3.8 | 0 |
+| Required accessory check | 3/5 | 2 | 3/5 | 4 | 3/5 | 2 | 3/5 | 4 | 0 |
 
 ## Often used with it
 

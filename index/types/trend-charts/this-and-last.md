@@ -87,6 +87,7 @@ The two switches share a line, the legend and the menu follow, then the chart at
 - [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md): The line goes on past today as a dashed line inside a band that gets wider.
+- Alternative to [Conversion rate over time](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/conversion-over-time.md) in Funnels and retention: Each step as a line by week, with a grey band for the usual ups and downs.
 
 ## Tested by agents, not by people
 

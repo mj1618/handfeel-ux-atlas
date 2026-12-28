@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices.
-- Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks.
+- Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks. storefront-screen/product-detail-page is the same page with a bar of section names that stays on top.
 - Gains: Known to everybody, no explaining; Price, version, arrival day and button are read in one look; Cheap to run: the same template for every product
 - Costs: Does not say whether it suits this buyer: they work it out from measurements and reviews; Needs good pictures, at least four; Slow for ordering several versions
 - Seen in: Microsoft Dynamics 365 Commerce, Shopify themes
@@ -100,8 +100,9 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md): Scroll through one reason at a time. The price and buy button stay on top.
 - [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
-- Alternative to [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+- [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
 - Alternative to [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
+- Alternative to [Quick view over the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md): A dialog over the product list shows enough to choose and buy, then closes.
 
 ## Tested by agents, not by people
 

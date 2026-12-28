@@ -4,7 +4,7 @@
 Tap your name on a shared tablet, enter a PIN, and press one large button.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence.
 - Avoid when: Work is done anywhere and at any time, on trust.
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A shift over midnight belongs to the day it started
 - Undo on the receipt puts everything back
 - Escape, Cancel or no touch for 30 seconds returns to the names
+- Another time for a forgotten clock-out goes in steps of 15 minutes, with Back to the first question
 
 ## States
 
@@ -94,3 +95,12 @@ On a person's own phone there is no list and no PIN: it opens on the personal sc
 - [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Timesheet exceptions review](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
+
+## Tested by agents, not by people
+
+- Feel: Large, plain and quick at the door. One right button at a time, and it never blocks you.
+- Reached 2 of 10 goals, 1.3 presses on average, ease 2 of 7
+- Easy: The button always fits what you did last; A forgotten clock-out is asked at the next clock-in, with the usual time as the first answer; Every press has a receipt with Undo
+- Hard: Name and four digits every time on the shared device; A time far from the usual one takes many presses in steps of 15 minutes
+- Still open: People cannot see or question their own earlier hours at the clock. Give them another page for that.
+- Verdict: ship-with-caveats

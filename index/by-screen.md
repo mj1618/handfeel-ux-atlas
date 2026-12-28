@@ -25,7 +25,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - listing-detail-pages (Property and rental listing; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, share-dialogs
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
 - status-pages (uptime page; incident page): timelines, status-labels, banners
-- course-home-pages (syllabus page; class page): accordions, setup-checklists, calendars, uploads, stat-tiles
+- course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, uploads, stat-tiles
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 
 ## Settings
@@ -107,7 +107,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
 - video-pages (watch page; player page): comments, search-boxes
-- lesson-pages (course player; learning page): tabs, comments, status-trackers, uploads, drawers
+- lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, uploads, drawers
 
 ## Calendar and booking
 

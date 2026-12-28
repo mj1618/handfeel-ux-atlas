@@ -97,6 +97,7 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- Alternative to [Live quiz with a host](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/live-quiz.md) in Quizzes and tests: A host runs the questions on a big screen, and everybody answers on their own phone.
 
 ## Tested by agents, not by people
 

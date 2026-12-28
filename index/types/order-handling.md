@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Order list by next action (`by-next-step`)
 
-Orders are sorted by what they need next, with one button per row for that step. Best for: The first screen of any shop back office with more than a handful of orders a day. Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station. In the test: The answer to "what now" is there before anything is pressed. Most work is one press per row.
+Orders are sorted by what they need next, with one button per row for that step. Best for: The first screen of any shop back office with more than a handful of orders a day. Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station. Take shop-orders-screen/order-table-with-detail-panel when one or two people solve problems all day and need the open order beside the list; this one when most orders need one press and no details. In the test: The answer to "what now" is there before anything is pressed. Most work is one press per row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/by-next-step.html)
 
 ### 2. Order detail page (`order-detail-page`)
@@ -43,7 +43,7 @@ One order on one page, with the next step in a box on top. Best for: Every shop:
 
 ### 3. Scan-to-pack station (`scan-to-pack`)
 
-Scan each item as it goes in the box; a wrong or extra item is caught at once. Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike. Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker. In the test: Fast and reassuring at a table. A wrong size is named at once, in words you can act on.
+Scan each item as it goes in the box; a wrong or extra item is caught at once. Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike. Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker. Take shop-orders-screen/full-screen-packing-mode when there is no scanner: each item is pressed on a tablet; this one when products have barcodes and items look alike. In the test: Fast and reassuring at a table. A wrong size is named at once, in words you can act on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/scan-to-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/previews/scan-to-pack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/order-handling/scan-to-pack.html)
 
 ### 4. Live order board (`live-order-board`)

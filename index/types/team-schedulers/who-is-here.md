@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A reception that greets people: clinics, garages, salons, service counters.
-- Avoid when: The desk mostly makes and moves bookings. Use columns, and keep this list for the day itself.
+- Avoid when: The desk mostly makes and moves bookings. Use columns, and keep this list for the day itself. Take booking-screen/front-desk when each arrival also needs a form or a payment, and booking-screen/visit-status-board when the whole team moves people between rooms; this one when the desk only greets and calls people up.
 - Gains: Who has waited longest is always on top; One press per step, also with somebody at the desk; A no-show turns into an offer to somebody else; Small to build, good on any screen
 - Costs: Does not show the staff’s day or free times later; Only true if every arrival is pressed; Names are in view, so mind who can see the screen
 - Seen in: Cliniko

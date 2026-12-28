@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections.
-- Avoid when: Everybody works in one place, or each person has one visit a day. Use the day timeline.
+- Avoid when: Everybody works in one place, or each person has one visit a day. Use the day timeline. Take maps/stops-in-order when one driver's stops only need the best order; this one when several drivers share the work and new jobs need a van.
 - Gains: Shows who is near, which a time chart cannot; A detour is a number: “+13 min”; A bad order is visible as crossed lines; Broken promises show before the customer calls
 - Costs: Needs addresses, travel times and van positions; Free time is hard to see on a map; More than about eight lines are a tangle
 - Seen in: Onfleet, ServiceM8, Jobber, Salesforce Field Service

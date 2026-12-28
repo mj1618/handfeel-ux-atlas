@@ -4,25 +4,25 @@
 Drag over the hours you worked. Your meetings are there already, one press logs them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards.
 - Avoid when: Only the number of hours counts, or most people log on a phone.
 - Gains: Gaps and double time can be seen; Meetings from the calendar need one press; Start and end times come for free
 - Costs: Slower than typing a number; Asks for exact times that nobody may need; Dragging needs a mouse, so touch and keyboard need their own way
 - Seen in: Toggl Track, Clockify, Harvest
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/calendar-time-entry.html (add `?state=new-entry`, `?state=empty`, `?state=overlap`, `?state=locked`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/calendar-time-entry.html (add `?state=new-entry`, `?state=empty`, `?state=overlap`, `?state=sent`, `?state=locked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/calendar-time-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/calendar-time-entry-phone.jpg)
 
 ## Anatomy
 
 1. Week arrows and Add time at the top
-2. Total against the target, and a key: logged, and in your calendar but not logged
+2. Total against the target with Send for approval beside it, and a key: logged, and in your calendar but not logged
 3. Day heads: weekday, date, hours, and what is missing or counted twice
 4. Grid with hours at the left and five days. One hour is 46 px
 5. Logged entry: filled, with job, length and note
 6. Calendar event that is not logged: dashed outline, its name, and "Log 1:00"
-7. Form beside the entry: job, what, from, to, length
+7. Form beside the entry: job, what, day, from, to, length
 
 ## Flow
 
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Drag over free hours. The box says its length and times. Let go and the form opens beside it
 4. Choose the job and press Log time
 5. Drag an entry to another time or day, or pull its lower edge
+6. Send for approval. If a day is short, it says which one and by how much, and asks once
 
 ## Behaviour
 
@@ -39,17 +40,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Calendar events are private until they are logged. The calendar itself is never changed
 - Whole-day events are not shown
 - Overlapping entries stand side by side with a warning line, and the day head says how much counts twice. Nothing is blocked
-- Closing the form of a new entry without saving takes the box away
+- A new box is not counted until it is saved. Closing the form or pressing anywhere else takes it away. Dragging the new box itself keeps it, and the form follows
 - Moving, pulling, logging and deleting have Undo
 - Approved weeks can be read but not changed. A press says who can open them
 - Public holidays are shaded and counted
+- A sent week is read-only and can be taken back until it is approved
 
 ## States
 
 - Default: four days, Thursday 5:00 short with two events to log
 - New entry: the box in the grid and the form beside it
 - Empty: only calendar events, each with its Log link
-- Overlap: two entries at the same time, "0:30 twice" in the day head
+- Overlap: two entries at the same time, "0:30 overlap" in the day head
+- Sent: read-only, with the time, the approver and Take back
 - Locked: an approved week, without Add time
 
 ## Keyboard
@@ -91,3 +94,11 @@ One day at a time, with a strip of the five days and their totals. One hour is 6
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+
+## Tested by agents, not by people
+
+- Feel: You see the day as it was. Meetings go in with one press, the rest takes some care with times.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.1 of 7
+- Easy: Two meetings were logged with two presses; Gaps and double time are plain to see; Everything can be moved back with Undo
+- Hard: Asks for exact times even when only the length matters; On a phone there is no dragging, so times have to be typed
+- Verdict: ship

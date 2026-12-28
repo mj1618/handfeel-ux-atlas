@@ -39,7 +39,7 @@ Pushes the page aside. The list stays usable and the panel follows your clicks. 
 
 ### 3. Bottom sheet with snap points (`half-open-sheet`)
 
-Drag it to one of three heights, so a list and a map share the screen. Best for: Maps, plans and photos on a phone, with a list or details that belong to them. Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top. In the test: Natural on a phone: the map stays alive above the list and the sheet settles at a clear height. Good for one-tap jobs, not for forms.
+Drag it to one of three heights, so a list and a map share the screen. Best for: Maps, plans and photos on a phone, with a list or details that belong to them. Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top. Take map-search-pages/map-with-bottom-sheet when you need the whole map search with filters; this one when you only need the sheet. In the test: Natural on a phone: the map stays alive above the list and the sheet settles at a clear height. Good for one-tap jobs, not for forms.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html)
 
 ### 4. Docked bottom panel (`docked-below`)

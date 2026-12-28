@@ -4,7 +4,7 @@
 Type "1h 30m" on the task itself and see what is left of the estimate.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter.
 - Avoid when: Hours are needed for payroll: nobody sees whether the day is complete.
@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Everybody sees all entries, and changes only their own. Approved ones cannot be changed
 - Adding, changing and deleting have Undo
 - The entry also appears in the timesheet of the person
+- Editing an entry changes its length, day and note. A second Enter right after logging does nothing
+- The lock on an approved entry is a button that names who can open it again
 
 ## States
 
@@ -63,7 +65,7 @@ The same block. Time and day share a row, the note and the button take the full 
 
 - The bar has a text alternative: "5:30 of 8:00"
 - The line under the field is a status, so what was understood is read out
-- The lock says "Approved, cannot be changed"
+- The lock is a button named "Approved, cannot be changed"
 
 ## Wording
 
@@ -83,3 +85,11 @@ The same block. Time and day share a row, the note and the button take the full 
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
+
+## Tested by agents, not by people
+
+- Feel: One line, and you are back at work. The estimate reacts while you type.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 3 of 7
+- Easy: The line under the field repeats what was understood before you save; No job to choose; Works the same on a phone
+- Hard: Gaps in the day stay invisible; Work that has no task cannot be written down
+- Verdict: ship

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention curve: how long customers stay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 176px; } .wrap[hidden] { display: none; } .plot { position: relative; height: 360px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .names { position: relative; margin: 0; padding: 0; list-style: none; --_g: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); } .names li { position: absolute; left: 0; right: 0; top: 0; }
+  .name { display: grid; align-content: center; width: 100%; height: 44px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 18px; text-align: left; cursor: pointer; } .name:hover { background: var(--wash-1); } .name[aria-pressed="true"] { background: var(--wash-3); } .name:focus-visible { outline-offset: -2px; } .name span { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); } .name span::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--_s); } .name.is-quiet span::before { background: var(--_g); } .name small { padding-left: 16px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .name small b { color: var(--text); font-weight: var(--fw-strong); }
+  .rest { stroke: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); stroke-width: 1.5; } .each { fill: none; stroke: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); stroke-width: 1; } .thin { stroke-dasharray: 2 5; } .cross { stroke: var(--text); shape-rendering: crispEdges; } .half { stroke: var(--text); stroke-width: 1; stroke-dasharray: 5 4; shape-rendering: crispEdges; } .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; } .lead { stroke: var(--line-press); fill: none; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .bar p { margin: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; } .bar p b { color: var(--text); font-weight: var(--fw-strong); } .bar .ui-segment button { white-space: nowrap; }
+  .halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3) var(--sp-5); margin: 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); } .halves[hidden] { display: none; } .halves dt { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); } .halves dt::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--_s); } .halves dd { margin: 2px 0 0; font-weight: var(--fw-medium); }
+  .halves h2 { grid-column: 1 / -1; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .names .is-one::before, .halves .is-one::before { background: var(--c1) !important; }
+  @media (max-width: 640px) { .tools, .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding-inline: 4px; } .wrap { grid-template-columns: minmax(0, 1fr) 112px; } .plot { height: 320px; } .name { height: 46px; padding: 0 0 0 6px; } .name span { font-size: var(--fs-12); line-height: 15px; } .name small { font-size: var(--fs-12); } .halves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="bar"><span class="ui-segment" id="by" role="group" aria-label="One line for"><button type="button" data-value="size" aria-pressed="true">Team size</button><button type="button" data-value="source" aria-pressed="false">Source</button><button type="button" data-value="half" aria-pressed="false">Joined</button><button type="button" data-value="all" aria-pressed="false">Everybody</button></span><p id="read"></p></div>
+    <div class="wrap" id="wrap"><div class="plot" id="plot" role="slider" tabindex="0"><svg aria-hidden="true"></svg></div><ul class="names" id="names" aria-label="Lines: press one to bring it out"></ul></div>
+    <dl class="halves" id="halves"></dl>
+    <div class="numbers" id="numbers" hidden></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+  /* Customers of 2026 by the month of their first payment. Month 1 is the calendar month after it. A figure counts who was still paying when that month ended. */
+  const NOW_M = 11, CUSTOMERS = PEOPLE.filter((p) => p.at[4] !== null && p.d + WINDOW <= TODAY).map((p) => { const d = dateOf(p.d + WINDOW); return { ...p, join: (d.getFullYear() - 2026) * 12 + d.getMonth() }; }).filter((p) => p.join >= 0);
+  /* The share still paying after n months, from everybody who has been here that long: each month's share that stayed, multiplied. Only months that are over. */
+  const curve = (list, upto = NOW_M - 1) => { const out = [{ s: 1, n: list.length }]; for (let n = 1; n <= upto; n++) { let were = 0, are = 0; for (const p of list) if (p.join + n <= upto && p.stay >= n - 1) { were++; if (p.stay >= n) are++; } if (!were) break; out.push({ s: out[n - 1].s * are / were, n: were, lost: were - are }); } return out; };
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, page = 4, wants = () => true }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1);
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') go(from(e)); }); el.addEventListener('pointermove', (e) => { if (wants(e)) go(from(e)); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); }); document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? count() - 1); }); el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => { const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } });
+    return { get i() { return i; }, go };
+  }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+
+  const FEW = 30, CUT = { size: SIZES.map((name, i) => [name, (p) => p.size === i]), source: SOURCES.map((name, i) => [name, (p) => p.source === i]), half: [['January to June', (p) => p.join < 6], ['Since July', (p) => p.join >= 6]], all: [['Everybody', () => true]] };
+  const WHO = { size: ['Customers working alone', 'Teams of 2 to 10', 'Teams of 11 to 50', 'Teams of more than 50'], source: ['Customers from search', 'Customers from social ads', 'Customers by referral', 'Customers from partners', 'Customers from the webinar'] };
+  const now = { by: 'size', view: 'chart', kept: null, ...{ 'month-read': { read: 4 }, 'one-line': { kept: 0 }, everybody: { by: 'all' }, 'newer-customers': { by: 'half' }, table: { view: 'table' } }[ui.state] };
+  let lines, small, seen = null, over = null, geo; const plot = $('#plot'), svg = $('svg', plot), M = NOW_M - 1, lit = () => over ?? now.kept, p100 = (s) => `${Math.round(s * 100)}%`;
+  /* The month in which a line goes under one half, read between two points. */
+  const half = (c) => { const n = c.findIndex((p) => p.s < .5); return n < 0 ? null : n - 1 + (c[n - 1].s - .5) / (c[n - 1].s - c[n].s); }, end = (l) => l.c.at(-1);
+
+  function words() {
+    const every = CUT[now.by].map(([name, is], i) => { const g = CUSTOMERS.filter(is); return { name, i, size: g.length, c: curve(g) }; }); small = every.filter((l) => l.size < 60); lines = every.filter((l) => l.size >= 60); lines.forEach((l, k) => { l.k = k + 1; l.half = half(l.c); });
+    const worst = [...lines].sort((a, b) => a.c[Math.min(6, a.c.length - 1)].s - b.c[Math.min(6, b.c.length - 1)].s)[0], all = lines[0].c;
+    $('#t').textContent = now.by === 'all' ? `Most leave early: ${100 - pct(all[2].s, 1)}% in two months, then about ${Math.max(1, Math.round(100 * (1 - (all[8].s / all[4].s) ** .25)))}% a month` : now.by === 'half' ? `Customers who joined since July stay longer: ${p100(lines[1].c[3].s)} after three months, was ${p100(lines[0].c[3].s)}` : `${WHO[now.by][worst.i]} leave soonest${worst.half ? `: half are gone after ${Math.ceil(worst.half)} months` : ''}`;
+    $('#sub').textContent = 'Share of customers still paying, by months since their first payment. Joined January to November 2026';
+    $('#names').innerHTML = lines.map((l) => `<li><button class="name ui-s${l.k}" type="button" data-k="${l.k}" aria-pressed="false"><span>${l.name}</span><small></small></button></li>`).join('');
+    $('#halves').innerHTML = `<h2>Half have left after</h2>${lines.map((l) => `<div><dt class="ui-s${l.k}">${l.name}</dt><dd>${l.half ? `${l.half.toFixed(1).replace('.0', '')} months` : `Not within ${l.c.length - 1} months`}</dd></div>`).join('')}`;
+    const rows = [...lines, ...small]; $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Share still paying, as a table"><table class="ui-table ui-table--compact"><thead><tr><th scope="col" class="is-pin">Month</th>${[...Array(M + 1)].map((_, m) => `<th scope="col" class="is-num">${m}</th>`).join('')}</tr></thead><tbody>${rows.map((l) => `<tr><th scope="row" class="is-pin">${l.name}</th>${[...Array(M + 1)].map((_, m) => `<td class="is-num">${!l.c[m] ? '' : l.size < 60 && m ? 'few' : p100(l.c[m].s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    $('#foot').textContent = `Each month counts everybody who has been here that long, so newer customers are in the early part only. A line is dotted where fewer than ${FEW} customers are behind it. December is not over and is left out.${small.length ? ` ${small.map((l) => `${l.name} has ${l.size} customers, too few for a line.`).join(' ')}` : ''}${now.by === 'all' ? ' Thin grey lines: one for each month people joined.' : ''}`;
+  }
+  function draw() {
+    const chart = now.view === 'chart'; $('#wrap').hidden = !chart; $('#halves').hidden = !chart; $('#numbers').hidden = chart; const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+    const phone = innerWidth <= 640, L = 42, R = 14, T = 12, B = 46, x = (m) => L + (W - L - R) * m / M, y = (s) => T + (H - T - B) * (1 - s); geo = { L, step: (W - L - R) / M }; let s = '';
+    for (const v of [0, .25, .5, .75, 1]) s += `<line class="${v === .5 ? 'half' : v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`;
+    for (let m = 0; m <= M; m += phone ? 2 : 1) s += `<text class="ui-chart__tick" x="${x(m)}" y="${H - 26}" text-anchor="middle">${m}</text>`; s += `<text class="ui-chart__tick" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Months since the first payment</text><text class="ui-chart__tick halo" x="${L + 4}" y="${y(.5) + 16}">Half have left</text>`;
+    if (seen !== null) s += `<line class="cross" x1="${x(seen)}" x2="${x(seen)}" y1="${T}" y2="${H - B}"/>`;
+    if (now.by === 'all') for (let c = 0; c < M; c++) { const g = CUSTOMERS.filter((p) => p.join === c); s += `<path class="each" d="${path([...Array(M - c + 1)].map((_, m) => [x(m), y(g.filter((p) => p.stay >= m).length / g.length)]))}"/>`; }
+    [...lines].sort((a, b) => (a.k === lit()) - (b.k === lit())).forEach((l) => { const on = !lit() || l.k === lit(), xy = l.c.map((p, m) => [x(m), y(p.s)]), cut = l.c.findIndex((p, m) => m && p.n < FEW), k = cut < 0 ? l.c.length : cut, cls = `ui-chart__line ${on ? `ui-s${l.k}` : 'rest'}`, w = l.k === lit() ? ' style="stroke-width:3"' : '';
+      s += `<path class="${cls}"${w} d="${path(xy.slice(0, k))}"/>`; if (cut > 0) s += `<path class="${cls} thin"${w} d="${path(xy.slice(k - 1))}"/>`; if (on && l.half && seen === null) s += `<circle class="ui-chart__dot ui-s${l.k}" cx="${x(l.half)}" cy="${y(.5)}" r="5"/>`; if (on && seen !== null && l.c[seen]) s += `<circle class="ui-chart__dot ui-s${l.k}" cx="${x(seen)}" cy="${y(l.c[seen].s)}" r="4.5"/>`; });
+    svg.innerHTML = s; const m = seen ?? M, tall = phone ? 46 : 44, spots = lines.map((l) => ({ l, want: y(end(l).s) - tall / 2 })).sort((a, b) => a.want - b.want); let down = 0; spots.forEach((o) => { o.top = Math.max(o.want, down); down = o.top + tall; }); let high = H - B + 20; for (const o of [...spots].reverse()) { o.top = Math.min(o.top, high - tall); high = o.top; }
+    spots.forEach(({ l, top }) => { const b = $(`[data-k="${l.k}"]`), p = l.c[Math.min(m, l.c.length - 1)], here = l.c[m]; b.parentNode.style.transform = `translateY(${top.toFixed(1)}px)`; b.classList.toggle('is-quiet', !!lit() && l.k !== lit()); b.setAttribute('aria-pressed', String(now.kept === l.k)); $('small', b).innerHTML = here ? `<b>${p100(here.s)}</b>${seen ? ` ${here.lost} left` : phone ? '' : ` after ${m}`}` : `<b>${p100(p.s)}</b> after ${l.c.length - 1}`; });
+    $('#read').innerHTML = seen === null ? `At the end of the lines: <b>month ${M}</b>` : seen ? `<b>Month ${seen}</b>, and who left in it` : '<b>Month 0</b>, the first payment';
+    plot.setAttribute('aria-label', 'Months since the first payment'); Object.entries({ valuemin: 0, valuemax: M, valuenow: m, valuetext: `Month ${m}: ${lines.filter((l) => (!lit() || l.k === lit()) && l.c[m]).map((l) => `${l.name} ${p100(l.c[m].s)}`).join(', ')}` }).forEach(([a, v]) => plot.setAttribute(`aria-${a}`, v));
+  }
+  const read = reader(plot, { count: () => M + 1, page: 3, at: (px) => Math.round((px - geo.L) / geo.step), read: (i) => { seen = i; draw(); } });
+  $('#names').addEventListener('click', (e) => { const b = e.target.closest('.name'); if (b) { now.kept = now.kept === +b.dataset.k ? null : +b.dataset.k; draw(); } });
+  $('#names').addEventListener('pointerover', (e) => { const b = e.target.closest('.name'); if (b && e.pointerType === 'mouse' && !now.kept && lines.length > 1) { over = +b.dataset.k; draw(); } }); $('#names').addEventListener('pointerleave', () => { over = null; draw(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && now.kept) { now.kept = null; draw(); } });
+  $('#by').addEventListener('ui:change', (e) => { now.by = e.detail.value; now.kept = over = seen = null; words(); draw(); }); $('#view').addEventListener('ui:change', (e) => { now.view = e.detail.value; draw(); });
+  $$('#by button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now.by))); $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now.view)));
+  if (now.kept === 0) now.kept = 1; words(); draw(); if (now.read) read.go(now.read); new ResizeObserver(() => draw()).observe(plot);
+</script>
+</body>
+</html>

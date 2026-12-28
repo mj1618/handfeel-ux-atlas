@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title “Help” with one line, and at the right a search field of 340 px
 2. Known problem, only while there is one
 3. Cards of the same size, four in a row: the topic, its three most read articles as links, and “All 4 articles” when there are more
-4. Contact with hours, message and phone
+4. Contact with hours, message, phone and a link to the requests already sent
 5. Topic page: all topics at the left, the articles at the right as lines with their first sentence
 
 ## Flow
@@ -88,8 +88,8 @@ The cards become lines of 68 px with the topic and a few words about it. All eig
 
 ## Tested by agents, not by people
 
-- Feel: Everything is in one look on a wide screen, and one press opens it. On a phone it is a plain topic list.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.3 of 7
-- Easy: The right article was visible before the first press; The topics stay at the left inside an article
-- Hard: On a phone the articles are hidden until a topic is pressed; The first match is already chosen in the search list, so arrow down goes to the second
+- Feel: Calm and complete: the right article was in sight before the first press. On a phone it is a plain list.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.4 of 7
+- Easy: Four goals began with a right first press and no typing; The topics stay at the left inside an article
+- Hard: On a phone the articles are hidden until a topic is pressed; Contact and own requests stand below all cards
 - Verdict: ship

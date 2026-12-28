@@ -36,9 +36,10 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
 .top { display: grid; gap: 10px; align-content: start; } .top .pic { aspect-ratio: 4 / 3; } .is-this .pic { background: var(--surface); } :root[data-dark] .is-this .pic { background: var(--tile); } .top__tag { min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .is-this .top__tag { color: var(--text); font-weight: var(--fw-medium); } .top .name { min-height: 40px; box-sizing: content-box; padding-block: 2px; margin-block: -2px; }
 .val { font-variant-numeric: tabular-nums; } .val small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .price .val { font-size: var(--fs-16); font-weight: var(--fw-strong); } .price .val small { font-weight: var(--fw-regular); } .cmp .ui-btn { width: 100%; }
 .cmp .same :is(td, th) { color: var(--text-muted); }
-.foot { margin-top: 16px; }
+.in { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: var(--h-md); font-weight: var(--fw-regular); } .in .say { gap: 6px; } .in .textbtn { min-width: 44px; }
 @media (max-width: 860px) {
-  .with { display: grid; gap: 6px; margin-bottom: 16px; } .with .ui-segment { display: flex; } .with .ui-segment button { flex: 1; }
+  .head { gap: 0; margin-bottom: 4px; } .head .ui-choice { padding-block: 12px; }
+  .with { position: sticky; top: 0; z-index: 2; display: grid; gap: 6px; margin-inline: -16px; padding: 8px 16px; margin-bottom: 8px; background: var(--surface); } html { scroll-padding-top: 96px; } .with .ui-segment { display: flex; } .with .ui-segment button { flex: 1; }
   .cmp, .cmp :is(thead, tbody) { display: block; } .cmp tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cmp thead td { display: none; } .cmp .is-off { display: none; }
   .cmp tbody th { grid-column: 1 / -1; width: auto; padding: 10px 12px 0; font-size: var(--fs-13); line-height: var(--lh-13); background: linear-gradient(var(--surface-2), var(--surface-2)) left / 50% 100% no-repeat; } .cmp :is(td, thead th) { border-top: 0; padding: 2px 12px 12px; width: auto; } .cmp thead th { padding: 12px; }
   .cmp tbody tr:last-child .is-this { border-radius: 0 0 0 var(--r-lg); }
@@ -71,9 +72,9 @@ const pic = (id) => `<span class="pic">${ART[id]}</span>`;
 /* ==== This option ==== */
 const OUT = ui.state === 'sold-out';
 const GOODS = [
-  { id: 'trimmer', art: 'trimmer', name: 'Cordless hedge trimmer, 55 cm', tag: 'Cordless, medium', short: '55 cm', price: 189, len: 55, kg: 3.4, cut: 24, power: '18 V battery', run: '50 minutes', noise: 94, use: 'Most garden hedges' },
-  { id: 'short', art: 'short', name: 'Cordless hedge trimmer, 45 cm', tag: 'Cordless, light', short: '45 cm', price: 149, len: 45, kg: 2.7, cut: 18, power: '18 V battery', run: '60 minutes', noise: 90, use: 'Small hedges, trimming above the head' },
-  { id: 'long', art: 'long', name: 'Cordless hedge trimmer, 65 cm', tag: 'Cordless, strong', short: '65 cm', price: 239, len: 65, kg: 3.9, cut: 30, power: '18 V battery', run: '40 minutes', noise: 96, use: 'Long hedges and thick branches', out: OUT },
+  { id: 'trimmer', art: 'trimmer', name: 'Cordless hedge trimmer, 55 cm', tag: 'Cordless, medium', short: '55 cm', price: 189, len: 55, kg: 3.4, cut: 24, power: '18 V battery, sold separately', run: '50 minutes', noise: 94, use: 'Most garden hedges' },
+  { id: 'short', art: 'short', name: 'Cordless hedge trimmer, 45 cm', tag: 'Cordless, light', short: '45 cm', price: 149, len: 45, kg: 2.7, cut: 18, power: '18 V battery, sold separately', run: '60 minutes', noise: 90, use: 'Small hedges, trimming above the head' },
+  { id: 'long', art: 'long', name: 'Cordless hedge trimmer, 65 cm', tag: 'Cordless, strong', short: '65 cm', price: 239, len: 65, kg: 3.9, cut: 30, power: '18 V battery, sold separately', run: '40 minutes', noise: 96, use: 'Long hedges and thick branches', out: OUT },
   { id: 'corded', art: 'corded', name: 'Corded hedge trimmer, 60 cm', tag: 'With a cable', short: 'Corded', price: 129, len: 60, kg: 3.8, cut: 20, power: 'Socket, 10 m cable', run: 'No limit', noise: null, use: 'Hedges close to the house' },
 ];
 const more = (n, unit, up, down) => n ? `${ui.icon ? '' : ''}${+Math.abs(n).toFixed(1)}${unit} ${n > 0 ? up : down}` : '';
@@ -90,23 +91,29 @@ const FACTS = [
 ];
 let here = ui.state === 'other-product' ? 'long' : 'trimmer', other = here === 'long' ? 'trimmer' : 'short', only = ui.state === 'only-differences', got = new Set();
 const order = () => [GOODS.find((p) => p.id === here), ...GOODS.filter((p) => p.id !== here)];
-function draw() {
-  const list = order(), t = list[0], cls = (p) => p === t ? 'is-this' : p.id === other ? '' : 'is-off';
-  $('#lead').textContent = `This product first, then how the others differ from it.`;
+/* On a phone two products are visible, so "the same" is judged on those two. */
+const narrow = matchMedia('(max-width: 860px)'); let away = 0;
+function draw() { $('#with').innerHTML = order().slice(1).map((p) => `<button type="button" aria-pressed="${p.id === other}" data-value="${p.id}">${p.short}</button>`).join(''); table(); }
+function table() {
+  const list = order(), t = list[0], cls = (p) => p === t ? 'is-this' : p.id === other ? '' : 'is-off', seen = narrow.matches ? list.filter((p) => cls(p) !== 'is-off') : list;
   $('#diff').checked = only;
-  $('#with').innerHTML = list.slice(1).map((p) => `<button type="button" aria-pressed="${p.id === other}" data-value="${p.id}">${p.short}</button>`).join('');
-  const rows = FACTS.map((f) => ({ ...f, same: new Set(list.map(f.v)).size === 1 })).filter((f) => !only || !f.same);
+  const facts = FACTS.map((f) => ({ ...f, same: new Set(seen.map(f.v)).size === 1 })), rows = facts.filter((f) => !only || !f.same); away = facts.length - rows.length;
+  $('#lead').textContent = away ? `${away} facts that are the same are hidden.` : 'This product first, then how the others differ from it.';
   $('#table').innerHTML = `<thead role="rowgroup"><tr role="row"><td role="cell"></td>${list.map((p) => `<th role="columnheader" scope="col" class="${cls(p)}"><div class="top"><span class="top__tag">${p === t ? 'You are looking at this' : p.tag}</span>${pic(p.art)}${p === t ? `<span class="name">${p.name}</span>` : `<a class="name" href="#${p.id}">${p.name}</a>`}${button(p, t)}</div></th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map((f) => `<tr role="row" class="${f.cls || ''}${f.same ? ' same' : ''}"><th role="rowheader" scope="row">${f.name}</th>${list.map((p) => `<td role="cell" class="${cls(p)}"><span class="val">${f.v(p)}${p !== t && f.d && f.d(p, t) ? `<small>${f.d(p, t)}</small>` : ''}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
 }
-const button = (p, t) => p.out ? '<button class="ui-btn" type="button" aria-disabled="true">Back 14 January</button>' : got.has(p.id) ? `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true" data-add="${p.id}" aria-label="In basket: ${p.name}">${ui.icon('check', 'sm')}In basket</button>` : `<button class="ui-btn${p === t ? ' ui-btn--primary' : ''}" type="button" data-add="${p.id}" aria-label="Add to basket: ${p.name}">Add to basket</button>`;
-$('#diff').onchange = (e) => { only = e.target.checked; draw(); ui.say(only ? '3 facts that are the same are hidden' : 'All facts are shown'); };
-$('#with').addEventListener('ui:change', (e) => { other = e.detail.value; for (const cell of $$('.cmp tr')) [...cell.children].slice(2).forEach((c, i) => c.classList.toggle('is-off', order()[i + 1].id !== other)); });
+const button = (p, t) => p.out ? '<button class="ui-btn" type="button" aria-disabled="true">Back 14 January</button>' : got.has(p.id) ? `<div class="in"><span class="say say--good">${ui.icon('check', 'sm')}<span>Added</span></span><button class="ui-link textbtn" type="button" data-out="${p.id}" aria-label="Remove ${p.name} from basket">Remove</button></div>` : `<button class="ui-btn${p === t ? ' ui-btn--primary' : ''}" type="button" data-add="${p.id}" aria-label="Add to basket: ${p.name}">Add to basket</button>`;
+$('#diff').onchange = (e) => { only = e.target.checked; draw(); ui.say(only ? `${away} facts that are the same are hidden` : 'All facts are shown'); };
+narrow.addEventListener('change', table);
+$('#with').addEventListener('ui:change', (e) => { other = e.detail.value; table(); });
+let last = 0;
+function swap(id, on) { got[on ? 'add' : 'delete'](id); last = Date.now(); table(); $(`[data-${on ? 'out' : 'add'}="${id}"]`)?.focus(); }
 $('#table').addEventListener('click', (e) => {
   const a = e.target.closest('a'), b = e.target.closest('[data-add]');
-  if (a) { e.preventDefault(); const before = here; here = a.hash.slice(1); other = before; draw(); const p = order()[0]; ui.say(`Now looking at ${p.name}`); ui.toast(`Now on the page of: ${p.name}`, { action: 'Back', onAction() { other = here; here = before; draw(); } }); $('.is-this .ui-btn').focus(); return; }
-  if (!b || b.getAttribute('aria-disabled') === 'true') return;
-  const p = GOODS.find((x) => x.id === b.dataset.add); got.add(p.id); b.outerHTML = button(p, order()[0]); $(`[data-add="${p.id}"]`).focus();
-  ui.toast(`${p.name} added, ${ui.money(p.price)}`, { action: 'Undo', replace: false, onAction() { got.delete(p.id); const x = $(`[data-add="${p.id}"]`); x.outerHTML = button(p, order()[0]); $(`[data-add="${p.id}"]`).focus(); } });
+  if (a) { e.preventDefault(); const before = here; here = a.hash.slice(1); other = before; draw(); const p = order()[0]; ui.say(`Now looking at ${p.name}`); ui.toast(`Now on the page of: ${p.name}`, { action: 'Back', onAction() { other = here; here = before; draw(); } }); $('.is-this :is(.ui-btn, .textbtn)').focus(); return; }
+  if (Date.now() - last < 400) return; /* the second press of a double-click must not take it out again */
+  const out = e.target.closest('[data-out]'); if (out) { swap(out.dataset.out, false); ui.toast.clear(); ui.say(`${GOODS.find((x) => x.id === out.dataset.out).name} removed`); return; }
+  if (!b) return;
+  const p = GOODS.find((x) => x.id === b.dataset.add); swap(p.id, true); ui.toast(`${p.name} added, ${ui.money(p.price)}`, { action: 'Undo', replace: false, onAction() { swap(p.id, false); } });
 });
 draw();
 </script>

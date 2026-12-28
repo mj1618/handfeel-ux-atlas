@@ -4,7 +4,7 @@
 The planned shifts are filled in already. Change only the day that was different.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Fixed hours and published rosters, where most weeks go as planned.
 - Avoid when: Hours differ every day, or the law asks for recorded start and end times.
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Only days that are over can be changed or confirmed. A week can be confirmed after its last shift
-- The plan stays visible beside every change, and As planned brings it back
+- The plan stays visible beside every change. A changed day can be changed again, and Back to the plan in its form undoes it
 - Saving the same times as the plan counts as no change
 - Sick and On leave count the planned hours. Not worked counts 0:00
 - A day with no plan is never filled in. It must be answered before confirming
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Weeks without changes need no approval. The others show only the changed days
 - Confirmed weeks can be taken back until payroll closes
 - If the roster changes later, days already confirmed stay as they are
+- A finish before the start is the next morning, up to 16 hours, and the form says so. Anything else that cannot be right is explained under the fields
+- Confirm does not swallow an open form: "Save or cancel Thursday first"
 
 ## States
 
@@ -90,3 +92,11 @@ Rows become two lines, with the hours at the right and Change under them. Total 
 - [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
 - Alternative to [Weekly date check-in](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/weekly-date-check.md) in Gantt charts, roadmaps and goals: Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
 - Alternative to [Pay preview before payday](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/pay-preview-before-payday.md) in Pay runs and payslips: Staff see their draft pay two days early and say what is missing while it can be fixed.
+
+## Tested by agents, not by people
+
+- Feel: Almost nothing to do. It opens finished and you only correct the one day that was different.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
+- Easy: A normal week is one press; Changing a day starts at the field that differs most often; Plan and real times stay side by side
+- Hard: Easy to confirm without reading; Extra work for another customer has no place of its own
+- Verdict: ship

@@ -83,6 +83,9 @@ Steps first, details below. A press on a loss moves down to its details. Loss bu
 
 ## Also consider
 
+- [Funnels and retention](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
 - [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md): One row per sign-up week shows how many are still active; press a figure to see who.
 - [Explain a selected dip](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/explain-a-selected-dip.md): Drag over the odd days on the chart; the page shows which group was different then.
 - [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
+- [Funnel drop-off list](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-drop-off-list.md) in Funnels and retention: Pick a step to list the people who stopped there, with the last thing they did.
+- Alternative to [Funnel chart](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-chart.md) in Funnels and retention: One bar per step, shorter each time, with the number lost written between them.

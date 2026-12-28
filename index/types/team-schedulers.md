@@ -38,12 +38,12 @@ A row per person, hours across, and waiting jobs on top. Choose a job and every 
 
 ### 2. Staff columns day view (`staff-columns-day`)
 
-The appointment book: a column per person, hours down the side. Press a free time to book it. Best for: Salons, clinics, studios and garages where two to eight people take bookings, often while the customer is on the phone. Avoid when: More than about eight people work at once, or jobs wait without a time. Use the day timeline.
+The appointment book: a column per person, hours down the side. Press a free time to book it. Best for: Salons, clinics, studios and garages where two to eight people take bookings, often while the customer is on the phone. Avoid when: More than about eight people work at once, or jobs wait without a time. Use the day timeline. Take booking-screen/resource-day-schedule when the page must also fill gaps from a waiting list and settle clashes; this one when you only need the day columns to put into your own page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/staff-columns-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/staff-columns-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/staff-columns-day.html)
 
 ### 3. Week capacity grid (`week-capacity`)
 
-People by days, and each cell says how many hours are left. No start times, only what still fits. Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days. Avoid when: The hour of the day matters to a customer. Use a day view.
+People by days, and each cell says how many hours are left. No start times, only what still fits. Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days. Avoid when: The hour of the day matters to a customer. Use a day view. Take gantt/who-has-too-much when you look for overload about ten weeks ahead; this one when you give new work to a person and a day in the next week or two.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/week-capacity.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/week-capacity.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/week-capacity-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/week-capacity.html)
 
 ### 4. Room and resource timeline (`stays-across-weeks`)
@@ -53,7 +53,7 @@ Rooms or vehicles as rows and days across. Each booking is a bar from the day it
 
 ### 5. Front desk arrivals list (`who-is-here`)
 
-Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step. Best for: A reception that greets people: clinics, garages, salons, service counters. Avoid when: The desk mostly makes and moves bookings. Use columns, and keep this list for the day itself.
+Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step. Best for: A reception that greets people: clinics, garages, salons, service counters. Avoid when: The desk mostly makes and moves bookings. Use columns, and keep this list for the day itself. Take booking-screen/front-desk when each arrival also needs a form or a payment, and booking-screen/visit-status-board when the whole team moves people between rooms; this one when the desk only greets and calls people up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/who-is-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/who-is-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/who-is-here.html)
 
 ### 6. Suggested staff and times (`suggested-people-and-times`)
@@ -63,7 +63,7 @@ Choose a job and get a short ranked list: this person, at this time, for these r
 
 ### 7. Dispatch map with routes (`map-and-rounds`)
 
-Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving. Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections. Avoid when: Everybody works in one place, or each person has one visit a day. Use the day timeline.
+Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving. Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections. Avoid when: Everybody works in one place, or each person has one visit a day. Use the day timeline. Take maps/stops-in-order when one driver's stops only need the best order; this one when several drivers share the work and new jobs need a van.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/map-and-rounds.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/map-and-rounds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/map-and-rounds.html)
 
 ## Pitfalls

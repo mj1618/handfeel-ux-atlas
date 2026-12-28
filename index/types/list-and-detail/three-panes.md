@@ -82,7 +82,6 @@ Three screens: folders, list, item. It opens on the list of New. Each has one wa
 - foldable: List and item when it is open, folders one swipe away. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
 - desktop: Panes in a row that slide sideways when there is no room. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/)
 - Equivalent to [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 
 ## Also consider
 
@@ -90,6 +89,7 @@ Three screens: folders, list, item. It opens on the list of New. Each has one wa
 - [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md): Drag the line between two panes to make one wider; hide what you do not need.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+- Alternative to [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 
 ## Tested by agents, not by people

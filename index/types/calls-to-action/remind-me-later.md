@@ -4,7 +4,7 @@
 Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things people buy at a certain time: tax software, insurance, courses, tickets, a move, a yearly contract
 - Avoid when: Impulse buys, or when you cannot keep the promise to write once only
@@ -87,3 +87,11 @@ One column: main call to action first, the panel below. Days wrap two in a row. 
 - [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+
+## Tested by agents, not by people
+
+- Feel: A relief: it accepts "not today" and says exactly what will happen, on which day, and that it ends there.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Easy: The button always names the date; The calendar needs no address at all; Do not remind me works at once and can be undone
+- Hard: The second panel is busier than the main offer beside it; On a phone it makes the section fill the whole screen
+- Verdict: ship

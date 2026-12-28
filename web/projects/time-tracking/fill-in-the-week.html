@@ -27,7 +27,7 @@
   .grid .off { background: color-mix(in oklab, var(--surface-2) 55%, var(--surface)); }
   .grid input.ui-cell { height: 51px; min-height: 0; padding: 0 12px; }
   .grid input::placeholder, .day input::placeholder { color: var(--text-muted); }
-  .grid input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+  .grid input.ui-cell[aria-invalid="true"], .grid input.ui-cell[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 2px var(--bad); outline-color: var(--bad); }
   .cell.has-note::after { content: ""; position: absolute; top: 0; right: 0; border: 5px solid; border-color: var(--accent) var(--accent) transparent transparent; }
   .grid tfoot :is(th, td) { height: 52px; border-top: 1px solid var(--line-press); line-height: 18px; vertical-align: middle; }
   .grid tfoot small { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); } .grid tfoot small.warn { color: var(--warn); }
@@ -162,7 +162,7 @@
         const s = sum(d), miss = d < 5 && isOver(d) && s < FULL && !w.why[d] ? FULL - s : 0;
         $(`#d-${d}`).innerHTML = s ? `${len(s)}${miss ? `<small class="warn">${len(miss)} missing</small>` : w.why[d] ? `<small>${h(w.why[d])}</small>` : ''}` : miss ? `<small class="warn">${len(miss)} missing</small>` : '';
         const p = $(`#s-${d}`); p.textContent = s ? len(s) : '–'; p.className = miss ? 'warn' : '';
-        if (d === day) $('#day-sum').innerHTML = `${len(s)}${miss ? ` <span class="warn" style="font-weight:400">${len(miss)} missing</span>` : ''}`;
+        if (d === day) $('#day-sum').innerHTML = `${len(s)}${miss ? ` <span class="warn" style="font-weight:400">${len(miss)} missing</span>` : s < FULL && w.why[d] ? ` <span class="ui-muted" style="font-weight:400">${len(FULL - s)} ${w.why[d].toLowerCase()}</span>` : ''}`;
       });
       $('#w-sum').textContent = len(n);
     }
@@ -182,28 +182,34 @@
   function note() {
     const box = $('#note'); if (!live() || !W().rows.length) { box.innerHTML = ''; return; }
     if (bad) { box.innerHTML = `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>${bad}</span></p>`; return; }
-    if (!last) { box.innerHTML = '<span class="ui-small ui-muted">Write 7:30, 7.5 or 7h 30m</span>'; return; }
+    if (!last) { box.innerHTML = '<span class="ui-small ui-muted">Write 7:30, 7.5 or 7h 30m. +1:30 adds to a cell.</span>'; return; }
     const [r, d] = last, row = W().rows[r];
     box.innerHTML = `<label for="n">Note for ${DAYS[d]}, ${h(JOBS[row.job][0])}</label><input class="ui-input" id="n" maxlength="120" value="${h(row.notes[d] ?? '')}">`;
     $('#n').oninput = (e) => { row.notes[d] = e.target.value.trim(); $(`#g-${r}-${d}`).parentElement.classList.toggle('has-note', !!row.notes[d]); };
   }
+  /* +1:30 adds to what the cell had, 1:30 + 2 is a sum */
+  const readCell = (text) => { const t = text.trim(); if (!t.includes('+')) return readLen(t); const p = t.split('+').map((x) => x.trim()); return p.slice(1).some((x) => !x) ? NaN : p.reduce((n, x, i) => n + (!i && !x ? was : readLen(x)), 0); };
+  let was = 0;
+  /* the figures follow while typing, so nothing jumps under the pointer when the cell is left */
+  function set(row, d, v) { if (v === row.min[d]) return; row.min[d] = v; delete W().why[`long${d}`]; if (sum(d) >= FULL) delete W().why[d]; totals(); }
   function commit(el) {
-    const r = +el.dataset.r, d = +el.dataset.d, row = W().rows[r], v = readLen(el.value), others = sum(d) - row.min[d];
+    const r = +el.dataset.r, d = +el.dataset.d, row = W().rows[r], v = readCell(el.value), others = sum(d) - row.min[d];
     const wrong = Number.isNaN(v) ? `“${h(el.value.trim())}” is not a length of time. Write 7:30, 7.5 or 7h 30m.` : v + others > 1440 ? `${DAYS[d]} would have ${len(v + others)}. A day has 24 hours.` : null;
     el.setAttribute('aria-invalid', !!wrong);
-    if (wrong) { bad = wrong; note(); return; }
-    bad = null; if (v !== row.min[d]) { row.min[d] = v; delete W().why[`long${d}`]; if (sum(d) >= FULL) delete W().why[d]; ui.say(`${DAYS[d]} ${len(sum(d))}`); }
+    if (wrong) { bad = wrong; set(row, d, was); note(); return; }
+    bad = null; set(row, d, v); if (v !== was) { was = v; ui.say(`${DAYS[d]} ${len(sum(d))}`); }
     for (const w of ['g', 'p']) { const twin = $(`#${w}-${r}-${d}`); if (twin) { twin.value = v ? len(v) : ''; twin.removeAttribute('aria-invalid'); } }
-    totals(); note();
+    note();
   }
   const sheet = $('#sheet');
-  sheet.addEventListener('focusin', (e) => { const el = e.target; if (!el.dataset.r) return; last = [+el.dataset.r, +el.dataset.d]; el.select(); if (el.getAttribute('aria-invalid') === 'true') commit(el); else { bad = null; note(); } });
+  sheet.addEventListener('input', (e) => { const el = e.target; if (!el.dataset.r) return; const d = +el.dataset.d, row = W().rows[el.dataset.r], v = readCell(el.value); set(row, d, Number.isNaN(v) || sum(d) - row.min[d] + v > 1440 ? was : v); });
+  sheet.addEventListener('focusin', (e) => { const el = e.target; if (!el.dataset.r) return; last = [+el.dataset.r, +el.dataset.d]; was = W().rows[last[0]].min[last[1]]; el.select(); if (el.getAttribute('aria-invalid') === 'true') commit(el); else { bad = null; note(); } });
   sheet.addEventListener('change', (e) => { if (e.target.dataset.r) commit(e.target); });
   sheet.addEventListener('keydown', (e) => {
     const el = e.target; if (!el.dataset.r) { if (el.dataset.day && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); goDay((day + (e.key === 'ArrowRight' ? 1 : 6)) % 7); $(`#t-${day}`).focus(); } return; }
     const r = +el.dataset.r, d = +el.dataset.d, where = el.id[0], whole = el.selectionStart === 0 && el.selectionEnd === el.value.length;
     const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], Enter: [e.shiftKey ? -1 : 1, 0], ArrowLeft: (whole || el.selectionEnd === 0) && where === 'g' ? [0, -1] : 0, ArrowRight: (whole || el.selectionStart === el.value.length) && where === 'g' ? [0, 1] : 0 }[e.key];
-    if (e.key === 'Escape') { const m = W().rows[r].min[d]; el.value = m ? len(m) : ''; el.removeAttribute('aria-invalid'); bad = null; note(); el.select(); return; }
+    if (e.key === 'Escape') { set(W().rows[r], d, was); el.value = was ? len(was) : ''; el.removeAttribute('aria-invalid'); bad = null; note(); el.select(); return; }
     if (!go) return; e.preventDefault();
     const to = $(`#${where}-${r + go[0]}-${d + go[1]}`); commit(el); if (el.getAttribute('aria-invalid') === 'true') { el.select(); return; } if (to) to.focus(); else el.select();
   });
@@ -232,7 +238,7 @@
     else if (b.id === 'go') {
       const wrong = $$('#sheet [aria-invalid="true"]').find((x) => x.offsetParent); if (wrong) { wrong.focus(); toast('One cell cannot be read. Correct it first.', { kind: 'warn' }); return; }
       const n = $$('#asks li').length; if (n) { $('#asks .ui-btn').focus(); $('#asks').scrollIntoView({ block: 'nearest' }); ui.say(`${many(n, 'question')} first`); toast(`Answer ${many(n, 'question')} first`, { kind: 'warn' }); return; }
-      if (at === 2) { toast('This week is not over yet. You can send it on Sunday.'); return; }
+      if (at === 2) { toast('This week is not over yet. You can send it on Sunday.', { kind: 'info' }); return; }
       toast.clear(); w.status = 'sent'; draw(); $('#back').focus();
     }
   });

@@ -43,7 +43,7 @@ One tab per language. Choose Python once and every example shows Python. Best fo
 
 ### 3. Code diff (`code-diff`)
 
-Removed lines in red, added lines in green, in one column or side by side. Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change. Avoid when: Teaching something new: people then need the finished code, not the way to it. For prose use tracked changes.
+Removed lines in red, added lines in green, in one column or side by side. Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change. Avoid when: Teaching something new: people then need the finished code, not the way to it. For prose use tracked changes. versions-suggestions/side-by-side-diff is the same view, and there people also choose any two versions, comment on a line and see where lines moved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-diff.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/previews/code-diff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/code-blocks/code-diff.html)
 
 ### 4. JSON viewer (`json-viewer`)

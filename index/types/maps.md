@@ -36,7 +36,7 @@ Address, opening hours and the way in as text, with one place on a map beside it
 
 ### 2. Split list and map (`list-with-map`)
 
-The same places as a list and as pins. Point at one and it lights up in the other. Best for: Shops, pick-up points, branches, customers or jobs near an address. Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does.
+The same places as a list and as pins. Point at one and it lights up in the other. Best for: Shops, pick-up points, branches, customers or jobs near an address. Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does. Take map-search-pages/split-map-and-list when people compare homes or stays by price and facts and need the whole search page, and contact-pages/office-locations-page when a few branches belong on the contact page; this one when they look for the nearest branch, pick-up point or job.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/list-with-map.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/list-with-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/list-with-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/list-with-map.html)
 
 ### 3. Service area editor (`service-area`)
@@ -46,7 +46,7 @@ Set where you deliver by distance, by district or by drawing, and test an addres
 
 ### 4. Route planner with stops (`stops-in-order`)
 
-Stops are a numbered list. Move one, and the line on the map and every time follow. Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops. Avoid when: There is a single trip from A to B: then a link to a maps app is enough.
+Stops are a numbered list. Move one, and the line on the map and every time follow. Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops. Avoid when: There is a single trip from A to B: then a link to a maps app is enough. Take team-schedulers/map-and-rounds when several drivers share the work and new jobs need a van; this one when one driver's stops only need the best order.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/maps/stops-in-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/previews/stops-in-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/maps/stops-in-order.html)
 
 ### 5. Live team map (`live-fleet`)

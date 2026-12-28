@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Four to nine tools for a text field, a record or a list.
-- Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More.
+- Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More. Take text-editors/rich-text-field when the row belongs to a text box in a form; this one for the tools of a record or a list, or for an editor of your own.
 - Gains: Every tool is one press away; Tools never move, so the hand learns them; Shows at once what can be done here
 - Costs: Holds only a few tools; Icons without words have to be learned; Takes a row even when nobody needs it
 - Seen in: IBM Carbon, as the text toolbar, Base UI, as the Toolbar part

@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a bank or money app on a computer: everyday looks, and finding out what a payment was
-- Avoid when: There is one account only, or the page has less than 1,000 px: use a single feed
+- Avoid when: There is one account only, or the page has less than 1,000 px: use a single feed. Take bank-overview-pages/accounts-beside-transactions when two panes are enough because people check balances, and transaction-history-pages/transaction-list-with-detail-panel when they work through one account to add receipts; this one when they often ask what a payment was
 - Gains: No page change between account, list and details; Says in a sentence what a payment was, with place and earlier ones; Going through the payments takes one arrow key each
 - Costs: Needs about 1,100 px; A phone gets three screens instead; Paying somebody new needs another page
 - Seen in: Mercury

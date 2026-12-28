@@ -4,7 +4,7 @@
 This product plus two or three others with tick boxes, one total and one button.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card.
 - Avoid when: The extras are only loosely related, or one of them is required. Then use a row, or the required accessory check.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. "Tick all 4" ticks the whole set, and becomes "Untick the extras"
 4. Choosing a size also ticks that product
 5. "Add 3 items to basket" adds them together. The button turns green with "3 items added", and Undo and "Go to basket" stand below it
-6. Undo takes out all of them and brings the ticks back
+6. Undo takes out all of them and brings the ticks back. "Remove" under a product takes out only that one, for as long as it is in the basket
 
 ## Behaviour
 
@@ -35,10 +35,10 @@ Rebuild it with the product's own components. Not tested yet.
 - At most 4 products with this one. Best match first; the order does not change
 - Several versions: a size field on the card. Nothing is guessed. Pressing the button without a size marks the field and puts the focus there; nothing is added until it is solved
 - Sold out: the card stays with the date it returns, has no box, and does not count in the total of all
-- Already in the basket: marked, cannot be ticked again, and not counted
+- Already in the basket: marked, with "Remove" beside the mark, cannot be ticked again, and not counted. Its size is plain text and no longer a field
 - This product can be unticked too, for people who own it already
 - If you give a discount for the set, it is a line of its own, "Set price, $15.00 less", and says which ticks it needs. The figures show the price after it
-- After adding, nothing moves: the button stays where it was, so a second press does nothing
+- After adding, the button stays under the finger, so a second press does nothing. Ticking one more changes the words to "1 more ticked"
 - Everything is added in one request: all or nothing. If one just sold out, say which one and add nothing
 
 ## States
@@ -47,8 +47,8 @@ Rebuild it with the product's own components. Not tested yet.
 - All ticked: total of all, "Untick the extras"
 - Size missing: red field with "Choose a size, or untick the gloves"
 - Sold out: one card without a box, "The 3 in stock together"
-- Already in basket: this product is marked, button switched off with "Tick at least one item."
-- Added: green button, marks on the cards, Undo and Go to basket
+- Already in basket: this product is marked, "0 more ticked", button switched off, "1 item in your basket" with "Go to basket"
+- Added: green button, a mark and "Remove" on each card, Undo and Go to basket
 
 ## Keyboard
 
@@ -87,3 +87,12 @@ One row per product: box, picture 84 px, words, price. The plus signs go. Total 
 - [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
 - [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
 - [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+
+## Tested by agents, not by people
+
+- Feel: Quick and clear: tick, watch the total, add. The number on the button removes doubt.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: Tool and battery with charger in two presses, total known before; A press on the picture ticks it; Remove under each product takes out one and leaves the rest
+- Hard: Ticking the gloves does not ask for the size; the first press on Add was answered with an error; No way to say that you own the battery already; Offers nothing to replace the product
+- Still open: On a phone the total and button start near the bottom of the screen, below four rows
+- Verdict: ship

@@ -4,7 +4,7 @@
 A band at the end of the page with one sentence, one line and one button.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The end of any page that explains something: features, prices, a case study, a help article for visitors
 - Avoid when: The page is a tool or a form, or the same button is already in sight just above
@@ -28,7 +28,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. The reader reaches the end and reads the heading
 2. Shape 3: they check the answer to their last doubt without leaving
 3. The button opens the sign-up page, where the heading repeats the promise
-4. Back returns to the same scroll position, with the focus on the button that was pressed
+4. After sending, "Use another address" brings the field back with the old address selected
+5. Back returns to the same scroll position, with the focus on the button that was pressed
 
 ## Behaviour
 
@@ -83,3 +84,11 @@ One column. The button fills the width of the band and the quiet link stands cen
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
 - [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
+
+## Tested by agents, not by people
+
+- Feel: One clear sentence and one obvious button. You know what it costs before you press.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.4 of 7
+- Easy: The button reads the same in all three shapes and leads to a page with the same promise; Back returns to the same place on the page; The shape with questions answers price, import and leaving without a press
+- Hard: Nothing for somebody who is interested but not today; Nobody to ask
+- Verdict: ship

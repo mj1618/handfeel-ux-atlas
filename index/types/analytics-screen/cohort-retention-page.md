@@ -80,6 +80,8 @@ The first column stays in place and the weeks scroll sideways. A press on a figu
 
 ## Also consider
 
+- [Funnels and retention](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts.md): See where people drop out, and whether customers stay.
 - [Funnel analysis page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
 - [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- [Retention cohort table](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.

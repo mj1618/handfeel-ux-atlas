@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - Without an account the work is written to the browser at every change, and is there again after a reload
 - Not now closes the dialog and changes nothing. It is not asked again by itself
 - The email has an account: send a sign-in link, and add this invoice next to the ones that are there. Never replace, never merge
-- Until that link is opened the bar keeps saying the invoice is only in this browser
+- Until that link is opened the bar keeps saying the invoice is only in this browser, with Send again beside it. Opening the link signs in and gives this invoice the next number of that account
 - Once saved there is no Save button. Every change is saved, and Start empty becomes New invoice: the saved one stays and the next number starts
 - Start empty and Remove line can be undone
 - Sign in on the top bar takes the work along
@@ -47,8 +47,8 @@ Rebuild it with the product's own components.
 - Trying: the example, a quiet bar
 - Changed: the bar warns, Save is filled
 - Save dialog: customer and total, email, Save invoice, Not now
-- Has an account: "You already have an account", what was sent and what will happen
-- Saved: account button in the top bar with Send the link again and Change the address
+- Has an account: "You already have an account", what was sent and what will happen. After the link: "Saved. INV-2047 is in your account, beside your other invoices"
+- Saved: the bar says where the link went and until when to open it, with Send again and Change address in the same line. The account button in the top bar offers both too, and Sign out
 - Empty: "There is nothing to save yet", and no buttons in the bar. Email to customer appears once there is an amount
 - Sent: the line under the title says to whom
 
@@ -94,8 +94,8 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 ## Tested by agents, not by people
 
 - Feel: You are working before you notice there was no form. The email question comes when you ask to save, so it feels fair.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
-- Easy: Nothing to fill in before the first result; The bar always says whether the work is saved; A reload loses nothing
-- Hard: No way to colleagues; A known address ends in a trip to the mailbox; On a phone the bar takes 99 px of the 844, and more when it says where the link went
+- Reached 10 of 12 goals, 1.8 presses on average, ease 5.7 of 7
+- Easy: Nothing to fill in before the first result; The bar always says whether the work is saved, and where the link went; A reload keeps the invoice
+- Hard: No way to colleagues; A known address needs a trip to the mailbox before the work is saved; On a phone the bar takes three lines of text and a button once the link is sent
 - Still open: Work without an account is kept for one browser tab in the demo. A product should keep it longer
 - Verdict: ship

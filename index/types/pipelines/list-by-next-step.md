@@ -89,6 +89,7 @@ One column. Who and how on the first line with the time at the right, then the d
 - [Sales task list with contact panel](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/task-list-with-contact-panel.md) in CRM screens: Today’s calls, emails and visits on the left; the person, the reason and the form beside them.
 - Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md) in To-do cards and insights: Lists regulars who are late against their own habit, with the message ready to send.
 - Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- Alternative to [Funnel drop-off list](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-drop-off-list.md) in Funnels and retention: Pick a step to list the people who stopped there, with the last thing they did.
 
 ## Tested by agents, not by people
 

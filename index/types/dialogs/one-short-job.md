@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Quick adds and edits from a list: a task, a customer, a new name.
-- Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in.
+- Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in. Take form-layouts/quick-then-more when the record has many more fields, which can be filled in now or later; this one when the few fields are all there is.
 - Gains: People stay in their list and see the new row appear; One clear job; Quick with the keyboard alone
 - Costs: The page behind cannot be used: looking something up means throwing away what was typed; Typed text can be lost, so closing needs care; No address: a reload loses it
 - Seen in: Atlassian Design System (modal dialog), IBM Carbon (transactional modal)
@@ -88,9 +88,10 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md): Long text scrolls in the middle while the title and buttons stay in place.
-- Alternative to [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - Alternative to [Picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md): Search a long list, tick what you want and add it all at once.
 - Alternative to [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
+- Alternative to [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
 
 ## Tested by agents, not by people
 

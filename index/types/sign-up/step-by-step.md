@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Business products that need the company, the country or a plan before the first screen makes sense
 - Avoid when: Email and password are enough to start. Ask the rest later, where it is used
-- Gains: Each screen has one easy question and says why it is asked; The account is saved after step 1, so stopping loses nothing; The first screen inside is set up: name, currency, tax and plan; A typo in the email stays in sight beside the next steps
+- Gains: Each screen has one easy question and says why it is asked; The account is saved after step 1, so stopping loses nothing; The first screen inside is set up: name, currency, tax and plan; On a wide screen a typo in the email stays in sight beside the next steps
 - Costs: Twice the presses of a single page, and every step is a place to stop; Tempts teams to add questions nobody needs yet; Says nothing about colleagues who are here already, except a line of advice; Half-finished accounts, which need an email that brings people back
 - Seen in: Shopify (email, business location, account), Slack (email, code, then the workspace)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/step-by-step.html (add `?state=account`, `?state=plan`, `?state=resume`, `?state=exists`, `?state=done`)
@@ -102,8 +102,8 @@ The list becomes a bar in three parts across the top, each with its name: done a
 ## Tested by agents, not by people
 
 - Feel: Calm. Each screen asks one easy thing and says what it is for, and you always see what is left.
-- Reached 12 of 14 goals, 4.8 presses on average, ease 5.7 of 7
-- Easy: The list shows the answers so far, so a wrong one is noticed; Back, the list and the browser's Back all keep what was typed; The first page inside already carries the company name and the plan
-- Hard: Twice the presses of the single page for a person who only wants in; Colleagues: only advice to ask for an invitation
-- Still open: Coming back later through sign-in can only be seen as a demo state; The demo accepts any password of 8 characters or more for an existing account
+- Reached 10 of 12 goals, 2.4 presses on average, ease 5.5 of 7
+- Easy: On a wide screen the list shows the answers so far, so a wrong one is noticed; A reload in the middle keeps the step and what was typed in it; The first page inside already carries the company name and the plan
+- Hard: Twice the presses of the single page for a person who only wants in; On a phone the typed email is out of sight in the later steps
+- Still open: The demo accepts any password of 8 characters or more for an existing account
 - Verdict: ship

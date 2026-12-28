@@ -4,7 +4,7 @@
 One email field that says what comes and how often, and confirms in the same place.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: News, dates, new articles and waiting lists, for people who are not ready to buy
 - Avoid when: You have nothing regular to send, or the person needs an answer from you
@@ -86,3 +86,11 @@ One column: words, field, button at full width, then the small print. The error 
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+
+## Tested by agents, not by people
+
+- Feel: Quick and honest. What comes, when and how long it takes are all there before you type.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.6 of 7
+- Easy: One field and one button; The last issue opens in place, and Escape brings you back to its link; After a failed send the address was still there and the second press worked
+- Hard: It is not finished on the page: a link in the inbox still has to be pressed
+- Verdict: ship

@@ -51,7 +51,7 @@ A slim dark strip with one piece of news and a link. Close it once and it never 
 
 ### 5. Cookie consent banner (`consent-choices`)
 
-A panel at the bottom asks about cookies, with equal buttons for yes and no. Best for: Public sites and shops that count visits, personalise or advertise. Avoid when: You only use what the site needs to work. Then do not ask; explain it on the privacy page. In the test: A fair question: no is as easy as yes, and the shop works before the answer.
+A panel at the bottom asks about cookies, with equal buttons for yes and no. Best for: Public sites and shops that count visits, personalise or advertise. Avoid when: You only use what the site needs to work. Then do not ask; explain it on the privacy page. Take privacy-choices/consent-settings-page when people come back to change their answer; this one when you ask for the first time. In the test: A fair question: no is as easy as yes, and the shop works before the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/consent-choices.html)
 
 ### 6. Combined banner with count (`several-in-one`)

@@ -4,7 +4,7 @@
 Press Start and Stop. If it ran too long, it asks when you really stopped.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Desk work that changes between customers during the day and is billed by time.
 - Avoid when: People work fixed shifts, or away from the computer that measures them.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Correction panel inside the bar, only when something looks wrong: a question, the reason, a bar with the worked and the silent part, three answers
 3. Entries by day, newest first, each day with its total
 4. Entry: what, job and customer, "Corrected" when it was changed, times, length, Continue, Edit
-5. Add time by hand at the top right
+5. Add time by hand at the top right: what, job, day, from and to
 
 ## Flow
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Only one timer runs at a time, for the person and not for the browser tab. It survives closing the page
 - Idle means no key and no mouse for 15 minutes. The question comes when the person is back, never while they are away
-- The timer keeps running until the question is answered. Nothing is cut without asking
+- The timer keeps running until the question is answered. Stop is hidden meanwhile, so the answers are the only way out and the long time cannot be saved by mistake
 - Take out: the entry ends where the silence began, and a new one starts now with the same words
 - A timer over 10 hours, or past midnight, gets the question "Did you stop at", with the last activity as the proposal
 - Another time accepts 5, 5:15, 5.15 pm and 17:15, and only between the start and now
@@ -45,6 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Under a minute is not saved
 - Every stop, correction and deletion has Undo
 - An entry without a job is kept and marked "No job yet"
+- Continue on another entry while the question is open ends the first one at the proposed time, not now
+- An entry over 16 hours is refused: "That would be 22:40. Is it am or pm?"
 
 ## States
 
@@ -64,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-What, job, then the time beside a wide button, one under the other. The three answers are full-width buttons. Times stand under the name of the entry. Editing opens as a sheet from the bottom. A lock screen or home screen control stops it without opening the app.
+What, job, then the time beside a wide button, one under the other. The three answers are full-width buttons. Times stand under the name of the entry with a pencil; pressing them opens the entry as a sheet from the bottom. A lock screen or home screen control stops the timer without opening the app.
 
 ## Accessibility
 
@@ -94,3 +96,12 @@ What, job, then the time beside a wide button, one under the other. The three an
 - [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 - Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
+
+## Tested by agents, not by people
+
+- Feel: Good while you work, and it asks a fair question when it ran too long. Weak for looking back at a week.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 4 of 7
+- Easy: A timer left on is repaired in one or two presses; The question shows why it is asked, with the worked and the silent part; A corrected entry keeps its first times
+- Hard: Adding forgotten work by hand is the longest way of all options; Nothing says that a day is short
+- Still open: On a phone a tap on the dimmed page beside an open sheet also presses what lies under it, here Stop. Undo is offered. The cause is in the kit.
+- Verdict: ship-with-caveats

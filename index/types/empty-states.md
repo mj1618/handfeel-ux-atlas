@@ -58,7 +58,7 @@ Says that everything is done, and asks for nothing. Best for: Inboxes, approvals
 
 ### 6. Sample data state (`example-filled-in`)
 
-Fills the page with marked sample data until the first real data arrives. Best for: Dashboards and reports that make no sense when empty. Avoid when: People could mistake the figures for real ones. In the test: It explains the report better than any sentence. One real order then looks bare after the full sample.
+Fills the page with marked sample data until the first real data arrives. Best for: Dashboards and reports that make no sense when empty. Avoid when: People could mistake the figures for real ones. Take first-run/sample-workspace when the whole product looks empty at first; this one when it is a single page, such as a report. In the test: It explains the report better than any sentence. One real order then looks bare after the full sample.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html)
 
 ### 7. Waiting for data state (`waiting-for-data`)

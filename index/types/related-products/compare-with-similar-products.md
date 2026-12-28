@@ -4,7 +4,7 @@
 A table with this product first and three similar ones beside it, line by line.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans.
 - Avoid when: The choice is by eye or taste, or people buy several of them, as with clothes. Then a row of pictures is better.
@@ -25,16 +25,16 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The person reads the first rows: price, then what each is good for
-2. The switch hides rows with the same value in all columns
+2. The switch hides rows with the same value in all visible columns, and the line under the heading says how many
 3. Pressing a name opens that product. There the same table has it in the first column, and this one moves beside it
-4. "Add to basket" on any column adds it from here, with Undo
+4. "Add to basket" on any column adds it from here. "Added" and "Remove" then stand in the place of the button
 
 ## Behaviour
 
 - The shop picks the others: one cheaper, one better, one of another kind. Never only dearer ones
 - 4 products at most, this one included. More belongs on a comparison page
 - Differences are told in words without good or bad colours: lighter is not better for everybody
-- A missing fact reads "Not stated by the maker". Never a dash, and never a row left out because the seller looks bad in it
+- A missing fact reads "Not stated by the maker". Never a dash, and never a row left out because the seller looks bad in it. What costs extra is said too: "18 V battery, sold separately"
 - No difference is shown when it is zero or when one value is missing
 - Sold out: the column stays, and the button gives the day it returns
 - The switch keeps its position from product to product during the visit
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Default: 4 products, 11 facts
-- Only differences: 8 facts
+- Only differences: 8 facts, and 7 on a phone when the two shown share the battery. "3 facts that are the same are hidden."
 - Sold out: one button reads "Back 14 January"
 - Other product: opened from the table, now in the first column
 - Fewer than two good matches: the table is left out
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-This product stays at the left and one other stands beside it. Buttons above the table, "45 cm, 65 cm, Corded", change the other one. The name of the fact stands above the two values.
+This product stays at the left and one other stands beside it. Buttons above the table, "45 cm, 65 cm, Corded", change the other one and stay at the top while scrolling. "The same" is judged on the two products in view. The name of the fact stands above the two values.
 
 ## Accessibility
 
@@ -84,3 +84,12 @@ This product stays at the left and one other stands beside it. Buttons above the
 - [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
+
+## Tested by agents, not by people
+
+- Feel: Settles which one to buy. It reads like a good answer from shop staff.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.8 of 7
+- Easy: The weight row says "0.7 kg lighter", and that one can be added from the table; Says "sold separately" for the battery, so the cheap prices are not a trap; On a phone two columns with a switch at the top read well
+- Hard: Only for replacing the product: no gloves, no battery to buy; Eleven rows are longer than the screen at both widths
+- Still open: On a wide screen the names scroll away before the last rows
+- Verdict: ship

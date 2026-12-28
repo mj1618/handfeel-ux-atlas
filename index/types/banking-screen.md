@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Three-pane account view (`three-pane-account-view`)
 
-Accounts on the left, payments in the middle, the chosen payment explained on the right. Best for: The first page of a bank or money app on a computer: everyday looks, and finding out what a payment was. Avoid when: There is one account only, or the page has less than 1,000 px: use a single feed.
+Accounts on the left, payments in the middle, the chosen payment explained on the right. Best for: The first page of a bank or money app on a computer: everyday looks, and finding out what a payment was. Avoid when: There is one account only, or the page has less than 1,000 px: use a single feed. Take bank-overview-pages/accounts-beside-transactions when two panes are enough because people check balances, and transaction-history-pages/transaction-list-with-detail-panel when they work through one account to add receipts; this one when they often ask what a payment was.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banking-screen/three-pane-account-view.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/three-pane-account-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/previews/three-pane-account-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/banking-screen/three-pane-account-view.html)
 
 ### 2. Send a payment, step by step (`send-a-payment`)

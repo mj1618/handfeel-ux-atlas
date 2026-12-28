@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 - Empty: the password rule is visible, the bar is grey
 - Easy password: one red part and the reason in words
 - Good and very good: two or three green parts and the word
-- Has an account: title "You already have an account", the address with Change, password, Sign in, Email me a link instead. The link turns to Send it again and a line says where it went
+- Has an account: title "You already have an account", the address with Change, password, Sign in, Email me a link instead. The link turns to Send it again and a line says where it went. Once signed in: "Welcome back, Emma" and the latest invoices, not the first tasks of a new person
 - No email yet: "What is your email?", one field, Create account, Sign up another way
 - Inside, not confirmed: the line about the link above the list
 - Bank not available yet: a lock and "Confirm your email first" in the place of the button
@@ -106,9 +106,9 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 
 ## Tested by agents, not by people
 
-- Feel: Fast and familiar. The line under the password says why a weak one is weak, and a known email simply becomes sign-in.
-- Reached 14 of 16 goals, 3.4 presses on average, ease 5.5 of 7
-- Easy: Two fields, everything fits one phone screen; A wrong address or password is explained in words, beside the field; A known email leads to sign-in with the address filled in
-- Hard: Colleagues: the page can only say to ask them for an invitation; A password with the product's name is refused, which surprises before the reason is read
-- Still open: The demo accepts any password of 8 characters or more for an existing account
+- Feel: Fast and familiar. A weak password is explained in words, and a known email simply turns the page into sign-in.
+- Reached 10 of 12 goals, 1.8 presses on average, ease 5.5 of 7
+- Easy: Two fields, and the whole form fits one phone screen; A wrong address is corrected in two presses, without leaving the first page inside; The product works at once, so a late email stops nobody
+- Hard: Colleagues: the page can only say to ask them for an invitation; After a reload the password has to be typed again
+- Still open: The demo accepts any password of 8 characters or more for an existing account; In the demo a reload after signing up shows the empty form again
 - Verdict: ship

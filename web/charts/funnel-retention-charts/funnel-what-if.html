@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What-if funnel: how many more would pay if a step improved</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6) var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .steps { margin: 0; padding: 0; list-style: none; } .steps > li { padding: var(--sp-4) 0 var(--sp-4); border-top: 1px solid var(--line); } .steps > li:last-child { border-bottom: 1px solid var(--line); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: baseline; } .line label { font-weight: var(--fw-medium); } .line .val { font-variant-numeric: tabular-nums; color: var(--text-muted); } .line .val b { color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .track { position: relative; padding: 6px 0 24px; } .track .ui-range { display: block; width: 100%; margin: 0; } .mark { position: absolute; bottom: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; } .mark::before { content: ""; position: absolute; bottom: 100%; height: 8px; border-left: 2px solid var(--text-muted); } .mark.is-now { transform: translateX(calc(-100% + 1px)); padding-right: 3px; } .mark.is-now::before { right: 0; } .mark.is-best { transform: translateX(-1px); padding-left: 3px; color: var(--text); } .mark.is-best::before { left: 0; border-color: var(--text); }
+  .win { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-4); min-height: 32px; } .win p { margin: 0; color: var(--text-muted); } .win p b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .win .is-over { color: var(--warn); }
+  .sum { position: sticky; top: var(--sp-4); display: grid; gap: var(--sp-4); } .sum h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .sum .big { margin: 0; color: var(--text); font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); } .sum p { margin: 0; color: var(--text-muted); } .sum p b { color: var(--text); font-weight: var(--fw-strong); }
+  .mini { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .mini div { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); line-height: 18px; } .mini div span:last-child { font-variant-numeric: tabular-nums; color: var(--text-muted); } .mini i { position: relative; display: block; height: 14px; margin-top: 3px; background: var(--surface-2); } .mini i::before, .mini i::after { content: ""; position: absolute; inset: 0 auto 0 0; } .mini i::before { width: calc(var(--t) * 100%); background: repeating-linear-gradient(135deg, var(--c1) 0 2px, color-mix(in oklab, var(--c1) 18%, var(--surface)) 2px 5px); } .mini i::after { width: calc(var(--v) * 100%); background: var(--c1); } .mini .is-less i::after { width: calc(var(--t) * 100%); }
+  .phonebar { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } }
+  @media (max-width: 640px) { .sum > div { display: none; } html { --bar-bottom: 72px; } .demo { padding-bottom: 96px; } .tools > .ui-btn { flex: 1; } .phonebar { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px var(--sp-4) calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .phonebar b { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .phonebar span { color: var(--text-muted); text-align: right; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><button class="ui-btn" type="button" id="best">All at their best</button><button class="ui-btn" type="button" id="reset">Back to today</button></div></header>
+    <div class="two"><ol class="steps" id="steps" aria-label="Steps: drag one to see what changes"></ol>
+      <aside class="sum" aria-labelledby="s-t"><div><h2 id="s-t">Paying customers from one month</h2><p class="big" id="s-n"></p></div><ul class="mini" id="mini" aria-label="People at each step, now and with the change"></ul><p id="s-m"></p></aside></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<div class="phonebar" data-ui-foot><b id="p-n"></b><span id="p-m"></span></div>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+
+  const VERB = ['', 'create a project', 'invite a teammate', 'add a card', 'pay the first month'], OF = ['', 'of trials started', 'of those with a project', 'of those who invited', 'of those with a card'];
+  const month = (m) => counts(PEOPLE.filter((p) => p.month === m)), base = month(11), rate = [1, ...base.slice(1).map((v, i) => v / base[i])];
+  /* The best finished month of this year for each step, with at least a hundred people behind it. */
+  const best = [null, ...[1, 2, 3, 4].map((s) => [...Array(10)].map((_, k) => { const c = month(k + 1); return { m: k + 1, r: c[s] / c[s - 1], n: c[s - 1] }; }).filter((b) => b.n >= 100).sort((a, b) => b.r - a.r)[0])];
+  const paid = (r) => r.reduce((a, b) => a * b, base[0]), win = (s, r) => Math.round(paid(rate.map((v, i) => (i === s ? r : v)))) - base[4], gains = [1, 2, 3, 4].map((s) => win(s, best[s].r)), lead = gains.indexOf(Math.max(...gains)) + 1;
+  const worth = (() => { const p = PEOPLE.filter((q) => q.month === 11 && reach(q) === 4); return p.reduce((t, q) => t + PRICE[q.size], 0) / p.length; })(), money = (n) => `$${num(n)}`;
+  let now = [...rate]; const p100 = (v) => Math.round(v * 100), set = (s, r) => { now[s] = Math.abs(p100(r) - p100(rate[s])) < 1 ? rate[s] : r; };
+  if (ui.state === 'default') set(lead, best[lead].r); if (ui.state === 'all-at-best') best.forEach((b, s) => b && set(s, Math.max(rate[s], b.r))); if (ui.state === 'beyond-best') set(2, .85); if (ui.state === 'gets-worse') set(1, .6);
+
+  const pos = (v) => `calc(9px + (100% - 18px) * ${(v).toFixed(4)})`;
+  $('#steps').innerHTML = [1, 2, 3, 4].map((s) => { const near = Math.abs(best[s].r - rate[s]) < .005; return `<li data-s="${s}"><div class="line"><label for="r${s}">${STEPS[s]} <span class="ui-muted" style="font-weight:400">${OF[s]}</span></label><span class="val"></span></div>
+    <div class="track"><input class="ui-range" type="range" id="r${s}" min="0" max="100" step="1"><span class="mark is-now" style="left:${pos(rate[s])}">${near ? 'Now, and the best' : 'Now'}</span>${near ? '' : `<span class="mark is-best" style="left:${pos(best[s].r)}">Best ${p100(best[s].r)}%</span>`}</div>
+    <div class="win"><p></p><button class="ui-btn ui-btn--sm" type="button"></button></div></li>`; }).join('');
+
+  function draw() {
+    const total = Math.round(paid(now)), more = total - base[4], changed = [1, 2, 3, 4].filter((s) => now[s] !== rate[s]), one = changed.length === 1 ? changed[0] : 0, atBest = one && p100(now[one]) === p100(best[one].r);
+    $('#t').textContent = !changed.length ? `Most to win: getting people to ${VERB[lead]}` : more > 0 ? `${more} more customers a month if ${one ? `${p100(now[one])}% ${VERB[one]}` : 'these steps improve'}${atBest ? ' again' : ''}` : more < 0 ? `${-more} fewer customers a month${one ? ` if only ${p100(now[one])}% ${VERB[one]}` : ''}` : 'About the same number of customers';
+    $('#sub').textContent = 'Drag a step to see what it would bring. Starting point: the 1,221 free trials of November 2026'.replace('1,221', num(base[0]));
+    [1, 2, 3, 4].forEach((s) => { const li = $(`[data-s="${s}"]`), g = win(s, now[s]), b = p100(best[s].r), isBest = p100(now[s]) >= b, input = $('input', li), over = p100(now[s]) > b; if (document.activeElement !== input || +input.value !== p100(now[s])) input.value = p100(now[s]); input.setAttribute('aria-valuetext', `${p100(now[s])}%, ${g >= 0 ? `${g} more` : `${-g} fewer`} customers`);
+      $('.val', li).innerHTML = now[s] === rate[s] ? `<b>${p100(now[s])}%</b>` : `${p100(rate[s])}% <span aria-hidden="true">→</span><span class="ui-sr">to</span> <b>${p100(now[s])}%</b>`;
+      $('.win p', li).innerHTML = now[s] === rate[s] ? (gains[s - 1] > 0 ? `As in ${MON[best[s].m - 1]}: <b>${gains[s - 1]} more</b> customers${s === lead ? ', the most to win' : ''}` : 'Already at its best this year') : over ? `<b>${g} more</b> customers. <span class="is-over">Higher than any month this year</span>` : g ? `<b>${Math.abs(g)} ${g > 0 ? 'more' : 'fewer'}</b> customers from this step alone` : 'Too little to change the number of customers';
+      const btn = $('button', li); btn.textContent = now[s] !== rate[s] ? 'Undo' : `Set to ${b}%`; btn.hidden = now[s] === rate[s] && gains[s - 1] <= 0; btn.setAttribute('aria-label', now[s] !== rate[s] ? `Undo: ${STEPS[s]} back to ${p100(rate[s])}%` : `Set ${STEPS[s]} to its best, ${b}%`); });
+    let a = base[0]; const then = now.map((r) => (a *= r)); $('#mini').innerHTML = STEPS.map((name, s) => { const v = base[s] / base[0], t = then[s] / base[0]; return `<li class="${t < v ? 'is-less' : ''}"><div><span>${name}</span><span>${num(base[s])}${Math.round(then[s]) !== base[s] ? ` → ${num(then[s])}` : ''}</span></div><i style="--v:${v};--t:${Math.max(t, 0)}"></i></li>`; }).join('');
+    $('#s-n').innerHTML = `${num(total)} <small>${more ? `${more > 0 ? '+' : '−'}${Math.abs(more)}, now ${base[4]}` : 'as in November'}</small>`; const cash = Math.round(Math.abs(more) * worth / 10) * 10, cautious = Math.round(more / 2);
+    $('#s-m').innerHTML = !more ? `A new customer pays <b>${money(worth)}</b> a month on average.` : more > 0 ? `About <b>${money(cash)}</b> more in monthly payments, from each month of trials. If the extra people are only half as keen as the others: <b>${cautious}</b> more customers.` : `About <b>${money(cash)}</b> less in monthly payments, from each month of trials.`;
+    $('#p-n').textContent = `${num(total)} customers`; $('#p-m').textContent = more ? `${more > 0 ? '+' : '−'}${Math.abs(more)} a month, ${more > 0 ? '+' : '−'}${money(cash)}` : 'As in November';
+    $('#foot').textContent = 'The other steps keep their November rates, so this is a sum, not a promise. Best: the highest of January to October, for months with at least 100 people at the step.';
+    $('#reset').setAttribute('aria-disabled', String(!changed.length)); $('#best').setAttribute('aria-disabled', String([1, 2, 3, 4].every((s) => now[s] === rate[s] ? gains[s - 1] <= 0 : p100(now[s]) === p100(best[s].r))));
+  }
+  $('#steps').addEventListener('input', (e) => { const s = +e.target.closest('[data-s]').dataset.s; set(s, p100(rate[s]) === +e.target.value ? rate[s] : +e.target.value / 100); draw(); });
+  $('#steps').addEventListener('change', () => ui.say(`${num(Math.round(paid(now)))} customers`));
+  $('#steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = +b.closest('[data-s]').dataset.s; now[s] = now[s] !== rate[s] ? rate[s] : best[s].r; draw(); ui.say($('#t').textContent); });
+  $('#reset').addEventListener('click', (e) => { if (e.currentTarget.ariaDisabled === 'true') return; const was = now; now = [...rate]; draw(); ui.toast('Back to the November rates', { action: 'Undo', onAction() { now = was; draw(); } }); }); $('#best').addEventListener('click', (e) => { if (e.currentTarget.ariaDisabled === 'true') return; best.forEach((b, s) => { if (b) now[s] = gains[s - 1] > 0 ? b.r : rate[s]; }); draw(); ui.say($('#t').textContent); });
+  draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results with targeted practice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, question, answers ---- */
+body { background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__name { min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+h1, h2, h3 { text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.big { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; } .q__t { margin: 0; font-size: 18px; line-height: 27px; font-weight: var(--fw-strong); text-wrap: pretty; } .q__how { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); }
+.opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .opt > .ui-icon { width: 20px; height: 20px; } .opt > :is(.ui-check, .ui-radio) { justify-self: center; margin: 0; }
+label.opt { cursor: pointer; } label.opt:hover { background: var(--wash-1); border-color: var(--text-muted); } label.opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } label.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } label.opt :focus-visible { outline: 0; }
+.opt small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } li.opt { border-color: var(--line); }
+li.opt.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 7%, var(--surface)); } li.opt.is-right > .ui-icon { color: var(--good); } li.opt.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } li.opt.is-wrong > .ui-icon { color: var(--bad); } li.opt:is(.is-right, .is-wrong) small { color: var(--text); }
+.ring { width: 14px; height: 14px; justify-self: center; border: 1.5px solid var(--line-field); border-radius: 50%; }
+/* the picture: an email, drawn as text so that it can be read aloud */
+.mail { margin: var(--sp-4) 0 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 21px; } .mail header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .mail header span { color: var(--text-muted); } .mail header b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mail div { padding: 14px 16px 16px; } .mail p { margin: 0 0 10px; } .mail i { display: inline-block; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-style: normal; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding: 6px var(--sp-3); gap: var(--sp-2); } }
+@media (max-width: 640px) { .opt > small { grid-column: 2 / -1; } .big { font-size: 22px; line-height: 28px; } .opt { padding: 11px 12px; } }
+/* ---- this option ---- */
+.sheet { width: 100%; max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .lead { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.sum { display: grid; gap: var(--sp-5); } .sum__b { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; }
+.scale { position: relative; height: 34px; } .scale__t { height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .scale__t span { display: block; height: 100%; background: var(--text); } .scale__p { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .scale small { position: absolute; top: 14px; transform: translateX(-50%); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; }
+.sec { margin-top: var(--sp-10); } .sec > h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; }
+.topics { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .topics li { display: grid; grid-template-columns: minmax(0, 1fr) 92px 52px 116px; align-items: center; gap: var(--sp-4); min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 22px; } .topics li > .ui-btn { justify-self: end; } .topics b { font-weight: var(--fw-medium); } .topics small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+.pips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .pips i { height: 8px; border-radius: 2px; border: 1px solid var(--line-field); } .pips i.on { border-color: transparent; background: var(--text); }
+.miss details { border-bottom: 1px solid var(--line); } .miss details:first-of-type { border-top: 1px solid var(--line); } .miss summary { display: flex; align-items: start; gap: 10px; padding: 13px 0; font-size: var(--fs-14); line-height: 21px; cursor: pointer; list-style: none; } .miss summary::-webkit-details-marker { display: none; } .miss summary > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--text-muted); transition: transform var(--dur-1); } .miss details[open] > summary { font-weight: var(--fw-strong); } .miss details[open] > summary > .ui-icon { transform: rotate(90deg); } .miss h3 { margin: var(--sp-5) 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+.ans { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-4) 26px; font-size: var(--fs-14); line-height: 21px; } .ans div { display: grid; grid-template-columns: 20px 104px minmax(0, 1fr); gap: 8px; } .ans dt { color: var(--text-muted); } .ans dd { margin: 0; } .ans .ui-icon { width: 18px; height: 18px; margin-top: 1px; } .ans p { margin: 4px 0 0; text-wrap: pretty; }
+.round { max-width: 640px; } .round__h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-6); color: var(--text-muted); font-size: var(--fs-14); } .round__h b { color: var(--text); font-weight: var(--fw-strong); } .round .q__t { font-size: var(--fs-20); line-height: 30px; }
+.fb { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; margin: var(--sp-5) 0 0; font-size: var(--fs-14); line-height: 21px; } .fb > .ui-icon { width: 24px; height: 24px; } .fb b { font-size: var(--fs-16); line-height: 24px; } .fb p { grid-column: 2; margin: 2px 0 0; text-wrap: pretty; } .fb.ok > .ui-icon, .fb.ok b { color: var(--good); } .fb.no > .ui-icon, .fb.no b { color: var(--bad); }
+.go { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: var(--sp-6) 0 0; border: solid var(--line); border-width: 1px 0; } .ba div { padding: var(--sp-4) 0; } .ba div + div { padding-left: var(--sp-5); border-left: 1px solid var(--line); } .ba dt { color: var(--text-muted); font-size: var(--fs-14); } .ba dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .sheet { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .topics li { grid-template-columns: 128px minmax(0, 1fr) auto; gap: 6px var(--sp-3); padding: 12px 0; } .topics li > div:first-child { grid-column: 1 / 3; } .topics li > .ui-btn { grid-column: 3; grid-row: 1 / 3; } .pips { grid-row: 2; } .topics .ui-num { grid-row: 2; font-size: var(--fs-14); } .go .ui-btn { flex: 1 1 auto; } .ans { margin-left: 0; } .ans div { grid-template-columns: 20px minmax(0, 1fr); } .ans dd { grid-column: 2; } .ans p { margin-left: 28px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost" href="#course" id="up"><i data-ui-icon="arrow-left"></i><span>Security basics</span></a></header>
+<main class="sheet" id="view"></main>
+<script>
+/* ---- the same in every option: the questions. r = right answers, h = hint, w = why, t = topic ---- */
+const TOPIC = { P: 'Passwords and sign-in', S: 'Suspicious messages', C: 'Customer data', D: 'Devices and working away', R: 'Reporting a problem' };
+const Q = {
+  1: { t: 'P', q: 'Which password is the hardest to guess?', a: ['Summer2026!', 'P@ssw0rd-Sales', 'lamp-otter-velvet-prune', 'qwerty-8841'], r: [2], h: 'Look at the length, not at the signs in it.', w: 'Length counts most. Four words picked at random are longer than the others, and nothing in them has to do with you.' },
+  2: { t: 'P', q: 'A colleague is on leave and you need a file from her account. What do you do?', a: ['Ask her to text you her password', 'Ask IT to give you access to the file', 'Try the password on the note at her desk', 'Use her computer if it is still signed in'], r: [1], h: 'Which way leaves her password with her?', w: 'A password belongs to one person. IT can open the one file for you and take the access back later.' },
+  3: { t: 'P', q: 'When do you have to change your password?', a: ['You typed it into a page that turned out to be fake', 'A site where you used the same password was hacked', '30 days have passed', 'You told it to somebody'], r: [0, 1, 3], h: 'Ask each time: may somebody else know it now?', w: 'Change it when somebody else may know it. A change every month only leads to weaker passwords.' },
+  4: { t: 'P', q: 'Your phone asks you to approve a sign-in, but you are not signing in. What do you do?', a: ['Approve it, so that it stops', 'Leave it and carry on', 'Switch the phone off', 'Deny it and tell IT'], r: [3], h: 'Somebody has got as far as this question. How?', w: 'Whoever is signing in already has your password. Deny keeps them out, and IT helps you change it.' },
+  5: { t: 'S', pic: 1, q: 'What shows most clearly that this email is not from Northline Couriers?', a: ['It has a button', 'It does not use your name', 'The address after the @ is not theirs', 'It is about a parcel'], r: [2], h: 'Compare the name of the sender with the address beside it.', w: 'The company writes from northline.example. “nrthline-parcel.example” is somebody else, whatever name stands before it.' },
+  6: { t: 'S', q: 'The director emails you: buy six gift cards today, send her the codes, and tell nobody. What do you do?', a: ['Call her on the number you already have', 'Reply and ask whether it is really her', 'Buy two cards first and wait', 'Forward it to a colleague'], r: [0], h: 'Who gets your reply, if she did not write the email?', w: 'A reply goes to whoever wrote the email. A call to a number you already have settles it in a minute.' },
+  7: { t: 'S', q: 'What is typical of a fake message?', a: ['It is very urgent', 'It asks for a password or a code', 'It has a company logo', 'The link leads somewhere else than it says'], r: [0, 1, 3], h: 'Three are right. Real messages have one of these as well.', w: 'Hurry, a request for a code and a link that does not match are the usual signs. A logo proves nothing: anybody can copy one.' },
+  8: { t: 'S', q: 'You opened a link in a fake email, but typed nothing. What now?', a: ['Nothing, because you typed nothing', 'Delete the email and leave it at that', 'Restart the computer', 'Report it now'], r: [3], h: 'Opening a page can be enough. Who can check that?', w: 'A page can do harm without a word typed. IT can check your computer and warn the others who got the same email.' },
+  9: { t: 'C', q: 'Somebody calls and asks for the address on a customer’s account. What comes first?', a: ['Read it out, it is only an address', 'Check who is calling, with the questions on the account page', 'Ask for an email instead', 'Say that you may not give it out'], r: [1], h: 'It may well be the customer. How would you know?', w: 'Customers may hear what we keep about them, but only the customers. The questions on the account page show who it is.' },
+  10: { t: 'C', q: 'The delivery company needs a list of 300 customers. How do you send it?', a: ['As an attachment to an email', 'In the chat, and delete it afterwards', 'As a link that only they can open and that expires', 'On paper with the next delivery'], r: [2], h: 'Which way can you still take back tomorrow?', w: 'An attachment stays in two mailboxes for years. A link that expires can be opened by the right people only, and closed again.' },
+  11: { t: 'C', q: 'You may keep the customer list on your own laptop, as long as you delete it on Friday.', a: ['True', 'False'], r: [1], h: 'What happens to the list if the laptop is stolen on Wednesday?', w: 'Customer data stays on company devices. Your own laptop may have no lock, no updates and no way to wipe it from afar.' },
+  12: { t: 'C', q: 'You sent customer data to the wrong person by mistake. What do you do first?', a: ['Tell the data team straight away', 'Ask the person to delete it, and leave it at that', 'Wait and see whether they reply', 'Send it again to the right person'], r: [0], h: 'Some mistakes have to be reported within 72 hours.', w: 'The data team decides who has to be told, and there is a deadline for that. The sooner they know, the easier it is.' },
+  13: { t: 'D', q: 'You leave your desk for two minutes to get a coffee. What do you do with your computer?', a: ['Nothing, it is only two minutes', 'Turn the screen off', 'Lock it', 'Close the browser'], r: [2], h: 'Two minutes are enough to send an email in your name.', w: 'Locking takes one second, and nobody can write or read anything as you.' },
+  14: { t: 'D', q: 'You find a USB stick in the car park. What do you do with it?', a: ['Plug it in to find out whose it is', 'Give it to IT without plugging it in', 'Try it in an old computer', 'Leave it at reception with a note'], r: [1], h: 'It may have been left there for somebody to find.', w: 'A stick can take over a computer the moment it is plugged in. IT can look at it safely.' },
+  15: { t: 'D', q: 'You work in a café for an afternoon. What do you do?', a: ['Sit where nobody can read your screen', 'Take the laptop with you when you order', 'Turn on the company VPN', 'Ask the next table to watch your things'], r: [0, 1, 2], h: 'Three are right.', w: 'The screen, the laptop and the network each need looking after. A stranger is not a lock.' },
+  16: { t: 'D', q: 'An update asks you to restart while you are busy. What do you do?', a: ['Do it today, at the latest when you go home', 'Put it off each time it asks', 'Turn the updates off', 'Wait until everybody else has done it'], r: [0], h: 'The update closes a hole that is known by now.', w: 'Once an update is out, the hole it closes is public. A few hours are fine, a few weeks are not.' },
+  17: { t: 'R', q: 'You lost your work phone on Saturday evening. When do you report it?', a: ['On Monday morning', 'After looking for it for two days', 'When you have a new one', 'Right away'], r: [3], h: 'The IT line answers at the weekend too.', w: 'IT can lock and wipe a phone within minutes, at any hour. Until then everything on it is open.' },
+  18: { t: 'R', q: 'Something looks odd, but you are not sure that it is a problem. Do you report it?', a: ['Yes, IT decides whether it is one', 'Only if it happens again', 'Only if a colleague thinks so too', 'No, they have enough to do'], r: [0], h: 'Who can tell the difference best?', w: 'Nine reports about nothing cost less than one that nobody sent.' },
+  19: { t: 'R', q: 'What helps IT most when you report something?', a: ['When it happened', 'What you opened or pressed', 'The message itself, or a picture of it', 'Whose fault it was'], r: [0, 1, 2], h: 'Three are right.', w: 'Time, steps and the message are what they search for. Fault does not help anybody, so leave it out.' },
+  20: { t: 'R', q: 'A colleague lost her laptop and asks you to say nothing until Monday. What do you do?', a: ['Wait until Monday', 'Help her look for it first', 'Report it now, and tell her that you did', 'Report it on Monday without her name'], r: [2], h: 'What could happen to the data over a weekend?', w: 'Two days are a long time for an open laptop. Reporting is not telling on her: it is what protects her.' },
+  21: { t: 'S', q: 'A text message says your bank account is locked and gives a link. What do you do?', a: ['Open the link and look', 'Open the bank’s app yourself', 'Reply STOP', 'Call the number in the message'], r: [1], h: 'Use a way in that you already know.', w: 'If the account is really locked, the app will say so. Links and numbers in the message belong to whoever sent it.' },
+  22: { t: 'S', q: 'A supplier emails a new bank account for the next payment. What do you do?', a: ['Change it, the email looks right', 'Reply and ask for confirmation', 'Call them on the number in our records', 'Pay half to each account'], r: [2], h: 'Their mailbox may be in other hands.', w: 'This is a common way to steal large payments. Only a call to a number you already have shows that the change is real.' },
+  23: { t: 'C', q: 'A customer asks you to delete everything we keep about her. What do you do?', a: ['Delete her account', 'Pass it on to the data team today', 'Say that it is not possible', 'Ask why'], r: [1], h: 'Some records have to be kept, others not. Who knows which?', w: 'She has a right to an answer within a month. The data team knows what has to go and what the tax office wants us to keep.' },
+  24: { t: 'C', q: 'Which of these is customer data?', a: ['A name with a phone number', 'What somebody ordered', 'A note about a complaint', 'Our own price list'], r: [0, 1, 2], h: 'Three are right.', w: 'Everything that can be traced to one person counts, notes included.' },
+  25: { t: 'C', q: 'You need test data for a new spreadsheet. What do you use?', a: ['Last month’s orders', 'Your colleagues’ addresses', 'Invented names and addresses', 'Real orders without the surnames'], r: [2], h: 'Is somebody still recognisable by street and order?', w: 'Invented data cannot leak. An address with an order leads to a person, even without a surname.' },
+  26: { t: 'D', q: 'A repair shop asks for the code of your work phone. What do you do?', a: ['Send the phone to IT for repair', 'Give the code and change it later', 'Write it on the repair slip', 'Turn the code off first'], r: [0], h: 'With the code they see everything.', w: 'IT wipes the phone before it goes out, and puts everything back afterwards.' },
+  27: { t: 'D', q: 'Your child wants to play a game on your work laptop. What do you say?', a: ['Yes, if I sit beside you', 'Yes, but no downloads', 'Yes, in a private window', 'No, it is for work only'], r: [3], h: 'One wrong press is enough, whoever makes it.', w: 'Work devices are for the person they were given to. This protects your family from blame as well.' }
+};
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const right = (id, got) => same(Q[id].r, got || []);
+const words = (id, list) => (list || []).map((i) => Q[id].a[i]).join('; ');
+const mail = () => `<figure class="mail" aria-label="The email"><header><span>From</span><b>Northline Couriers &lt;notice@nrthline-parcel.example&gt;</b><span>Subject</span><b>Your parcel is waiting</b></header><div><p>Dear customer, we could not deliver your parcel today. Pay $1.90 within 24 hours or it goes back.</p><i>Pay and deliver</i></div></figure>`;
+/* a question to answer: real radio buttons or tick boxes, so arrows, Space and Tab work by themselves */
+function ask(id, got = [], o = {}) {
+  const x = Q[id], many = x.r.length > 1, out = o.out || [];
+  return `<fieldset class="q" data-q="${id}"><legend><h2 class="q__t" tabindex="-1">${o.before || ''}${x.q}</h2>${many ? '<p class="q__how">Choose all that apply</p>' : ''}</legend>${x.pic ? mail() : ''}<div class="opts">${x.a.map((a, i) => out.includes(i)
+    ? `<div class="opt is-out">${ui.icon('x')}<span>${a}</span><small>Not this one</small></div>`
+    : `<label class="opt"><input class="${many ? 'ui-check' : 'ui-radio'}" type="${many ? 'checkbox' : 'radio'}" name="q${id}" value="${i}"${got.includes(i) ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div></fieldset>`;
+}
+/* the same question, marked. Signs and words, never only colour */
+function marked(id, got = [], o = {}) {
+  const x = Q[id];
+  return `<div class="q" data-q="${id}"><h${o.h || 2} class="q__t" tabindex="-1">${o.before || ''}${x.q}</h${o.h || 2}>${x.r.length > 1 ? `<p class="q__how">${x.r.length} are right</p>` : ''}${x.pic ? mail() : ''}<ul class="opts">${x.a.map((a, i) => {
+    const r = x.r.includes(i), g = got.includes(i);
+    return `<li class="opt ${r && (g || !o.quiet) ? 'is-right' : g ? 'is-wrong' : ''}">${r ? ui.icon('check') : g ? ui.icon('x') : '<span class="ring"></span>'}<span>${a}</span><small>${r ? (g ? 'Your answer, right' : got.length ? (x.r.length > 1 ? 'Right, you left it out' : 'Right answer') : 'Right answer') : g ? 'Your answer' : ''}</small></li>`;
+  }).join('')}</ul></div>`;
+}
+const chosen = (root) => [...root.querySelectorAll('.opts input:checked')].map((i) => +i.value);
+/* 1 to 4 choose an answer, unless somebody types */
+function numberKeys(root) {
+  document.addEventListener('keydown', (e) => {
+    if (!/^[1-9]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=radio], [type=checkbox])') || document.querySelector('dialog[open]')) return;
+    const l = root().querySelectorAll('.opts > .opt')[e.key - 1]?.querySelector('input'); if (l) { l.focus(); l.click(); }
+  });
+}
+
+/* The marked test: 20 questions, 4 per topic. Only what went wrong is listed with the answer that was given */
+const $ = (id) => document.getElementById(id), KEYS = ['P', 'S', 'C', 'D', 'R'];
+const FAIL = { 5: [0], 7: [0, 1], 8: [0], 9: [2], 10: [0], 16: [1] }, PASS = { 7: [0, 1], 10: [0], 16: [1] };
+const MORE = { S: [21, 22], C: [23, 24, 25], D: [26, 27, 14] }; /* new questions, so that nobody learns the test by heart */
+let test, done, hideAnswers, round, at, hits, stamp = 0;
+const wrongIn = (t) => Object.keys(test).map(Number).filter((id) => Q[id].t === t), ptsOf = (t) => 4 - wrongIn(t).length, total = () => KEYS.reduce((s, t) => s + ptsOf(t), 0);
+const order = () => [...KEYS].sort((a, b) => ptsOf(a) - ptsOf(b)), weak = () => order().filter((t) => ptsOf(t) < 4), next = () => weak().find((t) => !done[t]);
+const setFor = (t) => [...wrongIn(t), ...(MORE[t] || [])].slice(0, 5);
+const low = (t) => TOPIC[t][0].toLowerCase() + TOPIC[t].slice(1);
+
+function result(focus) {
+  const n = total(), pass = n >= 16, w = weak(), nx = next(); round = null;
+  $('view').innerHTML = `<section class="sum" tabindex="-1"><div><h1 class="sum__b">${n} of 20 right</h1><p class="lead">${pass ? `You passed the final test. You needed 16.` : `Not passed yet. You need 16, so ${16 - n} more.`}</p></div>
+    <div class="scale" role="img" aria-label="${n} of 20, the pass mark is 16"><div class="scale__t"><span style="width:${n * 5}%"></span></div><span class="scale__p" style="left:80%"></span><small style="left:80%">16 to pass</small></div>
+    <div class="go" style="margin-top:0">${pass ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="cert">${ui.icon('download')}Download certificate</button>` : ''}${nx ? `<button class="ui-btn ui-btn--lg ${pass ? '' : 'ui-btn--primary'}" data-go="${nx}">Practise ${low(nx)}: ${setFor(nx).length} questions</button>` : pass ? '' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="remind">Remind me when I can take it again</button>'}</div>
+    ${pass ? '' : `<p class="ui-small ui-muted" style="margin:0">${nx ? 'Takes about 3 minutes and does not change this result. ' : 'You have practised every weak topic. '}You can take the test again from tomorrow, 2:14 pm.</p>`}</section>
+    <section class="sec"><h2>By topic, weakest first</h2><ul class="topics">${order().map((t) => { const p = ptsOf(t); return `<li><div><b>${TOPIC[t]}</b>${done[t] !== undefined ? `<small>Practised today: ${done[t]} of ${setFor(t).length} right</small>` : ''}</div><span class="pips" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<i class="${i < p ? 'on' : ''}"></i>`).join('')}</span><span class="ui-num">${p} of 4</span>${p < 4 ? `<button class="ui-btn" data-go="${t}" aria-label="Practise ${low(t)}${done[t] !== undefined ? ' again' : ''}">${done[t] !== undefined ? 'Again' : 'Practise'}</button>` : ''}</li>`; }).join('')}</ul></section>
+    ${hideAnswers ? `<section class="sec"><h2>Your answers</h2><p class="ui-muted" style="margin:0">The questions stay closed until everybody has taken the test, on Friday 1 January. Until then you can see and practise the topics.</p></section>` : w.length ? `<section class="sec miss"><h2>The ${20 - n} you missed</h2>${w.map((t) => `<h3>${TOPIC[t]}</h3>${wrongIn(t).map((id) => `<details><summary>${ui.icon('chevron-right')}<span>${Q[id].q}</span></summary>${Q[id].pic ? `<div style="margin:0 0 var(--sp-4) 26px">${mail()}</div>` : ''}<dl class="ans"><div>${ui.icon('x')}<dt>Your answer</dt><dd>${words(id, test[id])}</dd></div><div>${ui.icon('check')}<dt>Right</dt><dd>${words(id, Q[id].r)}</dd></div><p>${Q[id].w}</p></dl></details>`).join('')}`).join('')}</section>` : ''}`;
+  if (focus) { scrollTo(0, 0); $('view').firstElementChild.focus({ preventScroll: true }); }
+}
+function start(t) { round = { t, set: setFor(t) }; at = 0; hits = 0; step(true); }
+function step(focus) {
+  const id = round.set[at];
+  $('view').innerHTML = `<section class="round"><p class="round__h"><span>Practising <b>${low(round.t)}</b></span><span class="ui-num">${at + 1} of ${round.set.length}</span></p><div id="qq">${ask(id, [], { before: '' })}</div><div id="fb" role="status"></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="check">Check</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="stop">Back to my result</button></div></section>`;
+  if (focus) { scrollTo(0, 0); $('qq').querySelector('.q__t').focus({ preventScroll: true }); }
+}
+function finished(focus) {
+  const { t, set } = round; done[t] = hits; const nx = next();
+  $('view').innerHTML = `<section class="round" tabindex="-1"><h1 class="big">${TOPIC[t]}: ${hits} of ${set.length} right</h1><p class="lead">${hits / set.length >= .8 ? 'You know this now. Look at it once more tomorrow, before the test.' : 'Not firm yet. Read the lesson again, it takes 6 minutes, then try another round.'}</p>
+    <dl class="ba"><div><dt>In the test</dt><dd>${ptsOf(t)} of 4</dd></div><div><dt>Just now</dt><dd>${hits} of ${set.length}</dd></div></dl>
+    <div class="go">${nx ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-go="${nx}">Next: ${low(nx)}, ${setFor(nx).length} questions</button>` : ''}<button class="ui-btn ui-btn--lg ${nx ? '' : 'ui-btn--primary'}" data-do="stop">Back to my result</button>${hits / set.length < .8 ? `<button class="ui-btn ui-btn--lg" data-do="lesson">Read the lesson</button>` : ''}</div></section>`;
+  if (focus) { scrollTo(0, 0); $('view').firstElementChild.focus({ preventScroll: true }); }
+}
+function check(b) {
+  const id = round.set[at], got = chosen($('qq'));
+  if (!got.length) { $('fb').innerHTML = `<div class="fb">${ui.icon('info')}<b>Choose an answer first</b></div>`; $('qq').querySelector('input').focus(); return; }
+  const ok = right(id, got); if (ok) hits++;
+  $('qq').innerHTML = marked(id, got); $('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ui.icon(ok ? 'check-circle' : 'x-circle')}<b>${ok ? 'Right' : 'Not right'}</b><p>${Q[id].w}</p></div>`;
+  b.dataset.do = 'next'; b.textContent = at + 1 < round.set.length ? 'Next' : 'Finish'; b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]'), b = e.target.closest('[data-do]'), up = e.target.closest('#up');
+  if (up) { e.preventDefault(); if (round) result(true); else ui.toast('The course would open here.'); return; }
+  if (g) return start(g.dataset.go); if (!b) return;
+  if (e.timeStamp - stamp < 350) return; stamp = e.timeStamp; const d = b.dataset.do;
+  if (d === 'check') check(b); else if (d === 'next') { at++; at < round.set.length ? step(true) : finished(true); } else if (d === 'stop') result(true);
+  else if (d === 'lesson') ui.toast(`The lesson “${TOPIC[round.t]}” would open here.`); else if (d === 'remind') ui.toast('We will email you tomorrow at 2:14 pm.'); else ui.toast('Certificate saved as a PDF.');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.opts input')) { e.preventDefault(); $('view').querySelector('[data-do=check]')?.click(); } });
+numberKeys(() => $('qq') || document.createElement('div'));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; test = s === 'passed' ? PASS : FAIL; done = {}; hideAnswers = s === 'topics-only';
+  if (s === 'practice') { start('S'); return; }
+  if (s === 'round-done') { round = { t: 'S', set: setFor('S') }; hits = 4; return finished(); }
+  if (s === 'all-practised') done = { S: 4, C: 5, D: 4 };
+  result();
+});
+</script>
+</body>
+</html>

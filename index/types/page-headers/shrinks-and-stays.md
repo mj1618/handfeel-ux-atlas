@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count.
-- Avoid when: The page is shorter than about three screens, or something else is already stuck to the top.
+- Avoid when: The page is shorter than about three screens, or something else is already stuck to the top. Take navbars/slims-down when the menu of the whole site must stay in reach; this one when the title and button of one page must stay.
 - Gains: Add, save or finish from any row without scrolling back; You always see which page you are on; Room for one live fact, such as 31 of 96 counted
 - Costs: 56 px of every screen, which counts on a phone; Can hide what the keyboard has moved to, unless you plan for it; A new row lands at the top, out of sight: the message must name it
 - Seen in: Carbon for IBM Products
@@ -76,13 +76,13 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 - tablet: The same line. With a keyboard attached, Enter goes to the next field here as well.
 - watch: The title fades on scrolling and the time stays. The finishing button is the last row.
 - eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
-- Equivalent to [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
 ## Also consider
 
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md): The page title on the left, one main button on the right, the rest in a menu.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
 ## Tested by agents, not by people
 

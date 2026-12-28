@@ -3,7 +3,7 @@
 
 Take the next step or get in touch, without giving more than needed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: CTA section, call to action, CTA block, newsletter signup, email capture, contact form, contact section, lead form, waitlist form, enquiry form, sticky CTA, newsletter popup, slide-in form, book a demo, request a call, remind me.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors write to you about different things: **Contact form with topic routing** (`contact-that-sorts`). Each topic goes to its own person with its own time, and some need no message at all.
 - If the page is long and mostly read on phones: **Sticky CTA bar** (`sticky-cta-bar`). The main button is out of sight after one swipe. The bar stands in for it and steps aside.
 - If the offer needs a talk before anybody can say yes: **Book a call** (`talk-to-someone`). A fixed time with a named person beats a form and waiting for an answer.
-- If many readers come once from a search and never reach the end: **Slide-in newsletter sign-up** (`slide-in-sign-up`). It asks after most of the article is read and leaves the page usable. Try the plain field first.
+- If many readers come once from a search and leave after the article: **Slide-in newsletter sign-up** (`slide-in-sign-up`). It asks when most of the article is read, and one press sends it away for good. Try the plain field first.
 - If people want it, but at another time of the year: **Remind me later** (`remind-me-later`). One message on their own day keeps them, where a newsletter would be too much.
 
 ## Compare
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. CTA banner (`closing-band`)
 
-A band at the end of the page with one sentence, one line and one button. Best for: The end of any page that explains something: features, prices, a case study, a help article for visitors. Avoid when: The page is a tool or a form, or the same button is already in sight just above.
+A band at the end of the page with one sentence, one line and one button. Best for: The end of any page that explains something: features, prices, a case study, a help article for visitors. Avoid when: The page is a tool or a form, or the same button is already in sight just above. In the test: One clear sentence and one obvious button. You know what it costs before you press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/closing-band.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/closing-band.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/closing-band-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/closing-band.html)
 
 ### 2. Newsletter sign-up (`mail-field`)
 
-One email field that says what comes and how often, and confirms in the same place. Best for: News, dates, new articles and waiting lists, for people who are not ready to buy. Avoid when: You have nothing regular to send, or the person needs an answer from you.
+One email field that says what comes and how often, and confirms in the same place. Best for: News, dates, new articles and waiting lists, for people who are not ready to buy. Avoid when: You have nothing regular to send, or the person needs an answer from you. In the test: Quick and honest. What comes, when and how long it takes are all there before you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/mail-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/mail-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/mail-field.html)
 
 ### 3. Contact form with topic routing (`contact-that-sorts`)
 
-Pick a topic above the message: it shows a quick answer, the right field and who will reply. Best for: A contact section at the end of a page when two to six teams or people answer different things. Avoid when: One person answers everything, or most questions need a long guide first.
+Pick a topic above the message: it shows a quick answer, the right field and who will reply. Best for: A contact section at the end of a page when two to six teams or people answer different things. Avoid when: One person answers everything, or most questions need a long guide first. In the test: You see who will read it and by when before you write a word. The answer to a common question comes first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/contact-that-sorts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/contact-that-sorts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/contact-that-sorts.html)
 
 ### 4. Sticky CTA bar (`sticky-cta-bar`)
 
-A slim bar with the button stays at the bottom while you scroll, until the real button is in sight. Best for: Long product, price and event pages, above all on phones, where the main button is soon out of sight. Avoid when: Short pages, long reading, forms, or a page that already has a chat button, a cookie note or a tab bar at the bottom.
+A slim bar with the button stays at the bottom while you scroll, until the real button is in sight. Best for: Long product, price and event pages, above all on phones, where the main button is soon out of sight. Avoid when: Short pages, long reading, forms, or a page that already has a chat button, a cookie note or a tab bar at the bottom. In the test: Always there without shouting, and gone as soon as the real button is in view. Still, it is always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/sticky-cta-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/sticky-cta-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/sticky-cta-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/sticky-cta-bar.html)
 
 ### 5. Book a call (`talk-to-someone`)
 
-The next free times with a named person as buttons: press one, leave a number, done. Best for: Offers that need a talk: business software, finance, health, property, courses, larger projects. Avoid when: Cheap or simple things, or when nobody can keep the times.
+The next free times with a named person as buttons: press one, leave a number, done. Best for: Offers that need a talk: business software, finance, health, property, courses, larger projects. Avoid when: Cheap or simple things, or when nobody can keep the times. In the test: The surest way to a person: you leave with a fixed minute instead of a promise.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/talk-to-someone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/talk-to-someone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/talk-to-someone.html)
 
 ### 6. Slide-in newsletter sign-up (`slide-in-sign-up`)
 
-A small card slides into the corner once you have read most of the page. Reading goes on. Best for: Articles and guides with many readers who come once from a search. Avoid when: Home pages, checkouts, forms, help for somebody in trouble, or before the visitor has read anything.
+A small card slides into the corner once you have read most of the page. Reading goes on. Best for: Articles and guides with many readers who come once from a search. Avoid when: Home pages, checkouts, forms, help for somebody in trouble, or before the visitor has read anything. In the test: Polite for what it is: late, small and gone after one press. Still an interruption.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/slide-in-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/slide-in-sign-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/slide-in-sign-up.html)
 
 ### 7. Remind me later (`remind-me-later`)
 
-Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you. Best for: Things people buy at a certain time: tax software, insurance, courses, tickets, a move, a yearly contract. Avoid when: Impulse buys, or when you cannot keep the promise to write once only.
+Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you. Best for: Things people buy at a certain time: tax software, insurance, courses, tickets, a move, a yearly contract. Avoid when: Impulse buys, or when you cannot keep the promise to write once only. In the test: A relief: it accepts "not today" and says exactly what will happen, on which day, and that it ends there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/remind-me-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/remind-me-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/previews/remind-me-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/remind-me-later.html)
 
 ## Pitfalls
@@ -78,7 +78,38 @@ Beside the main button, "Not today?" sends one reminder on the day you pick, the
 - Name, company, size and phone for something that needs an email address.
 - A sticky bar, a chat button and a cookie note on top of each other on a phone.
 - Losing the message when sending fails.
+- An error that appears as the field is left pushes the button down, and the press meant for the button misses it. Keep the focus in the field while a button is pressed.
+- "Check your inbox" with no way to correct a mistyped address.
 - A refusal that makes people feel stupid, or a cross so small that nobody hits it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Any page that ends with one thing to do: **CTA banner**. Three presses from the button to the link in the inbox, ease 7, and nothing to close or decline. It has nothing for people who want to wait or ask.
+- Best for Reaching a person when the problem needs a talk: **Book a call**. Three presses and it ends with a name and a minute, ease 7. The contact form took four and ends with a time to wait for.
+- Best for Questions of different kinds, in writing: **Contact form with topic routing**. It named the person and the time before anything was sent, and a mistake in the address cost no retyping. Only this one takes a message.
+- Best for People who like what you write but will not buy yet: **Newsletter sign-up**. Two presses, ease 7, and nothing to dismiss. The slide-in card does the same job in two presses but has to be closed by everyone else.
+- Best for A long page on a phone: **Sticky CTA bar**. The button was in sight wherever we were on the page, where the banner has to be scrolled to. The price is one press to send it away.
+- Best for Readers who leave without reaching the sign-up at the foot: **Slide-in newsletter sign-up**. It came by itself near the end and stayed away after one No thanks. Being left alone scored 5 out of 7, the lowest of all.
+- Best for People who want it, but on another day: **Remind me later**. The only one that keeps the start button and gives a "not now" its own answer: three presses with an address, or a calendar file with none.
+
+Goals:
+1. I am convinced. Get me going with it.
+2. I have a problem that only a human there can sort out. Reach one, and know when I will hear back.
+3. Not now, but do not let me forget about you.
+4. Leave me alone, I only want to read on.
+5. I slip while giving my details. Put it right without writing everything again, and be certain it went through. (The hard one.)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| CTA banner | 3/5 | 1.4 | 3/5 | 4.4 | 3/5 | 1.4 | 3/5 | 4.4 | 0 |
+| Newsletter sign-up | 3/5 | 1 | 3/5 | 4.6 | 3/5 | 1 | 3/5 | 4.6 | 0 |
+| Contact form with topic routing | 3/5 | 1.6 | 3/5 | 4.2 | 3/5 | 1.6 | 3/5 | 4.2 | 0 |
+| Sticky CTA bar | 3/5 | 1.6 | 3/5 | 4.2 | 3/5 | 1.6 | 3/5 | 4.2 | 0 |
+| Book a call | 3/5 | 1.4 | 3/5 | 4.4 | 3/5 | 1.4 | 3/5 | 4.4 | 0 |
+| Slide-in newsletter sign-up | 3/5 | 1.2 | 3/5 | 3.8 | 3/5 | 1.2 | 3/5 | 3.8 | 0 |
+| Remind me later | 4/5 | 1.8 | 4/5 | 5.6 | 4/5 | 1.8 | 4/5 | 5.6 | 0 |
 
 ## Often used with it
 

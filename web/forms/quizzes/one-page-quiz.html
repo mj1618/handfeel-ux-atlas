@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, question, answers ---- */
+body { background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__name { min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+h1, h2, h3 { text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.big { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; } .q__t { margin: 0; font-size: 18px; line-height: 27px; font-weight: var(--fw-strong); text-wrap: pretty; } .q__how { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); }
+.opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .opt > .ui-icon { width: 20px; height: 20px; } .opt > :is(.ui-check, .ui-radio) { justify-self: center; margin: 0; }
+label.opt { cursor: pointer; } label.opt:hover { background: var(--wash-1); border-color: var(--text-muted); } label.opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } label.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } label.opt :focus-visible { outline: 0; }
+.opt small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } li.opt { border-color: var(--line); }
+li.opt.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 7%, var(--surface)); } li.opt.is-right > .ui-icon { color: var(--good); } li.opt.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } li.opt.is-wrong > .ui-icon { color: var(--bad); } li.opt:is(.is-right, .is-wrong) small { color: var(--text); }
+.ring { width: 14px; height: 14px; justify-self: center; border: 1.5px solid var(--line-field); border-radius: 50%; }
+/* the picture: an email, drawn as text so that it can be read aloud */
+.mail { margin: var(--sp-4) 0 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 21px; } .mail header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .mail header span { color: var(--text-muted); } .mail header b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mail div { padding: 14px 16px 16px; } .mail p { margin: 0 0 10px; } .mail i { display: inline-block; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-style: normal; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding: 6px var(--sp-3); gap: var(--sp-2); } }
+@media (max-width: 640px) { .opt > small { grid-column: 2 / -1; } .big { font-size: 22px; line-height: 28px; } .opt { padding: 11px 12px; } }
+/* ---- this option ---- */
+.sheet { width: 100%; max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+.lead { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; }
+.item { margin-top: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); scroll-margin-top: 72px; } .item:first-child { margin-top: var(--sp-6); }
+.n { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.item.is-missing .q__t::after { content: "Not answered yet"; display: block; color: var(--bad); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-medium); }
+.why { margin: var(--sp-3) 0 0; font-size: var(--fs-14); line-height: 22px; text-wrap: pretty; }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .end p { margin: 0; color: var(--text-muted); font-size: var(--fs-14); }
+#miss { margin-top: var(--sp-6); } #miss p { margin: 0; } #miss a { white-space: nowrap; }
+.score { display: grid; gap: var(--sp-4); } .score__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .score p { margin: 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.jump { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text); font-size: var(--fs-14); text-decoration: none; font-variant-numeric: tabular-nums; } .jump a:hover { background: var(--wash-1); } .jump .ui-icon { width: 16px; height: 16px; color: var(--good); } .jump .is-bad .ui-icon { color: var(--bad); }
+@media (max-width: 640px) { .sheet { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .item { margin-top: var(--sp-6); padding-top: var(--sp-6); } .end .ui-btn { flex: 1 1 100%; } .jump a { min-height: 44px; } .score__row .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost" href="#course"><i data-ui-icon="arrow-left"></i><span>Security basics</span></a><div class="top__end"><span class="ui-small ui-muted" id="saved" role="status"></span></div></header>
+<main class="sheet">
+  <section id="intro"><h1 class="big">Quick check: 6 questions</h1><p class="lead">About 3 minutes. You need 5 right. You can try twice, and see the answers after you hand in.</p></section>
+  <section id="score" class="score" tabindex="-1" hidden></section>
+  <form id="form" novalidate>
+    <div id="list"></div>
+    <div class="ui-alert ui-alert--bad" id="miss" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"></div></div>
+    <div class="end" id="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="hand">Hand in</button><p id="count"></p></div>
+  </form>
+</main>
+<script>
+/* ---- the same in every option: the questions. r = right answers, h = hint, w = why, t = topic ---- */
+const TOPIC = { P: 'Passwords and sign-in', S: 'Suspicious messages', C: 'Customer data', D: 'Devices and working away', R: 'Reporting a problem' };
+const Q = {
+  1: { t: 'P', q: 'Which password is the hardest to guess?', a: ['Summer2026!', 'P@ssw0rd-Sales', 'lamp-otter-velvet-prune', 'qwerty-8841'], r: [2], h: 'Look at the length, not at the signs in it.', w: 'Length counts most. Four words picked at random are longer than the others, and nothing in them has to do with you.' },
+  3: { t: 'P', q: 'When do you have to change your password?', a: ['You typed it into a page that turned out to be fake', 'A site where you used the same password was hacked', '30 days have passed', 'You told it to somebody'], r: [0, 1, 3], h: 'Ask each time: may somebody else know it now?', w: 'Change it when somebody else may know it. A change every month only leads to weaker passwords.' },
+  5: { t: 'S', pic: 1, q: 'What shows most clearly that this email is not from Northline Couriers?', a: ['It has a button', 'It does not use your name', 'The address after the @ is not theirs', 'It is about a parcel'], r: [2], h: 'Compare the name of the sender with the address beside it.', w: 'The company writes from northline.example. “nrthline-parcel.example” is somebody else, whatever name stands before it.' },
+  10: { t: 'C', q: 'The delivery company needs a list of 300 customers. How do you send it?', a: ['As an attachment to an email', 'In the chat, and delete it afterwards', 'As a link that only they can open and that expires', 'On paper with the next delivery'], r: [2], h: 'Which way can you still take back tomorrow?', w: 'An attachment stays in two mailboxes for years. A link that expires can be opened by the right people only, and closed again.' },
+  13: { t: 'D', q: 'You leave your desk for two minutes to get a coffee. What do you do with your computer?', a: ['Nothing, it is only two minutes', 'Turn the screen off', 'Lock it', 'Close the browser'], r: [2], h: 'Two minutes are enough to send an email in your name.', w: 'Locking takes one second, and nobody can write or read anything as you.' },
+  18: { t: 'R', q: 'Something looks odd, but you are not sure that it is a problem. Do you report it?', a: ['Yes, IT decides whether it is one', 'Only if it happens again', 'Only if a colleague thinks so too', 'No, they have enough to do'], r: [0], h: 'Who can tell the difference best?', w: 'Nine reports about nothing cost less than one that nobody sent.' }
+};
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const right = (id, got) => same(Q[id].r, got || []);
+const words = (id, list) => (list || []).map((i) => Q[id].a[i]).join('; ');
+const mail = () => `<figure class="mail" aria-label="The email"><header><span>From</span><b>Northline Couriers &lt;notice@nrthline-parcel.example&gt;</b><span>Subject</span><b>Your parcel is waiting</b></header><div><p>Dear customer, we could not deliver your parcel today. Pay $1.90 within 24 hours or it goes back.</p><i>Pay and deliver</i></div></figure>`;
+/* a question to answer: real radio buttons or tick boxes, so arrows, Space and Tab work by themselves */
+function ask(id, got = [], o = {}) {
+  const x = Q[id], many = x.r.length > 1, out = o.out || [];
+  return `<fieldset class="q" data-q="${id}"><legend><h2 class="q__t" tabindex="-1">${o.before || ''}${x.q}</h2>${many ? '<p class="q__how">Choose all that apply</p>' : ''}</legend>${x.pic ? mail() : ''}<div class="opts">${x.a.map((a, i) => out.includes(i)
+    ? `<div class="opt is-out">${ui.icon('x')}<span>${a}</span><small>Not this one</small></div>`
+    : `<label class="opt"><input class="${many ? 'ui-check' : 'ui-radio'}" type="${many ? 'checkbox' : 'radio'}" name="q${id}" value="${i}"${got.includes(i) ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div></fieldset>`;
+}
+/* the same question, marked. Signs and words, never only colour */
+function marked(id, got = [], o = {}) {
+  const x = Q[id];
+  return `<div class="q" data-q="${id}"><h${o.h || 2} class="q__t" tabindex="-1">${o.before || ''}${x.q}</h${o.h || 2}>${x.r.length > 1 ? `<p class="q__how">${x.r.length} are right</p>` : ''}${x.pic ? mail() : ''}<ul class="opts">${x.a.map((a, i) => {
+    const r = x.r.includes(i), g = got.includes(i);
+    return `<li class="opt ${r && (g || !o.quiet) ? 'is-right' : g ? 'is-wrong' : ''}">${r ? ui.icon('check') : g ? ui.icon('x') : '<span class="ring"></span>'}<span>${a}</span><small>${r ? (g ? 'Your answer, right' : got.length ? (x.r.length > 1 ? 'Right, you left it out' : 'Right answer') : 'Right answer') : g ? 'Your answer' : ''}</small></li>`;
+  }).join('')}</ul></div>`;
+}
+const chosen = (root) => [...root.querySelectorAll('.opts input:checked')].map((i) => +i.value);
+/* 1 to 4 choose an answer, unless somebody types */
+function numberKeys(root) {
+  document.addEventListener('keydown', (e) => {
+    if (!/^[1-9]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=radio], [type=checkbox])') || document.querySelector('dialog[open]')) return;
+    const l = root().querySelectorAll('.opts > .opt')[e.key - 1]?.querySelector('input'); if (l) { l.focus(); l.click(); }
+  });
+}
+
+const SET = [1, 5, 3, 13, 10, 18], $ = (id) => document.getElementById(id);
+let got = {}, tries = 0, timer = 0;
+const num = (i) => `<span class="n">${i + 1}.</span> `;
+const open = () => SET.filter((id) => !(got[id] || []).length);
+
+function draw() {
+  $('intro').hidden = false; $('score').hidden = true; $('end').hidden = false; $('miss').hidden = true;
+  $('list').innerHTML = SET.map((id, i) => `<section class="item" id="q${i + 1}">${ask(id, got[id], { before: num(i) })}</section>`).join('');
+  count();
+}
+function count() {
+  const n = SET.length - open().length;
+  $('count').textContent = n === SET.length ? 'All 6 answered' : `${n} of 6 answered`;
+}
+$('form').addEventListener('change', (e) => {
+  const f = e.target.closest('.q'), id = +f.dataset.q; got[id] = chosen(f); count();
+  if (got[id].length) { f.closest('.item').classList.remove('is-missing'); if (!$('miss').hidden) missing(false); }
+  $('saved').textContent = 'Saving'; clearTimeout(timer); timer = setTimeout(() => { $('saved').textContent = 'Answers saved'; }, 500);
+});
+function missing(first) {
+  const left = open(); $('miss').hidden = !left.length; if (!left.length) return;
+  const links = left.map((id) => { const i = SET.indexOf(id) + 1; return `<a class="ui-link" href="#q${i}" data-go="${i}">Question ${i}</a>`; });
+  $('miss').querySelector('.ui-alert__body').innerHTML = `<p class="ui-alert__title">${left.length === 1 ? 'One question has' : left.length + ' questions have'} no answer yet</p><p>${links.join(', ')}</p>`;
+  if (first) { SET.forEach((id, i) => $('q' + (i + 1)).classList.toggle('is-missing', left.includes(id))); $('miss').focus(); $('miss').scrollIntoView({ block: 'center' }); }
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-go]');
+  if (a) { e.preventDefault(); const s = $('q' + a.dataset.go); s.scrollIntoView({ block: 'start' }); (s.querySelector('input') || s.querySelector('.q__t')).focus({ preventScroll: true }); }
+  else if (e.target.closest('a[href^="#"]')) e.preventDefault();
+});
+let busy = false;
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (busy) return;
+  if (open().length) return missing(true);
+  busy = true; $('hand').setAttribute('aria-busy', 'true');
+  setTimeout(() => { busy = false; $('hand').removeAttribute('aria-busy'); tries++; result(true); }, 600);
+});
+function result(move) {
+  const ok = SET.filter((id) => right(id, got[id])).length, pass = ok >= 5, bad = SET.filter((id) => !right(id, got[id]));
+  $('intro').hidden = true; $('end').hidden = true; $('miss').hidden = true; $('score').hidden = false; $('saved').textContent = 'Handed in 2:14 pm';
+  const again = tries < 2 && ok < 6;
+  $('score').innerHTML = `<div><h1 class="big">${ok} of 6 right. ${pass ? 'You passed.' : 'Not passed yet.'}</h1><p class="lead">${pass ? (bad.length ? 'Below you see what was wrong, and why.' : 'Every answer was right.') : `You need 5. ${again ? 'Read why below, then try once more.' : 'You have used both tries. Priya, who runs the course, will get in touch.'}`}</p></div>
+    <ol class="jump" aria-label="Your answers">${SET.map((id, i) => `<li><a href="#q${i + 1}" data-go="${i + 1}" class="${right(id, got[id]) ? '' : 'is-bad'}">${ui.icon(right(id, got[id]) ? 'check' : 'x')}<span class="ui-sr">Question </span>${i + 1}<span class="ui-sr">${right(id, got[id]) ? ', right' : ', wrong'}</span></a></li>`).join('')}</ol>
+    <div class="score__row">${pass ? '<button class="ui-btn ui-btn--primary" type="button" data-next>Next lesson</button>' : ''}${again ? `<button class="ui-btn ${pass ? '' : 'ui-btn--primary'}" type="button" id="again">Try again</button>` : ''}</div>`;
+  $('list').innerHTML = SET.map((id, i) => `<section class="item" id="q${i + 1}">${marked(id, got[id], { before: num(i), h: 2 })}<p class="why">${Q[id].w}</p></section>`).join('');
+  if (move) { scrollTo(0, 0); $('score').focus({ preventScroll: true }); }
+}
+$('score').addEventListener('click', (e) => {
+  if (e.target.closest('#again')) { got = {}; $('saved').textContent = 'Second try'; draw(); scrollTo(0, 0); document.querySelector('.q__t').focus({ preventScroll: true }); }
+  if (e.target.closest('[data-next]')) ui.toast('Lesson 4, “Suspicious messages”, would open here.');
+});
+function later() {
+  $('intro').hidden = true; $('end').hidden = true; $('miss').hidden = true; $('score').hidden = false; $('saved').textContent = 'Handed in 2:14 pm';
+  $('score').innerHTML = '<div><h1 class="big">Handed in. Your result comes later.</h1><p class="lead">Priya Raghunathan opens the answers when everybody has finished, on Friday 1 January at the latest. You get an email then.</p></div><div class="score__row"><button class="ui-btn" type="button" data-next>Next lesson</button></div>';
+  $('list').innerHTML = `<section class="item"><h2 class="q__t">What you answered</h2><dl class="ui-dl ui-dl--rows ui-dl--start" style="margin-top:var(--sp-3)">${SET.map((id, i) => `<div><dt>Question ${i + 1}</dt><dd>${words(id, got[id])}</dd></div>`).join('')}</dl></section>`;
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state; tries = 0; $('saved').textContent = '';
+  got = s === 'default' ? {} : s === 'part-done' || s === 'unanswered' ? { 1: [2], 5: [2], 13: [2], 18: [0] } : s === 'not-passed' ? { 1: [2], 5: [0], 3: [0, 3], 13: [2], 10: [0], 18: [0] } : { 1: [2], 5: [2], 3: [0, 3], 13: [2], 10: [2], 18: [0] };
+  draw();
+  if (s === 'part-done') { $('saved').textContent = 'Answers saved'; document.querySelector('.lead').textContent = 'You have answered 4 of 6. Your answers from this morning are still here.'; }
+  if (s === 'unanswered') missing(true);
+  if (s === 'passed' || s === 'not-passed') { tries = 1; result(false); }
+  if (s === 'marked-later') later();
+});
+</script>
+</body>
+</html>

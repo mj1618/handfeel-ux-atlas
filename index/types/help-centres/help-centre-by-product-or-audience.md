@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Press your product
 2. Pick an article from the short list, or type to narrow it
 3. Change product goes back to the choice
-4. Do not know the model: open the picture of the label, type the serial number, and the right page opens
+4. Do not know the model: open the picture of the label, type the serial number (the cursor is already in the field), and the right page opens
 5. A link leads to an article for another model: a notice says so and offers the fitting article or the other product
 
 ## Behaviour
@@ -54,6 +54,7 @@ Rebuild it with the product's own components.
 
 - Tab and Enter: choose a product
 - / : jump to the search in the chosen product
+- Enter in the search: open the first match, or move to it when it is only near. Escape: empty the search
 - Escape: closes the window for the serial number
 
 ## On a phone
@@ -89,7 +90,7 @@ Products are lines with a small drawing. The topics of the chosen product fold, 
 ## Tested by agents, not by people
 
 - Feel: One question first, then a short list in which everything fits your model.
-- Reached 8 of 10 goals, 2.8 presses on average, ease 4.9 of 7
-- Easy: Only the right one of ink and toner is offered; A link for another model says so and offers the fitting article; A wrong serial number is explained
-- Hard: One press more for everything; On a phone the topics are folded, so it is two more
+- Reached 8 of 10 goals, 2.8 presses on average, ease 5 of 7
+- Easy: Never two similar articles for different models in one list; Manual, supplies and warranty stand beside the articles
+- Hard: The choice is a wasted press for returns and other matters that are the same for all models
 - Verdict: ship

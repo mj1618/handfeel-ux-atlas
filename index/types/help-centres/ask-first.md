@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. “Try” with four example searches in everyday words
 5. “Asked most this month”: six articles as lines
 6. “All topics”: names with the number of articles, in two columns
-7. “Rather ask a person?”: hours, when messages are answered, Write to us, phone number
+7. “Rather ask a person?”: hours, when messages are answered, a link to the requests already sent, Write to us, phone number
 
 ## Flow
 
@@ -35,7 +35,8 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Articles with every word come first: title, then search words and topic, then the first sentence, then the steps. If none has every word, up to five with most of them follow, or with a third of them when one is in the title. The page says so
+- Articles with every word come first: title, then search words and topic, then the first sentence, then the steps. If none has every word, up to five with at least half of them follow, or a third when one is in the title. The page says so
+- Equal matches are ordered by how often people read them: “ink” gives “Replace an ink cartridge” first
 - Search words are kept with each article, in the words of customers: “stuck” finds “Clear a paper jam”
 - One wrong, missing or swapped letter is forgiven in words of four letters or more. Small words (the, my, how, cannot, need, thing, printer) are ignored
 - Results far weaker than the best one are left out
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 
 - / : jump to the search field
 - Arrow down from the field: first result. Arrow up and down: between results, and back into the field
-- Enter in the field: open the first result
+- Enter in the field: open the first result. With near matches only it moves to the first one, so nobody lands in a guess
 - Escape in the field: empty it. Escape in the results: back to the field
 
 ## On a phone
@@ -75,7 +76,7 @@ One column. The field stays at the top of the page and its text is 16 px, so the
 ## Wording
 
 - Field: “What is the problem?”, not “Search our knowledge base”
-- Nothing found: “No article about “fax number””. Never “0 results”
+- Nothing found: “No article about “fax””. Never “0 results”
 - Contact with facts: “We answer messages by tomorrow, 5 pm.”
 
 ## The same job elsewhere
@@ -97,9 +98,9 @@ One column. The field stays at the top of the page and its text is 16 px, so the
 
 ## Tested by agents, not by people
 
-- Feel: Quickest when you can say it: the answer opens under the field while you type.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
-- Easy: Whole phrases such as “how do I put new ink in the thing” found the right article; Going back from an article returned to the same words; Nothing found: the message was ready with the words in it
-- Hard: Says nothing about requests already sent; A vague phrase, “my printer is not printing anything”, put printing from a phone above the offline article
-- Still open: The order of results is only as good as the search words of each article
+- Feel: Say it in your own words and the steps are there. Fastest way in for people who can name the problem.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Easy: Everyday phrases such as “internet box swapped nothing prints” found the right article; Going back from an article returned to the same words; Nothing found: the message was ready with the words in it
+- Hard: A question about a request already sent needs the link at the very end of the page; Only as good as the search words behind each article
+- Still open: The search words of every article need work each month, from what people really typed
 - Verdict: ship

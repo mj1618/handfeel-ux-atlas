@@ -300,7 +300,10 @@ Wine glass, set of 6|Kitchen|48.95|43|
     $$('.count').forEach(diff);
   }
   function diff(i) { const p = PRODUCTS.find((x) => x.id === +i.dataset.id), d = counts.has(p.id) ? counts.get(p.id) - p.stock : null; $('.off', i.closest('tr')).textContent = d === null ? '' : d ? `${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'}` : 'Same'; }
-  $('#list').addEventListener('input', (e) => { const i = e.target, v = i.value.replace(/\D/g, ''); if (v !== i.value) i.value = v; if (v === '') counts.delete(+i.dataset.id); else counts.set(+i.dataset.id, +v); diff(i); top(); });
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+  $('#list').addEventListener('input', (e) => { if (tidying) return; const i = e.target, v = i.value.replace(/\D/g, ''); if (!undoing(e)) retype(i, v); if (v === '') counts.delete(+i.dataset.id); else counts.set(+i.dataset.id, +v); diff(i); top(); });
   $('#list').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('.count')) return; e.preventDefault(); const l = $$('.count'); l[l.indexOf(e.target) + (e.shiftKey ? -1 : 1)]?.focus(); });
 
   // The name row is stuck when the mark just above it has left the screen.

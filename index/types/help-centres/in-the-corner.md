@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - It says that a person answers, with the name. If a bot answers first, it says so
 - Outside hours the chat is a message with an email address and the time of the answer
 - No to “Did this help?” goes to the person, not to a survey
+- The greeting and the line with what the person sees stay in the chat, and the first answer is about the article that was read
 
 ## States
 
@@ -56,6 +57,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab reaches the button after the page
+- Enter in the search field: open the first article. With near matches only it moves to the first one
 - Escape in the panel: closes it and returns to the button. In a filled search field it empties the field first
 - Enter: send the message
 - The focus is not locked in, because the page stays usable
@@ -96,9 +98,9 @@ No floating button, because it covers other buttons. “Help” stands in the to
 
 ## Tested by agents, not by people
 
-- Feel: Help beside the work. No leads straight to a person who already knows the page and the article.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
-- Easy: A person answered after two presses and one line; The article stayed open when the page behind it changed; A dot on the button showed an answer that came while it was closed
-- Hard: Covers the end of the table; Everything not suggested has to be typed
-- Still open: Whether a chat of this kind works depends on people who answer within minutes
+- Feel: Help beside the work, and No leads to a person who already knows what you read.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.6 of 7
+- Easy: A person answered in the same panel after four presses, without typing anything more; The article for this page was already suggested
+- Hard: Covers the last column of the table; Long articles are narrow here
+- Still open: It needs people who really answer within minutes
 - Verdict: ship

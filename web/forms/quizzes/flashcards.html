@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- this option ---- */
+body { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; background: var(--bg); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); } .top .ui-progress { flex: 1; max-width: 420px; margin: 0 auto; } .top__n { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stage { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); width: 100%; padding: var(--sp-6) var(--sp-4) var(--sp-10); }
+.card { position: relative; display: grid; grid-template-rows: auto 1fr; width: 100%; max-width: 600px; min-height: 360px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); } .card:focus, .end:focus { outline: 0; }
+.card__h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 52px; padding: 6px 8px 0 var(--sp-6); color: var(--text-muted); font-size: var(--fs-13); }
+.face { display: grid; align-content: center; gap: var(--sp-5); padding: var(--sp-4) var(--sp-8) var(--sp-10); text-align: center; } .face h1 { margin: 0; font-size: var(--fs-24); line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.face.is-open { align-content: start; } .face.is-open h1 { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); letter-spacing: 0; } .ans { display: grid; gap: var(--sp-3); padding-top: var(--sp-6); border-top: 1px solid var(--line); animation: in var(--dur-2) var(--ease-out); } .ans p { margin: 0; text-wrap: balance; } .ans p:first-child { font-size: var(--fs-24); line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .ans p + p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.act { display: grid; gap: var(--sp-2); width: 100%; max-width: 600px; } .rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .rate .ui-btn { display: grid; gap: 0; height: auto; min-height: 60px; padding: 8px 6px; align-content: center; justify-items: center; white-space: normal; } .rate b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .rate small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .act .ui-btn--primary { height: 60px; font-size: var(--fs-16); }
+.hint { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+.end { width: 100%; max-width: 520px; } .end h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .end > p { margin: 6px 0 0; font-size: var(--fs-16); line-height: 24px; } .end dl { margin: var(--sp-6) 0; }
+.back { color: var(--accent); font-weight: var(--fw-medium); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { align-content: stretch; grid-template-rows: 1fr auto; padding: 0 0 var(--sp-3); gap: 0; } .card { min-height: 0; border: 0; box-shadow: none; } .face { padding: var(--sp-4) var(--sp-5); } .card__h { padding-left: var(--sp-5); } .act { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .hint { display: none; } .top .ui-btn > span { display: none; } .stage:has(.end) { display: block; padding: var(--sp-6) var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost" id="leave"><i data-ui-icon="x"></i><span>Leave</span></button><progress class="ui-progress ui-progress--thick" id="bar" max="12" value="0" aria-label="Cards done today"></progress><span class="top__n" id="far"></span><button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="z" disabled><i data-ui-icon="undo"></i><span>Undo</span></button></header>
+<main class="stage" id="stage"></main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-act="wrong"><i data-ui-icon="flag"></i><span>Something is wrong here</span></button><button class="ui-menu__item" data-act="off"><i data-ui-icon="eye-off"></i><span>Do not show this card again</span></button></div>
+<script>
+/* f = front, b = the answer in a few words, w = one sentence why, d = days until it comes back [hard, knew it] */
+const CARDS = [
+  { t: 'Suspicious messages', f: 'The director emails you to buy gift cards in secret. What do you do first?', b: 'Call her on a number you already have', w: 'A reply goes to whoever wrote the email.', d: [2, 6] },
+  { t: 'Passwords and sign-in', f: 'Your phone asks you to approve a sign-in you did not start. What does it mean?', b: 'Somebody has your password', w: 'Deny it, tell IT, and change the password.', d: [1, 4] },
+  { t: 'Customer data', f: 'How soon does the data team have to know about an email to the wrong person?', b: 'Straight away', w: 'Some mistakes have to be reported within 72 hours.', d: [1, 4] },
+  { t: 'Devices and working away', f: 'What do you do with a USB stick you found?', b: 'Give it to IT without plugging it in', w: 'It can take over a computer the moment it is plugged in.', d: [3, 11] },
+  { t: 'Suspicious messages', f: 'Which part of an email address shows who really wrote?', b: 'The part after the @', w: 'The name in front of it can be anything.', d: [2, 7] },
+  { t: 'Passwords and sign-in', f: 'What makes a password hard to guess?', b: 'Its length', w: 'Four random words are better than eight signs.', d: [4, 15] },
+  { t: 'Customer data', f: 'How do you send a long customer list to another company?', b: 'As a link that only they can open and that expires', w: 'An attachment stays in two mailboxes for years.', d: [1, 3] },
+  { t: 'Reporting a problem', f: 'You lost your work phone on a Saturday. When do you report it?', b: 'Right away', w: 'IT can lock and wipe it within minutes, at any hour.', d: [5, 18] },
+  { t: 'Suspicious messages', f: 'A supplier emails you a new bank account. How do you check it?', b: 'Call the number in our own records', w: 'Their mailbox may be in other hands.', d: [1, 4] },
+  { t: 'Devices and working away', f: 'How long can an update wait?', b: 'Until the end of the day', w: 'Once it is out, the hole it closes is public.', d: [2, 8] },
+  { t: 'Customer data', f: 'What do you use when you need data to test a spreadsheet?', b: 'Invented names and addresses', w: 'An address with an order leads to a person.', d: [3, 9] },
+  { t: 'Reporting a problem', f: 'Which three things help IT most in a report?', b: 'When it happened, what you pressed, and the message itself', w: 'Whose fault it was does not help anybody.', d: [2, 6] }
+];
+const $ = (id) => document.getElementById(id), day = (n) => n === 1 ? 'tomorrow' : `in ${n} days`;
+let queue, done, log, open, stamp = 0;
+function begin(n = 0) { queue = CARDS.map((c, i) => i).slice(n); done = n; log = []; for (let i = 0; i < n; i++) log.push({ i, r: i === 2 ? 'hard' : 'knew', old: true }); open = false; card(); }
+const seen = (i) => log.some((l) => l.i === i && l.r === 'again');
+function head() { $('bar').max = CARDS.length; $('bar').value = done; $('far').textContent = queue.length === 0 ? 'Done' : `${queue.length} to go`; $('undo').disabled = !log.some((l) => !l.old); $('undo').hidden = false; }
+function card(focus) {
+  $('bar').hidden = false;  head(); if (!queue.length) return end(focus);
+  const i = queue[0], c = CARDS[i];
+  $('stage').innerHTML = `<article class="card" tabindex="-1" aria-label="${open ? 'Answer' : 'Question'}"><div class="card__h"><span>${c.t}${seen(i) ? ', <span class="back">once more</span>' : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this card"><i data-ui-icon="more"></i></button></div>
+    <div class="face ${open ? 'is-open' : ''}"><h1>${c.f}</h1>${open ? `<div class="ans" role="status"><p>${c.b}</p><p>${c.w}</p></div>` : ''}</div></article>
+    <div class="act">${open ? `<div class="rate" role="group" aria-label="Did you know it?"><button class="ui-btn" data-act="again"><b>Forgot</b><small>again today</small></button><button class="ui-btn" data-act="hard"><b>Hard</b><small>${day(seen(i) ? 1 : c.d[0])}</small></button><button class="ui-btn" data-act="knew"><b>Knew it</b><small>${day(seen(i) ? 1 : c.d[1])}</small></button></div><p class="hint"><kbd class="ui-kbd">1</kbd> <kbd class="ui-kbd">2</kbd> <kbd class="ui-kbd">3</kbd> to say how it went</p>`
+    : `<button class="ui-btn ui-btn--primary ui-btn--block" data-act="show">Show answer</button><p class="hint">Say the answer to yourself first. <kbd class="ui-kbd">Space</kbd> shows it</p>`}</div>`;
+  if (focus) $('stage').querySelector('.card').focus({ preventScroll: true });
+}
+function rate(r) {
+  const i = queue.shift(); log.push({ i, r, was: [i, ...queue] });
+  if (r === 'again') queue.splice(Math.min(3, queue.length), 0, i); else done++;
+  open = false; card(true);
+}
+const ACT = {
+  show() { open = true; card(true); }, again: () => rate('again'), hard: () => rate('hard'), knew: () => rate('knew'),
+  off() { ui.hide($('more')); rate('off'); ui.toast('You will not see this card again.', { action: 'Undo', onAction: undo }); },
+  wrong() { ui.hide($('more')); ui.toast('Thank you. Priya, who runs the course, looks at this card.'); },
+  restart() { begin(); }, course() { ui.toast('You are back in the course.'); }
+};
+function undo() { const l = log.at(-1); if (!l || l.old) return; log.pop(); if (l.r !== 'again') done--; queue = l.was; open = l.r !== 'off'; ui.toast.clear(); card(true); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; if (e.timeStamp - stamp < 250) return; stamp = e.timeStamp; ACT[b.dataset.act](); });
+$('undo').addEventListener('click', undo); $('leave').addEventListener('click', () => ui.toast(queue.length ? `Saved. ${queue.length} cards wait for you today.` : 'You are back in the course.'));
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !queue.length || e.target.closest('button, .ui-menu') && /^( |Enter)$/.test(e.key) || document.querySelector('.ui-menu:popover-open')) return;
+  if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ACT.show(); } else if (open && /^[123]$/.test(e.key)) rate(['again', 'hard', 'knew'][e.key - 1]);
+});
+function end(focus) {
+  const last = {}; for (const l of log) last[l.i] = l.r; const n = Object.keys(last).length, again = new Set(log.filter((l) => l.r === 'again').map((l) => l.i));
+  const when = {}; for (const i in last) { if (last[i] === 'off') continue; const d = again.has(+i) ? 1 : CARDS[i].d[last[i] === 'hard' ? 0 : 1]; const k = d === 1 ? 'Tomorrow' : d <= 7 ? 'Within a week' : 'Later'; when[k] = (when[k] || 0) + 1; }
+  $('stage').innerHTML = `<section class="end" tabindex="-1"><h1>Done for today</h1><p>${n} cards${again.size ? `, ${again.size} of them more than once` : ''}. About 3 minutes tomorrow keeps them fresh.</p><dl class="ui-dl ui-dl--rows">${['Tomorrow', 'Within a week', 'Later'].filter((k) => when[k]).map((k) => `<div><dt>${k}</dt><dd>${when[k]} card${when[k] === 1 ? '' : 's'}</dd></div>`).join('')}</dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-act="course">Back to the course</button></div></section>`;
+  if (focus) $('stage').firstElementChild.focus({ preventScroll: true });
+}
+function nothing() {
+  queue = []; log = []; done = 0; head(); $('bar').hidden = $('undo').hidden = true; $('far').textContent = '';
+  $('stage').innerHTML = '<section class="end"><h1>Nothing to repeat today</h1><p>The next 5 cards are due tomorrow. Repeating them early would not help you remember.</p><div class="ui-row ui-row--wrap" style="margin-top:var(--sp-5)"><button class="ui-btn ui-btn--primary" data-act="course">Back to the course</button><button class="ui-btn" data-act="restart">Go through all 12 anyway</button></div></section>';
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state; $('bar').hidden = false;
+  if (s === 'nothing-due') return nothing();
+  if (s === 'finished') { begin(12); log[4].r = 'hard'; log.push({ i: 6, r: 'again', old: true }, { i: 6, r: 'knew', old: true }); return card(); }
+  begin(s === 'answer' || s === 'once-more' ? 4 : 0);
+  if (s === 'answer') { open = true; card(); }
+  if (s === 'once-more') { log.push({ i: 4, r: 'again', old: true }); card(); }
+});
+</script>
+</body>
+</html>

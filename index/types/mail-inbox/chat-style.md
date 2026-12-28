@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters.
-- Avoid when: Long formal mail, many people on one message, or mostly automatic mail.
+- Avoid when: Long formal mail, many people on one message, or mostly automatic mail. Take message-threads/chat-bubbles when you only need the conversation; this one when you need the whole inbox with the list of people.
 - Gains: Everything with one person is in one place; Answering takes no step: the box is always there; Same form on phone and computer
 - Costs: Different subjects mix in one stream; Long mail and tables look bad in bubbles; Notices do not fit and need a place of their own; Rows show the last line, not the subject, so an urgent one is hard to spot; People are put away one at a time
 - Seen in: Spike (mail as chat), Shopify Inbox (customer chats)
@@ -85,7 +85,7 @@ The people list is the first screen, a conversation the second, with Back, Later
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
 - [Kanban inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
-- Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 One table for the week: jobs down, days across, type the hours.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Office and agency work billed or costed by project, filled in once a day or on Friday.
 - Avoid when: You need proof of presence, or people never remember on Friday what they did on Tuesday.
@@ -35,8 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Lengths are shown as 7:30. 7:30, 7.5, 730, 7h 30m and 90m are all understood, and a plain 8 is 8 hours
-- A cell is saved when it is left. There is no Save button
+- Lengths are shown as 7:30. 7:30, 7.5, 730, 7h 30m and 90m are all understood, and a plain 8 is 8 hours. +1:30 adds to what the cell has
+- Totals and questions follow while typing, so nothing moves when the cell is left and Send stays under the pointer. A cell is saved when it is left. There is no Save button
 - Selecting a cell selects its text, so typing replaces it
 - Something that cannot be read stays in the cell with a red ring and a sentence under the table. It never becomes 0, and the week cannot be sent with it
 - Public holidays count towards the total. Hours explained with I was off stand beside it: "35:00 of 40:00, 5:00 off"
@@ -99,3 +99,11 @@ Under 960 px the table becomes one day at a time: a strip of seven days with the
 - Alternative to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 - Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md) in Invoice editors: Tick the hours, products and costs not billed yet, and the invoice writes itself.
 - Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Type, Enter, next. The gaps ask for an answer before the week can go.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.6 of 7
+- Easy: Every usual way to write a length was understood; The missing hours are named twice, once where you type; Enter and the arrow keys are enough for a whole week
+- Hard: You have to remember the hours yourself; On a phone only one day is visible at a time
+- Verdict: ship

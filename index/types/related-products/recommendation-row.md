@@ -4,10 +4,10 @@
 A row of product cards under the page, with a heading that says why they are there.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way.
-- Avoid when: The person must have something to use the product, or needs figures to choose. A row is easy to scroll past.
+- Avoid when: The person must have something to use the product, or needs figures to choose. A row is easy to scroll past and asks nothing.
 - Gains: Works for any product, and can fill itself; Never stands between a person and the buy button; Known by everybody, nothing to learn
 - Costs: Many people never scroll that far; One poor suggestion makes the whole row look like advertising; No total: each extra is added by itself
 - Seen in: Shopify (related products section), WooCommerce (related products and upsells)
@@ -25,8 +25,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Reading down the page, the person meets the row after the details
 2. A press anywhere on a similar card opens that product. There is no add button, because the choice is not made yet
-3. A press on "Add to basket" adds one. The button turns into "In your basket" in its place, and a note offers Undo
-4. "Choose size" opens a small box at the button with the sizes. Pressing a size adds it and closes the box
+3. A press on "Add to basket" adds one. "Added" with a tick and "Remove" take the place of the button for as long as it is in the basket, and a note offers Undo for a few seconds
+4. "Choose size" opens a small box at the button with the sizes. Pressing a size adds it, closes the box, and the card then says "Size M"
 5. An arrow moves by as many cards as are visible
 
 ## Behaviour
@@ -39,13 +39,14 @@ Rebuild it with the product's own components. Not tested yet.
 - No sliding by itself. The order stays while the page is open
 - Arrows appear only when there is more than fits. At an end the arrow stays, switched off
 - Load the rows after the product. If they fail, leave them out without a message: nobody came for them
+- For 0.4 seconds after a press the card takes no other press, so a double-click does not add and remove
 
 ## States
 
 - Default: 8 similar products, 6 that go with it
 - Few: 2 and 3 cards, at the left at their normal size, without arrows or count
 - Loading: heading and grey cards of the final height, so nothing jumps
-- Added: the button reads "In your basket" and takes no second press
+- Added: "Added" and "Remove" in the place of the button
 - None or failed: the section is not there
 
 ## Keyboard
@@ -62,7 +63,7 @@ The row scrolls sideways with the finger and the next card always peeks in by ab
 
 - Each row is a section named by its heading, and the cards are a list
 - The whole card is pressed through one link, the name, so a screen reader hears it once
-- Buttons name the product: "Add Blade oil, 250 ml to basket"
+- Buttons name the product: "Add Blade oil, 250 ml to basket", "Remove Work gloves, size M from basket". The focus moves from Add to Remove and back
 - A card that gets the focus scrolls into view
 - Rating is read as "4.5 out of 5, from 204"
 
@@ -86,3 +87,12 @@ The row scrolls sideways with the finger and the next card always peeks in by ab
 - [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. Every card says why it is there, and nothing asks for an answer.
+- Reached 8 of 10 goals, 1 presses on average, ease 5 of 7
+- Easy: The lighter tool was the first card, with "0.7 kg lighter" under its name; Medium gloves took two presses, without leaving the page; Remove stands where Add was
+- Hard: Nothing says the tool will not run without the battery, apart from one small line on a card; The charger is sold only together with a battery here, so an owner cannot buy just what is missing; The tool itself has to be added elsewhere, higher on the page
+- Still open: Taking the lighter one ends on its own page; the last press there was not part of the demo
+- Verdict: ship

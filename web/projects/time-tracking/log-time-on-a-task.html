@@ -25,7 +25,6 @@
   .log #read { grid-column: 1 / -1; min-height: 20px; margin: 0; }
   .sec h2 { font-size: var(--fs-16); line-height: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
   .t { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 56px 32px; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .t .n { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .t .d { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .t .ui-two { white-space: normal; } .t.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } }
-  .t .lock { display: grid; place-items: center; color: var(--text-muted); }
   @media (min-width: 641px) { #ask, #edit { width: 320px; } } .stackf { display: grid; gap: var(--sp-4); } .foot { display: flex; justify-content: flex-end; gap: var(--sp-2); }
   @media (max-width: 640px) { .time { padding: 16px; } .log { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .log > .wide, .log > .ui-btn { grid-column: 1 / -1; } .log > .day .ui-btn { width: 100%; justify-content: space-between; } .t { grid-template-columns: 28px minmax(0, 1fr) auto 40px; } .t .d { grid-area: 2 / 2; } .t .n { grid-area: 1 / 3; } .t > :last-child { grid-area: 1 / 4 / span 2; } .t > .ui-avatar { grid-row: 1; } .t { gap: 0 var(--sp-3); } }
 </style>
@@ -80,7 +79,7 @@
   const S = ui.state, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   let id = 0, est = 480, need = null, on = 0, fresh = 0, picked = null; // need: what somebody says is still to do
   const T = (who, ago, min, note = '', o = {}) => ({ id: ++id, who, ago, min, note, ...o }), FACE = { 'Malik Osei': ['MO', 2], 'Grace Lin': ['GL', 4] };
-  let log = [T('Grace Lin', 4, 90, 'Checked the sizes on site'), T('Malik Osei', 5, 120, 'Second version after the comments from the school'), T('Malik Osei', 6, 120, 'First sketch', { locked: true })];
+  let log = [T('Grace Lin', 4, 90, 'Checked the sizes on site'), T('Malik Osei', 5, 120, 'Second version after the comments from the school'), T('Malik Osei', 10, 120, 'First sketch', { locked: true })];
   if (S === 'over-estimate') log.unshift(T('Malik Osei', 0, 225, 'Changed the window side'));
   if (S === 'nothing-logged') log = [];
   if (S === 'no-estimate') est = 0;
@@ -99,7 +98,7 @@
   }
   function draw() {
     figures();
-    $('#list').innerHTML = log.length ? log.map((t) => `<li class="t${t.id === fresh ? ' is-new' : ''}"><span class="ui-avatar ui-avatar--sm ui-avatar--${FACE[t.who][1]}" aria-hidden="true">${FACE[t.who][0]}</span><span class="ui-two ui-two--wrap"><span>${h(t.who)}</span>${t.note ? `<small>${h(t.note)}</small>` : ''}</span><span class="d">${dayName(t.ago)}</span><span class="n">${len(t.min)}</span>${t.locked ? `<span class="lock" role="img" aria-label="Approved, cannot be changed" data-ui-tip="Approved, cannot be changed">${icon('lock', 'sm')}</span>` : t.who === 'Malik Osei' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="row" data-ui-align="end" data-id="${t.id}" aria-label="More for ${len(t.min)}, ${dayName(t.ago)}">${icon('more')}</button>` : '<span></span>'}</li>`).join('') : '<li class="ui-muted" style="padding:20px 0">Nobody has logged time on this task yet.</li>';
+    $('#list').innerHTML = log.length ? log.map((t) => `<li class="t${t.id === fresh ? ' is-new' : ''}"><span class="ui-avatar ui-avatar--sm ui-avatar--${FACE[t.who][1]}" aria-hidden="true">${FACE[t.who][0]}</span><span class="ui-two ui-two--wrap"><span>${h(t.who)}</span>${t.note ? `<small>${h(t.note)}</small>` : ''}</span><span class="d">${dayName(t.ago)}</span><span class="n">${len(t.min)}</span>${t.locked ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-lock aria-label="Approved, cannot be changed" data-ui-tip="Approved, cannot be changed">${icon('lock', 'sm')}</button>` : t.who === 'Malik Osei' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="row" data-ui-align="end" data-id="${t.id}" aria-label="More for ${len(t.min)}, ${dayName(t.ago)}">${icon('more')}</button>` : '<span></span>'}</li>`).join('') : '<li class="ui-muted" style="padding:20px 0">Nobody has logged time on this task yet.</li>';
     fresh = 0;
   }
   const words = (m) => [Math.floor(m / 60) && many(Math.floor(m / 60), 'hour'), m % 60 && many(m % 60, 'minute')].filter(Boolean).join(' ');
@@ -111,9 +110,10 @@
   }
   const snap = () => { const l = log.map((t) => ({ ...t })), n = need, e = est; return () => { log = l; need = n; est = e; draw(); preview(); }; };
   $('#much').addEventListener('input', preview);
-  $('#log').addEventListener('submit', (e) => { e.preventDefault(); const m = preview(); if (!m) { $('#much').setAttribute('aria-invalid', 'true'); $('#read').className = 'ui-error'; $('#read').textContent = $('#much').value.trim() ? $('#read').textContent || 'Write a length such as 1h 30m, 1:30 or 1.5' : 'Write how long it took'; $('#much').focus(); return; }
-    const back = snap(), t = T('Malik Osei', on, m, $('#note').value.trim()); log.push(t); log.sort((a, b) => a.ago - b.ago || b.id - a.id); if (need != null) need = Math.max(0, need - m); fresh = t.id; $('#much').value = ''; $('#note').value = ''; on = 0; $('#day-n').textContent = 'Today'; draw(); preview(); $('#much').focus();
-    toast(`${len(m)} logged`, { action: 'Undo', onAction: back }); });
+  let saved = -1e4; // a second Enter right after saving is not a mistake
+  $('#log').addEventListener('submit', (e) => { e.preventDefault(); const m = preview(); if (!$('#much').value.trim() && performance.now() - saved < 1200) return; if (!m) { $('#much').setAttribute('aria-invalid', 'true'); $('#read').className = 'ui-error'; $('#read').textContent = $('#much').value.trim() ? $('#read').textContent || 'Write a length such as 1h 30m, 1:30 or 1.5' : 'Write how long it took'; $('#much').focus(); return; }
+    const back = snap(), t = T('Malik Osei', on, m, $('#note').value.trim()); log.push(t); log.sort((a, b) => a.ago - b.ago || b.id - a.id); if (need != null) need = Math.max(0, need - m); fresh = t.id; $('#much').value = ''; $('#note').value = ''; saved = performance.now(); on = 0; $('#day-n').textContent = 'Today'; draw(); preview(); $('#much').focus();
+    toast(`${len(m)} logged${t.ago ? `, ${dayName(t.ago)}` : ''}`, { action: 'Undo', onAction: back }); });
   $('#days').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#days').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === on}" data-n="${n}">${icon('check')}<span>${dayName(n)}</span></button>`).join(''); });
   $('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { on = +b.dataset.n; $('#day-n').textContent = dayName(on); preview(); } });
   /* what is left is a judgement, not only a subtraction */
@@ -122,11 +122,13 @@
     const say = () => { const m = readLen($('#q').value); $('#q-h').textContent = Number.isNaN(m) ? 'Write a length such as 4h or 4:30' : first ? 'You can change it later' : `${len(spent() + m)} in the end, ${len(est)} was estimated`; return m; }; say(); $('#q').oninput = say;
     $('form', p).onsubmit = (e) => { e.preventDefault(); const m = say(); if (Number.isNaN(m) || (first && !m)) { $('#q').setAttribute('aria-invalid', 'true'); $('#q').focus(); return; } const back = snap(); if (first) est = m; else need = m === est - spent() ? null : m; ui.hide(p); draw(); preview(); $('#more').focus(); toast('Saved', { action: 'Undo', onAction: back }); };
     ui.show(p, $('#more'), { align: 'end' }); $('#q').focus(); $('#q').select(); });
+  $('#list').addEventListener('click', (e) => { if (e.target.closest('[data-lock]')) toast('This week is approved. Ask Imogen Kerr to open it again.'); });
   addEventListener('click', (e) => { const b = e.target.closest?.('[data-ui-menu="row"]'); if (b) picked = b; }, true);
   $('#row').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act, t = log.find((x) => x.id === +picked?.dataset.id); if (!a || !t) return;
+    const days = [0, 1, 2, 3, 4, 5, 6];
     if (a === 'del') { const back = snap(); log = log.filter((x) => x !== t); draw(); preview(); setTimeout(() => $('#much').focus(), 60); toast(`${len(t.min)} deleted`, { action: 'Undo', onAction: back }); return; }
-    const p = $('#edit'); p.innerHTML = `<form class="stackf"><div class="ui-field"><label class="ui-label" for="x-t">Time spent</label><input class="ui-input" id="x-t" value="${len(t.min)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="x-n">What you did</label><input class="ui-input" id="x-n" value="${h(t.note)}" autocomplete="off"></div><div class="foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form>`;
-    $('form', p).onsubmit = (x) => { x.preventDefault(); const m = read($('#x-t').value); if (!(m > 0) || m > 1440) { $('#x-t').setAttribute('aria-invalid', 'true'); $('#x-t').focus(); return; } const back = snap(); t.min = m; t.note = $('#x-n').value.trim(); fresh = t.id; ui.hide(p); draw(); preview(); toast('Changed', { action: 'Undo', onAction: back }); };
+    const p = $('#edit'); p.innerHTML = `<form class="stackf"><div class="ui-field"><label class="ui-label" for="x-t">Time spent</label><input class="ui-input" id="x-t" value="${len(t.min)}" autocomplete="off"><p class="ui-error" id="x-e" role="alert" hidden>Write a length such as 1h 30m, 1:30 or 1.5</p></div><div class="ui-field"><label class="ui-label" for="x-d">Day</label><span class="ui-select"><select id="x-d">${days.map((n) => `<option value="${n}"${n === t.ago ? ' selected' : ''}>${dayName(n)}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="x-n">What you did</label><input class="ui-input" id="x-n" value="${h(t.note)}" autocomplete="off"></div><div class="foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form>`;
+    $('form', p).onsubmit = (x) => { x.preventDefault(); const m = read($('#x-t').value); if (!(m > 0) || m > 1440) { $('#x-t').setAttribute('aria-invalid', 'true'); $('#x-e').hidden = false; $('#x-t').focus(); return; } const back = snap(); t.min = m; t.ago = +$('#x-d').value; t.note = $('#x-n').value.trim(); log.sort((a, b) => a.ago - b.ago || b.id - a.id); fresh = t.id; ui.hide(p); draw(); preview(); $(`[data-id="${t.id}"]`)?.focus(); toast('Changed', { action: 'Undo', onAction: back }); };
     const by = picked; setTimeout(() => { ui.show(p, by, { align: 'end' }); $('#x-t').focus(); $('#x-t').select(); }, 40); });
   draw(); if (S === 'typing') { $('#much').value = '1h 30m'; $('#note').value = 'Third version'; } preview();
 }

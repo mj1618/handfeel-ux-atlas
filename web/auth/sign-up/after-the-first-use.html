@@ -64,7 +64,7 @@
 </main>
 <div class="keepbar" role="region" aria-label="Save this invoice"><div><p id="bar-text"></p><button class="ui-btn ui-btn--lg" id="send">Email to customer</button><button class="ui-btn ui-btn--lg" id="keep-btn">Save invoice</button></div></div>
 
-<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="resend"><i data-ui-icon="mail"></i><span>Send the link again</span></button><button class="ui-menu__item" id="fix"><i data-ui-icon="edit"></i><span>Change the address</span></button></div>
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="resend"><i data-ui-icon="mail"></i><span>Send the link again</span></button><button class="ui-menu__item" id="fix"><i data-ui-icon="edit"></i><span>Change the address</span></button><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
 
 <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="keep" aria-labelledby="keep-t"><button class="ui-sheet__grip" type="button"></button>
   <form id="keep-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="keep-t">Save this invoice</h2></div>
@@ -100,10 +100,10 @@
     s.inv.lines.forEach((l, i) => { id('lines').rows[i].cells[3].textContent = money(l.n * l.p); });
     id('tot').innerHTML = [['Subtotal', net()], ['GST 10%', total() - net()], ['Total', total()]].map(([k, v]) => `<div><dt>${k}</dt><dd>${money(v)}</dd></div>`).join('');
     const none = !s.inv.cust && !net();
-    id('signin').hidden = !!s.mail; id('acct').hidden = !s.mail; id('me-mail').textContent = s.mail; id('again').hidden = none; id('again').textContent = s.mail ? 'New invoice' : 'Start empty'; id('inv').setAttribute('aria-label', s.mail ? `Invoice ${no()}` : 'Invoice');
+    id('signin').hidden = !!s.mail; id('acct').hidden = !s.mail; id('me-mail').textContent = s.mail; id('resend').hidden = id('fix').hidden = !!s.old; id('again').hidden = none; id('again').textContent = s.mail ? 'New invoice' : 'Start empty'; id('inv').setAttribute('aria-label', s.mail ? `Invoice ${no()}` : 'Invoice');
     const b = id('keep-btn'); b.hidden = !!s.mail || none; id('send').hidden = !net(); b.classList.toggle('ui-btn--primary', s.touched && !s.waiting);
     id('lead').textContent = s.mail ? s.sent ? `${no()} was sent to ${s.sent}.` : `${no()} is a draft until you send it.` : none || s.own ? 'Fill it in, and save it when you are ready. You do not need an account.' : 'Try it with this example, or start empty. You do not need an account.';
-    id('bar-text').innerHTML = s.mail ? `<b class="ui-strong">Saved.</b> We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January to keep your account. ${LINKS}` : none ? 'There is nothing to save yet.' : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to save this invoice. Until then it is only in this browser. ${LINKS.slice(0, LINKS.indexOf("</button>") + 9)}` : s.touched ? '<b class="ui-strong">Not saved yet.</b> This invoice is only in this browser.' : 'Change anything. Nothing is saved until you say so.';
+    id('bar-text').innerHTML = s.old ? `<b class="ui-strong">Saved.</b> ${no()} is in your account, beside your other invoices.` : s.mail ? `<b class="ui-strong">Saved.</b> We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January to keep your account. ${LINKS}` : none ? 'There is nothing to save yet.' : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to save this invoice. Until then it is only in this browser. ${LINKS.slice(0, LINKS.indexOf("</button>") + 9)}` : s.touched ? '<b class="ui-strong">Not saved yet.</b> This invoice is only in this browser.' : 'Change anything. Nothing is saved until you say so.';
     store();
   }
   const undoable = (text, fn, focus) => { const before = JSON.stringify(s); fn(); s.touched = true; draw(); $(focus)?.focus(); ui.toast(text, { action: 'Undo', onAction: () => { const { mail } = s; s = { ...JSON.parse(before), mail }; draw(); } }); };
@@ -111,7 +111,7 @@
   id('due').addEventListener('change', () => { s.inv.due = id('due').value; s.touched = true; sums(); });
   const num = (v) => Math.max(0, parseFloat(v.replace(/[^\d.]/g, '')) || 0);
   id('lines').addEventListener('input', (e) => { const { l, k } = e.target.dataset; s.inv.lines[l][k] = k === 'what' ? e.target.value : num(e.target.value); s.touched = true; sums(); });
-  id('lines').addEventListener('change', (e) => { const { l, k } = e.target.dataset; if (k !== 'what') e.target.value = k === 'p' ? s.inv.lines[l].p.toFixed(2) : s.inv.lines[l].n; });
+  id('lines').addEventListener('change', (e) => { const { l, k } = e.target.dataset; if (k !== 'what') ui.write(e.target, k === 'p' ? s.inv.lines[l].p.toFixed(2) : s.inv.lines[l].n); });
   id('lines').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); if (+e.target.dataset.l === s.inv.lines.length - 1) addLine(); else $(`[data-l="${+e.target.dataset.l + 1}"][data-k="what"]`).focus(); } });
   id('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-drop]'); if (!b) return; const i = +b.dataset.drop; undoable('Line removed', () => { s.inv.lines.splice(i, 1); if (!s.inv.lines.length) s.inv.lines = EMPTY().lines; }, `[data-drop="${Math.max(0, Math.min(i, s.inv.lines.length - 2))}"]`); });
   const addLine = () => { s.inv.lines.push({ what: '', n: 1, p: 0 }); s.touched = true; draw(); const f = $(`[data-l="${s.inv.lines.length - 1}"]`); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); };
@@ -132,7 +132,7 @@
   id('keep-btn').addEventListener('click', (e) => offer('keep', e.currentTarget)); id('signin').addEventListener('click', (e) => offer('signin', e.currentTarget)); id('fix').addEventListener('click', () => setTimeout(() => offer('fix', id('acct'))));
   const sent = () => { s.sent = s.to; sums(); ui.toast(`Sent to ${s.to}`); };
   id('send').addEventListener('click', (e) => { offer(s.mail ? 'post' : 'send', e.currentTarget); });
-  const resend = () => ui.toast(`Sent again to ${s.mail || s.waiting}`);
+  const resend = () => { ui.toast(`Sent again to ${s.mail || s.waiting}`); if (s.waiting) arrive(); };
   id('resend').addEventListener('click', resend);
   id('bar-text').addEventListener('click', (e) => { const b = e.target.closest('[data-bar]'); if (b) b.dataset.bar === 'again' ? resend() : offer('fix', b); });
   id('keep-f').addEventListener('submit', (e) => { e.preventDefault(); const go = id('keep-go'), m = id('mail').value.trim(); if (go.getAttribute('aria-busy')) return;
@@ -141,6 +141,11 @@
     if (!WHOLE.test(m)) return bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.');
     go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); if (m.toLowerCase() === KNOWN || mode === 'signin') return known(m); s.mail = m; s.waiting = ''; ui.close(id('keep')); sums(); if (mode === 'send') sent(); else ui.toast(mode === 'fix' ? `Link sent to ${m}` : 'Invoice saved'); id('acct').focus(); }, 700); });
   function known(m) { s.waiting = m; sums(); id('known-mail').textContent = m; id('known-send').hidden = mode !== 'send'; id('known-t').textContent = m.toLowerCase() === KNOWN ? 'You already have an account' : 'Check your email'; id('keep-f').hidden = true; id('keep-known').hidden = false; id('known-t').focus(); }
+  /* The mailbox, for the demo: the link arrives once you are back at the invoice. Opening it signs in and adds this invoice to the ones that are there */
+  let letter;
+  function arrive() { letter?.remove(); const m = s.waiting; setTimeout(() => { if (s.waiting !== m || id('keep').open) return; letter = ui.toast('New mail from Plainbook: your sign-in link', { kind: 'info', ms: 0, action: 'Open it', onAction: () => { const post = mode === 'send'; s.mail = m; s.old = true; s.no = 2047; s.waiting = ''; sums(); if (post) sent(); else ui.toast(`${no()} saved to your account`); id('acct').focus(); } }); }, 900); }
+  id('keep').addEventListener('close', () => { if (s.waiting) arrive(); });
+  id('out').addEventListener('click', () => { s = { inv: EXAMPLE(), touched: false, mail: '', waiting: '' }; draw(); id('signin').focus(); });
   id('known-other').addEventListener('click', () => { offer(mode === 'signin' ? 'keep' : mode); id('mail').select(); });
 
   /* A quick second press lands on what the first one opened, or behind it. It must not close it again */
@@ -151,7 +156,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (asked === 'save-prompt' || asked === 'exists' || asked === 'kept') { s.touched = true; s.inv.cust = 'Miller Construction'; s.inv.lines.push({ what: 'Changes after launch, per hour', n: 3.5, p: 95 }); if (asked === 'kept') s.mail = 'emma.walsh@brightside.example'; }
     if (asked === 'nothing-yet') s.inv = EMPTY();
-    draw();
+    draw(); if (s.waiting) arrive();
     if (asked === 'save-prompt') offer('keep', id('keep-btn')); if (asked === 'exists') { offer('keep', id('keep-btn')); known(KNOWN); }
   });
 </script>

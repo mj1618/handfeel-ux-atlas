@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Three-pane inbox (`three-pane`)
 
-Folders, message list and the open message sit side by side. Best for: Mixed mail read at a desk all day, where people compare messages and jump between them. Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page. In the test: Steady. Never the fastest, never in the way: the list and the open message are both always there.
+Folders, message list and the open message sit side by side. Best for: Mixed mail read at a desk all day, where people compare messages and jump between them. Avoid when: Windows are narrower than about 1000 px, or the inbox sits inside another page. Take list-and-detail/three-panes when the items are not mail, such as requests, orders or files; this one when people read and answer mail. In the test: Steady. Never the fastest, never in the way: the list and the open message are both always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/three-pane-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/three-pane.html)
 
 ### 2. Full-width list (`full-width-list`)
@@ -43,7 +43,7 @@ One line per message across the page; a message opens as its own page. Best for:
 
 ### 3. Conversation inbox (`chat-style`)
 
-People on the left, one running chat with each person on the right. Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters. Avoid when: Long formal mail, many people on one message, or mostly automatic mail. In the test: Answering is the lightest of all. Sorting and clearing are the heaviest.
+People on the left, one running chat with each person on the right. Best for: Short messages with customers or colleagues, from any channel, where the history with a person matters. Avoid when: Long formal mail, many people on one message, or mostly automatic mail. Take message-threads/chat-bubbles when you only need the conversation; this one when you need the whole inbox with the list of people. In the test: Answering is the lightest of all. Sorting and clearing are the heaviest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/chat-style-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/chat-style.html)
 
 ### 4. Split inbox (`split-by-kind`)

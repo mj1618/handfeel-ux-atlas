@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Code review, history of settings and templates, showing what an update or an AI assistant will change.
-- Avoid when: Teaching something new: people then need the finished code, not the way to it. For prose use tracked changes.
+- Avoid when: Teaching something new: people then need the finished code, not the way to it. For prose use tracked changes. versions-suggestions/side-by-side-diff is the same view, and there people also choose any two versions, comment on a line and see where lines moved.
 - Gains: The eye goes straight to what changed; The exact word is marked, not only the line; Unchanged parts fold away
 - Costs: Has to be learned: red and green, two sets of numbers; Large moves look like deleting and adding; Side by side needs a wide screen
 - Seen in: GitHub, GitLab

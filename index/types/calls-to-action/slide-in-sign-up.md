@@ -4,11 +4,11 @@
 A small card slides into the corner once you have read most of the page. Reading goes on.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Articles and guides with many readers who come once from a search
 - Avoid when: Home pages, checkouts, forms, help for somebody in trouble, or before the visitor has read anything
-- Gains: Seen by people who would never reach the end of the page; Asks after something was given, not before; The page stays usable, unlike a pop-up window
+- Gains: Seen by readers who leave before the last line; Asks after something was given, not before; The page stays usable, unlike a pop-up window
 - Costs: Still an interruption, and some people dislike all of them; Covers part of a small screen; Needs rules for how often it comes, or it becomes a nuisance
 - Seen in: HubSpot (slide-in, with scroll and time triggers)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/calls-to-action/slide-in-sign-up.html (add `?state=before`, `?state=invalid`, `?state=sent`, `?state=declined`)
@@ -26,12 +26,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The reader scrolls. When the last part of the article comes into sight and scrolling pauses for half a second, the card slides in
 2. They go on reading, or type an address and press Subscribe
-3. The card shrinks to "Check your inbox" with the address
+3. The card shrinks to "Check your inbox" with the address and "Use another address"
 4. No thanks, the cross or Escape closes it. The link at the end of the article stays
 
 ## Behaviour
 
-- Comes once in a visit, after about 60% of the article and at least 30 seconds
+- Comes once in a visit, when the last part of the article is on screen. On a real page also wait at least 30 seconds; the demo leaves that out so it can be tried
 - Never by itself again after Subscribe. After No thanks or the cross, not for 90 days
 - Never on the first page of a visit if a cookie note is open, and never together with another card, chat or bar
 - Does not take the focus, does not dim the page and does not stop scrolling
@@ -84,3 +84,11 @@ A strip of one line at the bottom, about 60 px: what comes, Sign up, cross. Only
 - [Sticky CTA bar](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
 - [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+
+## Tested by agents, not by people
+
+- Feel: Polite for what it is: late, small and gone after one press. Still an interruption.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 3.8 of 7
+- Easy: It came only near the end and did not take the cursor; On a phone it is one line until you ask for more; After No thanks a plain link remains for a change of mind
+- Hard: On a phone the open card covers about a third of the text
+- Verdict: ship

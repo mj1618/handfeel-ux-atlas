@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Single-page sign-up (`one-short-form`)
 
-Email, password and one button. Everything else is asked later. Best for: Most products that anybody may join. Avoid when: Somebody has to approve the account, or the person was invited and you know most of the answers. In the test: Fast and familiar. The line under the password says why a weak one is weak, and a known email simply becomes sign-in.
+Email, password and one button. Everything else is asked later. Best for: Most products that anybody may join. Avoid when: Somebody has to approve the account, or the person was invited and you know most of the answers. In the test: Fast and familiar. A weak password is explained in words, and a known email simply turns the page into sign-in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/one-short-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/one-short-form.html)
 
 ### 2. Invitation sign-up (`by-invitation`)
@@ -83,38 +83,37 @@ Apply in steps, then follow a status page until someone approves you. Best for: 
 - Steps that save nothing until the last one. Create the account after the first step, so whoever stops can come back.
 - A link that creates the account as soon as it is opened anywhere. Mail filters open links too: ask for one press outside the browser that asked.
 - A message that appears when a field loses focus and pushes the button down. The press then lands beside it and nothing happens. Hold the layout until the press is over.
+- "I will send it later", and then a page that says all is well. Ask for the missing thing right after sending, at the top.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses are clicks, taps and Enter. Typing and Tab are not counted: Tab was used between fields at 1280, a tap on every field at 390, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses are clicks, taps and Enter. Typing and Tab are not counted: Tab was used between fields at 1280, a tap on every field at 390. Goals 1, 3 and 4 count from the moment the trouble is noticed, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Anyone can sign up, and most people come alone: **Single-page sign-up**. Two to three presses to the first screen, and a known email became sign-in with the address filled in.
+- Best for Anyone can sign up, and most people come alone: **Single-page sign-up**. Two presses at 1280 and three at 390 to the first screen, and a known email became sign-in with the address filled in.
 - Best for Someone in the team sent for this person: **Invitation sign-up**. Fewest presses to colleagues: two at both widths, against three and a code in team discovery.
-- Best for The product is useful within a minute: **Try first, sign up later**. The only one that was useful before any press, and an unsaved change survived a reload.
-- Best for People from one company sign up separately: **Sign-up with team discovery**. The only open sign-up that led to colleagues, in three presses and a code. It was also the smoothest for people who had an account.
-- Best for Somebody must approve, or papers are needed: **Application with approval**. 8 to 12 presses, but nothing was lost by a reload, and the status page says who decides and by when.
-- Best for The company and a plan are needed before the first screen makes sense: **Step-by-step sign-up**. 4 presses at 1280 to a product that carries the company name and plan, and a wrong name was corrected in the least presses: 6, against 7 on the single page and 10 in the application.
-- Best for People come rarely and forget passwords: **Email-only sign-up**. One field, and new and returning people took the same 4 presses. A misspelt mail service was caught before anything was sent.
+- Best for The product is useful within a minute: **Try first, sign up later**. The only one that was useful before any press. Saving took two, and a reload kept the invoice.
+- Best for The company and a plan are needed before the first screen makes sense: **Step-by-step sign-up**. Four presses at 1280 to a product that carries the company name and plan, and a reload in step 2 lost nothing.
+- Best for People come rarely and forget passwords: **Email-only sign-up**. One field, and new and returning people took the same four presses.
+- Best for People from one company sign up separately: **Sign-up with team discovery**. The only open sign-up that led to colleagues, in three presses and a code. New and returning people took the same three.
+- Best for Somebody must approve, or papers are needed: **Application with approval**. 8 presses at 1280 and 13 at 390 to send it, nothing lost by a reload, and the status page says who decides and by when.
 
 Goals:
-1. Five minutes before a call: get set up and have something to work on
-2. Half an address and a careless secret or date go in first. Notice, and put it right
-3. It turns out they know you from before. Get to your own things, not to a second empty place
-4. Hard: people from your company use this already. End up beside them
-5. The page reloads halfway. Carry on where you were
-6. Give the name of the firm, go on, then find it was wrong and put it right before the end
-7. The message never comes, because the address had a slip in it. Put it right
-8. You sit at the computer, but your messages arrive on your phone only
+1. I am new here. Get me in so I can start working
+2. I gave the wrong contact details. Put them right without beginning again
+3. I think I was registered here once. Get me back in, not a second copy
+4. The phone rang halfway. Come back to the page later and carry on
+5. Hard: my mailbox stays empty. Get me going anyway
+6. People at my firm use this already. End up beside them
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Single-page sign-up | 7/8 | 3 | 7/8 | 5.5 | 7/8 | 3.9 | 7/8 | 5.5 | 0 |
-| Invitation sign-up | 5/5 | 2.8 | 5/5 | 6.4 | 5/5 | 3 | 5/5 | 6.2 | 0 |
-| Step-by-step sign-up | 6/7 | 3.9 | 6/7 | 5.7 | 6/7 | 5.7 | 6/7 | 5.7 | 0 |
-| Try first, sign up later | 4/5 | 2 | 4/5 | 5.2 | 4/5 | 2 | 4/5 | 5.2 | 0 |
-| Email-only sign-up | 7/8 | 4.5 | 7/8 | 5.3 | 7/8 | 4.6 | 7/8 | 5.3 | 0 |
-| Sign-up with team discovery | 7/7 | 3.1 | 7/7 | 6.6 | 7/7 | 3.4 | 7/7 | 6.6 | 0 |
-| Application with approval | 5/6 | 5.3 | 5/6 | 4.7 | 5/6 | 8.8 | 5/6 | 4.5 | 0 |
+| Single-page sign-up | 5/6 | 1.7 | 5/6 | 5.5 | 5/6 | 1.8 | 5/6 | 5.5 | 0 |
+| Invitation sign-up | 6/6 | 2 | 6/6 | 6.5 | 6/6 | 2 | 6/6 | 6.5 | 0 |
+| Step-by-step sign-up | 5/6 | 2.2 | 5/6 | 5.7 | 5/6 | 2.7 | 5/6 | 5.3 | 0 |
+| Try first, sign up later | 5/6 | 1.8 | 5/6 | 5.7 | 5/6 | 1.8 | 5/6 | 5.7 | 0 |
+| Email-only sign-up | 5/6 | 2.2 | 5/6 | 5.5 | 5/6 | 2.2 | 5/6 | 5.5 | 0 |
+| Sign-up with team discovery | 6/6 | 2.2 | 6/6 | 6.8 | 6/6 | 2.2 | 6/6 | 6.8 | 0 |
+| Application with approval | 3/6 | 2.7 | 5/6 | 4.3 | 3/6 | 3.5 | 5/6 | 4.3 | 0 |
 
 ## Often used with it
 

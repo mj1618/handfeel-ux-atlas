@@ -91,6 +91,7 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 - [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - Alternative to [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md) in Analytics report pages: Pick a measure, a split and limits at the side. One large chart answers.
+- Alternative to [Retention curve](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
 
 ## Tested by agents, not by people
 

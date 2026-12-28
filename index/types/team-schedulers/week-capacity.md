@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies, workshops and project teams who plan a week or two ahead and think in hours and days.
-- Avoid when: The hour of the day matters to a customer. Use a day view.
+- Avoid when: The hour of the day matters to a customer. Use a day view. Take gantt/who-has-too-much when you look for overload about ten weeks ahead; this one when you give new work to a person and a day in the next week or two.
 - Gains: “Can we take this on?” is answered with a number; Overbooked days stand out; Long work can be split over days; Quick to plan: no exact times to set
 - Costs: Does not show when in the day; Free hours may be in pieces too short to use; Only as good as the estimates
 - Seen in: Float

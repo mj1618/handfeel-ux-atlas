@@ -4,12 +4,12 @@
 For the approver: one press for all weeks that match the plan, a closer look at the rest.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with.
 - Avoid when: There are three people, or no roster: then a plain list is enough.
 - Gains: Time goes to the few weeks that need it; The reason stands on top of each case; Proof and decision are in one place
-- Costs: Depends on a good plan and a fair tolerance; Small daily rounding stays unseen; People must trust the rule that chose them
+- Costs: Depends on a good plan and a fair tolerance; Matching weeks are approved without being opened; People must trust the rule that chose them
 - Seen in: Deputy, Gusto
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/only-the-odd-ones.html (add `?state=waiting-for-answer`, `?state=correcting`, `?state=nothing-odd`, `?state=all-approved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/only-the-odd-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/only-the-odd-ones-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Approve 19
 2. Read the first case: "No clock-out on Wednesday", usual finish 3:30 pm
 3. Press the proposed correction, or change the hours in place, or ask the person
-4. The case shrinks to one line that says what was approved, with Undo. The next one stays where it is
+4. The case shrinks to one line that says what was approved, with Undo, and the next one moves up
 5. After the last one the top line says that all 22 are approved and when they go to payroll
 
 ## Behaviour
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Asking opens a ready question that can be edited. The case waits apart and does not hold up the others
 - Decide without an answer brings a waiting case back
 - Everything can be undone until payroll closes
-- Nothing moves after a decision, so a second press cannot hit another case
+- A settled case shrinks to one line, so the next one moves up. For half a second a second press is ignored, so it cannot decide the next case
 
 ## States
 
@@ -57,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: Approve 19 first, then case by case
 - Enter in the correction: save and approve
 - Focus goes to the line with the result, then on to the next case
+- Escape in the correction or the question: close it and go back to its button
 
 ## On a phone
 
@@ -88,3 +89,11 @@ One column. The two bars stand under the reason, and the answers are full-width 
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
 - Alternative to [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
+
+## Tested by agents, not by people
+
+- Feel: Short and clear. You read three reasons instead of 22 sheets, and each button says what will be paid.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: 22 weeks were approved with four presses; The bars show at once what is odd; A question to the person is written already and does not hold up the rest
+- Hard: You have to trust the rule for the 19 you do not see; A week that matches the plan can be listed but not opened
+- Verdict: ship

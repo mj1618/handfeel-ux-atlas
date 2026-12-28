@@ -4,7 +4,7 @@
 Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A contact section at the end of a page when two to six teams or people answer different things
 - Avoid when: One person answers everything, or most questions need a long guide first
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - No topic chosen is allowed: it goes to the front desk and nobody is stopped
 - Changing the topic never clears what was typed
+- The first press on Send always counts, also when the address was wrong and its error appears: the mark is shown and the focus goes to the field
 - Name, company and phone are not asked. The answer goes to the email
 - The time is a real promise for each topic and counts working hours. After closing time it says "tomorrow by noon", not "within two hours"
 - Message at most 2,000 characters
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. Topics wrap over two rows, each 44 px high. The phone number block is left out here and belongs in the footer or a call button. Who gets it stands below the button.
+One column. Topics wrap over two rows, each 44 px high. The phone number stands above the topics, as a link that dials. Who gets it stands below the button.
 
 ## Accessibility
 
@@ -91,3 +92,11 @@ One column. Topics wrap over two rows, each 44 px high. The phone number block i
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md): The next free times with a named person as buttons: press one, leave a number, done.
 - [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
+
+## Tested by agents, not by people
+
+- Feel: You see who will read it and by when before you write a word. The answer to a common question comes first.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: Every topic changes the question, the person and the time at once; Changing the topic keeps what was typed; The receipt has a time, a copy and a number to call about
+- Hard: On a phone with an answer open, the Send button is below the first screen; An address that is valid but not yours cannot be changed after sending
+- Verdict: ship

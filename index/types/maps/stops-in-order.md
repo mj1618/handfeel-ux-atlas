@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deliveries, home visits, repairs, inspections and sales rounds of 3 to about 40 stops.
-- Avoid when: There is a single trip from A to B: then a link to a maps app is enough.
+- Avoid when: There is a single trip from A to B: then a link to a maps app is enough. Take team-schedulers/map-and-rounds when several drivers share the work and new jobs need a van; this one when one driver's stops only need the best order.
 - Gains: The cost of a change is visible before it is sent; People keep the last word over the computed order; Late stops show at once, in the list and on the map
 - Costs: Needs travel times between all stops; One route at a time, not a plan for ten vans; Long lists are tiring to drag
 - Seen in: Spoke Route Planner, Upper, EasyRoutes
@@ -83,7 +83,6 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 - tablet: The same split in landscape, rows dragged with a finger.
 - watch: Next stop with its time, a tap when it is done.
 - print: The list with times, addresses and a line to sign, without the map.
-- Equivalent to [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 
 ## Also consider
 
@@ -91,3 +90,4 @@ Heading, a map 240 px high, the strip that sticks to the top while you scroll, t
 - [Live team map](https://mj1618.github.io/handfeel-ui-library/index/types/maps/live-fleet.md): Vans move on the map as they drive. Type an address to see who is closest in minutes.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md) in Team and resource planners: Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.

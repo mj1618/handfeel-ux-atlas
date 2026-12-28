@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Small form dialog (`one-short-job`)
 
-A small window with a few fields and one button that saves. Best for: Quick adds and edits from a list: a task, a customer, a new name. Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in. In the test: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
+A small window with a few fields and one button that saves. Best for: Quick adds and edits from a list: a task, a customer, a new name. Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in. Take form-layouts/quick-then-more when the record has many more fields, which can be filled in now or later; this one when the few fields are all there is. In the test: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html)
 
 ### 2. Alert dialog (`one-thing-to-know`)

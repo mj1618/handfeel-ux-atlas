@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz with instant feedback</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, question, answers ---- */
+body { background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__name { min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+h1, h2, h3 { text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.big { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; } .q__t { margin: 0; font-size: 18px; line-height: 27px; font-weight: var(--fw-strong); text-wrap: pretty; } .q__how { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); }
+.opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .opt > .ui-icon { width: 20px; height: 20px; } .opt > :is(.ui-check, .ui-radio) { justify-self: center; margin: 0; }
+label.opt { cursor: pointer; } label.opt:hover { background: var(--wash-1); border-color: var(--text-muted); } label.opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } label.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } label.opt :focus-visible { outline: 0; }
+.opt small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } li.opt { border-color: var(--line); }
+li.opt.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 7%, var(--surface)); } li.opt.is-right > .ui-icon { color: var(--good); } li.opt.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } li.opt.is-wrong > .ui-icon { color: var(--bad); } li.opt:is(.is-right, .is-wrong) small { color: var(--text); }
+.ring { width: 14px; height: 14px; justify-self: center; border: 1.5px solid var(--line-field); border-radius: 50%; }
+/* the picture: an email, drawn as text so that it can be read aloud */
+.mail { margin: var(--sp-4) 0 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 21px; } .mail header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .mail header span { color: var(--text-muted); } .mail header b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mail div { padding: 14px 16px 16px; } .mail p { margin: 0 0 10px; } .mail i { display: inline-block; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-style: normal; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding: 6px var(--sp-3); gap: var(--sp-2); } }
+@media (max-width: 640px) { .opt > small { grid-column: 2 / -1; } .big { font-size: 22px; line-height: 28px; } .opt { padding: 11px 12px; } }
+/* ---- this option ---- */
+html { --bar-bottom: 88px; } body { display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; }
+.top .ui-progress { flex: 1; max-width: 420px; margin: 0 auto; } .top__n { min-width: 56px; color: var(--text-muted); font-size: var(--fs-13); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stage { width: 100%; max-width: 640px; margin: 0 auto; padding: var(--sp-10) var(--sp-4) var(--sp-10); } .stage .q__t { font-size: var(--fs-20); line-height: 30px; }
+.tag { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; } .tag .ui-icon { width: 16px; height: 16px; }
+.opt.is-out { border-color: var(--bad); color: var(--text-muted); } .opt.is-out > span { text-decoration: line-through; } .opt.is-out > .ui-icon { color: var(--bad); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-4) 0 0 -12px; }
+.foot { position: sticky; bottom: 0; z-index: 10; border-top: 1px solid var(--line); background: var(--surface); } .foot__in { display: flex; align-items: center; gap: var(--sp-4); width: 100%; max-width: 640px; min-height: 84px; margin: 0 auto; padding: var(--sp-4); }
+.say { flex: 1; min-width: 0; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; } .say:empty { display: block; } .say > .ui-icon { width: 24px; height: 24px; } .say b { font-size: var(--fs-16); line-height: 24px; } .say p { grid-column: 2; margin: 2px 0 0; font-size: var(--fs-14); line-height: 21px; text-wrap: pretty; } .foot.is-right .say > .ui-icon, .foot.is-right .say b { color: var(--good); } .foot.is-wrong .say > .ui-icon, .foot.is-wrong .say b { color: var(--bad); } .foot.is-right { background: color-mix(in oklab, var(--good) 6%, var(--surface)); } .foot.is-wrong { background: color-mix(in oklab, var(--bad) 5%, var(--surface)); }
+.do { display: flex; gap: var(--sp-2); } .do .ui-btn { min-width: 112px; }
+.sum p { margin: 6px 0 0; font-size: var(--fs-16); line-height: 24px; } .sum h2 { margin: var(--sp-8) 0 0; font-size: var(--fs-16); line-height: 24px; } .sum ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .sum li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 21px; } .sum li b { display: block; font-size: var(--fs-16); line-height: 24px; } .sum li span { display: block; margin-top: 4px; } .sum li small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-14); }
+@media (max-width: 640px) { .stage { padding-top: var(--sp-6); } .tools .ui-btn, .top .ui-btn { min-width: 44px; min-height: 44px; } .foot__in { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .say:empty { display: none; } .do .ui-btn { flex: 1; min-width: 0; height: 48px; } .top .ui-btn > span { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost" id="leave"><i data-ui-icon="x"></i><span>Save and leave</span></button><progress class="ui-progress ui-progress--thick" id="bar" max="8" value="0" aria-label="Questions done"></progress><span class="top__n" id="far"></span></header>
+<main class="stage" id="stage"></main>
+<footer class="foot" id="foot" data-ui-foot><div class="foot__in"><div class="say" id="say" role="status"></div><div class="do" id="do"></div></div></footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="unclear" aria-label="Report a problem with this question"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">What is unclear or wrong?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="unclear-t">Your note about this question</label><textarea class="ui-textarea" id="unclear-t" rows="3" autofocus></textarea><p class="ui-help">Priya Raghunathan, who runs the course, reads it. Answer as well as you can: if the question is wrong, she corrects the mark.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="unclear-go">Send note</button></div></dialog>
+<script>
+/* ---- the same in every option: the questions. r = right answers, h = hint, w = why, t = topic ---- */
+const TOPIC = { P: 'Passwords and sign-in', S: 'Suspicious messages', C: 'Customer data', D: 'Devices and working away', R: 'Reporting a problem' };
+const Q = {
+  1: { t: 'P', q: 'Which password is the hardest to guess?', a: ['Summer2026!', 'P@ssw0rd-Sales', 'lamp-otter-velvet-prune', 'qwerty-8841'], r: [2], h: 'Look at the length, not at the signs in it.', w: 'Length counts most. Four words picked at random are longer than the others, and nothing in them has to do with you.' },
+  4: { t: 'P', q: 'Your phone asks you to approve a sign-in, but you are not signing in. What do you do?', a: ['Approve it, so that it stops', 'Leave it and carry on', 'Switch the phone off', 'Deny it and tell IT'], r: [3], h: 'Somebody has got as far as this question. How?', w: 'Whoever is signing in already has your password. Deny keeps them out, and IT helps you change it.' },
+  5: { t: 'S', pic: 1, q: 'What shows most clearly that this email is not from Northline Couriers?', a: ['It has a button', 'It does not use your name', 'The address after the @ is not theirs', 'It is about a parcel'], r: [2], h: 'Compare the name of the sender with the address beside it.', w: 'The company writes from northline.example. “nrthline-parcel.example” is somebody else, whatever name stands before it.' },
+  7: { t: 'S', q: 'What is typical of a fake message?', a: ['It is very urgent', 'It asks for a password or a code', 'It has a company logo', 'The link leads somewhere else than it says'], r: [0, 1, 3], h: 'Three are right. Real messages have one of these as well.', w: 'Hurry, a request for a code and a link that does not match are the usual signs. A logo proves nothing: anybody can copy one.' },
+  8: { t: 'S', q: 'You opened a link in a fake email, but typed nothing. What now?', a: ['Nothing, because you typed nothing', 'Delete the email and leave it at that', 'Restart the computer', 'Report it now'], r: [3], h: 'Opening a page can be enough. Who can check that?', w: 'A page can do harm without a word typed. IT can check your computer and warn the others who got the same email.' },
+  14: { t: 'D', q: 'You find a USB stick in the car park. What do you do with it?', a: ['Plug it in to find out whose it is', 'Give it to IT without plugging it in', 'Try it in an old computer', 'Leave it at reception with a note'], r: [1], h: 'It may have been left there for somebody to find.', w: 'A stick can take over a computer the moment it is plugged in. IT can look at it safely.' },
+  17: { t: 'R', q: 'You lost your work phone on Saturday evening. When do you report it?', a: ['On Monday morning', 'After looking for it for two days', 'When you have a new one', 'Right away'], r: [3], h: 'The IT line answers at the weekend too.', w: 'IT can lock and wipe a phone within minutes, at any hour. Until then everything on it is open.' },
+  20: { t: 'R', q: 'A colleague lost her laptop and asks you to say nothing until Monday. What do you do?', a: ['Wait until Monday', 'Help her look for it first', 'Report it now, and tell her that you did', 'Report it on Monday without her name'], r: [2], h: 'What could happen to the data over a weekend?', w: 'Two days are a long time for an open laptop. Reporting is not telling on her: it is what protects her.' },
+  21: { t: 'S', q: 'A text message says your bank account is locked and gives a link. What do you do?', a: ['Open the link and look', 'Open the bank’s app yourself', 'Reply STOP', 'Call the number in the message'], r: [1], h: 'Use a way in that you already know.', w: 'If the account is really locked, the app will say so. Links and numbers in the message belong to whoever sent it.' }
+};
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const right = (id, got) => same(Q[id].r, got || []);
+const words = (id, list) => (list || []).map((i) => Q[id].a[i]).join('; ');
+const mail = () => `<figure class="mail" aria-label="The email"><header><span>From</span><b>Northline Couriers &lt;notice@nrthline-parcel.example&gt;</b><span>Subject</span><b>Your parcel is waiting</b></header><div><p>Dear customer, we could not deliver your parcel today. Pay $1.90 within 24 hours or it goes back.</p><i>Pay and deliver</i></div></figure>`;
+/* a question to answer: real radio buttons or tick boxes, so arrows, Space and Tab work by themselves */
+function ask(id, got = [], o = {}) {
+  const x = Q[id], many = x.r.length > 1, out = o.out || [];
+  return `<fieldset class="q" data-q="${id}"><legend><h2 class="q__t" tabindex="-1">${o.before || ''}${x.q}</h2>${many ? '<p class="q__how">Choose all that apply</p>' : ''}</legend>${x.pic ? mail() : ''}<div class="opts">${x.a.map((a, i) => out.includes(i)
+    ? `<div class="opt is-out">${ui.icon('x')}<span>${a}</span><small>Not this one</small></div>`
+    : `<label class="opt"><input class="${many ? 'ui-check' : 'ui-radio'}" type="${many ? 'checkbox' : 'radio'}" name="q${id}" value="${i}"${got.includes(i) ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div></fieldset>`;
+}
+/* the same question, marked. Signs and words, never only colour */
+function marked(id, got = [], o = {}) {
+  const x = Q[id];
+  return `<div class="q" data-q="${id}"><h${o.h || 2} class="q__t" tabindex="-1">${o.before || ''}${x.q}</h${o.h || 2}>${x.r.length > 1 ? `<p class="q__how">${x.r.length} are right</p>` : ''}${x.pic ? mail() : ''}<ul class="opts">${x.a.map((a, i) => {
+    const r = x.r.includes(i), g = got.includes(i);
+    return `<li class="opt ${r && (g || !o.quiet) ? 'is-right' : g ? 'is-wrong' : ''}">${r ? ui.icon('check') : g ? ui.icon('x') : '<span class="ring"></span>'}<span>${a}</span><small>${r ? (g ? 'Your answer, right' : got.length ? (x.r.length > 1 ? 'Right, you left it out' : 'Right answer') : 'Right answer') : g ? 'Your answer' : ''}</small></li>`;
+  }).join('')}</ul></div>`;
+}
+const chosen = (root) => [...root.querySelectorAll('.opts input:checked')].map((i) => +i.value);
+/* 1 to 4 choose an answer, unless somebody types */
+function numberKeys(root) {
+  document.addEventListener('keydown', (e) => {
+    if (!/^[1-9]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=radio], [type=checkbox])') || document.querySelector('dialog[open]')) return;
+    const l = root().querySelectorAll('.opts > .opt')[e.key - 1]?.querySelector('input'); if (l) { l.focus(); l.click(); }
+  });
+}
+
+/* A practice round: check an answer, hear why, and meet the missed ones again at the end */
+const START = [4, 5, 1, 7, 14, 8, 17, 20], $ = (id) => document.getElementById(id);
+let line, base, at, first, tries, phase, out, kept, stamp = 0;
+const id = () => line[at], again = () => at >= base;
+
+function begin(set = START) { line = [...set]; base = set.length; at = 0; first = {}; show(); }
+function show(got = []) {
+  tries = 0; phase = 'ask'; out = [];
+  $('stage').innerHTML = `${again() ? `<p class="tag">${ui.icon('refresh')}Once more, because you missed it before</p>` : ''}<div id="qq">${ask(id(), got)}</div>
+    <div class="tools"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-listen hidden>${ui.icon('play', 'sm')}<span>Read aloud</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="unclear">${ui.icon('flag', 'sm')}Question unclear?</button></div>`;
+  showListen(); foot(); far();
+}
+function far() { $('bar').max = line.length; $('bar').value = at + (phase === 'done' ? 1 : 0); $('far').textContent = `${Math.min(at + 1, line.length)} of ${line.length}`; }
+const btn = (act, label, main) => `<button class="ui-btn ui-btn--lg ${main ? 'ui-btn--primary' : ''}" data-act="${act}">${label}</button>`;
+function foot(kind = '', title = '', text = '', buttons = '') {
+  $('foot').hidden = false; $('foot').className = 'foot' + (kind ? ' is-' + kind : '');
+  $('say').innerHTML = title ? `${ui.icon(kind === 'right' ? 'check-circle' : 'x-circle')}<b>${title}</b><p>${text}</p>` : '';
+  $('do').innerHTML = buttons || btn('skip', 'Skip') + btn('check', 'Check', true);
+}
+function check() {
+  const got = chosen($('qq'));
+  if (!got.length || tries && same(got, kept)) { if (!tries) $('say').innerHTML = `${ui.icon('info')}<b>Choose an answer first</b><p>Or press Skip: the question comes back at the end.</p>`; else $('say').querySelector('b').textContent = 'Choose another answer'; $('qq').querySelector('input').focus(); return; }
+  const ok = right(id(), got), x = Q[id()]; tries++;
+  if (first[id()] === undefined) first[id()] = ok ? 'right' : words(id(), got);
+  if (ok || tries === 2 || x.a.length === 2) return settle(got, ok);
+  kept = got.filter((i) => x.r.includes(i)); out = got.filter((i) => !x.r.includes(i)); /* what was wrong is struck out, what was right stays ticked */
+  $('qq').innerHTML = ask(id(), kept, { out });
+  foot('wrong', out.length ? 'Not quite. Try once more.' : 'Not all of them yet', x.h, btn('show', 'Show answer') + btn('check', 'Check', true));
+  $('qq').querySelector('input').focus({ preventScroll: true }); later();
+}
+function settle(got, ok, skipped) {
+  phase = 'done'; const seen = tries > 1 || first[id()] !== 'right';
+  if (seen && !again()) line.push(id());
+  $('qq').innerHTML = marked(id(), got); far(); hush();
+  foot(ok ? 'right' : 'wrong', ok ? (seen && !again() ? 'Right this time' : 'Right') : skipped ? 'This is the answer' : 'Not right', Q[id()].w + (seen && !again() ? ' You will see this question once more at the end.' : ''), btn('next', at + 1 < line.length ? 'Next' : 'Finish', true));
+  $('do').querySelector('.ui-btn').focus({ preventScroll: true }); later();
+}
+/* on a phone the answer panel grows: keep the chosen answer in view above it */
+const later = () => requestAnimationFrame(() => { const el = $('stage').querySelector('.is-out, .is-wrong, .is-right, .opt:has(:checked)'); if (el && el.getBoundingClientRect().bottom > innerHeight - $('foot').offsetHeight) scrollBy(0, el.getBoundingClientRect().bottom - innerHeight + $('foot').offsetHeight + 24); });
+const ACT = {
+  check,
+  skip() { if (first[id()] === undefined) first[id()] = ''; if (!again()) line.push(id()); at++; at < line.length ? turn() : end(); },
+  show() { settle([...out, ...chosen($('qq'))], false); },
+  next() { at++; at < line.length ? turn() : end(); },
+  more() { begin(START.filter((i) => i in first && first[i] !== 'right')); turn(); },
+  over() { ui.toast('You are back in the course. This round is saved.'); }
+};
+function turn() { show(); scrollTo(0, 0); $('stage').querySelector('.q__t').focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'), l = e.target.closest('[data-listen]'); if (l) return listen(id(), l);
+  if (!b) return; if (e.timeStamp - stamp < 350) return; stamp = e.timeStamp; ACT[b.dataset.act](); /* a double press counts once */
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.opts input')) { e.preventDefault(); $('do').querySelector('.ui-btn--primary')?.click(); } });
+numberKeys(() => $('stage'));
+$('leave').addEventListener('click', () => ui.toast(phase === 'end' ? 'You are back in the course.' : `Saved. You go on with question ${at + 1} next time.`));
+function end() {
+  phase = 'end'; hush(); const set = Object.keys(first).map(Number), miss = set.filter((i) => first[i] !== 'right'); $('foot').hidden = true; $('bar').value = $('bar').max; $('far').textContent = 'Done';
+  $('stage').innerHTML = `<section class="sum" tabindex="-1"><h1 class="big">${miss.length ? `${set.length - miss.length} of ${set.length} right at the first try` : `All ${set.length} right at the first try`}</h1><p>${miss.length ? `You met the other ${miss.length === 1 ? 'one' : miss.length} again at the end. This was practice: nobody else sees the figure.` : 'This was practice: nobody else sees the figure.'}</p>
+    <div class="ui-row ui-row--wrap" style="margin-top:var(--sp-5)">${btn('over', 'Back to the course', true)}${miss.length ? btn('more', miss.length === 1 ? 'Practise that one again' : `Practise these ${miss.length} again`) : ''}</div>
+    ${miss.length ? `<h2>Worth remembering</h2><ul>${miss.map((i) => `<li><b>${Q[i].q}</b><span>${words(i, Q[i].r)}</span><small>${Q[i].w}</small></li>`).join('')}</ul>` : ''}</section>`;
+  scrollTo(0, 0); $('stage').firstElementChild.focus({ preventScroll: true });
+}
+/* read aloud, with a voice of this computer; report a question */
+const voices = () => ('speechSynthesis' in window ? speechSynthesis.getVoices().filter((v) => v.localService && v.lang.startsWith('en')) : []);
+function hush() { if ('speechSynthesis' in window) speechSynthesis.cancel(); document.querySelectorAll('[data-listen] span').forEach((s) => { s.textContent = 'Read aloud'; }); }
+function listen(id, button) {
+  if (speechSynthesis.speaking) return hush();
+  const x = Q[id], u = new SpeechSynthesisUtterance(`${x.q} ${x.pic ? document.querySelector('.mail').innerText : ''} ${x.a.map((a, i) => `${i + 1}: ${a}.`).join(' ')}`); u.voice = voices()[0]; u.onend = hush; speechSynthesis.speak(u); button.querySelector('span').textContent = 'Stop reading';
+}
+const showListen = () => document.querySelectorAll('[data-listen]').forEach((b) => { b.hidden = !voices().length; });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', showListen);
+document.getElementById('unclear-go').addEventListener('click', () => {
+  const t = document.getElementById('unclear-t'); if (!t.value.trim()) { t.focus(); return; }
+  t.value = ''; ui.close('unclear'); ui.toast('Note sent to Priya. She answers by email.');
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; begin();
+  const put = (n, got) => { at = n; for (let i = 0; i < n; i++) first[line[i]] = 'right'; show(got); };
+  if (s === 'default') { put(0, [3]); check(); }
+  if (s === 'not-yet') { put(5, [1]); check(); }
+  if (s === 'answer-shown') { put(5, [1]); check(); ACT.show(); }
+  if (s === 'picture') put(1);
+  if (s === 'once-more') { for (const i of START) first[i] = 'right'; first[8] = first[7] = 'x'; line.push(7, 8); at = 8; show(); }
+  if (s === 'finished') { for (const i of START) first[i] = 'right'; first[8] = first[7] = 'x'; end(); }
+});
+</script>
+</body>
+</html>

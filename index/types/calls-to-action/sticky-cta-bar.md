@@ -4,7 +4,7 @@
 A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long product, price and event pages, above all on phones, where the main button is soon out of sight
 - Avoid when: Short pages, long reading, forms, or a page that already has a chat button, a cookie note or a tab bar at the bottom
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - It never appears within the first 40 px of scrolling
 - Closed means closed until the next visit. It is not replaced by something smaller
 - A cookie note comes first. The bar waits until it has been answered
-- Away while a field has the on-screen keyboard open, and on the pages it leads to
+- Away on the pages it leads to, and while a field of the page has the on-screen keyboard open (the demo page has no field and no cookie note)
 - The page has room at the end, and a focused control is never hidden behind the bar
 - Toasts stand above the bar
 
@@ -82,3 +82,11 @@ The main place for it. Offer in two short lines left, button and cross right, wi
 - [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
 - [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+
+## Tested by agents, not by people
+
+- Feel: Always there without shouting, and gone as soon as the real button is in view. Still, it is always there.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: No scrolling back to find the button; Never two main buttons on the screen at once; One press removes it for the visit
+- Hard: It takes a strip off every screen until it is closed; It says the price but answers no question
+- Verdict: ship

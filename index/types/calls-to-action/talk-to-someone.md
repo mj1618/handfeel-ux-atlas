@@ -4,7 +4,7 @@
 The next free times with a named person as buttons: press one, leave a number, done.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Offers that need a talk: business software, finance, health, property, courses, larger projects
 - Avoid when: Cheap or simple things, or when nobody can keep the times
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Left: heading with the name of the person, what the call is and how long, face, one fact about them, three promises
+1. Left: heading with the name of the person, what the call is and how long, face, one fact about them, three promises, and an address for people who would rather write
 2. Right, a panel: "Next free times"
 3. Two days with up to three times each, as equal buttons
 4. Which time zone and how long, and "Later days"
@@ -28,7 +28,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type name and phone. What it is about is optional
 3. "Book Tue 29 Dec, 11:40 am"
 4. The panel says who calls, when, on which number and from which number
-5. Add to calendar saves a file. Change time goes back to the times. Cancel the call offers Undo
+5. Add to calendar saves a file. Cancel the call offers Undo
+6. Change time shows the times again, says that the booked call stands until another one is booked, and has "Keep Tue 29 Dec, 11:40 am". Name and phone are kept, and the button says "Move to" instead of "Book"
 
 ## Behaviour
 
@@ -89,3 +90,11 @@ One column: person first, then the panel. Three times in a row, 44 px high, all 
 - [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md): Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 - Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - Alternative to [Plain email from a person](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
+
+## Tested by agents, not by people
+
+- Feel: The surest way to a person: you leave with a fixed minute instead of a promise.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.4 of 7
+- Easy: Free times are the first thing you see; The button repeats the day and the time; Moving the call keeps the old one until the new one is booked, and cancelling can be undone
+- Hard: No help for people who will not phone, except an email address in small print; A phone number is a lot to give for a first question
+- Verdict: ship

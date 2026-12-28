@@ -47,12 +47,12 @@ Rebuild it with the product's own components.
 
 - Valid: letter and form
 - Has an account: "You have an account" beside the address, the password, Sign in and join, Email me a link instead. No name, no new password
-- Run out: who sent it and when, why it stops after 7 days, "Ask Daniel for a new one". After pressing: "Daniel has your request", and nothing about when he will answer
+- Run out: who sent it and when, why it stops after 7 days, "Ask Daniel for a new one". After pressing: "Daniel has your request", and nothing about when he will answer. "Joined already? Sign in" opens an ordinary sign-in form, never the team itself
 - Another account: two choices, the signed-in one first. The button and the line under it change with the choice
 - Already in: "You joined as a bookkeeper on Monday 21 December", one button that opens it
 - Said no: a reason in your own words, or back to the invitation
 - Joined: the team with something to do
-- Joined with another address: a line says where the link went and until when it works, with Change to correct a typo
+- Joined with another address: a line says where the link went and until when it works, with Send again and Change
 
 ## Keyboard
 
@@ -69,7 +69,7 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 - The title is the thing you are invited to, so it is the first thing read
 - The two accounts are a radio group, each with its explanation in the label
 - After asking for a new one, focus moves to the message that says it was sent
-- Ticks and crosses are decoration. The words say "do not pay bills"
+- Ticks and crosses are decoration. The words say "cannot pay bills"
 
 ## Wording
 
@@ -95,7 +95,8 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 ## Tested by agents, not by people
 
 - Feel: Personal and short. You know who asked, why, and what you may do before you type a single letter.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 6.3 of 7
-- Easy: One field is all that is missing; Expired, wrong account and already in each have one clear way on; A no can be taken back
-- Hard: On a phone the letter comes first, and the button ends 6 px below an 844 px screen; It needs somebody who sent it
+- Reached 12 of 12 goals, 2 presses on average, ease 6.5 of 7
+- Easy: One field is all that is missing; Expired, wrong account and already in each have one clear way on; Another address works too, and it can still be corrected inside
+- Hard: It needs somebody who sent it; A reload empties the password
+- Still open: The demo accepts any password of 8 characters or more for an existing account; In the demo a reload after joining shows the invitation again
 - Verdict: ship

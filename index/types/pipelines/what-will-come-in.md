@@ -89,6 +89,7 @@ Months stand below each other, each with its figure, bar and gap. A press opens 
 - [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
 - Alternative to [Team deal review](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/team-deal-review.md) in CRM screens: For each seller, only the deals worth talking about, why, and what you agree on.
 - Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md): A chart from last week's total to today's. Press a step to see its deals.
+- Alternative to [Funnel what-if sliders](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-what-if.md) in Funnels and retention: Drag one step up to its best month and see how many more customers that would bring.
 
 ## Tested by agents, not by people
 

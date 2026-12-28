@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, pick-up points, branches, customers or jobs near an address.
-- Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does.
+- Avoid when: There is one place, or place does not matter for the choice: then a card or a plain list does. Take map-search-pages/split-map-and-list when people compare homes or stays by price and facts and need the whole search page, and contact-pages/office-locations-page when a few branches belong on the contact page; this one when they look for the nearest branch, pick-up point or job.
 - Gains: Facts and position at the same time; Every place can be reached without the map; Holds from 3 to a few thousand places
 - Costs: Two views have to stay in step; Needs a wide screen, a phone shows one at a time; Costs work: grouping, search by area, distances
 - Seen in: Fleetio, Pipedrive, Salesforce
@@ -96,4 +96,4 @@ List first. A dark button at the bottom centre changes between Map and List. On 
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
-- Alternative to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.

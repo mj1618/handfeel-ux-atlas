@@ -10,7 +10,7 @@ Rebuild it with the product's own components.
 - Avoid when: A plain account. If you would say yes to everybody, do not make them apply
 - Gains: Room for papers and hard questions; The wait is explained, so fewer people ask how it is going; One missing thing is one thing to send, not a new application
 - Costs: Days instead of seconds, and people drop out; Somebody has to keep the promised day; Many states to build and to test
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html (add `?state=check`, `?state=in-review`, `?state=more-needed`, `?state=waiting-list`, `?state=approved`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html (add `?state=check`, `?state=photo-due`, `?state=in-review`, `?state=more-needed`, `?state=waiting-list`, `?state=approved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval-phone.jpg)
 
 ## Anatomy
@@ -36,10 +36,11 @@ Rebuild it with the product's own components.
 
 - Each part is checked when you press Next. Marks on the fields, focus on the first
 - Saved at every step and after each field. The link in the first message opens it where you stopped, for 30 days. After sending, the same address opens the status page
-- Going back never loses an answer, with the Back button on the page or the one in the browser. Change on the last page opens that part, and Next walks forward again. After sending, Back stays on the status page
+- Going back never loses an answer, with the Back button on the page or the one in the browser. Change on the last page opens that part, and once the last page was reached every Next returns straight to it. After sending, Back stays on the status page
 - Date of birth is three number fields. Focus never jumps by itself: people press Tab after two digits, and a jump makes them skip the month. Entering a field selects what is in it, so typing replaces it. A day that does not exist is said at once
 - Files: photo or PDF, up to 10 MB. Refused files say which and why
-- Promise a day, not a number of hours, and count working days. If the day passes, write first and give a new one
+- Promise a day, not a number of hours, and count working days. If the day passes, write first and give a new one. Beside the day stands what to do if no answer comes: an address and the number of the application
+- What somebody promised to send later becomes the title of the status page right after sending, with the place to add it and a last day. The clock for the answer starts when it is there
 - Missing something: ask for that one thing, say the rest is fine, keep the application open, and give two weeks
 - Withdraw keeps the answers, and can be undone
 - A no is a message from a person with the reason. This page then shows the reason and when to try again
@@ -50,6 +51,7 @@ Rebuild it with the product's own components.
 - Step: one part, the rest folded into the bar on top
 - Under 18: a note with a link for an adult, and no way to the next part
 - Check: everything on one page
+- Photo still to come: "Send your photo ID next", the last day, a drop area, or a video call instead
 - In review: "We are checking your application", answer by Thursday 31 December
 - More needed: the message, the old photo, a drop area, the other way
 - Queue: approved but not open yet. Your number, the day it should be ready, Leave the queue
@@ -99,8 +101,8 @@ The steps become a bar with only the current name. The box on the right moves un
 ## Tested by agents, not by people
 
 - Feel: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
-- Reached 10 of 12 goals, 7.1 presses on average, ease 4.6 of 7
-- Easy: Stop, reload or go back without losing an answer; No photo ID is an answer too, not a dead end; When something is missing it shows the old photo and asks for one thing
-- Hard: About ten answers before anything happens; The check page is one and a half phone screens long
-- Still open: Going from review to approved can only be seen through the demo states; An email with a typo can be seen on the check page, but not corrected after sending without withdrawing
+- Reached 6 of 12 goals, 3.1 presses on average, ease 4.3 of 7
+- Easy: Stop, reload or go back without losing an answer; Change on the check page takes one part and comes straight back; A photo promised for later is asked for at the top of the status page
+- Hard: About ten answers, and then days of waiting; On a phone the check page is longer than one screen
+- Still open: Going from review to approved can only be seen through the demo states; The link for somebody who has an account can be sent, but not opened in the demo; After sending, a typo in the email can only be corrected by withdrawing first
 - Verdict: ship-with-caveats

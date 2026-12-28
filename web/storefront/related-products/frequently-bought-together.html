@@ -37,6 +37,7 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
 .item + .item .item__pic::before { content: "+"; position: absolute; left: calc(var(--gap) * -1); width: var(--gap); top: 50%; translate: 0 -50%; text-align: center; font-size: 22px; line-height: 1; color: var(--text-muted); }
 .item__text { display: grid; gap: 2px; min-width: 0; align-content: start; } .item__text .why { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .item__price { margin-top: 4px; font-weight: var(--fw-strong); }
 .item .ui-select { margin-top: 8px; } .item .ui-error { margin-top: 6px; } .item .ui-badge { justify-self: start; margin-top: 6px; }
+.have { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; font-size: var(--fs-13); } .have .ui-badge { margin: 0; }
 .sum { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
 .sum__all { display: grid; gap: 4px; min-height: 48px; box-sizing: content-box; align-content: start; padding-bottom: 16px; border-bottom: 1px solid var(--line); } .sum__line { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .sum__now b { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.01em; } .sum .ui-btn { width: 100%; }
@@ -45,6 +46,7 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
 @media (max-width: 640px) {
   .set { gap: 16px; } .items { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); } .item { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .item + .item .item__pic::before { display: none; } .item__pic { display: grid; grid-template-columns: 20px 84px; gap: 12px; align-items: center; } .item__pic .ui-check { position: relative; left: auto; top: auto; } .item__pic .pic { width: 84px; } .item__pic:not(:has(input)) { padding-left: 32px; } .item__pic:not(:has(input)) { grid-template-columns: 84px; }
+  .is-in .have { margin-block: -8px -12px; } .item.is-in .why:not(.why--size) { display: none; } /* adding must not push the button down */
   .sum { max-width: none; }
 }
 </style>
@@ -94,7 +96,7 @@ if (start === 'sold-out') ITEMS[3].out = 'Sold out, back 14 January';
 if (start === 'already-in-basket') { ITEMS[0].on = false; ITEMS[0].have = true; }
 const free = () => ITEMS.filter((p) => !p.out && !p.have), chosen = () => free().filter((p) => p.on), sum = (list) => list.reduce((n, p) => n + p.price, 0), items = (n) => `${n} item${n === 1 ? '' : 's'}`;
 
-$('#items').innerHTML = ITEMS.map((p) => `<li class="item" data-id="${p.id}"><label class="item__pic">${p.out ? '' : `<input class="ui-check ui-check--lg" type="checkbox" aria-labelledby="n-${p.id} p-${p.id}">`}${pic(p.art)}</label><div class="item__text"><a class="name" id="n-${p.id}" href="#product">${p.name}</a><span class="why">${p.why}</span><span class="item__price ui-num" id="p-${p.id}">${ui.money(p.price)}</span>${p.sizes ? `<span class="ui-select ui-select--sm"><select id="size" aria-label="Glove size"><option value="">Choose a size</option>${p.sizes.map((s) => `<option${p.size === s ? ' selected' : ''}>${s}</option>`).join('')}<option disabled>XL, sold out</option></select></span><p class="ui-error" id="size-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a size, or untick the gloves</span></p>` : ''}<span class="ui-badge" data-tag hidden></span></div></li>`).join('');
+$('#items').innerHTML = ITEMS.map((p) => `<li class="item" data-id="${p.id}"><label class="item__pic">${p.out ? '' : `<input class="ui-check ui-check--lg" type="checkbox" aria-labelledby="n-${p.id} p-${p.id}">`}${pic(p.art)}</label><div class="item__text"><a class="name" id="n-${p.id}" href="#product">${p.name}</a><span class="why${p.sizes ? ' why--size' : ''}">${p.why}</span><span class="item__price ui-num" id="p-${p.id}">${ui.money(p.price)}</span>${p.sizes ? `<span class="ui-select ui-select--sm" id="size-box"><select id="size" aria-label="Glove size"><option value="">Choose a size</option>${p.sizes.map((s) => `<option${p.size === s ? ' selected' : ''}>${s}</option>`).join('')}<option disabled>XL, sold out</option></select></span><p class="ui-error" id="size-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a size, or untick the gloves</span></p>` : ''}<div class="have" hidden><span class="ui-badge" data-tag></span><button class="ui-link textbtn" type="button" data-out aria-label="Remove ${p.name} from basket">Remove</button></div></div></li>`).join('');
 
 let done = null, quietUntil = 0;
 function draw() {
@@ -102,8 +104,9 @@ function draw() {
   for (const p of ITEMS) {
     const li = $(`[data-id="${p.id}"]`), box = $('.ui-check', li), tag = $('[data-tag]', li);
     if (box) { box.checked = p.have ? true : !!p.on; box.disabled = !!p.have; }
-    li.classList.toggle('is-on', !!(p.on || p.have));
-    tag.hidden = !(p.have || p.out); tag.textContent = p.have ? 'In your basket' : p.out || '';
+    li.classList.toggle('is-on', !!(p.on || p.have)); li.classList.toggle('is-in', !!p.have);
+    $('.have', li).hidden = !(p.have || p.out); $('[data-out]', li).hidden = !p.have; tag.textContent = p.have ? 'In your basket' : p.out || '';
+    if (p.sizes) { $('#size-box').hidden = !!p.have; $('.why', li).textContent = p.have ? `Size ${p.size}` : p.why; }
   }
   if (!done) $('.sum__all').hidden = all.length < 2; /* the button must not move under a second press */
   if (!done) $('#all-words').textContent = all.length === ITEMS.length ? `All ${all.length} together` : ITEMS.some((p) => p.have) ? `The other ${all.length} together` : `The ${all.length} in stock together`; if (!done) $('#all-sum').textContent = ui.money(sum(all));
@@ -112,9 +115,10 @@ function draw() {
     $('#now-words').textContent = 'Added'; $('#now-sum').textContent = ui.money(done.sum); $('#add').innerHTML = `${ui.icon('check')}${items(done.n)} added`; $('#add').classList.add('ui-btn--done'); $('#add').setAttribute('aria-disabled', 'true');
     $('#after').innerHTML = '<button class="ui-link textbtn" id="undo" type="button">Undo</button><a class="ui-link textbtn" style="display:inline-flex;align-items:center" href="#basket">Go to basket</a>'; return;
   }
-  $('#now-words').textContent = `${items(now.length)} ticked`; $('#now-sum').textContent = ui.money(sum(now));
+  const inside = ITEMS.filter((p) => p.have).length;
+  $('#now-words').textContent = inside ? `${now.length} more ticked` : `${items(now.length)} ticked`; $('#now-sum').textContent = ui.money(sum(now));
   $('#add').classList.remove('ui-btn--done'); $('#add').textContent = now.length ? `Add ${items(now.length)} to basket` : 'Add to basket'; $('#add').setAttribute('aria-disabled', !now.length);
-  $('#after').textContent = now.length ? 'You can return each item on its own.' : 'Tick at least one item.';
+  if (inside) $('#after').innerHTML = `<span>${items(inside)} in your basket</span><a class="ui-link textbtn" style="display:inline-flex;align-items:center" href="#basket">Go to basket</a>`; else $('#after').textContent = now.length ? 'You can return each item on its own.' : 'Tick at least one item.';
 }
 const sizeError = (on) => { $('#size-e').hidden = !on; $('#size').toggleAttribute('aria-invalid', on); if (on) { $('#size').setAttribute('aria-invalid', 'true'); $('#size').setAttribute('aria-describedby', 'size-e'); } else $('#size').removeAttribute('aria-describedby'); };
 
@@ -132,6 +136,8 @@ $('#add').onclick = () => {
 };
 document.addEventListener('click', (e) => {
   if (e.target.closest('#undo')) { ITEMS.forEach((p) => { if (done.ids.includes(p.id)) { p.have = false; p.on = true; } }); done = null; quietUntil = Date.now() + 400; draw(); $('#add').focus(); return; }
+  const out = e.target.closest('[data-out]');
+  if (out) { const p = ITEMS.find((x) => x.id === out.closest('.item').dataset.id); p.have = p.on = false; done = null; quietUntil = Date.now() + 400; draw(); $('.ui-check', out.closest('.item')).focus(); ui.say(`${p.name} removed from basket`); return; }
   const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast(a.hash === '#basket' ? 'Opens the basket' : `Opens the page of: ${a.textContent}`); }
 });
 draw();

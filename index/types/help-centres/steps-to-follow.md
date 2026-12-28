@@ -92,9 +92,9 @@ The picture stands above its text at full width. The bar sits at the lower edge 
 
 ## Tested by agents, not by people
 
-- Feel: You never lose your place: one button, always in the same spot, and one framed step.
-- Reached 4 of 10 goals, 2.7 presses on average, ease 3.2 of 7
-- Easy: Each step says how to know that it worked; A fast double press did not skip a step; Stuck at a step gives one thing to try, then a person
-- Hard: Useless for anything but this one task; On a phone one step fills the screen
-- Still open: Real pictures for every step are needed. The drawings here show one task only
+- Feel: You can look away and come back: one framed step and one button that never moves.
+- Reached 4 of 10 goals, 2.6 presses on average, ease 2.8 of 7
+- Easy: Every step says how to know it worked; Stuck at step 2: one thing to try, then a message that names the step
+- Hard: Nothing but its own task: three of five goals ended at once
+- Still open: Every step needs a good picture, and a new one when the product changes
 - Verdict: ship

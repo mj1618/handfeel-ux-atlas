@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title “Which order is it about?”
 2. The last four orders, newest first: picture, main item and how many more, where it is now, date and total
 3. “It is not about an order”: the other topics and Something else
-4. “Rather ask a person?” with hours, message and phone at the end
+4. “Rather ask a person?” at the end, with hours, message, phone and a link to the requests already sent
 5. After choosing: the order as a quiet strip on top with Change
 6. “What is it about?” with 3 to 6 lines that fit where the order is
 7. The answer: a heading with the answer in it, what is needed to decide, one button
@@ -94,9 +94,9 @@ The same order of things in one column. The strip with the order stays on top, b
 
 ## Tested by agents, not by people
 
-- Feel: It feels like talking to somebody who has your order open: dates, amounts, one button.
-- Reached 8 of 10 goals, 2.8 presses on average, ease 5 of 7
-- Easy: Three presses to a return label, with last day and refund named; Offers only what fits where the order is
-- Hard: Questions that are not about an order stand below four orders; Refunds agreed by support are not shown at the order
+- Feel: Like talking to somebody who has your order open: dates, amounts, one button.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5.4 of 7
+- Easy: The return was finished in three presses, with last day and amount; Order and matter go along with a message
+- Hard: Questions about use stand below four orders, without a search
 - Still open: The buttons need live orders, rules and payments behind them
 - Verdict: ship

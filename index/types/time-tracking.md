@@ -3,67 +3,67 @@
 
 Record how long work took, correct it easily, and get it approved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: timesheet, time sheet, timer, time clock, punch clock, clock in, clock out, hours log, work log, log work, attendance, time entry, billable hours, timesheet approval.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If office people report hours by project, once a day or once a week: **Weekly timesheet** (`fill-in-the-week`). Everybody knows it, and the gaps of the week can be seen.
-- If time is billed and work changes every hour: **Timer with idle correction** (`timer-that-forgives`). It measures, and a forgotten timer is repaired in one press.
+- If time is billed and work changes every hour: **Timer with idle correction** (`timer-that-forgives`). It measures, and a forgotten timer is repaired in one or two presses.
 - If work already lives in tasks or tickets with estimates: **Log time on a task** (`log-time-on-a-task`). The job is known, so one field is enough. Add a week view for the gaps.
-- If the day is mostly meetings: **Calendar time entry** (`calendar-time-entry`). The calendar has the times already, and one press logs each.
+- If the day is mostly meetings: **Calendar time entry** (`calendar-time-entry`). The meetings are there already, and one press logs each.
 - If a roster exists and most weeks go as planned: **Timesheet filled from the plan** (`confirm-planned-hours`). A normal week needs one press and no typing.
 - If people are paid for being there, in one place: **Clock-in kiosk** (`clock-in-here`). Real times are taken at the door, on one shared device.
 - If somebody approves ten or more sheets a week: **Timesheet exceptions review** (`only-the-odd-ones`). Combine it with any option above. It leaves only the cases that need a person.
 
 ## Compare
 
-| Option | Who uses it | Where the time comes from | Effort in a normal week | If somebody forgets | Start and end times | On a phone |
-|---|---|---|---|---|---|---|
-| Weekly timesheet | Each person | Typed from memory | A few minutes | Missing hours are shown | No, only lengths | One day at a time |
-| Timer with idle correction | Each person | Measured | Two presses per task | Asks when you stopped | Yes | Good, also outside the app |
-| Log time on a task | Each person | Typed per task | One line per task | Nobody notices | Only the length | Good |
-| Calendar time entry | Each person | Drawn, or from meetings | A few minutes a day | Gaps are visible | Yes | One day, no dragging |
-| Timesheet filled from the plan | Each person | The roster | One press | The plan still stands | Planned, unless changed | Very good |
-| Clock-in kiosk | Each person, one device | The press at the door | Two to four presses a day | Asked at the next clock-in | Yes, to the minute | Own phone, without PIN |
-| Timesheet exceptions review | The approver | Plan against recorded | One press plus the cases | Shown as a case | Compared side by side | Good, one column |
+| Option | Who uses it | Where the time comes from | Effort in a normal week | If somebody forgets | Start and end times | Handing it in | On a phone |
+|---|---|---|---|---|---|---|---|
+| Weekly timesheet | Each person | Typed from memory | A few minutes | Missing hours are shown | No, only lengths | Sent for approval, can be recalled | One day at a time |
+| Timer with idle correction | Each person | Measured | Two presses per task | Asks when you stopped | Yes | Not here | Good, also outside the app |
+| Log time on a task | Each person | Typed per task | One line per task | Nobody notices | Only the length | Not here | Good |
+| Calendar time entry | Each person | Drawn, or from meetings | A few minutes a day | Gaps are visible | Yes | Sent for approval, can be recalled | One day, no dragging |
+| Timesheet filled from the plan | Each person | The roster | One press | The plan still stands | Planned, unless changed | Confirmed; only changes are checked | Very good |
+| Clock-in kiosk | Each person, one device | The press at the door | Six presses each time, with PIN | Asked at the next clock-in | Yes, to the minute | Not here, it feeds the approver | Own phone, without PIN |
+| Timesheet exceptions review | The approver | Plan against recorded | One press plus the cases | Shown as a case | Compared side by side | This is the approval | Good, one column |
 
 ## Options
 
 ### 1. Weekly timesheet (`fill-in-the-week`)
 
-One table for the week: jobs down, days across, type the hours. Best for: Office and agency work billed or costed by project, filled in once a day or on Friday. Avoid when: You need proof of presence, or people never remember on Friday what they did on Tuesday.
+One table for the week: jobs down, days across, type the hours. Best for: Office and agency work billed or costed by project, filled in once a day or on Friday. Avoid when: You need proof of presence, or people never remember on Friday what they did on Tuesday. In the test: Quick and calm. Type, Enter, next. The gaps ask for an answer before the week can go.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/fill-in-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/fill-in-the-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/fill-in-the-week.html)
 
 ### 2. Timer with idle correction (`timer-that-forgives`)
 
-Press Start and Stop. If it ran too long, it asks when you really stopped. Best for: Desk work that changes between customers during the day and is billed by time. Avoid when: People work fixed shifts, or away from the computer that measures them.
+Press Start and Stop. If it ran too long, it asks when you really stopped. Best for: Desk work that changes between customers during the day and is billed by time. Avoid when: People work fixed shifts, or away from the computer that measures them. In the test: Good while you work, and it asks a fair question when it ran too long. Weak for looking back at a week.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/timer-that-forgives.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/timer-that-forgives-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/timer-that-forgives.html)
 
 ### 3. Log time on a task (`log-time-on-a-task`)
 
-Type "1h 30m" on the task itself and see what is left of the estimate. Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter. Avoid when: Hours are needed for payroll: nobody sees whether the day is complete.
+Type "1h 30m" on the task itself and see what is left of the estimate. Best for: Project and support tools where work already lives in tasks or tickets, and estimates matter. Avoid when: Hours are needed for payroll: nobody sees whether the day is complete. In the test: One line, and you are back at work. The estimate reacts while you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/log-time-on-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/log-time-on-a-task-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/log-time-on-a-task.html)
 
 ### 4. Calendar time entry (`calendar-time-entry`)
 
-Drag over the hours you worked. Your meetings are there already, one press logs them. Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards. Avoid when: Only the number of hours counts, or most people log on a phone.
+Drag over the hours you worked. Your meetings are there already, one press logs them. Best for: Consultants, designers and managers whose day is full of meetings and who fill gaps afterwards. Avoid when: Only the number of hours counts, or most people log on a phone. In the test: You see the day as it was. Meetings go in with one press, the rest takes some care with times.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/calendar-time-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/calendar-time-entry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/calendar-time-entry.html)
 
 ### 5. Timesheet filled from the plan (`confirm-planned-hours`)
 
-The planned shifts are filled in already. Change only the day that was different. Best for: Fixed hours and published rosters, where most weeks go as planned. Avoid when: Hours differ every day, or the law asks for recorded start and end times.
+The planned shifts are filled in already. Change only the day that was different. Best for: Fixed hours and published rosters, where most weeks go as planned. Avoid when: Hours differ every day, or the law asks for recorded start and end times. In the test: Almost nothing to do. It opens finished and you only correct the one day that was different.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/confirm-planned-hours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/confirm-planned-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/confirm-planned-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/confirm-planned-hours.html)
 
 ### 6. Clock-in kiosk (`clock-in-here`)
 
-Tap your name on a shared tablet, enter a PIN, and press one large button. Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence. Avoid when: Work is done anywhere and at any time, on trust.
+Tap your name on a shared tablet, enter a PIN, and press one large button. Best for: Shops, workshops, kitchens, care and building sites, where hours are paid by presence. Avoid when: Work is done anywhere and at any time, on trust. In the test: Large, plain and quick at the door. One right button at a time, and it never blocks you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/clock-in-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/clock-in-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/clock-in-here.html)
 
 ### 7. Timesheet exceptions review (`only-the-odd-ones`)
 
-For the approver: one press for all weeks that match the plan, a closer look at the rest. Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with. Avoid when: There are three people, or no roster: then a plain list is enough.
+For the approver: one press for all weeks that match the plan, a closer look at the rest. Best for: Team leads and payroll with ten or more timesheets a week and a plan to compare with. Avoid when: There are three people, or no roster: then a plain list is enough. In the test: Short and clear. You read three reasons instead of 22 sheets, and each button says what will be paid.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/only-the-odd-ones.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/previews/only-the-odd-ones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/time-tracking/only-the-odd-ones.html)
 
 ## Pitfalls
@@ -78,6 +78,35 @@ For the approver: one press for all weeks that match the plan, a closer look at 
 - Reporting missing hours for days that are not over, or for holidays and leave.
 - Approve all without saying what it leaves out.
 - Locked weeks that give no name to ask.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Office people who report hours by job: **Weekly timesheet**. Two presses to add or correct hours, and it names every gap and wants an answer before the week is sent.
+- Best for Billing work that changes every hour: **Timer with idle correction**. The times are measured, and a timer left on was put right in two presses. Pair it with a week view, it never says that hours are missing.
+- Best for Teams that already work from tasks with estimates: **Log time on a task**. Four presses to log, no job to choose, and the estimate is updated on the spot.
+- Best for Days full of meetings: **Calendar time entry**. One press per meeting. It was also the only one that shows both gaps and double time.
+- Best for Fixed shifts that mostly go as planned: **Timesheet filled from the plan**. The whole week is one press, a different day two or three.
+- Best for Pay by presence, in one place: **Clock-in kiosk**. Real times, and a forgotten clock-out is asked for at the next one. It does nothing else, so add a page for corrections.
+- Best for Approving for ten people or more: **Timesheet exceptions review**. 22 weeks with four presses, and the three odd ones each came with a reason and a proposal.
+
+Goals:
+1. You did an hour and a half for the children on Christmas Eve after lunch. Get it on the books.
+2. You wrote too much for one of the mornings before. Bring it down to what it really was.
+3. You went home and told nobody. Put in the moment you really walked out.
+4. Is anything lacking, and where?
+5. Get everything signed off by the boss.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Weekly timesheet | 4/5 | 1.4 | 4/5 | 5.6 | 4/5 | 1.6 | 4/5 | 5.6 | 0 |
+| Timer with idle correction | 3/5 | 2.2 | 3/5 | 4 | 3/5 | 2.2 | 3/5 | 4 | 0 |
+| Log time on a task | 2/5 | 1.4 | 2/5 | 3 | 2/5 | 1.4 | 2/5 | 3 | 0 |
+| Calendar time entry | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 6 | 0 |
+| Timesheet filled from the plan | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
+| Clock-in kiosk | 1/5 | 1.8 | 1/5 | 2 | 1/5 | 0.8 | 1/5 | 2 | 0 |
+| Timesheet exceptions review | 4/5 | 1.6 | 4/5 | 5.6 | 4/5 | 1.6 | 4/5 | 5.6 | 0 |
 
 ## Often used with it
 

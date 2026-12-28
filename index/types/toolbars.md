@@ -33,7 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Basic toolbar (`basic-toolbar`)
 
-One row of grouped tools above the content. All of them are always in sight. Best for: Four to nine tools for a text field, a record or a list. Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More. In the test: Everything is in sight, so there is nothing to work out. Each tool is one press, on a phone too.
+One row of grouped tools above the content. All of them are always in sight. Best for: Four to nine tools for a text field, a record or a list. Avoid when: The tools do not fit the narrowest place where the row is shown. Then let the last ones fold into More. Take text-editors/rich-text-field when the row belongs to a text box in a form; this one for the tools of a record or a list, or for an editor of your own. In the test: Everything is in sight, so there is nothing to work out. Each tool is one press, on a phone too.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/basic-toolbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/basic-toolbar.html)
 
 ### 2. Overflow toolbar (`folds-into-more`)
@@ -48,7 +48,7 @@ The row shows only the tools for the thing you selected: text, table or picture.
 
 ### 4. Floating selection toolbar (`appears-at-the-selection`)
 
-Select words or a picture and a small bar of tools appears right above. Best for: Reading and writing pages where formatting, links and comments come now and then. Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then. In the test: The shortest way from words to tool, and a clean page. It does little that is not about the selected words.
+Select words or a picture and a small bar of tools appears right above. Best for: Reading and writing pages where formatting, links and comments come now and then. Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then. Take text-editors/selection-toolbar when you need the whole writing page; this one when you only add the small bar to a page that people read, mark or comment on. In the test: The shortest way from words to tool, and a clean page. It does little that is not about the selected words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/appears-at-the-selection.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/previews/appears-at-the-selection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/toolbars/appears-at-the-selection.html)
 
 ### 5. Menu bar (`everything-by-name`)

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full test with question navigator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, question, answers ---- */
+body { background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__name { min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+h1, h2, h3 { text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.big { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; } .q__t { margin: 0; font-size: 18px; line-height: 27px; font-weight: var(--fw-strong); text-wrap: pretty; } .q__how { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); }
+.opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .opt > .ui-icon { width: 20px; height: 20px; } .opt > :is(.ui-check, .ui-radio) { justify-self: center; margin: 0; }
+label.opt { cursor: pointer; } label.opt:hover { background: var(--wash-1); border-color: var(--text-muted); } label.opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } label.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } label.opt :focus-visible { outline: 0; }
+.opt small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } li.opt { border-color: var(--line); }
+li.opt.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 7%, var(--surface)); } li.opt.is-right > .ui-icon { color: var(--good); } li.opt.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } li.opt.is-wrong > .ui-icon { color: var(--bad); } li.opt:is(.is-right, .is-wrong) small { color: var(--text); }
+.ring { width: 14px; height: 14px; justify-self: center; border: 1.5px solid var(--line-field); border-radius: 50%; }
+/* the picture: an email, drawn as text so that it can be read aloud */
+.mail { margin: var(--sp-4) 0 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 21px; } .mail header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .mail header span { color: var(--text-muted); } .mail header b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mail div { padding: 14px 16px 16px; } .mail p { margin: 0 0 10px; } .mail i { display: inline-block; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-style: normal; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding: 6px var(--sp-3); gap: var(--sp-2); } }
+@media (max-width: 640px) { .opt > small { grid-column: 2 / -1; } .big { font-size: 22px; line-height: 28px; } .opt { padding: 11px 12px; } }
+/* ---- this option ---- */
+.top { flex-wrap: nowrap; } .save { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .save.is-off { color: var(--text); font-weight: var(--fw-medium); } .save .ui-icon { width: 16px; height: 16px; }
+.clock { font-variant-numeric: tabular-nums; } .clock.is-low { border-color: var(--warn); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 312px; min-height: calc(100dvh - 56px); }
+.paper { width: 100%; max-width: 744px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+.paper__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 40px; margin-bottom: var(--sp-3); } .paper__head h1 { margin: 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-3) 0 0 -10px; }
+.turn { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .turn .is-end { margin-left: auto; } .turn [data-map] { display: none; }
+.side { padding: var(--sp-6) var(--sp-5); border-left: 1px solid var(--line); background: var(--bg); } .side__in { position: sticky; top: 80px; display: grid; gap: var(--sp-5); }
+.map h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; } .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.no { position: relative; display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); font-variant-numeric: tabular-nums; cursor: pointer; } .no:hover { border-color: var(--text-muted); } .no .ui-icon { position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; color: var(--text); }
+.no.is-done { background: color-mix(in oklab, var(--text) 13%, var(--surface)); border-color: transparent; font-weight: var(--fw-strong); } .no[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; } .no:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.key { display: grid; gap: 2px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-14); line-height: 20px; } .key li { display: flex; align-items: center; gap: 10px; min-height: 28px; } .key b { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .key i { position: relative; width: 20px; height: 20px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); } .key i.is-done { border-color: transparent; background: color-mix(in oklab, var(--text) 13%, var(--surface)); } .key .ui-icon { width: 20px; height: 20px; padding: 2px; }
+.note { margin-bottom: var(--sp-5); } .note p { margin: 0; text-wrap: pretty; }
+.rev { display: grid; gap: var(--sp-6); } .rev p { margin: 4px 0 0; } .rev h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; } .rev ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rev li button { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; } .rev li button:hover { background: var(--wash-1); } .rev li button > :first-child { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .rev li small { color: var(--text-muted); font-size: var(--fs-13); } .rev summary { min-height: 40px; padding: 8px 0; font-size: var(--fs-16); font-weight: var(--fw-strong); cursor: pointer; }
+.fin { max-width: 560px; margin: 0 auto; padding: var(--sp-12) var(--sp-4); } .fin > p { margin: 8px 0 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .fin dl { margin: var(--sp-6) 0; } .fin .ui-alert { margin-top: var(--sp-5); } .fin .ui-alert p { margin: 0; }
+.rules { display: grid; gap: var(--sp-2); margin: var(--sp-5) 0 var(--sp-6); padding: 0 0 0 20px; font-size: var(--fs-16); line-height: 24px; }
+.time p { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 21px; } .time { width: 300px; }
+@media (max-width: 860px) { .work { display: block; } .side { display: none; } .paper { padding: var(--sp-3) var(--sp-4) 104px; } .top .save > span { display: none; } .turn { position: fixed; inset: auto 0 0; z-index: 10; margin: 0; padding: 10px var(--sp-4); background: var(--surface); } .turn .is-end { margin: 0; } .turn .ui-btn { flex: 1; } .turn [data-map] { display: inline-flex; flex: 1.3; } .turn .ui-btn > .ui-icon:not(.keep) { display: none; } html { --bar-bottom: 76px; } .top__end .hand { display: none; } .tools { margin-top: var(--sp-4); } .fin { padding-top: var(--sp-8); } .rev li button { grid-template-columns: 24px minmax(0, 1fr); } .rev li small { grid-column: 2; } .rev .ui-btn--lg { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top" id="top"><h1 class="top__name">Security basics: final test</h1><div class="top__end"><span class="save" id="save"></span>
+  <button class="ui-btn clock" id="clock" data-ui-popover="time" data-ui-align="end"><i data-ui-icon="clock"></i><span id="left"></span></button><button class="ui-btn hand" data-do="review">Review and hand in</button></div></header>
+<div class="ui-popover ui-popover--sheet time" id="time" popover aria-label="Time"><p id="time-t"></p><div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--block" data-do="more" id="more">Add 10 minutes</button><button class="ui-btn ui-btn--block" data-do="hide" id="hide">Hide the time</button></div></div>
+<div id="view"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mapd" aria-label="All questions"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">All questions</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body map" id="map2"></div><div class="ui-dialog__foot"><button class="ui-btn" data-do="review">Review and hand in</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="unclear" aria-label="Report a problem with this question"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">What is unclear or wrong?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="unclear-t">Your note about this question</label><textarea class="ui-textarea" id="unclear-t" rows="3" autofocus></textarea><p class="ui-help">Priya Raghunathan, who runs the course, reads it. Answer as well as you can: if the question is wrong, she corrects the mark.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="unclear-go">Send note</button></div></dialog>
+<script>
+/* ---- the same in every option: the questions. r = right answers, h = hint, w = why, t = topic ---- */
+const TOPIC = { P: 'Passwords and sign-in', S: 'Suspicious messages', C: 'Customer data', D: 'Devices and working away', R: 'Reporting a problem' };
+const Q = {
+  1: { t: 'P', q: 'Which password is the hardest to guess?', a: ['Summer2026!', 'P@ssw0rd-Sales', 'lamp-otter-velvet-prune', 'qwerty-8841'], r: [2], h: 'Look at the length, not at the signs in it.', w: 'Length counts most. Four words picked at random are longer than the others, and nothing in them has to do with you.' },
+  2: { t: 'P', q: 'A colleague is on leave and you need a file from her account. What do you do?', a: ['Ask her to text you her password', 'Ask IT to give you access to the file', 'Try the password on the note at her desk', 'Use her computer if it is still signed in'], r: [1], h: 'Which way leaves her password with her?', w: 'A password belongs to one person. IT can open the one file for you and take the access back later.' },
+  3: { t: 'P', q: 'When do you have to change your password?', a: ['You typed it into a page that turned out to be fake', 'A site where you used the same password was hacked', '30 days have passed', 'You told it to somebody'], r: [0, 1, 3], h: 'Ask each time: may somebody else know it now?', w: 'Change it when somebody else may know it. A change every month only leads to weaker passwords.' },
+  4: { t: 'P', q: 'Your phone asks you to approve a sign-in, but you are not signing in. What do you do?', a: ['Approve it, so that it stops', 'Leave it and carry on', 'Switch the phone off', 'Deny it and tell IT'], r: [3], h: 'Somebody has got as far as this question. How?', w: 'Whoever is signing in already has your password. Deny keeps them out, and IT helps you change it.' },
+  5: { t: 'S', pic: 1, q: 'What shows most clearly that this email is not from Northline Couriers?', a: ['It has a button', 'It does not use your name', 'The address after the @ is not theirs', 'It is about a parcel'], r: [2], h: 'Compare the name of the sender with the address beside it.', w: 'The company writes from northline.example. “nrthline-parcel.example” is somebody else, whatever name stands before it.' },
+  6: { t: 'S', q: 'The director emails you: buy six gift cards today, send her the codes, and tell nobody. What do you do?', a: ['Call her on the number you already have', 'Reply and ask whether it is really her', 'Buy two cards first and wait', 'Forward it to a colleague'], r: [0], h: 'Who gets your reply, if she did not write the email?', w: 'A reply goes to whoever wrote the email. A call to a number you already have settles it in a minute.' },
+  7: { t: 'S', q: 'What is typical of a fake message?', a: ['It is very urgent', 'It asks for a password or a code', 'It has a company logo', 'The link leads somewhere else than it says'], r: [0, 1, 3], h: 'Three are right. Real messages have one of these as well.', w: 'Hurry, a request for a code and a link that does not match are the usual signs. A logo proves nothing: anybody can copy one.' },
+  8: { t: 'S', q: 'You opened a link in a fake email, but typed nothing. What now?', a: ['Nothing, because you typed nothing', 'Delete the email and leave it at that', 'Restart the computer', 'Report it now'], r: [3], h: 'Opening a page can be enough. Who can check that?', w: 'A page can do harm without a word typed. IT can check your computer and warn the others who got the same email.' },
+  9: { t: 'C', q: 'Somebody calls and asks for the address on a customer’s account. What comes first?', a: ['Read it out, it is only an address', 'Check who is calling, with the questions on the account page', 'Ask for an email instead', 'Say that you may not give it out'], r: [1], h: 'It may well be the customer. How would you know?', w: 'Customers may hear what we keep about them, but only the customers. The questions on the account page show who it is.' },
+  10: { t: 'C', q: 'The delivery company needs a list of 300 customers. How do you send it?', a: ['As an attachment to an email', 'In the chat, and delete it afterwards', 'As a link that only they can open and that expires', 'On paper with the next delivery'], r: [2], h: 'Which way can you still take back tomorrow?', w: 'An attachment stays in two mailboxes for years. A link that expires can be opened by the right people only, and closed again.' },
+  11: { t: 'C', q: 'You may keep the customer list on your own laptop, as long as you delete it on Friday.', a: ['True', 'False'], r: [1], h: 'What happens to the list if the laptop is stolen on Wednesday?', w: 'Customer data stays on company devices. Your own laptop may have no lock, no updates and no way to wipe it from afar.' },
+  12: { t: 'C', q: 'You sent customer data to the wrong person by mistake. What do you do first?', a: ['Tell the data team straight away', 'Ask the person to delete it, and leave it at that', 'Wait and see whether they reply', 'Send it again to the right person'], r: [0], h: 'Some mistakes have to be reported within 72 hours.', w: 'The data team decides who has to be told, and there is a deadline for that. The sooner they know, the easier it is.' },
+  13: { t: 'D', q: 'You leave your desk for two minutes to get a coffee. What do you do with your computer?', a: ['Nothing, it is only two minutes', 'Turn the screen off', 'Lock it', 'Close the browser'], r: [2], h: 'Two minutes are enough to send an email in your name.', w: 'Locking takes one second, and nobody can write or read anything as you.' },
+  14: { t: 'D', q: 'You find a USB stick in the car park. What do you do with it?', a: ['Plug it in to find out whose it is', 'Give it to IT without plugging it in', 'Try it in an old computer', 'Leave it at reception with a note'], r: [1], h: 'It may have been left there for somebody to find.', w: 'A stick can take over a computer the moment it is plugged in. IT can look at it safely.' },
+  15: { t: 'D', q: 'You work in a café for an afternoon. What do you do?', a: ['Sit where nobody can read your screen', 'Take the laptop with you when you order', 'Turn on the company VPN', 'Ask the next table to watch your things'], r: [0, 1, 2], h: 'Three are right.', w: 'The screen, the laptop and the network each need looking after. A stranger is not a lock.' },
+  16: { t: 'D', q: 'An update asks you to restart while you are busy. What do you do?', a: ['Do it today, at the latest when you go home', 'Put it off each time it asks', 'Turn the updates off', 'Wait until everybody else has done it'], r: [0], h: 'The update closes a hole that is known by now.', w: 'Once an update is out, the hole it closes is public. A few hours are fine, a few weeks are not.' },
+  17: { t: 'R', q: 'You lost your work phone on Saturday evening. When do you report it?', a: ['On Monday morning', 'After looking for it for two days', 'When you have a new one', 'Right away'], r: [3], h: 'The IT line answers at the weekend too.', w: 'IT can lock and wipe a phone within minutes, at any hour. Until then everything on it is open.' },
+  18: { t: 'R', q: 'Something looks odd, but you are not sure that it is a problem. Do you report it?', a: ['Yes, IT decides whether it is one', 'Only if it happens again', 'Only if a colleague thinks so too', 'No, they have enough to do'], r: [0], h: 'Who can tell the difference best?', w: 'Nine reports about nothing cost less than one that nobody sent.' },
+  19: { t: 'R', q: 'What helps IT most when you report something?', a: ['When it happened', 'What you opened or pressed', 'The message itself, or a picture of it', 'Whose fault it was'], r: [0, 1, 2], h: 'Three are right.', w: 'Time, steps and the message are what they search for. Fault does not help anybody, so leave it out.' },
+  20: { t: 'R', q: 'A colleague lost her laptop and asks you to say nothing until Monday. What do you do?', a: ['Wait until Monday', 'Help her look for it first', 'Report it now, and tell her that you did', 'Report it on Monday without her name'], r: [2], h: 'What could happen to the data over a weekend?', w: 'Two days are a long time for an open laptop. Reporting is not telling on her: it is what protects her.' }
+};
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const right = (id, got) => same(Q[id].r, got || []);
+const words = (id, list) => (list || []).map((i) => Q[id].a[i]).join('; ');
+const mail = () => `<figure class="mail" aria-label="The email"><header><span>From</span><b>Northline Couriers &lt;notice@nrthline-parcel.example&gt;</b><span>Subject</span><b>Your parcel is waiting</b></header><div><p>Dear customer, we could not deliver your parcel today. Pay $1.90 within 24 hours or it goes back.</p><i>Pay and deliver</i></div></figure>`;
+/* a question to answer: real radio buttons or tick boxes, so arrows, Space and Tab work by themselves */
+function ask(id, got = [], o = {}) {
+  const x = Q[id], many = x.r.length > 1, out = o.out || [];
+  return `<fieldset class="q" data-q="${id}"><legend><h2 class="q__t" tabindex="-1">${o.before || ''}${x.q}</h2>${many ? '<p class="q__how">Choose all that apply</p>' : ''}</legend>${x.pic ? mail() : ''}<div class="opts">${x.a.map((a, i) => out.includes(i)
+    ? `<div class="opt is-out">${ui.icon('x')}<span>${a}</span><small>Not this one</small></div>`
+    : `<label class="opt"><input class="${many ? 'ui-check' : 'ui-radio'}" type="${many ? 'checkbox' : 'radio'}" name="q${id}" value="${i}"${got.includes(i) ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div></fieldset>`;
+}
+/* the same question, marked. Signs and words, never only colour */
+function marked(id, got = [], o = {}) {
+  const x = Q[id];
+  return `<div class="q" data-q="${id}"><h${o.h || 2} class="q__t" tabindex="-1">${o.before || ''}${x.q}</h${o.h || 2}>${x.r.length > 1 ? `<p class="q__how">${x.r.length} are right</p>` : ''}${x.pic ? mail() : ''}<ul class="opts">${x.a.map((a, i) => {
+    const r = x.r.includes(i), g = got.includes(i);
+    return `<li class="opt ${r && (g || !o.quiet) ? 'is-right' : g ? 'is-wrong' : ''}">${r ? ui.icon('check') : g ? ui.icon('x') : '<span class="ring"></span>'}<span>${a}</span><small>${r ? (g ? 'Your answer, right' : got.length ? (x.r.length > 1 ? 'Right, you left it out' : 'Right answer') : 'Right answer') : g ? 'Your answer' : ''}</small></li>`;
+  }).join('')}</ul></div>`;
+}
+const chosen = (root) => [...root.querySelectorAll('.opts input:checked')].map((i) => +i.value);
+/* 1 to 4 choose an answer, unless somebody types */
+function numberKeys(root) {
+  document.addEventListener('keydown', (e) => {
+    if (!/^[1-9]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=radio], [type=checkbox])') || document.querySelector('dialog[open]')) return;
+    const l = root().querySelectorAll('.opts > .opt')[e.key - 1]?.querySelector('input'); if (l) { l.focus(); l.click(); }
+  });
+}
+
+/* A paper of 20 in a mixed order, as every topic has four */
+const SET = [1, 13, 5, 9, 17, 3, 14, 6, 10, 18, 2, 15, 7, 11, 19, 4, 16, 8, 12, 20], N = SET.length, $ = (id) => document.getElementById(id);
+const GIVEN = { 1: [2], 13: [2], 5: [2], 9: [1], 17: [3], 3: [0, 1, 3], 14: [1], 6: [0], 10: [0], 18: [0], 2: [1], 15: [0, 1, 2], 7: [0, 1], 11: [1], 19: [0, 1, 2], 4: [3], 16: [0], 8: [3] };
+let got, flag, cur, view, end, added, hidden, off, told, saving, busy;
+const isDone = (id) => (got[id] || []).length > 0, todo = () => SET.filter((id) => !isDone(id));
+const mins = () => Math.max(0, Math.ceil((end - Date.now()) / 60000));
+
+function mapHtml() {
+  return `<ol class="grid">${SET.map((id, i) => `<li><button class="no${isDone(id) ? ' is-done' : ''}" data-n="${i}"${i === cur && view === 'q' ? ' aria-current="step"' : ''} aria-label="Question ${i + 1}, ${isDone(id) ? 'answered' : 'not answered'}${flag.has(id) ? ', marked' : ''}">${i + 1}${flag.has(id) ? ui.icon('flag') : ''}</button></li>`).join('')}</ol>
+    <ul class="key"><li><i class="is-done"></i>Answered<b>${N - todo().length}</b></li><li><i></i>Not answered<b>${todo().length}</b></li><li>${ui.icon('flag')}Marked to look at again<b>${flag.size}</b></li></ul>`;
+}
+function map() { for (const el of [$('map1'), $('map2')]) if (el) el.innerHTML = mapHtml(); const m = document.querySelector('.turn [data-map] span'); if (m) m.textContent = `${cur + 1} of ${N}`; }
+function question(focus) {
+  view = 'q'; const id = SET[cur]; $('top').hidden = false;
+  $('view').innerHTML = `<div class="work"><main class="paper"><div id="note"></div><div class="paper__head"><h1>Question ${cur + 1} of ${N}</h1><button class="ui-btn ui-btn--toggle ui-btn--sm" id="flag" aria-pressed="${flag.has(id)}">${ui.icon('flag', 'sm')}<span>${flag.has(id) ? 'Marked' : 'Mark for later'}</span></button></div>
+    <div id="qq">${ask(id, got[id])}</div>
+    <div class="tools"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-listen hidden>${ui.icon('play', 'sm')}<span>Read aloud</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="unclear">${ui.icon('info', 'sm')}Question unclear?</button></div>
+    <nav class="turn" aria-label="Questions"><button class="ui-btn ui-btn--lg" data-do="back"${cur ? '' : ' disabled'}>${ui.icon('arrow-left')}Back</button><button class="ui-btn ui-btn--lg" data-map data-ui-dialog="mapd">${ui.icon('grid').replace('ui-icon', 'ui-icon keep')}<span></span></button>
+    <button class="ui-btn ui-btn--lg ui-btn--primary is-end" data-do="next">${cur < N - 1 ? 'Next' : 'Review'}${ui.icon('arrow-right')}</button></nav></main>
+    <aside class="side" aria-label="All questions"><div class="side__in map"><div><h2>All questions</h2><div id="map1"></div></div></div></aside></div>`;
+  map(); notes(); showListen(); bar();
+  if (focus) { scrollTo(0, 0); $('qq').querySelector('.q__t').focus({ preventScroll: true }); }
+}
+function review(focus) {
+  view = 'r'; hush(); const open = todo(), m = SET.filter((id) => flag.has(id) && isDone(id)), rest = SET.filter((id) => isDone(id) && !flag.has(id));
+  const rows = (list, s) => `<ul>${list.map((id) => `<li><button data-n="${SET.indexOf(id)}"><span>${SET.indexOf(id) + 1}</span><span>${Q[id].q}</span><small>${s}</small></button></li>`).join('')}</ul>`;
+  $('top').hidden = false;
+  $('view').innerHTML = `<main class="paper"><div id="note"></div><div class="rev"><div><h1 class="big" tabindex="-1" id="rt">${open.length ? `${open.length} of ${N} ${open.length === 1 ? 'has' : 'have'} no answer yet` : `All ${N} questions are answered`}</h1><p class="ui-muted">${open.length ? 'A wrong answer costs nothing, so a guess is better than a gap.' : m.length ? 'You marked some to look at again.' : 'You can hand in now.'}</p></div>
+    ${open.length ? `<section><h2>Not answered</h2>${rows(open, 'Answer')}</section>` : ''}${m.length ? `<section><h2>Marked to look at again</h2>${rows(m, 'Look again')}</section>` : ''}
+    ${rest.length ? `<details><summary>Answered: ${rest.length}</summary>${rows(rest, 'Change')}</details>` : ''}
+    <div class="ui-stack ui-stack--sm"><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg ui-btn--primary" data-do="hand" id="hand">Hand in test</button><button class="ui-btn ui-btn--lg" data-do="resume">Back to question ${cur + 1}</button></div><p class="ui-small ui-muted">After that you cannot change your answers.</p></div></div></main>`;
+  notes(); bar(); if (focus) { scrollTo(0, 0); $('rt').focus({ preventScroll: true }); }
+}
+function finish(how) {
+  view = 'end'; hush(); $('top').hidden = true; if ($('mapd').open) ui.close('mapd'); if ($('unclear').open) ui.close('unclear'); ui.hide($('time')); const n = N - todo().length;
+  $('view').innerHTML = `<main class="fin" tabindex="-1"><h1 class="big">${how === 'time' ? 'Time is up. Your answers are handed in.' : off ? 'Finished. Not sent yet.' : 'Handed in'}</h1>
+    <p>${how === 'time' ? `Everything you answered until the last second counts${n < N ? `: ${n} of ${N}` : ''}.` : off ? 'You are offline, so the test is waiting on this device. It is sent by itself as soon as there is a connection.' : 'You are done. Your result comes by email today, sorted by topic.'}</p>
+    ${off && how !== 'time' ? `<div class="ui-alert ui-alert--warn">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Keep this page open until it is sent</p><p>The time you finished is stored with it, so a slow connection costs you nothing.</p></div></div>` : ''}
+    <dl class="ui-dl ui-dl--rows"><div><dt>Finished</dt><dd>Mon 28 Dec, 2:14 pm</dd></div><div><dt>Answered</dt><dd>${n} of ${N}</dd></div><div><dt>Receipt</dt><dd class="ui-num">${off && how !== 'time' ? 'After sending' : 'ST-20481'}</dd></div></dl>
+    <div class="ui-row ui-row--wrap">${off && how !== 'time' ? '<button class="ui-btn ui-btn--primary" data-do="send">Try to send now</button>' : `<button class="ui-btn ui-btn--primary" data-do="course">Back to the course</button>`}</div></main>`;
+  scrollTo(0, 0); $('view').firstElementChild.focus({ preventScroll: true });
+}
+/* what needs attention stands above the question, and says what to do */
+function notes() {
+  const el = $('note'); if (!el) return; const low = mins() <= 5;
+  el.innerHTML = (off ? `<div class="ui-alert ui-alert--warn note">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">You are offline. Just carry on.</p><p>Your answers are kept on this device and sent when the connection is back.</p></div></div>` : '')
+    + (low ? `<div class="ui-alert ui-alert--warn note">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">${mins()} minutes left</p><p>${todo().length ? `${todo().length} questions have no answer yet. ` : ''}At the end your answers are handed in by themselves.</p></div>${added < 2 ? '<button class="ui-btn ui-btn--sm" data-do="more">Add 10 minutes</button>' : ''}</div>` : '');
+}
+function bar(state) {
+  const s = $('save'); s.classList.toggle('is-off', off);
+  s.innerHTML = off ? `${ui.icon('offline')}<span>Kept on this device</span>` : state === 'saving' ? `${ui.icon('cloud')}<span>Saving</span>` : `${ui.icon('cloud')}<span>Answers saved</span>`; s.title = s.textContent;
+  const m = mins(), low = m <= 5; $('clock').classList.toggle('is-low', low); $('left').textContent = hidden && !low ? 'Time' : `${m} min left`;
+  $('time-t').textContent = `${m} minutes left. ${added < 2 ? 'If you need longer, add 10 minutes. You can do that twice, and your trainer sees it.' : 'You have added 20 minutes, the most this test allows.'}`; $('more').hidden = added >= 2;
+  $('hide').hidden = low; $('hide').textContent = hidden ? 'Show the time' : 'Hide the time';
+}
+const DO = {
+  next() { if (cur < N - 1) { cur++; question(true); } else review(true); }, back() { cur--; question(true); },
+  review() { ui.close('mapd'); review(true); }, resume() { question(true); },
+  more() { added++; end += 600000; told = 0; ui.hide($('time')); notes(); bar(); ui.toast(`10 minutes added. ${mins()} minutes left.`); },
+  hide() { hidden = !hidden; bar(); ui.hide($('time')); },
+  hand() { if (busy) return; busy = true; $('hand').setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; if (view === 'r') finish(); }, off ? 200 : 900); },
+  send(b) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { off = !navigator.onLine; if (off) b.removeAttribute('aria-busy'); else { finish(); ui.toast('Connection back. Your test was sent.', { kind: 'good' }); } }, 900); },
+  course() { ui.toast('You are back in the course.'); }
+};
+let stamp = -1000;
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]'), n = e.target.closest('[data-n]'), l = e.target.closest('[data-listen]');
+  if (l) return listen(SET[cur], l);
+  if (n) { cur = +n.dataset.n; if ($('mapd').open) ui.close('mapd'); hush(); question(true); return; }
+  if (e.target.closest('#flag')) { const id = SET[cur], on = !flag.has(id); on ? flag.add(id) : flag.delete(id); $('flag').setAttribute('aria-pressed', on); $('flag').querySelector('span').textContent = on ? 'Marked' : 'Mark for later'; map(); return; }
+  if (!d) return; if (/next|back/.test(d.dataset.do)) { if (e.timeStamp - stamp < 300) return; stamp = e.timeStamp; hush(); } DO[d.dataset.do](d);
+});
+document.addEventListener('change', (e) => { const f = e.target.closest('.q'); if (!f || view !== 'q') return; got[f.dataset.q] = chosen(f); map(); bar('saving'); clearTimeout(saving); saving = setTimeout(() => view !== 'end' && bar(), 500); });
+numberKeys(() => $('qq') || document.createElement('div'));
+setInterval(() => {
+  if (!end || view === 'end' || view === 'start') return; const s = (end - Date.now()) / 1000;
+  if (s <= 0) return finish('time');
+  if (s <= 300 && told < 1) { told = 1; notes(); ui.say('5 minutes left'); } if (s <= 60 && told < 2) { told = 2; notes(); ui.say('1 minute left'); }
+  const t = hidden && s > 300 ? 'Time' : `${mins()} min left`; if ($('left').textContent !== t) { bar(); if (s <= 300) notes(); }
+}, 1000);
+addEventListener('offline', () => { off = true; if (view !== 'end' && view !== 'start') { bar(); notes(); } });
+addEventListener('online', () => { if (!off) return; off = false; if (view === 'end') finish(); else if (view !== 'start') { bar(); notes(); } ui.toast('Back online. Everything is sent.', { kind: 'good' }); });
+function start() {
+  view = 'start'; $('top').hidden = true;
+  $('view').innerHTML = `<main class="fin"><h1 class="big">Security basics: final test</h1><p>20 questions, 25 minutes. You need 16 right to pass.</p><ul class="rules"><li>Answer in any order, and change what you like until you hand in.</li><li>Every answer is saved as you give it. If the connection drops, carry on.</li><li>If you need longer, you can add 10 minutes, twice.</li><li>You can take the test again after a day.</li></ul><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Start the test</button><p class="ui-small ui-muted">The time starts when you press.</p></main>`;
+  $('go').addEventListener('click', () => { got = {}; flag = new Set(); cur = 0; end = Date.now() + 25 * 60000; question(true); });
+}
+/* read aloud, with a voice of this computer; report a question */
+const voices = () => ('speechSynthesis' in window ? speechSynthesis.getVoices().filter((v) => v.localService && v.lang.startsWith('en')) : []);
+function hush() { if ('speechSynthesis' in window) speechSynthesis.cancel(); document.querySelectorAll('[data-listen] span').forEach((s) => { s.textContent = 'Read aloud'; }); }
+function listen(id, button) {
+  if (speechSynthesis.speaking) return hush();
+  const x = Q[id], u = new SpeechSynthesisUtterance(`${x.q} ${x.pic ? document.querySelector('.mail').innerText : ''} ${x.a.map((a, i) => `${i + 1}: ${a}.`).join(' ')}`); u.voice = voices()[0]; u.onend = hush; speechSynthesis.speak(u); button.querySelector('span').textContent = 'Stop reading';
+}
+const showListen = () => document.querySelectorAll('[data-listen]').forEach((b) => { b.hidden = !voices().length; });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', showListen);
+document.getElementById('unclear-go').addEventListener('click', () => {
+  const t = document.getElementById('unclear-t'); if (!t.value.trim()) { t.focus(); return; }
+  t.value = ''; ui.close('unclear'); ui.toast('Note sent to Priya. She answers by email.');
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; got = structuredClone(GIVEN); flag = new Set([10, 7]); cur = 8; added = 0; hidden = off = busy = false; told = 0; end = Date.now() + 12 * 60000 - 2000; /* 18 of 20 answered, 2 marked */
+  if (s === 'start') return start();
+  if (s === 'time-low') { end = Date.now() + 5 * 60000 - 1000; told = 1; cur = 18; }
+  if (s === 'offline') off = true;
+  if (s === 'review') return review(false);
+  if (s === 'time-up') return finish('time');
+  if (s === 'handed-in') { got[12] = [0]; got[20] = [2]; return finish(); }
+  if (s === 'sent-later') { off = true; got[12] = [0]; got[20] = [2]; return finish(); }
+  question(false);
+});
+</script>
+</body>
+</html>

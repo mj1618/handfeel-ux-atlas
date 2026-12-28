@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention cohort table: who is still paying, by month joined</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .card { --deep: 42; } html:not([data-theme^='plain']) .card { --deep: 20; } /* light enough for the text in every theme */
+  .key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5); color: var(--text-muted); } .key p { margin: 0; } .key ul { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; padding: 0; list-style: none; } .key li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); }
+  .ramp { width: 84px; height: 14px; border-radius: 3px; background: linear-gradient(to right, color-mix(in oklab, var(--c1) 4%, var(--surface)), color-mix(in oklab, var(--c1) calc((4 + var(--deep)) * 1%), var(--surface))); } .hatch { width: 22px; height: 14px; border-radius: 3px; border: 1px solid var(--line-press); }
+  .hatch, .cell.is-open { background: repeating-linear-gradient(135deg, var(--surface-2) 0 3px, var(--surface) 3px 7px) !important; }
+  .wrap { overflow-x: auto; margin: 0 -2px; padding: 2px; } .grid { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; } .grid :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: center; }
+  .grid thead th { height: 32px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; } .grid thead th.is-on, .grid tbody th.is-on b { color: var(--text); text-decoration: underline; text-underline-offset: 4px; } .grid th:first-child { position: sticky; left: 0; z-index: 2; width: 116px; background: var(--surface); text-align: left; }
+  .grid tbody th b { display: block; font-weight: var(--fw-medium); line-height: 18px; } .grid tbody th small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+  .cell { display: grid; place-items: center; width: 100%; height: 40px; padding: 0 2px; border: 0; border-radius: 4px; background: color-mix(in oklab, var(--c1) calc((4 + var(--q) * var(--deep)) * 1%), var(--surface)); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .cell:hover { box-shadow: inset 0 0 0 1.5px var(--text-muted); } .cell:focus-visible { outline-offset: 0; } .cell[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--text); font-weight: var(--fw-strong); }
+  .cell.is-few { background: none; color: var(--text-muted); font-size: var(--fs-13); box-shadow: inset 0 0 0 1px var(--line); } .cell.is-few:hover { box-shadow: inset 0 0 0 1.5px var(--text-muted); } .all :is(th, td) { padding-bottom: 8px; } .all .cell { font-weight: var(--fw-strong); }
+  .what { width: 320px; } .what h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .what p { margin: 6px 0 0; color: var(--text-muted); } .what b { color: var(--text); font-weight: var(--fw-strong); } .what .big { margin-top: 4px; color: var(--text); } .what .big b { margin-right: 6px; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .what .ui-btn { margin-top: var(--sp-3); }
+  @media (max-width: 640px) { .tools { width: 100%; } .tools > * { flex: 1; } .tools .ui-segment button { flex: 1; } .key { display: grid; } .grid { min-width: 700px; } .grid th:first-child { width: 92px; } .cell { height: 44px; } .what { width: auto; } .wrap { margin-right: calc(var(--sp-4) * -1); } .aside { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><button class="ui-btn" type="button" data-ui-menu="team"><span id="team-l"></span><i data-ui-icon="chevron-down sm"></i></button>
+        <span class="ui-segment" id="as" role="group" aria-label="Show"><button type="button" data-value="share" aria-pressed="true">Percent</button><button type="button" data-value="people" aria-pressed="false">Customers</button></span></div></header>
+    <div class="ui-menu" id="team" popover></div>
+    <div class="ui-alert ui-alert--info" id="early" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Too early to say who stays</p><p>The first customers joined in October. With January over, there are three months to compare.</p></div></div>
+    <div class="key"><p>Down a column: are newer customers staying longer?<span class="aside"> Along a row: how one group shrinks</span></p><ul><li><span id="lo"></span><span class="ramp"></span><span id="hi"></span></li><li><span class="hatch"></span>Month not over</li></ul></div>
+    <div class="wrap" id="wrap" role="region" aria-label="Customers still paying, by month joined" tabindex="-1"><table class="grid" id="grid"><thead></thead><tbody></tbody></table></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<div class="ui-popover ui-popover--sheet what" id="what" popover><h2 id="w-t"></h2><p class="big" id="w-b"></p><p id="w-c"></p><button class="ui-btn ui-btn--sm" type="button" id="w-go" autofocus></button></div>
+<dialog class="ui-dialog" id="people"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="people-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="people-l"></ul><p class="foot" id="people-f"></p></div></dialog>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+  const FIRST = 'Amelie Tobias Priya Marcus Ingrid Dele Hannah Kenji Rosalind Farid Beatriz Callum Noor Silas Greta Tomasz Wanjiru Eleni Jasper Mei Oscar Leila Ruben Saoirse Anton Chidi Freya Mateus Yasmin Hugo'.split(' ');
+  const LAST = 'Lindqvist Okonjo Raman Whitlock Ferreira Tanaka Brandt Haddad Moreau Kowalski Ashdown Petrides Nakamura Oyelaran Sandoval Cartwright Virtanen Mbeki Hollis Drummond Castellanos Iyer Novak Fairweather Achterberg Quigley Svensson Bianchi Thorne Papadopoulos'.split(' ');
+  const FIRMS = ['Larkfield Studio', 'Ridge & Row Builders', 'Harbour Lane Dental', 'Northgate Events', 'Pellrowe Architects', 'Cobalt Print', 'Westmere Physio', 'Juniper Catering', 'Tallow Street Café', 'Brightwater Travel', 'Ashby Legal', 'Fernhill Primary School', 'Mason & Daughters Joinery', 'Kite Marketing', 'Stonebridge Property Management and Maintenance', 'Lumen Interiors', 'Redgum Landscapes', 'Quayside Books', 'Orchard Accounting', 'Millbrook Community Centre'];
+  const who = (p) => { const k = Math.floor(p.who * 18000), first = FIRST[k % 30], last = LAST[Math.floor(k / 30) % 30], firm = p.size ? FIRMS[Math.floor(k / 900) % 20] : ''; return { name: `${first} ${last}`, firm, mail: `${first}@${firm ? firm.toLowerCase().replace(/[^a-z]+/g, '').replace(/é/g, 'e').slice(0, 14) : last.toLowerCase()}.example`.toLowerCase() }; };
+  /* Customers of 2026 by the month of their first payment. Month 1 is the calendar month after it. A figure counts who was still paying when that month ended. */
+  const NOW_M = 11, CUSTOMERS = PEOPLE.filter((p) => p.at[4] !== null && p.d + WINDOW <= TODAY).map((p) => { const d = dateOf(p.d + WINDOW); return { ...p, join: (d.getFullYear() - 2026) * 12 + d.getMonth() }; }).filter((p) => p.join >= 0);
+  /* The share still paying after n months, from everybody who has been here that long: each month's share that stayed, multiplied. Only months that are over. */
+  const curve = (list, upto = NOW_M - 1) => { const out = [{ s: 1, n: list.length }]; for (let n = 1; n <= upto; n++) { let were = 0, are = 0; for (const p of list) if (p.join + n <= upto && p.stay >= n - 1) { were++; if (p.stay >= n) are++; } if (!were) break; out.push({ s: out[n - 1].s * are / were, n: were, lost: were - are }); } return out; };
+
+  const now = { size: -1, as: 'share', from: 0, ...{ 'cell-open': { cell: '4-3' }, customers: { as: 'people' }, 'small-groups': { size: 3 }, 'first-months': { from: 9 } }[ui.state] }, FEW = 30, LOW = .4;
+  const joined = (c) => (c < 0 ? 'Everybody' : `Joined in ${MON[c]}`);
+  let list, rows, all, at = [-1, 1]; // the cell in the tab order
+
+  function draw() {
+    list = CUSTOMERS.filter((p) => (now.size < 0 || p.size === now.size) && p.join >= now.from); all = curve(list); const wide = NOW_M - now.from;
+    rows = [...Array(12 - now.from)].map((_, i) => { const c = i + now.from, g = list.filter((p) => p.join === c); return { c, g, n: [...Array(NOW_M - c + 1)].map((_, m) => g.filter((p) => p.stay >= m).length) }; });
+    /* Did it get better? The first half of the year against the second, three months in. */
+    const three = (a, b) => { const g = rows.filter((r) => r.c >= a && r.c <= b && r.c + 3 < NOW_M); return [g.reduce((t, r) => t + (r.n[3] ?? 0), 0), g.reduce((t, r) => t + r.n[0], 0)]; }, [a, an] = three(0, 5), [b, bn] = three(6, 11), diff = an && bn ? Math.round(100 * b / bn) - Math.round(100 * a / an) : 0;
+    $('#t').textContent = now.from ? `${num(list.length)} customers in the first three months` : Math.min(an, bn) < 60 ? `${pct(all[3].s, 1)}% are still paying after three months` : Math.abs(diff) < 4 ? `After three months ${pct(a + b, an + bn)}% are still paying, all year long` : `${diff > 0 ? 'More' : 'Fewer'} customers stay since July: ${pct(b, bn)}% after three months, was ${pct(a, an)}%`;
+    $('#sub').textContent = `Customers who joined in 2026${now.size < 0 ? '' : now.size ? `, team size ${SIZES[now.size].toLowerCase()}` : ', working alone'}, and ${now.as === 'share' ? 'the share' : 'how many'} still paying at the end of each month after`; $('#team-l').textContent = now.size < 0 ? 'All team sizes' : `Team size: ${SIZES[now.size].toLowerCase()}`;
+    $('#early').hidden = !now.from; $('#lo').textContent = '40% or less'; $('#hi').textContent = '100%'; $('#grid').style.maxWidth = wide < 6 ? `${130 + wide * 92}px` : ''; $('#grid').style.minWidth = wide < 6 ? 0 : '';
+    $('#grid thead').innerHTML = `<tr><th scope="col">Joined</th>${[...Array(wide)].map((_, m) => `<th scope="col"><abbr title="Month ${m + 1} after joining" style="text-decoration:none">${m ? m + 1 : 'Month 1'}</abbr></th>`).join('')}</tr>`;
+    const cell = (c, m, s, n, open, k = Math.round(s * n)) => { const few = c >= 0 && n < FEW; return `<td><button class="cell${open ? ' is-open' : ''}${few && !open ? ' is-few' : ''}" type="button" data-cell="${c}:${m}" tabindex="${at[0] === c && at[1] === m ? 0 : -1}" aria-expanded="false" aria-label="${c < 0 ? 'Everybody' : MON[c]}, month ${m}: ${c < 0 && now.as === 'people' ? num(k) : few || now.as === 'people' ? `${num(k)} of ${num(n)}` : `${Math.round(s * 100)}%`}${open ? ', month not over' : ''}" style="--q:${clamp((s - LOW) / (1 - LOW), 0, 1).toFixed(3)}">${now.as === 'people' ? num(k) : few ? `${k}/${n}` : `${Math.round(s * 100)}%`}</button></td>`; };
+    $('#grid tbody').innerHTML = `<tr class="all"><th scope="row"><b>Everybody</b><small>${num(list.length)}</small></th>${all.slice(1).map((p, i) => (now.as === 'people' ? cell(-1, i + 1, p.s, p.n, false, list.filter((q) => q.stay > i && q.join + i + 1 < NOW_M).length) : cell(-1, i + 1, p.s, p.n))).join('')}</tr>` + rows.map((r) => `<tr><th scope="row"><b>${MON[r.c]}</b><small>${num(r.n[0])}${r.c === NOW_M ? ' so far' : ''}</small></th>${r.n.slice(1).map((v, i) => cell(r.c, i + 1, r.n[0] ? v / r.n[0] : 0, r.n[0], r.c + i + 1 === NOW_M)).join('')}</tr>`).join('');
+    if (!$('.cell[tabindex="0"]')) $('.cell').tabIndex = 0;
+    $('#foot').textContent = `Hatched: December ends in 3 days, so these can still fall. The top row uses only months that are over${now.as === 'share' ? ', and every customer for as long as they have been here' : ''}. ${rows.some((r) => r.n[0] < FEW) ? `Groups under ${FEW} are shown as counts, without a shade: one customer more or less would move them by several points. ` : ''}Somebody who leaves and comes back starts again in the month they come back.`;
+  }
+  function open(btn) {
+    const [c, m] = btn.dataset.cell.split(':').map(Number), whole = c < 0, r = whole ? null : rows.find((x) => x.c === c), n = whole ? null : r.n[0], is = whole ? null : r.n[m], late = !whole && c + m === NOW_M, others = all[m], gone = whole ? list.filter((p) => p.join + m < NOW_M && p.stay === m - 1) : r.g.filter((p) => p.stay === m - 1);
+    $('#w-t').textContent = `${joined(c)}, month ${m}${late ? ' so far' : ''}`; $('#w-b').innerHTML = whole ? `<b>${pct(others.s, 1)}%</b> still paying` : n < FEW ? `<b>${is} of ${n}</b> still paying` : `<b>${pct(is, n)}%</b> ${num(is)} of ${num(n)} still paying`;
+    const d = whole || !others || n < FEW ? null : pct(is, n) - pct(others.s, 1); $('#w-c').innerHTML = whole ? `Worked out from the ${num(others.n)} customers who have been here that long.` : `${n < FEW ? 'Too few to compare.' : d === null ? 'Nobody has been here longer, so there is nothing to compare with yet.' : d ? `<b>${Math.abs(d)} ${Math.abs(d) === 1 ? 'point' : 'points'} ${d > 0 ? 'more' : 'less'}</b> than everybody (${pct(others.s, 1)}%).` : `The same as everybody.`} In the calendar this is ${MON[c + m]}.`;
+    const b = $('#w-go'); b.textContent = gone.length ? `See the ${num(gone.length)} who left in this month` : 'Nobody left in this month'; b.disabled = !gone.length; b.onclick = () => { ui.hide($('#what')); $('#people-t').textContent = `${num(gone.length)} left in month ${m}${whole ? '' : `, joined in ${MON[c]}`}`; $('#people-l').innerHTML = gone.slice(0, 8).map((p) => { const w = who(p); return `<li><div class="ui-list__row"><span class="ui-two"><span>${w.name}</span><small>${ui.escape(w.firm || 'Works alone')}</small></span><span class="ui-list__end ui-muted">$${PRICE[p.size]} a month</span></div></li>`; }).join(''); $('#people-f').textContent = gone.length > 8 ? `8 of ${num(gone.length)}.` : ''; ui.open('people', btn); };
+    heads(c, m); $$('.cell[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false')); btn.setAttribute('aria-expanded', 'true'); ui.show($('#what'), btn);
+  }
+  const heads = (c, m) => { $$('.is-on').forEach((x) => x.classList.remove('is-on')); if (m) { $$('#grid thead th')[m].classList.add('is-on'); $(`[data-cell="${c}:${m}"]`).closest('tr').querySelector('th').classList.add('is-on'); } };
+  const focus = (c, m) => { const b = $(`[data-cell="${c}:${m}"]`); if (!b) return false; $$('.cell[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; at = [c, m]; b.focus(); const w = $('#wrap'), pin = $('#grid th').offsetWidth + 8, l = b.offsetLeft; if (l - w.scrollLeft < pin) w.scrollLeft = l - pin; else if (l + b.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = l + b.offsetWidth - w.clientWidth + 8; return true; };
+  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (b) { const [c, m] = b.dataset.cell.split(':').map(Number); focus(c, m); open(b); } });
+  $('#grid').addEventListener('keydown', (e) => { const b = e.target.closest('.cell'); if (!b) return; const [c, m] = b.dataset.cell.split(':').map(Number), line = [-1, ...rows.map((r) => r.c)], i = line.indexOf(c), max = $$('.cell', b.closest('tr')).length;
+    const to = { ArrowLeft: [c, m - 1], ArrowRight: [c, m + 1], ArrowUp: [line[i - 1], m], ArrowDown: [line[i + 1], m], Home: [c, 1], End: [c, max] }[e.key]; if (to) { e.preventDefault(); focus(...to); } });
+  $('#what').addEventListener('toggle', (e) => { if (e.newState === 'closed') { heads(); $$('.cell[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false')); } });
+  $('#team').innerHTML = [[-1, 'All team sizes'], ...SIZES.map((s, i) => [i, s])].map(([v, name]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === now.size}" data-v="${v}"><i data-ui-icon="check"></i><span>${name}</span></button>`).join('');
+  $('#team').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { now.size = +b.dataset.v; draw(); } }); $('#as').addEventListener('ui:change', (e) => { now.as = e.detail.value; draw(); });
+  $$('#as button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now.as)));
+  draw(); if (now.cell) addEventListener('load', () => requestAnimationFrame(() => $(`[data-cell="${now.cell.replace('-', ':')}"]`).click()));
+</script>
+</body>
+</html>

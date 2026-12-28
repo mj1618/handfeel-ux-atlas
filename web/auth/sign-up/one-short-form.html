@@ -123,7 +123,7 @@
     <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="me" data-ui-align="end" aria-label="Your account"><i data-ui-icon="user"></i></button></header>
   <main class="ui-page ui-page--narrow">
     <div class="confirm" id="confirm"><i data-ui-icon="mail"></i><p>We sent a link to <b id="sent-to"></b>. Open it by Monday 4 January to keep your account.</p><span class="ui-row"><button class="ui-btn ui-btn--link ui-btn--sm" id="again">Send again</button><button class="ui-btn ui-btn--link ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></span></div>
-    <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="in-title">Welcome. Create your first invoice</h1></div></div>
+    <div class="ui-pagehead"><div class="ui-pagehead__title"><div><h1 tabindex="-1" id="in-title">Welcome. Create your first invoice</h1><p class="lead" id="in-lead" hidden>Your latest invoices.</p></div></div></div>
     <div class="tasks" id="list"></div>
   </main>
 </div>
@@ -211,7 +211,7 @@
   id('to-signin').addEventListener('click', (e) => { e.preventDefault(); const m = id('email').value.trim(); exists(mailWrong(m) ? '' : m, true, true); });
   document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { if (history.state?.v && history.state.v !== 'v-join' && !asked) return history.back(); view('v-join', false); id('email').focus(); id('email').select(); }));
   const whoIs = () => { if (id('ex-ask').hidden) return true; if (!checkMail(id('ex-in'), id('ex-in-e'))) { id('ex-in').focus(); return false; } me.email = id('ex-in').value.trim(); return true; };
-  id('signin').addEventListener('submit', (e) => { e.preventDefault(); if (!whoIs()) return; const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = true; me.name = { 'emma@walsh.example': 'Emma Walsh', 'daniel@brightside.example': 'Daniel Kim' }[me.email.toLowerCase()] ?? ''; enter(me.email); }); });
+  id('signin').addEventListener('submit', (e) => { e.preventDefault(); if (!whoIs()) return; const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = me.old = true; me.name = { 'emma@walsh.example': 'Emma Walsh', 'daniel@brightside.example': 'Daniel Kim' }[me.email.toLowerCase()] ?? ''; enter(me.email); }); });
   id('send-link').addEventListener('click', (e) => whoIs() && busy(e.currentTarget, 600, () => { const p = id('link-sent'); p.textContent = `Sent to ${me.email}. The link works once, for 30 minutes.`; p.hidden = false; id('send-link').firstElementChild.textContent = 'Send it again'; }));
   document.querySelectorAll('[data-provider]').forEach((b) => b.addEventListener('click', () => busy(b, 900, () => { if (b.dataset.provider === 'work') { me.name = 'Emma Walsh'; me.known = true; enter('emma.walsh@brightside.example'); } else { view('v-mail', false); id('mail2').focus(); hf.announce('Passkey saved. Type your email to go on.'); } })));
   id('addmail').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail2'), id('mail2-e'))) return id('mail2').focus(); busy(e.submitter ?? $('button.ui-btn--primary', e.target), 700, () => enter(id('mail2').value.trim())); });
@@ -221,11 +221,13 @@
     { name: 'Create an invoice', sub: 'Takes about two minutes', act: 'Create', ask: ['What name goes on your invoices?', 'Customers see it at the top. You can change it later.', 'Business name', 'Create invoice'], done: 'INV-0001 created', said: (v) => `Invoice INV-0001 created for ${v}` },
     { name: 'Add a customer', sub: 'Or import a list later', act: 'Add', ask: ['Who is your first customer?', 'A name is enough for now.', 'Customer name', 'Add customer'], done: 'Added', said: (v) => `${v} added` },
     { name: 'Connect your bank', sub: 'See payments as they arrive', locked: true }];
-  const draw = () => { id('list').innerHTML = TASKS.map((s, i) => `<div class="task"><div><b>${s.name}</b><small>${s.value ? ui.escape(s.value) : s.locked && !me.known ? 'Confirm your email first' : s.sub}</small></div><div class="act">${s.value ? `<span class="ui-status ui-status--done ui-status--good">${s.done}</span>` : s.locked && !me.known ? `<span class="ui-muted">${ui.icon('lock')}</span>` : `<button class="ui-btn ${i === TASKS.findIndex((x) => !x.value) ? 'ui-btn--primary' : ''}" data-book="${i}" aria-label="${s.act ?? 'Connect'}: ${s.name}">${s.act ?? 'Connect'}</button>`}</div></div>`).join(''); };
+  /* Somebody who had an account finds what is theirs, not the first steps for a new person */
+  const OURS = [['Harbour Dental', 'INV-2046, paid', '$2,640.00'], ['Northside Cafe', 'INV-2045, sent', '$1,184.50'], ['Miller Construction', 'INV-2041, 6 days late', '$7,730.00']];
+  const draw = () => { id('list').innerHTML = me.old ? OURS.map(([n, s, m]) => `<div class="task"><div><b>${n}</b><small>${s}</small></div><div class="act ui-num">${m}</div></div>`).join('') : TASKS.map((s, i) => `<div class="task"><div><b>${s.name}</b><small>${s.value ? ui.escape(s.value) : s.locked && !me.known ? 'Confirm your email first' : s.sub}</small></div><div class="act">${s.value ? `<span class="ui-status ui-status--done ui-status--good">${s.done}</span>` : s.locked && !me.known ? `<span class="ui-muted">${ui.icon('lock')}</span>` : `<button class="ui-btn ${i === TASKS.findIndex((x) => !x.value) ? 'ui-btn--primary' : ''}" data-book="${i}" aria-label="${s.act ?? 'Connect'}: ${s.name}">${s.act ?? 'Connect'}</button>`}</div></div>`).join(''); };
   function enter(mail, focus) {
     clearTimeout(sayTimer); remember('');
     me.email = mail; id('sent-to').innerHTML = mailHtml(mail); id('me-mail').textContent = mail; id('mail3').value = mail; id('confirm').hidden = me.known;
-    id('in-title').textContent = me.known ? `${me.name ? `Hello ${me.name.split(' ')[0]}. ` : ''}What is next?` : 'Welcome. Create your first invoice';
+    id('in-lead').hidden = !me.old; id('in-title').textContent = me.old ? `Welcome back${me.name ? `, ${me.name.split(' ')[0]}` : ''}` : me.known ? `${me.name ? `Hello ${me.name.split(' ')[0]}. ` : ''}What is next?` : 'Welcome. Create your first invoice';
     draw(); view('inside', focus); }
   let want;
   id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (!b) return; want = TASKS[+b.dataset.book]; if (!want.ask) { want.value = 'Harbour Bank, account ending 4471'; want.done = 'Connected'; draw(); return ui.toast('Bank connected'); }
@@ -234,7 +236,7 @@
   id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));
   id('fixmail').addEventListener('toggle', (e) => { if (e.newState === 'open') setTimeout(() => id('mail3').select()); });
   id('fix').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail3'), id('mail3-e'))) return id('mail3').focus(); me.email = id('mail3').value.trim(); id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; ui.close(id('fixmail')); ui.toast(`Link sent to ${me.email}`); });
-  id('out').addEventListener('click', () => { me.name = ''; me.known = false; id('join').reset(); clear(id('email'), id('email-e')); paintPw(); TASKS.forEach((s) => { s.value = ''; }); view('v-join'); });
+  id('out').addEventListener('click', () => { me.name = ''; me.known = me.old = false; id('join').reset(); clear(id('email'), id('email-e')); paintPw(); TASKS.forEach((s) => { s.value = ''; }); view('v-join'); });
 
   /* ---- states ---- */
   paintPw();

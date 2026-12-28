@@ -25,10 +25,11 @@
   .tlh-bar { flex: none; min-height: 112px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 20px 14px 24px; background: var(--surface); border-top: 1px solid var(--border); }
   .tlh-bar p { margin: 0; font-size: 20px; line-height: 26px; } .tlh-bar p.big { font-size: 24px; line-height: 30px; font-weight: 600; } .tlh-bar p span { color: var(--text-muted); font-weight: 400; }
   .tlh .tlh-mic { width: 72px; height: 72px; border-radius: 36px; background: var(--accent); color: var(--on-accent); } .tlh .tlh-mic:focus-visible { outline-color: var(--text); outline-offset: 2px; } .tlh .tlh-mic.on { animation: tlh-p 900ms ease-in-out infinite alternate; } @keyframes tlh-p { to { box-shadow: 0 0 0 9px color-mix(in oklab, var(--accent) 30%, transparent); } }
-  .tlh .tlh-undo { min-height: 56px; padding: 0 22px; border-radius: 28px; background: var(--surface-2); font-size: 20px; font-weight: 600; }
+  .tlh .tlh-undo[hidden] { display: none; } .tlh .tlh-undo { min-height: 56px; padding: 0 22px; border-radius: 28px; background: var(--surface-2); font-size: 20px; font-weight: 600; }
   .tlh-parts { display: flex; flex-wrap: wrap; align-items: center; margin-top: 5px; } .tlh-parts b { padding: 7px 13px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 13%, var(--surface)); font-size: 19px; line-height: 24px; font-weight: 600; }
-  .tlh .tlh-and { min-width: 54px; min-height: 48px; font-size: 17px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; border-radius: 12px; }
+  .tlh .tlh-and { min-width: 60px; min-height: 56px; font-size: 17px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; border-radius: 12px; }
   @media (prefers-reduced-motion: reduce) { .tlh .tlh-mic.on { animation: none; box-shadow: 0 0 0 7px color-mix(in oklab, var(--accent) 30%, transparent); } }
+  .tlh-parts .tlh-undo + .tlh-undo { margin-left: 12px; }
 </style>
 
 <main class="tlh" id="tlh">
@@ -43,63 +44,109 @@
   const TICK = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', up = (t) => t[0].toUpperCase() + t.slice(1), NUM = ['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things'];
   let id = 0; const T = (t, when = '') => ({ id: ++id, t, when, done: false });
   const NAME = { todo: 'To do', shop: 'Shopping' }, lists = { todo: [T('Take the bins out'), T('Sign the school form', 'Tomorrow'), T('Water the plants')], shop: ['Milk', 'Eggs', 'Bananas', 'Washing powder', 'Cat food', 'Coffee', 'Onions', 'Olive oil', 'A birthday card for Maya', 'Batteries'].map((t) => T(t)) };
-  let tab = 'todo', page = 0, fresh = [], added = null, last = null, timer, hearing, tries = 0;
-  const copy = () => { const was = { todo: [...lists.todo], shop: [...lists.shop] }, done = [...lists.todo, ...lists.shop].map((t) => [t, t.done]), at = tab; return () => { tab = at; page = 0; lists.todo = was.todo; lists.shop = was.shop; done.forEach(([t, d]) => { t.done = d; }); }; };
+  let tab = 'todo', page = 0, fresh = [], added = null, history = [], redo = null, ask = null, calm = 0, moved = 0, order = '', timer, hearing, tries = 0;
+  /* Everything as it is now, as a function that brings it back. */
+  const copy = () => { const was = { todo: [...lists.todo], shop: [...lists.shop] }, each = [...lists.todo, ...lists.shop].map((t) => [t, t.done, t.t]), at = tab; return () => { tab = at; page = 0; lists.todo = [...was.todo]; lists.shop = [...was.shop]; each.forEach(([t, d, n]) => { t.done = d; t.t = n; }); }; };
 
   function draw() {
     const key = document.activeElement?.dataset?.k, l = lists[tab], pages = Math.max(1, Math.ceil(l.length / 8)); page = Math.min(page, pages - 1);
+    /* Rows that have just moved ignore presses for half a second: the finger was on its way to another one. */
+    const now = l.slice(page * 8, page * 8 + 8).map((t) => t.id).join(); if (order && order !== now) moved = performance.now() + 500; order = now;
     $('tabs').innerHTML = Object.keys(lists).map((k) => `<button class="tlh-tab" role="tab" data-k="tab-${k}" data-tab="${k}" aria-selected="${k === tab}">${NAME[k]} <span>${lists[k].filter((t) => !t.done).length || ''}</span></button>`).join('');
     $('page').hidden = pages < 2; $('page').textContent = page < pages - 1 ? `${l.length - 8 * (page + 1)} more` : 'Back to the top'; $('page').dataset.k = 'page';
     $('list').innerHTML = l.slice(page * 8, page * 8 + 8).map((t) => `<li><button class="tlh-item ${fresh.includes(t.id) ? 'new' : ''}" data-k="i${t.id}" data-id="${t.id}" aria-pressed="${t.done}"><i>${TICK}</i><span><span>${esc(t.t)}</span></span>${t.when ? `<small>${t.when}</small>` : ''}</button></li>`).join('') || `<li class="tlh-none"><b>Nothing on this list</b>Say “add ${tab === 'todo' ? 'call the plumber' : 'milk and bread'}”.</li>`;
     if (key && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('.tlh-item') || $('mic')).focus({ preventScroll: true });
   }
-  function bar(html, u, ms = 12000) { $('mic').classList.remove('on'); clearTimeout(timer); clearTimeout(hearing); if (u) last = u; $('undo').hidden = !u; $('say').innerHTML = html; if (ms) timer = setTimeout(quiet, ms); }
+  /* act: what the button beside the text does, 'Undo' or 'Put back', and to what. What has just opened there ignores presses for half a second. */
+  function bar(html, act, ms = 12000) {
+    const a = document.activeElement, held = a === $('undo') || $('say').contains(a); ask = null; $('mic').classList.remove('on'); $('mic').setAttribute('aria-label', 'Speak'); clearTimeout(timer); clearTimeout(hearing); if (ms) calm = performance.now() + 500;
+    $('undo').hidden = !act; if (act) { $('undo').textContent = act[0]; $('undo').setAttribute('aria-label', `${act[0]}: ${act[1]}`); } $('say').innerHTML = html; if (held && !hf.preview) (act ? $('undo') : $('mic')).focus({ preventScroll: true }); if (ms) timer = setTimeout(quiet, ms);
+  }
   function quiet() { fresh = []; added = null; ['todo', 'shop'].forEach((k) => { lists[k] = lists[k].filter((t) => !t.done); }); bar(`<p>Say several at once:<br><span>“Add ${tab === 'todo' ? 'call the plumber and buy stamps' : 'milk, bread and cheese'}”</span></p>`, null, 0); draw(); }
-  const plain = (t) => `<p class="big">${esc(t)}</p>`, speak = (t) => { if (!hf.preview) hf.announce(t); };
+  const plain = (t, more = '') => `<p class="big">${esc(t)}</p>${more ? `<p><span>${esc(more)}</span></p>` : ''}`, speak = (t) => { if (!hf.preview) hf.announce(t); };
 
   /* One sentence, several things. Where the split was a guess, the word "and" is a button that joins the two sides again. */
   function add(k, words, when) {
-    const back = copy(), one = /\b(salt and pepper|fish and chips|mac and cheese|bread and butter)\b/gi; const parts = []; let glue = '';
+    const back = copy(), one = /\b(salt and pepper|macaroni and cheese|fish and chips|mac and cheese|bread and butter)\b/gi; const parts = []; let glue = '';
     words.replace(one, (m) => m.replace(/ and /i, ' & ')).split(/(,? and |, )/i).forEach((x, i) => { if (i % 2) { glue = / and /i.test(x) ? 'and' : ','; return; } const t = x.trim().replace(/ & /g, ' and ').replace(/^(to|some) /i, ''); if (t) parts.push({ t, glue: parts.length ? glue : '' }); });
-    if (!parts.length) return lost(words); parts.forEach((p) => { p.item = T(up(p.t), when); }); lists[k].unshift(...parts.map((p) => p.item)); tab = k; page = 0; added = { k, parts, back }; fresh = parts.map((p) => p.item.id); told(); speak(`Added ${NUM[parts.length] || parts.length + ' things'}: ${parts.map((p) => p.t).join(', ')}`);
+    if (!parts.length) return lost(words); parts.forEach((p) => { p.item = T(up(p.t), when); }); lists[k].unshift(...parts.map((p) => p.item)); tab = k; page = 0; added = { k, parts }; fresh = parts.map((p) => p.item.id); keep(back, `Not added: ${parts.map((p) => up(p.t)).join(', ')}`, `adding ${parts.map((p) => p.t).join(', ')}`); told(); speak(`Added ${many(parts.length)}: ${parts.map((p) => p.t).join(', ')}`);
   }
+  const many = (n) => NUM[n] || `${n} things`;
+  /* Every change is kept with the way back, the words for it, and what the button says it undoes. */
+  function keep(run, said, what, after) { history.push({ run, said, what, after }); redo = null; }
   function told() {
-    const { k, parts, back } = added, guess = parts.some((p) => p.glue === 'and');
-    bar(`<p><b>Added ${NUM[parts.length] || parts.length + ' things'}</b>${guess ? ' <span>Belongs together? Touch “and”.</span>' : ''}</p><div class="tlh-parts">${parts.map((p, i) => `${p.glue === 'and' ? `<button class="tlh-and" data-k="and${i}" data-join="${i}" aria-label="Join ${esc(parts[i - 1].t)} and ${esc(p.t)}">and</button>` : p.glue ? '<span style="width:10px"></span>' : ''}<b>${esc(up(p.t))}</b>`).join('')}</div>`, () => { back(); tab = k; }, 25000); draw();
+    const { k, parts } = added, guess = parts.some((p) => p.glue === 'and');
+    bar(`<p><b>Added ${many(parts.length)}</b>${guess ? ' <span>Belongs together? Touch “and”.</span>' : ''}</p><div class="tlh-parts">${parts.map((p, i) => `${p.glue === 'and' ? `<button class="tlh-and" data-k="and${i}" data-join="${i}" aria-label="Join ${esc(parts[i - 1].t)} and ${esc(p.t)}">and</button>` : p.glue ? '<span style="width:10px"></span>' : ''}<b>${esc(up(p.t))}</b>`).join('')}</div>`, ['Undo', history.at(-1).what], 25000); tab = k; draw();
   }
-  function join(i) { const { k, parts } = added, a = parts[i - 1], b = parts[i]; a.t = `${a.t} and ${b.t}`; a.item.t = up(a.t); lists[k] = lists[k].filter((t) => t !== b.item); parts.splice(i, 1); told(); speak(`One thing: ${a.t}`); if (!hf.preview) (app.querySelector('.tlh-and') || $('undo')).focus({ preventScroll: true }); }
-  function tick(t, on = !t.done) { const back = copy(); fresh = []; added = null; t.done = on; bar(plain(on ? `Done: ${t.t}` : `Back on the list: ${t.t}`), back); draw(); speak($('say').textContent); }
+  /* A join is a change of its own: Undo splits it again and shows the sentence as it was, with every "and" back. */
+  function join(i) {
+    const { k } = added, before = added, back = copy(), marks = fresh, parts = added.parts.map((p) => ({ ...p })), a = parts[i - 1], b = parts[i]; const one = [up(a.t), up(b.t)];
+    a.t = `${a.t} and ${b.t}`; a.item.t = up(a.t); lists[k] = lists[k].filter((t) => t !== b.item); parts.splice(i, 1); added = { k, parts };
+    keep(back, `Two things again: ${one.join(', ')}`, `joining ${one[0]} and ${one[1]}`, () => { added = before; fresh = marks; told(); if ($('bar').contains(document.activeElement)) focusOn(`[data-join="${i}"]`); }); told(); speak(`One thing: ${a.t}`); focusOn('.tlh-and');
+  }
+  const focusOn = (q) => { if (!hf.preview) (app.querySelector(q) || $('undo')).focus({ preventScroll: true }); };
+  function tick(t, on = !t.done) { const back = copy(); fresh = []; added = null; t.done = on; keep(back, on ? `Back on the list: ${t.t}` : `Done again: ${t.t}`, on ? `ticking ${t.t}` : `opening ${t.t} again`); bar(plain(on ? `Done: ${t.t}` : `Back on the list: ${t.t}`), ['Undo', history.at(-1).what]); draw(); speak($('say').textContent); }
+  function drop(t) { const back = copy(); fresh = []; added = null; ['todo', 'shop'].forEach((k) => { lists[k] = lists[k].filter((x) => x !== t); }); keep(back, `Back on the list: ${t.t}`, `removing ${t.t}`); bar(plain(`Removed: ${t.t}`), ['Undo', history.at(-1).what]); draw(); speak(`Removed: ${t.t}`); }
   function lost(s) { bar(`<p class="big">I did not add anything</p><p><span>I heard “${esc(s.slice(0, 60))}”. Start with “add”.</span></p>`); speak('I did not add anything. Start with add.'); }
-  /* The last change can be taken back until the next one, also when something else was heard in between. */
-  function takeBack() { if (!last) { bar(plain('Nothing to take back'), null, 5000); return speak('Nothing to take back'); } last(); last = null; fresh = []; added = null; bar(plain('Taken back'), null, 5000); draw(); speak('Taken back'); }
+  /* The last change can be taken back, then the one before it, also when something else was heard in between. */
+  function takeBack() {
+    const h = history.pop(); if (!h) { bar(plain('Nothing to take back'), null, 5000); return speak('Nothing to take back'); }
+    const now = copy(); h.run(); if (h.after) { h.after(); return speak(h.said); }
+    redo = () => { now(); history.push(h); redo = null; bar(plain('Put back', h.what[0].toUpperCase() + h.what.slice(1)), ['Undo', h.what]); draw(); speak(`Put back: ${h.what}`); };
+    fresh = []; added = null; bar(plain('Taken back', h.said), ['Put back', h.what]); draw(); speak(`Taken back. ${h.said}`);
+  }
+  /* Half understood: name the change and wait for a yes. */
+  function check(q, yes, run) { fresh = []; added = null; bar(`<p class="big">${esc(q)}</p><div class="tlh-parts"><button class="tlh-undo" data-k="yes" data-yes>${yes}</button><button class="tlh-undo" data-k="no" data-nope>No</button></div>`, null, 15000); ask = run; draw(); speak(q); }
+  function nope(t = 'Nothing was changed') { fresh = []; added = null; bar(plain(t), null, 5000); draw(); speak(t); }
 
   /* A job is a job, whichever list is open: a verb with something after it goes to To do. */
   const CHORE = /^(to )?(call|phone|ring|email|text|book|wash|clean|iron|buy|pay|fix|mend|sign|send|post|pick up|take|collect|return|renew|tidy|empty|feed|water the) \S/i;
-  const root = (w) => w.replace(/(ing|ed|es|s)$/, '');
+  const FOOD = /\b(milk|bread|rolls?|cheese|butter|eggs?|flour|sugar|salt|pepper|rice|pasta|noodles|macaroni|oil|vinegar|coffee|tea|juice|water|wine|beer|apples?|bananas?|lemons?|oranges?|berries|grapes|onions?|garlic|potatoes|tomatoes|carrots?|lettuce|cucumbers?|mushrooms?|beans|meat|chicken|fish|ham|yogh?urt|cream|cereal|oats|honey|jam|chocolate|biscuits|crisps|chips|nuts|food|soap|shampoo|toothpaste|tissues|paper|powder|foil|batteries|bin bags|nappies|stamps|light bulbs?|candles)\b/i;
+  const DAY = /\s+(today|tomorrow|on \w+day)$/i, dated = (w) => { const d = DAY.exec(w); return d ? [w.slice(0, d.index), up(d[1].replace(/^on /i, ''))] : [w, '']; }, split = (w) => w.split(/,? and |, /i);
+  /* "watered" is "water", "took" is "take". */
+  const PAST = { took: 'take', taken: 'take', bought: 'buy', sent: 'send', paid: 'pay', made: 'make', fed: 'feed' }, root = (w) => (PAST[w] || w).replace(/(ing|ed|es|s|e)$/, ''), words = (t) => t.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x && !/^(the|a|an|my|our|some|for|of|and|just|all|to|out|off)$/.test(x)).map(root);
+  /* Open tasks that have every word that was said, and those that share a word. */
+  function find(said) { const w = words(said), l = [...lists[tab], ...lists[tab === 'todo' ? 'shop' : 'todo']].filter((t) => !t.done), n = (t) => { const x = words(t.t); return w.filter((q) => x.includes(q)).length; }; return [w.length ? l.filter((t) => n(t) === w.length) : [], l.filter((t) => n(t)).sort((a, b) => n(b) - n(a)), w.length]; }
+  /* Only a whole phrase is a command. What is half understood asks first, ordinary talk changes nothing. */
   function heard(raw) {
-    const s = raw.trim().replace(/[.!?]+$/, ''), low = s.toLowerCase(); if (/^(undo|take (it|that) back)/.test(low)) return takeBack();
-    const which = /shopping|grocer/.test(low) ? 'shop' : /to.?do|task/.test(low) ? 'todo' : tab;
-    let m = /^(?:please )?(?:add|put|we need|i need|we are out of|remind me to|remember to)\s+(.+?)(?:\s+(?:to|on|onto)\s+(?:my|the|our)\s+(?:shopping|grocery|to.?do|task)?\s*list)?(?:\s+(today|tomorrow|on \w+day))?$/i.exec(s);
-    if (m) { const to = /^(we need|we are out of)/i.test(s) ? 'shop' : /^(remind|remember)/i.test(s) ? 'todo' : which === 'shop' && !/shopping|grocer/.test(low) && m[1].split(/,? and |, /i).some((x) => CHORE.test(x)) ? 'todo' : which; let w = m[1], day = m[2] || ''; const d = /\s+(today|tomorrow|on \w+day)$/i.exec(w); if (d) { day = d[1]; w = w.slice(0, d.index); } return add(to, w, day ? up(day.replace(/^on /i, '')) : ''); }
-    if (/(what|read|show|open)\b.*\b(list|do|need|buy|shopping|tasks?)\b/.test(low)) { tab = which === tab && /\bdo\b/.test(low) ? 'todo' : which === tab && /buy|need/.test(low) ? 'shop' : which; page = 0; fresh = []; const l = lists[tab].filter((t) => !t.done); bar(plain(l.length ? `${l.length} on the ${NAME[tab].toLowerCase()} list` : 'The list is empty'), null, 8000); draw(); return speak(`${$('say').textContent}. ${l.slice(0, 5).map((t) => t.t).join(', ')}${l.length > 5 ? `, and ${l.length - 5} more` : ''}`); }
-    if (/\b(done|got|have|bought|took|did|called|signed|watered|finished|tick|check|remove|take|cross)\b/.test(low) && !/\b(not|don'?t|didn'?t|haven'?t)\b/.test(low)) {
-      const words = low.split(/\W+/).filter((x) => x.length > 2 && !/^(the|and|our|off|list|done|got|have|bought|tick|check|remove|take|cross|took|finished|did)$/.test(x)).map(root); const rank = [...lists[tab], ...lists[tab === 'todo' ? 'shop' : 'todo']].filter((t) => !t.done).map((t) => [t.t.toLowerCase().split(/\W+/).filter((x) => x.length > 2 && words.includes(root(x))).length, t]).sort((a, b) => b[0] - a[0]);
-      if (rank[0]?.[0]) { const t = rank[0][1]; tab = lists.todo.includes(t) ? 'todo' : 'shop'; page = Math.floor(lists[tab].indexOf(t) / 8); return tick(t, true); } bar(`<p class="big">That is not on the list</p><p><span>I heard “${esc(s.slice(0, 60))}”</span></p>`); return speak('That is not on the list');
+    const s = raw.trim().replace(/[’]/g, "'").replace(/[.!?]+$/, ''), low = s.toLowerCase().replace(/,/g, '').replace(/^please | please$/g, ''), is = (r) => r.exec(low);
+    if (is(/^(undo|undo (that|it)|take (it|that) back)$/)) return takeBack(); if (is(/^put (it|that) back$/) && redo) return redo();
+    if (ask && is(/^(yes|yeah|ok|okay|yes add it|add it|yes tick it|tick it)$/)) return ask();
+    if (is(/^(no|cancel|stop|never ?mind|forget it)( that| it)?$/)) { if (ask || $('mic').classList.contains('on')) return nope(); if (!$('undo').hidden && $('undo').textContent === 'Undo' && !is(/^(stop|no)/)) return takeBack(); return is(/^no$/) ? lost(s) : nope(history.length ? `Nothing was cancelled. Say undo to take back ${history.at(-1).what}` : 'Nothing to cancel'); }
+    let m = /^(?:please )?(add|put|remind me to|remember to|we need to|i need to|we need|i need|we(?:'re| are) out of)\s+(.+?)(\s+(?:to|on|onto)\s+(?:(?:my|the|our)\s+)?(?:(?:shopping|grocery|groceries|to.?do|tasks?)(?:\s+list)?|list))?(?:\s+(today|tomorrow|on \w+day))?(?:,? please)?$/i.exec(s);
+    if (m) {
+      const [, lead, body, onList, day] = m, l = lead.toLowerCase(), name = /shop|groc|do|task/i.exec(onList || '')?.[0]; let [w, when] = dated(body); if (day) when = up(day.replace(/^on /i, ''));
+      const need = /need|out of/.test(l), chore = split(w).some((x) => CHORE.test(x)), to = name ? (/shop|groc/i.test(name) ? 'shop' : 'todo') : /remind|remember|to$/.test(l) ? 'todo' : need ? 'shop' : tab === 'shop' && chore ? 'todo' : tab;
+      /* "Put the kettle on" and "we need a holiday" are ordinary talk, unless a list is named or everything in it is for the shop. */
+      if (l === 'put' && !onList) return lost(s);
+      if (onList || l === 'add' || l === 'remind me to' || (need && !/to$/.test(l) && split(w).every((x) => FOOD.test(x) && x.trim().split(' ').length < 5))) return add(to, w, when);
+      return check(`Add “${up(w)}” to ${NAME[to]}?`, 'Add', () => add(to, w, when));
     }
+    if (is(/^(what|what's|what is|read|show|open)\b.*\b(list|to do|we need|to buy|shopping|tasks?)$/)) { tab = /shopping|grocer|buy|need/.test(low) ? 'shop' : /to.?do|task/.test(low) ? 'todo' : tab; page = 0; fresh = []; added = null; const l = lists[tab].filter((t) => !t.done); bar(plain(l.length ? `${l.length} on the ${NAME[tab].toLowerCase()} list` : 'The list is empty'), null, 8000); draw(); return speak(`${$('say').textContent}. ${l.slice(0, 5).map((t) => t.t).join(', ')}${l.length > 5 ? `, and ${l.length - 5} more` : ''}`); }
+    m = is(/^(?:remove|delete) (.+?)(?: from (?:the|my|our) .*list)?$/) || is(/^take (.+) off (?:the|my|our) .*list$/);
+    if (m) return pick(m[1], drop, (t) => `Remove “${t.t}”?`, 'Remove');
+    m = is(/^(?:i|we|i've|we've|i have|we have) (?:just |have |already )*(?:got |did |done |finished )?((?:the |some )?\w.*)$/); const verb = m && /^(?:i|we|i've|we've|i have|we have) (?:just |have |already )*(got|did|done|finished|\w+ed|took|taken|bought|sent|paid|made|fed) /.exec(low);
+    m = (verb && m) || is(/^(?:tick|check|cross) off (.+)$/) || is(/^(?:tick|check|cross) (.+) off$/) || is(/^tick (.+)$/) || is(/^mark (.+?)(?: as)? done$/) || is(/^(?:done|finished) with (.+)$/) || is(/^(.+) (?:is|are) done$/); if (m && !is(/\b(not|never|don't|didn't|haven't)\b/)) return pick(m[1], (t) => tick(t, true), (t) => `Tick “${t.t}”?`, 'Tick');
     lost(s);
+  }
+  /* One task has all the words: do it. Some of the words: ask. Several: name them and do nothing. */
+  function pick(said, run, q, yes) {
+    const go = (t) => { tab = lists.todo.includes(t) ? 'todo' : 'shop'; page = Math.floor(lists[tab].indexOf(t) / 8); run(t); }, w = said.replace(/^bought /, ''), [all, some, n] = find(w);
+    if (all.length === 1 && (n > 1 || !CHORE.test(all[0].t) || words(all[0].t)[0] !== words(w)[0])) return go(all[0]); if (all.length > 1) return nope(`Which one: ${all.slice(0, 3).map((t) => t.t).join(', or ')}? Say its whole name`);
+    if (some[0]) return check(q(some[0]), yes, () => go(some[0])); bar(plain('That is not on the list', `I heard “${said.slice(0, 60)}”`)); speak('That is not on the list');
   }
   hf.on('voice', heard);
   /* The demo has no microphone: the button "hears" these in turn. */
   const SAY = ['Add call the plumber, wash and iron the shirts and buy stamps', 'We need bread, cheese and salt and pepper', 'I watered the plants', 'Is it going to rain'];
-  function listen() { bar('<p class="big">Listening</p>', null, 0); $('mic').classList.add('on'); speak('Listening'); hearing = setTimeout(() => heard(SAY[tries++ % 4]), 1900); }
-  $('mic').dataset.k = 'mic'; $('mic').onclick = () => ($('mic').classList.contains('on') ? quiet() : listen()); $('undo').onclick = () => { takeBack(); if (!hf.preview) $('mic').focus({ preventScroll: true }); };
-  app.addEventListener('click', (e) => { const b = e.target.closest('button'), d = b?.dataset; if (!b) return; if (d.id) tick(lists[tab].find((t) => t.id === +d.id)); else if (d.tab) { tab = d.tab; page = 0; quiet(); } else if (b === $('page')) { page = page < Math.ceil(lists[tab].length / 8) - 1 ? page + 1 : 0; draw(); } else if (d.join) join(+d.join); });
+  function listen() { bar('<p class="big">Listening</p>', null, 0); $('mic').classList.add('on'); $('mic').setAttribute('aria-label', 'Stop listening'); calm = performance.now() + 500; speak('Listening'); hearing = setTimeout(() => heard(SAY[tries++ % 4]), 1900); }
+  $('mic').dataset.k = 'mic'; $('undo').dataset.k = 'undo';
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'), d = b?.dataset; if (!b || (d.id ? moved : $('bar').contains(b) ? calm : 0) > performance.now()) return; if (b === $('mic')) $('mic').classList.contains('on') ? nope('Nothing was added') : listen(); else if (b === $('undo')) $('undo').textContent === 'Undo' ? takeBack() : redo?.(); else if ('yes' in d) ask?.(); else if ('nope' in d) nope(); else if (d.id) tick(lists[tab].find((t) => t.id === +d.id)); else if (d.tab) { tab = d.tab; page = 0; quiet(); moved = 0; } else if (b === $('page')) { page = page < Math.ceil(lists[tab].length / 8) - 1 ? page + 1 : 0; draw(); moved = 0; } else if (d.join) join(+d.join); });
 
-  const go = (d) => { const l = [...app.querySelectorAll('.tlh-item, .tlh-and, .tlh-undo:not([hidden]), .tlh-mic, .tlh-tab, .tlh-page:not([hidden])')].sort((a, b) => rank(a) - rank(b)), i = l.indexOf(document.activeElement); l[i < 0 ? Math.max(0, l.findIndex((b) => b.matches('.tlh-and'))) : Math.max(0, Math.min(l.length - 1, i + d))]?.focus({ preventScroll: true }); }, rank = (b) => b.matches('.tlh-tab') ? 0 : b.matches('.tlh-page') ? 2 : b.matches('.tlh-item') ? 1 : 3;
+  const go = (d) => { const l = [...app.querySelectorAll('.tlh-item, .tlh-and, .tlh-undo:not([hidden]), .tlh-mic, .tlh-tab, .tlh-page:not([hidden])')].sort((a, b) => rank(a) - rank(b)), i = l.indexOf(document.activeElement); const f = l.findIndex((b) => b.matches('.tlh-and, [data-yes]')); l[i < 0 ? Math.max(0, f) : document.activeElement === $('mic') && d > 0 && f >= 0 ? f : Math.max(0, Math.min(l.length - 1, i + d))]?.focus({ preventScroll: true }); }, rank = (b) => b.matches('.tlh-tab') ? 0 : b.matches('.tlh-page') ? 2 : b.matches('.tlh-item') ? 1 : 3;
   let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { go(Math.sign(turn)); turn = 0; } }, { passive: false });
-  addEventListener('keydown', (e) => { const items = [...app.querySelectorAll('.tlh-item')], i = items.indexOf(document.activeElement); if (e.key === 'Escape') return quiet(); if (!e.key.startsWith('Arrow')) return; e.preventDefault(); if (i >= 0 && /Left|Right/.test(e.key)) { const n = items[i + (e.key === 'ArrowRight' ? 4 : -4)]; if (n) return n.focus(); } go(/Down|Right/.test(e.key) ? 1 : -1); });
+  addEventListener('keydown', (e) => { const items = [...app.querySelectorAll('.tlh-item')], i = items.indexOf(document.activeElement); if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault(); if (e.key === 'Escape') return quiet(); if (!e.key.startsWith('Arrow')) return; e.preventDefault(); if (i >= 0 && /Left|Right/.test(e.key)) { const n = items[i + (e.key === 'ArrowRight' ? 4 : -4)]; if (n) return n.focus(); } go(/Down|Right/.test(e.key) ? 1 : -1); });
   quiet();
-  if (hf.preview) { heard(SAY[0]); clearTimeout(timer); if (!hf.reducedMotion) { const S = [() => join(2), () => {}, () => { takeBack(); quiet(); }, () => listen(), () => {}, () => { tries = 0; clearTimeout(timer); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1900); } }
+  if (hf.preview) { heard(SAY[0]); clearTimeout(timer); if (!hf.reducedMotion) { const S = [() => added && join(2), () => {}, () => { takeBack(); takeBack(); quiet(); }, () => listen(), () => {}, () => { tries = 0; clearTimeout(timer); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1900); } }
 })();
 </script>
 <!-- handfeel:component:end -->

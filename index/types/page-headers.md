@@ -51,7 +51,7 @@ The heading says what needs doing now, with one button that does it. Best for: P
 
 ### 5. Sticky header that shrinks (`shrinks-and-stays`)
 
-Scroll down and the header stays on top as one slim line with the main button. Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count. Avoid when: The page is shorter than about three screens, or something else is already stuck to the top. In the test: Scrolling costs nothing: the title and the button stay with you.
+Scroll down and the header stays on top as one slim line with the main button. Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count. Avoid when: The page is shorter than about three screens, or something else is already stuck to the top. Take navbars/slims-down when the menu of the whole site must stay in reach; this one when the title and button of one page must stay. In the test: Scrolling costs nothing: the title and the button stay with you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html)
 
 ### 6. Title as view switcher (`title-is-a-menu`)

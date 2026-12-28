@@ -89,3 +89,4 @@ Drag sideways on the chart; up and down still scrolls the page. Handles are 44 p
 - [Filterable analytics overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/filterable-analytics-overview.md): Four figures, one chart and four lists; press any row to narrow the whole page.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - Alternative to [Funnel analysis page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/funnel-analysis-page.md): Steps from top to bottom; press a loss to see who stopped there and what they saw last.
+- Alternative to [Funnel breakdown table](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.

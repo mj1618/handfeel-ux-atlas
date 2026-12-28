@@ -50,24 +50,29 @@
   const LIKE = { value: ['valve', 'values', 'volume'], valve: ['value', 'valves'], march: ['match', 'much'], gauge: ['cage', 'gauges'], boiler: ['broiler', 'boilers'], needed: ['need', 'needs'], new: ['knew', 'few'], replaced: ['replace', 'placed'] };
   const WORDS = 'the to and is in it at on no not new done needs need next leak leaking valve pump pipe pipes boiler broken replaced repaired checked customer closed call back before after again tomorrow today monday tuesday wednesday thursday friday morning afternoon part parts ordered order key keys kitchen bathroom pressure gauge radiator water off paid please quote photo ready filter fixed gate garage left lost with was will week wait working installed invoice hot heating home house'.split(' ');
   const HEARD = [['Boiler', 'value', 'replaced.', 'New', 'gauge', 'needed', 'in', 'March.'], ['Key', 'is', 'with', 'reception.']];
-  let view = 'home', words = [], note = '', old = null, hearing = null, take = 0, say = '', sel = 0, picks = [], pick = 0, was = '', group = '', digits = false, turn = 0, timer, guard = 0;
+  let view = 'home', words = [], note = '', old = null, hearing = null, take = 0, say = '', sel = 0, picks = [], pick = 0, was = '', group = '', digits = false, turn = 0, timer, guard = 0, mine = false, dropped = null, hand = false; // hand: letters are coming from a real keyboard, so Space is a space
 
   const text = () => words.map((w) => w.t).join(' ').replace(/ ([.,?!])/g, '$1').trim(), split = (s) => s.trim() ? s.trim().split(/\s+/).map((t) => ({ t })) : [];
   const bare = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, ''), like = (s, model) => (/^\p{Lu}/u.test(model) ? s[0].toUpperCase() + s.slice(1) : s) + (model.match(/[.,?!]+$/) || [''])[0];
   const capital = () => { const t = text(); return !t || /[.?!]$/.test(t); };
-  const go = (v, focus) => { view = v; guard = performance.now() + 350; draw(); const f = focus && root.querySelector(focus); if (f && !hf.preview) f.focus({ preventScroll: true }); };
+  const go = (v, focus) => { view = v; guard = performance.now() + 350; draw(); const f = focus && root.querySelector(focus); if (!f) return; const s = f.closest('.tfw-scroll'); if (s) { s.scrollTop = turn = f.offsetTop - s.offsetTop - (s.clientHeight - f.offsetHeight) / 2; s.onscroll(); } if (!hf.preview) f.focus({ preventScroll: true }); };
 
+  /* Every redraw makes new buttons. Focus goes to the same one again, or to what took its place. */
   function draw() {
+    const el = root.contains(document.activeElement) ? document.activeElement : null, d = el?.dataset, name = d && Object.keys(d)[0]; paint(); if (!d || document.activeElement !== document.body) return;
+    const at = (q) => root.querySelector(q); ((d.l || d.g) && (at('[data-l]') || at(`[data-g*="${d.l || d.g}"]`)) || name && at(`[data-${name}="${d[name]}"]`) || at('[data-a=mic]') || at('[data-g]') || at('button'))?.focus({ preventScroll: true });
+  }
+  function paint() {
     const back = `<button type="button" class="tfw-back" data-a="back" aria-label="Back">${ic(BACK, 26)}</button>`;
     if (view === 'home') {
-      const draft = text(), shown = draft && draft !== note ? draft : note, unsaved = draft && draft !== note;
+      const draft = text(), unsaved = draft && draft !== note, shown = unsaved ? draft : note, row = unsaved ? ['drop', 'Throw away'] : dropped ? ['restore', 'Bring it back'] : old !== null ? ['undo', 'Undo'] : null;
       root.innerHTML = `<div class="tfw-view tfw-home"><h1>Job note</h1><p>Northgate Dental</p>` + (shown ? `<button type="button" class="tfw-field is-full ${unsaved ? 'is-draft' : ''}" data-a="open"><b>${unsaved ? 'Not saved yet' : 'Saved'}</b><span>${esc(shown)}</span></button>` : `<button type="button" class="tfw-field" data-a="talk">${ic(MIC, 34)}Say a note</button>`)
-        + (old !== null ? '<button type="button" class="tfw-row is-mid" data-a="undo">Undo</button>' : '') + (shown ? '' : `<h2>Or tap one</h2>${READY.map((r, i) => `<button type="button" class="tfw-row" data-ready="${i}">${r}</button>`).join('')}`) + '</div>';
+        + (row ? `<button type="button" class="tfw-row is-mid" data-a="${row[0]}">${row[1]}</button>` : '') + (shown ? '' : `<h2>Or tap one</h2>${READY.map((r, i) => `<button type="button" class="tfw-row" data-ready="${i}">${r}</button>`).join('')}`) + '</div>';
     }
     if (view === 'edit') {
       const n = words.length;
-      root.innerHTML = `<div class="tfw-view"><div class="tfw-top">${back}<button type="button" class="tfw-ok" data-a="done" aria-disabled="${!n && !note}">Save</button></div><div class="tfw-scroll">${n ? `<p class="tfw-text">${words.map((w, i) => `<button type="button" class="tfw-w ${w.odd ? 'is-odd' : ''} ${w.fresh ? 'is-new' : ''}" data-w="${i}" aria-label="${esc(w.t)}, change"><span>${esc(w.t)}</span></button>`).join('')}</p>` : `<p class="tfw-empty">${say || (hearing ? 'Speak now' : 'Say it or type it')}</p>`}</div><p class="tfw-say">${hearing ? 'Listening' : n ? (say || (words.some((w) => w.odd) ? 'Not sure? Tap the word' : 'Tap a word to change it')) : ''}</p><div class="tfw-tools"><button type="button" class="${hearing ? 'is-rec' : ''}" data-a="mic">${hearing ? '<span class="tfw-wave" aria-hidden="true"><i></i><i></i><i></i></span>Stop' : ic(MIC) + (n ? 'Say more' : 'Speak')}</button><button type="button" data-a="keys" aria-label="Type">${ic(KEYS, 28)}</button></div></div>`;
-      const s = root.querySelector('.tfw-scroll'); if (hearing) s.scrollTop = s.scrollHeight; else s.scrollTop = turn; const more = () => s.classList.toggle('is-more', s.scrollHeight - s.scrollTop - s.clientHeight > 8); s.onscroll = more; more();
+      root.innerHTML = `<div class="tfw-view"><div class="tfw-top">${back}<button type="button" class="tfw-ok" data-a="done" aria-disabled="${!n && !note}">Save</button></div><div class="tfw-scroll">${n ? `<p class="tfw-text">${words.map((w, i) => `<button type="button" class="tfw-w ${w.odd ? 'is-odd' : ''} ${w.fresh ? 'is-new' : ''}" data-w="${i}" aria-label="${esc(w.t)}, change"><span>${esc(w.t)}</span></button>`).join('')}</p>` : `<p class="tfw-empty">${say || (hearing ? 'Speak now' : 'Say it or type it')}</p>`}</div><p class="tfw-say">${hearing ? 'Listening' : n ? (say || (words.some((w) => w.odd) ? 'Check the underlined word' : 'Tap a word to change it')) : ''}</p><div class="tfw-tools"><button type="button" class="${hearing ? 'is-rec' : ''}" data-a="mic">${hearing ? '<span class="tfw-wave" aria-hidden="true"><i></i><i></i><i></i></span>Stop' : ic(MIC) + (n ? 'Say more' : 'Speak')}</button><button type="button" data-a="keys" aria-label="Type">${ic(KEYS, 28)}</button></div></div>`;
+      const s = root.querySelector('.tfw-scroll'); if (hearing) s.scrollTop = s.scrollHeight; else s.scrollTop = turn; const more = () => { if (!s.isConnected) return; if (!hearing) turn = s.scrollTop; s.classList.toggle('is-more', s.scrollHeight - s.scrollTop - s.clientHeight > 8); }; s.onscroll = more; more();
     }
     if (view === 'word') {
       const near = [words[sel - 1], words[sel + 1]].map((w) => w ? esc(w.t) : '');
@@ -83,20 +88,22 @@
   }
 
   /* ---- Speech ---- */
+  const hint = (t) => { root.querySelector('.tfw-ctx').textContent = t; hf.announce(t); };
   function listen(on) {
     clearTimeout(timer); hearing = null; say = ''; if (!on) { words.forEach((w) => { w.fresh = false; }); return draw(); }
-    hearing = { said: view === 'word' ? [] : [...HEARD[take++ % 2]] }; draw(); hf.announce('Listening');
+    hearing = { said: view === 'word' ? [] : [...HEARD[take++ % 2]] }; turn = words.length ? 9999 : 0; draw(); hf.announce('Listening');
     timer = setTimeout(hear, 900);
   }
   function hear() {
-    if (view === 'word') { const better = LIKE[bare(was)]?.[0]; hearing = null; if (better) { picks = [like(better, was), ...picks.filter((p) => bare(p) !== better)]; pick = 0; } return draw(); }
+    if (view === 'word') { const better = LIKE[bare(was)]?.[0]; hearing = null; if (better) { picks = [like(better, was), ...picks.filter((p) => bare(p) !== better)]; pick = 0; draw(); return hf.announce(`Heard ${picks[0]}`); } draw(); return hint('Not heard. Try again.'); }
+    
     const w = hearing.said.shift(); words.forEach((x) => { x.fresh = false; });
     if (!w) { hearing = null; hf.announce(text()); return draw(); }
     words.push({ t: w, fresh: true, odd: w === 'value' }); draw(); timer = setTimeout(hear, hearing.said.length ? 270 : 900);
   }
   hf.on('voice', (t) => {
     t = t.trim(); if (!t) return; clearTimeout(timer); hearing = null; say = '';
-    if (view === 'word') { if (split(t).length > 3) { draw(); root.querySelector('.tfw-ctx').textContent = 'Say only the word'; return hf.announce('Say only the word'); } words.splice(sel, 1, ...split(like(t, was))); hf.announce(`Changed to ${t}`); return go('edit'); }
+    if (view === 'word') { if (split(t).length > 3) { draw(); return hint('Say only the word'); } words.splice(sel, 1, ...split(like(t, was))); hf.announce(`Changed to ${t}`); return go('edit'); }
     if (view === 'keys') group = ''; if (view === 'home') { if (!text()) words = split(note); }
     if (capital()) t = t[0].toUpperCase() + t.slice(1); words.push(...split(t)); turn = 9999; hf.announce(t); go('edit');
   });
@@ -112,25 +119,27 @@
   }
   function del() { turn = 0; if (group) { group = ''; return draw(); } const w = words[words.length - 1]; if (!w) return; if (!open) { open = true; if (!hf.preview) w.odd = false; } w.t = [...w.t].slice(0, -1).join(''); if (!w.t) { words.pop(); open = false; } draw(); }
 
-  function save() { const t = text(); if (!t && !note) { say = 'Nothing to save yet'; hf.announce(say); return draw(); } if (hearing) listen(false); old = note; note = t; words = split(t); open = false; hf.announce(t ? 'Saved' : 'Note taken away'); go('home', '[data-a=undo]'); }
+  function save() { const t = text(); if (!t && !note) { say = 'Nothing to save yet'; hf.announce(say); return draw(); } if (hearing) listen(false); if (t !== note) { old = note; mine = !!t; } note = t; words = split(t); open = false; dropped = null; hf.announce(t ? 'Saved' : 'Note taken away'); go('home', '[data-a=undo]'); }
   function act(a) {
-    if (a === 'talk') { words = []; turn = 0; go('edit', '[data-a=mic]'); return listen(true); }
+    if (a === 'talk') { words = []; turn = 0; dropped = null; go('edit', '[data-a=mic]'); return listen(true); }
     if (a === 'open') { if (!text()) words = split(note); turn = 0; return go('edit'); }
     if (a === 'mic') { if (hearing) { listen(false); if (!words.length) { say = 'Nothing heard. Try again, or type it.'; draw(); } } else { open = false; listen(true); } return; }
     if (a === 'keys') { if (hearing) listen(false); say = ''; group = ''; digits = false; open = false; turn = 0; return go('keys'); }
     if (a === 'done') return save(); if (a === 'del') return del();
-    if (a === 'undo') { note = old; old = null; words = split(note); hf.announce(note ? 'The old note is back' : 'Note taken away'); return go('home', '.tfw-field'); }
+    if (a === 'undo') { note = old; old = null; if (!mine) words = split(note); hf.announce(mine ? 'Not saved. Your words are still here.' : note ? 'The old note is back' : 'Note taken away'); return go('home', '.tfw-field'); }
+    if (a === 'drop') { dropped = words; words = split(note); hf.announce('Thrown away'); return go('home', '[data-a=restore]'); }
+    if (a === 'restore') { words = dropped; dropped = null; hf.announce('Your words are back'); return go('home', '.tfw-field'); }
     if (a === 'use') { if (bare(picks[pick]) !== bare(was)) { words[sel].t = picks[pick]; hf.announce(`Changed to ${picks[pick]}`); } words[sel].odd = false; if (hearing) { clearTimeout(timer); hearing = null; } return go('edit', `[data-w="${sel}"]`); }
     if (a === 'again') return listen(!hearing); if (a === 'remove') { const w = words.splice(sel, 1)[0]; if (hearing) { clearTimeout(timer); hearing = null; } gone = { w, i: sel }; go('edit'); return tell(w); }
     if (a === 'back') { if (view === 'keys' && group) { group = ''; return draw(); } if (hearing) { clearTimeout(timer); hearing = null; words.forEach((w) => { w.fresh = false; }); } say = ''; open = false; if (view === 'word' || view === 'keys') { turn = 0; return go('edit', view === 'word' ? `[data-w="${sel}"]` : '[data-a=keys]'); } return go('home', '.tfw-field'); }
   }
   /* Taking out a word leaves a button to bring it back, where the hint was. */
-  let gone = null; function tell(w) { const p = root.querySelector('.tfw-say'); if (!p) return; p.style.height = '38px'; p.innerHTML = `<button type="button" class="tfw-w" style="font-weight:700;color:var(--accent);font-size:15px" data-back>Bring back “${esc(w.t.slice(0, 14))}”</button>`; }
+  let gone = null; function tell(w) { const p = root.querySelector('.tfw-say'); if (!p) return; p.style.height = '38px'; p.innerHTML = `<button type="button" class="tfw-w" style="font-weight:700;color:var(--accent);font-size:15px" data-back>Bring back “${esc(w.t.slice(0, 14))}”</button>`; root.querySelector('.tfw-scroll').onscroll(); }
 
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (performance.now() < guard && !d.g && !d.l && !d.c) return;
     if (d.back !== undefined && gone) { words.splice(gone.i, 0, gone.w); gone = null; return draw(); }
-    if (d.a) return act(d.a); if (d.ready) { old = note; note = READY[d.ready]; words = split(note); hf.announce('Saved: ' + note); return go('home', '[data-a=undo]'); }
+    if (d.a) return act(d.a); if (d.ready) { mine = false; dropped = null; old = note; note = READY[d.ready]; words = split(note); hf.announce('Saved: ' + note); return go('home', '[data-a=undo]'); }
     if (d.w) { if (hearing) listen(false); sel = +d.w; was = words[sel].t; const alt = LIKE[bare(was)] || []; picks = [was, ...alt.map((x) => like(x, was))]; pick = 0; say = ''; return go('word', '[aria-selected=true]'); }
     if (d.p) { if (+d.p === pick) return act('use'); return spin(+d.p - pick); }
     if (d.g) { if (d.g === 'space') return chip('space'); if (digits) { letter(d.g); return draw(); } group = d.g; return draw(); }
@@ -144,8 +153,8 @@
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && view !== 'home') return act('back');
     if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); return dispatchEvent(new WheelEvent('wheel', { deltaY: e.key === 'ArrowUp' ? -40 : 40, cancelable: true })); }
-    if (view !== 'keys') return; if (e.key === 'Backspace') { e.preventDefault(); return del(); } if (e.key === ' ' && !document.activeElement?.matches('button')) { e.preventDefault(); return chip('space'); }
-    if (/^[a-z0-9'-]$/i.test(e.key)) { group = ''; letter(e.key.toLowerCase()); draw(); } else if (/^[.,?]$/.test(e.key)) chip(e.key);
+    if (e.key === 'Tab') hand = false; if (view !== 'keys') return; if (e.key === 'Backspace') { e.preventDefault(); return del(); } if (e.key === ' ' && (hand || !document.activeElement?.matches('button'))) { e.preventDefault(); return chip('space'); }
+    if (/^[a-z0-9'-]$/i.test(e.key)) { hand = true; group = ''; letter(e.key.toLowerCase()); draw(); } else if (/^[.,?]$/.test(e.key)) chip(e.key);
   });
   draw();
   if (hf.preview) {

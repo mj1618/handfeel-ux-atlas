@@ -39,10 +39,11 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
 .info { display: grid; gap: 2px; align-content: start; flex: 1; } .info .why { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
 .info .price { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; font-weight: var(--fw-strong); } .info .price span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); display: inline-flex; gap: 4px; align-items: center; }
 .strip li > .ui-btn { position: relative; z-index: 1; width: 100%; }
+.in { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: var(--h-md); } .in .say { gap: 6px; } .in .textbtn { min-width: 44px; }
 .sizes { display: grid; gap: 8px; } .sizes > div { display: flex; gap: 8px; } .sizes .ui-btn { min-width: 48px; }
-.skels { display: flex; gap: 24px; overflow: hidden; padding-bottom: 28px; } #goes .skels { padding-bottom: 72px; } .skels > div { flex: 1 0 200px; display: grid; gap: 10px; } .skels .ui-skel:first-child { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); }
-@media (max-width: 960px) { .strip { --n: 3.3; --gap: 20px; } }
-@media (max-width: 640px) { .rec__head { margin-bottom: 12px; } .rec__go { display: none; } .strip { --n: 1.6; --gap: 12px; margin-inline: -16px; padding-inline: 16px; scroll-padding-left: 16px; } .strip--small { --n: 2.2; } }
+.skels { --n: 4; --gap: 24px; --words: 96px; display: flex; gap: var(--gap); overflow: hidden; padding: 0; } #goes .skels { --n: 5; --words: 118px; } .skels > div { flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); min-width: 0; } .skels .ui-skel:first-child { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); } .skels__words { display: grid; gap: 10px; align-content: start; margin-top: 14px; height: calc(var(--words) - 2px); }
+@media (max-width: 960px) { .strip, .skels, #goes .skels { --n: 3.3; --gap: 20px; } }
+@media (max-width: 640px) { .rec__head { margin-bottom: 12px; } .rec__go { display: none; } .strip { --n: 1.6; --gap: 12px; margin-inline: -16px; padding-inline: 16px; scroll-padding-left: 16px; } .strip--small { --n: 2.2; } .skels { --n: 1.6; --gap: 12px; --words: 88px; margin-right: -16px; } #goes .skels { --n: 2.2; --gap: 12px; --words: 164px; } }
 </style>
 </head>
 <body>
@@ -120,25 +121,30 @@ function setUp(section, list, add) {
   };
   for (const b of [back, on]) b.onclick = () => { if (b.getAttribute('aria-disabled') === 'true') return; strip.scrollBy({ left: b.dataset.go * fits() * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   strip.addEventListener('scroll', show, { passive: true }); new ResizeObserver(show).observe(strip);
-  $('.skels', section).innerHTML = Array.from({ length: add ? 5 : 4 }, () => '<div><span class="ui-skel"></span><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:55%"></span></div>').join('');
+  $('.skels', section).innerHTML = Array.from({ length: add ? 5 : 4 }, () => '<div><span class="ui-skel"></span><div class="skels__words"><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:55%"></span></div></div>').join('');
 }
 const start = ui.state;
 setUp($('#similar'), start === 'few' ? SIMILAR.slice(0, 2) : SIMILAR);
 setUp($('#goes'), start === 'few' ? GOES.slice(0, 3) : GOES, true);
 if (start === 'loading') for (const s of $$('.rec')) { $('.strip', s).hidden = true; $('.skels', s).hidden = false; s.setAttribute('aria-busy', 'true'); $('.rec__go', s).hidden = true; }
 
-/* Adding: the button says what happened, in its place. Undo is in the toast. */
-let chooser;
-function added(button, words, quiet) {
-  const li = button.closest('li'), p = GOES.find((x) => x.id === li.dataset.id), before = button.innerHTML, name = button.getAttribute('aria-label');
-  button.innerHTML = `${ui.icon('check', 'sm')}In your basket`; button.classList.add('ui-btn--done'); button.setAttribute('aria-disabled', 'true'); button.setAttribute('aria-label', `${p.name}${words}, in your basket`);
+/* Adding: "Added" and "Remove" take the place of the button for as long as it is in the basket. */
+let chooser, last = 0;
+function added(button, size, quiet) {
+  const li = button.closest('li'), p = GOES.find((x) => x.id === li.dataset.id), words = `${p.name}${size ? `, size ${size}` : ''}`;
+  const box = document.createElement('div'); box.className = 'in';
+  box.innerHTML = `<span class="say say--good">${ui.icon('check', 'sm')}<span>Added</span></span><button class="ui-link textbtn" type="button" data-out aria-label="Remove ${words} from basket">Remove</button>`;
+  button.replaceWith(box); if (size) $('.why', li).textContent = `Size ${size}`; last = Date.now();
+  box.putBack = () => { box.replaceWith(button); $('.why', li).textContent = p.why; button.focus(); last = Date.now(); };
   if (quiet) return;
-  ui.toast(`${p.name}${words} added, ${ui.money(p.price)}`, { action: 'Undo', onAction() { button.innerHTML = before; button.classList.remove('ui-btn--done'); button.removeAttribute('aria-disabled'); button.setAttribute('aria-label', name); button.focus(); } });
+  $('[data-out]', box).focus(); ui.toast(`${words} added, ${ui.money(p.price)}`, { action: 'Undo', onAction() { if (box.isConnected) box.putBack(); } });
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href="#product"]'); if (a) { e.preventDefault(); ui.toast(`Opens the page of: ${a.textContent}`); return; }
-  const size = e.target.closest('[data-size]'); if (size) { ui.hide($('#sizes')); added(chooser, `, size ${size.dataset.size}`); chooser.focus(); return; }
-  const b = e.target.closest('[data-add], [data-choose]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  const size = e.target.closest('[data-size]'); if (size) { ui.hide($('#sizes')); added(chooser, size.dataset.size); return; }
+  if (Date.now() - last < 400) return; /* the second press of a double-click must not take it out again */
+  const out = e.target.closest('[data-out]'); if (out) { const words = out.getAttribute('aria-label').slice(7, -12); out.closest('.in').putBack(); ui.toast.clear(); ui.say(`${words} removed`); return; }
+  const b = e.target.closest('[data-add], [data-choose]'); if (!b) return;
   if (b.matches('[data-choose]')) { chooser = b; ui.show($('#sizes'), b, { align: 'start' }); $('#sizes [data-size]').focus(); } else added(b, '');
 });
 if (start === 'added') { added($('[data-id="set"] .ui-btn'), '', true); added($('[data-id="oil"] .ui-btn'), '', true); }

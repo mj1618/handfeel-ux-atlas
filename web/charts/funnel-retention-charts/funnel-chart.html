@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funnel chart: from free trial to first payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .key p { margin: 0; color: var(--text-muted); } .key .ui-legend { margin: 0 0 0 auto; }
+  .swatch-wait::before, .wait { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--c1) 55%, var(--surface)) 0 2px, color-mix(in oklab, var(--c1) 12%, var(--surface)) 2px 6px) !important; }
+  .swatch-was::before { width: 16px !important; height: 0 !important; border-top: 2px dashed var(--text); border-radius: 0 !important; background: none !important; }
+  .funnel { --tall: 236px; --head: 78px; display: grid; grid-template-columns: repeat(var(--losses), minmax(0, 6fr) minmax(0, 5.6fr)) minmax(0, 6fr); margin: 0; padding: 0; list-style: none; } .funnel[hidden] { display: none; }
+  .funnel button { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; border-radius: var(--r-md); }
+  .step > button { display: flex; flex-direction: column; width: 100%; height: 100%; } .plot { position: relative; display: block; height: calc(var(--tall) + var(--head)); border-bottom: 1px solid var(--line-field); }
+  .fill, .wait { position: absolute; left: 0; right: 0; bottom: 0; } .fill { height: max(2px, calc(var(--v) * var(--tall))); background: var(--c1); border-radius: 4px 4px 0 0; } .step button:hover .fill { background: color-mix(in oklab, var(--c1) 88%, var(--text)); }
+  .wait { bottom: calc(var(--v) * var(--tall) + 1px); height: calc(var(--w) * var(--tall)); } .has-wait .fill { border-radius: 0; }
+  .was { position: absolute; left: -5px; right: -5px; bottom: calc(var(--o) * var(--tall)); height: 0; border-top: 2px dashed var(--text); }
+  .fig { position: absolute; left: 0; right: 0; bottom: calc((var(--t, var(--v))) * var(--tall) + 6px); text-align: center; line-height: 20px; } .fig b { display: block; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .fig small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .name { display: block; padding: 10px 2px 4px; text-align: center; font-weight: var(--fw-medium); line-height: 20px; text-wrap: balance; }
+  .step button[aria-pressed="true"] .name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .loss { position: relative; height: calc(var(--tall) + var(--head)); border-bottom: 1px solid var(--line-field); } .slope { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tall); background: color-mix(in oklab, var(--c1) 13%, var(--surface)); clip-path: polygon(0 calc(100% - var(--a) * 100%), 100% calc(100% - var(--b) * 100%), 100% 100%, 0 100%); }
+  .loss > button { position: absolute; left: 4px; right: 4px; bottom: calc(var(--a) * var(--tall) + 8px); min-height: 44px; padding: 4px 1px; text-align: center; line-height: 18px; font-size: var(--fs-13); border: 1px solid var(--line-press); background: var(--surface); } .loss > button:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .loss button :is(b, span) { display: block; } .loss b { font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .loss span { color: var(--text-muted); font-variant-numeric: tabular-nums; } .loss small { font-size: inherit; }
+  .loss.is-most > button :is(b, span) { color: var(--bad); } .loss > button[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .cut { position: absolute; left: -3px; right: -3px; bottom: calc(var(--tall) * .55); height: 12px; background: var(--surface); transform: skewY(-5deg); } .step.is-visits .fill { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .slope.is-cut { background: color-mix(in oklab, var(--text-muted) 10%, var(--surface)); }
+  .ways { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin: var(--sp-1) 0 0 -3px; }
+  .more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-5) var(--sp-10); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .more[hidden] { display: none; } .more h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: pretty; } .more p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; } .more .ui-btn { margin-top: var(--sp-4); }
+  .split { display: grid; gap: 2px var(--sp-3); grid-template-columns: minmax(90px, auto) minmax(0, 1fr) auto auto; margin: var(--sp-3) 0 0; padding: 0; list-style: none; } .split li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 30px; } .split i { height: 8px; border-radius: 0 3px 3px 0; background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); width: max(2px, calc(var(--v) * 100%)); } .split b, .split span:last-child { text-align: right; font-variant-numeric: tabular-nums; } .split b { font-weight: var(--fw-strong); } .split span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) { .more { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .tools { width: 100%; } .tools > .ui-btn { flex: 1; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } .key { display: grid; justify-content: stretch; }
+    .funnel { display: block; } .step > button { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: auto; row-gap: 6px; }
+    .name { order: 1; padding: 0; text-align: left; align-self: center; } .plot { display: contents; } .fig { position: static; order: 2; display: flex; align-items: baseline; gap: 8px; text-align: right; } .fig b { font-size: var(--fs-16); line-height: 24px; } .bar { position: relative; display: block; order: 3; grid-column: 1 / -1; height: 26px; background: var(--surface-2); border-radius: 0 4px 4px 0; }
+    .fill { right: auto; top: 0; height: auto; width: max(2px, calc(var(--v) * 100%)); border-radius: 0 4px 4px 0; } .wait { top: 0; right: auto; bottom: 0; height: auto; left: calc(var(--v) * 100% + 1px); width: calc(var(--w) * 100%); } .was { left: calc(var(--o) * 100%); right: auto; top: -4px; bottom: -4px; height: auto; border-top: 0; border-left: 2px dashed var(--text); }
+    .cut { left: 60%; right: auto; bottom: -3px; top: -3px; width: 10px; height: auto; transform: skewX(-14deg); }
+    .loss { height: auto; border: 0; margin: 8px 0 14px; } .slope { display: none; } .loss > button { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: 100%; padding: 6px 12px; text-align: left; font-size: var(--fs-14); } .loss button :is(b, span) { display: inline; } .loss > button::before { content: "↓"; color: var(--text-muted); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools">
+        <button class="ui-btn" type="button" data-ui-menu="when"><span id="when-l"></span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" type="button" data-ui-menu="from"><span id="from-l"></span><i data-ui-icon="chevron-down sm"></i></button>
+        <span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="ui-menu" id="when" popover></div><div class="ui-menu" id="from" popover></div>
+    <div class="key"><p id="read"></p><ul class="ui-legend" id="legend"></ul><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" id="cmp"></button></div>
+    <ol class="funnel" id="funnel" aria-label="Steps, and how many stopped between them"></ol>
+    <div class="numbers" id="numbers" hidden></div>
+    <section class="more" id="more" aria-live="polite" hidden></section>
+    <div><p class="foot" id="foot"></p><div class="ways"><button class="ui-btn ui-btn--link" type="button" id="skip"></button><button class="ui-btn ui-btn--link" type="button" id="visits"></button></div></div>
+  </section>
+</main>
+<dialog class="ui-dialog" id="people"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="people-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="people-l"></ul><p class="foot" id="people-f"></p></div></dialog>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+  const FIRST = 'Amelie Tobias Priya Marcus Ingrid Dele Hannah Kenji Rosalind Farid Beatriz Callum Noor Silas Greta Tomasz Wanjiru Eleni Jasper Mei Oscar Leila Ruben Saoirse Anton Chidi Freya Mateus Yasmin Hugo'.split(' ');
+  const LAST = 'Lindqvist Okonjo Raman Whitlock Ferreira Tanaka Brandt Haddad Moreau Kowalski Ashdown Petrides Nakamura Oyelaran Sandoval Cartwright Virtanen Mbeki Hollis Drummond Castellanos Iyer Novak Fairweather Achterberg Quigley Svensson Bianchi Thorne Papadopoulos'.split(' ');
+  const FIRMS = ['Larkfield Studio', 'Ridge & Row Builders', 'Harbour Lane Dental', 'Northgate Events', 'Pellrowe Architects', 'Cobalt Print', 'Westmere Physio', 'Juniper Catering', 'Tallow Street Café', 'Brightwater Travel', 'Ashby Legal', 'Fernhill Primary School', 'Mason & Daughters Joinery', 'Kite Marketing', 'Stonebridge Property Management and Maintenance', 'Lumen Interiors', 'Redgum Landscapes', 'Quayside Books', 'Orchard Accounting', 'Millbrook Community Centre'];
+  const who = (p) => { const k = Math.floor(p.who * 18000), first = FIRST[k % 30], last = LAST[Math.floor(k / 30) % 30], firm = p.size ? FIRMS[Math.floor(k / 900) % 20] : ''; return { name: `${first} ${last}`, firm, mail: `${first}@${firm ? firm.toLowerCase().replace(/[^a-z]+/g, '').replace(/é/g, 'e').slice(0, 14) : last.toLowerCase()}.example`.toLowerCase() }; };
+
+  /* What people did and what they did not do, step by step. */
+  const DID = ['started a trial', 'created a project', 'invited a teammate', 'added a card', 'paid the first month'], NOT = ['', 'never created a project', 'never invited a teammate', 'never added a card', 'did not pay'];
+  const SIDE = { device: ['Device', DEVICES], size: ['Team size', SIZES], source: ['Source', SOURCES] };
+  const now = { month: 11, source: -1, compare: false, skip: false, visits: false, view: 'chart', open: null, side: 'device', ...{ 'loss-open': { open: 'loss2' }, compared: { compare: true }, 'still-running': { month: 12 }, 'with-visits': { visits: true }, 'too-few': { source: 4 }, table: { view: 'table' } }[ui.state] };
+  const title = (m) => MON[m - 1], FEW = 30;
+  const group = (m) => PEOPLE.filter((p) => p.month === m && (now.source < 0 || p.source === now.source));
+  const waitingAt = (list, s) => list.filter((p) => running(p) && reach(p, now.skip) === s).length;
+
+  function draw() {
+    const list = group(now.month), c = counts(list, now.skip), before = now.compare && group(now.month).length >= FEW ? counts(group(now.month - 1), now.skip) : null, few = c[0] < FEW, open = list.some(running), m = title(now.month), prev = title(now.month - 1);
+    const lost = c.slice(1).map((v, i) => { const wait = waitingAt(list, i); return { step: i + 1, n: c[i] - v - wait, wait, from: c[i] }; }), most = few ? null : lost.reduce((a, b) => (b.n > a.n ? b : a)), left = list.filter((p) => running(p) && reach(p, now.skip) < 4).length;
+    const visits = now.visits && now.source < 0 ? VISITS(now.month) : 0;
+    $('#t').textContent = few ? `${c[0]} trials are too few for percentages` : open ? `${num(left)} of ${num(c[0])} December trials can still go on` : `${pct(c[4], c[0])}% of trials paid. Largest loss: ${num(most.n)} ${NOT[most.step]}`;
+    $('#sub').textContent = `Free trials started in ${m} 2026${now.source < 0 ? '' : `, source ${SOURCES[now.source].toLowerCase()}`}, followed for ${WINDOW} days each`;
+    $('#when-l').textContent = m + (now.month === 12 ? ' so far' : ''); $('#from-l').textContent = now.source < 0 ? 'All sources' : SOURCES[now.source];
+    $('#read').textContent = now.view === 'table' ? 'Of all trials: share of everybody who started' : few ? 'Bars are shares of the trials started' : 'Large figures: share of all trials started. Press a step or a loss for more';
+    $('#legend').innerHTML = `${open ? '<li class="ui-s1">Got this far</li><li class="swatch-wait">Still have time</li>' : ''}${before ? `<li class="swatch-was">${prev}</li>` : ''}`;
+    $('#cmp').textContent = `Compare with ${prev}`; $('#cmp').hidden = few; $('#cmp').setAttribute('aria-pressed', String(now.compare));
+    const L = $('#funnel'), all = c[0] || 1; L.style.setProperty('--losses', visits ? 5 : 4); L.hidden = now.view !== 'chart'; $('#numbers').hidden = now.view === 'chart';
+    let html = '';
+    if (visits) { const n = visits - c[0]; html += `<li class="step is-visits"><button type="button" data-open="step-1" aria-pressed="${now.open === 'step-1'}"><span class="plot" style="--v:1"><span class="bar"><span class="fill"></span><span class="cut"></span></span><span class="fig"><b>${num(visits)}</b><small>people</small></span></span><span class="name">Visited the website</span></button></li>
+      <li class="loss" style="--a:1;--b:1"><span class="slope is-cut"></span><button type="button" data-open="loss0" aria-pressed="${now.open === 'loss0'}"><b>${num(n)}</b> <span>${pct(n, visits)}% left</span></button></li>`; }
+    STEPS.forEach((name, s) => {
+      const v = c[s] / all, w = s ? lost[s - 1].wait / all : 0, old = before ? before[s] / before[0] : 0;
+      html += `<li class="step${w ? ' has-wait' : ''}"><button type="button" data-open="step${s}" aria-pressed="${now.open === `step${s}`}"><span class="plot" style="--v:${v};--w:${w};--o:${old};--t:${Math.max(v + w, before ? old : 0)}"><span class="bar"><span class="fill"></span>${w ? '<span class="wait"></span>' : ''}${before && s ? '<span class="was"></span>' : ''}</span><span class="fig"><b>${few ? c[s] : share(c[s], all)}</b><small>${few ? (c[s] === 1 ? 'person' : 'people') : before && s ? `was ${share(before[s], before[0])}` : num(c[s])}</small></span></span><span class="name">${name}</span></button></li>`;
+      if (s < 4) { const l = lost[s], was = before && pct(before[s] - before[s + 1], before[s]); html += `<li class="loss${l === most && !open ? ' is-most' : ''}" style="--a:${Math.max(v + w, before ? old : 0)};--b:${c[s + 1] / all}"><span class="slope" style="--a:${v}"></span><button type="button" data-open="loss${s + 1}" aria-pressed="${now.open === `loss${s + 1}`}"><b>${num(l.n)}</b> ${few ? `<span>of ${l.from} stopped</span>` : `<span>${pct(l.n, l.from)}% stopped</span>${before ? ` <span>was ${was}%</span>` : ''}`}</button></li>`; }
+    });
+    /* Fill what is there when the shape is the same, so the focus and the half-finished press stay. */
+    if (L.children.length === (visits ? 11 : 9)) { const t = document.createElement('ol'); t.innerHTML = html; [...t.children].forEach((li, i) => { const o = L.children[i]; o.className = li.className; o.style.cssText = li.style.cssText; const a = $('button', o), b = $('button', li); a.setAttribute('aria-pressed', b.getAttribute('aria-pressed')); a.innerHTML = b.innerHTML; const x = $('.slope', o); if (x) { x.className = $('.slope', li).className; x.style.cssText = $('.slope', li).style.cssText; } }); } else L.innerHTML = html;
+    const typical = (s) => { const d = list.filter((p) => reach(p) >= s).map((p) => p.at[s]).sort((a, b) => a - b); return !d.length ? '' : d[d.length >> 1] === 0 ? 'Same day' : `Day ${d[d.length >> 1]}`; };
+    $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="The same figures as a table"><table class="ui-table"><thead><tr><th scope="col" class="is-pin">Step</th><th scope="col" class="is-num">People</th>${few ? '' : `<th scope="col" class="is-num">Of all trials</th>${before ? `<th scope="col" class="is-num">In ${prev}</th>` : ''}<th scope="col" class="is-num">Of the step before</th>`}<th scope="col" class="is-num">Stopped before it</th>${open ? '<th scope="col" class="is-num">Still have time</th>' : ''}<th scope="col" class="is-num">Half did it by</th></tr></thead><tbody>${STEPS.map((name, s) => `<tr><th scope="row" class="is-pin">${name}</th><td class="is-num">${num(c[s])}</td>${few ? '' : `<td class="is-num">${share(c[s], all)}</td>${before ? `<td class="is-num">${share(before[s], before[0])}</td>` : ''}<td class="is-num">${s ? share(c[s], c[s - 1]) : ''}</td>`}<td class="is-num">${s ? num(lost[s - 1].n) : ''}</td>${open ? `<td class="is-num">${s ? num(lost[s - 1].wait) : ''}</td>` : ''}<td class="is-num">${s ? typical(s) : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    detail(list, c, lost, visits, few);
+    const jumped = list.filter((p) => reach(p, 1) === 4 && reach(p) < 4).length;
+    $('#skip').hidden = !jumped && !now.skip; $('#skip').textContent = now.skip ? 'Count only in this order' : 'Count people who skipped a step'; $('#visits').hidden = now.source >= 0; $('#visits').textContent = now.visits ? 'Hide website visits' : 'Add website visits as the first step';
+    $('#foot').textContent = `${now.skip ? 'A later step counts for the ones before it, in case somebody skipped one.' : `Each step counts people who did all the steps before it, in this order.${jumped ? ` ${jumped} more ${jumped === 1 ? 'person' : 'people'} paid without inviting anyone.` : ''}`}${visits ? ' The first bar is cut: at full size it would be about 20 times as tall.' : ''}`;
+  }
+
+  function detail(list, c, lost, visits, few) {
+    const box = $('#more'), at = now.open; box.hidden = !at || (at.includes('-') || at === 'loss0' ? !visits : false); if (box.hidden) return;
+    if (at === 'step-1' || at === 'loss0') { box.innerHTML = `<div><h2>${num(visits)} people visited, ${num(c[0])} started a trial</h2><p>Visitors have no name until they start a trial, so there is no list of the ones who left. They are counted once per browser and may be counted twice when they change device.</p></div>`; return; }
+    const loss = at.startsWith('loss'), s = +at.at(-1), key = now.side, base = list.filter((p) => !s || reach(p, now.skip) >= s - 1), hit = (p) => (loss ? reach(p, now.skip) < s && !running(p) : reach(p, now.skip) >= s);
+    const rows = SIDE[key][1].map((name, i) => { const g = base.filter((p) => p[key] === i); return { name, of: g.length, n: g.filter(hit).length }; }).filter((r) => r.of), l = loss ? lost[s - 1] : null;
+    const text = loss ? [`${num(l.n)} people ${DID[s - 1]} and ${NOT[s]}`, few ? `Out of ${l.from}.` : `That is ${pct(l.n, l.from)}% of the ${num(l.from)} who ${DID[s - 1]}.${l.wait ? ` ${num(l.wait)} more still have time.` : ''}`] : [`${num(c[s])} people ${DID[s]}`, !s ? 'Everybody here started a free trial. No card is needed to start.' : (() => { const d = list.filter((p) => reach(p) >= s).map((p) => p.at[s]).sort((a, b) => a - b), q = (k) => d[Math.floor(k * (d.length - 1))], say = (v) => (v ? `by day ${v}` : 'on the day they started'); return !d.length ? '' : q(.5) === q(.9) ? `Nearly all did it ${say(q(.5))}.` : `Half did it ${say(q(.5))}, nine in ten ${say(q(.9))}.`; })()];
+    if (!$('#side', box)) { box.innerHTML = `<div><h2></h2><p></p><button class="ui-btn" type="button" data-ui-dialog="people"></button></div><div><span class="ui-segment" id="side" role="group" aria-label="Split by">${Object.entries(SIDE).map(([k, [name]]) => `<button type="button" data-value="${k}" aria-pressed="${k === key}">${name}</button>`).join('')}</span><ul class="split"></ul></div>`; $('#side').addEventListener('ui:change', (e) => { e.stopPropagation(); now.side = e.detail.value; draw(); }); }
+    const who4 = list.filter((p) => (loss ? reach(p, now.skip) === s - 1 && !running(p) : reach(p, now.skip) >= s)).sort((a, b) => b.d - a.d);
+    $('h2', box).textContent = text[0]; $('p', box).textContent = text[1]; const b = $('.ui-btn', box); b.textContent = who4.length === 1 ? 'See who' : `See these ${num(who4.length)} people`; b.hidden = !who4.length;
+    $('.split', box).innerHTML = rows.map((r) => `<li><span>${r.name}</span><i style="--v:${r.n / r.of}"></i><b>${r.of < FEW ? `${r.n} of ${r.of}` : share(r.n, r.of)}</b><span>${r.of < FEW ? 'too few' : `${num(r.n)} of ${num(r.of)}`}</span></li>`).join('');
+    $('#people-t').textContent = text[0]; $('#people-l').innerHTML = who4.slice(0, 8).map((p) => { const w = who(p); return `<li><div class="ui-list__row"><span class="ui-two"><span>${w.name}</span><small>${ui.escape(w.firm || 'Works alone')}</small></span><span class="ui-list__end ui-muted">Started ${shortDay(p.d)}</span></div></li>`; }).join(''); $('#people-f').textContent = who4.length > 8 ? `The latest 8 of ${num(who4.length)}.` : '';
+  }
+
+  const menu = (el, items, key) => { el.innerHTML = items.map(([v, name]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === now[key]}" data-v="${v}"><i data-ui-icon="check"></i><span>${name}</span></button>`).join(''); el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { now[key] = +b.dataset.v; draw(); } }); };
+  menu($('#when'), [12, 11, 10, 9, 8, 7].map((m) => [m, title(m) + (m === 12 ? ' so far' : '')]), 'month'); menu($('#from'), [[-1, 'All sources'], ...SOURCES.map((s, i) => [i, s])], 'source');
+  $('#cmp').addEventListener('click', () => { now.compare = !now.compare; draw(); });
+  $('#view').addEventListener('ui:change', (e) => { now.view = e.detail.value; draw(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]'), id = e.target.closest('button')?.id;
+    if (b) { now.open = now.open === b.dataset.open ? null : b.dataset.open; draw(); if (now.open) $('#more').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (id === 'skip' || id === 'visits') { now[id] = !now[id]; if (now.open?.includes('-') || now.open === 'loss0') now.open = null; draw(); }
+  });
+  $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now.view)));
+  draw();
+</script>
+</body>
+</html>

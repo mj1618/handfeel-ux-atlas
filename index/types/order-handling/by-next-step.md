@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: The first screen of any shop back office with more than a handful of orders a day.
-- Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station.
+- Avoid when: Two or three orders a day: a plain list is enough. Where several people pack at once, add a board or a scan station. Take shop-orders-screen/order-table-with-detail-panel when one or two people solve problems all day and need the open order beside the list; this one when most orders need one press and no details.
 - Gains: The day's work is visible in five figures; Problem orders cannot hide among the good ones; Most orders need one press and no detail page
 - Costs: One order can fit two steps, so the rules must be fixed; Says how much is left, but not whether it will be done in time; Each new kind of problem needs its own wording and buttons
 - Seen in: Shopify, Square, DoorDash
@@ -91,6 +91,7 @@ The figures scroll sideways. Every order is two or three lines with its button a
 - [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
 - Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
 - Alternative to [Order detail page](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/order-detail-page.md): One order on one page, with the next step in a box on top.

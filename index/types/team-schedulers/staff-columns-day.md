@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Salons, clinics, studios and garages where two to eight people take bookings, often while the customer is on the phone.
-- Avoid when: More than about eight people work at once, or jobs wait without a time. Use the day timeline.
+- Avoid when: More than about eight people work at once, or jobs wait without a time. Use the day timeline. Take booking-screen/resource-day-schedule when the page must also fill gaps from a waiting list and settle clashes; this one when you only need the day columns to put into your own page.
 - Gains: Everybody knows it from a paper book; Room for time, name and service in each booking; A booking takes two presses and a name; Length is easy to compare down a column
 - Costs: More than eight columns get too narrow; The whole day rarely fits without scrolling; Has no place for work without a time
 - Seen in: Fresha, Jobber, KendoReact

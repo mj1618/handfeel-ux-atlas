@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funnel drop-off list: the people who stopped at a step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 380px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .tools .ui-segment button { white-space: nowrap; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .numbers .ui-table :is(th, td) { white-space: nowrap; } .numbers tbody th { font-weight: var(--fw-regular); text-align: left; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head > div:first-child { flex-basis: 100%; } }
+
+  /* this option */
+  .two { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: var(--sp-4) var(--sp-8); align-items: start; } .two > * { min-width: 0; }
+  .ui-fig b { font-size: var(--fs-20); line-height: 28px; } .ui-fig span { white-space: normal; line-height: 18px; }
+  .why h2, .list h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .reasons { margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+  .reason { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; min-height: 48px; padding: 8px 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .reason b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .reason:hover { background: var(--wash-1); } .reason[aria-pressed="true"] { background: var(--wash-3); } .reason i { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 3px; background: linear-gradient(to right, color-mix(in oklab, var(--text-muted) 70%, var(--surface)) calc(var(--v) * 100%), var(--surface-2) 0); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); min-height: 36px; margin-bottom: var(--sp-2); } .bar .ui-row { gap: var(--sp-2); }
+  .list { position: relative; } .list :is(.w, [data-m="end"]) { white-space: nowrap; } .more { margin-top: var(--sp-3); } .onphone { display: none; } .list .ui-table td { vertical-align: middle; } .list .ui-table .ui-two small { white-space: normal; }
+  .saved { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin: 0 0 var(--sp-3); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--text-muted); } .saved b { color: var(--text); font-weight: var(--fw-strong); } .saved .ui-link { margin-left: auto; } .saved[hidden], .bar[hidden] { display: none; }
+  .none { padding: var(--sp-8) var(--sp-4); text-align: center; border-top: 1px solid var(--line); } .none p { margin: 0; color: var(--text-muted); } .none p b { color: var(--text); font-weight: var(--fw-strong); } .none .ui-btn { margin-top: var(--sp-3); }
+  .ui-dialog__body .ui-field + .ui-field { margin-top: var(--sp-4); } .to { margin: 0 0 var(--sp-4); } .to b { font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .why { display: none; } .onphone { display: block; } .onphone .ui-select { width: 100%; } }
+  @media (max-width: 640px) { .tools { width: 100%; } .tools > .ui-btn { flex: 1; } .ui-fig { flex: 1 0 124px; padding: 10px 12px 12px; } .bar h2 { flex-basis: 100%; } .bar .ui-row { width: 100%; } .bar .ui-row > * { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><button class="ui-btn" type="button" data-ui-menu="when"><span id="when-l"></span><i data-ui-icon="chevron-down sm"></i></button></div></header>
+    <div class="ui-menu" id="when" popover></div>
+    <div class="ui-figs" id="figs" role="tablist" aria-label="Where they stopped"></div>
+    <div class="two" id="panel">
+      <section class="why" aria-labelledby="why-h"><h2 id="why-h">Last thing they did</h2><ul class="reasons" id="reasons"></ul></section>
+      <div class="ui-field onphone"><label class="ui-label" for="why-s">Last thing they did</label><span class="ui-select"><select id="why-s"></select></span></div>
+      <section class="list" aria-labelledby="list-h">
+        <div class="saved" id="saved" hidden></div>
+        <div class="bar" id="bar"><h2 id="list-h"></h2><span class="ui-row"><span class="ui-select ui-select--sm"><select id="size" aria-label="Team size"><option value="-1">Any team size</option></select></span><button class="ui-btn ui-btn--sm" type="button" id="save" data-ui-popover="save-p">Save as list</button></span></div>
+        <div id="people"></div>
+      </section>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="save-p" popover><form id="save-f"><div class="ui-field"><label class="ui-label" for="save-n">Name of the list</label><input class="ui-input" id="save-n"></div>
+  <fieldset class="ui-choices" style="margin:16px 0"><legend>Who is in it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="live" value="1" checked><span class="ui-choice__text"><span>Keep it up to date</span><span class="ui-small ui-muted">New people join, people who go on leave</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="live" value=""><span class="ui-choice__text"><span>Only these people</span><span class="ui-small ui-muted">Stays as it is today</span></span></label></fieldset>
+  <button class="ui-btn ui-btn--primary ui-btn--block">Save list</button></form></div>
+<dialog class="ui-dialog" id="mail" data-ui-strict><form method="dialog" id="mail-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="to" id="mail-to"></p><div class="ui-field"><label class="ui-label" for="mail-s">Subject</label><input class="ui-input" id="mail-s"></div><div class="ui-field"><label class="ui-label" for="mail-b">Message</label><textarea class="ui-textarea" id="mail-b" rows="6"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="mail-go"></button></div></form></dialog>
+
+<script>
+  /* A project planner with a 14-day free trial. One record per trial, 1 December 2025 to 28 December 2026.
+     Made by rule, and the same in every option of this type, so all of them add up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY0 = ui.date.fromIso('2025-12-01'), TODAY = 392, WINDOW = 14;
+  const dateOf = (d) => ui.date.addDays(DAY0, d), dayNo = (y, m, d) => Math.round((Date.UTC(y, m, d) - Date.UTC(2025, 11, 1)) / 864e5);
+  const STEPS = ['Started a trial', 'Created a project', 'Invited a teammate', 'Added a card', 'Paid the first month'];
+  const SOURCES = ['Search', 'Social ads', 'Referral', 'Partner', 'Webinar'], SIZES = ['Just me', '2 to 10 people', '11 to 50 people', 'More than 50'], DEVICES = ['Computer', 'Phone', 'Tablet'];
+  const PRICE = [12, 49, 159, 420];
+  const PEOPLE = (() => {
+    let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (p) => { let r = rnd(); return Math.max(0, p.findIndex((v) => (r -= v) < 0)); }, out = [];
+    const perDay = [31, 34, 36, 37, 38, 39, 36, 37, 39, 40, 41, 41, 33], NOV = dayNo(2026, 10, 2), JUL = dayNo(2026, 6, 1);
+    for (let d = 0; d <= TODAY; d++) {
+      const day = dateOf(d), month = (day.getFullYear() - 2025) * 12 + day.getMonth() - 11, week = [.62, 1.25, 1.22, 1.15, 1.06, .96, .66][day.getDay()], n = Math.round(perDay[month] * week * (.88 + rnd() * .24));
+      for (let k = 0; k < n; k++) {
+        const source = pick([.385, .3, .19, .112, .013]), size = pick([.33, .45, .17, .05]), device = pick([.7, .25, .05]), broken = d >= NOV && device === 1;
+        const p = { id: out.length, d, month, source, size, device, at: [0, null, null, null, null], stay: 0 };
+        /* What makes somebody go on. Since 2 November the invitation screen gives trouble on phones. */
+        if (rnd() < [.84, .6, .74][device] - (source === 1 ? .07 : 0) + (size === 0 ? -.04 : .02)) p.at[1] = Math.floor(rnd() ** 3 * 6);
+        if (p.at[1] !== null && rnd() < ([.4, .78, .84, .82][size] - (source === 1 ? .05 : 0)) * (broken ? .42 : 1)) p.at[2] = Math.min(13, p.at[1] + Math.floor(rnd() ** 2 * 9));
+        const keen = [.46, .3, .58, .55, .5][source];
+        if (p.at[1] !== null && rnd() < (p.at[2] !== null ? keen : size === 0 ? .15 : .04)) p.at[3] = Math.min(14, (p.at[2] ?? p.at[1]) + 1 + Math.floor(rnd() * (14 - (p.at[2] ?? p.at[1]))));
+        if (p.at[3] !== null && rnd() < .89) p.at[4] = 14;
+        /* How many months they go on paying after the first one. */
+        const lose = [1.55, 1, .55, .35][size] * [1, 1.45, .7, .75, 1][source] * (d + 14 >= JUL ? .7 : 1);
+        while (p.stay < 24 && rnd() >= Math.min(.9, [.17, .115, .08, .055, .035][Math.min(4, p.stay)] * lose)) p.stay++;
+        p.seen = rnd(); p.how = rnd(); p.who = rnd(); out.push(p);
+      }
+    }
+    return out;
+  })();
+  /* How far somebody got, in this order, within 14 days and up to today. With skipping, any later step counts for the ones before it. */
+  const reach = (p, skip) => { let r = 0; for (let s = 1; s < 5; s++) { const did = p.at[s] !== null && p.d + p.at[s] <= TODAY; if (did && (skip || r === s - 1)) r = s; } return r; };
+  const running = (p) => p.d + WINDOW > TODAY;
+  const counts = (list, skip) => { const n = [0, 0, 0, 0, 0]; for (const p of list) for (let s = reach(p, skip); s >= 0; s--) n[s]++; return n; };
+  const VISITS = (m) => Math.round(PEOPLE.filter((p) => p.month === m).length * (19.4 + (m * 7 % 5) * .4)) + m; // people on the website that month
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => (b ? Math.round(100 * a / b) : 0), share = (a, b) => (a && a / b < .005 ? 'under 1%' : `${pct(a, b)}%`);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), shortDay = (d) => `${dateOf(d).getDate()} ${MON[dateOf(d).getMonth()].slice(0, 3)}`;
+  const FIRST = 'Amelie Tobias Priya Marcus Ingrid Dele Hannah Kenji Rosalind Farid Beatriz Callum Noor Silas Greta Tomasz Wanjiru Eleni Jasper Mei Oscar Leila Ruben Saoirse Anton Chidi Freya Mateus Yasmin Hugo'.split(' ');
+  const LAST = 'Lindqvist Okonjo Raman Whitlock Ferreira Tanaka Brandt Haddad Moreau Kowalski Ashdown Petrides Nakamura Oyelaran Sandoval Cartwright Virtanen Mbeki Hollis Drummond Castellanos Iyer Novak Fairweather Achterberg Quigley Svensson Bianchi Thorne Papadopoulos'.split(' ');
+  const FIRMS = ['Larkfield Studio', 'Ridge & Row Builders', 'Harbour Lane Dental', 'Northgate Events', 'Pellrowe Architects', 'Cobalt Print', 'Westmere Physio', 'Juniper Catering', 'Tallow Street Café', 'Brightwater Travel', 'Ashby Legal', 'Fernhill Primary School', 'Mason & Daughters Joinery', 'Kite Marketing', 'Stonebridge Property Management and Maintenance', 'Lumen Interiors', 'Redgum Landscapes', 'Quayside Books', 'Orchard Accounting', 'Millbrook Community Centre'];
+  const who = (p) => { const k = Math.floor(p.who * 18000), first = FIRST[k % 30], last = LAST[Math.floor(k / 30) % 30], firm = p.size ? FIRMS[Math.floor(k / 900) % 20] : ''; return { name: `${first} ${last}`, firm, mail: `${first}@${firm ? firm.toLowerCase().replace(/[^a-z]+/g, '').replace(/é/g, 'e').slice(0, 14) : last.toLowerCase()}.example`.toLowerCase() }; };
+
+  const FIGS = ['No project', 'No invitation', 'No card', 'Did not pay'], HEAD = ['never created a project', 'created a project, invited nobody', 'invited somebody, added no card', 'added a card, did not pay'];
+  const WHY = [['Never came back after signing up', 'Looked at templates, picked none', 'Started an import, did not finish it'], ['Never opened the invite page', 'Opened the invite page, sent nothing', 'The invitation bounced'], ['Never opened the plans page', 'Opened the plans page and left', 'Card was declined'], ['Cancelled before the first payment', 'First payment failed']];
+  const MAIL = [['Want a hand with your first project?', 'You started a trial and did not get to a first project. Reply with what you are planning, and we will set it up with you.'], ['Plan together with your team', 'Your project is ready, but nobody else can see it yet. This link opens the invite page. If it did not work the last time, just reply to this message.'], ['Your trial is over. Your project is still here', 'We keep your project for 60 days. Choose a plan to open it again, or reply if something was missing.'], ['Your first payment did not go through', 'Your project is safe. You can pay again with the same card or another one.']];
+  /* Phones had trouble with the invite page since November, so most of them opened it and sent nothing. */
+  const why = (p, s) => (s === 1 ? (p.how < (p.device === 1 ? .22 : .58) ? 0 : p.how < (p.device === 1 ? .95 : .9) ? 1 : 2) : s === 3 ? (p.how < .6 ? 0 : 1) : p.how < .55 ? 0 : p.how < .88 ? 1 : 2), noMail = (p) => p.who * 97 % 1 < .06, seenOn = (p) => Math.min(TODAY, p.d + Math.max(0, ...p.at.slice(0, reach(p) + 1).filter((v) => v !== null)) + Math.floor(p.seen * 4));
+  const now = { month: 11, step: 1, why: -1, size: -1, shown: 10, saved: null, ...{ 'one-reason': { why: 1 }, 'people-picked': { why: 1, pick: 4 }, written: { why: 1, wrote: 8 }, 'saved-list': { why: 1, saved: ['Opened the invite page, sent nothing', true] }, 'nobody-left': { step: 3, size: 3 }, visitors: { step: -1 } }[ui.state] };
+  const wrote = new Map(), stopped = (s) => PEOPLE.filter((p) => p.month === now.month && !running(p) && reach(p) === s), list = () => stopped(now.step).filter((p) => (now.why < 0 || why(p, now.step) === now.why) && (now.size < 0 || p.size === now.size)).sort((a, b) => seenOn(b) - seenOn(a) || a.id - b.id);
+  let last = [];
+
+  function head() {
+    const all = PEOPLE.filter((p) => p.month === now.month && !running(p)), visits = now.month < 12 ? VISITS(now.month) : Math.round(all.length * 20.2), anon = now.step < 0;
+    $('#when-l').textContent = MON[now.month - 1] + (now.month === 12 ? ', first half' : '');
+    $('#t').textContent = anon ? `${num(visits - all.length)} visitors did not start a trial` : `${num(stopped(now.step).length)} people ${HEAD[now.step]}`;
+    $('#sub').textContent = `Free trials started ${now.month === 12 ? '1 to 14 December' : `in ${MON[now.month - 1]}`} 2026 whose ${WINDOW} days are over`;
+    const figs = [[-1, visits - all.length, 'No trial'], ...FIGS.map((f, s) => [s, stopped(s).length, f])], html = figs.map(([s, n, f]) => `<button class="ui-fig" role="tab" data-value="${s}" aria-selected="${s === now.step}" aria-controls="panel"><b>${num(n)}</b><span>${f}</span></button>`).join('');
+    if (!$('#figs').children.length) $('#figs').innerHTML = html; else $$('#figs b').forEach((b, i) => { b.textContent = num(figs[i][1]); });
+    $('#panel').classList.toggle('is-anon', anon);
+    if (anon) { $('#reasons').innerHTML = ''; $('.why').hidden = $('.onphone').hidden = $('#bar').hidden = true; const pages = [['Pricing', .34], ['Home page', .27], ['Templates', .16], ['Help article', .13], ['Everything else', .1]], n = visits - all.length;
+      $('#panel').style.gridTemplateColumns = 'minmax(0, 1fr)'; $('#saved').hidden = true; $('#people').innerHTML = `<div class="ui-alert ui-alert--info" style="margin-bottom:16px"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">These people have no name</p><p>We only know them once they start a trial. Until then, here is where they left.</p></div></div><table class="ui-table"><thead><tr><th scope="col">Last page they saw</th><th scope="col" class="is-num">Visitors</th><th scope="col" class="is-num">Share</th></tr></thead><tbody>${pages.map(([p, v]) => `<tr><td>${p}</td><td class="is-num">${num(n * v)}</td><td class="is-num">${Math.round(v * 100)}%</td></tr>`).join('')}</tbody></table>`; $('#foot').textContent = 'A visitor is one browser in one month. Somebody who changes from phone to computer counts twice.'; return; }
+    $('.why').hidden = $('.onphone').hidden = $('#bar').hidden = false; $('#panel').style.gridTemplateColumns = '';
+    const people = stopped(now.step), names = WHY[now.step], n = names.map((_, i) => people.filter((p) => why(p, now.step) === i).length), row = (i, name, c) => `<li><button class="reason" type="button" data-why="${i}" aria-pressed="${now.why === i}"><span>${name}</span><b>${num(c)}</b><i style="--v:${people.length ? c / people.length : 0}"></i></button></li>`;
+    $('#reasons').innerHTML = row(-1, 'All of them', people.length) + names.map((w, i) => row(i, w, n[i])).join(''); $('#why-s').innerHTML = `<option value="-1">All of them (${people.length})</option>${names.map((w, i) => `<option value="${i}">${w} (${n[i]})</option>`).join('')}`; $('#why-s').value = now.why;
+    $('#foot').textContent = `Last seen first. Somebody is on one list only: at the first step they did not do. ${now.month === 12 ? 'Trials that started after 14 December still have time and are not here.' : 'Who goes on later leaves the list by themselves.'}`;
+  }
+  const written = (p) => (wrote.has(p.id) ? '<span class="ui-status ui-status--done">Written today</span>' : noMail(p) ? '<span class="ui-muted">Wants no email</span>' : '<span class="ui-muted">Not written to</span>');
+  const tr = (p) => { const w = who(p); return `<tr data-id="${p.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${w.name}"></td><td data-m="title"><span class="ui-two"><span>${w.name}</span><small>${ui.escape(w.firm || 'Works alone')}</small></span></td><td data-m="meta">${WHY[now.step][why(p, now.step)]}</td><td data-m="end">${shortDay(seenOn(p))}</td><td data-m="status" class="w">${written(p)}</td></tr>`; };
+  function draw() {
+    head(); if (now.step < 0) return; last = list(); const box = $('#people'), n = last.length; $('#list-h').textContent = `${num(n)} ${n === 1 ? 'person' : 'people'}`; $('#save').disabled = !n; $('#save').hidden = !!now.saved;
+    $('#saved').hidden = !now.saved; if (now.saved) $('#saved').innerHTML = `<span>Saved as <b>${ui.escape(now.saved[0])}</b>. ${now.saved[1] ? 'It keeps itself up to date.' : 'It stays as it is today.'}</span><button class="ui-link" type="button" id="unsave">Remove list</button>`;
+    if (!n) { box.innerHTML = `<div class="none"><p><b>${now.size >= 0 ? `Nobody with a team of ${SIZES[now.size].toLowerCase()} stopped here` : 'Nobody stopped here'}</b></p><p>${stopped(now.step).length ? `${stopped(now.step).length} others did.` : 'Everybody who got this far went on.'}</p>${stopped(now.step).length ? '<button class="ui-btn" type="button" id="clear">Show all of them</button>' : ''}</div>`; return; }
+    box.innerHTML = `<div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all shown"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="write"><i data-ui-icon="mail sm"></i>Write to them</button></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all shown"></th><th>Person</th><th>Last thing they did</th><th>Last seen</th><th>Contact</th></tr></thead><tbody>${last.slice(0, now.shown).map(tr).join('')}</tbody></table></div><button class="ui-btn more" type="button" id="next" ${n > now.shown ? '' : 'hidden'}>Show 25 more</button>`; rest();
+  }
+  const rest = () => { const b = $('#next'); if (!b) return; const k = last.length - $$('#people tbody tr').length; b.hidden = k <= 0; b.textContent = k > 25 ? `Show 25 more of ${num(k)}` : `Show the last ${k}`; };
+  const picked = () => $$('#people tbody tr').filter((r) => $('.ui-check', r)?.checked).map((r) => PEOPLE[+r.dataset.id]), marks = () => $$('#people tbody tr').forEach((r) => { $('.w', r).innerHTML = written(PEOPLE[+r.dataset.id]); });
+  function compose() {
+    const all = picked(), ok = all.filter((p) => !noMail(p) && !wrote.has(p.id)), skip = all.length - ok.length, one = ok.length === 1; compose.to = ok;
+    $('#mail-t').textContent = one ? `Write to ${who(ok[0]).name}` : `Write to ${ok.length} people`; $('#mail-to').innerHTML = ok.length ? `Each gets their own message${one ? ` at <b>${who(ok[0]).mail}</b>` : ''}.${skip ? ` ${skip} left out: ${skip === 1 ? 'wants' : 'want'} no email or already written to.` : ''}` : 'Nobody you picked can be written to: they want no email or were written to today.';
+    $('#mail-s').value = MAIL[now.step][0]; $('#mail-b').value = `Hello {first name},\n\n${MAIL[now.step][1]}\n\nImogen, Customer care`; $('#mail-go').textContent = ok.length === 1 ? 'Send message' : `Send ${ok.length} messages`; $('#mail-go').disabled = !ok.length; ui.open('mail', $('#write'));
+  }
+  $('#mail-f').addEventListener('submit', () => { const to = compose.to; to.forEach((p) => wrote.set(p.id, 1)); marks(); $$('#people tbody .ui-check:checked').forEach((c) => c.click()); ui.toast(to.length === 1 ? `Sent to ${who(to[0]).name}` : `Sent to ${to.length} people`, { action: 'Undo', ms: 10000, onAction() { to.forEach((p) => wrote.delete(p.id)); marks(); } }); });
+  /* The button that opened the message is gone with the selection, so the focus goes to the table. */
+  $('#mail').addEventListener('close', () => setTimeout(() => { if ($('#bulk')?.hidden) { const box = $('#people thead .ui-check'); (box?.offsetParent ? box : $('#people tbody .ui-check'))?.focus(); } }, 60));
+  $('#save-p').addEventListener('toggle', (e) => { if (e.newState === 'open') $('#save-n').value = now.saved?.[0] ?? (now.why < 0 ? `Stopped: ${FIGS[now.step].toLowerCase()}` : WHY[now.step][now.why]); });
+  $('#save-f').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#save-n').value.trim(); if (!n) return $('#save-n').focus(); now.saved = [n, !!e.target.live.value]; ui.hide($('#save-p')); draw(); $('#unsave').focus(); ui.say(`Saved as ${n}`); });
+  $('#figs').addEventListener('ui:change', (e) => { Object.assign(now, { step: +e.detail.value, why: -1, size: -1, shown: 10, saved: null }); $('#size').value = -1; draw(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.why) { now.why = +b.dataset.why; now.shown = 10; now.saved = null; draw(); $(`[data-why="${now.why}"]`).focus(); }
+    if (b.dataset.m && b.closest('#when')) { Object.assign(now, { month: +b.dataset.m, shown: 10, saved: null }); draw(); }
+    if (b.id === 'next') { const k = $$('#people tbody tr').length; $('#people tbody').insertAdjacentHTML('beforeend', last.slice(k, k + 25).map(tr).join('')); now.shown = k + 25; rest(); $$('#people tbody .ui-check')[k]?.focus(); }
+    if (b.id === 'write') compose(); if (b.id === 'unsave') { const was = now.saved; now.saved = null; draw(); $('#save').focus(); ui.toast('List removed', { action: 'Undo', onAction() { now.saved = was; draw(); } }); }
+    if (b.id === 'clear') { now.size = now.why = -1; $('#size').value = -1; draw(); $('#size').focus(); }
+  });
+  $('#size').insertAdjacentHTML('beforeend', SIZES.map((s, i) => `<option value="${i}">${s}</option>`).join('')); $('#size').value = now.size; $('#size').addEventListener('change', (e) => { now.size = +e.target.value; now.shown = 10; now.saved = null; draw(); }); $('#why-s').addEventListener('change', (e) => { now.why = +e.target.value; now.shown = 10; now.saved = null; draw(); });
+  $('#when').innerHTML = [12, 11, 10, 9, 8, 7].map((m) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${m === now.month}" data-m="${m}"><i data-ui-icon="check"></i><span>${MON[m - 1]}${m === 12 ? ', first half' : ''}</span></button>`).join('');
+  if (now.wrote) list().filter((p) => !noMail(p)).slice(0, now.wrote).forEach((p) => wrote.set(p.id, 1));
+  draw(); if (now.pick) addEventListener('load', () => $$('#people tbody .ui-check').slice(0, now.pick).forEach((c) => c.click()));
+</script>
+</body>
+</html>

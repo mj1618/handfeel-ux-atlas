@@ -37,7 +37,7 @@
   .done { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .done .ok { margin-top: 3px; } .done p { margin-top: var(--sp-1); line-height: 22px; overflow-wrap: anywhere; }
   .short { max-width: 420px; }
   @media (max-width: 860px) { .talk { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-block: 24px 40px; } .talk .ui-person { margin-block: var(--sp-5) var(--sp-4); } }
-  @media (max-width: 640px) { .pane { padding: 20px 16px; } .times { grid-template-columns: repeat(3, minmax(0, 1fr)); } .times .ui-btn { padding-inline: 4px; } #book, #leave { width: 100%; white-space: normal; height: auto; min-height: 48px; } .acts .ui-btn { flex: 1 1 140px; } }
+  @media (max-width: 640px) { .pane { padding: 20px 16px; } .times { grid-template-columns: repeat(3, minmax(0, 1fr)); } .times .ui-btn { padding-inline: 4px; } #book, #leave { width: 100%; white-space: normal; height: auto; min-height: 48px; } .acts .ui-btn { flex: 1 1 140px; } .foot2 .acts:has(#stay) { width: 100%; } }
 </style>
 </head>
 <body>
@@ -96,7 +96,7 @@
   pane.addEventListener('mousedown', e => { if (e.target.closest('form button')) e.preventDefault(); });
   function times(focus) {
     const list = days.slice(0, more ? 4 : 2);
-    draw(`<h3 class="mid" tabindex="-1">${slot ? 'Choose another time' : 'Next free times'}</h3>${held ? `<p class="fine">Your call on ${dayText(held.iso)} at ${clock(held.m)} stands until you book another time.</p>` : ''}${list.map(([iso, ms]) => `<div class="day" role="group" aria-label="${near(iso)}"><h4>${near(iso)}</h4><div class="times">${ms.filter(m => !taken.has(iso + m)).map(m => timeButton({ iso, m })).join('')}</div></div>`).join('')}
+    draw(`<div><h3 class="mid" tabindex="-1">${slot ? 'Choose another time' : 'Next free times'}</h3>${held ? `<p class="fine">Your call on ${dayText(held.iso)} at ${clock(held.m)} stands until you book another time.</p>` : ''}</div>${list.map(([iso, ms]) => `<div class="day" role="group" aria-label="${near(iso)}"><h4>${near(iso)}</h4><div class="times">${ms.filter(m => !taken.has(iso + m)).map(m => timeButton({ iso, m })).join('')}</div></div>`).join('')}
       <div class="foot2"><span class="fine">Melbourne time, 15 minutes each</span><span class="acts">${more ? '' : '<button class="ui-btn" type="button" id="more">Later days</button>'}${held ? `<button class="ui-btn" type="button" id="stay">Keep ${dayText(held.iso, true)}, ${clock(held.m)}</button>` : ''}</span></div>`, focus);
     if ($('stay')) $('stay').onclick = () => { slot = held; booked('h3'); };
     pane.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { slot = { iso: b.dataset.iso, m: +b.dataset.m }; if (held && held.iso === slot.iso && held.m === slot.m) booked('h3'); else details(held ? '#book' : '#name'); });

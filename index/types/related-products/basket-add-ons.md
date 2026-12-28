@@ -4,10 +4,10 @@
 Up to three small extras under a line in the basket, each added with one press.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price.
-- Avoid when: The extra is costly, needs reading, or is an alternative to what is in the basket. That sends people back to choosing.
+- Avoid when: The extra is costly or an alternative to what is in the basket, or the product does not work without it: this group says nothing about a missing part.
 - Gains: Seen by everybody who is about to buy; No other page: the basket and its total stay in view; Tied to one line, so it is clear what each extra is for
 - Costs: Every extra delays the way to the checkout; Too late for things that change which product is right; Pushes the other lines down
 - Seen in: WooCommerce (cross-sells in the cart), Argos (batteries after adding a wireless mouse)
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The person checks the basket and sees what goes with the trimmer
-2. "Add" puts one in. The row stays where it is, says "In your basket" with a tick, the price turns bold and the button becomes "Remove"
+2. "Add" puts one in. The row stays where it is, says "In your basket, size M" with a tick, the size field goes, the price turns bold and the button becomes "Remove"
 3. Items and total in the summary follow at once
 4. "Hide" folds the group into one line with "Show"
 5. Checkout works the same with or without extras
@@ -63,7 +63,7 @@ The group takes the full width under its line. Price on top of the button at the
 
 - The group is a section named by its heading, the extras are a list
 - Buttons name the product: "Add Blade oil, 250 ml"
-- After a press: "Blade oil added. Total 359 dollars 50" is read out once
+- After a press: "Work gloves, size M, added. Total 365 dollars 50" is read out once. The same when a line of the basket is removed or comes back
 - The added state is told by words and a tick, not by colour alone
 
 ## Wording
@@ -87,3 +87,12 @@ The group takes the full width under its line. Price on top of the button at the
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
+
+## Tested by agents, not by people
+
+- Feel: Light: three small rows, one press each, and the total follows at once.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.4 of 7
+- Easy: Add and Remove are the same place on the same row; The new total is in view at both widths, on a phone in the bar beside Checkout; Hide folds the offers away and keeps what was added
+- Hard: The battery was in the basket from the start. After removing it, only oil, gloves and a cover were offered, with no word that the tool will not run; Add without a size gives an error first
+- Still open: Needs the required accessory check, or a line of the shop's own, for parts the product cannot do without
+- Verdict: ship-with-caveats

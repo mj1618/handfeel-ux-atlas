@@ -98,6 +98,8 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 - [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
+- Alternative to [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md) in Quizzes and tests: See a question, recall it, turn the card, say if you knew it. It returns when due.
 
 ## Tested by agents, not by people
 

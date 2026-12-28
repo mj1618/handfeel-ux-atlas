@@ -16,20 +16,20 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Left, 232 px: all topics as lines that unfold. The topic of this article is open, with the article marked
+1. Left, 232 px: a search field, then all topics as lines that unfold. The topic of this article is open, with the article marked
 2. Middle, at most 660 px: the way here, title, for which models, date checked
 3. Notice, only for an old version, with a link to the current one
 4. The first sentence is the answer. Then sections, each with a heading that says what to do
 5. Windows or Mac as a switch inside the one section where they differ
 6. “Did this help?” with Yes and No. Without the right column also Write to us and the phone number
-7. The articles before and after in the topic
+7. Previous and Next: the neighbouring articles in the topic
 8. Right, 184 px: headings of this page, then a way to a person
 
 ## Flow
 
 1. Arrive, read the title and the first sentence
 2. Press a heading at the right to jump there, or scroll: the mark follows
-3. Wrong article? Pick another one at the left
+3. Wrong article? Pick another one at the left, or type in the field above the list
 4. At the end press Yes: thanks, done
 5. Or press No and choose what was wrong. “It is about something else” shows two other articles. The other two answers open a message with the article named in it
 
@@ -37,6 +37,7 @@ Rebuild it with the product's own components.
 
 - Both side lists stay in view while the text scrolls
 - Only the current topic is open at first. Others open and close by hand, several at once
+- While somebody types, up to eight matches stand in place of the topics. Nothing found: “Ask a person”, with the words already in the message
 - No list of headings when there is only one heading
 - The choice between Windows and Mac should follow the computer of the reader
 - No does not send anything by itself, and an answer can be changed
@@ -50,16 +51,18 @@ Rebuild it with the product's own components.
 - Did not help: three reasons, then articles or a message
 - Older version: the notice says which one and where the current page is
 - Message page with the articles read so far
+- Searching: matches in the list, or nothing found
 
 ## Keyboard
 
 - Tab: list of articles, then the text, then the headings. A skip link leads straight to the text
+- Enter in the search field: open the first match, or move to it when it is only near. Escape: empty the field and show the topics again
 - Enter or Space on a topic: open or close it
 - Enter on a heading at the right: jump, with the focus on that heading
 
 ## On a phone
 
-The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4”. Press it and the list opens in place. The headings are left out. From 860 to 1080 px the left list stays and the headings go. The way to a person moves below “Did this help?”, because the right column is gone.
+The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4”. Press it and the list opens in place, with the search field on top. The headings are left out. From 860 to 1080 px the left list stays and the headings go. The way to a person moves below “Did this help?”, because the right column is gone.
 
 ## Accessibility
 
@@ -91,8 +94,8 @@ The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4
 
 ## Tested by agents, not by people
 
-- Feel: Calm to read, and a wrong landing is put right in two presses from the list at the left.
-- Reached 8 of 10 goals, 2.1 presses on average, ease 4.8 of 7
-- Easy: Headings at the right jump to the place and mark it; Yes can be taken back
-- Hard: On a phone the list of articles is two presses deep; Four presses until a message is sent
+- Feel: Quiet page for reading. A wrong landing is put right from the list or the search beside it.
+- Reached 8 of 10 goals, 2.7 presses on average, ease 4.8 of 7
+- Easy: The neighbouring article was one press away; Long article: the headings at the right follow the scrolling
+- Hard: On a phone the list is one press further away; No asks for a reason first, one press more on the way to a person
 - Verdict: ship

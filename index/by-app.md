@@ -6,7 +6,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-handling, shop-home-pages, storefront-screen, shop-orders-screen, seller-shop-pages
-- Parts: card-grids, product-editors, returns-refunds, rates-zones, related-products, stock-control, report-builders, discounts
+- Parts: product-editors, returns-refunds, rates-zones, related-products, stock-control, report-builders, discounts, funnel-retention-charts
 
 ## Accounting: invoices, bills, bank, reports
 
@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: record-pages, slot-pickers, customer-profiles, support-inboxes, report-library-pages, quotes, crm-screen, automation-runs
-- Parts: line-items, timelines, first-run, triage-queues, attention-insights, pipelines, automation-builders, campaigns
+- Parts: line-items, timelines, first-run, triage-queues, pipelines, automation-builders, campaigns, funnel-retention-charts
 
 ## Help desk: inbox, tickets, help centre
 
@@ -41,12 +41,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: app-home-pages, team-wiki-pages, social-feeds, people-directories, video-pages, job-board-pages, course-home-pages, lesson-pages
-- Parts: bills-expenses, pipelines, change-history, working-hours, time-tracking, leave, rosters, pay-runs
+- Parts: pipelines, change-history, working-hours, time-tracking, leave, rosters, pay-runs, quizzes
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, lesson-pages
-- Parts: data-tables, table-filters, trend-charts, bar-share-charts, pipelines, report-builders, financial-reports, tree-tables
+- Parts: data-tables, table-filters, trend-charts, bar-share-charts, report-builders, financial-reports, tree-tables, funnel-retention-charts
 
 ## Content: articles, pages, media
 
@@ -56,12 +56,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, customer-profiles, booking-screen, local-business-pages, my-bookings-pages, people-directories, course-home-pages, health-record-pages
-- Parts: trend-charts, timelines, status-trackers, event-editors, working-hours, team-schedulers, maps, rosters
+- Parts: trend-charts, timelines, event-editors, working-hours, team-schedulers, maps, rosters, quizzes
 
 ## Education: courses, lessons, students
 
 - Screens: directory-pages, social-feeds, people-directories, video-pages, discussion-pages, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, share-dialogs, message-threads, comments, getting-paid, event-editors, working-hours, campaigns
+- Parts: text-editors, share-dialogs, comments, getting-paid, event-editors, working-hours, campaigns, quizzes
 
 ## Property: listings, tenants, viewings
 

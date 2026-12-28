@@ -4,12 +4,12 @@
 Lists what the product cannot run without; for each, add one that fits or say you have it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base.
 - Avoid when: The product works out of the box. A list of nice extras dressed up as "needed" costs trust.
-- Gains: No box at home that cannot be used, and fewer returns; People who own the part are not sold a second one; The true price is known before the basket
-- Costs: Two more questions before buying; Needs exact data on what fits what, also for old models; Raises the price people see
+- Gains: No box at home that cannot be used, and fewer returns; People who own the part are not sold a second one; The true price is known before the basket, and one part can be swapped later
+- Costs: Two more questions before buying, five presses for somebody who owns the battery; Needs exact data on what fits what, also for old models; Shows the higher, true price before the basket
 - Seen in: Bechtle (required accessories before adding to basket)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/required-accessory-check.html (add `?state=complete`, `?state=has-one`, `?state=does-not-fit`, `?state=known-from-orders`, `?state=sold-out`, `?state=asked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. One part per need: picture, name, what fits, and two choices: "Add a battery +$119.00" and "I have one"
 5. Under "Add": the fitting versions in a list, with what each one means in use
 6. Under "I have one": "Which one do you have?", then whether it fits
-7. One line with the result, the total, and the button
+7. One line with the result, the total, and the button. After adding, a line with "3 items in your basket", Undo and "Go to basket"
 8. The product picture shows an empty outline where the battery goes. It fills in once that is settled
 
 ## Flow
@@ -30,8 +30,9 @@ Rebuild it with the product's own components. Not tested yet.
 1. The person sees at once that something is missing
 2. They choose for each need: add, or have. Nothing is chosen for them
 3. "I have one" asks which, and answers at once: it fits, or it does not and why
-4. The total and the button follow: "Add 3 items to basket"
+4. The total and the button follow: "Add 3 items to basket". Once added, the button turns green
 5. Pressing the button with something open marks what is open, moves the focus there, and offers "Add the trimmer only, $189.00"
+6. Changing an answer after that turns the button into "Change basket to 2 items". It replaces what was added, so nothing is bought twice. Undo goes back one step
 
 ## Behaviour
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Low picture on top, then the needs one below the other. Result, total and button stay at the bottom of the screen.
+Low picture on top, then the needs one below the other. Result, total and button stay at the bottom of the screen. After adding, Undo and "Go to basket" stand above the button, so a second tap cannot hit them.
 
 ## Accessibility
 
@@ -92,3 +93,12 @@ Low picture on top, then the needs one below the other. Result, total and button
 - [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 - [Product configurator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/product-configurator.md) in Product pages: Build it from parts. The picture and price change with every choice.
 - [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
+
+## Tested by agents, not by people
+
+- Feel: Two honest questions and then a clear "You have everything to start."
+- Reached 6 of 10 goals, 2 presses on average, ease 4 of 7
+- Easy: The only option that said an owned battery fits, and then sold just the charger; The outline in the picture shows what is missing before reading a word; Pressing the button too early explains what is open and still lets you buy the tool alone
+- Hard: Taking the charger out later means pressing "I have one", then "Change basket to 2 items". Neither says remove; Five presses for an owner: have one, open the list, the label, the charger, the button
+- Still open: "I have one" for the charger is believed without asking which
+- Verdict: ship

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live quiz with a host</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: bar, question, answers ---- */
+body { background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-6) 6px var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__name { min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+h1, h2, h3 { text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.big { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+.q { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; } .q__t { margin: 0; font-size: 18px; line-height: 27px; font-weight: var(--fw-strong); text-wrap: pretty; } .q__how { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-regular); }
+.opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .opt > .ui-icon { width: 20px; height: 20px; } .opt > :is(.ui-check, .ui-radio) { justify-self: center; margin: 0; }
+label.opt { cursor: pointer; } label.opt:hover { background: var(--wash-1); border-color: var(--text-muted); } label.opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } label.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } label.opt :focus-visible { outline: 0; }
+.opt small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } li.opt { border-color: var(--line); }
+li.opt.is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 7%, var(--surface)); } li.opt.is-right > .ui-icon { color: var(--good); } li.opt.is-wrong { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } li.opt.is-wrong > .ui-icon { color: var(--bad); } li.opt:is(.is-right, .is-wrong) small { color: var(--text); }
+.ring { width: 14px; height: 14px; justify-self: center; border: 1.5px solid var(--line-field); border-radius: 50%; }
+/* the picture: an email, drawn as text so that it can be read aloud */
+.mail { margin: var(--sp-4) 0 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-14); line-height: 21px; } .mail header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .mail header span { color: var(--text-muted); } .mail header b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mail div { padding: 14px 16px 16px; } .mail p { margin: 0 0 10px; } .mail i { display: inline-block; padding: 6px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-style: normal; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top { padding: 6px var(--sp-3); gap: var(--sp-2); } }
+@media (max-width: 640px) { .opt > small { grid-column: 2 / -1; } .big { font-size: 22px; line-height: 28px; } .opt { padding: 11px 12px; } }
+/* ---- this option ---- */
+body { background: var(--bg); } .room { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: var(--sp-8); align-items: center; max-width: 1360px; min-height: 100dvh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+.cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pick { display: none; }
+.wall { display: grid; grid-template-rows: auto 1fr auto; min-height: 600px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+.wall__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); font-size: var(--fs-14); color: var(--text-muted); } .wall__h b { color: var(--text); font-variant-numeric: tabular-nums; }
+.wall__b { display: grid; align-content: center; gap: var(--sp-6); padding: var(--sp-6) var(--sp-8); } .wall__b h2 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.018em; font-weight: var(--fw-strong); } .wall__b .mail { margin: 0; max-width: 560px; }
+.host { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-6); border-top: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-14); } .host p { margin: 0; }
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; } .four li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 76px; padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: 18px; line-height: 25px; overflow: hidden; }
+.abc { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font-style: normal; font-size: var(--fs-16); font-weight: var(--fw-strong); } .four .is-right, .pad .is-right { border-color: var(--good); background: color-mix(in oklab, var(--good) 8%, var(--surface)); } .is-right .abc { background: var(--good); color: var(--surface); } .is-wrong .abc { background: none; box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+.four li > b { font-variant-numeric: tabular-nums; } .four .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--text-muted); } .four .is-right .bar { background: var(--good); }
+.clock { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .phone .clock { font-size: var(--fs-13); gap: var(--sp-3); color: var(--text-muted); }
+.code { display: grid; gap: 4px; } .code span { color: var(--text-muted); font-size: 18px; line-height: 26px; } .code strong { font-family: var(--font-display); font-size: 64px; line-height: 72px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.names { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .names li { padding: 5px 12px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-16); line-height: 24px; } .names .is-me { border-color: var(--accent); background: var(--wash-accent); }
+.rank { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .rank li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 26px; font-variant-numeric: tabular-nums; } .rank li > :first-child { color: var(--text-muted); } .rank .is-me { font-weight: var(--fw-strong); }
+.phone { display: grid; grid-template-rows: auto 1fr; min-height: 600px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: 32px; background: var(--surface); } .phone__h { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 0 4px var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); } .phone__b { display: grid; align-content: start; gap: var(--sp-4); } .phone__b.is-mid { align-content: center; } .phone h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .phone .big { font-size: var(--fs-20); line-height: 28px; } .phone p { margin: 0; font-size: var(--fs-14); line-height: 21px; }
+.phone .mail { margin: 0; font-size: var(--fs-13); line-height: 19px; } .phone .mail header { grid-template-columns: minmax(0, 1fr); } .phone .mail header span { display: none; } .phone .mail p { font-size: inherit; line-height: inherit; margin-bottom: 8px; }
+.pad { display: grid; gap: var(--sp-2); } .pad button, .pad div { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: 8px 12px 8px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 20px; text-align: left; } .pad button { cursor: pointer; } .pad button:hover { background: var(--wash-1); } .pad [aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.verdict { display: flex; align-items: center; gap: 10px; } .verdict .ui-icon { width: 28px; height: 28px; } .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+@media (max-width: 1100px) { .four { grid-template-columns: minmax(0, 1fr); } .four li { min-height: 56px; } .wall__b h2 { font-size: 24px; line-height: 32px; } }
+@media (max-width: 860px) { .room { display: block; padding: var(--sp-3) var(--sp-4) var(--sp-6); } .pick { display: flex; margin-bottom: var(--sp-3); } .pick button { flex: 1; } .cap { display: none; } .room[data-show="phone"] .big-side, .room[data-show="wall"] .me-side { display: none; } .phone { min-height: calc(100dvh - 88px); padding: var(--sp-2) 0; border: 0; background: none; } .wall { min-height: calc(100dvh - 88px); } .wall__h, .wall__b, .host { padding-inline: var(--sp-4); } .wall__b h2 { font-size: 20px; line-height: 28px; } .four li { font-size: var(--fs-16); line-height: 23px; } .code strong { font-size: 48px; line-height: 56px; } .pad button, .pad div { font-size: var(--fs-16); line-height: 22px; } .host { position: sticky; bottom: 0; } .host .ui-btn { flex: 1 1 100%; } .phone .mail { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="room" id="room" data-show="phone">
+  <h1 class="ui-sr">Live quiz: security basics</h1>
+  <span class="ui-segment pick" role="group" aria-label="Show"><button aria-pressed="true" data-value="phone">Your phone</button><button aria-pressed="false" data-value="wall">Screen in the room</button></span>
+  <section class="big-side" aria-label="The screen in the room"><p class="cap">The screen in the room, run by the host</p><div class="wall"><div class="wall__h"><span>Join at <b>quiz.merrin.example</b> with code <b>481 207</b></span><span id="here"></span></div><div class="wall__b" id="wall"></div><div class="host"><p id="host-t"></p><button class="ui-btn ui-btn--primary" id="host"></button></div></div></section>
+  <section class="me-side" aria-label="Your phone"><p class="cap">Your phone</p><div class="phone"><div class="phone__h"><span>Security basics</span><span id="me"></span></div><div class="phone__b" id="phone"></div></div></section>
+</main>
+<script>
+/* ---- the same in every option: the questions. r = right answers, h = hint, w = why, t = topic ---- */
+const TOPIC = { P: 'Passwords and sign-in', S: 'Suspicious messages', C: 'Customer data', D: 'Devices and working away', R: 'Reporting a problem' };
+const Q = {
+  5: { t: 'S', pic: 1, q: 'What shows most clearly that this email is not from Northline Couriers?', a: ['It has a button', 'It does not use your name', 'The address after the @ is not theirs', 'It is about a parcel'], r: [2], h: 'Compare the name of the sender with the address beside it.', w: 'The company writes from northline.example. “nrthline-parcel.example” is somebody else, whatever name stands before it.' },
+  6: { t: 'S', q: 'The director emails you: buy six gift cards today, send her the codes, and tell nobody. What do you do?', a: ['Call her on the number you already have', 'Reply and ask whether it is really her', 'Buy two cards first and wait', 'Forward it to a colleague'], r: [0], h: 'Who gets your reply, if she did not write the email?', w: 'A reply goes to whoever wrote the email. A call to a number you already have settles it in a minute.' },
+  12: { t: 'C', q: 'You sent customer data to the wrong person by mistake. What do you do first?', a: ['Tell the data team straight away', 'Ask the person to delete it, and leave it at that', 'Wait and see whether they reply', 'Send it again to the right person'], r: [0], h: 'Some mistakes have to be reported within 72 hours.', w: 'The data team decides who has to be told, and there is a deadline for that. The sooner they know, the easier it is.' },
+  14: { t: 'D', q: 'You find a USB stick in the car park. What do you do with it?', a: ['Plug it in to find out whose it is', 'Give it to IT without plugging it in', 'Try it in an old computer', 'Leave it at reception with a note'], r: [1], h: 'It may have been left there for somebody to find.', w: 'A stick can take over a computer the moment it is plugged in. IT can look at it safely.' }
+};
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const right = (id, got) => same(Q[id].r, got || []);
+const words = (id, list) => (list || []).map((i) => Q[id].a[i]).join('; ');
+const mail = () => `<figure class="mail" aria-label="The email"><header><span>From</span><b>Northline Couriers &lt;notice@nrthline-parcel.example&gt;</b><span>Subject</span><b>Your parcel is waiting</b></header><div><p>Dear customer, we could not deliver your parcel today. Pay $1.90 within 24 hours or it goes back.</p><i>Pay and deliver</i></div></figure>`;
+/* a question to answer: real radio buttons or tick boxes, so arrows, Space and Tab work by themselves */
+function ask(id, got = [], o = {}) {
+  const x = Q[id], many = x.r.length > 1, out = o.out || [];
+  return `<fieldset class="q" data-q="${id}"><legend><h2 class="q__t" tabindex="-1">${o.before || ''}${x.q}</h2>${many ? '<p class="q__how">Choose all that apply</p>' : ''}</legend>${x.pic ? mail() : ''}<div class="opts">${x.a.map((a, i) => out.includes(i)
+    ? `<div class="opt is-out">${ui.icon('x')}<span>${a}</span><small>Not this one</small></div>`
+    : `<label class="opt"><input class="${many ? 'ui-check' : 'ui-radio'}" type="${many ? 'checkbox' : 'radio'}" name="q${id}" value="${i}"${got.includes(i) ? ' checked' : ''}><span>${a}</span></label>`).join('')}</div></fieldset>`;
+}
+/* the same question, marked. Signs and words, never only colour */
+function marked(id, got = [], o = {}) {
+  const x = Q[id];
+  return `<div class="q" data-q="${id}"><h${o.h || 2} class="q__t" tabindex="-1">${o.before || ''}${x.q}</h${o.h || 2}>${x.r.length > 1 ? `<p class="q__how">${x.r.length} are right</p>` : ''}${x.pic ? mail() : ''}<ul class="opts">${x.a.map((a, i) => {
+    const r = x.r.includes(i), g = got.includes(i);
+    return `<li class="opt ${r && (g || !o.quiet) ? 'is-right' : g ? 'is-wrong' : ''}">${r ? ui.icon('check') : g ? ui.icon('x') : '<span class="ring"></span>'}<span>${a}</span><small>${r ? (g ? 'Your answer, right' : got.length ? (x.r.length > 1 ? 'Right, you left it out' : 'Right answer') : 'Right answer') : g ? 'Your answer' : ''}</small></li>`;
+  }).join('')}</ul></div>`;
+}
+const chosen = (root) => [...root.querySelectorAll('.opts input:checked')].map((i) => +i.value);
+/* 1 to 4 choose an answer, unless somebody types */
+function numberKeys(root) {
+  document.addEventListener('keydown', (e) => {
+    if (!/^[1-9]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=radio], [type=checkbox])') || document.querySelector('dialog[open]')) return;
+    const l = root().querySelectorAll('.opts > .opt')[e.key - 1]?.querySelector('input'); if (l) { l.focus(); l.click(); }
+  });
+}
+
+/* Four questions, 14 people. The others answer by themselves, so that the counts move as they would in a room */
+const SET = [6, 5, 14, 12], LIMIT = 40, $ = (id) => document.getElementById(id), ABC = 'ABCD';
+const OTHERS = ['Aisha', 'Ben O.', 'Carla', 'Dmitri', 'Elena', 'Farid', 'Grace', 'Hugo', 'Imogen', 'Jonas', 'Kavita', 'Liam', 'Malik'];
+const pick = (p, k) => { const x = Q[SET[k]]; if ((p * 7 + k * 5) % 10 < 7) return x.r[0]; const w = [0, 1, 2, 3].filter((i) => i !== x.r[0]); return w[(p + k * 2) % 3]; }; const wait = (p, k) => 3 + ((p * 13 + k * 7) % 19);
+let phase, k, mine, name, joined, t0, lost, back, stamp = -1000;
+const secs = () => (Date.now() - t0) / 1000, answered = () => OTHERS.filter((_, p) => wait(p, k) <= secs()).length + (mine[k] === undefined ? 0 : 1), people = () => OTHERS.length + (name ? 1 : 0);
+const counts = () => [0, 1, 2, 3].map((i) => OTHERS.filter((_, p) => pick(p, k) === i).length + (mine[k]?.a === i ? 1 : 0));
+const upto = (n) => [...OTHERS.map((who, p) => { let s = 0, t = 0; for (let j = 0; j <= n; j++) { s += pick(p, j) === Q[SET[j]].r[0]; t += wait(p, j); } return { who, s, t }; }), ...(name ? [{ who: name, me: true, s: mine.slice(0, n + 1).filter((m, j) => m && m.a === Q[SET[j]].r[0]).length, t: mine.reduce((s, m) => s + (m ? m.t : 40), 0) }] : [])].sort((a, b) => b.s - a.s || a.t - b.t);
+const place = () => upto(k).findIndex((r) => r.me) + 1, nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const clock = () => `<div class="clock"><progress class="ui-progress ui-progress--thick" data-bar max="${LIMIT}" aria-label="Time left"></progress><span data-left></span></div>`;
+
+function draw() {
+  const x = Q[SET[k]], c = counts(), all = c.reduce((a, b) => a + b, 0), W = $('wall');
+  if (phase === 'lobby') W.innerHTML = `<div class="code"><span>Open quiz.merrin.example and type</span><strong>481 207</strong></div><ul class="names" id="names" aria-label="Who is here"></ul>`;
+  if (phase === 'ask' || phase === 'answer') W.innerHTML = `<h2>${x.q}</h2>${x.pic ? mail() : ''}<ul class="four">${x.a.map((a, i) => `<li class="${phase === 'answer' && x.r.includes(i) ? 'is-right' : ''}"><i class="abc">${phase === 'answer' && x.r.includes(i) ? ui.icon('check') : ABC[i]}</i><span>${a}</span>${phase === 'answer' ? `<b>${c[i]}</b><span class="bar" style="width:${c[i] / all * 100}%"></span>` : ''}</li>`).join('')}</ul>${phase === 'ask' ? clock() : `<p style="margin:0;font-size:18px;line-height:27px">${x.w}</p>`}`;
+  if (phase === 'standing' || phase === 'end') W.innerHTML = `<h2>${phase === 'end' ? 'That was the quiz' : `After ${k + 1} of ${SET.length} questions`}</h2><ol class="rank" aria-label="First five">${upto(k).slice(0, 5).map((r, i) => `<li class="${r.me ? 'is-me' : ''}"><span>${i + 1}</span><span>${ui.escape(r.who)}</span><span>${r.s} right</span></li>`).join('')}</ol>${phase === 'end' ? `<p style="margin:0">Hardest question: “${Q[SET[hard()]].q}” Talk about it before you go.</p>` : ''}`;
+  const next = { lobby: 'Start the quiz', ask: 'Show the answer', answer: k < SET.length - 1 ? 'Next question' : 'Final standing', standing: 'Next question', end: 'Close the room' }[phase]; $('host').textContent = next;
+  phone(); tick(true);
+}
+const hard = () => SET.map((_, j) => OTHERS.filter((_, p) => pick(p, j) === Q[SET[j]].r[0]).length).reduce((m, v, i, a) => v < a[m] ? i : m, 0);
+function phone() {
+  const P = $('phone'), x = Q[SET[k]], m = mine[k]; $('me').textContent = name; P.className = 'phone__b' + (['lobby', 'standing', 'end'].includes(phase) || lost ? ' is-mid' : '');
+  if (!name) { P.innerHTML = `<form class="ui-stack" id="join" novalidate><h3 class="big">Join the quiz</h3><div class="ui-field"><label class="ui-label" for="code">Code on the screen</label><input class="ui-input ui-input--xl" id="code" inputmode="numeric" autocomplete="off" value="481 207"></div><div class="ui-field"><label class="ui-label" for="nick">Name the others see</label><input class="ui-input ui-input--xl" id="nick" autocomplete="nickname" maxlength="20"><p class="ui-error" id="nick-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Join</button></form>`; return; }
+  if (lost) { P.innerHTML = `<span class="ui-spinner" role="img" aria-label="Connecting"></span><h3 class="big">Connecting again</h3><p>Stay on this page. ${m ? 'Your answer has arrived.' : 'You can still answer this question when you are back.'} Your place is kept.</p>`; return; }
+  if (phase === 'lobby') P.innerHTML = `<h3 class="big">You are in, ${ui.escape(name)}</h3><p class="ui-muted">Your name is on the screen in the room. The first question appears here when the host starts.</p>`;
+  if (phase === 'ask') P.innerHTML = `${clock()}<h3>${x.q}</h3>${x.pic ? mail() : ''}<div class="pad" role="group" aria-label="Answers">${x.a.map((a, i) => `<button data-a="${i}" aria-pressed="${m?.a === i}"><i class="abc">${ABC[i]}</i><span>${a}</span></button>`).join('')}</div><p class="ui-muted" id="sent" role="status">${m ? 'Sent. You can change it until time is up.' : ''}</p>`;
+  if (phase === 'answer') { const ok = m && m.a === x.r[0]; P.innerHTML = `<div class="verdict ${ok ? 'ok' : m ? 'no' : ''}" role="status">${ui.icon(ok ? 'check-circle' : m ? 'x-circle' : 'clock')}<h3 class="big">${ok ? 'Right' : m ? 'Not right' : 'No answer in time'}</h3></div><div class="pad">${ok ? '' : m ? `<div class="is-wrong"><i class="abc">${ABC[m.a]}</i><span>${x.a[m.a]}</span></div>` : ''}<div class="is-right"><i class="abc">${ABC[x.r[0]]}</i><span>${x.a[x.r[0]]}</span></div></div><p>${x.w}</p>`; }
+  if (phase === 'standing' || phase === 'end') { const r = upto(k).find((q) => q.me); P.innerHTML = `<h3 class="big">${r.s} of ${k + 1} right</h3><p>You are ${nth(place())} of ${people()}. ${place() > 5 ? 'Only you see this.' : 'Your name is on the screen in the room.'}</p>${phase === 'end' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="review">See my answers</button>' : '<p class="ui-muted">The next question comes when the host goes on.</p>'}`; }
+}
+function tick(first) {
+  $('here').textContent = `${phase === 'lobby' ? joined + (name ? 1 : 0) : people()} here`;
+  if (phase === 'lobby') { const n = $('names'), want = joined + (name ? 1 : 0); if (n && (first || n.children.length !== want)) n.innerHTML = [...OTHERS.slice(0, joined).map((o) => `<li>${o}</li>`), ...(name ? [`<li class="is-me">${ui.escape(name)}</li>`] : [])].join(''); $('host-t').textContent = 'Latecomers can still join after the start'; }
+  else if (phase === 'ask') { const left = Math.max(0, LIMIT - secs()), n = answered(); document.querySelectorAll('[data-bar]').forEach((b) => { b.value = left; }); document.querySelectorAll('[data-left]').forEach((b) => { b.textContent = `${Math.ceil(left)} s`; }); $('host-t').textContent = `Question ${k + 1} of ${SET.length}. ${n} of ${people()} answered`; if (!left) { phase = 'answer'; draw(); } }
+  else $('host-t').textContent = phase === 'end' ? 'Everybody can read the answers again on their own phone' : `Question ${k + 1} of ${SET.length}`;
+}
+function go() { ({ lobby() { phase = 'ask'; k = 0; t0 = Date.now(); }, ask() { phase = 'answer'; }, answer() { if (k < SET.length - 1) { if (k === 1) phase = 'standing'; else nextQ(); } else phase = 'end'; }, standing: nextQ, end() { ui.toast('The room is closed. The results are in your course.'); } })[phase](); draw(); }
+function nextQ() { k++; phase = 'ask'; t0 = Date.now(); }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-a]');
+  if (a && phase === 'ask') { mine[k] = { a: +a.dataset.a, t: Math.round(secs()) }; document.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', b === a)); $('sent').textContent = 'Sent. You can change it until time is up.'; tick(); }
+  if (e.target.closest('#host')) { if (e.timeStamp - stamp < 400) return; stamp = e.timeStamp; go(); }
+  if (e.target.closest('#review')) { $('phone').className = 'phone__b'; $('phone').innerHTML = `<h3 class="big" tabindex="-1">Your answers</h3><ul class="ui-stack" style="margin:0;padding:0;list-style:none">${SET.map((id, j) => { const m = mine[j], ok = m && m.a === Q[id].r[0]; return `<li><p style="font-weight:600">${Q[id].q}</p><p>${ok ? 'Right: ' : m ? 'Not right. The answer is: ' : 'No answer. It is: '}${words(id, Q[id].r)}</p></li>`; }).join('')}</ul>`; $('phone').querySelector('h3').focus(); }
+});
+document.addEventListener('submit', (e) => { e.preventDefault(); const n = $('nick'), v = n.value.trim(), taken = OTHERS.some((o) => o.toLowerCase() === v.toLowerCase()), code = $('code').value.replace(/\D/g, ''), bad = code !== '481207' ? 'No quiz has this code. Look at the screen in the room again.' : !v ? 'Type the name the others should see.' : taken ? `There is already ${v === v.toLowerCase() ? 'somebody called ' : 'a '}${v}. Add a letter, such as ${v} T.` : ''; $('nick-e').hidden = !bad; $('nick-e').querySelector('span').textContent = bad; n.setAttribute('aria-invalid', !!bad); if (bad) { (code !== '481207' ? $('code') : n).focus(); return; } name = v; phone(); tick(true); ui.say(`You are in, ${v}`); });
+document.querySelector('.pick').addEventListener('ui:change', (e) => { $('room').dataset.show = e.detail.value; });
+document.addEventListener('keydown', (e) => { if (phase === 'ask' && /^[1-4a-d]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.target.closest('input')) document.querySelectorAll('[data-a]')[/\d/.test(e.key) ? e.key - 1 : ABC.indexOf(e.key.toUpperCase())]?.click(); });
+setInterval(() => { if (phase === 'lobby' && joined < OTHERS.length) joined++; tick(); }, 1000);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; phase = 'ask'; k = 0; mine = []; name = 'Mei'; joined = OTHERS.length; lost = false; t0 = Date.now() - 9000;
+  if (s === 'join') { phase = 'lobby'; name = ''; joined = 6; }
+  if (s === 'answered') mine[0] = { a: 0, t: 8 };
+  if (s === 'answer') { phase = 'answer'; mine[0] = { a: 1, t: 8 }; }
+  if (s === 'standing') { phase = 'standing'; k = 1; mine = [{ a: 0, t: 8 }, { a: 2, t: 12 }]; }
+  if (s === 'finished') { phase = 'end'; k = 3; mine = [{ a: 0, t: 8 }, { a: 2, t: 12 }, { a: 1, t: 6 }, { a: 1, t: 9 }]; }
+  clearTimeout(back); if (s === 'connection-lost') { lost = true; back = setTimeout(() => { lost = false; phone(); tick(); }, 8000); }
+  draw();
+});
+</script>
+</body>
+</html>

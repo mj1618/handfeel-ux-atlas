@@ -57,8 +57,8 @@
   </section>
 
   <section class="narrow" id="v-code" hidden>
-    <div><h1 tabindex="-1">Type the code we sent you</h1><p class="lead">It went to <span id="code-to" style="color:var(--text);overflow-wrap:anywhere"></span> and works for 10 minutes.</p></div>
-    <form id="code-f" novalidate><div class="ui-field"><label class="ui-label" for="code">Six digits</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-e"><p class="ui-error" id="code-e" hidden></p></div>
+    <div><h1 tabindex="-1">Type the code we sent you</h1><p class="lead"><span id="code-was">It went to</span> <span id="code-to" style="color:var(--text);overflow-wrap:anywhere"></span><span id="code-how"> and works for 10 minutes.</span></p></div>
+    <form id="code-f" novalidate><div class="ui-field"><label class="ui-label" for="code">Six digits</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-h code-e"><p class="ui-help" id="code-h">Nothing there? Look in junk first.</p><p class="ui-error" id="code-e" hidden></p></div>
       <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="code-go"><span>Continue</span></button>
       <div class="ui-row" style="justify-content:center"><button class="ui-btn ui-btn--ghost" type="button" id="code-again">Send a new code</button><button class="ui-btn ui-btn--ghost" type="button" data-restart>Use another address</button></div></form>
   </section>
@@ -109,21 +109,22 @@
   addEventListener('popstate', (e) => { const v = e.state?.v; if (v === 'v-code' && place()) toCode(false); else if (v === 'v-found') { view(v, true, false); draw(); } else if (v === 'v-none') none(true, false); else if (v === 'v-in' && last) enter(last, true, false); else restart(false); });
   function view(v, focus = true, push = true) { if (push && v !== now) history[!now || now === 'v-code' ? 'replaceState' : 'pushState']({ v, from: now, mail, person, st }, ''); now = v; VIEWS.forEach((k) => { id(k).hidden = k !== v; }); scrollTo(0, 0); if (focus) $('h1', id(v)).focus(); }
   const busy = (b, ms, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
-  const set = (f, text) => { const i = id(f), e = id({ 'team-name': 'team-e' }[f] ?? `${f}-e`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; i.focus(); } else i.removeAttribute('aria-invalid'); if (f === 'mail') id('mail-h').hidden = !!text; };
+  const set = (f, text) => { const i = id(f), e = id({ 'team-name': 'team-e' }[f] ?? `${f}-e`); e.hidden = !text; if (text) { i.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; i.focus(); } else i.removeAttribute('aria-invalid'); if (f === 'mail' || f === 'code') id(`${f}-h`).hidden = !!text; };
+  const sentWords = (again) => { id('code-was').textContent = again ? 'We sent a new one to' : 'It went to'; id('code-how').textContent = again ? '. Only the newest code works.' : ' and works for 10 minutes.'; };
 
   /* 1. the address */
   id('mail').addEventListener('input', () => set('mail', ''));
   id('start').addEventListener('submit', (e) => { e.preventDefault(); const m = id('mail').value.trim(); if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return set('mail', m ? 'Type a whole address, such as name@company.example' : 'Type your email.'); mail = m; busy(id('start-go'), 600, () => toCode()); });
   /* Going to the mailbox often reloads the page: come back to the code, not to the start */
   const PLACE = 'plainbook-finding', place = (m) => { try { if (m === undefined) return sessionStorage.getItem(PLACE); if (m) sessionStorage.setItem(PLACE, m); else sessionStorage.removeItem(PLACE); } catch { /* private window */ } };
-  function toCode(push) { place(mail); id('code-to').textContent = mail; id('code').value = ''; set('code', ''); tries = 5; view('v-code', false, push); id('code').focus(); arrive(); }
+  function toCode(push) { place(mail); id('code-to').textContent = mail; sentWords(); id('code').value = ''; set('code', ''); tries = 5; view('v-code', false, push); id('code').focus(); arrive(); }
   function arrive() { mailToast?.remove(); setTimeout(() => { if (id('v-code').hidden) return; mailToast = ui.toast(`New mail from Plainbook: your code is ${CODE.slice(0, 3)} ${CODE.slice(3)}`, { kind: 'info', ms: 0, action: 'Use it', onAction: () => { id('code').value = CODE; check(); } }); }, 1200); }
   /* 2. the code */
   id('code').addEventListener('input', () => { set('code', ''); const d = id('code').value.replace(/\D/g, '').slice(0, 6); if (d !== id('code').value) id('code').value = d; if (d.length === 6) check(); });
   id('code-f').addEventListener('submit', (e) => { e.preventDefault(); check(); });
   function check() { const v = id('code').value; if (v.length < 6) return set('code', v ? `${6 - v.length} more to go.` : 'Type the six digits from the email.');
     busy(id('code-go'), 500, () => { if (v !== CODE) { tries--; id('code').select(); return set('code', tries > 0 ? `That is not the code we sent. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code to go on.'); } mailToast?.remove(); place(''); person = home() ? 'Emma Walsh' : guess(mail); TEAMS = home() ? OWN : COLLEAGUES; if (some()) { draw(); view('v-found'); } else none(); }); }
-  id('code-again').addEventListener('click', () => { tries = 5; set('code', ''); id('code').value = ''; id('code').focus(); ui.say('New code sent'); arrive(); });
+  id('code-again').addEventListener('click', () => { tries = 5; set('code', ''); id('code').value = ''; id('code').focus(); sentWords(true); ui.say('New code sent'); arrive(); });
   document.querySelectorAll('[data-restart]').forEach((b) => b.addEventListener('click', () => restart()));
   function restart(push) { if (push !== false && now === 'v-code' && history.state?.from === 'v-start') return history.back(); place(''); mailToast?.remove(); view('v-start', false, push); id('mail').value = mail; id('mail').focus(); id('mail').select(); }
   const guess = (m) => { const w = m.split('@')[0].split(/[._-]+/).filter((x) => /^[a-z]{2,}$/i.test(x)); return w.length > 1 ? w.map((x) => x[0].toUpperCase() + x.slice(1)).join(' ') : ''; };
@@ -152,6 +153,8 @@
   id('you').addEventListener('submit', (e) => { e.preventDefault(); const v = id('nm').value.trim(); if (!v) return id('nm').focus(); person = v; drawYou(); id('nm-go').focus(); });
   id('you').addEventListener('keydown', (e) => { if (e.key === 'Escape' && person && id('nm')) { drawYou(); id('nm-go').focus(); } });
   const at = (c, sel) => $(`[data-team="${c}"] ${sel}`)?.focus();
+  /* The second press of a double press lands on what the first one opened. It must not take the cursor out of the box */
+  id('teams').addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest('textarea')) e.preventDefault(); });
   id('teams').addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'), stop = e.target.closest('[data-stop]'), open = e.target.closest('[data-open]');
     if ((b || open) && !person) { id('nm').focus(); return ui.toast('Type your name first, so the team knows who it is', { kind: 'info' }); }

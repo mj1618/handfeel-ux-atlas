@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Gallery with sticky buy box (`gallery-with-sticky-buy-box`)
 
-Pictures at the left. Price, choices and button stay in view at the right. Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices. Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks. In the test: The page everybody expects. Price, version, day and button read as one block, and nothing moves when you add.
+Pictures at the left. Price, choices and button stay in view at the right. Best for: Most shops: clothing, furniture, electronics, food, gifts. A handful of pictures and up to three choices. Avoid when: Buyers need ten versions at once, or the decision depends on figures and documents rather than looks. storefront-screen/product-detail-page is the same page with a bar of section names that stays on top. In the test: The page everybody expects. Price, version, day and button read as one block, and nothing moves when you add.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/previews/gallery-with-sticky-buy-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-pages/gallery-with-sticky-buy-box.html)
 
 ### 2. Variant order table (`variant-order-table`)

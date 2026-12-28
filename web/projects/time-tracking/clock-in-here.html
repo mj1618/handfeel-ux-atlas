@@ -39,12 +39,12 @@
   .msg { min-height: 20px; }
   .done { justify-items: center; text-align: center; padding-top: 40px; } .done > .ui-icon { width: 64px; height: 64px; color: var(--good); } .done h2 { font-size: 32px; line-height: 40px; } .done .facts { width: 100%; } .done p { color: var(--text-muted); font-size: var(--fs-16); }
   .row { display: flex; flex-wrap: wrap; gap: 12px; } .row .ui-btn { flex: 1; min-height: 52px; font-size: var(--fs-16); }
-  .set { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center; } .set b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; min-width: 150px; } .set .ui-btn { min-height: 64px; font-size: var(--fs-16); }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; text-align: center; } .set b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; min-width: 150px; } .set .ui-btn { height: auto; min-height: 64px; padding: 8px; font-size: var(--fs-16); line-height: 22px; white-space: normal; }
   @media (max-width: 960px) {
     .kiosk { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .side { position: static; height: auto; flex-flow: row wrap; align-items: center; gap: 4px 20px; padding: 14px 20px; border-right: 0; border-bottom: 1px solid var(--line); } .side dl { display: none; } .now { order: 2; margin-left: auto; font-size: 32px; line-height: 40px; } .now small { font-size: var(--fs-16); } .net { margin: 0; order: 3; flex-basis: 100%; }
     .stage { padding: 20px; } .one { margin-top: 12px; }
   }
-  @media (max-width: 640px) { .stage { padding: 16px; } .side { padding: 10px 16px; } .hello .ui-avatar { display: none; } .names { gap: 8px; } .names button { min-height: 64px; } .big .ui-btn { min-height: 128px; } .big--choice .ui-btn { min-height: 64px; } .done { padding-top: 24px; } .done h2 { font-size: var(--fs-24); line-height: 32px; } .set { gap: 8px; } .set b { min-width: 116px; font-size: var(--fs-24); } }
+  @media (max-width: 640px) { .stage { padding: 16px; } .side { padding: 10px 16px; } .hello .ui-avatar { display: none; } .names { gap: 8px; } .names button { min-height: 64px; } .big .ui-btn { min-height: 128px; } .big--choice .ui-btn { min-height: 64px; } .done { padding-top: 24px; } .done h2 { font-size: var(--fs-24); line-height: 32px; } .set { gap: 8px; } .set b { min-width: 116px; font-size: var(--fs-24); } .set .ui-btn { padding: 8px 20px; } }
 </style>
 </head>
 <body>
@@ -142,7 +142,7 @@
   }
   function forgot(at) {
     const p = crew[who], o = p.open; o.at ??= o.usual;
-    show(at ? `<div class="one"><div><h2>When did you finish on ${o.day}?</h2><p class="ui-muted" style="font-size:var(--fs-16)">You clocked in at ${clock(o.from)}.</p></div><div class="set"><button class="ui-btn" data-set="-15">15 min earlier</button><b role="status">${clock(o.at)}</b><button class="ui-btn" data-set="15">15 min later</button></div><div class="big"><button class="ui-btn ui-btn--primary" style="min-height:80px" data-do="closed">Finished at ${clock(o.at)}</button></div></div>`
+    show(at ? `<div class="one"><div><h2>When did you finish on ${o.day}?</h2><p class="ui-muted" style="font-size:var(--fs-16)">You clocked in at ${clock(o.from)}.</p></div><div class="set"><button class="ui-btn" data-set="-15">15 min earlier</button><b role="status">${clock(o.at)}</b><button class="ui-btn" data-set="15">15 min later</button></div><div class="big"><button class="ui-btn ui-btn--primary" style="min-height:80px" data-do="closed">Finished at ${clock(o.at)}</button></div><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="usual">Back</button></div>`
       : `<div class="one"><div><h2>You did not clock out on ${o.day}</h2><p class="ui-muted" style="font-size:var(--fs-16)">You clocked in at ${clock(o.from)}. You usually finish at ${clock(o.usual)}. When did you finish?</p></div><div class="big big--two"><button class="ui-btn ui-btn--primary" data-do="closed">${clock(o.usual)}</button><button class="ui-btn" data-do="other">Another time</button></div><p class="ui-muted">Imogen sees that this was filled in afterwards.</p>${leave()}</div>`);
   }
   function takeBreak() { show(`<div class="one"><div><h2>Did you take a break today?</h2><p class="ui-muted" style="font-size:var(--fs-16)">You worked ${len(worked(crew[who]))} and no break was recorded.</p></div><div class="big big--two"><button class="ui-btn" data-break="30">Yes, 30 minutes</button><button class="ui-btn" data-break="0">No break</button></div>${leave()}</div>`); }
@@ -160,7 +160,7 @@
     else if (k === 'pause') { keep(); Object.assign(p, { state: 'break', pause: now() }); receipt(`Break started at ${clock(now())}`, [], 'Come back here to end it.'); }
     else if (k === 'resume') { keep(); const n = now() - p.pause; p.taken += n; p.state = 'in'; receipt('Welcome back', [['Break', len(n)], ['Worked so far', len(worked(p))]]); }
     else if (k === 'out') { if (p.state === 'break') { p.taken += now() - p.pause; p.state = 'in'; } if (!p.taken && worked(p) > 300) { takeBreak(); return; } goOut(before); }
-    else if (k === 'other') forgot(true);
+    else if (k === 'other') forgot(true); else if (k === 'usual') { p.open.at = p.open.usual; forgot(); }
     else if (k === 'closed') { const o = p.open; p.open = null; person(who); toast(`${o.day} saved: finished at ${clock(o.at)}`, { action: 'Undo', onAction() { p.open = o; person(p.name); } }); }
   }
   function goOut(before) { const p = crew[who], w = wait; undo = () => { crew[before.name] = before; wait = w; person(before.name); }; const n = worked(p); Object.assign(p, { state: 'gone', to: now() }); receipt(`Clocked out at ${clock(now())}`, [['Clocked in', clock(p.from)], ['Break', len(p.taken)], ['Worked today', len(n), true]]); }

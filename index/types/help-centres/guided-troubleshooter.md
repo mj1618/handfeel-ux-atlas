@@ -23,7 +23,7 @@ Rebuild it with the product's own components.
 5. 2 to 4 answers as full-width buttons
 6. Back, “I cannot tell” and “Ask a person”
 7. At the right “Your answers”, each with Change, and later “Already tried”
-8. Cause: “Most likely cause”, its name, one line why, 2 or 3 steps, then “Does it print now?”
+8. Cause: “Most likely cause”, or “Worth trying first” when the last answer was “I cannot tell”; its name, one line why, 2 or 3 steps, then “Does it print now?”
 
 ## Flow
 
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - No Next button: an answer is one press
 - Never more than 4 questions before the first cure
 - Ask for what can be seen, never for a diagnosis
-- “I cannot tell” is always possible and leads on along the most common path
+- “I cannot tell” is always possible and leads on along the most common path. Somebody who can tell nothing at all gets a person, not a made-up cause
 - Back goes one question back and shows the earlier answer. The Back button of the browser does the same
 - Change drops the answers after that one, because they may no longer fit
 - No cure is offered twice
@@ -93,9 +93,9 @@ One column with answers of 56 px. “Your answers” stands below the question, 
 
 ## Tested by agents, not by people
 
-- Feel: Only looking and answering. A person who takes over gets everything you said.
-- Reached 4 of 10 goals, 2.6 presses on average, ease 3.8 of 7
-- Easy: Four presses to the likely cause; Nothing had to be typed to reach a person; Back shows the earlier answer in a frame
-- Hard: No use for a task or a return; Four questions for a fault that search finds at once
+- Feel: Only looking and answering, one thing at a time. Slow if you already know the cause.
+- Reached 4 of 10 goals, 2.2 presses on average, ease 3 of 7
+- Easy: Four answers led to the cause and the cure; A person can be asked from every question, and all answers go along
+- Hard: One fault only: a task, a return or a noise has no path in it
 - Still open: Every path has to be tested with real cases before launch
 - Verdict: ship

@@ -112,7 +112,7 @@
     if (c.status === 'done') return `<li><div class="ok" tabindex="-1" data-row="${h(c.name)}">${icon('check-circle')}<span><b>${h(c.name)}</b> approved, ${c.day} ${len(hrs(c.to))}, ${h(c.did)}</span><button class="ui-btn ui-btn--sm" data-undo="${h(c.name)}">Undo</button></div></li>`;
     const f = form?.name === c.name ? form.kind : null, n = h(c.name), who = h(firstName(c.name));
     return `<li><div class="case">${face(c.name, 'lg')}<div><h3>${h(c.title)}</h3><p class="case__who">${n}</p>${c.said ? `<p class="case__said">“${h(c.said)}”</p>` : c.why ? `<p class="case__said">${h(c.why)}</p>` : ''}</div>${compare(c)}
-      ${f === 'hours' ? `<form class="form" data-form="hours"><div class="ui-field"><label class="ui-label" for="f-a">Start</label><input class="ui-input" id="f-a" value="${clock(c.real[0])}"></div><div class="ui-field"><label class="ui-label" for="f-b">Finish</label><input class="ui-input" id="f-b" value="${c.real[1] == null ? '' : clock(c.real[1])}"></div><div class="ui-field"><label class="ui-label" for="f-p">Break</label><input class="ui-input" id="f-p" value="${len(c.real[2])}"></div><output id="f-n"></output><button class="ui-btn ui-btn--lg" id="f-ok">Save and approve</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-form="close">Cancel</button></form>`
+      ${f === 'hours' ? `<form class="form" data-form="hours"><div class="ui-field"><label class="ui-label" for="f-a">Start</label><input class="ui-input" id="f-a" value="${clock(c.real[0])}"></div><div class="ui-field"><label class="ui-label" for="f-b">Finish</label><input class="ui-input" id="f-b" value="${c.real[1] == null ? '' : clock(c.real[1])}"></div><div class="ui-field"><label class="ui-label" for="f-p">Break</label><input class="ui-input" id="f-p" value="${len(c.real[2])}"></div><output id="f-n"></output><button class="ui-btn ui-btn--lg" id="f-ok">Save and approve</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-form="close">Cancel</button><p class="ui-error" id="f-e" role="alert" style="flex-basis:100%" hidden></p></form>`
       : f === 'ask' ? `<form class="form" data-form="ask"><div class="ui-field wide"><label class="ui-label" for="f-q">Question for ${who}</label><textarea class="ui-textarea" id="f-q" rows="2">${h(c.ask)}</textarea></div><button class="ui-btn">Send question</button><button class="ui-btn ui-btn--ghost" type="button" data-form="close">Cancel</button></form>`
       : `<div class="do">${c.fix ? `<button class="ui-btn" data-fix="${n}">${h(c.fix.text)}, approve ${len(hrs(c.fix.to))}</button>` : ''}${c.real[1] == null ? '' : `<button class="ui-btn" data-as="${n}">Approve ${len(hrs(c.real))}${c.fix ? ' as it is' : ''}</button>`}<button class="ui-btn" data-hours="${n}">Change the hours</button><button class="ui-btn" data-ask="${n}">Ask ${who}</button></div>`}</div></li>`;
   }
@@ -124,17 +124,19 @@
     if (form?.kind === 'hours') hours();
   }
   function hours() {
-    const c = cases.find((x) => x.name === form.name), read = () => [readClock($('#f-a').value, 420), $('#f-b').value.trim() ? readClock($('#f-b').value, 930) : NaN, readLen($('#f-p').value)];
+    const c = cases.find((x) => x.name === form.name), read = () => { const a = readClock($('#f-a').value, 420); let b = $('#f-b').value.trim() ? readClock($('#f-b').value, 930) : NaN; if (b <= a && b + 1440 - a <= 960) b += 1440; return [a, b, readLen($('#f-p').value)]; };
     const show = () => { const n = hrs(read()); $('#f-n').textContent = n > 0 ? len(n) : ''; return n > 0; };
-    $('[data-form="hours"]').oninput = show; show();
-    $('[data-form="hours"]').onsubmit = (e) => { e.preventDefault(); if (!show()) { $('#f-b').setAttribute('aria-invalid', 'true'); toast('Write a finish after the start, such as 3:30 pm', { kind: 'bad' }); $('#f-b').focus(); return; } const to = read(); form = null; settle(c, to, `hours changed by you, were ${c.real[1] == null ? 'without a finish' : len(hrs(c.real))}`); };
+    $('[data-form="hours"]').oninput = () => { $$('.form [aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid')); $('#f-e').hidden = true; show(); }; show();
+    $('[data-form="hours"]').onsubmit = (e) => { e.preventDefault(); if (!show()) { const [a, , p] = read(), i = Number.isNaN(a) ? ['#f-a', 'Write a start such as 7 or 7:30 am'] : Number.isNaN(p) ? ['#f-p', 'Write a break such as 30m or 0:30'] : ['#f-b', 'Write a finish after the start, such as 3:30 pm']; $(i[0]).setAttribute('aria-invalid', 'true'); $('#f-e').textContent = i[1]; $('#f-e').hidden = false; $(i[0]).focus(); return; } const to = read(); form = null; settle(c, to, c.real[1] == null ? 'finish added by you' : `hours changed by you, were ${len(hrs(c.real))}`); };
   }
-  function settle(c, to, did) { Object.assign(c, { status: 'done', to, did }); draw(); $(`[data-row="${CSS.escape(c.name)}"]`)?.focus({ preventScroll: true }); ui.say(`${c.name} approved. ${shown().filter((x) => x.status === 'open').length} left`); }
+  function settle(c, to, did) { settled = performance.now(); Object.assign(c, { status: 'done', to, did }); draw(); $(`[data-row="${CSS.escape(c.name)}"]`)?.focus({ preventScroll: true }); ui.say(`${c.name} approved. ${shown().filter((x) => x.status === 'open').length} left`); }
   const draw = () => { drawFit(); drawOdd(); };
   const by = (n) => cases.find((c) => c.name === n);
+  let settled = -1e4; // the list moves up after a decision: the second half of a double press must not decide the next case
+  $('#page').addEventListener('keydown', (e) => { if (e.key === 'Escape' && form && e.target.closest('.form')) $('[type="button"][data-form="close"]').click(); });
   $('#page').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.do === 'fit') { fitDone = true; const n = fits().length; draw(); $('[data-do="unfit"]').focus(); ui.say(`${n} approved`); }
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (e.detail && performance.now() - settled < 500) return;
+    if (d.do === 'fit') { fitDone = true; settled = performance.now(); const n = fits().length; draw(); $('[data-do="unfit"]').focus(); ui.say(`${n} approved`); }
     else if (d.do === 'unfit') { fitDone = false; draw(); $('[data-do="fit"]').focus(); }
     else if (d.do === 'list') { open = !open; drawFit(); $('[data-do="list"]').focus(); }
     else if (d.fix) { const c = by(d.fix); settle(c, c.fix.to, c.fix.did); }
@@ -145,7 +147,7 @@
     else if (d.undo) { by(d.undo).status = 'open'; draw(); $(`[data-ask="${CSS.escape(d.undo)}"]`)?.focus({ preventScroll: true }); }
     else if (d.back) { by(d.back).status = 'open'; draw(); $(`[data-ask="${CSS.escape(d.back)}"]`)?.focus(); }
   });
-  $('#page').addEventListener('submit', (e) => { if (e.target.dataset.form !== 'ask') return; e.preventDefault(); const c = by(form.name); Object.assign(c, { status: 'wait', asked: $('#f-q').value.trim() || c.ask, at: NOW }); form = null; draw(); toast(`Question sent to ${firstName(c.name)}`, { action: 'Undo', onAction() { c.status = 'open'; draw(); } }); });
+  $('#page').addEventListener('submit', (e) => { if (e.target.dataset.form !== 'ask') return; e.preventDefault(); const c = by(form.name); Object.assign(c, { status: 'wait', asked: $('#f-q').value.trim() || c.ask, at: NOW }); form = null; draw(); const next = $('#odd h2') ?? $('#wait h2'); next.tabIndex = -1; next.focus({ preventScroll: true }); toast(`Question sent to ${firstName(c.name)}`, { action: 'Undo', onAction() { c.status = 'open'; draw(); } }); });
   const said = () => { const n = cases.filter((c) => !c.within || c.within > tol).length; $('#tol-h').textContent = `${n} of 22 have to be checked`; };
   $('#tol').addEventListener('change', (e) => { tol = +e.target.value; draw(); said(); });
   draw(); said();

@@ -34,9 +34,10 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
 .part { padding: 16px 20px; } .part + .part { border-top: 1px solid var(--line); } .part__in { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px 16px; } .part__in > .pic { width: 56px; height: 52px; } .part legend { float: left; width: 100%; padding: 0; font-weight: var(--fw-strong); } .part legend small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-regular); color: var(--text-muted); }
 .part__pick { clear: both; display: grid; padding-top: 6px; } .part__pick .ui-choice { padding: 6px 0; } .part__pick .ui-choice > span:last-child { flex: 1; } .part__line { display: flex; justify-content: space-between; gap: 12px; }
 .part__more { display: grid; gap: 8px; padding: 0 0 8px 28px; } .part__more > p { font-size: var(--fs-13); line-height: var(--lh-13); } .part .ui-error { margin-top: 4px; }
+.have { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; } .have > span { flex: 1 1 auto; } .have a { display: inline-flex; align-items: center; }
 .verdict { display: grid; gap: 12px; } .verdict .ui-btn { width: 100%; } .total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .total b { font-size: var(--fs-20); line-height: var(--lh-20); }
 @media (max-width: 1000px) { .buy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; } }
-@media (max-width: 760px) { .buy { grid-template-columns: minmax(0, 1fr); gap: 16px; } .buy > .pic { aspect-ratio: 2.2; padding: 8px; } .part, .need__head { padding-inline: 16px; } .part__in { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; } .part__in > .pic { width: 44px; height: 42px; } .verdict { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; } .verdict > :is(.say, #alone) { grid-column: 1 / -1; } .total { display: grid; gap: 0; font-size: var(--fs-13); line-height: var(--lh-13); max-width: 130px; } .wide { display: none; } html { scroll-padding-bottom: 170px; } .wrap { padding-bottom: 0; } }
+@media (max-width: 760px) { .part__pick .ui-choice { padding: 12px 0; } .part__pick { padding-top: 0; } .part { padding-bottom: 8px; } .buy { grid-template-columns: minmax(0, 1fr); gap: 16px; } .buy > .pic { aspect-ratio: 2.2; padding: 8px; } .part, .need__head { padding-inline: 16px; } .part__in { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; } .part__in > .pic { width: 44px; height: 42px; } .verdict { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; } .verdict > .is-done { display: none; } .verdict > .have { order: -1; } /* above the button, so a second tap does not land on Undo */ .verdict > :is(.say, .have, #alone) { grid-column: 1 / -1; } .total { display: grid; gap: 0; font-size: var(--fs-13); line-height: var(--lh-13); max-width: 130px; } .wide { display: none; } html { scroll-padding-bottom: 170px; } .wrap { padding-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding:
       <div class="need__head"><h2 id="need-h">You also need these to use it</h2><span class="ui-status" id="state"></span></div>
       <div id="parts"></div>
     </section>
-    <div class="verdict" data-ui-foot><p class="say" id="verdict"></p><p class="total"><span id="sum-words"></span><b class="ui-num" id="sum"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><button class="ui-btn ui-btn--lg" type="button" id="alone" hidden>Add the trimmer only, $189.00</button></div>
+    <div class="verdict" data-ui-foot><p class="say" id="verdict"></p><p class="total"><span id="sum-words"></span><b class="ui-num" id="sum"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><button class="ui-btn ui-btn--lg" type="button" id="alone" hidden>Add the trimmer only, $189.00</button><p class="have ui-small" id="have" hidden><span></span><button class="ui-link textbtn" type="button" id="undo">Undo</button><a class="ui-link textbtn" href="#basket">Go to basket</a></p></div>
   </form>
 </main>
 <script>
@@ -72,7 +73,7 @@ const pic = (id) => `<span class="pic">${ART[id]}</span>`;
 const start = ui.state, OUT = start === 'sold-out';
 const PACKS = [{ ah: '2.5', price: 79, min: 30 }, { ah: '4.0', price: 119, min: 50, out: OUT }, { ah: '6.0', price: 169, min: 80 }];
 const OWN = { '': '', yes: 'It fits. Yours has a green label and says 18 V.', old: 'It does not fit. Grey batteries, sold until 2019, have another shape.', brand: 'It does not fit. Only our own 18 V batteries do.' };
-const pick = { battery: '', charger: '', ah: OUT ? '2.5' : '4.0', own: '' }; let asked = false, added = false;
+const pick = { battery: '', charger: '', ah: OUT ? '2.5' : '4.0', own: '' }; let asked = false, basket = null, before = null, quiet = 0; /* basket: what this page has put in, with the answers it was made from */
 if (start === 'complete') { pick.battery = pick.charger = 'add'; }
 if (start === 'has-one') { pick.battery = pick.charger = 'have'; pick.own = 'yes'; }
 if (start === 'does-not-fit') { pick.battery = pick.charger = 'have'; pick.own = 'old'; }
@@ -93,28 +94,34 @@ $('#own').value = pick.own;
 const ok = { battery: () => pick.battery === 'add' || (pick.battery === 'have' && pick.own === 'yes'), charger: () => !!pick.charger };
 function sums() { const list = [189]; if (pick.battery === 'add') list.push(packs().price); if (pick.charger === 'add') list.push(45); const less = list.length === 3 ? 15 : 0; return { n: list.length, less, sum: list.reduce((a, b) => a + b) - less }; }
 function say(id, text) { const e = $(`#${id}-e`); e.hidden = !text; $('span', e).textContent = text || ''; const f = $(`#${id}`); if (text) f.setAttribute('aria-describedby', `${id}-e`); else f.removeAttribute('aria-describedby'); }
+const answers = () => JSON.stringify(pick);
 function draw() {
+  const done = !!basket && basket.from === answers();
   $('#battery-add').hidden = pick.battery !== 'add'; $('#battery-have').hidden = pick.battery !== 'have' || (known && pick.own === 'yes');
   $('#battery-price').textContent = `+${ui.money(packs().price)}`; $('#ah-note').textContent = `Runs about ${packs().min} minutes, enough for ${Math.round(packs().min * .8)} m of hedge.${OUT ? ' The 4.0 Ah is back on 14 January.' : ''}`;
   $('#own-note').innerHTML = pick.own ? `<span class="say say--${pick.own === 'yes' ? 'good' : 'warn'}">${ui.icon(pick.own === 'yes' ? 'check-circle' : 'alert', 'sm')}<span>${OWN[pick.own]}</span></span>` : '<span class="ui-muted">Look at the label on the battery.</span>';
-  const missing = ['battery', 'charger'].filter((k) => !ok[k]()), s = sums(), bad = pick.battery === 'have' && pick.own && pick.own !== 'yes';
+  const missing = ['battery', 'charger'].filter((k) => !ok[k]()), s = done ? basket : sums(), bad = pick.battery === 'have' && pick.own && pick.own !== 'yes';
   $('#state').className = `ui-status ${missing.length ? missing.length === 1 ? 'ui-status--part' : '' : 'ui-status--done ui-status--good'}`; $('#state').textContent = missing.length ? bad ? 'Does not fit' : `${missing.length} still to choose` : 'Nothing missing';
   const look = ok.battery() ? 'ready' : 'needs', hero = $('#hero'); if (hero.dataset.look !== look) { hero.dataset.look = look; hero.innerHTML = ART[look]; }
-  const v = $('#verdict'); v.className = `say ${missing.length ? bad || asked ? 'say--warn' : '' : 'say--good'}`;
+  const v = $('#verdict'); v.className = `say ${done ? 'is-done ' : ''}${missing.length ? bad || asked ? 'say--warn' : '' : 'say--good'}`;
   v.innerHTML = missing.length ? `${ui.icon(bad || asked ? 'alert' : 'info', 'sm')}<span>${bad ? 'Your battery does not fit, so the trimmer would not run.' : missing.length === 2 ? 'Without a battery and a charger it does not run.' : missing[0] === 'battery' ? 'Still open: the battery.' : 'Still open: the charger.'}</span>` : `${ui.icon('check-circle', 'sm')}<span>You have everything to start.</span>`;
   $('#sum-words').innerHTML = `${s.n === 1 ? 'Trimmer only' : `${s.n} items`}${s.less ? `, $${s.less} less<span class="wide"> as a set</span>` : ''}`; $('#sum').textContent = ui.money(s.sum);
   say('battery', asked && !ok.battery() ? pick.battery === 'have' ? pick.own ? 'Add a battery that fits' : 'Say which battery you have' : 'Add a battery, or say that you have one' : ''); say('charger', asked && !ok.charger() ? 'Add a charger, or say that you have one' : '');
-  $('#alone').hidden = !(asked && missing.length) || added;
-  const b = $('#add'); b.classList.toggle('ui-btn--done', !!added); b.setAttribute('aria-disabled', !!added); if (added) b.innerHTML = `${ui.icon('check')}${added} added to basket`; else b.textContent = s.n === 1 ? missing.length ? 'Add to basket' : 'Add the trimmer to basket' : `Add ${s.n} items to basket`;
+  $('#alone').hidden = !(asked && missing.length) || basket?.n === 1;
+  $('#have').hidden = !basket; if (basket) $('#have > span').textContent = `${basket.n === 1 ? 'Trimmer' : `${basket.n} items`} in your basket${done ? '' : `, ${ui.money(basket.sum)}`}`;
+  const b = $('#add'); b.classList.toggle('ui-btn--done', done); b.setAttribute('aria-disabled', done); if (done) b.innerHTML = `${ui.icon('check')}${basket.n === 1 ? 'Trimmer' : `${basket.n} items`} added to basket`; else if (basket) b.textContent = s.n === 1 ? 'Change to the trimmer only' : `Change basket to ${s.n} items`; else b.textContent = s.n === 1 ? missing.length ? 'Add to basket' : 'Add the trimmer to basket' : `Add ${s.n} items to basket`;
 }
-const put = (words, sum) => { added = words; draw(); ui.toast(`${words} added, ${ui.money(sum)}`, { action: 'Undo', onAction() { added = false; draw(); $('#add').focus(); } }); };
-$('#form').addEventListener('change', (e) => { added = false; const t = e.target; if (t.id === 'ah') pick.ah = t.value; else if (t.id === 'own') pick.own = t.value; else pick[t.name] = t.value; draw(); ui.say(`${$('#verdict').textContent} ${$('#sum').textContent}`); });
+/* One press puts everything in. A later change replaces it, so nothing is bought twice. */
+const put = (s, from = answers()) => { const words = s.n === 1 ? 'Trimmer' : `${s.n} items`, was = basket; before = was; quiet = Date.now() + 400; basket = { ...s, from }; draw(); $('#undo').hidden = false; ui.say(was ? `Basket changed: ${words}, ${ui.money(s.sum)}` : `${words} added to basket, ${ui.money(s.sum)}`); };
+$('#form').addEventListener('change', (e) => { const t = e.target; if (t.id === 'ah') pick.ah = t.value; else if (t.id === 'own') pick.own = t.value; else pick[t.name] = t.value; draw(); ui.say(`${$('#verdict').textContent} ${$('#sum').textContent}`); });
 $('#form').addEventListener('submit', (e) => {
-  e.preventDefault(); if (added) return; const open = ['battery', 'charger'].filter((k) => !ok[k]());
+  e.preventDefault(); if ((basket && basket.from === answers()) || Date.now() < quiet) return; const open = ['battery', 'charger'].filter((k) => !ok[k]());
   if (open.length) { asked = true; draw(); const f = $(`#${open[0]}`); (open[0] === 'battery' && pick.battery === 'have' ? $('#own') : $('input:checked, input', f)).focus(); f.scrollIntoView({ block: 'nearest' }); return; }
-  const s = sums(); put(s.n === 1 ? 'Trimmer' : `${s.n} items`, s.sum);
+  put(sums());
 });
-$('#alone').onclick = () => put('Trimmer', 189);
+$('#alone').onclick = () => { put({ n: 1, less: 0, sum: 189 }, sums().n === 1 ? answers() : ''); $('#add').focus(); };
+$('#undo').onclick = () => { if (Date.now() < quiet) return; basket = before; before = null; quiet = Date.now() + 400; draw(); $('#add').focus(); ui.say(basket ? 'The basket is as it was before' : 'Taken out of the basket again'); };
+$('.have a').onclick = (e) => { e.preventDefault(); ui.toast('Opens the basket'); };
 draw();
 </script>
 </body>

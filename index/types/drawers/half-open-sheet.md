@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Maps, plans and photos on a phone, with a list or details that belong to them
-- Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top
+- Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top. Take map-search-pages/map-with-bottom-sheet when you need the whole map search with filters; this one when you only need the sheet
 - Gains: Map and list at once on a phone; People choose how much they see, with one thumb; The first line is always there, even at the lowest stop; Tap a pin or a row, both open the same details
 - Costs: Dragging the sheet and scrolling the list are the same finger movement: hard to build well; Three heights need three good layouts; Not obvious without the buttons that do the same; Little room for forms; No way straight from one stop to the next: back to the list first, unless the pin is in view
 - Seen in: Google Maps (details over a map you can still move), Apple Podcasts (small player that opens fully), Base UI (snap points)
@@ -95,6 +95,7 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 - [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
 - [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+- [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 
 ## Tested by agents, not by people
 

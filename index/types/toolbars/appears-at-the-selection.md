@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Reading and writing pages where formatting, links and comments come now and then.
-- Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then.
+- Avoid when: People format all the time, or the tools can do things without a selection. Show a fixed row then. Take text-editors/selection-toolbar when you need the whole writing page; this one when you only add the small bar to a page that people read, mark or comment on.
 - Gains: The page is clean until it is needed; The tools are where the eyes and the pointer already are; No row to make room for
 - Costs: Nobody sees the tools before selecting something; Covers the line above; Needs a second way for keyboard and touch, and for undo, print and all that needs no selection
 - Seen in: Notion, Tiptap, as the bubble menu

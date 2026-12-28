@@ -36,12 +36,12 @@
   {
    "if": "The product cannot be used without another part",
    "use": "required-accessory-check",
-   "because": "It asks before the order, and people who own the part do not buy a second one."
+   "because": "It was the only one that told an owner of a battery that it fits, and sold just the charger."
   },
   {
    "if": "The same three things are nearly always bought together",
    "use": "frequently-bought-together",
-   "because": "One total and one press replace three product pages."
+   "because": "In our test the whole set took two presses, with the total known before."
   },
   {
    "if": "The extras are cheap and easily forgotten",
@@ -123,6 +123,8 @@
   "No reason on the card. \"10 cm shorter\" is worth more than a third picture.",
   "Names cut off with dots, or prices left out, so every card has to be opened.",
   "Guessing a size to save a press. The wrong gloves come back.",
+  "A green \"In your basket\" that cannot be pressed, with Undo only in a note that goes away. Leave a Remove where the button was.",
+  "Answers that can be changed after adding, with a button that then adds everything a second time.",
   "Offering what is already in the basket, or was bought last week.",
   "Adding an extra that moves the checkout button under the finger.",
   "Made-up urgency: timers, \"3 people are looking\", a set price that is always on.",
@@ -250,7 +252,7 @@
    "usefulness": 62,
    "idea": "A row of product cards under the page, with a heading that says why they are there.",
    "bestFor": "Every shop with more than about 30 products: people who are not sure yet, and small extras to add on the way.",
-   "avoidWhen": "The person must have something to use the product, or needs figures to choose. A row is easy to scroll past.",
+   "avoidWhen": "The person must have something to use the product, or needs figures to choose. A row is easy to scroll past and asks nothing.",
    "tradeoffs": {
     "gains": [
      "Works for any product, and can fill itself",
@@ -278,8 +280,8 @@
     "flow": [
      "Reading down the page, the person meets the row after the details",
      "A press anywhere on a similar card opens that product. There is no add button, because the choice is not made yet",
-     "A press on \"Add to basket\" adds one. The button turns into \"In your basket\" in its place, and a note offers Undo",
-     "\"Choose size\" opens a small box at the button with the sizes. Pressing a size adds it and closes the box",
+     "A press on \"Add to basket\" adds one. \"Added\" with a tick and \"Remove\" take the place of the button for as long as it is in the basket, and a note offers Undo for a few seconds",
+     "\"Choose size\" opens a small box at the button with the sizes. Pressing a size adds it, closes the box, and the card then says \"Size M\"",
      "An arrow moves by as many cards as are visible"
     ],
     "behaviour": [
@@ -290,13 +292,14 @@
      "Show 4 to 12 cards. Fewer than 2 good ones: leave the whole row out, heading included",
      "No sliding by itself. The order stays while the page is open",
      "Arrows appear only when there is more than fits. At an end the arrow stays, switched off",
-     "Load the rows after the product. If they fail, leave them out without a message: nobody came for them"
+     "Load the rows after the product. If they fail, leave them out without a message: nobody came for them",
+     "For 0.4 seconds after a press the card takes no other press, so a double-click does not add and remove"
     ],
     "states": [
      "Default: 8 similar products, 6 that go with it",
      "Few: 2 and 3 cards, at the left at their normal size, without arrows or count",
      "Loading: heading and grey cards of the final height, so nothing jumps",
-     "Added: the button reads \"In your basket\" and takes no second press",
+     "Added: \"Added\" and \"Remove\" in the place of the button",
      "None or failed: the section is not there"
     ],
     "keyboard": [
@@ -308,7 +311,7 @@
     "a11y": [
      "Each row is a section named by its heading, and the cards are a list",
      "The whole card is pressed through one link, the name, so a screen reader hears it once",
-     "Buttons name the product: \"Add Blade oil, 250 ml to basket\"",
+     "Buttons name the product: \"Add Blade oil, 250 ml to basket\", \"Remove Work gloves, size M from basket\". The focus moves from Add to Remove and back",
      "A card that gets the focus scrolls into view",
      "Rating is read as \"4.5 out of 5, from 204\""
     ],
@@ -406,17 +409,17 @@
      "\"Tick all 4\" ticks the whole set, and becomes \"Untick the extras\"",
      "Choosing a size also ticks that product",
      "\"Add 3 items to basket\" adds them together. The button turns green with \"3 items added\", and Undo and \"Go to basket\" stand below it",
-     "Undo takes out all of them and brings the ticks back"
+     "Undo takes out all of them and brings the ticks back. \"Remove\" under a product takes out only that one, for as long as it is in the basket"
     ],
     "behaviour": [
      "Extras are never ticked beforehand. In the UK and the EU nobody has to pay for an extra that was ticked for them",
      "At most 4 products with this one. Best match first; the order does not change",
      "Several versions: a size field on the card. Nothing is guessed. Pressing the button without a size marks the field and puts the focus there; nothing is added until it is solved",
      "Sold out: the card stays with the date it returns, has no box, and does not count in the total of all",
-     "Already in the basket: marked, cannot be ticked again, and not counted",
+     "Already in the basket: marked, with \"Remove\" beside the mark, cannot be ticked again, and not counted. Its size is plain text and no longer a field",
      "This product can be unticked too, for people who own it already",
      "If you give a discount for the set, it is a line of its own, \"Set price, $15.00 less\", and says which ticks it needs. The figures show the price after it",
-     "After adding, nothing moves: the button stays where it was, so a second press does nothing",
+     "After adding, the button stays under the finger, so a second press does nothing. Ticking one more changes the words to \"1 more ticked\"",
      "Everything is added in one request: all or nothing. If one just sold out, say which one and add nothing"
     ],
     "states": [
@@ -424,8 +427,8 @@
      "All ticked: total of all, \"Untick the extras\"",
      "Size missing: red field with \"Choose a size, or untick the gloves\"",
      "Sold out: one card without a box, \"The 3 in stock together\"",
-     "Already in basket: this product is marked, button switched off with \"Tick at least one item.\"",
-     "Added: green button, marks on the cards, Undo and Go to basket"
+     "Already in basket: this product is marked, \"0 more ticked\", button switched off, \"1 item in your basket\" with \"Go to basket\"",
+     "Added: green button, a mark and \"Remove\" on each card, Undo and Go to basket"
     ],
     "keyboard": [
      "Tab: box, name, next card, then \"Tick all\", then the button",
@@ -502,7 +505,7 @@
    "usefulness": 52,
    "idea": "Up to three small extras under a line in the basket, each added with one press.",
    "bestFor": "Cheap things that are easily forgotten: oil, gloves, cables, gift wrap, batteries. No more than about a tenth of the main price.",
-   "avoidWhen": "The extra is costly, needs reading, or is an alternative to what is in the basket. That sends people back to choosing.",
+   "avoidWhen": "The extra is costly or an alternative to what is in the basket, or the product does not work without it: this group says nothing about a missing part.",
    "tradeoffs": {
     "gains": [
      "Seen by everybody who is about to buy",
@@ -528,7 +531,7 @@
     ],
     "flow": [
      "The person checks the basket and sees what goes with the trimmer",
-     "\"Add\" puts one in. The row stays where it is, says \"In your basket\" with a tick, the price turns bold and the button becomes \"Remove\"",
+     "\"Add\" puts one in. The row stays where it is, says \"In your basket, size M\" with a tick, the size field goes, the price turns bold and the button becomes \"Remove\"",
      "Items and total in the summary follow at once",
      "\"Hide\" folds the group into one line with \"Show\"",
      "Checkout works the same with or without extras"
@@ -561,7 +564,7 @@
     "a11y": [
      "The group is a section named by its heading, the extras are a list",
      "Buttons name the product: \"Add Blade oil, 250 ml\"",
-     "After a press: \"Blade oil added. Total 359 dollars 50\" is read out once",
+     "After a press: \"Work gloves, size M, added. Total 365 dollars 50\" is read out once. The same when a line of the basket is removed or comes back",
      "The added state is told by words and a tick, not by colour alone"
     ],
     "copy": [
@@ -659,22 +662,22 @@
     ],
     "flow": [
      "The person reads the first rows: price, then what each is good for",
-     "The switch hides rows with the same value in all columns",
+     "The switch hides rows with the same value in all visible columns, and the line under the heading says how many",
      "Pressing a name opens that product. There the same table has it in the first column, and this one moves beside it",
-     "\"Add to basket\" on any column adds it from here, with Undo"
+     "\"Add to basket\" on any column adds it from here. \"Added\" and \"Remove\" then stand in the place of the button"
     ],
     "behaviour": [
      "The shop picks the others: one cheaper, one better, one of another kind. Never only dearer ones",
      "4 products at most, this one included. More belongs on a comparison page",
      "Differences are told in words without good or bad colours: lighter is not better for everybody",
-     "A missing fact reads \"Not stated by the maker\". Never a dash, and never a row left out because the seller looks bad in it",
+     "A missing fact reads \"Not stated by the maker\". Never a dash, and never a row left out because the seller looks bad in it. What costs extra is said too: \"18 V battery, sold separately\"",
      "No difference is shown when it is zero or when one value is missing",
      "Sold out: the column stays, and the button gives the day it returns",
      "The switch keeps its position from product to product during the visit"
     ],
     "states": [
      "Default: 4 products, 11 facts",
-     "Only differences: 8 facts",
+     "Only differences: 8 facts, and 7 on a phone when the two shown share the battery. \"3 facts that are the same are hidden.\"",
      "Sold out: one button reads \"Back 14 January\"",
      "Other product: opened from the table, now in the first column",
      "Fewer than two good matches: the table is left out"
@@ -684,7 +687,7 @@
      "Space on the switch: hides and shows rows",
      "Enter on a name: opens that product"
     ],
-    "phone": "This product stays at the left and one other stands beside it. Buttons above the table, \"45 cm, 65 cm, Corded\", change the other one. The name of the fact stands above the two values.",
+    "phone": "This product stays at the left and one other stands beside it. Buttons above the table, \"45 cm, 65 cm, Corded\", change the other one and stay at the top while scrolling. \"The same\" is judged on the two products in view. The name of the fact stands above the two values.",
     "a11y": [
      "A real table with row and column headings, also when it is laid out as pairs on a phone",
      "The switch says how many facts it hid",
@@ -757,12 +760,12 @@
     "gains": [
      "No box at home that cannot be used, and fewer returns",
      "People who own the part are not sold a second one",
-     "The true price is known before the basket"
+     "The true price is known before the basket, and one part can be swapped later"
     ],
     "costs": [
-     "Two more questions before buying",
+     "Two more questions before buying, five presses for somebody who owns the battery",
      "Needs exact data on what fits what, also for old models",
-     "Raises the price people see"
+     "Shows the higher, true price before the basket"
     ]
    },
    "seenIn": [
@@ -777,15 +780,16 @@
      "One part per need: picture, name, what fits, and two choices: \"Add a battery +$119.00\" and \"I have one\"",
      "Under \"Add\": the fitting versions in a list, with what each one means in use",
      "Under \"I have one\": \"Which one do you have?\", then whether it fits",
-     "One line with the result, the total, and the button",
+     "One line with the result, the total, and the button. After adding, a line with \"3 items in your basket\", Undo and \"Go to basket\"",
      "The product picture shows an empty outline where the battery goes. It fills in once that is settled"
     ],
     "flow": [
      "The person sees at once that something is missing",
      "They choose for each need: add, or have. Nothing is chosen for them",
      "\"I have one\" asks which, and answers at once: it fits, or it does not and why",
-     "The total and the button follow: \"Add 3 items to basket\"",
-     "Pressing the button with something open marks what is open, moves the focus there, and offers \"Add the trimmer only, $189.00\""
+     "The total and the button follow: \"Add 3 items to basket\". Once added, the button turns green",
+     "Pressing the button with something open marks what is open, moves the focus there, and offers \"Add the trimmer only, $189.00\"",
+     "Changing an answer after that turns the button into \"Change basket to 2 items\". It replaces what was added, so nothing is bought twice. Undo goes back one step"
     ],
     "behaviour": [
      "Never blocks: buying the product alone is always possible, once the person has seen what is missing",
@@ -812,7 +816,7 @@
      "Enter in the form: the same as the button",
      "After an early press the focus is on the first open need"
     ],
-    "phone": "Low picture on top, then the needs one below the other. Result, total and button stay at the bottom of the screen.",
+    "phone": "Low picture on top, then the needs one below the other. Result, total and button stay at the bottom of the screen. After adding, Undo and \"Go to basket\" stand above the button, so a second tap cannot hit them.",
     "a11y": [
      "Each need is a group of radio buttons named by its heading",
      "The result \"It fits\" comes with an icon and words, never colour alone",
@@ -883,5 +887,337 @@
  "path": "web/storefront/related-products",
  "doc": "index/types/related-products.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "independent test agent (not the builder)",
+  "goals": [
+   "Buy this tool with everything it takes to run it, in one go.",
+   "This one is too tiring to hold. Pick one that is easier on the arms and take that instead.",
+   "Protect my hands while I work, medium.",
+   "I took one thing too many. A minute later, take just that one out again.",
+   "Hard: I already own a power pack from the same maker's drill. Find out if it works here, and pay only for what I lack."
+  ],
+  "options": {
+   "recommendation-row": {
+    "feel": "Calm and familiar. Every card says why it is there, and nothing asks for an answer.",
+    "easy": [
+     "The lighter tool was the first card, with \"0.7 kg lighter\" under its name",
+     "Medium gloves took two presses, without leaving the page",
+     "Remove stands where Add was"
+    ],
+    "hard": [
+     "Nothing says the tool will not run without the battery, apart from one small line on a card",
+     "The charger is sold only together with a battery here, so an owner cannot buy just what is missing",
+     "The tool itself has to be added elsewhere, higher on the page"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Taking the lighter one ends on its own page; the last press there was not part of the demo"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5
+      }
+     }
+    }
+   },
+   "frequently-bought-together": {
+    "feel": "Quick and clear: tick, watch the total, add. The number on the button removes doubt.",
+    "easy": [
+     "Tool and battery with charger in two presses, total known before",
+     "A press on the picture ticks it",
+     "Remove under each product takes out one and leaves the rest"
+    ],
+    "hard": [
+     "Ticking the gloves does not ask for the size; the first press on Add was answered with an error",
+     "No way to say that you own the battery already",
+     "Offers nothing to replace the product"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "On a phone the total and button start near the bottom of the screen, below four rows"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1.6,
+     "wrongTurns": 2,
+     "firstPressRight": 6,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.6,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.6,
+       "wrongTurns": 1,
+       "firstPressRight": 3,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "basket-add-ons": {
+    "feel": "Light: three small rows, one press each, and the total follows at once.",
+    "easy": [
+     "Add and Remove are the same place on the same row",
+     "The new total is in view at both widths, on a phone in the bar beside Checkout",
+     "Hide folds the offers away and keeps what was added"
+    ],
+    "hard": [
+     "The battery was in the basket from the start. After removing it, only oil, gloves and a cover were offered, with no word that the tool will not run",
+     "Add without a size gives an error first"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Needs the required accessory check, or a line of the shop's own, for parts the product cannot do without"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 1,
+     "wrongTurns": 2,
+     "firstPressRight": 4,
+     "ease": 3.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.4
+      }
+     }
+    }
+   },
+   "compare-with-similar-products": {
+    "feel": "Settles which one to buy. It reads like a good answer from shop staff.",
+    "easy": [
+     "The weight row says \"0.7 kg lighter\", and that one can be added from the table",
+     "Says \"sold separately\" for the battery, so the cheap prices are not a trap",
+     "On a phone two columns with a switch at the top read well"
+    ],
+    "hard": [
+     "Only for replacing the product: no gloves, no battery to buy",
+     "Eleven rows are longer than the screen at both widths"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "On a wide screen the names scroll away before the last rows"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 3.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.8
+      }
+     }
+    }
+   },
+   "required-accessory-check": {
+    "feel": "Two honest questions and then a clear \"You have everything to start.\"",
+    "easy": [
+     "The only option that said an owned battery fits, and then sold just the charger",
+     "The outline in the picture shows what is missing before reading a word",
+     "Pressing the button too early explains what is open and still lets you buy the tool alone"
+    ],
+    "hard": [
+     "Taking the charger out later means pressing \"I have one\", then \"Change basket to 2 items\". Neither says remove",
+     "Five presses for an owner: have one, open the list, the label, the charger, the button"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "\"I have one\" for the charger is believed without asking which"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 2,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "Buying a product that does not run by itself",
+    "option": "required-accessory-check",
+    "why": "The only one that reached the hard goal: it said the owned battery fits and sold only the charger, $234 instead of $338. Buying everything took 3 presses."
+   },
+   {
+    "for": "The fastest way to a complete set",
+    "option": "frequently-bought-together",
+    "why": "Tool, battery and charger in 2 presses at both widths, with the total shown before. Required accessory check needed 3."
+   },
+   {
+    "for": "Deciding whether another version suits better",
+    "option": "compare-with-similar-products",
+    "why": "The lighter one was found and added in 1 press, with weight, price and use side by side. In the row it was also 1 press, but that opens its page."
+   },
+   {
+    "for": "One thing that suits every product page",
+    "option": "recommendation-row",
+    "why": "Reached 4 of 5 goals, more than any other option, because it holds replacements and extras. It never asks or warns."
+   },
+   {
+    "for": "Small forgotten extras just before paying",
+    "option": "basket-add-ons",
+    "why": "Adding or removing takes 1 press, 4 for gloves with a missed size, and the total stays in view. Not for required parts: it did not warn when the battery was removed."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "required-accessory-check",
+    "severity": "major",
+    "what": "After adding 3 items, changing an answer turned the button into \"Add 2 items to basket\", which would have put the tool in twice.",
+    "fix": "The button now reads \"Change basket to 2 items\" and replaces what was added. The basket line, Undo and Go to basket stay in view."
+   },
+   {
+    "option": "required-accessory-check",
+    "severity": "minor",
+    "what": "\"Add the trimmer only\" showed everything as added while a battery was still chosen.",
+    "fix": "The line says that only the trimmer is in the basket, and the button offers to change it."
+   },
+   {
+    "option": "frequently-bought-together",
+    "severity": "major",
+    "what": "The glove size could still be changed after adding. It changed the label of the item in the basket, wiped Undo and showed \"0 items ticked, $0.00\".",
+    "fix": "The size becomes text once it is in the basket. Each product there has its own Remove, and the count reads \"1 more ticked\"."
+   },
+   {
+    "option": "recommendation-row",
+    "severity": "major",
+    "what": "Once the Undo note had gone, the green \"In your basket\" did nothing when pressed, so an extra could not be taken out.",
+    "fix": "\"Added\" and \"Remove\" take the place of the button, and the card says which size was added."
+   },
+   {
+    "option": "compare-with-similar-products",
+    "severity": "major",
+    "what": "Same dead green button after the note had gone.",
+    "fix": "\"Added\" and \"Remove\" in its place."
+   },
+   {
+    "option": "compare-with-similar-products",
+    "severity": "major",
+    "what": "On a phone \"Show only what differs\" left the Power row with \"18 V battery\" twice, because it also counted the two hidden products.",
+    "fix": "Judged on the two products in view. The line under the heading says how many facts are hidden."
+   },
+   {
+    "option": "compare-with-similar-products",
+    "severity": "minor",
+    "what": "The prices looked comparable, but the battery for the cordless ones costs extra and nothing said so.",
+    "fix": "The Power row says \"18 V battery, sold separately\"."
+   },
+   {
+    "option": "compare-with-similar-products",
+    "severity": "minor",
+    "what": "On a phone the buttons that change the second product scrolled away.",
+    "fix": "They stay at the top."
+   },
+   {
+    "option": "basket-add-ons",
+    "severity": "minor",
+    "what": "After adding gloves the size stayed as a grey field with arrows that could not be opened.",
+    "fix": "The row says \"In your basket, size M\" instead."
+   },
+   {
+    "option": "basket-add-ons",
+    "severity": "minor",
+    "what": "A quantity of 99 stayed in the field while 9 were charged, and removing a line was not read out.",
+    "fix": "The field shows what is counted, and the change with the new total is read out."
+   },
+   {
+    "option": "recommendation-row",
+    "severity": "minor",
+    "what": "The grey loading cards were up to 27 px shorter than the real ones, so the second row jumped.",
+    "fix": "Same heights, within 1 px at 1280 and 390."
+   },
+   {
+    "option": "required-accessory-check",
+    "severity": "minor",
+    "what": "On a phone the choices were 32 px high.",
+    "fix": "44 px high."
+   },
+   {
+    "option": "compare-with-similar-products",
+    "severity": "minor",
+    "what": "On a phone the switch was 24 px high.",
+    "fix": "Its row is 44 px or more."
+   }
+  ]
+ }
 }

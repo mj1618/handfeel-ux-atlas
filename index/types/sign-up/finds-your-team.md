@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Page 1: email, a hint to use the work email, "Send me a code", and a line that the same code signs you in if you have an account
-2. Page 2: six digits in one field, where the code went, Continue, Send a new code, Use another address
+2. Page 2: six digits in one field, where the code went, "Nothing there? Look in junk first.", Continue, Send a new code, Use another address
 3. Page 3: title "Your team is here already" and a line that says how many use this address
 4. Who you will be there: name and address, Change name, Other address
 5. One list of teams. Each: mark, name, size, how you get in, and one button
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Match on the exact domain. Never on the big free mail services
 - Order: invitations, open, on request, and inside each by size. At most 5, then "Show 12 more" and a search
 - Show the size and the one person who decides. Not the list of members
-- The code: 6 digits, 10 minutes, 5 tries. Spaces are ignored, pasting works, a new code replaces the old one
+- The code: 6 digits, 10 minutes, 5 tries. Spaces are ignored, pasting works, a new code replaces the old one. After Send a new code the line under the title says so: "We sent a new one to ... Only the newest code works."
 - The name is guessed from the address (emma.walsh becomes Emma Walsh). No good guess: ask before joining
 - You can be in more than one, so a request does not close the other rows
 - A new name that shares two words with a team that is here shows that team while typing. It warns, it does not stop
@@ -98,7 +98,7 @@ One column. The button for a new workspace goes under its text too. Buttons go u
 ## Tested by agents, not by people
 
 - Feel: The code slows you down for a moment. Then the list answers what other sign-ups never ask: is my team here?
-- Reached 14 of 14 goals, 3.3 presses on average, ease 6.6 of 7
-- Easy: Accept, Join and Ask to join say how you get in; New and returning people do the same thing; A new name that resembles an existing team is pointed out
+- Reached 12 of 12 goals, 2.2 presses on average, ease 6.8 of 7
+- Easy: Accept, Join and Ask to join say how you get in; New and returning people do the same thing; A reload keeps the code page, so the code can still be typed
 - Hard: Nothing to see until the code has arrived; On a phone the button for a new workspace is below three teams
 - Verdict: ship
