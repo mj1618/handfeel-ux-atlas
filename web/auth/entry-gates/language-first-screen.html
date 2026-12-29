@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language choice as the first screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+.card { max-width: 480px; } .hello { min-height: 32px; } .langs { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lang { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); cursor: pointer; } .lang:hover { background: var(--wash-1); } .lang input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } .lang:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-medium); } .lang:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .lang .ui-icon { color: var(--accent); visibility: hidden; flex: none; } .lang:has(:checked) .ui-icon { visibility: visible; }
+  .card .ui-btn { justify-content: center; } .card .more { justify-self: center; } .globe { width: 32px; height: 32px; color: var(--accent); } .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .kiosk { min-height: 100dvh; padding: 40px 40px 32px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 28px; background: var(--surface); } .kiosk h1 { font-size: 44px; line-height: 54px; min-height: 54px; } .kiosk .langs { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; align-content: start; } .big { min-height: 96px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; font-size: 28px; line-height: 36px; cursor: pointer; } .big:hover { background: var(--wash-1); } .big:active { background: var(--wash-3); }
+  .kiosk footer { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: var(--fs-16); color: var(--text-muted); } .kiosk .tasks { display: grid; gap: 16px; align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); } .kiosk .ui-btn { min-height: 56px; font-size: 18px; padding: 0 22px; }
+  @media (max-width: 640px) { .kiosk { padding: 24px 16px; gap: 20px; } .kiosk h1 { font-size: 30px; line-height: 38px; min-height: 76px; } .kiosk .langs { grid-template-columns: 1fr 1fr; gap: 10px; } .big { min-height: 72px; font-size: 20px; line-height: 26px; } .kiosk footer { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+/* name, Choose your language, Continue, Welcome, what you can change later, change, [bill, repair, new plan] */
+const L = {
+  en: ['English', 'Choose your language', 'Continue', 'Welcome', 'You can change this later in Settings.', 'Change language', ['Pay a bill', 'Repair a phone', 'New plan']],
+  es: ['Español', 'Elige tu idioma', 'Continuar', 'Te damos la bienvenida', 'Puedes cambiarlo después en Ajustes.', 'Cambiar idioma', ['Pagar una factura', 'Reparar un teléfono', 'Nuevo plan']],
+  fr: ['Français', 'Choisissez votre langue', 'Continuer', 'Bienvenue', 'Vous pourrez la changer dans les réglages.', 'Changer de langue', ['Payer une facture', 'Réparer un téléphone', 'Nouveau forfait']],
+  de: ['Deutsch', 'Wähle deine Sprache', 'Weiter', 'Willkommen', 'Du kannst sie später in den Einstellungen ändern.', 'Sprache ändern', ['Rechnung bezahlen', 'Telefon reparieren', 'Neuer Tarif']],
+  pt: ['Português', 'Escolha o seu idioma', 'Continuar', 'Boas-vindas', 'Pode mudar mais tarde nas Definições.', 'Mudar idioma', ['Pagar uma conta', 'Reparar um telefone', 'Novo plano']],
+  vi: ['Tiếng Việt', 'Chọn ngôn ngữ của bạn', 'Tiếp tục', 'Chào mừng', 'Bạn có thể đổi lại trong phần Cài đặt.', 'Đổi ngôn ngữ', ['Thanh toán hóa đơn', 'Sửa điện thoại', 'Gói cước mới']],
+  zh: ['中文', '选择语言', '继续', '欢迎', '以后可以在“设置”中更改。', '更改语言', ['支付账单', '维修手机', '新套餐']],
+  ar: ['العربية', 'اختر لغتك', 'متابعة', 'مرحبًا', 'يمكنك تغييرها لاحقًا من الإعدادات.', 'تغيير اللغة', ['دفع فاتورة', 'إصلاح هاتف', 'باقة جديدة']],
+  hi: ['हिन्दी', 'अपनी भाषा चुनें', 'आगे बढ़ें', 'स्वागत है', 'आप इसे बाद में सेटिंग्स में बदल सकते हैं।', 'भाषा बदलें', ['बिल चुकाएँ', 'फ़ोन ठीक कराएँ', 'नया प्लान']],
+  ja: ['日本語', '言語を選択', '続ける', 'ようこそ', '後から「設定」で変更できます。', '言語を変更', ['料金を支払う', '電話の修理', '新しいプラン']],
+  it: ['Italiano', 'Scegli la lingua', 'Continua', 'Benvenuto', 'Puoi cambiarla più tardi nelle Impostazioni.', 'Cambia lingua', ['Paga una bolletta', 'Ripara un telefono', 'Nuovo piano']],
+  pl: ['Polski', 'Wybierz język', 'Dalej', 'Witamy', 'Możesz to później zmienić w Ustawieniach.', 'Zmień język', ['Zapłać rachunek', 'Napraw telefon', 'Nowa taryfa']] };
+const dir = (k) => (k === 'ar' ? 'rtl' : 'ltr'), at = (k) => ' lang="' + k + '" dir="' + dir(k) + '"', speak = (k) => { document.documentElement.lang = k === 'en' ? 'en-AU' : k; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* The title says it in one language after another, until somebody chooses */
+let turn = 0; const cycle = (h, list, every) => { let i = 0; const next = () => { i = (i + 1) % list.length; h.textContent = L[list[i]][1]; h.lang = list[i]; h.dir = dir(list[i]); later(next, every); }; if (!calm) later(next, every); };
+const FIRST = 8; let device = 'en', chosen = '', more = false;
+const order = () => [device, ...Object.keys(L).filter((k) => k !== device)];
+const ask = (focus) => { const all = order(), shown = more ? all : all.slice(0, FIRST); go('<div class="gate">' + BRAND + '<main class="card">' + ui.icon('globe').replace('ui-icon', 'ui-icon globe') + '<h1 class="hello" tabindex="-1"' + at(chosen) + '>' + L[chosen][1] + '</h1><fieldset class="langs"><legend class="ui-sr">Language</legend>' + shown.map((k) => '<label class="lang"' + at(k) + '><input type="radio" name="l" value="' + k + '"' + (k === chosen ? ' checked' : '') + '><span>' + L[k][0] + '</span>' + ui.icon('check', 'sm') + '</label>').join('') + '</fieldset>' + (more ? '' : '<button type="button" class="ui-btn ui-btn--ghost more" data-more>+ ' + (all.length - FIRST) + '<span class="ui-sr"> more languages</span>' + ui.icon('chevron-down', 'sm') + '</button>') + '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-ok' + at(chosen) + '>' + L[chosen][2] + '</button></main></div>', focus);
+  const say = () => { const h = $('h1', app), b = $('[data-ok]', app); for (const [e, i] of [[h, 1], [b, 2]]) { e.textContent = L[chosen][i]; e.lang = chosen; e.dir = dir(chosen); } speak(chosen); };
+  $('.langs', app).addEventListener('change', (e) => { chosen = e.target.value; say(); });
+  const m = $('[data-more]', app); if (m) m.onclick = () => { more = true; ask(false); $$('.lang input', app)[FIRST].focus(); }; $('[data-ok]', app).onclick = () => welcome(true); };
+const welcome = (focus) => { speak(chosen); go('<div class="gate"' + at(chosen) + '>' + BRAND + '<main class="card"><div><h1 tabindex="-1">' + L[chosen][3] + '</h1><p>' + L[chosen][4] + '</p></div><div class="stack">' + L[chosen][6].map((t) => '<button type="button" class="ui-btn ui-btn--lg">' + t + '</button>').join('') + '</div><button type="button" class="ui-btn ui-btn--link" data-back>' + ui.icon('globe', 'sm') + L[chosen][5] + '</button></main></div>', focus); $('[data-back]', app).onclick = () => { more = more || order().indexOf(chosen) >= FIRST; ask(true); }; };
+/* A kiosk asks every visitor, chooses with one touch, and starts again when nobody is there */
+const IDLE = 20, WARN = 10; let left = 0;
+const kiosk = (focus) => { speak('en'); go('<main class="kiosk">' + BRAND + '<h1 tabindex="-1">' + L.en[1] + '</h1><div class="langs" role="group" aria-label="Languages">' + Object.keys(L).map((k) => '<button type="button" class="big" data-k="' + k + '"' + at(k) + '>' + L[k][0] + '</button>').join('') + '</div><footer><span></span></footer></main>', focus); cycle($('h1', app), Object.keys(L), 2200); $$('[data-k]', app).forEach((b) => { b.onclick = () => desk(b.dataset.k); }); };
+const desk = (k) => { speak(k); go('<main class="kiosk"' + at(k) + '>' + BRAND + '<h1 tabindex="-1">' + L[k][3] + '</h1><div class="tasks">' + L[k][6].map((t) => '<button type="button" class="big">' + t + '</button>').join('') + '</div><footer><button type="button" class="ui-btn" data-back>' + ui.icon('globe') + L[k][5] + '</button><span class="ui-num" data-left aria-hidden="true"></span></footer></main>'); $('[data-back]', app).onclick = () => kiosk(true); left = IDLE; const tick = () => { left--; const s = $('[data-left]', app); if (!s) return; if (left < 1) return kiosk(true); s.textContent = left <= WARN ? '0:' + String(left).padStart(2, '0') : ''; later(tick, 1000); }; later(tick, 1000); };
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { left = IDLE; }, true);
+document.addEventListener('ui:state', () => { const s = ui.state; device = s === 'device-in-spanish' ? 'es' : 'en'; chosen = s === 'chosen' ? 'ar' : device; more = s === 'all-languages'; speak(chosen); s === 'kiosk' ? kiosk(false) : s === 'chosen' ? welcome(false) : ask(false); });
+</script>
+</body>
+</html>

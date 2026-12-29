@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage by kind</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--sp-4); align-items: baseline; margin: 0 0 var(--sp-3); } .sum b { font-size: var(--fs-24); line-height: var(--lh-24); } .sum .is-low { color: var(--warn); font-weight: var(--fw-medium); }
+.bar { display: flex; gap: 2px; height: 28px; padding: 0; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .bar span { min-width: 3px; background: var(--s); transition: width var(--dur-2) var(--ease-out), opacity var(--dur-1); } .bar.has-on span:not(.is-on) { background: color-mix(in oklab, var(--s) 35%, var(--surface)); }
+.k1 { --s: var(--c1); } .k2 { --s: var(--c2); } .k3 { --s: var(--c3); } .k4 { --s: var(--c4); } .k5 { --s: var(--c5); } .k6 { --s: var(--text-muted); }
+.kind { border-bottom: 1px solid var(--line); } .kind > button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 72px 16px; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: var(--sp-2) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .kind > button:hover { background: var(--wash-1); }
+.sw { width: 12px; height: 12px; border-radius: 3px; background: var(--s); } .kind > button > .ui-icon { rotate: 0deg; } .kind [aria-expanded=true] > .ui-icon { rotate: 180deg; } .kind .gb { font-weight: var(--fw-strong); text-align: right; }
+.fl { padding: 0 0 var(--sp-4) 24px; } .f { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; } .f .ui-two small, .f .ui-two span { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .kind > button { grid-template-columns: 12px minmax(0, 1fr) auto 16px; } .kind .ct { display: none; } .fl { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Storage</li></ol></nav><div class="ui-pagehead__title"><h1>Storage</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-say="The plans open here">Get more space</button></div></header>
+  <div class="ui-alert ui-alert--bad" id="full" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Storage is full. New files are refused.</p><p>Orders and invoices still work. Free up some space, or get more.</p></div></div>
+  <section aria-label="Used space"><p class="sum"><span><b id="used"></b> <span class="ui-muted">of 100 GB used</span></span><span id="left" role="status"></span></p><div class="bar" id="bar" role="img"></div></section>
+  <section aria-labelledby="kt"><h2 class="h2" id="kt">What takes the space</h2><div class="rows" id="kinds"></div></section>
+  <div class="ui-savebar" id="sb" hidden><p id="sbt" role="status"></p><button class="ui-btn" id="none">Untick all</button><button class="ui-btn ui-btn--primary" id="del"></button></div>
+</main>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const K = [
+  { k: 'v', n: 'Videos', c: 212, f: [['Trade fair stand walk-through.mov', 'Marketing, Trade fair 2025. Not opened for 14 months', 6.8], ['Forklift safety training 2024.mp4', 'Team, Training. Opened yesterday by Hannah Park', 3.8], ['Shelving range, all angles, uncut.mov', 'Products, Product videos. Not opened for 2 years', 3.1], ['Warehouse tour, long version.mp4', 'Marketing, Trade fair 2025. Not opened for 13 months', 2.2], ['Pallet jack demo.mp4', 'Products, Product videos. Shown on 3 product pages', 1.4]], g: 34.2 },
+  { k: 'p', n: 'Photos', c: 18420, f: [['Catalogue 2019, print files.zip', 'Products, Photos 2019 to 2024. Not opened for 5 years', 4.6], ['Winter sale, all originals.zip', 'Marketing, Winter sale. Opened 12 December', 2.9], ['Delivery photos, October.zip', 'Orders, Delivery photos. Opened 2 November', 0.8]], g: 21.8 },
+  { k: 'd', n: 'Documents', c: 9310, f: [['Supplier contracts, scanned.pdf', 'Orders, Suppliers. Opened 4 December by Dana Whitlock', 1.2], ['Price list history.xlsx', 'Products. Opened this morning', 0.4], ['Tax records 2020.pdf', 'Orders, Invoices. Must be kept until June 2028', 0.4, 1]], g: 14.6 },
+  { k: 'm', n: 'Email attachments', c: 6204, f: [['Site plans, Tarn Timber.zip', 'From an email of 3 March 2025', 1.9], ['Photos of damaged goods.zip', 'From an email of 18 August', 0.7]], g: 11.3 },
+  { k: 'o', n: 'Older versions of files', c: 3377, f: [['31 older versions of Price list.xlsx', 'The newest 5 stay', 1.6], ['12 older versions of Catalogue 2026.pdf', 'The newest 5 stay', 1.1]], g: 6.1 },
+  { k: 'b', n: 'Bin', c: 148, f: [], g: 3.4 }];
+let open = null, on = new Set(), S;
+const gb = (n) => `${n.toFixed(1)} GB`, tot = () => S.reduce((s, k) => s + k.g, 0), find = (id) => { const [k, i] = id.split('-'); return S.find((x) => x.k === k).f[i]; };
+function draw() { const u = tot(), l = 100 - u; $('used').textContent = gb(u); $('left').textContent = l < 0.05 ? 'No space left' : `${gb(l)} left${l < 10 && l > 0 ? ', about 5 weeks at this pace' : ''}`; $('left').className = l < 10 ? 'is-low' : 'ui-muted'; $('full').hidden = l > 0.05;
+  $('bar').classList.toggle('has-on', !!open); $('bar').setAttribute('aria-label', S.map((k) => `${k.n} ${gb(k.g)}`).join(', ')); $('bar').innerHTML = S.map((k, i) => `<span class="k${i + 1}${open === k.k ? ' is-on' : ''}" style="width:${k.g}%"${k.g ? '' : ' hidden'}></span>`).join('');
+  $('kinds').innerHTML = S.map((k, i) => ({ ...k, i })).sort((a, b) => b.g - a.g).map((k) => `<div class="kind k${k.i + 1}"><button aria-expanded="${open === k.k}" aria-controls="l-${k.k}" data-o="${k.k}"><span class="sw"></span><span>${k.n}</span><span class="ui-muted ui-small ui-num ct">${k.c.toLocaleString('en-AU')} files</span><span class="gb ui-num">${gb(k.g)}</span><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="fl" id="l-${k.k}"${open === k.k ? '' : ' hidden'}>${k.k === 'b' ? (k.g ? `<div class="set" style="border:0;padding:var(--sp-2) 0"><p style="margin:0">Things in the bin still take space. Each goes by itself after 30 days.</p><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" data-ui-dialog="eb">Empty bin</button></div>` : '<p class="ui-small ui-muted" style="margin:0">The bin is empty.</p>') : `<p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Largest first</p>${k.f.map(([n, w, g, lock], j) => g ? `<label class="f"><input class="ui-check" type="checkbox" data-f="${k.k}-${j}"${on.has(`${k.k}-${j}`) ? ' checked' : ''}${lock ? ' disabled' : ''}><span class="ui-two"><span>${n}</span><small>${w}</small></span><span class="ui-num">${gb(g)}</span></label>` : '').join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-say="The full list opens here, largest first">Show all ${k.c.toLocaleString('en-AU')}</button>`}</div></div>`).join(''); foot(); }
+function foot() { const s = [...on].reduce((a, id) => a + find(id)[2], 0); $('sb').hidden = !on.size; $('sbt').textContent = `${gb(s)} ticked. ${gb(100 - tot() + s)} left once the bin is empty`; $('del').textContent = `Move ${on.size} to the bin`; }
+document.addEventListener('change', (e) => { const f = e.target.dataset.f; if (f) { e.target.checked ? on.add(f) : on.delete(f); foot(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) { open = open === b.dataset.o ? null : b.dataset.o; draw(); document.querySelector(`[data-o="${b.dataset.o}"]`).focus(); }
+  else if (b.id === 'none') { on.clear(); draw(); } else if (b.id === 'del') { const old = structuredClone(S), was = new Set(on); for (const id of on) { const k = S.find((x) => x.k === id.split('-')[0]), f = find(id); k.g -= f[2]; k.c--; S[5].g += f[2]; S[5].c++; f[2] = 0; } const n = on.size; on.clear(); draw(); document.querySelector(`[data-o="${open || 'b'}"]`).focus(); ui.toast(`${n} moved to the bin. The space is free when the bin is empty.`, { action: 'Undo', onAction() { S = old; on = was; draw(); }, ms: 10000 }); } });
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog" id="eb"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Empty the bin?</h2></div><div class="ui-dialog__body"><p style="margin:0" id="ebt"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete for good</button></div></dialog>');
+$('eb').addEventListener('ui:open', () => { $('ebt').textContent = `${S[5].c} files, ${gb(S[5].g)}. Nobody can get them back.`; });
+$('eb').addEventListener('close', () => { if ($('eb').returnValue !== 'yes') return; const g = S[5].g; S[5].g = 0; S[5].c = 0; draw(); ui.toast(`${gb(g)} freed`, { kind: 'good', replace: true }); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = structuredClone(K); on.clear(); open = s === 'largest-first' ? 'v' : null; if (s === 'full') { S[0].g += 8.6; } if (s === 'largest-first') on.add('v-0'); draw(); });
+S = structuredClone(K); draw();
+</script>
+</body>
+</html>

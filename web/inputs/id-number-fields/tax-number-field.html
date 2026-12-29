@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business and tax number field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.found { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-md); background: var(--bg); font-size: var(--fs-13); line-height: 20px; } .found[hidden] { display: none; } .found b { font-size: 14px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .found p { margin: 0; }
+  .found .ok { display: flex; gap: 6px; } .found .ok .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .found.is-warn .ok .ui-icon { color: var(--warn); }
+  .answer { min-height: 24px; } .form .answer { min-height: 90px; } .form .answer:has(> .say:not([hidden])), .form .answer:not(:has(> :not([hidden]))) { min-height: 24px; }
+  .form [hidden] { display: none; } .kind { display: grid; gap: 6px; justify-items: start; } .form .ui-field > .ui-btn { justify-self: start; margin-top: 4px; white-space: normal; height: auto; min-height: 32px; text-align: left; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states" id="grid"></div>
+<form class="form one" data-ui-when="try-it private-person" hidden novalidate aria-label="New supplier">
+  <div class="kind"><span class="ui-label" id="k-l">This supplier is</span><span class="ui-segment" role="group" aria-labelledby="k-l" id="kind"><button type="button" aria-pressed="true" data-value="firm">A business</button><button type="button" aria-pressed="false" data-value="person">A private person</button></span></div>
+  <div class="ui-field" data-firm><label class="ui-label" for="land">Country</label><span class="ui-select"><select id="land"></select></span></div>
+  <div class="ui-field" data-firm id="slot"></div>
+  <div class="ui-field"><label class="ui-label" for="name">Company name</label><input class="ui-input" id="name" autocomplete="organization" spellcheck="false" aria-describedby="name-e name-n"><p class="ui-error" id="name-e" hidden></p><p class="ui-help" id="name-n" hidden></p><button type="button" class="ui-btn ui-btn--sm" id="use" hidden></button></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Add supplier</button><p class="done"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+/* Groups what is typed, at every key. The cursor stays, undo works, and nothing typed is thrown away. */
+const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const groups = (r, sizes, by = ' ') => { const out = []; let i = 0; for (const n of sizes) { if (i < r.length) out.push(r.slice(i, i += n)); } if (i < r.length) out[out.length - 1] += r.slice(i); return out.join(by); };
+const tidy = (el, show) => { let was = el.value;
+  el.addEventListener('focus', () => { was = el.value; });
+  el.addEventListener('input', (e) => {
+    if (e.isComposing || /^history/.test(e.inputType)) { was = el.value; return; }
+    let r = clean(el.value), at = clean(el.value.slice(0, el.selectionStart)).length;
+    if (e.inputType === 'deleteContentBackward' && at && r === clean(was) && el.value.length < was.length) { r = r.slice(0, at - 1) + r.slice(at); at--; } // a space was deleted: take the character before it
+    const v = show(r); if (v !== el.value) { ui.write(el, v); let i = 0; for (let n = 0; n < at && i < v.length; i++) if (clean(v[i])) n++; el.setSelectionRange(i, i); }
+    was = v; }); };
+
+const sum = (s, w) => w.reduce((a, x, i) => a + x * s[i], 0);
+/* One entry per country. The two letters stand in front, so they are never typed twice. */
+const lands = {
+  au: { land: 'Australia', name: 'Business number (ABN)', eg: '11 digits, like 31 004 617 293', groups: [2, 3, 3, 3], len: 11, adds: (s) => (sum([s[0] - 1, ...s.slice(1)], [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19]) % 89) === 0, tax: 'Registered for GST' },
+  gb: { land: 'United Kingdom', name: 'VAT number', pre: 'GB', eg: '9 digits, on any of their invoices', groups: [3, 4, 2], len: 9, adds: (s) => { const t = sum(s, [8, 7, 6, 5, 4, 3, 2]) + +s.slice(7); return t % 97 === 0 || (t + 55) % 97 === 0; }, tax: 'Registered for VAT' },
+  de: { land: 'Germany', name: 'VAT number (USt-IdNr.)', pre: 'DE', eg: '9 digits, on any of their invoices', groups: [3, 3, 3], len: 9, tax: 'Registered for VAT' },
+  us: { land: 'United States', name: 'Employer number (EIN)', eg: '9 digits, on their W-9 form', groups: [2, 7], by: '-', len: 9, noRegister: true } };
+const book = { au31004617293: ['Harbour Linen Supplies Pty Ltd', '14 Wharf Street, Fremantle WA 6160'], au77120384665: ['Coastline Couriers Pty Ltd', 'Unit 3, 208 Marine Parade, Geelong VIC 3220', '30 June 2025'], gb294715625: ['Pellrowe Interiors Ltd', '7 Station Yard, Leeds LS1 4PL'], de301845527: ['Keller Bürotechnik GmbH', 'Lindenstraße 41, 50674 Köln'] };
+/* The pretend register: 0.6 seconds, and one number for which it does not answer */
+let wait = 0; // the examples answer at once, everything typed later takes 0.6 seconds
+const ask = (k, r) => new Promise((yes, no) => setTimeout(() => (r === '36417305528' ? no() : yes(book[k + r] ?? null)), wait));
+const show = (k) => (r) => { const o = lands[k]; if (o.pre && r.startsWith(o.pre)) r = r.slice(2); return groups(r, o.groups, o.by); };
+const fault = (k, v) => { const o = lands[k], r = clean(v), n = r.length; if (/[A-Z]/.test(r)) return 'Use digits only. There is a letter in it: ' + r.match(/[A-Z]/)[0] + '.'; if (n < o.len) return 'That is ' + n + ' of ' + o.len + ' digits. ' + (o.len - n === 1 ? 'One is missing.' : o.len - n + ' are missing.'); if (n > o.len) return 'That is ' + n + ' digits. It has only ' + o.len + '.'; if (o.adds && !o.adds(r)) return 'A digit is wrong. Compare it with their invoice.'; return ''; };
+
+/* The number field with its answer. found(who) is called with the register's entry, or null */
+function make(root, id, kind, found = () => {}) { let turn = 0, asked = '';
+  const dress = () => { const o = lands[kind()]; root.innerHTML = '<label class="ui-label" for="' + id + '">' + o.name + '</label><p class="ui-help" id="' + id + '-h">' + o.eg + '</p><div class="ui-control">' + (o.pre ? '<span class="ui-control__addon">' + o.pre + '</span>' : '') + '<input class="ui-input digits" id="' + id + '" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="' + id + '-h ' + id + '-e"></div><p class="ui-error" id="' + id + '-e" hidden></p><div class="answer"><p class="say" hidden></p><div class="found" hidden></div></div>'; asked = ''; turn++;
+    const el = $('input', root); tidy(el, (r) => show(kind())(r));
+    el.addEventListener('input', () => { if (clean(el.value) === asked) return; wrong(el, ''); quiet(); turn++; if (asked) { asked = ''; found(undefined); } if (clean(el.value).length === lands[kind()].len && !fault(kind(), el.value)) look(); });
+    el.addEventListener('blur', () => landed(() => { if (el.value && !asked) wrong(el, fault(kind(), el.value)); })); };
+  const quiet = () => { tell($('.say', root), 'good', ''); $('.found', root).hidden = true; };
+  const look = async () => { const el = $('input', root), k = kind(), r = clean(el.value), mine = ++turn, say = $('.say', root), box = $('.found', root); asked = r; if (lands[k].noRegister) { tell(say, 'warn', 'Nine digits, fine. There is no public register to ask, so type the name.'); return found(null); }
+    tell(say, 'idle', 'Asking the register'); let who; try { who = await ask(k, r); } catch { who = 'off'; } if (mine !== turn) return;
+    if (who === 'off') { tell(say, 'warn', 'The register does not answer. You can save, and we ask again tonight.'); found(null); }
+    else if (!who) { tell(say, 'good', ''); wrong(el, 'Not on the register. Ask the supplier for the right number.'); ui.say('Not on the register'); found(null); }
+    else { tell(say, 'good', ''); box.className = 'found' + (who[2] ? ' is-warn' : ''); box.hidden = false; box.innerHTML = '<b>' + who[0] + '</b><p class="ui-muted">' + who[1] + '</p><p class="ok">' + ui.icon(who[2] ? 'alert' : 'check-circle', 'sm') + '<span>' + (who[2] ? 'Closed since ' + who[2] : lands[k].tax) + '</span></p>'; ui.say(who[0] + '. ' + $('.ok', box).textContent); found(who); } };
+  dress(); return { dress, look, get el() { return $('input', root); }, put(v) { this.el.value = show(kind())(v); if (v) { const f = fault(kind(), v); f ? wrong(this.el, f) : look(); } }, bad() { return this.el.value ? this.el.getAttribute('aria-invalid') ? 'x' : wrong(this.el, fault(kind(), this.el.value)) : wrong(this.el, 'Enter the number, or choose “A private person”.'); } }; }
+
+const cells = [['Empty', 'au', ''], ['Found: you see whose it is', 'au', '31004617293'], ['Another country, another format', 'gb', '294715625'], ['Closed business', 'au', '77120384665'], ['Not on the register', 'au', '88638201947'], ['Register does not answer', 'au', '36417305528']];
+cells.forEach(([cap, k, v], i) => { const s = document.createElement('section'); s.innerHTML = '<h2 class="cap">' + cap + '</h2><div class="ui-field"></div>'; $('#grid').append(s); make(s.lastChild, 'c' + i, () => k).put(v); });
+setTimeout(() => { wait = 600; }, 50);
+
+const land = $('#land'), name = $('#name'), note = $('#name-n'), use = $('#use'), form = $('form'), kind = $('#kind'); let filled = '', firm = true;
+land.innerHTML = Object.entries(lands).map(([k, o]) => '<option value="' + k + '">' + o.land + '</option>').join('');
+const hint = (t) => { note.hidden = !t; note.textContent = t; };
+const n = make($('#slot'), 'n', () => land.value, (who) => { use.hidden = true;
+  if (!who) { if (filled && name.value === filled) ui.write(name, ''); filled = ''; return hint(''); }
+  if (!name.value || name.value === filled) { filled = who[0]; ui.write(name, filled); wrong(name, ''); return hint('From the register. You can change it.'); }
+  if (name.value !== who[0]) { hint('The register has another name.'); use.hidden = false; use.textContent = 'Use ' + who[0]; use.onclick = () => { filled = who[0]; ui.write(name, filled); use.hidden = true; hint('From the register. You can change it.'); name.focus(); }; } });
+land.addEventListener('change', () => { if (name.value === filled) name.value = ''; filled = ''; hint(''); use.hidden = true; n.dress(); });
+const dress = (f) => { firm = f; $$('[data-firm]', form).forEach((x) => { x.hidden = !f; }); $('label[for="name"]').textContent = f ? 'Company name' : 'Full name'; name.autocomplete = f ? 'organization' : 'name'; if (name.value === filled) name.value = ''; else if (!f) name.value = ''; filled = ''; hint(''); use.hidden = true; wrong(name, ''); n.dress(); finish(form, ''); };
+kind.addEventListener('ui:change', (e) => dress(e.detail.value === 'firm'));
+form.addEventListener('input', () => finish(form, '')); name.addEventListener('input', () => { wrong(name, ''); if (name.value !== filled) hint(''); });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (firm && n.bad()) return n.el.focus(); if (!name.value.trim()) { wrong(name, firm ? 'Enter the company name.' : 'Enter the full name.'); return name.focus(); } finish(form, ui.escape(name.value.trim()) + ' added.'); });
+document.addEventListener('ui:state', () => { const p = ui.state === 'private-person'; $$('button', kind).forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'person') === p))); dress(!p); });
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number pattern builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.parts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.part { display: grid; gap: 1px; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .part:hover { background: var(--wash-1); } .part b { font-family: var(--font-mono); font-size: var(--fs-16); font-weight: var(--fw-strong); } .part small { font-size: var(--fs-12); color: var(--text-muted); }
+.part[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: 0 0 0 1px var(--accent); } .part[aria-pressed="true"] small { color: var(--text); } .sep { font-family: var(--font-mono); color: var(--text-muted); }
+.edit { border: 1px solid var(--line-press); border-top: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); padding: var(--sp-4); background: var(--bg); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-end; } .edit .ui-field { flex: 1 1 160px; min-width: 0; }
+.add { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.see { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .see h2 { font-size: var(--fs-14); } .see dl { display: grid; gap: var(--sp-3); } .see dt { font-size: var(--fs-13); color: var(--text-muted); } .see dd { font-family: var(--font-mono); font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .see { order: -1; } .see dd { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1>Invoice number</h1><p class="ui-muted">Build it from parts. Press a part to change, move or remove it.</p></header>
+  <form id="f" class="two" novalidate>
+    <div class="ui-stack ui-stack--lg">
+      <div><div class="parts" id="parts" role="group" aria-label="Parts of the number"></div><div class="edit" id="edit"></div></div>
+      <div class="add" id="add"></div>
+      <div class="ui-field" style="max-width:220px"><label class="ui-label" for="sep">Between the parts</label><span class="ui-select"><select id="sep"><option value="-">Dash -</option><option value="/">Slash /</option><option value=".">Dot .</option><option value="">Nothing</option></select></span></div>
+      <fieldset class="ui-choices"><legend>Counting</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="yr"><span class="ui-choice__text"><span>Start at 1 again every year</span><span class="ui-small ui-muted">On 1 January</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="br"><span class="ui-choice__text"><span>Each branch counts by itself</span><span class="ui-small ui-muted">Off: Fitzroy and Brunswick share one count</span></span></label></fieldset>
+      <div class="ui-alert ui-alert--bad" id="clash" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ct"></p><p id="cd"></p></div><button type="button" class="ui-btn ui-btn--sm" id="fix"></button></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg">Save pattern</button><button type="button" class="ui-btn ui-btn--lg" id="undo">Back to the saved one</button></div>
+    </div>
+    <section class="see" aria-label="Next numbers"><h2>The next invoices</h2><dl id="see"></dl><p class="ui-small ui-muted" id="len"></p></section>
+  </form>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const N = { text: 'Text', year: 'Year', month: 'Month', branch: 'Branch', no: 'Number' }, BR = [['Fitzroy', 'FTZ', 47], ['Brunswick', 'BRK', 12]];
+const START = { parts: [{ k: 'text', v: 'INV' }, { k: 'year', v: '4' }, { k: 'branch', v: '' }, { k: 'no', v: '4' }], sep: '-', yr: true, br: true };
+if (S === 'plain-number') Object.assign(START, { parts: [{ k: 'no', v: '4' }], yr: false, br: false });
+if (S === 'could-clash') START.parts.splice(2, 1);
+const copy = o => JSON.parse(JSON.stringify(o)); let saved = copy(START), st = copy(START), at = 0;
+const piece = (p, b, n, y, mo) => ({ text: p.v, year: p.v === '2' ? String(y).slice(2) : String(y), month: mo, branch: b[1], no: String(n).padStart(+p.v || 1, '0') })[p.k];
+const whole = (b, n, y = 2026, mo = '12') => st.parts.map(p => piece(p, b, n, y, mo)).filter(Boolean).join(st.sep);
+function preview() { const one = 2047, a = st.br ? BR[0][2] : one, b = st.br ? BR[1][2] : one + 1, c = st.br ? a + 1 : one + 2;
+  const rows = [['Fitzroy, next', whole(BR[0], a)], ['Brunswick, next', whole(BR[1], b)], ['Fitzroy, the one after', whole(BR[0], c)], ['Fitzroy, first in 2027', whole(BR[0], st.yr ? 1 : c + 1, 2027, '01')]];
+  $('#see').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join(''); const l = rows[0][1].length; $('#len').textContent = l + ' characters.' + (l > 18 ? ' Many banks cut a payment reference after 18, so the end would be lost.' : ' Fits in a bank payment reference (18).'); }
+let need = '';
+function clash() { const has = k => st.parts.some(p => p.k === k); need = st.br && !has('branch') ? 'branch' : st.yr && !has('year') ? 'year' : ''; $('#clash').hidden = !need; if (need) { $('#ct').textContent = 'Two invoices would get the same number'; $('#cd').textContent = need === 'branch' ? 'Each branch counts by itself, but the number does not say which branch.' : 'The count starts again every year, but the number does not say which year.'; $('#fix').textContent = need === 'branch' ? 'Add the branch' : 'Add the year'; } return !need; }
+function parts(focus) { at = Math.min(at, st.parts.length - 1); $('#parts').innerHTML = st.parts.map((p, i) => `${i && st.sep ? `<span class="sep" aria-hidden="true">${st.sep}</span>` : ''}<button type="button" class="part" data-i="${i}" aria-pressed="${i === at}"><b>${esc(piece(p, BR[0], st.br ? 47 : 2047, 2026, '12')) || '...'}</b><small>${N[p.k]}</small></button>`).join('');
+  $('#add').innerHTML = '<span class="ui-small ui-muted">Add</span>' + ['text', 'year', 'month', 'branch'].filter(k => k === 'text' ? st.parts.filter(p => p.k === k).length < 2 : !st.parts.some(p => p.k === k)).map(k => `<button type="button" class="ui-btn ui-btn--sm" data-add="${k}">${ui.icon('plus', 'sm')}${N[k]}</button>`).join('');
+  if (focus) $(`#parts [data-i="${at}"]`).focus(); }
+function edit() { const p = st.parts[at], last = st.parts.length - 1; const sel = (l, o) => `<div class="ui-field"><label class="ui-label" for="pv">${l}</label><span class="ui-select"><select id="pv">${o.map(([v, t]) => `<option value="${v}"${v === p.v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`;
+  $('#edit').innerHTML = (p.k === 'text' ? `<div class="ui-field"><label class="ui-label" for="pv">Text</label><input class="ui-input ui-mono" id="pv" maxlength="8" value="${esc(p.v)}"></div>` : p.k === 'year' ? sel('Year as', [['4', '2026'], ['2', '26']]) : p.k === 'no' ? sel('At least', [['3', '3 digits, 047'], ['4', '4 digits, 0047'], ['5', '5 digits, 00047'], ['6', '6 digits, 000047']]) : `<p class="ui-field ui-small">${p.k === 'month' ? 'Two digits, 01 to 12' : 'The short name of the branch: FTZ, BRK'}</p>`)
+    + `<span class="ui-row"><button type="button" class="ui-btn ui-btn--icon ui-btn--lg" data-mv="-1" aria-label="Move ${N[p.k]} left"${at ? '' : ' disabled'}>${ui.icon('arrow-left')}</button><button type="button" class="ui-btn ui-btn--icon ui-btn--lg" data-mv="1" aria-label="Move ${N[p.k]} right"${at < last ? '' : ' disabled'}>${ui.icon('arrow-right')}</button><button type="button" class="ui-btn ui-btn--icon ui-btn--lg" data-rm aria-label="${p.k === 'no' ? 'The number cannot be removed' : 'Remove ' + N[p.k]}"${p.k === 'no' ? ' disabled' : ''}>${ui.icon('trash')}</button></span>`; }
+function draw(focus) { $('#sep').value = st.sep; $('#yr').checked = st.yr; $('#br').checked = st.br; parts(focus); edit(); preview(); clash(); }
+const move = d => { const j = at + d; if (j < 0 || j >= st.parts.length) return; [st.parts[at], st.parts[j]] = [st.parts[j], st.parts[at]]; at = j; draw(); ui.say(N[st.parts[at].k] + ' is now part ' + (at + 1)); };
+$('#parts').addEventListener('click', e => { const b = e.target.closest('.part'); if (b) { at = +b.dataset.i; parts(true); edit(); } });
+$('#parts').addEventListener('keydown', e => { if (!e.target.closest('.part')) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && e.altKey) { e.preventDefault(); at = +e.target.closest('.part').dataset.i; move(d); $(`#parts [data-i="${at}"]`).focus(); } if (e.key === 'Delete' && st.parts[+e.target.closest('.part').dataset.i].k !== 'no') { at = +e.target.closest('.part').dataset.i; rm(); } });
+const rm = () => { const was = copy(st), p = st.parts[at], i = at; st.parts.splice(at, 1); at = Math.max(0, at - 1); draw(true); ui.toast(N[p.k] + ' removed', { action: 'Undo', onAction() { st = was; at = i; draw(true); } }); };
+$('#edit').addEventListener('click', e => { const mv = e.target.closest('[data-mv]'); if (mv) { const d = +mv.dataset.mv; move(d); const n = $(`#edit [data-mv="${d}"]`); (n.disabled ? $(`#edit [data-mv="${-d}"]`) : n).focus(); } if (e.target.closest('[data-rm]')) rm(); });
+$('#edit').addEventListener('input', e => { if (e.target.id === 'pv') { st.parts[at].v = e.target.value.trim(); parts(); preview(); } });
+$('#add').addEventListener('click', e => { const k = e.target.closest('[data-add]')?.dataset.add; if (k) add(k); });
+const add = k => { const i = st.parts.findIndex(p => p.k === 'no'); st.parts.splice(i, 0, { k, v: k === 'text' ? 'A' : '4' }); at = i; draw(true); };
+$('#fix').onclick = () => add(need); $('#sep').onchange = e => { st.sep = e.target.value; draw(); }; $('#yr').onchange = e => { st.yr = e.target.checked; preview(); clash(); }; $('#br').onchange = e => { st.br = e.target.checked; draw(); };
+$('#undo').onclick = () => { st = copy(saved); at = 0; draw(); ui.toast('Back to the saved pattern'); };
+$('#f').addEventListener('submit', e => { e.preventDefault(); if (!clash()) return $('#fix').focus(); if (st.parts.some(p => p.k === 'text' && !p.v)) { at = st.parts.findIndex(p => p.k === 'text' && !p.v); draw(); $('#pv').setAttribute('aria-invalid', 'true'); $('#pv').focus(); return ui.toast('Write the text or remove this part', { kind: 'bad' }); } saved = copy(st); ui.toast('Saved. The next Fitzroy invoice is ' + $('#see dd').textContent); });
+draw();
+</script>
+</body>
+</html>

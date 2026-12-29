@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical details of an error</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .col { display: grid; gap: 28px; min-width: 0; }
+  .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .err { border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .err__top { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding: 20px; } .err__top > .ui-icon { margin-top: 2px; color: var(--bad); }
+  .err h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; outline: 0; } .err p { margin: 0; } .err__top > p, .acts { grid-column: 2; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .err__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 12px 8px 20px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  .fold { margin-left: -8px; } .fold .ui-icon { transition: rotate var(--dur-2); } .fold[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .facts { padding: 4px 20px 20px; } .facts dl { margin: 0; font-size: var(--fs-13); } .facts dd { overflow-wrap: anywhere; min-width: 0; }
+  .facts .ui-code { margin-top: 12px; } .facts pre { max-height: 150px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .facts__end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+  .report { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; } .report h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .report > p { margin: 0 0 8px; color: var(--text-muted); }
+  .report .ui-dl { font-size: var(--fs-13); margin: 0; } .report .ui-choice { margin: 12px 0; } .report dd { overflow-wrap: anywhere; min-width: 0; }
+  .fixed { display: flex; gap: 12px; align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .fixed .ui-icon { color: var(--good); } .fixed p { margin: 0; outline: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 28px; } .err__top { padding: 16px; } .err__bar { padding-left: 16px; } .facts { padding: 4px 16px 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div class="col">
+    <div><p class="cap">Folded under the message</p><div id="a"></div></div>
+    <div><p class="cap">Report of version and device, without an error</p>
+      <section class="report" aria-labelledby="rt"><h2 id="rt">System report</h2><p>Support asks for this. Nothing is sent until you paste it.</p>
+        <dl class="ui-dl ui-dl--rows" id="facts"></dl>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="who"><span>Add my name and workspace</span></label>
+        <button class="ui-btn" type="button" id="copyrep"><i data-ui-icon="copy"></i>Copy report</button></section></div>
+  </div>
+  <div class="col"><div><p class="cap">Unfolded, with a Copy button</p><div id="b"></div></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id);
+  const errs = {
+    a: { title: 'Invoice INV-2046 was not sent', why: 'The mail server did not answer. The invoice is saved as a draft.', ref: 'ERR-7F3K-29Q', done: 'Invoice INV-2046 was sent to Pellrowe Interiors.',
+      facts: [['When', '28 Dec 2026, 2:41:07 pm AEDT'], ['What was tried', 'Send invoice INV-2046'], ['Error code', 'MAIL_TIMEOUT (504)'], ['Version', 'Web 8.14.2']],
+      trace: 'MAIL_TIMEOUT: no answer from smtp-2 after 30000 ms\n  at sendMail (mail/transport:118)\n  at sendInvoice (invoices/send:64)\n  at runJob (jobs/worker:31)' },
+    b: { title: 'Bank transactions did not load', why: 'Your bank refused the connection. What you matched before is safe.', ref: 'ERR-4B8M-71D', done: '18 bank transactions loaded.',
+      facts: [['When', '28 Dec 2026, 2:38:52 pm AEDT'], ['What was tried', 'Load transactions, Business account ending 4471'], ['Error code', 'BANK_CONSENT_EXPIRED (403)'], ['Version', 'Web 8.14.2'], ['Browser', 'Chrome 143 on macOS 26']],
+      trace: 'BANK_CONSENT_EXPIRED: consent ended 27 Dec 2026\n  at openSession (bank/session:42)\n  at loadTransactions (bank/feed:97)\n  at runJob (jobs/worker:31)' } };
+  const plain = e => [e.title, `Reference: ${e.ref}`, ...e.facts.map(f => f.join(': ')), '', e.trace].join('\n');
+  async function copy(b, text, what) {
+    let ok = true; try { await navigator.clipboard.writeText(text); } catch { ok = copyOld(text); }
+    if (!ok) { ui.toast('Could not copy. Select the text and copy it yourself.', { kind: 'bad' }); return; }
+    const old = b.innerHTML; b.innerHTML = `${ui.icon('check', '')}Copied`; ui.say(what + ' copied'); setTimeout(() => b.innerHTML = old, 2000);
+  }
+  function copyOld(text) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; }
+  function draw(k, open) {
+    const e = errs[k];
+    $(k).innerHTML = `<section class="err" role="group" aria-labelledby="t${k}"><div class="err__top">${ui.icon('x-circle')}<h2 id="t${k}" tabindex="-1">${e.title}</h2><p>${e.why}</p>
+      <div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-retry="${k}">Try again</button><button class="ui-btn" type="button" data-help="${k}">Contact support</button></div></div>
+      <div class="err__bar"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold fold" type="button" aria-expanded="${open}" aria-controls="f${k}">${ui.icon('chevron-down', 'sm')}Technical details</button><span class="ui-muted">Reference <b class="ui-num">${e.ref}</b></span></div>
+      <div class="facts" id="f${k}" ${open ? '' : 'hidden'}><dl class="ui-dl ui-dl--rows">${e.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+        <div class="ui-code"><pre tabindex="0" aria-label="What the server said"><code>${ui.escape(e.trace)}</code></pre></div>
+        <div class="facts__end"><button class="ui-btn" type="button" data-copy="${k}">${ui.icon('copy')}Copy details</button><span class="ui-small ui-muted">No customer data is included.</span></div></div></section>`;
+  }
+  const sys = [['Version', 'Web 8.14.2, released 21 Dec 2026'], ['Browser', 'Chrome 143 on macOS 26'], ['Window', '1280 by 800'], ['Time zone', 'Australia/Sydney'], ['Connection', 'Online, 84 ms'], ['Last saved', '28 Dec 2026, 2:41 pm']], me = [['Name', 'Imogen Kerr'], ['Workspace', 'Harrow Street Office']];
+  const rows = () => $('who').checked ? [...sys, ...me] : sys;
+  const drawSys = () => $('facts').innerHTML = rows().map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+  $('who').addEventListener('change', drawSys); drawSys();
+  $('copyrep').addEventListener('click', e => copy(e.currentTarget, rows().map(f => f.join(': ')).join('\n'), 'Report'));
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.classList.contains('fold')) { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); $(b.getAttribute('aria-controls')).hidden = !o; }
+    if (b.dataset.copy) copy(b, plain(errs[b.dataset.copy]), 'Details');
+    if (b.dataset.help) ui.toast(`Message to support opened. ${errs[b.dataset.help].ref} is already in it.`);
+    if (b.dataset.retry && b.getAttribute('aria-busy') !== 'true') { const k = b.dataset.retry; b.setAttribute('aria-busy', 'true'); setTimeout(() => fixed(k, true), 1000); }
+  });
+  function fixed(k, focus) { $(k).innerHTML = `<div class="fixed">${ui.icon('check-circle')}<p tabindex="-1">${errs[k].done}</p></div>`; if (focus) $(k).querySelector('p').focus(); }
+  document.addEventListener('ui:state', () => {
+    const s = ui.state === 'folded-and-unfolded' ? 'default' : ui.state; draw('a', s === 'unfolded'); draw('b', s !== 'folded');
+    if (s === 'fixed') { fixed('a'); }
+    if (s === 'named-report') { $('who').checked = true; drawSys(); }
+  });
+</script>
+</body>
+</html>

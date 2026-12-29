@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill from a photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.paper { display: block; width: 100%; height: auto; font-family: var(--font-ui); } .paper text { fill: var(--text); font-size: 13px; } .paper .sm { font-size: 11px; fill: var(--text-muted); } .paper .big { font-size: 16px; font-weight: 600; letter-spacing: .04em; } .paper .mid { font-size: 14px; } .paper .num { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .03em; } .paper :is(.mrz, .dot) { font-family: var(--font-mono); font-size: 14px; } .paper .dot { font-size: 18px; letter-spacing: 1px; } .paper .dot.sm2 { font-size: 13px; } .paper .inv { fill: var(--on-accent); } .paper .end { text-anchor: end; } .paper .eg { fill: var(--text-muted); font-weight: 400; }
+  .p1 { fill: color-mix(in oklab, var(--accent) 6%, var(--surface)); stroke: var(--line-press); } .p2 { fill: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .p3 { fill: color-mix(in oklab, var(--accent) 55%, var(--surface)); } .p4 { fill: oklch(.31 .03 45); } .p5 { fill: var(--accent); } .skin { fill: oklch(.83 .06 55); } .dark { fill: var(--strong); } .hair { stroke: var(--line-press); stroke-width: 2; } .ink { fill: none; stroke: var(--text); stroke-width: 1.4; } .bar { stroke: var(--text); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; max-width: 960px; margin: 0 auto; }
+  .photo { padding: 22px 26px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 16%, var(--surface)); overflow: hidden; } .photo .paper { transform: rotate(-1.6deg); } .spot { fill: none; stroke: var(--good); stroke-width: 2.5; } .spot.is-warn { stroke: var(--warn); stroke-dasharray: 6 4; }
+  h2:focus-visible, .cam__say:focus-visible { outline: none; }
+  .under { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; }
+  .cut { display: flex; align-items: center; height: 36px; padding: 0 8px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 6%, var(--surface)); border: 1px dashed var(--line-press); overflow: hidden; } .cut svg { height: 30px; width: auto; max-width: 100%; }
+  .form h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; outline: 0; } .form h2 + p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .start { display: grid; gap: 16px; max-width: 440px; margin: 0 auto; } .start h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .start p { margin: 0; } .start h2 + p, .start .ui-small { color: var(--text-muted); } .start .ui-btn { justify-content: center; }
+  .cam { max-width: 520px; margin: 0 auto; display: grid; gap: 16px; } .cam__view { position: relative; padding: 9%; border-radius: var(--r-lg); background: oklch(.26 .01 240); } .cam__view::after { content: ""; position: absolute; inset: 6%; border: 3px solid oklch(1 0 0); border-radius: 16px; } .cam__view.is-dark::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: oklch(.2 .01 240 / .8); }
+  .cam__say { margin: 0; min-height: 24px; text-align: center; font-weight: var(--fw-medium); outline: 0; } .cam__foot { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; } .reading { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .photo { padding: 14px 18px; } .cam__foot .ui-btn { flex: 1; } .start .ui-btn { --_h: var(--h-xl); } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+/* The papers, drawn. Each number sits at a known spot, so it can be marked, cut out and compared. */
+const FACE = (x, y, k) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect class="p2" width="92" height="116" rx="4"/><path class="p3" d="M10 116c2-26 16-36 36-36s34 10 36 36z"/><circle class="skin" cx="46" cy="50" r="22"/><path class="p4" d="M22 54c-4-32 14-40 25-40 14 0 28 10 23 40-3-14-8-20-15-23-9 6-23 5-28 5-3 4-4 10-5 18z"/></g>';
+const T = (x, y, s, c = '') => '<text x="' + x + '" y="' + y + '" class="' + c + '">' + s + '</text>', lines = (x, y, w, n) => Array.from({ length: n }, (_, i) => '<path class="hair" d="M' + x + ' ' + (y + i * 7) + 'h' + w + '"/>').join('');
+const papers = {
+  licence: { w: 400, h: 252, name: 'Driver licence, front', draw: (v) => '<rect class="p1" width="400" height="252" rx="14"/><path class="p5" d="M0 14A14 14 0 0 1 14 0h372a14 14 0 0 1 14 14v34H0z"/>' + T(18, 32, 'DRIVER LICENCE', 'big inv') + T(382, 32, 'SAMPLE STATE', 'sm inv end') + FACE(286, 66, 1) + T(18, 74, 'Licence number', 'sm') + T(18, 94, v.number, 'num') + T(18, 124, 'Priya RAGHUNATHAN', 'mid') + T(18, 142, '14 Wharf Street, Harbourside', 'sm') + T(18, 172, 'Expiry', 'sm') + T(18, 191, v.expiry, 'num') + T(150, 172, 'Date of birth', 'sm') + T(150, 191, '12 APR 1991', 'mid') + T(18, 222, 'Class', 'sm') + T(54, 222, 'C', 'mid') + '<path class="ink" d="M286 214c12-16 16 8 26-4s8 8 20-2 10 6 22-3"/>', spots: { number: [10, 58, 176, 46], expiry: [10, 156, 124, 45] } },
+  back: { w: 400, h: 252, name: 'Driver licence, back', draw: (v) => '<rect class="p1" width="400" height="252" rx="14"/><path class="dark" d="M0 26h400v44H0z"/>' + T(18, 106, 'Card number', 'sm') + T(18, 126, v.card, 'num') + T(18, 160, 'Conditions: none', 'sm') + T(18, 178, 'Report a lost card within 14 days', 'sm') + Array.from({ length: 34 }, (_, i) => '<path class="bar" d="M' + (250 + i * 4) + ' 104v84" stroke-width="' + (1 + (i * 7) % 3) + '"/>').join('') + lines(18, 204, 200, 3), spots: { card: [10, 90, 160, 46] } },
+  passport: { w: 400, h: 280, name: 'Passport, photo page', draw: (v) => '<rect class="p1" width="400" height="280" rx="8"/>' + T(18, 30, 'PASSPORT', 'big') + FACE(18, 52, 1.1) + T(272, 28, 'Passport no.', 'sm') + T(272, 48, v.pass, 'num') + T(138, 70, 'Surname', 'sm') + T(138, 88, 'RAGHUNATHAN', 'mid') + T(138, 112, 'Given names', 'sm') + T(138, 130, 'PRIYA', 'mid') + T(138, 154, 'Date of birth', 'sm') + T(138, 172, '12 APR 1991', 'mid') + T(272, 154, 'Date of expiry', 'sm') + T(272, 173, v.passExpiry, 'num') + '<path class="p2" d="M0 212h400v60a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z"/>' + T(16, 238, 'P&lt;XXXRAGHUNATHAN&lt;&lt;PRIYA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;', 'mrz') + T(16, 260, 'PX4471902&lt;8XXX9104126F3109308&lt;&lt;&lt;', 'mrz'), spots: { pass: [262, 12, 126, 46], passExpiry: [262, 138, 130, 45] } },
+  pack: { w: 400, h: 252, name: 'Side of the pack', draw: (v) => '<rect class="p1" width="400" height="252" rx="6"/><path class="p5" d="M0 0h400v70H0z"/>' + T(20, 44, 'Ground coffee 250 g', 'big inv') + lines(20, 98, 150, 6) + '<rect class="p2" x="200" y="94" width="180" height="118" rx="4"/>' + T(216, 122, 'BEST BEFORE END', 'sm') + T(216, 150, v.best, 'dot') + T(216, 180, 'LOT 4471 B', 'dot sm2') + T(216, 200, 'Keep cool and dry', 'sm') + lines(20, 164, 110, 5), spots: { best: [208, 104, 120, 56] } } };
+const paper = (k, v, inner = '') => { const p = papers[k]; return '<svg class="paper" viewBox="0 0 ' + p.w + ' ' + p.h + '" role="img" aria-label="' + p.name + '">' + p.draw(v) + inner + '</svg>'; };
+
+
+/* What the reader found. doubt: what a person has to look at. */
+const docs = {
+  passport: { on: 'passport', what: 'passport', page: 'the photo page of your passport', fields: [{ id: 'pass', label: 'Passport number', got: 'PX4471902', doubt: 'Is the last character 2 or Z? Compare it with the cut-out.' }, { id: 'passExpiry', label: 'Expiry date', got: '30 Sep 2031' }] },
+  pack: { on: 'pack', what: 'pack', page: 'the date on the pack', fields: [{ id: 'best', label: 'Best before end', got: '02 / 2027' }] } };
+const print = { pass: 'PX4471902', passExpiry: '30 SEP 2031', best: '02 2027' };
+const CAMERA = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 6.5H6L7.5 4h5L14 6.5h3.5V16h-15z"/><circle cx="10" cy="11" r="3"/></svg>';
+const app = $('#app'); let kind = 'passport', timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const go = (html, focus) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; if (focus) { $('[data-focus]', app)?.focus(); ui.settle(app); } };
+const start = (focus, note) => { const d = docs[kind]; go('<div class="start">' + (note ? '<div class="ui-alert ui-alert--warn">' + ui.icon('info') + '<div class="ui-alert__body"><p class="ui-alert__title">' + note + '</p><p>Allow it in the browser, choose a photo you have, or type.</p></div></div>' : '') + '<div><h2 tabindex="-1" data-focus>Add your ' + d.what + '</h2><p>Take a photo of ' + d.page + '. We read it, you check it.</p></div>'
+  + '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="camera">' + CAMERA + 'Take a photo</button><button type="button" class="ui-btn ui-btn--lg" data-do="read">' + ui.icon('upload') + 'Choose a photo</button><button type="button" class="ui-btn ui-btn--link" data-do="type">Type it instead</button><p class="ui-small">The photo is deleted once you have saved.</p></div>', focus); };
+const camera = (dark, focus = true) => { const d = docs[kind]; go('<div class="cam"><p class="cam__say" role="status" tabindex="-1" data-focus>' + (dark ? 'Too dark. Turn on a light or the flash.' : 'Put ' + d.page + ' in the frame') + '</p><div class="cam__view' + (dark ? ' is-dark' : '') + '">' + paper(d.on, print) + '</div><div class="cam__foot"><button type="button" class="ui-btn ui-btn--lg" data-do="start">Back</button><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="' + (dark ? 'camera' : 'read') + '">' + (dark ? 'Turn on the flash' : 'Take the photo') + '</button></div></div>', focus);
+  if (!dark) { later(() => { $('.cam__say', app).textContent = 'Hold still'; }, 2500); later(reading, 4500); } };
+const reading = () => { go('<div class="cam"><p class="cam__say reading" role="status" tabindex="-1" data-focus><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Reading</p><div class="cam__view">' + paper(docs[kind].on, print) + '</div></div>', true); later(() => filled(true), 1100); };
+const cut = (d, f) => { const [x, y, w, h] = papers[d.on].spots[f.id], top = h - 24; return '<div class="cut" aria-hidden="true">' + paper(d.on, print).replace(/viewBox="[^"]+"/, 'viewBox="' + (x + 6) + ' ' + (y + top - 1.5) + ' ' + (w - 10) + ' 24"') + '</div>'; };
+const due = (v) => { const b = /^(\d\d?)\D+(\d{4})$/.exec(v.trim()), d = b ? new Date(+b[2], +b[1], 0) : ui.date.parse(v); return !d ? 'Write it as printed.' : d < ui.date.today() ? 'That date has passed. Look at the paper again.' : ''; };
+const check = (f, v) => (!v.trim() ? 'Enter the ' + f.label.toLowerCase() + '.' : f.id === 'pass' ? (/^[A-Z]{2}\d{7}$/i.test(v.replace(/\s/g, '')) ? '' : 'Two letters and 7 digits.') : due(v));
+const filled = (focus, typed) => { const d = docs[kind], spots = d.fields.map((f) => { const [x, y, w, h] = papers[d.on].spots[f.id]; return '<rect class="spot' + (f.doubt ? ' is-warn' : '') + '" rx="6" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>'; }).join('');
+  const form = '<form class="form' + (typed ? ' one' : '') + '" novalidate><div><h2 tabindex="-1" data-focus>' + (typed ? 'Type it from your ' + d.what : 'Check what we read') + '</h2><p>' + (typed ? 'Or <button type="button" class="ui-link" data-do="start">use a photo</button>' : 'Above each field is the cut-out from your photo.') + '</p></div>'
+    + d.fields.map((f) => '<div class="ui-field"><label class="ui-label" for="' + f.id + '">' + f.label + '</label>' + (typed ? '' : cut(d, f)) + '<input class="ui-input digits" id="' + f.id + '" autocomplete="off" spellcheck="false" value="' + (typed ? '' : f.got) + '" aria-describedby="' + f.id + '-e ' + f.id + '-s"><p class="ui-error" id="' + f.id + '-e" hidden></p><p class="say is-warn" id="' + f.id + '-s"' + (f.doubt && !typed ? '>' + ui.icon('alert', 'sm') + '<span>' + f.doubt + '</span>' : ' hidden>') + '</p></div>').join('')
+    + '<button class="ui-btn ui-btn--primary ui-btn--lg">' + (typed ? 'Save' : 'They match, save') + '</button><p class="done"></p></form>';
+  go(typed ? form : '<div class="two"><div><div class="photo">' + paper(d.on, print, spots) + '</div><div class="under"><button type="button" class="ui-btn" data-do="start">Take another photo</button><button type="button" class="ui-btn ui-btn--ghost" data-do="type">Type it instead</button></div></div>' + form + '</div>', focus);
+  const el = $('form', app); d.fields.forEach((f) => { const i = document.getElementById(f.id), s = document.getElementById(f.id + '-s'); i.addEventListener('input', () => { wrong(i, ''); s.hidden = true; finish(el, ''); }); i.addEventListener('blur', () => landed(() => i.isConnected && i.value && wrong(i, check(f, i.value)))); });
+  el.addEventListener('submit', (e) => { e.preventDefault(); const bad = d.fields.filter((f) => wrong(document.getElementById(f.id), check(f, document.getElementById(f.id).value))); if (bad.length) return document.getElementById(bad[0].id).focus(); d.fields.forEach((f) => { document.getElementById(f.id + '-s').hidden = true; }); finish(el, typed ? 'Saved.' : 'Saved. The photo is deleted.'); }); };
+app.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; ({ start: () => start(true), camera: () => camera(), read: reading, type: () => filled(true, true) })[b.dataset.do](); });
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'pack-date' ? 'pack' : 'passport'; ({ start: () => start(false), camera: () => camera(false, false), 'too-dark': () => camera(true, false), 'no-camera': () => start(false, 'The camera is switched off for this site') }[s] ?? (() => filled(false)))(); });
+</script>
+</body>
+</html>

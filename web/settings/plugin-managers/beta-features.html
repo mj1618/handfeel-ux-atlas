@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs and beta features</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.lab__m .ui-icon { display: inline-block; vertical-align: -3px; }
+.labs { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.lab { border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); } .lab:first-child { border-top: 0; } .lab p { margin: 0; } .lab b { font-weight: 600; font-size: var(--fs-16); }
+.lab__t { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; } .lab__m { grid-column: 1 / -1; display: flex; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; align-items: center; justify-content: space-between; } .lab__m > span { color: var(--text-muted); font-size: var(--fs-13); flex: 1 1 260px; } .lab__a { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.past { margin: 0; padding: 0; list-style: none; } .past li { padding: var(--sp-2) 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; } .past li:first-child { border-top: 0; }
+@media (max-width: 640px) { .lab { padding: var(--sp-4); gap: var(--sp-2) var(--sp-3); } .lab__a { width: 100%; } .lab__a .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Labs</h1></div><p class="ui-pagehead__lead">New functions you can try before they are finished. Switch one off and the old way is back at once.</p></header>
+  <div id="list"></div>
+  <section class="ui-stack ui-stack--sm" id="pastbox"><div class="ui-heading ui-heading--rule"><h2>No longer a test</h2></div><ul class="past"><li><span>Packing slips with photos</span><span class="ui-muted">Finished 3 Dec, now on for everybody</span></li><li><span>Orders on a map</span><span class="ui-muted">Dropped 14 Nov, too few people used it</span></li></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fb" aria-labelledby="fb-t"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="fbf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fb-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><span class="ui-segment" role="group" aria-label="What is it" id="kind"><button type="button" aria-pressed="true">Something is wrong</button><button type="button" aria-pressed="false">An idea</button></span><div class="ui-field"><label class="ui-label" for="say">What happened?</label><textarea class="ui-textarea" id="say" rows="4" autofocus aria-describedby="say-e"></textarea><p class="ui-error" id="say-e" hidden></p></div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Send the page I was on and my browser with it</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send feedback</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="who" aria-labelledby="who-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="who-t" id="whos"></div><p class="ui-small ui-muted">Each person sees a short note the first time, and can go back to the old way for themselves.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="who-y"></button></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const L = [
+  { id: 'order', name: 'New order page', stage: 'Nearly finished', what: 'Customer, items and payment on one screen, without tabs.', gap: 'Printing still opens the old page. Planned for everybody in February.', on: 1 },
+  { id: 'bulk', name: 'Edit products like a spreadsheet', stage: 'Nearly finished', what: 'Click any cell in the product list and type.', gap: 'Paste works for up to 200 rows.', on: 0 },
+  { id: 'text', name: 'Product texts written for you', stage: 'Early', what: 'Writes a first draft from the product name and photos.', gap: 'It gets sizes wrong now and then, so read every text. English only.', on: 0 },
+  { id: 'dark', name: 'Dark colours', stage: 'Early', what: 'A dark look for the whole shop admin.', gap: 'Reports are still white.', on: 0 },
+];
+const G = [['me', 'Only me', 'Nobody else sees a difference'], ['pack', 'Packing team', '6 people'], ['service', 'Customer service', '4 people'], ['all', 'Everybody at Marlowe Home', '24 people']];
+let list, admin, cur;
+const at = (id) => list.find((x) => x.id === id), grp = (k) => G.find((g) => g[0] === k);
+function draw() {
+  el('list').innerHTML = list.length ? `<ul class="labs">${list.map((x) => { const all = x.who && x.who !== 'me', w = all && grp(x.who);
+    return `<li class="lab" data-id="${x.id}"><div><div class="lab__t"><label for="s-${x.id}"><b>${x.name}</b></label><span class="ui-badge">${x.stage}</span></div><p id="d-${x.id}">${x.what}</p></div><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="s-${x.id}" aria-describedby="d-${x.id} g-${x.id}"${x.on ? ' checked' : ''}>
+      <div class="lab__m"><span id="g-${x.id}">${x.gap}${all ? `<br>${ui.icon('users', 'sm')} On for ${x.who === 'all' ? 'everybody' : `the ${w[1].toLowerCase()}`}, ${w[2]}, since ${x.since || 'today'}${admin ? '' : ', by Priya Nair. You can switch it off for yourself'}.` : ''}</span><div class="lab__a"><button class="ui-btn ui-btn--sm" data-fb>Give feedback</button>${admin ? `<button class="ui-btn ui-btn--sm" data-who>${all ? 'Change who has it' : 'Turn on for others'}</button>` : ''}</div></div></li>`; }).join('')}</ul>` : `<div class="ui-empty"><h3>Nothing to try just now</h3><p>New tests turn up here a few times a year. We never switch one on for you.</p></div>`;
+}
+el('list').addEventListener('change', (e) => { const x = at(e.target.closest('.lab').dataset.id); x.on = e.target.checked ? 1 : 0; ui.toast(x.on ? `${x.name} is on for you` : `${x.name} is off for you. The old way is back`, { action: x.on ? undefined : 'Say why', onAction() { fb(x, 'Why did you switch it off?'); } }); });
+function fb(x, q) { cur = x; el('fb-t').textContent = `Feedback on ${x.name[0].toLowerCase() + x.name.slice(1)}`; $('label[for=say]').textContent = q || 'What happened?'; el('say-e').hidden = true; el('say').removeAttribute('aria-invalid'); ui.open('fb'); }
+el('kind').addEventListener('ui:change', (e) => { $('label[for=say]').textContent = /idea/.test(e.target.textContent) ? 'What would make it better?' : 'What happened?'; el('say').focus(); });
+el('fbf').addEventListener('submit', (e) => { e.preventDefault(); if (!el('say').value.trim()) { el('say-e').hidden = false; el('say-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Write a few words first</span>`; el('say').setAttribute('aria-invalid', 'true'); return el('say').focus(); } el('say').value = ''; ui.close('fb'); ui.toast('Feedback sent to the people who build it. They answer by email if they have a question.'); });
+el('list').addEventListener('click', (e) => { const li = e.target.closest('.lab'); if (!li) return; const x = at(li.dataset.id); if (e.target.closest('[data-fb]')) fb(x);
+  if (e.target.closest('[data-who]')) { cur = x; el('who-t').textContent = `Who gets “${x.name}”?`; el('whos').innerHTML = G.map(([k, n, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${k}"${(x.who || 'me') === k ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join(''); btn(); ui.open('who'); } });
+function btn() { const k = $('[name=w]:checked').value, was = cur.who || 'me'; el('who-y').textContent = k === was ? 'Close' : k === 'me' ? 'Stop for the others' : k === 'all' ? 'Turn on for all 24' : `Turn on for ${grp(k)[2]}`; }
+el('whos').addEventListener('change', btn);
+el('who-y').onclick = () => { const k = $('[name=w]:checked').value, was = cur.who || 'me', x = cur; ui.close('who'); if (k === was) return; const old = { ...x }; x.who = k; x.since = 'today'; if (k !== 'me') x.on = 1; draw(); $(`[data-id="${x.id}"] [data-who]`).focus({ preventScroll: true }); ui.toast(k === 'me' ? `Only you have “${x.name}” now` : `${grp(k)[1]} now ${k === 'all' ? 'has' : 'has'} “${x.name}”`, { action: 'Undo', onAction() { Object.assign(x, { who: undefined, since: undefined }, old); draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; admin = s !== 'member'; list = s === 'empty' ? [] : L.map((x) => ({ ...x })); if (s === 'member' || s === 'on-for-everybody') Object.assign(list[0], { who: 'all', since: '8 Dec' }); draw(); if (s === 'feedback') fb(list[0]); });
+</script>
+</body>
+</html>

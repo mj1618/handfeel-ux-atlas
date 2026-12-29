@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room added in the meeting form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } h1:focus { outline: none; } .meet { max-width: 620px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-8); display: grid; gap: var(--sp-5); } .meet :is(h1, h2, p) { margin: 0; } .meet h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .two { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--sp-3); }
+  .people { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .rooms { margin: 0; padding: 0; border: 0; min-width: 0; } .rooms legend { padding: 0; font-weight: var(--fw-medium); } .meet .rooms__sub { margin: 0 0 var(--sp-2); }
+  .pick { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .pick label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 10px var(--sp-4); border-bottom: 1px solid var(--line); cursor: pointer; } .pick > :last-child { border-bottom: 0; } .pick label:hover { background: var(--wash-1); } .pick label:has(:checked) { background: var(--wash-accent); } .pick label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); background: none; } .pick label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .pick .more { width: 100%; min-height: 44px; border: 0; background: none; color: var(--accent); font: 500 var(--fs-14)/20px var(--font-ui); cursor: pointer; } .pick .more:hover { background: var(--wash-1); } .pick .more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .pick__end { text-align: right; }
+  .end { display: flex; justify-content: flex-end; gap: var(--sp-2); } .done { display: grid; gap: var(--sp-4); } #clash .ui-alert { margin-bottom: var(--sp-3); } #clash .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  @media (max-width: 639px) { .meet { padding: var(--sp-4) var(--sp-4) 100px; } .two { grid-template-columns: 1fr 1fr; } .two > :first-child { grid-column: 1 / -1; } .end { position: fixed; inset: auto 0 0; z-index: 5; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .end .ui-btn { flex: 1; } .pick label { padding: 10px var(--sp-3); } }
+</style>
+</head>
+<body>
+<main><form class="meet" id="meet" novalidate>
+  <h1>New meeting</h1>
+  <div class="ui-field"><label class="ui-label" for="t">Title</label><input class="ui-input" id="t" value="Website kick-off"></div>
+  <div class="ui-field"><label class="ui-label" for="add">People</label><div class="people" id="people"></div><span class="ui-select"><select id="add"></select></span></div>
+  <div class="two"><div class="ui-field"><label class="ui-label" for="d">Day</label><span class="ui-select"><select id="d"><option>Mon 28 Dec, today</option></select></span></div><div class="ui-field"><label class="ui-label" for="a">Start</label><span class="ui-select"><select id="a"></select></span></div><div class="ui-field"><label class="ui-label" for="len">Length</label><span class="ui-select"><select id="len"><option value="0.5">30 min</option><option value="1">1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option></select></span></div></div>
+  <fieldset class="rooms" id="rooms"><legend>Room</legend><p class="ui-small ui-muted rooms__sub" id="sub" aria-live="polite"></p><div id="clash"></div><div class="pick" id="pick"></div></fieldset>
+  <div class="end"><a class="ui-btn ui-btn--lg" href="#calendar">Cancel</a><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send invitation</button></div>
+</form><section class="meet done" id="done" hidden aria-live="polite"></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, small = matchMedia('(max-width: 859px)'), money = (n) => `$${n.toLocaleString('en-AU')}`;
+/* ---------- The rooms of one office. The same in every room option. Hours are decimals: 14.5 is 2:30 pm. ---------- */
+const NOW = 14 + 40 / 60, OPEN = 8, SHUT = 18, tm = (h) => { const m = Math.round(h * 60), q = Math.floor(m / 60); return `${(q + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${q < 12 ? 'am' : 'pm'}`; }, span = (a, b) => ((a < 12) === (b < 12) ? `${tm(a).slice(0, -3)} to ${tm(b)}` : `${tm(a)} to ${tm(b)}`), long = (h) => { const m = Math.round(h * 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+const ROOMS = [
+  { id: 'booth', name: 'Booth 1', seats: 2, floor: 3, walk: 1, has: ['screen'], busy: [[15.5, 16, 'Call with Bellbird', 'Malik Osei']] },
+  { id: 'harbour', name: 'Harbour', seats: 6, floor: 3, walk: 1, has: ['screen', 'video', 'board'], busy: [[9, 10.5, 'Sales stand-up', 'Theo Lindqvist'], [13, 14, 'Interview', 'Imogen Kerr'], [16, 17, 'Budget review', 'Priya Raghunathan']] },
+  { id: 'juno', name: 'Juno', seats: 4, floor: 3, walk: 2, has: ['board'], busy: [[11, 12, 'Design check', 'Lena Fischer'], [14.5, 15, 'One to one', 'Imogen Kerr']] },
+  { id: 'nile', name: 'Nile', seats: 8, floor: 3, walk: 2, has: ['screen', 'video'], busy: [[8.5, 9.5, 'Support hand-over', 'Omar Haddad'], [14, 15, 'Project review', 'Lena Fischer'], [16.5, 17.5, 'Customer demo', 'Theo Lindqvist']] },
+  { id: 'cedar', name: 'Cedar', seats: 12, floor: 2, walk: 4, has: ['screen', 'video', 'board'], busy: [[10, 12, 'Planning day', 'Priya Raghunathan'], [15.5, 17, 'Supplier meeting', 'Omar Haddad']] },
+  { id: 'atlas', name: 'Atlas', seats: 20, floor: 1, walk: 6, has: ['screen', 'video'], busy: [[9, 17, 'Safety training', 'Imogen Kerr']] }];
+const THINGS = { screen: ['Screen', 'monitor'], video: ['Video calls', 'video'], board: ['Whiteboard', 'edit'] }, room = (id) => ROOMS.find((r) => r.id === id), clear = (r, a, b) => b <= SHUT && !r.busy.some((x) => a < x[1] - .001 && b > x[0] + .001), until = (r, a) => Math.min(SHUT, ...r.busy.filter((x) => x[0] >= a - .001).map((x) => x[0])), things = (r) => r.has.map((k) => THINGS[k][0].toLowerCase()).join(', ').replace(/^./, (c) => c.toUpperCase());
+
+/* ---------- This option: the room is one field of the meeting, and follows its time and people ---------- */
+const ALL = ['Theo Lindqvist', 'Priya Raghunathan', 'Malik Osei', 'Lena Fischer', 'Imogen Kerr', 'Omar Haddad', 'Sofia Brandt', 'Jun Watanabe', 'Amara Nwosu', 'Kit Dawson', 'Rosa Vidal']; let who = ALL.slice(0, { 'no-room': 11 }[ui.state] || 4), a = 15, len = 1, pick = { chosen: 'harbour', 'room-taken': 'harbour', sent: 'harbour' }[ui.state] || null, wide = false;
+if (ui.state === 'room-taken') a = 16; if (ui.state === 'no-room') a = 15.5; const n = () => who.length + 1, fits = (r) => r.seats >= n(), ok = (r) => fits(r) && clear(r, a, a + len), init = (p) => p.split(' ').map((x) => x[0]).join('');
+$('#a').innerHTML = Array.from({ length: 12 }, (_, i) => 15 + i / 4).map((h) => `<option value="${h}">${tm(h)}</option>`).join('');
+const next = (r) => { for (let h = 15; h + len <= SHUT; h += .25) if (h > a - .001 && clear(r, h, h + len)) return h; for (let h = a; h >= 15; h -= .25) if (clear(r, h, h + len)) return h; return null; }, best = () => ROOMS.filter(ok).sort((x, y) => x.seats - y.seats || x.walk - y.walk);
+function draw(to) {
+  $('#a').value = a; $('#len').value = len; $('#people').innerHTML = `<span class="ui-token">You</span>${who.map((p, i) => `<span class="ui-token">${p}<button type="button" data-off="${i}" aria-label="Remove ${p}">${ic('x', 'sm')}</button></span>`).join('')}`; $('#add').innerHTML = `<option value="">Add a person</option>${ALL.filter((p) => !who.includes(p)).map((p) => `<option>${p}</option>`).join('')}`; $('#add').disabled = who.length === ALL.length;
+  const free = best(), r = pick && pick !== 'none' && room(pick), bad = r && !ok(r); $('#sub').textContent = free.length ? `${free.length} free for ${n()} people, ${span(a, a + len)}. Best fit first.` : `No room for ${n()} people is free ${span(a, a + len)}.`;
+  if (bad) { const small = !fits(r), h = small ? null : next(r), alt = free[0], x = r.busy.find((b) => a < b[1] && a + len > b[0]); $('#clash').innerHTML = `<div class="ui-alert ui-alert--warn" role="alert">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${small ? `${r.name} has ${r.seats} seats, you are ${n()}` : a + len > SHUT ? 'The office closes at 6:00 pm' : `${r.name} is taken from ${tm(x[0])} to ${tm(x[1])}`}</p><div class="acts">${alt ? `<button class="ui-btn ui-btn--sm" type="button" data-room="${alt.id}">Use ${alt.name}</button>` : ''}${h !== null ? `<button class="ui-btn ui-btn--sm" type="button" data-at="${h}">Keep ${r.name}, start ${tm(h)}</button>` : ''}</div></div></div>`; } else $('#clash').innerHTML = '';
+  let list = wide ? [...free, ...ROOMS.filter((x) => !ok(x))] : free.slice(0, 3); if (r && !list.includes(r)) list = [r, ...list]; const later = !free.length ? ROOMS.filter(fits).map((x) => ({ x, h: next(x) })).filter((y) => y.h !== null && !(bad && y.x === r)).sort((p, q) => Math.abs(p.h - a) - Math.abs(q.h - a)) : [];
+  $('#pick').innerHTML = list.map((x) => { const y = ok(x); return `<label><input class="ui-radio" type="radio" name="room" value="${x.id}" ${pick === x.id ? 'checked' : ''} ${y || pick === x.id ? '' : 'disabled'}><span class="ui-two ui-two--wrap"><span>${x.name}</span><small>${x.seats} seats. ${things(x)}. Level ${x.floor}</small></span><span class="ui-small pick__end">${y ? 'Free' : !fits(x) ? 'Too small' : 'Taken'}</span></label>`; }).join('') + `<label><input class="ui-radio" type="radio" name="room" value="none" ${pick === 'none' ? 'checked' : ''}><span>No room, video call only</span></label>` + (later.length ? later.slice(0, 2).map(({ x, h }) => `<button class="more" type="button" data-room="${x.id}" data-at="${h}">Move to ${tm(h)}, ${x.name} is free</button>`).join('') : '') + (free.length < ROOMS.length ? `<button class="more" type="button" id="all" aria-expanded="${wide}">${wide ? 'Show only what fits' : `Show all ${ROOMS.length} rooms`}</button>` : '');
+  if (to) $(to)?.focus();
+}
+$('#a').onchange = (e) => { a = +e.target.value; draw(); }; $('#len').onchange = (e) => { len = +e.target.value; draw(); }; $('#add').onchange = (e) => { if (e.target.value) { who.push(e.target.value); draw('#add'); } };
+$('#rooms').addEventListener('change', (e) => { pick = e.target.value; $('.ui-error')?.remove(); $('#clash').innerHTML = ''; draw(`[value="${pick}"]`); });
+$('#meet').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.off) { who.splice(+d.off, 1); draw($('[data-off]') ? '[data-off]' : '#add'); } else if (d.room || d.at) { if (d.room) pick = d.room; if (d.at) a = +d.at; draw(`[value="${pick}"]`); ui.say(`${room(pick).name}, ${span(a, a + len)}`); } else if (b.id === 'all') { wide = !wide; draw('#all'); } });
+$('#meet').addEventListener('submit', (e) => { e.preventDefault(); const r = pick && pick !== 'none' && room(pick); $('#rooms .ui-error')?.remove(); if (!pick || (r && !ok(r))) { if (!pick) $('#pick').insertAdjacentHTML('afterend', `<p class="ui-error" role="alert">${ic('alert', 'sm')}<span>Choose a room, or “No room, video call only”</span></p>`); ($('#clash button') || $('#pick input:not(:disabled)')).focus(); return; } sent(); });
+function sent() { const r = pick !== 'none' && room(pick); $('#meet').hidden = true; const d = $('#done'); d.hidden = false; d.innerHTML = `<div><h1 tabindex="-1">Invitation sent</h1><p class="ui-muted">${esc($('#t').value || 'Meeting')}, today ${span(a, a + len)}</p></div><dl class="ui-dl ui-dl--start"><dt>Room</dt><dd>${r ? `${r.name}, Level ${r.floor}. Held for this meeting` : 'Video call, link in the invitation'}</dd><dt>People</dt><dd>You, ${who.join(', ')}</dd></dl><p class="ui-small ui-muted">${r ? 'If you move or cancel the meeting, the room moves or is given back with it.' : ''}</p><div><button class="ui-btn" type="button" id="back">Change the meeting</button></div>`; $('h1', d).focus(); $('#back').onclick = () => { d.hidden = true; $('#meet').hidden = false; $('#t').focus(); }; }
+draw(); if (ui.state === 'sent') sent();
+</script>
+</body>
+</html>

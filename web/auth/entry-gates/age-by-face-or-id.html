@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age check by face, ID or wallet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+.mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--bad); color: var(--text); font-size: 14px; font-weight: 700; flex: none; } .mark--lg { width: 72px; height: 72px; border-width: 5px; font-size: 28px; }
+  .poster { display: block; width: 100%; } .n1 { fill: color-mix(in oklab, var(--accent) 34%, var(--strong)); } .n2 { fill: color-mix(in oklab, var(--accent) 12%, var(--strong)); } .n3 { fill: var(--strong); } .n4 { fill: color-mix(in oklab, var(--c2) 55%, var(--surface)); }
+  .film { background: var(--surface); min-height: calc(100dvh - 60px); } .film .poster { height: 300px; } .film__text { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 14px; } .film__text p { margin: 0; } .film__facts { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+  .what { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .what b { display: block; font-weight: var(--fw-strong); } .what small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .what .poster { width: 72px; height: 72px; border-radius: var(--r-md); flex: none; }
+  .no { width: 44px; height: 44px; color: var(--text-muted); }
+  .ways { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .ways li + li { border-top: 1px solid var(--line); }
+  .way { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .way:hover { background: var(--wash-1); } .way:focus-visible { outline-offset: -3px; } .way > .ui-icon { flex: none; color: var(--accent); } .way > .ui-icon:last-child { color: var(--text-muted); } .way span { flex: 1; min-width: 0; } .way b { display: block; font-weight: var(--fw-medium); } .way small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .cam { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 86%, var(--surface)); overflow: hidden; } .cam svg { width: 100%; height: 100%; }
+  .wall { fill: oklch(.32 .04 235); } .skin { fill: oklch(.83 .06 55); } .hair { fill: oklch(.31 .03 45); } .top { fill: oklch(.66 .07 235); } .eye { fill: none; stroke: oklch(.25 .02 45); stroke-width: 3; stroke-linecap: round; }
+  .oval { fill: none; stroke: oklch(1 0 0); stroke-width: 4; } .run { fill: none; stroke: oklch(.78 .17 150); stroke-width: 6; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1s linear; }
+  .idc { fill: oklch(.97 .005 235); } .idc2 { fill: oklch(.88 .03 235); } .idt { fill: oklch(.55 .02 235); }
+  .say { margin: 0; min-height: 24px; text-align: center; font-weight: var(--fw-medium); } .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: var(--fs-13); line-height: 20px; } .facts li { display: flex; gap: 8px; } .facts .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+  .foot { display: flex; gap: 10px; } .foot .ui-btn { flex: 1; justify-content: center; } .ok { width: 44px; height: 44px; color: var(--good); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+const POSTER = '<svg class="poster" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="n1" d="M0 0h640v300H0z"/><circle class="n4" cx="508" cy="74" r="34"/><path class="n2" d="M0 190h54v-60h62v84h40v-120h70v96h38v-52h66v76h46v-140h58v110h44v-44h72v70h90v90H0z"/><path class="n4" d="M178 112h8v12h-8zm18 0h8v12h-8zm-18 26h8v12h-8zm196-46h8v12h-8zm18 26h8v12h-8zM76 150h8v12h-8zm196 6h8v12h-8zm232 26h8v12h-8z"/><path class="n3" d="M0 246c120-18 220 14 330 0s210-12 310 4v50H0z"/></svg>';
+const FILM = { name: 'The Long Night Shift', facts: 'Thriller, 2026, 1 h 52 min', why: 'Strong violence and strong language' };
+const watch = (how) => { go('<header class="bar">' + BRAND + '<div class="bar__end"><button type="button" class="ui-btn ui-btn--ghost" data-reset>Start the demo again</button></div></header><main class="film">' + POSTER + '<div class="film__text"><h1 tabindex="-1">' + FILM.name + '</h1><p class="film__facts"><span class="mark">18</span>' + FILM.facts + '</p><p>A nurse finds a stranger’s phone at two in the morning. It keeps ringing.</p><div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">' + ui.icon('play') + 'Play</button></div><p class="ui-small ui-muted">' + how + '</p></div></main>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const others = () => '<div class="stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-go="other">Films for everyone</button><button type="button" class="ui-btn ui-btn--lg" data-go="home">Go to the start page</button></div>';
+const elsewhere = (name) => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">' + name + '</h1><p>The product goes on here.</p></div><button type="button" class="ui-btn ui-btn--lg" data-reset>Start the demo again</button></main></div>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const forget = () => { try { sessionStorage.removeItem('hf-age'); } catch { /* private window */ } };
+
+
+const card = (html, focus = true) => go('<div class="gate">' + BRAND + '<main class="card">' + html + '</main></div>', focus), on = (s, fn) => $$(s, app).forEach((b) => { b.onclick = fn; });
+const FACE = '<svg viewBox="0 0 400 300" aria-hidden="true"><path class="wall" d="M0 0h400v300H0z"/><path class="top" d="M96 300c6-60 48-82 104-82s98 22 104 82z"/><path class="skin" d="M182 190h36v44a18 18 0 0 1-36 0z"/><ellipse class="skin" cx="200" cy="142" rx="54" ry="66"/><path class="hair" d="M142 150c-12-72 20-96 60-96s70 26 56 96c-4-28-14-44-34-52-24 12-50 10-64 10-10 8-16 22-18 42z"/><path class="eye" d="M174 142h12M214 142h12M184 176c10 8 22 8 32 0"/><ellipse class="oval" cx="200" cy="142" rx="82" ry="100"/><ellipse class="run" pathLength="100" cx="200" cy="142" rx="82" ry="100"/></svg>';
+const IDC = '<svg viewBox="0 0 400 300" aria-hidden="true"><path class="wall" d="M0 0h400v300H0z"/><rect class="idc" x="62" y="64" width="276" height="172" rx="12"/><rect class="idc2" x="82" y="92" width="74" height="94" rx="4"/><circle class="top" cx="119" cy="126" r="18"/><path class="top" d="M90 186c2-24 14-32 29-32s27 8 29 32z"/><path class="idt" d="M176 98h70v8h-70zM176 122h120v10h-120zM176 150h50v8h-50zM176 168h92v10h-92zM82 204h200v8H82z"/><rect class="oval" x="50" y="52" width="300" height="196" rx="18"/><rect class="run" pathLength="100" x="50" y="52" width="300" height="196" rx="18"/></svg>';
+const WAYS = { face: ['user', 'A look at your face', 'About 10 seconds. No ID, no name.'], id: ['card', 'A photo of your ID', 'About a minute. Passport, licence or ID card.'], wallet: ['lock', 'An ID app on your phone', 'It only tells us that you are over 18.'] };
+const ways = (skip) => '<ul class="ways">' + Object.entries(WAYS).filter(([k]) => k !== skip).map(([k, [i, t, s]]) => '<li><button type="button" class="way" data-way="' + k + '">' + ui.icon(i) + '<span><b>' + t + '</b><small>' + s + '</small></span>' + ui.icon('chevron-right', 'sm') + '</button></li>').join('') + '</ul>';
+const link = () => on('[data-way]', (e) => ({ face, id, wallet })[e.currentTarget.dataset.way]());
+const choose = (focus) => { card('<div><h1 tabindex="-1">Show that you are over 18</h1><p>The law asks us to check, for “' + FILM.name + '” and other films for adults. Once is enough.</p></div>' + ways() + '<ul class="facts"><li>' + ui.icon('lock', 'sm') + '<span>We learn only “over 18: yes or no”. Pictures are deleted at once.</span></li></ul><button type="button" class="ui-btn ui-btn--link" data-no>Not now</button>', focus); link(); on('[data-no]', () => elsewhere('Films for everyone')); };
+/* The camera: a line runs round the frame while it looks */
+const look = (title, pic, says, then, focus = true) => { card('<div><h1 tabindex="-1">' + title + '</h1></div><div class="cam">' + pic + '</div><p class="say" role="status">' + says[0] + '</p><div class="foot"><button type="button" class="ui-btn ui-btn--lg" data-back>Another way</button></div>', focus); on('[data-back]', () => choose(true)); const run = $('.run', app); says.forEach((s, i) => later(() => { $('.say', app).textContent = s; run.style.strokeDashoffset = 100 - ((i + 1) / says.length) * 100; }, 60 + i * 1100)); later(then, 60 + says.length * 1100 + 150); };
+let unsure = false;
+const face = () => look('Look at the camera', FACE, ['Put your face in the oval', 'Turn your head a little', 'Hold still'], () => (unsure ? close(true) : done('Your face looks well over 18.')));
+const id = () => look('Hold your ID in the frame', IDC, ['Front of the ID, all four corners', 'Hold still', 'Reading the date of birth'], () => done('Your ID says you are over 18.'));
+const wallet = () => { card('<div><h1 tabindex="-1">Open your ID app</h1><p>It asks: “Tell Pellmere that you are over 18?” Say yes there.</p></div><p class="say" role="status"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span> Waiting for your app</p><div class="foot"><button type="button" class="ui-btn ui-btn--lg" data-back>Another way</button></div>'); on('[data-back]', () => choose(true)); later(() => done('Your ID app confirmed it.'), 2600); };
+const done = (how) => { card(ui.icon('check-circle').replace('ui-icon', 'ui-icon ok') + '<div><h1 tabindex="-1">You are in</h1><p>' + how + ' The picture is deleted. We keep only “over 18”, with your account.</p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-watch>Watch the film</button>'); on('[data-watch]', () => watch('Age checked on 28 December 2026. You will not be asked again.')); };
+const close = (focus) => { card('<div><h1 tabindex="-1">We cannot tell from your face</h1><p>You look close to 18, and a guess can be out by two years. An ID settles it.</p></div>' + ways('face') + '<button type="button" class="ui-btn ui-btn--link" data-no>Not now</button>', focus); link(); on('[data-no]', () => elsewhere('Films for everyone')); };
+const refused = (focus) => { card('<div><h1 tabindex="-1">Your ID says you are under 18</h1><p>You can watch this film from 14 May 2028. The photo of your ID is deleted.</p></div>' + others() + '<p class="ui-small ui-muted">Is that wrong? <button type="button" class="ui-link" data-redo>Check again with another ID</button></p>', focus); $$('[data-go]', app).forEach((b) => { b.onclick = () => elsewhere(b.textContent); }); on('[data-redo]', id); };
+const begin = () => { unsure = false; choose(true); };
+document.addEventListener('ui:state', () => { const s = ui.state; unsure = s === 'close-to-18'; ({ 'face-scan': () => face(), 'close-to-18': () => close(false), 'under-18': () => refused(false), passed: () => done('Your face looks well over 18.') }[s] ?? (() => choose(false)))(); });
+</script>
+</body>
+</html>

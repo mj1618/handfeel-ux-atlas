@@ -3,7 +3,7 @@
   "name": "Product lists and shop filters",
   "section": "storefront",
   "job": "Let shoppers get from many products to the few worth opening or buying.",
-  "summary": "Grid with filters, spec list, quick add, shop by what you own, quiz, order form, menu, shop the look, size line-up.",
+  "summary": "Filters, spec list, quick add, deliver-to bar, what you own, quiz, order form, menu, looks and sizes.",
   "usefulness": 72,
   "aka": [
     "product listing page",
@@ -29,7 +29,13 @@
     "parts finder",
     "my garage",
     "find ink for my printer",
-    "compatible products"
+    "compatible products",
+    "deliver to",
+    "delivery location selector",
+    "ship-to bar",
+    "postcode checker",
+    "delivery area check",
+    "location selector"
   ],
   "tags": [
     "shop",
@@ -43,7 +49,10 @@
     "hotspots",
     "compatibility",
     "fitment",
-    "saved device"
+    "saved device",
+    "delivery",
+    "location",
+    "postcode"
   ],
   "decide": [
     {
@@ -90,6 +99,11 @@
       "if": "Size decides and pictures mislead: lamps, furniture, plants or luggage",
       "use": "size-line-up",
       "because": "All products stand at one scale, so people see what fits their space. Put it beside a normal grid."
+    },
+    {
+      "if": "Stock, days or prices depend on where the customer is",
+      "use": "deliver-to-bar",
+      "because": "The place is set once in the header, and every product then shows a day that is true. It goes on top of any of the other lists."
     }
   ],
   "compare": {
@@ -173,6 +187,14 @@
         "10 to 100",
         "Three on a shelf",
         "Exact sizes, cut-out pictures"
+      ],
+      "deliver-to-bar": [
+        "Your place, then the day",
+        "4 to 8",
+        "No, product page first",
+        "20 to thousands",
+        "Good, place in its own line",
+        "High: stock and days per area"
       ]
     }
   },
@@ -199,7 +221,9 @@
     "\"Add all 3\" that still says so after it worked: one press too many buys the set twice. Show what is in the basket, and only top up.",
     "A quiz or a full-screen filter sheet that ignores the browser's Back button. One press and all answers are gone.",
     "\"Fits\" on a product nobody has checked. Keep three answers: fits, does not fit, not known, and say what to measure for the third.",
-    "A saved car or printer that silently hides products months later. Name it above the list, with one press to show everything."
+    "A saved car or printer that silently hides products months later. Name it above the list, with one press to show everything.",
+    "A guessed place that is shown as a fact. Say that it is a guess, and let people correct it in one press.",
+    "Asking for the postcode in a window over the shop before anything can be seen."
   ],
   "usedIn": [
     "shop-home-pages",
@@ -212,7 +236,9 @@
     "search-boxes",
     "product-pages",
     "baskets",
-    "comparisons"
+    "comparisons",
+    "address-fields",
+    "shop-promises"
   ],
   "sources": [
     {
@@ -387,6 +413,22 @@
       "publisher": "Shopify App Store",
       "howUsed": "The chosen vehicle stays across pages and visits, and things that fit everything always stay in the list.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Smart Delivery Estimates",
+      "url": "https://woocommerce.com/document/smart-delivery-estimates/",
+      "publisher": "WooCommerce",
+      "howUsed": "Guesses the place from the connection, shows the day on lists and product pages, and has \"Change\" with a postcode when the guess is wrong. Basis for the guessed state and for one place that counts for the whole shop.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Postcode checker",
+      "url": "https://buunto.helpscoutdocs.com/article/81-postcode-checker",
+      "publisher": "Buunto",
+      "howUsed": "Confirms the postcode, keeps a Change button beside it, and says plainly when a place is not served. Basis for the wording and the refused postcode in deliver-to-bar.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -988,6 +1030,128 @@
       "apps": [
         "commerce",
         "booking"
+      ]
+    },
+    {
+      "id": "deliver-to-bar",
+      "name": "Deliver-to bar",
+      "usefulness": 43,
+      "idea": "The header says where you are; every product shows the day it can be there, or that it cannot.",
+      "bestFor": "Large or fresh goods, several store rooms, big countries: wherever the day and the cost depend on the address.",
+      "avoidWhen": "Everything goes everywhere in the same few days for the same price. Then one line beside the buy button is enough.",
+      "tradeoffs": {
+        "gains": [
+          "People see before they choose what reaches them in time",
+          "Asked once, true on every page and in the basket",
+          "\"Not sent here\" is found out on the list, not at the end of the checkout"
+        ],
+        "costs": [
+          "Needs stock and delivery days for each area, live",
+          "Takes a place in the header for good",
+          "A wrong guess shows wrong days until somebody notices"
+        ]
+      },
+      "seenIn": [
+        "Amazon (Deliver to, in the header)",
+        "WooCommerce Smart Delivery Estimates"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "In the header, right after the name of the shop: a button with a pin, \"Deliver to\" in small and the place under it, \"Carlton 3053\", and a small arrow",
+          "Above the list: title with the number of products, then a tick box \"Here by Thursday 31 December (13)\", and Sort with \"Soonest here\" among the choices",
+          "Card: picture, name, price, then a truck with \"Here Wednesday 30 December\" and below it \"Free delivery\" or \"Delivery $49\"",
+          "The dialog \"Where should we deliver?\": saved addresses with a tick at the current one, a field for another postcode or town with matches below, and \"Use where I am now\""
+        ],
+        "flow": [
+          "The place comes from the last visit, the account, or a guess from the connection, in this order",
+          "The button opens the dialog. A press on an address sets it and closes at once, there is no Save",
+          "Typing the first digits or letters gives up to five matches, the first one marked. Enter takes it",
+          "Days, prices, order and the number at the tick box change in place. The page does not jump. A note says for which place it now counts, and how many cannot be sent there",
+          "The product page and the basket use the same place"
+        ],
+        "behaviour": [
+          "Working days from the nearest store room that has it. Weekends and public holidays do not count. The day is written in full, never as \"2 to 3 days\"",
+          "What cannot be sent there stays in the list, at the end, with the reason. What is out of stock comes before it, with the day it could be here",
+          "The tick box shows only what arrives within three working days. If nothing does after a change of place, the tick is taken off by itself, so nobody meets an empty list",
+          "Something in the basket that cannot go to the new place is named above the list, with \"Take it out\" and \"Change place\"",
+          "A guess is said to be one: a small box under the button asks \"You seem to be near Melbourne\" with \"That is right\" and \"Change\". It asks once and covers no more than that",
+          "Without a place the shop works: cards say \"In stock\", and one line above the list offers to choose a place",
+          "Postcode and town are enough. The street is asked for in the checkout, where the postcode is filled in already"
+        ],
+        "states": [
+          "Default: Carlton 3053, most lamps here in two working days",
+          "No place: \"Choose a place\" in the header and one line above the list. No days, no tick box",
+          "Guessed: the small question under the button",
+          "Choosing: the dialog with two saved addresses",
+          "Far away: Perth 6000, some from the store room there in two days, the others in January for $49",
+          "Not delivered: Christmas Island 6798, tall lamps last with \"Not sent to Christmas Island\", and a lamp in the basket that has to go"
+        ],
+        "keyboard": [
+          "Tab: the place is the first stop after the name of the shop",
+          "Enter: opens the dialog",
+          "In the field, Down and Up move through the matches and Enter takes one",
+          "Escape: closes without a change. The focus returns to the button"
+        ],
+        "phone": "The place becomes a line of its own under the header, over the full width: \"Deliver to Carlton 3053\". It scrolls away with the header. The dialog comes up from the bottom. The question about a guess stands under the line and pushes the page down.",
+        "a11y": [
+          "The button is read as \"Deliver to Carlton 3053\" and says that it opens a dialog",
+          "The field is a combobox with a list of places",
+          "The number of products and the note are announced after a change",
+          "\"Not sent\" has words and a cross, not only grey"
+        ],
+        "copy": [
+          "\"Here Wednesday 30 December\", not \"Dispatched within 24 h\"",
+          "Give the reason: \"Over 140 cm, too long for the plane\"",
+          "Say why you ask: \"Only used to show days and prices\"",
+          "Unknown postcode: \"We do not know that postcode. Check the four digits.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A line under the header. The dialog is a sheet, and the position of the phone is offered first"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "In the header as on a desk"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Not asked: the kiosk knows its shop, and shows the shelf or the day of collection"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "The car knows where it is: show the nearest shop that has it, not a delivery day"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Can it be here by Thursday?\" is answered for the address of the account"
+        }
+      ],
+      "alternatives": [
+        "grid-with-filters",
+        "shop-promises/promises-beside-buy-button",
+        "address-fields/use-my-location",
+        "maps"
+      ],
+      "states": [
+        "default",
+        "no-place",
+        "guessed",
+        "choosing",
+        "far-away",
+        "not-delivered"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

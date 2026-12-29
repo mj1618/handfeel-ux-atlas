@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed by your organisation notice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 780px; margin-inline: auto; }
+.mbar { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .mbar > .ui-icon { flex: none; } .mbar > div { flex: 1 1 260px; min-width: 0; }
+.set { list-style: none; padding: 0; } .set li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px var(--sp-6); padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: center; } .set .ui-label, .set h2 { font-size: var(--fs-14); font-weight: var(--fw-medium); }
+.why .ui-link { display: inline-block; min-height: 24px; } .fix { display: flex; gap: var(--sp-2); align-items: center; min-height: var(--h-lg); } .fix .ui-icon { flex: none; color: var(--text-muted); } .why { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .set li { grid-template-columns: minmax(0, 1fr); } .why { grid-column: 1; } .set li.is-switch { grid-template-columns: minmax(0, 1fr) auto; } .mbar .ui-btn { width: 100%; } .mbar > div { flex-basis: 200px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <h1>Invoice defaults</h1>
+  <div class="mbar" role="region" aria-label="Managed settings"><i data-ui-icon="building"></i><div><p class="ui-strong" id="bt" tabindex="-1"></p><p class="ui-small" id="bd"></p></div><span id="bb"></span></div>
+  <ul class="set" id="set"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><form id="af" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask for a change</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="what">Setting</label><span class="ui-select"><select id="what"></select></span></div><div class="ui-field"><label class="ui-label" for="why">What do you need, and why?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden></p></div><p class="ui-small ui-muted">Goes to Priya Raghunathan at Harrow Group, with your name and the setting as it is now.</p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to Priya</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const DEF = { terms: '30 days', late: 'No late fee', remind: '7 days after the due date', copy: 'Off', round: 'To the cent', foot: '' };
+const NOW = { terms: '14 days', late: '2% after 14 days', remind: '7 days after the due date', copy: 'On', round: 'To the cent', foot: 'Thank you for your business. Bank details are on page 2.' };
+const SET = [['terms', 'Payment terms', ['On receipt', '7 days', '14 days', '30 days', '60 days']], ['late', 'Late fee', ['No late fee', '1% after 30 days', '2% after 14 days', '$25.00 after 14 days']], ['remind', 'First reminder', ['Never', '3 days after the due date', '7 days after the due date', '14 days after the due date']], ['copy', 'Send me a copy of every invoice', 'switch'], ['round', 'Round the total', ['To the cent', 'To 5 cents', 'To the dollar']], ['foot', 'Text at the bottom', 'text']];
+const words = (id, x) => id === 'foot' ? (x ? '“' + x + '”' : 'No text') : x;
+const WHY = { terms: 'The same in all 4 companies of the group', late: 'Checked by the group’s lawyer in March', copy: 'Invoices are archived by the group for tax', remind: 'One reminder rhythm for shared customers', round: 'Needed for the group’s bank matching', foot: 'Text with the legal details of the group' };
+const whole = S === 'whole-page', nobody = S === 'no-contact', L = whole ? SET.map(s => s[0]) : ['terms', 'late', 'copy'], asked = new Set(S === 'asked' ? ['terms'] : []), title = id => SET.find(s => s[0] === id)[1];
+function bar() { $('#bt').textContent = whole ? 'Harrow Group manages this page' : `Harrow Group manages ${L.length} of these ${SET.length} settings`; $('#bd').textContent = nobody ? 'They were set by a sign-in rule. We do not know who looks after it: ask your IT team, and give them the code HG-INV-2.' : `${whole ? 'You see what counts, but cannot change it. ' : ''}Priya Raghunathan can change them for you.`; $('#bb').innerHTML = nobody ? '<button class="ui-btn" data-ui-copy="HG-INV-2">Copy code</button>' : '<button class="ui-btn" data-ask="">Ask for a change</button>'; }
+$('#set').innerHTML = SET.map(([id, t, o]) => L.includes(id) ? `<li id="s-${id}"></li>` : `<li${o === 'switch' ? ' class="is-switch"' : ''}><label class="ui-label" for="${id}">${t}</label>${o === 'switch' ? `<span><input class="ui-switch" type="checkbox" role="switch" id="${id}" checked></span>` : o === 'text' ? `<input class="ui-input" id="${id}" value="${NOW[id]}">` : `<span class="ui-select"><select id="${id}">${o.map(x => `<option${x === NOW[id] ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`}</li>`).join('');
+const locked = id => { document.getElementById('s-' + id).innerHTML = `<h2>${title(id)}</h2><p class="fix">${ui.icon('lock', 'sm')}<span>${esc(words(id, NOW[id]))}<span class="ui-sr">, fixed by Harrow Group</span></span></p><p class="why">${nobody ? 'Fixed by your organisation' : WHY[id]}. ${nobody ? '' : asked.has(id) ? 'You asked Priya today. <button class="ui-link" data-un="' + id + '">Take it back</button>' : `<button class="ui-link" data-ask="${id}" aria-label="Ask to change ${title(id)}">Ask to change</button>`}</p>`; };
+L.forEach(locked); bar(); $('#what').innerHTML = L.map(id => `<option value="${id}">${title(id)}: ${esc(words(id, NOW[id]))}</option>`).join('');
+const err = t => { $('#why-e').hidden = !t; $('#why-e').textContent = t; t ? $('#why').setAttribute('aria-invalid', 'true') : $('#why').removeAttribute('aria-invalid'); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'), u = e.target.closest('[data-un]'); if (b) { $('#what').value = b.dataset.ask || L.find(id => !asked.has(id)) || L[0]; err(''); ui.open('ask', b); $('#why').focus(); } if (u) { const id = u.dataset.un; asked.delete(id); locked(id); document.querySelector(`#s-${id} [data-ask]`).focus(); ui.toast('Taken back. Priya no longer sees it'); } });
+$('#af').addEventListener('submit', e => { e.preventDefault(); if (!$('#why').value.trim()) { err('Write one line, so Priya can decide'); return $('#why').focus(); } const id = $('#what').value; asked.add(id); $('#why').value = ''; ui.close('ask', 'sent'); locked(id); requestAnimationFrame(() => document.querySelector(`#s-${id} [data-un]`).focus()); ui.toast('Sent to Priya. The answer comes by email'); });
+$('#set').addEventListener('change', () => ui.toast('Saved', { replace: 'saved' }));
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play and pause button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .play { border-radius: 50%; flex: none; } .play svg { margin: 0; }
+  .calls { margin: 0; padding: 0; list-style: none; } .calls li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); } .calls li:first-child { border-top: 0; }
+  .calls .ui-range { grid-column: 2; width: 100%; margin: 2px 0 0; } .calls .at { grid-column: 3; color: var(--text-muted); font-size: var(--fs-13); } .calls .ui-two { grid-column: 2 / -1; } .calls .play { grid-row: 1 / span 2; }
+  .film { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--strong); color: var(--on-strong); aspect-ratio: 16 / 10; } .film > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .film .play { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; background: var(--on-strong); color: var(--strong); border: 0; } .film .play:hover { background: color-mix(in oklab, var(--on-strong) 88%, var(--strong)); } .film .play svg { width: 28px; height: 28px; }
+  .film.is-on .play { left: 10px; top: auto; bottom: 10px; width: 44px; height: 44px; } .film.is-on .play svg { width: 20px; height: 20px; } .film .len { position: absolute; right: 12px; bottom: 12px; padding: 1px 6px; border-radius: var(--r-sm); background: var(--strong); font-size: var(--fs-13); }
+  .film .truck { animation: go 6s linear infinite; animation-play-state: paused; } .film.is-on .truck { animation-play-state: running; } @keyframes go { from { transform: translateX(-90px); } to { transform: translateX(330px); } }
+  .strip { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 0; mask-image: linear-gradient(90deg, transparent, var(--text) 8% 92%, transparent); } .strip ul { display: flex; gap: 40px; width: max-content; margin: 0; padding: 0 20px; list-style: none; font-weight: var(--fw-strong); color: var(--text-muted); animation: slide 24s linear infinite; } .strip.is-off ul { animation-play-state: paused; } @keyframes slide { to { transform: translateX(-50%); } }
+  .motion { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; } .motion p { margin: 0; flex: 1 1 200px; }
+  @media (prefers-reduced-motion: reduce) { .strip ul { animation: slide 24s linear infinite !important; } .strip.is-off ul { animation-play-state: paused !important; } }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Play and pause button</h1>
+<section class="cell c7"><h2>Two states in one button</h2><div class="ui-card"><ul class="calls" id="calls"></ul></div></section>
+<section class="cell c5"><h2>Over a picture</h2><div class="film" id="film"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g opacity=".6"><path d="M0 160h320M24 160V74l44-26 44 26v86M50 160v-44h36v44M150 160V92h74v68M164 106h16v14h-16zM194 106h16v14h-16zM250 160v-50h48v50"/></g><g class="truck"><path fill="var(--strong)" d="M10 132h50v26H10zM60 140h16l8 10v8H60z"/><circle cx="24" cy="160" r="6" fill="var(--strong)"/><circle cx="70" cy="160" r="6" fill="var(--strong)"/></g></svg><button class="ui-btn ui-btn--icon play" id="film-b"></button><span class="len ui-num" id="len"></span></div><p class="note">How we deliver. Press the picture or the button.</p></section>
+<section class="cell c12"><h2>Pause anything that moves by itself</h2><div class="strip" id="strip"><ul></ul></div><div class="motion"><button class="ui-btn" id="motion"></button><p class="ui-small ui-muted" id="motion-n"></p></div></section>
+<section class="cell c3"><h2>Paused</h2><button class="ui-btn ui-btn--icon ui-btn--lg play" data-s aria-label="Play"><i data-g="play"></i></button></section>
+<section class="cell c3"><h2>Playing</h2><button class="ui-btn ui-btn--icon ui-btn--lg play" data-s aria-label="Pause"><i data-g="pause"></i></button></section>
+<section class="cell c3"><h2>Loading</h2><button class="ui-btn ui-btn--icon ui-btn--lg play" aria-busy="true" aria-label="Loading"><i data-g="play"></i></button></section>
+<section class="cell c3"><h2>At the end</h2><button class="ui-btn ui-btn--icon ui-btn--lg play" data-s aria-label="Play again"><i data-ui-icon="refresh"></i></button></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const ICON = { play: '<path d="M6 4v12l10-6z"/>', pause: '<path d="M6 4h3v12H6zM11 4h3v12h-3z"/>' };
+const glyph = (k) => (ICON[k] ? `<svg class="ui-icon" viewBox="0 0 20 20" style="fill:currentColor;stroke:none" aria-hidden="true">${ICON[k]}</svg>` : ui.icon(k));
+document.querySelectorAll('[data-g]').forEach((i) => { i.outerHTML = glyph(i.dataset.g); });
+const CALLS = [{ who: 'Harbour Bakery', what: 'Call, today 10:12 am', len: 48, at: 17 }, { who: 'Priya Raghunathan', what: 'Voicemail, yesterday 4:40 pm', len: 22, at: 0 }, { who: 'Bartholomew Fitzgerald-Nakamura', what: 'Call, 23 December', len: 194, at: 0 }];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let on = -1, last = 0, beat = 0, sound = null, film = false, filmAt = 0, wait = 0;
+/* stands in for a recording: soft notes, so you hear that it plays */
+const note = () => { try { sound ||= new AudioContext(); const o = sound.createOscillator(), g = sound.createGain(), t = sound.currentTime; o.frequency.value = [262, 330, 392, 330, 294, 349][beat++ % 6]; g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.connect(g).connect(sound.destination); o.start(t); o.stop(t + 0.36); } catch { /* no sound here */ } };
+$('calls').innerHTML = CALLS.map((c, i) => `<li data-i="${i}"><button class="ui-btn ui-btn--icon ui-btn--lg play"></button><span class="ui-two ui-two--wrap"><span>${esc(c.who)}</span><small>${esc(c.what)}</small></span><input class="ui-range" type="range" min="0" max="${c.len}" step="1" aria-label="Position in the recording of ${esc(c.who)}"><span class="at ui-num"></span></li>`).join('');
+const face = (b, state, name) => { b.innerHTML = glyph({ play: 'play', pause: 'pause', again: 'refresh', wait: 'play' }[state]); b.setAttribute('aria-label', { play: `Play ${name}`, pause: `Pause ${name}`, again: `Play ${name} again`, wait: `Loading ${name}` }[state]); if (state === 'wait') b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); };
+const looks = {};
+function call(i) { const c = CALLS[i], li = $('calls').children[i], s = c.wait ? 'wait' : on === i ? 'pause' : c.at >= c.len ? 'again' : 'play', r = li.querySelector('input'); if (looks[i] !== s) { face(li.querySelector('button'), s, `recording of ${c.who}`); looks[i] = s; } if (+r.value !== Math.floor(c.at)) { r.value = Math.floor(c.at); } r.setAttribute('aria-valuetext', `${mmss(c.at)} of ${mmss(c.len)}`); li.querySelector('.at').textContent = `${mmss(c.at)} / ${mmss(c.len)}`; }
+function play(i) { const c = CALLS[i]; if (c.wait) return; if (on === i) { on = -1; return CALLS.forEach((_, n) => call(n)); } if (film) roll(false); if (c.at >= c.len) c.at = 0;
+  const start = () => { c.wait = false; on = i; c.ready = true; beat = 0; last = performance.now(); wait = 0; CALLS.forEach((_, n) => call(n)); requestAnimationFrame(tick); };
+  on = -1; if (c.ready || i !== 2) start(); else { c.wait = true; CALLS.forEach((_, n) => call(n)); setTimeout(start, 900); } }
+function tick(t) { const d = Math.min(0.25, Math.max(0, (t - last) / 1000)); last = t; if (on >= 0) { const c = CALLS[on]; c.at = Math.min(c.len, c.at + d); wait -= d; if (wait <= 0) { note(); wait = 0.5; } if (c.at >= c.len) { const i = on; on = -1; call(i); ui.say('Finished'); } else call(on); }
+  if (film) { filmAt += d; $('len').textContent = `${mmss(Math.min(74, filmAt))} / 1:14`; if (filmAt >= 74) { filmAt = 0; roll(false); } }
+  if (on >= 0 || film) requestAnimationFrame(tick); }
+$('calls').onclick = (e) => { const b = e.target.closest('button'); if (b) play(+b.closest('li').dataset.i); };
+$('calls').addEventListener('input', (e) => { const i = +e.target.closest('li').dataset.i; CALLS[i].at = +e.target.value; call(i); });
+function roll(yes) { if (yes && on >= 0) play(on); film = yes; $('film').classList.toggle('is-on', yes); face($('film-b'), yes ? 'pause' : 'play', 'film: how we deliver'); if (!yes) $('len').textContent = filmAt ? `${mmss(filmAt)} / 1:14` : '1:14'; if (yes) { last = performance.now(); requestAnimationFrame(tick); } }
+$('film').onclick = () => roll(!film);
+$('strip').firstElementChild.innerHTML = [0, 1].map((n) => ['Harbour Bakery', 'Thornbury School', 'Lindgren Supplies', 'Castellanos Dental', 'Osei Transport', 'Kerr and Daughters'].map((w) => `<li${n ? ' aria-hidden="true"' : ''}>${w}</li>`).join('')).join('');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'); let moving;
+const motion = (yes) => { moving = yes; $('strip').classList.toggle('is-off', !yes); $('motion').innerHTML = `${glyph(yes ? 'pause' : 'play')}${yes ? 'Pause motion' : 'Play motion'}`; $('motion-n').textContent = yes ? 'Stops everything on the site that moves by itself. We remember it.' : 'Nothing moves by itself now, on any page.'; };
+$('motion').onclick = () => { motion(!moving); ui.say(moving ? 'Motion on' : 'Motion paused'); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-s]')) play(0); });
+document.addEventListener('ui:state', () => { const s = ui.state; on = -1; CALLS.forEach((c, i) => { c.at = [17, 0, 0][i]; }); if (s === 'finished') CALLS[0].at = 48; motion(!(calm.matches || s === 'motion-paused')); roll(s === 'playing-film'); CALLS.forEach((_, i) => call(i)); if (s === 'playing') { on = 0; wait = 1e9; last = performance.now(); call(0); requestAnimationFrame(tick); } });
+</script>
+</body>
+</html>

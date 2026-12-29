@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocking wait</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .busy { width: min(440px, calc(100vw - 32px)); padding: 32px 28px 28px; text-align: center; }
+  .busy[open] { display: grid; justify-items: center; gap: 8px; } .busy h2 { margin: 8px 0 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .busy p { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .busy .ui-spinner { width: 40px; height: 40px; border-width: 4px; } .busy > .ui-icon { width: 40px; height: 40px; color: var(--bad); }
+  .busy__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; min-height: 40px; align-items: center; } .busy__acts .ui-small { color: var(--text-muted); }
+  #note:empty { display: none; }
+  @media (max-width: 640px) { .busy { padding: 28px 16px 20px; } .busy__acts, .busy__acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">December 2026</h1><span class="ui-badge" id="badge">Open</span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="go" type="button">Close the month</button></div>
+    <p class="ui-pagehead__lead">Closing locks 214 entries, so nobody can change them afterwards.</p></header>
+  <div id="note"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Entry</th><th>Date</th><th class="is-num">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<dialog class="ui-dialog busy" id="busy" data-ui-strict aria-labelledby="bt" aria-describedby="bp"><div id="mark"></div><h2 id="bt" tabindex="-1" autofocus></h2><p id="bp"></p><div class="busy__acts" id="acts"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id), busy = $('busy'), STAGES = 5500, LAST = 3000;
+  $('rows').innerHTML = [['Pellrowe Interiors, INV-2046', '28 Dec', 2850], ['Rent, Harrow Street', '27 Dec', -4200], ['Tidewater Dental, INV-2041', '24 Dec', 1318.4], ['Freight, Northline', '23 Dec', -286.15], ['Marlow and Finch Property Management, INV-2038', '22 Dec', 12587.3], ['Phone and internet', '21 Dec', -189]].map(r => `<tr><td data-m="title">${r[0]}</td><td data-m="sub">${r[1]}</td><td class="is-num" data-m="end">${ui.money(r[2])}</td></tr>`).join('');
+  let timers = [], canCancel = false;
+  const later = (f, ms) => timers.push(setTimeout(f, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+  function view(title, text, acts, bad) {
+    $('mark').innerHTML = ''; const m = document.createElement('div'); m.innerHTML = bad ? ui.icon('x-circle') : '<span class="ui-spinner" aria-hidden="true"></span>'; $('mark').replaceWith(m.firstChild); busy.firstChild.id = 'mark';
+    $('bt').textContent = title; $('bp').textContent = text; $('acts').innerHTML = acts; canCancel = /data-cancel|data-shut/.test(acts); if (busy.open) ui.say(title + '. ' + text);
+    busy.setAttribute('aria-busy', String(!bad));
+  }
+  const cancel = '<button class="ui-btn ui-btn--lg" type="button" data-cancel>Cancel</button>';
+  const first = () => view('Closing December', 'Checking 214 entries. This usually takes about 10 seconds.', cancel);
+  const last = () => view('Locking the entries', 'Almost finished. Keep this window open.', '<span class="ui-small">This last step cannot be stopped.</span>');
+  const slow = () => view('Still closing December', 'It is taking longer than usual, because the bank feed is updating too. You can cancel, and nothing is changed.', cancel);
+  const failed = () => view('December was not closed', 'The bank feed changed while we were checking. Nothing was locked.', '<button class="ui-btn ui-btn--lg" type="button" data-shut>Back to the page</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-again>Try again</button>', true);
+  const open = () => { if (!busy.open) busy.showModal(); $('bt').focus(); };
+  const shut = (why) => { stop(); busy.close(); if (why) note('info', 'Closing was cancelled', 'Nothing was locked. December is still open.'); $(why ? 'go' : 'h').focus(); };
+  const note = (kind, t, p) => $('note').innerHTML = `<div class="ui-alert ui-alert--${kind}" role="status">${ui.icon(kind === 'good' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p></div></div>`;
+  function done() { shut(); $('go').hidden = true; $('badge').textContent = 'Closed'; note('good', 'December is closed', '214 entries are locked. To change one, reopen the month under Settings.'); }
+  function start(wait) { stop(); $('note').innerHTML = ''; later(() => { $('go').removeAttribute('aria-busy'); first(); open(); later(() => { last(); $('bt').focus(); later(done, LAST); }, STAGES); }, wait); }
+  $('go').addEventListener('click', e => { if (e.currentTarget.getAttribute('aria-busy') === 'true') return; e.currentTarget.setAttribute('aria-busy', 'true'); start(600); });
+  busy.addEventListener('cancel', e => { e.preventDefault(); if (canCancel) shut(!busy.querySelector('[data-shut]')); });
+  busy.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); if (canCancel) shut(!busy.querySelector('[data-shut]')); } });
+  busy.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('cancel' in b.dataset) shut(true); if ('shut' in b.dataset) shut(false); if ('again' in b.dataset) start(0); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state === 'running' ? 'default' : ui.state;
+    if (s === 'page') return; if (s === 'done') return done();
+    if (s === 'default' && !window.hf.preview) return start(0);
+    ({ default: first, 'no-cancel': last, slow, failed })[s](); open();
+  });
+</script>
+</body>
+</html>

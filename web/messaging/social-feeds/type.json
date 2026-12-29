@@ -3,7 +3,7 @@
   "name": "Feed pages",
   "section": "messaging",
   "job": "See what the people and groups I follow have posted, answer, and know when I am up to date.",
-  "summary": "Seven layouts for one feed: one column, three columns, headlines, picture wall, digest, full screen, deck.",
+  "summary": "Eight layouts for one feed: one column, topic chips, three columns, headlines, pictures, digest, full screen, deck.",
   "usefulness": 59,
   "aka": [
     "social feed",
@@ -19,7 +19,12 @@
     "infinite scroll",
     "discussion list",
     "following feed",
-    "wall of posts"
+    "wall of posts",
+    "chip navigation",
+    "category chips",
+    "filter pills",
+    "topic filter",
+    "feed with filters"
   ],
   "tags": [
     "posts",
@@ -42,6 +47,11 @@
       "if": "People belong to several groups, and there are events",
       "use": "three-column-social-layout",
       "because": "One press shows one group, one more the questions nobody answered. Put nothing only at the right: narrow screens drop it."
+    },
+    {
+      "if": "People often want one subject for a moment, on a phone too",
+      "use": "topic-chips",
+      "because": "One press shows one topic, and All is back where they left it. Under five topics, tabs do the same."
     },
     {
       "if": "Posts are questions or links, and people choose by title",
@@ -134,6 +144,14 @@
         "0 presses if it has a column",
         "Too much at once",
         "One column at a time"
+      ],
+      "topic-chips": [
+        "1 to 2 with text",
+        "Clear end, for each topic",
+        "Under the post, in place",
+        "1 press, 2 if off the row",
+        "Topics off the edge get missed",
+        "Same row, moved by thumb"
       ]
     }
   },
@@ -280,6 +298,14 @@
       "publisher": "Salesforce",
       "howUsed": "Posts with links, files, answers and questions inside a business product",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manage your recommendations and search results",
+      "url": "https://support.google.com/youtube/answer/6342839",
+      "publisher": "YouTube Help",
+      "howUsed": "Explains that people can choose a topic on the Home page to see only recommendations about that subject. Basis for topic-chips.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -516,6 +542,125 @@
       "width": "full"
     },
     {
+      "id": "topic-chips",
+      "name": "Feed with topic chips",
+      "usefulness": 66,
+      "idea": "A row of topics on top; press one and the feed shows only that.",
+      "bestFor": "Feeds, news and shops with 5 to 15 subjects where people want one of them for a moment and then everything again.",
+      "avoidWhen": "There are only two or three subjects (use tabs), or people combine several conditions (use filters).",
+      "tradeoffs": {
+        "gains": [
+          "One press to one subject, from any place in the feed",
+          "The row shows at once what the feed is about",
+          "New posts per topic are counted where you press"
+        ],
+        "costs": [
+          "Only three to five topics fit; the others need a swipe",
+          "Takes 56 px at the top all the time",
+          "One topic at a time: no \"packing and money\""
+        ]
+      },
+      "seenIn": [
+        "YouTube (topics on the Home page)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top bar: logo, search, your picture.",
+          "Under it the row, 56 px high and as wide as the feed: All, then the topics, then Edit. Each topic is a rounded button with its name and, if there are any, the number of new posts.",
+          "The chosen chip is filled dark, the others have a thin line.",
+          "At the side where more chips are hidden the row fades out. With a mouse there is also a round arrow button.",
+          "Then the title with the sort order, the box to write a post, and the feed in one column."
+        ],
+        "flow": [
+          "Open the page: All is chosen, everything is there, newest first.",
+          "Press \"Packing and shipping 2\". The chip fills, moves to the middle of the row, and the feed shows only those posts, from the first one, directly under the row.",
+          "Press All: the whole feed is back at the place where you left it.",
+          "Swipe the row, or press the arrow, for more topics.",
+          "Press Edit to choose which topics are in the row."
+        ],
+        "behaviour": [
+          "One topic at a time. All is always first and cannot be removed.",
+          "The row sticks under the top bar for the whole length of the feed.",
+          "A chosen topic starts at its first post. If you were further up, the page does not move.",
+          "The number counts posts since your last visit. It goes once you have opened that topic.",
+          "A topic without new posts says so in one line and then shows its older posts at once.",
+          "A topic may be a group (Marketing) or a question to all groups (Unanswered questions). Both work the same.",
+          "Inside a topic the posts do not repeat its name.",
+          "Press the chosen chip again: to the top of the page.",
+          "The order of the chips is fixed. It does not follow what you pressed, so the hand finds them again.",
+          "The address changes with the topic, so it can be shared and opened again. It is not an extra step for Back.",
+          "A topic that was left out in Edit is still part of All.",
+          "A new post you write shows up under All."
+        ],
+        "states": [
+          "All: the whole feed.",
+          "Topic chosen: only its posts.",
+          "Scrolled: the row on a plain ground with a line below.",
+          "Nothing new in this topic: one line, then older posts.",
+          "Loading: the chip changes at once, grey blocks stand where the posts come.",
+          "Edit: a window with one tick for each topic."
+        ],
+        "keyboard": [
+          "Tab: into the row; each chip can be reached",
+          "Arrow left and right, Home, End: move along the row, which scrolls along",
+          "Enter or Space: chooses the topic, the focus stays on the chip",
+          "Tab again: on to the feed"
+        ],
+        "phone": "The same row, edge to edge, moved with the thumb. The chip at the edge is cut through the middle, so it is clear that there is more. No arrow buttons. Edit opens as a sheet from the bottom.",
+        "a11y": [
+          "A nav named Topics with a list of buttons. The chosen one has aria-pressed=\"true\".",
+          "The number is read as \"2 new\".",
+          "After a choice the topic and the number of posts are read out.",
+          "The arrow buttons are only for the mouse and hidden from the keyboard and screen readers: arrow keys do the same.",
+          "Chips are 36 px high, 40 px on a phone with room around them."
+        ],
+        "copy": [
+          "One to three words for a topic, the same as the name of the group.",
+          "The first chip is called All.",
+          "\"You are up to date in Marketing. Nothing new since yesterday, 6:00 pm.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "phone-navigation/scrolling-row",
+          "how": "The same row at the top; a swipe across the feed can also go to the next topic."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "immersive-focus-rail",
+          "how": "Topics are the first row; focus on one changes the posts below after a moment."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Only packing\": one word chooses the topic, \"everything\" goes back."
+        }
+      ],
+      "alternatives": [
+        "social-feeds/three-column-social-layout",
+        "social-feeds/single-column-feed",
+        "table-filters/row-of-dropdowns"
+      ],
+      "states": [
+        "default",
+        "topic",
+        "scrolled",
+        "nothing-new",
+        "loading",
+        "edit"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "content",
+        "education",
+        "commerce",
+        "support"
+      ]
+    },
+    {
       "id": "compact-headline-feed",
       "name": "Compact headline feed",
       "usefulness": 63,
@@ -618,110 +763,6 @@
         "content",
         "support",
         "education"
-      ],
-      "height": 800,
-      "width": "full"
-    },
-    {
-      "id": "masonry-picture-feed",
-      "name": "Masonry picture feed",
-      "usefulness": 52,
-      "idea": "A wall of pictures in columns; press one to read it, or save it for later.",
-      "bestFor": "Ideas, craft, design, shops and food: places where people look around and collect.",
-      "avoidWhen": "People need to talk, find something again, or read in the order of time. Take card-grids/masonry-columns when you only need the grid for your own pictures; this one when members post the pictures and people save them.",
-      "tradeoffs": {
-        "gains": [
-          "Eight to ten pictures at once: the eye chooses, not the order",
-          "Every picture keeps its own shape",
-          "Saving takes one press and makes people come back"
-        ],
-        "costs": [
-          "Does not show what is new or when you are done",
-          "Text posts and questions get lost between pictures",
-          "Weak pictures make the whole page weak"
-        ]
-      },
-      "seenIn": [
-        "Pinterest"
-      ],
-      "spec": {
-        "anatomy": [
-          "One row of filters that scrolls sideways: Everything, Pictures only, Saved, then the groups.",
-          "Columns of equal width, 232 px or more, 20 px apart: five at 1280 px, six at most.",
-          "A tile: the picture in its own shape, then the title (two lines) and the shop. Films carry a mark with their length.",
-          "A post without a picture is a grey tile with its title in large type.",
-          "Save, on the picture at the top right."
-        ],
-        "flow": [
-          "Look around.",
-          "Point at a picture: Save appears. One press keeps it.",
-          "Press the picture: a window opens with the picture at the left and the text and answers at the right.",
-          "Go on with the arrows without closing, or close: the focus is on the tile of the post seen last.",
-          "Press Saved to see only what was kept."
-        ],
-        "behaviour": [
-          "Every tile goes to the column that is shortest at that moment. In the page the tiles stay in the order of the feed, so Tab roughly follows the wall from top to bottom.",
-          "Pictures are never cropped. Their size is known before they load, so nothing jumps.",
-          "About three picture posts to one text post. The order is mixed, and the page does not pretend to be a timeline.",
-          "20 tiles, then \"Show more\". A button, not endless scrolling, so the end can be reached.",
-          "What is saved shows a dark button with a filled mark all the time, so it can be told apart without the word.",
-          "A hidden post leaves a small tile with Undo until the page is opened again.",
-          "Nothing here says what is new or when you are done. If people need that, offer a second view in the order of time.",
-          "A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field."
-        ],
-        "states": [
-          "default: 20 of 32 posts in five columns.",
-          "open: one post in the window.",
-          "saved: only what was kept. With nothing saved it says how to save.",
-          "loading: grey tiles in the shapes of what comes."
-        ],
-        "keyboard": [
-          "Tab: tile, its Save button, next tile",
-          "Enter: open",
-          "Left, right in the window: post before, next post",
-          "Escape: close, back on the tile"
-        ],
-        "phone": "Two columns, 12 px apart. Save is always visible, as a round 44 px button on the picture. A post opens as a full page with the text first and the picture under it.",
-        "a11y": [
-          "Every picture has a text that says what is on it. The tile is one button named by it and the title.",
-          "Save says what it saves: \"Save: Fewer pieces on the shelf, more sold\".",
-          "Save appears on keyboard focus as well as on hover."
-        ],
-        "copy": [
-          "Titles under pictures say the idea, not the object: \"Three colours in the window, not ten\"."
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "",
-          "how": "Two columns; hold a picture to save it without opening"
-        },
-        {
-          "formFactor": "tablet",
-          "ref": "",
-          "how": "Three or four columns; pinch to change their number"
-        },
-        {
-          "formFactor": "tv",
-          "ref": "tv/immersive-focus-rail",
-          "how": "Rows instead of columns, because a remote cannot move through uneven columns"
-        }
-      ],
-      "alternatives": [
-        "card-grids/masonry-columns",
-        "full-screen-one-at-a-time-feed",
-        "single-column-feed"
-      ],
-      "states": [
-        "default",
-        "open",
-        "saved",
-        "loading"
-      ],
-      "apps": [
-        "content",
-        "commerce"
       ],
       "height": 800,
       "width": "full"
@@ -830,6 +871,110 @@
         "hr",
         "projects",
         "education"
+      ],
+      "height": 800,
+      "width": "full"
+    },
+    {
+      "id": "masonry-picture-feed",
+      "name": "Masonry picture feed",
+      "usefulness": 52,
+      "idea": "A wall of pictures in columns; press one to read it, or save it for later.",
+      "bestFor": "Ideas, craft, design, shops and food: places where people look around and collect.",
+      "avoidWhen": "People need to talk, find something again, or read in the order of time. Take card-grids/masonry-columns when you only need the grid for your own pictures; this one when members post the pictures and people save them.",
+      "tradeoffs": {
+        "gains": [
+          "Eight to ten pictures at once: the eye chooses, not the order",
+          "Every picture keeps its own shape",
+          "Saving takes one press and makes people come back"
+        ],
+        "costs": [
+          "Does not show what is new or when you are done",
+          "Text posts and questions get lost between pictures",
+          "Weak pictures make the whole page weak"
+        ]
+      },
+      "seenIn": [
+        "Pinterest"
+      ],
+      "spec": {
+        "anatomy": [
+          "One row of filters that scrolls sideways: Everything, Pictures only, Saved, then the groups.",
+          "Columns of equal width, 232 px or more, 20 px apart: five at 1280 px, six at most.",
+          "A tile: the picture in its own shape, then the title (two lines) and the shop. Films carry a mark with their length.",
+          "A post without a picture is a grey tile with its title in large type.",
+          "Save, on the picture at the top right."
+        ],
+        "flow": [
+          "Look around.",
+          "Point at a picture: Save appears. One press keeps it.",
+          "Press the picture: a window opens with the picture at the left and the text and answers at the right.",
+          "Go on with the arrows without closing, or close: the focus is on the tile of the post seen last.",
+          "Press Saved to see only what was kept."
+        ],
+        "behaviour": [
+          "Every tile goes to the column that is shortest at that moment. In the page the tiles stay in the order of the feed, so Tab roughly follows the wall from top to bottom.",
+          "Pictures are never cropped. Their size is known before they load, so nothing jumps.",
+          "About three picture posts to one text post. The order is mixed, and the page does not pretend to be a timeline.",
+          "20 tiles, then \"Show more\". A button, not endless scrolling, so the end can be reached.",
+          "What is saved shows a dark button with a filled mark all the time, so it can be told apart without the word.",
+          "A hidden post leaves a small tile with Undo until the page is opened again.",
+          "Nothing here says what is new or when you are done. If people need that, offer a second view in the order of time.",
+          "A post opened in a window is a step in the browser's history: Back closes it and does not leave the feed. What was typed is still in the field."
+        ],
+        "states": [
+          "default: 20 of 32 posts in five columns.",
+          "open: one post in the window.",
+          "saved: only what was kept. With nothing saved it says how to save.",
+          "loading: grey tiles in the shapes of what comes."
+        ],
+        "keyboard": [
+          "Tab: tile, its Save button, next tile",
+          "Enter: open",
+          "Left, right in the window: post before, next post",
+          "Escape: close, back on the tile"
+        ],
+        "phone": "Two columns, 12 px apart. Save is always visible, as a round 44 px button on the picture. A post opens as a full page with the text first and the picture under it.",
+        "a11y": [
+          "Every picture has a text that says what is on it. The tile is one button named by it and the title.",
+          "Save says what it saves: \"Save: Fewer pieces on the shelf, more sold\".",
+          "Save appears on keyboard focus as well as on hover."
+        ],
+        "copy": [
+          "Titles under pictures say the idea, not the object: \"Three colours in the window, not ten\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two columns; hold a picture to save it without opening"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Three or four columns; pinch to change their number"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "tv/immersive-focus-rail",
+          "how": "Rows instead of columns, because a remote cannot move through uneven columns"
+        }
+      ],
+      "alternatives": [
+        "card-grids/masonry-columns",
+        "full-screen-one-at-a-time-feed",
+        "single-column-feed"
+      ],
+      "states": [
+        "default",
+        "open",
+        "saved",
+        "loading"
+      ],
+      "apps": [
+        "content",
+        "commerce"
       ],
       "height": 800,
       "width": "full"

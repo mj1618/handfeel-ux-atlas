@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National ID number field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.ui-input.short { max-width: 240px; } @media (max-width: 640px) { .ui-input.short { max-width: none; } }
+  .none { margin-top: 4px; } .other { display: grid; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .other[hidden] { display: none; } .other p { margin: 0; font-size: var(--fs-13); line-height: 20px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states" id="grid"></div>
+<form class="form one" data-ui-when="try-it no-number" hidden novalidate aria-label="Payroll details">
+  <div class="ui-field"><label class="ui-label" for="land">Country of tax</label><span class="ui-select"><select id="land"></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="n"></label><p class="ui-help" id="n-h"></p><input class="ui-input short digits" id="n" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="n-h n-e n-s"><p class="ui-error" id="n-e" hidden></p><p class="say" id="n-s" hidden></p></div>
+  <label class="ui-choice none"><input class="ui-check" type="checkbox" id="no"><span>I do not have one, or cannot find it</span></label>
+  <div class="other" id="other" hidden>
+    <div class="ui-choices" role="radiogroup" aria-label="Why not">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="applied" checked><span>I have applied for one</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="lost"><span>I have one but cannot find it</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="never"><span>I never had one</span></label></div>
+    <p id="then"></p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><p class="done"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+/* Groups what is typed, at every key. The cursor stays, undo works, and nothing typed is thrown away. */
+const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const groups = (r, sizes, by = ' ') => { const out = []; let i = 0; for (const n of sizes) { if (i < r.length) out.push(r.slice(i, i += n)); } if (i < r.length) out[out.length - 1] += r.slice(i); return out.join(by); };
+const tidy = (el, show) => { let was = el.value;
+  el.addEventListener('focus', () => { was = el.value; });
+  el.addEventListener('input', (e) => {
+    if (e.isComposing || /^history/.test(e.inputType)) { was = el.value; return; }
+    let r = clean(el.value), at = clean(el.value.slice(0, el.selectionStart)).length;
+    if (e.inputType === 'deleteContentBackward' && at && r === clean(was) && el.value.length < was.length) { r = r.slice(0, at - 1) + r.slice(at); at--; } // a space was deleted: take the character before it
+    const v = show(r); if (v !== el.value) { ui.write(el, v); let i = 0; for (let n = 0; n < at && i < v.length; i++) if (clean(v[i])) n++; el.setSelectionRange(i, i); }
+    was = v; }); };
+
+/* One entry per country: name of the number, where it is printed, groups, length and the sum that finds a wrong digit */
+const digits = (s, w) => w.reduce((a, x, i) => a + x * s[i], 0);
+const kinds = {
+  au: { land: 'Australia', name: 'Tax file number', where: '9 digits, on a letter from the tax office', eg: '123 456 782', groups: [3, 3, 3], len: 9, adds: (s) => digits(s, [1, 4, 3, 7, 5, 8, 6, 9, 10]) % 11 === 0 },
+  gb: { land: 'United Kingdom', name: 'National Insurance number', where: 'On your payslip or a benefit letter, like QQ 12 34 56 C', eg: 'QQ 12 34 56 C', groups: [2, 2, 2, 2, 1], len: 9, like: /^[A-Z]{2}\d{6}[A-D]$/, shape: 'Two letters, six digits and one letter, like QQ 12 34 56 C.' },
+  us: { land: 'United States', name: 'Social Security number', where: '9 digits, on your card or your W-2 form', eg: '987-65-4321', groups: [3, 2, 4], by: '-', len: 9 },
+  es: { land: 'Spain', name: 'DNI number', where: '8 digits and a letter, on the front of your ID card', eg: '12345678-Z', groups: [8, 1], by: '-', len: 9, like: /^\d{8}[A-Z]$/, shape: 'Eight digits and one letter, like 12345678-Z.', adds: (s) => 'TRWAGMYFPDXBNJZSQVHLCKE'[+s.slice(0, 8) % 23] === s[8] },
+  nl: { land: 'Netherlands', name: 'Citizen service number (BSN)', where: '9 digits, on the back of your ID card', eg: '111 222 333', groups: [3, 3, 3], len: 9, adds: (s) => digits(s, [9, 8, 7, 6, 5, 4, 3, 2, -1]) % 11 === 0 } };
+const show = (k) => (r) => groups(r, kinds[k].groups, kinds[k].by);
+/* What is wrong with it, in words that say what to do. Empty when it is right. */
+const fault = (k, v) => { const o = kinds[k], r = clean(v), n = r.length, unit = o.like ? 'characters' : 'digits';
+  if (!n) return 'Enter your ' + (/^[A-Z][a-z]+ [a-z]/.test(o.name) ? o.name[0].toLowerCase() + o.name.slice(1) : o.name) + '.';
+  if (!o.like && /[A-Z]/.test(r)) return 'Use digits only. There is a letter in it: ' + r.match(/[A-Z]/)[0] + '.';
+  if (n < o.len) return 'That is ' + n + ' of ' + o.len + ' ' + unit + '. ' + (o.len - n === 1 ? 'One is missing.' : o.len - n + ' are missing.');
+  if (n > o.len) return 'That is ' + n + ' ' + unit + '. It has only ' + o.len + '.';
+  if (o.like && !o.like.test(r)) return o.shape;
+  if (o.adds && !o.adds(r)) return (o.like ? 'A letter or digit' : 'A digit') + ' is wrong. Compare it with your papers, group by group.';
+  return ''; };
+
+/* One field, checked when it is left */
+const live = (el, say, kind) => {
+  tidy(el, (r) => show(kind())(r));
+  el.addEventListener('input', () => { wrong(el, ''); tell(say, 'good', clean(el.value).length === kinds[kind()].len && !fault(kind(), el.value) ? right(kind()) : ''); });
+  el.addEventListener('blur', () => landed(() => { if (el.value) judge(el, say, kind()); })); };
+const right = (k) => (kinds[k].adds ? 'All ' + kinds[k].len + (kinds[k].like ? ' characters' : ' digits') + ' fit together.' : kinds[k].land ? 'Complete. We check it with the tax office.' : 'Complete: 9 letters and digits.');
+const judge = (el, say, k) => { const f = wrong(el, fault(k, el.value)); tell(say, 'good', f ? '' : right(k)); return f; };
+
+/* Forms and states, side by side: every one works */
+const cells = [['Empty', 'au', ''], ['Filled: grouped and checked', 'au', '123456782'], ['One digit is wrong', 'au', '123456789'], ['Another country, another format', 'gb', 'QQ123456C'], ['Dashes, and a digit missing', 'us', '98765432'], ['Passport: letters and digits, no groups', 'pass', 'PX4471902']];
+kinds.pass = { land: '', name: 'Passport number', where: 'Top right of the photo page, 9 letters and digits', groups: [20], len: 9, like: /^[A-Z0-9]{9}$/, shape: '' };
+$('#grid').innerHTML = cells.map(([cap, k, v], i) => '<section><h2 class="cap">' + cap + '</h2><div class="ui-field"><label class="ui-label" for="c' + i + '">' + kinds[k].name + '</label><p class="ui-help" id="c' + i + '-h">' + kinds[k].where + '</p><input class="ui-input short digits" id="c' + i + '" autocomplete="off" autocapitalize="characters" spellcheck="false" ' + (kinds[k].like ? '' : 'inputmode="numeric" ') + 'aria-describedby="c' + i + '-h c' + i + '-e c' + i + '-s" value="' + (v && show(k)(v)) + '"><p class="ui-error" id="c' + i + '-e" hidden></p><p class="say" id="c' + i + '-s" hidden></p></div></section>').join('');
+cells.forEach(([, k, v], i) => { const el = $('#c' + i), s = $('#c' + i + '-s'); live(el, s, () => k); if (v) judge(el, s, k); });
+
+const land = $('#land'), n = $('#n'), say = $('#n-s'), no = $('#no'), other = $('#other'), form = $('form');
+land.innerHTML = Object.entries(kinds).filter(([, o]) => o.land).map(([k, o]) => '<option value="' + k + '">' + o.land + '</option>').join('');
+const kept = {}; let now = 'au';
+const dress = () => { const o = kinds[land.value]; kept[now] = n.value; now = land.value; $('label[for="n"]').textContent = o.name; $('#n-h').textContent = o.where; o.like ? n.removeAttribute('inputmode') : (n.inputMode = 'numeric'); n.value = kept[now] ?? ''; wrong(n, ''); tell(say, 'good', n.value && !fault(now, n.value) ? right(now) : ''); };
+const without = () => { n.disabled = no.checked; other.hidden = !no.checked; if (no.checked) { wrong(n, ''); tell(say, 'good', ''); } then(); };
+const then = () => { $('#then').textContent = { applied: 'You can start work. Give us the number within 28 days, or tax is taken at the highest rate.', lost: 'The tax office can read it to you by phone. You can save now and add it later.', never: 'We send you the form to get one. You can save now and add it later.' }[$('[name="why"]:checked').value]; };
+land.addEventListener('change', dress); no.addEventListener('change', () => { without(); finish(form, ''); }); other.addEventListener('change', then); form.addEventListener('input', () => finish(form, ''));
+live(n, say, () => land.value);
+form.addEventListener('submit', (e) => { e.preventDefault(); if (no.checked) return finish(form, 'Saved without a number. We remind you on 11 January.'); if (judge(n, say, land.value)) return n.focus(); finish(form, 'Saved. Your ' + kinds[land.value].name + ' ends in ' + clean(n.value).slice(-3) + '.'); });
+document.addEventListener('ui:state', () => { no.checked = ui.state === 'no-number'; dress(); without(); finish(form, ''); });
+</script>
+</body>
+</html>

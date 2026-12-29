@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit and Done button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .box { border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .top { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 16px; } .top h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 6px 10px 6px 16px; border-top: 1px solid var(--line); }
+  .rows .name { flex: 1; min-width: 0; overflow-wrap: anywhere; } .rows .ui-input { flex: 1; min-width: 0; margin-left: -9px; } .rows .n { color: var(--text-muted); }
+  .is-editing .rows li { padding-right: 6px; } .is-editing .n, .box:not(.is-editing) .only-edit { display: none; }
+  .add { display: flex; gap: 8px; padding: 10px 10px 10px 7px; border-top: 1px solid var(--line); } .add .ui-input { flex: 1; min-width: 0; }
+  .none { margin: 0; padding: 20px 16px; border-top: 1px solid var(--line); color: var(--text-muted); }
+  .facts { padding: 4px 16px 16px; border-top: 1px solid var(--line); } .facts .ui-dl { margin: 12px 0 0; } .facts form { display: grid; gap: 14px; padding-top: 12px; } .foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Edit and Done button</h1>
+<section class="cell c7"><h2>Edit, then Done: a list</h2>
+  <div class="box" id="box"><div class="top"><h3>Expense categories</h3><button class="ui-btn" id="edit">Edit</button></div>
+    <ul class="rows" id="rows"></ul><p class="none" id="none" hidden>No categories yet. Press Edit to add one.</p>
+    <form class="add only-edit" id="add"><input class="ui-input ui-input--lg" id="new" aria-label="New category" placeholder="New category" autocomplete="off" maxlength="60"><button class="ui-btn ui-btn--lg">Add</button></form></div>
+  <p class="note" id="hint">Every change is kept at once. Done only closes the tools.</p>
+</section>
+<section class="cell c5"><h2>Edit, then Save or Cancel: a few facts</h2>
+  <div class="box"><div class="top"><h3>Harbour Bakery</h3><button class="ui-btn" id="edit2">Edit</button></div>
+    <div class="facts"><dl class="ui-dl ui-dl--start" id="read"><dt>Contact</dt><dd id="r-who">Priya Raghunathan</dd><dt>Email</dt><dd id="r-mail" style="overflow-wrap:anywhere">orders@harbourbakery.example</dd></dl>
+    <form id="form" novalidate hidden><div class="ui-field"><label class="ui-label" for="who">Contact</label><input class="ui-input" id="who" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="off" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden>Write the whole address, such as name@company.example</p></div><div class="foot"><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></div></div>
+</section>
+<section class="cell c3"><h2>Reading</h2><button class="ui-btn" data-show>Edit</button></section>
+<section class="cell c3"><h2>Changing</h2><button class="ui-btn ui-btn--primary" data-show>Done</button></section>
+<section class="cell c3"><h2>With a pencil</h2><button class="ui-btn" data-show><i data-ui-icon="edit"></i>Edit</button></section>
+<section class="cell c3"><h2>Not allowed</h2><button class="ui-btn" aria-disabled="true" aria-describedby="why" data-no>Edit</button><p class="note" id="why">Only admins can change this. Ask Imogen Kerr.</p></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let cats = [], editing = false;
+const start = [['Office supplies', 48], ['Travel', 31], ['Software and subscriptions', 22], ['Meals with customers', 17], ['Vehicle fuel', 9]];
+const row = (c, i) => `<li data-i="${i}">${editing ? `<input class="ui-input" value="${esc(c[0])}" aria-label="Name of category ${i + 1}" maxlength="60" autocomplete="off">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Move ${esc(c[0])} up" ${i ? '' : 'aria-disabled="true"'}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="Move ${esc(c[0])} down" ${i < cats.length - 1 ? '' : 'aria-disabled="true"'}>${ui.icon('arrow-down')}</button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Remove ${esc(c[0])}">${ui.icon('trash')}</button>` : `<span class="name">${esc(c[0])}</span><span class="n ui-small ui-num">${c[1]} expenses</span>`}</li>`;
+function draw() { $('rows').innerHTML = cats.map(row).join(''); $('none').hidden = editing || cats.length > 0; $('box').classList.toggle('is-editing', editing); $('edit').textContent = editing ? 'Done' : 'Edit'; $('edit').classList.toggle('ui-btn--primary', editing); $('hint').hidden = !editing; }
+const li = (i) => $('rows').children[i];
+function mode(on, focus = true) { editing = on; draw(); if (focus) { $('edit').focus({ preventScroll: true }); ui.say(on ? 'Editing. Rename, move or remove categories' : 'Done'); } }
+$('edit').onclick = () => { if (editing && $('new').value.trim() && !add()) return; mode(!editing); };
+/* a name is kept when you leave its field; an empty one goes back to what it was */
+$('rows').addEventListener('change', (e) => { const i = +e.target.closest('li').dataset.i, v = e.target.value.trim(); if (!v) { ui.write(e.target, cats[i][0]); return ui.toast('A category needs a name', { kind: 'warn' }); } cats[i][0] = v; });
+$('rows').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); const n = li(+e.target.closest('li').dataset.i + 1); (n?.querySelector('input') || $('new')).focus(); } });
+$('rows').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const i = +b.closest('li').dataset.i;
+  if (b.dataset.by) { const to = i + +b.dataset.by; [cats[i], cats[to]] = [cats[to], cats[i]]; draw(); const same = li(to).querySelector(`[data-by="${b.dataset.by}"]`); (same.getAttribute('aria-disabled') === 'true' ? li(to).querySelector(`[data-by="${-b.dataset.by}"]`) : same).focus(); ui.say(`${cats[to][0]}, ${to + 1} of ${cats.length}`); }
+  else { const [gone] = cats.splice(i, 1); draw(); ui.settle($('rows')); (li(Math.min(i, cats.length - 1))?.querySelector('[data-del]') || $('new')).focus(); ui.toast(`${gone[0]} removed. Its ${gone[1]} expenses keep the name`, { action: 'Undo', onAction: () => { cats.splice(i, 0, gone); draw(); } }); }
+};
+function add() { const v = $('new').value.trim(); if (!v) { $('new').focus(); return false; } if (cats.some((c) => c[0].toLowerCase() === v.toLowerCase())) { ui.toast(`${v} is already in the list`, { kind: 'warn' }); $('new').select(); return false; } cats.push([v, 0]); draw(); ui.write($('new'), ''); ui.say(`${v} added`); return true; }
+$('add').onsubmit = (e) => { e.preventDefault(); if (add()) $('new').focus(); };
+$('box').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing && !e.isComposing) { e.preventDefault(); if (e.target.matches('#rows input')) e.target.blur(); mode(false); } });
+/* facts: nothing is kept until Save */
+const facts = (on, focus = true) => { $('form').hidden = !on; $('read').hidden = on; $('edit2').hidden = on; bad(false); if (on) { $('who').value = $('r-who').textContent; $('mail').value = $('r-mail').textContent; if (focus) $('who').focus(); } else if (focus) $('edit2').focus(); };
+const bad = (is) => { $('mail-e').hidden = !is; $('mail').setAttribute('aria-invalid', is); };
+$('edit2').onclick = () => facts(true); $('cancel').onclick = () => facts(false);
+$('form').onsubmit = (e) => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test($('mail').value.trim())) { bad(true); return $('mail').focus(); } $('r-who').textContent = $('who').value.trim() || 'Nobody yet'; $('r-mail').textContent = $('mail').value.trim(); facts(false); ui.toast('Harbour Bakery saved'); };
+$('form').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); facts(false); } });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-show]')) $('edit').click(); if (e.target.closest('[data-no]')) ui.say($('why').textContent); });
+document.addEventListener('ui:state', () => { cats = ui.state === 'empty' ? [] : start.map((c) => [...c]); mode(ui.state === 'editing', false); facts(ui.state === 'editing' || ui.state === 'error', false); if (ui.state === 'error') { $('mail').value = 'orders@harbour'; bad(true); } });
+</script>
+</body>
+</html>

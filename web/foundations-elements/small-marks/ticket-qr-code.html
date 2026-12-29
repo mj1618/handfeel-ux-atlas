@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket or pass QR code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pass { margin: 0 auto; max-width: 380px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .head { padding: 16px 20px; background: var(--strong); color: var(--on-strong); } .head h3 { margin: 0; font-size: var(--fs-20); line-height: 26px; } .head p { margin: 2px 0 0; font-size: var(--fs-13); line-height: 18px; }
+  .in { padding: 18px 20px; display: grid; justify-items: center; gap: 12px; text-align: center; } .in p { margin: 0; } .ref { font-family: var(--font-mono); font-size: var(--fs-16); letter-spacing: .08em; }
+  .code { box-sizing: border-box; position: relative; display: block; margin: 0; padding: 0; width: 220px; max-width: 100%; box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; } button.code { cursor: pointer; font: inherit; } .code > svg { display: block; width: 100%; height: auto; } .code.is-off > svg { opacity: .16; } .code .stamp { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 10px; font-size: var(--fs-13); line-height: 18px; } .stamp svg { width: 28px; height: 28px; } .stamp b { font-size: var(--fs-16); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border-top: 1px dashed var(--line-press); } .stack { display: grid; gap: 28px; align-content: start; }
+  .mini { width: 116px; flex: none; box-sizing: border-box; } .who { display: flex; gap: 14px; align-items: center; } .who p { margin: 0; font-size: var(--fs-13); line-height: 18px; } .who b { display: block; }
+  #full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; } #full .ui-paper { box-sizing: border-box; width: 100%; max-width: none; min-height: 100dvh; margin: 0; padding: 16px; border-radius: 0; box-shadow: none; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; } #full .code { width: min(86vw, 62dvh); border: 0; align-self: center; } #full h2 { margin: 0; font-size: var(--fs-24); line-height: 30px; } #full p { margin: 4px 0; }
+  .bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; } .bar p { margin: 0; }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Ticket or pass QR code</h1>
+<section class="cell c6"><h2>A ticket: press the code to show it large</h2><article class="pass" id="pass" aria-label="Ticket"></article></section>
+<div class="c6 stack"><section class="cell"><h2>A member card: a barcode for older scanners</h2><article class="pass" style="margin:0;max-width:none"><div class="head"><h3>Trade account</h3><p>Lindgren Supplies, 5% off all orders</p></div><div class="in"><div class="ui-paper code" style="width:280px" id="member"></div><p class="ref">4417 2046 118</p></div></article></section>
+<section class="cell"><h2>Already used, and not valid yet</h2><div class="who"><div class="ui-paper code mini is-off" id="m1"></div><p><b>Used today, 8:52 am</b>Door 2. Ask at the desk if this was not you.</p></div><div class="who" style="margin-top:14px"><div class="ui-paper code mini is-off" id="m2"></div><p><b>Opens on 14 January</b>The code appears here on the day.</p></div></section></div>
+<dialog class="ui-dialog" id="full" aria-labelledby="f-name"></dialog>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+const W = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+const code128 = (t) => { const v = [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); return `${v.map((x) => W.slice(x * 6, x * 6 + 6)).join('')}2331112`; };
+const bars = (t) => { let x = 10, d = ''; [...code128(t)].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 6h${n}v48h-${n}z`; x += +n; }); return `<svg viewBox="0 0 ${x + 10} 60" shape-rendering="crispEdges" role="img" aria-label="Barcode, member number ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+const picture = (t, label) => { const m = qr(t), n = m.length; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/></svg>`; };
+const T = [{ who: 'Imogen Kerr', ref: 'SC27-4182-1' }, { who: 'Bartholomew Fitzgerald-Nakamura', ref: 'SC27-4182-2' }, { who: 'Malik Osei', ref: 'SC27-4182-3' }];
+let i = 0, lock = null, one = false;
+const all = () => (one ? T.slice(0, 1) : T), label = (t) => `QR code for the ticket of ${t.who}, reference ${t.ref}`;
+const steps = (id) => (all().length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-go="-1" aria-label="Ticket before" ${i ? '' : 'aria-disabled="true"'}>${ui.icon('chevron-left')}</button><p class="ui-small" ${id}>Ticket ${i + 1} of ${all().length}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-go="1" aria-label="Next ticket" ${i < all().length - 1 ? '' : 'aria-disabled="true"'}>${ui.icon('chevron-right')}</button>` : '');
+function draw() {
+  const t = all()[i];
+  $('pass').innerHTML = `<div class="head"><h3>Supplier conference</h3><p>Today, doors open at 8:30 am, Hall 2</p></div><div class="in"><p><b>${esc(t.who)}</b></p>${t.used ? `<div class="ui-paper code is-off">${picture(t.ref, 'QR code, already used')}<div class="stamp"><b>Used</b><span>Today, ${t.used}</span></div></div>` : `<button class="ui-paper code" id="open" aria-label="Show the code of ${esc(t.who)} large">${picture(t.ref, label(t))}</button>`}<p class="ref">${t.ref}</p><p class="ui-small ui-muted">${t.used ? 'Not you? Show the reference at the desk.' : navigator.onLine === false || ui.state === 'offline' ? 'You are offline. The code still works.' : 'Kept on this phone, works without a connection.'}</p></div>${all().length > 1 ? `<div class="foot">${steps('')}</div>` : ''}`;
+  if ($('full').open) $('full').innerHTML = paper(t);
+}
+/* white from edge to edge, one code only: a scanner must not read the neighbour */
+const paper = (t) => `<div class="ui-paper"><div class="bar"><p class="ui-small">Supplier conference</p><button class="ui-btn ui-btn--lg" data-ui-close autofocus>${ui.icon('x')}Close</button></div><div style="align-self:center;display:grid;justify-items:center;gap:8px;width:100%"><h2 id="f-name">${esc(t.who)}</h2>${t.used ? `<p>Used today, ${t.used}</p>` : `<div class="code" style="background:none">${picture(t.ref, label(t))}</div>`}<p class="ref">${t.ref}</p><p class="ui-small">Not read? Turn the brightness up.</p></div><div class="bar" style="max-width:380px">${steps('')}</div></div>`;
+async function large() { $('full').innerHTML = paper(all()[i]); ui.open('full', $('open')); try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the screen may go dark, nothing else changes */ } }
+$('full').addEventListener('close', () => { lock?.release?.(); lock = null; });
+const go = (by) => { const to = i + by; if (to < 0 || to >= all().length) return; const inFull = $('full').open; i = to; draw(); const root = inFull ? $('full') : $('pass'), b = root.querySelector(`[data-go="${by}"]`); (b.getAttribute('aria-disabled') === 'true' ? root.querySelector(`[data-go="${-by}"]`) : b).focus({ preventScroll: true }); ui.say(`${all()[i].who}, ticket ${i + 1} of ${all().length}`); };
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g && g.getAttribute('aria-disabled') !== 'true') go(+g.dataset.go); if (e.target.closest('#open')) large(); });
+let x0 = null; for (const el of [$('pass'), $('full')]) { el.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); el.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 60 && e.pointerType === 'touch') go(e.clientX < x0 ? 1 : -1); x0 = null; }); el.style.touchAction = 'pan-y'; }
+$('full').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+$('member').innerHTML = bars('44172046118'); $('m1').innerHTML = picture('SC26-1', 'Used QR code'); $('m2').innerHTML = `<svg viewBox="0 0 29 29" aria-hidden="true"></svg><div class="stamp">${ui.icon('calendar')}</div>`;
+document.addEventListener('ui:state', () => { i = 0; one = ui.state === 'one-ticket'; T.forEach((t) => delete t.used); if (ui.state === 'used') T[0].used = '8:52 am'; draw(); if (ui.state === 'large') queueMicrotask(() => setTimeout(large)); });
+</script>
+</body>
+</html>

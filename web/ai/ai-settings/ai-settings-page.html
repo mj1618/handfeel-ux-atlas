@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI settings page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .page > header { display: grid; gap: 6px; }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows > li:first-child { border-top: 1px solid var(--line); } .rows small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 24px 16px 48px; gap: 28px; } }
+  /* ---- this option ---- */
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .main b { font-size: var(--fs-16); line-height: 24px; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .sub { display: grid; gap: 2px; } .rows label { display: contents; cursor: pointer; } .rows .ui-switch { justify-self: end; }
+  .is-off .name { color: var(--text-muted); } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .key { display: grid; gap: var(--sp-4); padding: 16px; margin-top: var(--sp-3); background: var(--surface-2); border-radius: var(--r-lg); } .key .ui-field { max-width: 460px; } .saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .ok { display: flex; gap: 8px; line-height: 20px; } .ok .ui-icon { flex: none; color: var(--good); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page" id="page">
+  <header><h1>AI settings</h1><p class="ui-muted">For everyone at Marlowe Office Supply. Changes count at once.</p></header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Only an administrator can change these settings</p><p>You can see what is on. Ask Priya Nair if you need something else.</p></div></div>
+  <label class="main"><span><b>Use AI in this account</b><span class="fine" id="sum" style="display:block"></span></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="all"></label>
+  <section aria-labelledby="h1"><div class="sub"><h2 id="h1">What it may do</h2><p class="fine">Each line says what the AI reads for it.</p></div><ul class="rows" id="fns"></ul></section>
+  <section aria-labelledby="h2"><div class="sub"><h2 id="h2">Model</h2><p class="fine">Which AI does the work, and who pays for it.</p></div>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="h2" id="src">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="plan"><span class="ui-choice__text"><span>Included with your plan</span><span class="ui-small ui-muted">2,000 answers a month. 640 used in December.</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="own"><span class="ui-choice__text"><span>Your own API key</span><span class="ui-small ui-muted">Your AI provider bills you for each use. No monthly limit from us.</span></span></label>
+    </div>
+    <div class="ui-field" id="plan" style="max-width:340px"><label class="ui-label" for="model">Use this model</label><span class="ui-select"><select id="model"><option>Automatic (recommended)</option><option>Fast: short texts, quick answers</option><option>Thorough: long documents, slower</option></select></span></div>
+    <div class="key" id="own" hidden></div></section>
+  <section aria-labelledby="h3"><div class="sub"><h2 id="h3">Your data</h2></div><ul class="rows" id="data">
+    <li><label><span><span class="name">Use our chats to improve the AI</span><small>Off: nothing you write is used for training. Everything works the same.</small></span><input class="ui-switch" type="checkbox" role="switch" data-name="Use our chats to improve the AI" id="train"></label></li>
+    <li><span><label for="keep" class="name" style="display:inline">Keep chats for</label><small id="keep-h">Older chats are deleted every night.</small></span><span class="ui-select ui-select--sm"><select id="keep" aria-describedby="keep-h"><option>30 days</option><option selected>1 year</option><option>Until deleted</option></select></span></li></ul></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const FNS = [['text', 'Write and rewrite text', 'Reads the text you are writing, nothing else', 1], ['sum', 'Summarise conversations', 'Reads emails and tickets on the page you have open', 1], ['ask', 'Answer questions about your business', 'Reads customers, orders and invoices the person may see', 1], ['bill', 'Read bills and receipts', 'Reads files sent to bills@marlowe.example', 1], ['reply', 'Reply to customers by itself', 'Reads the help centre and sends answers without asking', 0]];
+let on, fns, own, key, bad, readOnly, before;
+const page = $('#page'), count = () => Object.values(fns).filter(Boolean).length;
+$('#fns').innerHTML = FNS.map(([id, n, r]) => `<li><label><span><span class="name">${n}</span><small>${r}</small></span><input class="ui-switch" type="checkbox" role="switch" data-fn="${id}" data-name="${n}"></label></li>`).join('');
+function draw() {
+  $('#all').checked = on; page.classList.toggle('is-off', !on); $('#locked').hidden = !readOnly;
+  $('#sum').textContent = on ? `${count()} of ${FNS.length} functions are on` : 'Off. Nothing is sent to an AI. Your choices below come back when you turn it on.';
+  $$('[data-fn]').forEach((x) => { x.checked = on && fns[x.dataset.fn]; x.disabled = !on || readOnly; });
+  $$('#src input, #model, #train, #keep').forEach((x) => { x.disabled = !on || readOnly; }); $('#all').disabled = readOnly;
+  $(`#src [value="${own ? 'own' : 'plan'}"]`).checked = true; $('#plan').hidden = own; $('#own').hidden = !own || !on;
+}
+function drawKey() { /* only when the step changes, never while somebody types */
+  $('#own').innerHTML = key ? `<div class="saved"><p class="ok">${icon('check')}<span>Northwind AI, key ending in <b class="ui-num">${esc(key.slice(-4))}</b>. It works: 3 models found.</span></p><span class="btns"><button class="ui-btn ui-btn--sm" data-k="replace">Replace</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" data-k="remove">Remove</button></span></div><div class="ui-field"><label class="ui-label" for="om">Use this model</label><span class="ui-select"><select id="om"><option>northwind-large</option><option>northwind-small</option><option>northwind-mini</option></select></span></div>`
+    : `<form id="kf" novalidate class="ui-stack"><div class="ui-field"><label class="ui-label" for="prov">Provider</label><span class="ui-select"><select id="prov"><option>Northwind AI</option><option>Lakeside Models</option><option>Another one, by address</option></select></span></div><div class="ui-field"><label class="ui-label" for="k">API key</label><input class="ui-input ui-mono" id="k" autocomplete="off" spellcheck="false" aria-describedby="k-h k-e"><p class="ui-help" id="k-h">Made in your provider’s account. We store it locked and never show it again.</p><p class="ui-error" id="k-e" hidden></p></div><p class="fine">Until the key works, the included model is used.</p><div class="btns"><button class="ui-btn">Test and save key</button></div></form>`;
+}
+const fail = (t) => { const e = $('#k-e'); e.hidden = false; e.innerHTML = `${icon('alert', 'sm')}<span>${t}</span>`; $('#k').setAttribute('aria-invalid', 'true'); $('#k').focus({ preventScroll: true }); };
+$('#own').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#k').value.trim(), b = $('#kf button'); if (!v) return fail('Paste the key here first.'); b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { if (!b.isConnected) return; b.removeAttribute('aria-busy'); if (v.length < 12 || bad) { bad = false; return fail('The provider refused this key. Copy it again from the first to the last character.'); } key = v; drawKey(); $('[data-k=replace]').focus({ preventScroll: true }); ui.toast('Key works and is saved', { kind: 'good' }); }, 900); });
+$('#own').addEventListener('input', (e) => { if (e.target.id === 'k' && !$('#k-e').hidden) { $('#k-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#own').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const old = key; key = ''; drawKey(); $('#k').focus({ preventScroll: true }); if (k === 'remove') { own = false; draw(); $('#src [value=plan]').focus({ preventScroll: true }); ui.toast('Key removed. The included model is used now.', { action: 'Undo', onAction() { key = old; own = true; drawKey(); draw(); } }); } });
+page.addEventListener('change', (e) => { const t = e.target;
+  if (t.id === 'all') { on = t.checked; draw(); ui.toast(on ? 'AI is on again, with your earlier choices' : 'AI is off for everyone', { action: 'Undo', onAction() { on = !on; draw(); } }); }
+  else if (t.dataset.fn) { fns[t.dataset.fn] = t.checked; draw(); ui.toast(`${t.dataset.name}: ${t.checked ? 'on' : 'off'}`, { replace: true }); }
+  else if (t.name === 'src') { own = t.value === 'own'; draw(); }
+  else if (t.id === 'train') ui.toast(t.checked ? 'Your chats may be used from now on' : 'Your chats are not used any more', { replace: true });
+  else if (t.id === 'model' || t.id === 'keep' || t.id === 'om') ui.toast(`Saved: ${t.value}`, { replace: true }); });
+document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'off'; own = s === 'own-key' || s === 'key-refused' || s === 'key-saved'; key = s === 'key-saved' ? 'nw-live-81c04f2a' : ''; bad = false; readOnly = s === 'read-only'; fns = Object.fromEntries(FNS.map((f) => [f[0], !!f[3]])); $('#train').checked = false; drawKey(); draw();
+  if (own) queueMicrotask(() => { if (s === 'key-refused') { $('#k').value = 'nw-live-81c'; fail('The provider refused this key. Copy it again from the first to the last character.'); } $('#own').scrollIntoView({ block: 'center' }); }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security score with next step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.top { display: grid; grid-template-columns: 220px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); } .top > div { padding: var(--sp-6); min-width: 0; } .top > div + div { border-left: 1px solid var(--line); }
+.big { margin: 0; font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .top .ui-progress { width: 100%; margin: var(--sp-3) 0; } .top p { margin: 0; }
+.next h2 { margin: 2px 0 6px; font-size: var(--fs-20); line-height: var(--lh-20); } .next .acts { margin-top: var(--sp-4); }
+.it { grid-template-columns: 64px minmax(0, 1fr) auto; } .it .pt { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .it.is-ok { grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); } .it.is-ok > .ui-icon { color: var(--good); }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .top > div { padding: var(--sp-4); } .top > div + div { border-left: 0; border-top: 1px solid var(--line); } .it { grid-template-columns: 52px minmax(0, 1fr); } .it:not(.is-ok) > .acts { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Security check-up</li></ol></nav><div class="ui-pagehead__title"><h1>Security check-up</h1></div></header>
+  <section class="top" aria-label="Score and next step"><div><p class="big"><span id="sc"></span> <small>of 100</small></p><progress class="ui-progress ui-progress--thick" id="bar" max="100" aria-label="Security score"></progress><p class="ui-small ui-muted" id="trend" role="status"></p></div><div class="next" id="next" tabindex="-1"></div></section>
+  <section id="todo" aria-labelledby="tt"><h2 class="h2" id="tt"></h2><div class="rows" id="tl"></div></section>
+  <section id="acc" aria-labelledby="at" hidden><h2 class="h2" id="at">Risks you accept</h2><div class="rows" id="al"></div></section>
+  <section aria-labelledby="ot"><h2 class="h2" id="ot"></h2><div class="rows" id="ol"></div></section>
+</main>
+<dialog class="ui-dialog" id="risk"><form method="dialog" id="rf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Accept this risk?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p style="margin-top:0" id="rp"></p><div class="ui-field"><label class="ui-label" for="why">Why it is fine for now</label><input class="ui-input" id="why" autofocus aria-describedby="wh"><p class="ui-help" id="wh">Other admins see this. We ask again in 90 days.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Accept the risk</button></div></form></dialog>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+/* s: todo, asked (somebody else has to act: no points yet), ok, risk */
+const T = [
+  { id: 'adm', p: 16, t: 'Ask Marcus Bell to add a second step', w: 'He is an admin. With his password alone somebody could change bank details and invite people.', b: 'Send him the link', a: 'Asked today. The 16 points count when he has done it.', by: 1, m: '1 minute for you, 3 for him' },
+  { id: 'two', p: 10, t: 'Require a second step for everyone', w: '6 others do not use one: 1 in Finance, 3 in Operations, 2 contractors.', b: 'Choose a date', a: 'Required from 18 January. The points count when all are ready.', by: 1, m: '2 minutes' },
+  { id: 'old', p: 6, t: 'Remove 3 accounts nobody uses', w: 'Not signed in for over 6 months: Nadia Farrow, Colin Achterberg and a test account.', b: 'Remove 3 accounts', m: '1 minute' },
+  { id: 'key', p: 4, t: 'Replace an old access key', w: 'The key for the online shop is 3 years old. The shop keeps working until you switch it over.', b: 'Make a new key', m: '10 minutes' },
+  { id: 'idle', p: 2, t: 'Sign people out after 7 days', w: 'Now a lost laptop stays signed in for 30 days.', b: 'Set to 7 days', m: '1 minute' }];
+const OK = [['Passwords found in leaks are refused', '12'], ['Two owners, so nobody is locked out alone', '10'], ['Backups made today and tried out', '20'], ['New devices are reported by email', '8'], ['Shared links end after 30 days', '12']];
+let st = {}, why = {}, asking = null;
+const ico = '<svg class="ui-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>', score = () => 62 + T.reduce((s, t) => s + (st[t.id] === 'ok' ? t.p : 0), 0);
+function draw() {
+  const todo = T.filter((t) => !st[t.id]), asked = T.filter((t) => st[t.id] === 'asked'), n = todo[0], s = score();
+  $('sc').textContent = s; $('bar').value = s; $('trend').textContent = s === 62 ? '58 a month ago' : `62 this morning, 58 a month ago`;
+  $('next').innerHTML = n ? `<p class="ui-small ui-muted">Do this first, ${n.m}</p><h2>${n.t}</h2><p>${n.w}</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="${n.id}">${n.b}</button><span class="ui-small ui-muted">+${n.p} points</span></div>` : `<h2>${asked.length ? 'Nothing left for you to do' : 'All in order'}</h2><p>${asked.length ? `${asked.length} thing${asked.length > 1 ? 's wait' : ' waits'} for other people. We tell you when ${asked.length > 1 ? 'they are' : 'it is'} done.` : 'We check every night and write to all owners when something changes.'}</p>`;
+  const rest = [...asked, ...todo.slice(1)]; $('todo').hidden = !rest.length; $('tt').textContent = todo.length > 1 ? 'Then, worst first' : 'Waiting for others';
+  $('tl').innerHTML = [...todo.slice(1), ...asked].map((t) => `<div class="set it"><span class="pt${st[t.id] ? ' ui-muted' : ''}">+${t.p}</span><div><h3>${t.t}</h3><p>${st[t.id] ? t.a : t.w}</p></div><div class="acts">${st[t.id] ? `<button class="ui-btn ui-btn--sm" data-un="${t.id}">Take back</button>` : `<button class="ui-btn ui-btn--sm" data-do="${t.id}">${t.b}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-risk="${t.id}" data-ui-tip="Accept the risk instead" aria-label="Accept the risk: ${t.t}"><svg class="ui-icon" aria-hidden="true"><use href="#i-more"/></svg></button>`}</div></div>`).join('');
+  const ac = T.filter((t) => st[t.id] === 'risk'); $('acc').hidden = !ac.length; $('al').innerHTML = ac.map((t) => `<div class="set"><div><h3>${t.t}</h3><p>“${esc(why[t.id])}” Accepted today by you. Asked again on ${day(at(90))}.</p></div><button class="ui-btn ui-btn--sm" data-un="${t.id}">Put back on the list</button></div>`).join('');
+  const ok = [...T.filter((t) => st[t.id] === 'ok').map((t) => [t.t, t.p, 1]), ...OK]; $('ot').textContent = `In order (${ok.length})`; $('ol').innerHTML = ok.map(([t, p, n2]) => `<div class="set it is-ok">${ico}<div><h3 style="font-weight:var(--fw-regular)">${t}${n2 ? ' <span class="ui-muted">done just now</span>' : ''}</h3></div><span class="ui-muted ui-num">${p}</span></div>`).join('');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.do) { const t = T.find((x) => x.id === d.do), was = score(); st[t.id] = t.by ? 'asked' : 'ok'; draw(); $('next').focus(); ui.settle(document.querySelector('main')); ui.toast(t.by ? `${t.id === 'adm' ? 'Marcus has the link' : 'Starts 18 January, reminders sent'}. Points count when it is done.` : `Done. Score ${was} to ${score()}.`, { action: 'Undo', onAction() { delete st[t.id]; draw(); } }); }
+  else if (d.un) { delete st[d.un]; draw(); $('next').focus(); }
+  else if (d.risk) { asking = d.risk; const t = T.find((x) => x.id === asking); $('rp').innerHTML = `<b>${t.t}</b><br>${t.w} The ${t.p} points stay open.`; $('why').value = ''; ui.open('risk', b); } });
+$('rf').addEventListener('submit', (e) => { e.preventDefault(); if (!$('why').value.trim()) { $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } st[asking] = 'risk'; why[asking] = $('why').value.trim(); ui.close('risk'); draw(); $('next').focus(); });
+$('why').addEventListener('input', () => $('why').removeAttribute('aria-invalid'));
+document.addEventListener('ui:state', () => { const s = ui.state; st = s === 'waiting-for-others' ? { adm: 'asked', two: 'asked', old: 'ok', key: 'ok', idle: 'ok' } : s === 'all-in-order' ? Object.fromEntries(T.map((t) => [t.id, 'ok'])) : s === 'risk-accepted' ? { key: 'risk' } : {}; why = { key: 'The shop is replaced in February.' }; draw(); });
+draw();
+</script>
+</body>
+</html>

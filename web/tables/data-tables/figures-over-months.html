@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table of figures over months: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { gap: var(--sp-4); }
+.frame { --pin: 176px; position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.mt { --_row: 36px; width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-13); }
+.mt :is(th, td) { white-space: nowrap; }
+.mt thead th { height: 52px; vertical-align: bottom; padding-bottom: 8px; line-height: 18px; border-bottom-color: var(--line-press); font-weight: var(--fw-medium); } .mt thead .pin { font-weight: var(--fw-medium); } .mt thead small { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); }
+.mt td { padding: 0; } .mt .fig { min-width: 86px; } .is-long .mt .fig { min-width: 64px; padding-inline: 8px; } .is-long :is(.val, .plain, .none) { padding-inline: 8px; } .is-long .mt .trend { padding-left: 0; } .is-long .trend .line { width: 72px; margin: 0 6px; }
+.mt .pin { position: sticky; left: 0; z-index: 1; width: var(--pin); min-width: var(--pin); max-width: var(--pin); background: var(--surface); text-align: left; font-weight: var(--fw-regular); white-space: normal; line-height: 18px; }
+.mt tr.is-sum > * { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); } .mt tr.is-sum .pin { font-weight: var(--fw-strong); }
+.mt tr.head th { height: 44px; vertical-align: bottom; padding-bottom: 6px; font-weight: var(--fw-strong); text-align: left; background: var(--surface); border-bottom-color: var(--line); } .mt tr.head:hover { background: none; } .mt tr.head th > span { position: sticky; left: 12px; }
+.mt tbody tr:last-child > * { border-bottom: 0; }
+/* Every figure is a button: it opens what it is made of */
+.val { display: block; width: 100%; height: 35px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; cursor: pointer; }
+.val:hover { background: var(--wash-2); } .val:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .val.is-open { background: var(--wash-accent); }
+.none { padding: 0 12px; text-align: right; }
+.now { background: var(--wash-1); } .mt .total { border-left: 1px solid var(--line-press); }
+.up { color: var(--text); } .worse { color: var(--bad); font-weight: var(--fw-medium); } .muted { color: var(--text-muted); }
+.plain { padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.line { display: block; width: 88px; height: 24px; margin: 0 12px; overflow: visible; } .line path { fill: none; stroke: var(--c1); stroke-width: 1.5; vector-effect: non-scaling-stroke; } .line circle { fill: var(--c1); }
+.pin .line { display: none; width: 72px; height: 16px; margin: 3px 0 0; }
+.note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); max-width: 90ch; }
+.edge { position: absolute; inset: 0 auto 0 var(--pin); width: 16px; z-index: 4; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); background: linear-gradient(to right, var(--wash-3), transparent); } .edge--end { inset: 0 0 0 auto; background: linear-gradient(to left, var(--wash-3), transparent); } .edge.is-on { opacity: 1; }
+#more-body h3 { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-strong); } #more-body dl { font-variant-numeric: tabular-nums; } .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .frame { --pin: 128px; margin-inline: calc(var(--sp-4) * -1); width: auto; max-width: none; border-inline: 0; border-radius: 0; }
+  .mt { --_row: 48px; } .mt .pin { padding-left: 16px; padding-right: 8px; } .mt tr.head th > span { left: 16px; } .val { height: 47px; } .pin .line { display: block; } .trend { display: none; }
+  .ui-toolbar .ui-segment { flex: 1 1 100%; } .ui-toolbar .ui-segment > * { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Shop figures</h1></div></header>
+  <div class="ui-toolbar">
+    <span class="ui-segment" id="span" role="group" aria-label="Period"><button type="button" data-value="6">6 months</button><button type="button" data-value="12">12 months</button><button type="button" data-value="q">Quarters</button></span>
+    <span class="ui-segment" id="mode" role="group" aria-label="What the cells show"><button type="button" data-value="figures">Figures</button><button type="button" data-value="change">Change</button></span>
+  </div>
+  <div class="frame" id="frame"><div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Shop figures, scrolls sideways"><table class="ui-table mt" id="table"></table></div><div class="edge" id="edge"></div><div class="edge edge--end" id="end"></div></div>
+  <p class="note" id="note"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="more"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="more-body"></div></dialog>
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+/* Two years of an invented shop, month by month. December runs until today, the 28th */
+const M = ui.date.MONTHS.map((m) => m.slice(0, 3)), SEASON = [.86, .82, .9, .88, .95, .9, .92, .96, .98, 1.05, 1.34, 1.52], SHARE = { Bathroom: .07, Bedding: .11, Clothing: .24, Decor: .13, Furniture: .19, Kitchen: .15, Lighting: .08, Stationery: .03 };
+const MONTHS = Array.from({ length: 24 }, (_, i) => {
+  const wave = (k) => 1 + Math.sin(i * k + k) * .035, year = i < 12 ? 2025 : 2026, m = i % 12, part = i === 23 ? 28 / 31 : 1;
+  const sales = Math.round(61000 * SEASON[m] * (year === 2026 ? 1.17 : 1) * wave(2.3) * part), orders = Math.round(sales / (92 * wave(1.7))), rate = .034 + (m === 0 ? .021 : 0) + (i > 21 ? .012 : 0) + Math.sin(i) * .003;
+  const refunds = Math.round(sales * rate), cost = Math.round(sales * (.455 + (i > 19 ? .018 : 0) + Math.sin(i * 1.3) * .008)), fees = Math.round(orders * 9.6 * wave(.9));
+  return { i, m, year, sales, refunds, net: sales - refunds, cost, fees, profit: sales - refunds - cost - fees, orders, fresh: Math.round(orders * (.31 + Math.sin(i * .8) * .03)) };
+});
+if (ui.state === 'new-shop') MONTHS.forEach((x) => { if (x.i < 20) x.shut = true; });
+/* Measures. sum adds up over time; rate is worked out again from its parts, never added or averaged. good: is more better? */
+const ROWS = [
+  { head: 'Money' },
+  { k: 'sales', name: 'Sales', unit: '$', good: 1 }, { k: 'refunds', name: 'Refunds', unit: '$', good: -1 }, { k: 'cost', name: 'Cost of goods', unit: '$', good: 0 }, { k: 'fees', name: 'Delivery and fees', unit: '$', good: 0 },
+  { k: 'profit', name: 'Gross profit', unit: '$', good: 1, sum: true }, { k: 'margin', name: 'Margin', unit: '%', good: 1, of: ['profit', 'net'], words: ['Gross profit', 'Sales less refunds'] },
+  { head: 'Orders' },
+  { k: 'orders', name: 'Orders', unit: '', good: 1 }, { k: 'average', name: 'Average order', unit: '$.', good: 1, of: ['sales', 'orders'], words: ['Sales', 'Orders'] }, { k: 'fresh', name: 'New customers', unit: '', good: 1 }, { k: 'rate', name: 'Refund rate', unit: '%', good: -1, of: ['refunds', 'sales'], words: ['Refunds', 'Sales'] },
+];
+const read = (r, list) => { const on = list.filter((x) => !x.shut); if (!on.length) return null; const add = (k) => on.reduce((a, x) => a + x[k], 0); return r.of ? (add(r.of[0]) / add(r.of[1])) * (r.unit === '%' ? 100 : 1) : add(r.k); };
+const fmt = (r, v) => num(v, r.unit === '%' ? 1 : r.unit === '$.' ? 2 : 0), full = (r, v) => `${r.unit[0] === '$' ? '$' : ''}${fmt(r, v)}${r.unit === '%' ? '%' : ''}`;
+let span = { twelve: '12', quarters: 'q' }[ui.state] ?? '6', mode = ui.state === 'change' ? 'change' : 'figures';
+/* A period and what it is compared with. A month that is still running is compared with the same days of the month before */
+const part = (x, days) => { const s = days / new Date(x.year, x.m + 1, 0).getDate(), y = { ...x }; for (const k of ['sales', 'refunds', 'net', 'cost', 'fees', 'profit', 'orders', 'fresh']) y[k] = x[k] * s; return y; };
+function periods() {
+  if (span === 'q') return [0, 1, 2, 3].map((q) => { const list = MONTHS.slice(12 + q * 3, 15 + q * 3), was = MONTHS.slice(9 + q * 3, 12 + q * 3).map((x) => (x.i === 20 ? part(x, 28) : x)); return { name: `${M[q * 3]} to ${M[q * 3 + 2]}`, small: q === 3 ? 'to 28 Dec' : '2026', full: `${ui.date.MONTHS[q * 3]} to ${ui.date.MONTHS[q * 3 + 2]}`, list, was, before: q === 3 ? '1 Jul to 28 Sep' : `${M[(q * 3 + 9) % 12]} to ${M[(q * 3 + 11) % 12]}`, now: q === 3 }; });
+  return MONTHS.slice(-span).map((x) => ({ name: M[x.m], small: x.i === 23 ? 'to 28th' : x.i === 24 - span || !x.m ? x.year : '', full: `${ui.date.MONTHS[x.m]} ${x.year}`, list: [x], was: x.i ? [x.i === 23 ? part(MONTHS[22], 28) : MONTHS[x.i - 1]] : [], before: x.i === 23 ? '1 to 28 November' : ui.date.MONTHS[(x.m + 11) % 12], now: x.i === 23 }));
+}
+/* Change: percent for amounts, points for what is a percentage already */
+function change(r, a, b) {
+  if (a == null || b == null) return null;
+  const v = r.unit === '%' ? a - b : (a / b - 1) * 100, round = Math.round(v * 10) / 10, worse = r.good && Math.sign(round) === -r.good && Math.abs(v) >= (r.unit === '%' ? 1 : 10);
+  return { text: `${round > 0 ? '+' : round < 0 ? '−' : ''}${num(Math.abs(round), 1)}${r.unit === '%' ? ' pts' : '%'}`, worse };
+}
+const line = (r, P) => { const v = P.map((p) => read(r, p.list)), on = v.filter((x) => x != null), lo = Math.min(...on), hi = Math.max(...on), pts = v.map((x, i) => (x == null ? null : [(i / (P.length - 1)) * 84 + 2, 20 - ((x - lo) / (hi - lo || 1)) * 16])).filter(Boolean); return `<svg class="line" viewBox="0 0 88 24" aria-hidden="true"><path d="M${pts.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="2.5"/></svg>`; };
+let P = [];
+function draw() {
+  P = periods(); $('frame').classList.toggle('is-long', span === '12');
+  const all = P.flatMap((p) => p.list), ly = all.map((x) => (x.i === 23 ? part(MONTHS[11], 28) : MONTHS[x.i - 12])).filter(Boolean);
+  let rowAt = 0;
+  $('table').innerHTML = `<caption class="ui-sr">Shop figures. Measures down the side, ${span === 'q' ? 'quarters' : 'months'} across, oldest first, with the total and the change from a year ago at the end.</caption>
+  <thead><tr><th scope="col" class="pin">Measure</th><th scope="col" class="trend">Trend</th>${P.map((p) => `<th scope="col" class="is-num fig${p.now ? ' now' : ''}">${p.name}<small>${p.small || '&nbsp;'}</small></th>`).join('')}<th scope="col" class="is-num fig total">Total<small>${span === 'q' ? '2026' : `${span} months`}</small></th><th scope="col" class="is-num fig">Change<small>from 2025</small></th></tr></thead>
+  <tbody>${ROWS.map((r) => {
+    if (r.head) return `<tr class="head"><th scope="colgroup" colspan="${P.length + 4}"><span>${r.head}</span></th></tr>`;
+    const at = rowAt++, t = read(r, all), yr = ROWS && ui.state === 'new-shop' ? null : change(r, t, read(r, ly));
+    return `<tr class="${r.sum ? 'is-sum' : ''}"><th scope="row" class="pin">${r.name}${r.unit ? ` <span class="ui-muted">${r.unit[0]}</span>` : ''}${line(r, P)}</th><td class="trend">${line(r, P)}</td>${P.map((p, c) => { const v = read(r, p.list), ch = change(r, v, read(r, p.was)); return `<td class="${p.now ? 'now' : ''}">${v == null ? `<div class="none">${none('The shop was not open yet')}</div>` : mode === 'change' && !ch ? `<div class="none">${none('Nothing to compare with')}</div>` : `<button type="button" class="val${mode === 'change' && ch.worse ? ' worse' : ''}" data-r="${at}" data-c="${c}" tabindex="-1">${mode === 'change' ? `${ch.text}${ch.worse ? '<span class="ui-sr">, worse</span>' : ''}` : fmt(r, v)}</button>`}</td>`; }).join('')}<td class="total"><div class="plain">${fmt(r, t)}</div></td><td><div class="plain${yr?.worse ? ' worse' : ''}">${yr ? `${yr.text}${yr.worse ? '<span class="ui-sr">, worse</span>' : ''}` : none('No figures for 2025')}</div></td></tr>`;
+  }).join('')}</tbody>`;
+  ($('table').querySelector('.val')).tabIndex = 0;
+  $('note').textContent = mode === 'change' ? `Each cell is compared with the ${span === 'q' ? 'quarter' : 'month'} before.${span === 'q' ? ' The last one is compared with 1 July to 28 September.' : ' December is compared with 1 to 28 November.'} Red: at least 10% worse, or 1 point for a percentage.` : `Press a figure to see what it is made of. ${span === 'q' ? 'The last quarter' : 'December'} runs until today, 28 December.`;
+  for (const b of $('span').children) b.setAttribute('aria-pressed', b.dataset.value === span); for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.value === mode);
+  $('scroll').scrollLeft = innerWidth <= 640 && ui.state !== 'new-shop' ? nowAt() : 0; edges();
+}
+/* On a phone the table opens at the newest month, just before the total */
+const nowAt = () => { const th = $('table').querySelector('thead .now'); return th.offsetLeft + th.offsetWidth - $('scroll').clientWidth; };
+const edges = () => { const s = $('scroll'); $('edge').classList.toggle('is-on', s.scrollLeft > 1); $('end').classList.toggle('is-on', s.scrollLeft + s.clientWidth < s.scrollWidth - 2); };
+addEventListener('resize', () => edges());
+$('scroll').addEventListener('scroll', edges, { passive: true });
+$('span').addEventListener('ui:change', (e) => { span = e.detail.value; draw(); }); $('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); });
+$('table').addEventListener('click', (e) => { const b = e.target.closest('.val'); if (b) show(b); });
+$('table').addEventListener('keydown', (e) => {
+  const b = e.target.closest('.val'); if (!b) return; const r = +b.dataset.r, c = +b.dataset.c, find = (y, x) => $('table').querySelector(`[data-r="${y}"][data-c="${x}"]`), row = [...b.closest('tr').querySelectorAll('.val')];
+  const to = { ArrowRight: find(r, c + 1), ArrowLeft: find(r, c - 1), ArrowDown: find(r + 1, c), ArrowUp: find(r - 1, c), Home: row[0], End: row.at(-1) }[e.key];
+  if (!/^(Arrow|Home|End)/.test(e.key)) return; e.preventDefault(); if (!to) return; go(b, to);
+});
+function go(b, to) { b.tabIndex = -1; to.tabIndex = 0; to.focus({ preventScroll: true }); const s = $('scroll'), a = to.getBoundingClientRect(), f = s.getBoundingClientRect(), pin = $('table').querySelector('.pin').offsetWidth; if (a.left < f.left + pin) s.scrollLeft -= f.left + pin - a.left; else if (a.right > f.right) s.scrollLeft += a.right - f.right; to.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+function show(b) {
+  const r = ROWS.filter((x) => x.k)[b.dataset.r], p = P[b.dataset.c], v = read(r, p.list), was = read(r, p.was), ch = change(r, v, was), ly = read(r, p.list.map((x) => (x.i === 23 ? part(MONTHS[11], 28) : MONTHS[x.i - 12])).filter(Boolean)), cy = change(r, v, ui.state === 'new-shop' ? null : ly);
+  const old = $('table').querySelector('.val[tabindex="0"]'); if (old) old.tabIndex = -1; b.tabIndex = 0;
+  $('more-title').textContent = `${r.name}, ${p.full}`;
+  const fact = (a, x, y = '') => `<div><dt>${a}</dt><dd>${x}${y ? ` <span class="ui-muted">${y}</span>` : ''}</dd></div>`;
+  let split = ''; const add = (k) => p.list.reduce((a, x) => a + (x.shut ? 0 : x[k]), 0);
+  if (r.of) split = `<h3>How it is worked out</h3><dl class="ui-dl ui-dl--rows">${r.of.map((k, i) => fact(r.words[i], `${k === 'orders' ? '' : '$'}${num(add(k))}`)).join('')}${fact(`${r.words[0]} ÷ ${r.words[1].toLowerCase()}`, full(r, v))}</dl>`;
+  else { let left = Math.round(v); const keys = Object.keys(SHARE), parts = keys.map((k, i) => { const n = i === keys.length - 1 ? left : Math.round(v * SHARE[k] * (1 + Math.sin(i * 2 + p.list[0].i) * .12)); left -= n; return [k, n]; }).sort((a, x) => x[1] - a[1]); split = `<h3>By category</h3><dl class="ui-dl ui-dl--rows">${parts.map(([k, n]) => fact(k, full(r, n), `${Math.round((n / v) * 100)}%`)).join('')}</dl>`; }
+  $('more-body').innerHTML = `<div class="big">${full(r, v)}</div><dl class="ui-dl ui-dl--rows">${ch ? fact(p.before, full(r, was), ch.text) : ''}${cy ? fact('A year ago', full(r, ly), cy.text) : ''}</dl>${split}`;
+  b.classList.add('is-open'); $('more').addEventListener('close', () => b.classList.remove('is-open'), { once: true }); ui.open('more', b);
+}
+draw(); if (ui.state === 'cell-open') queueMicrotask(() => show($('table').querySelector('[data-r="0"][data-c="4"]')));
+</script>
+</body>
+</html>

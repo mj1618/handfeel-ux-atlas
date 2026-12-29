@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested clean-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.top { display: grid; gap: var(--sp-3); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); } .top h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 0; } .top .ui-btn { justify-self: start; }
+.m { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: flex; } .m i { display: block; background: var(--primary); transition: width var(--dur-3) var(--ease-out); } .m i + i { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, var(--wash-accent) 3px 6px); }
+.g { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 4px var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .g h3 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); } .g h3 label { cursor: pointer; } .g p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .g b { font-variant-numeric: tabular-nums; white-space: nowrap; } .g .ex { grid-column: 2 / -1; } .g .ex .names li { font-size: var(--fs-13); }
+@media (max-width: 640px) { .top { padding: var(--sp-4); } .top .ui-btn { justify-self: stretch; } .g { grid-template-columns: 20px minmax(0, 1fr) auto; } .g > .ui-btn { grid-column: 2; justify-self: start; } .g .ex { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Storage</a></li><li aria-current="page">Clean-up</li></ol></nav><div class="ui-pagehead__title"><h1>Free up space</h1></div></header>
+  <section class="top" id="top" tabindex="-1"></section>
+  <section aria-labelledby="s1" id="safe"><h2 class="h2" id="s1">Safe to remove</h2><div class="rows" id="gs"></div></section>
+  <section aria-labelledby="s2" id="look"><h2 class="h2" id="s2">Look before you remove</h2><div class="rows" id="gl"></div></section>
+  <section aria-labelledby="s3"><h2 class="h2" id="s3">From now on</h2><div class="rows"><div class="set"><div><h3 id="an">Clean up by itself every month</h3><p id="at"></p></div><input class="ui-switch" type="checkbox" role="switch" id="auto" aria-labelledby="an" aria-describedby="at"></div></div></section>
+</main>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const G = [
+  { k: 'copy', n: 'Exact copies', g: 5.2, w: '114 files that exist twice or more. The one that is used stays.', x: [['Catalogue 2026 (2).pdf', '0.9 GB, stays in Marketing'], ['Stand photos copy.zip', '0.8 GB, stays in Trade fair 2025'], ['Price list FINAL.xlsx', '0.2 GB, stays in Products']] },
+  { k: 'ver', n: 'Older versions', g: 4.7, w: 'Versions over 90 days old. The newest 5 of every file stay.', x: [['Price list.xlsx', '26 versions, 1.3 GB'], ['Catalogue 2026.pdf', '7 versions, 0.8 GB'], ['Stock count.xlsx', '88 versions, 0.6 GB']] },
+  { k: 'bin', n: 'Bin', g: 3.4, w: '148 files people deleted. These cannot be brought back.', x: [['Old website.zip', '1.7 GB, deleted 9 December by Tom Okafor'], ['Untitled recording.mov', '0.6 GB, deleted 14 December by Hannah Park']] },
+  { k: 'exp', n: 'Old exports', g: 1.9, w: 'Reports and spreadsheets the system made. It can make them again.', x: [['Orders 2025.csv', '0.7 GB, made in January'], ['All customers.csv', '0.1 GB, made in March']] },
+  { k: 'old', n: 'Not opened for 2 years', g: 12.6, w: '1,930 files. Tax records and files on product pages are left out.', x: [['Catalogue 2019, print files.zip', '4.6 GB, last opened in 2021'], ['Shelving range, all angles, uncut.mov', '3.1 GB, last opened in 2024'], ['Brochure drafts.zip', '1.0 GB, last opened in 2023']], look: 1 }];
+let on, used, gone, open = null, phase = 'pick', freed = 0, t = 0;
+const gb = (n) => `${n.toFixed(1)} GB`, sum = () => G.reduce((s, g) => s + (on.has(g.k) && !gone.has(g.k) ? g.g : 0), 0);
+function head() { const s = sum();
+  $('top').innerHTML = phase === 'run' ? `<h2>Cleaning up</h2><p class="ui-muted">You can leave this page. It carries on.</p><progress class="ui-progress ui-progress--thick" max="100" value="${freed}" aria-label="Cleaning up" style="width:100%"></progress>` : phase === 'done' ? `<h2>${gb(freed)} freed</h2><p>Now ${gb(used)} of 100 GB used. ${gone.has('bin') ? 'What was in the bin is gone for good. The rest can' : 'All of it can'} be brought back until ${day(at(30))}.</p><div class="m" aria-hidden="true"><i style="width:${used}%"></i></div><button class="ui-btn" id="undo">Bring it back</button>`
+    : `<h2>${s ? `Free up ${gb(s)}` : G.every((g) => gone.has(g.k)) ? 'Nothing to clean up' : 'Tick what may go'}</h2><p class="ui-muted">${gb(used)} of 100 GB used${s ? `, ${gb(used - s)} after this` : ''}</p><div class="m" role="img" aria-label="${gb(used)} used, ${gb(s)} of it would go"><i style="width:${used - s}%"></i><i style="width:${s}%"></i></div><button class="ui-btn ui-btn--primary" id="go"${s ? '' : ' disabled'}>${s ? `Free up ${gb(s)}` : 'Free up space'}</button>`; }
+const row = (g) => `<div class="g"><input class="ui-check" type="checkbox" id="c-${g.k}" data-k="${g.k}"${on.has(g.k) ? ' checked' : ''}${phase === 'run' ? ' disabled' : ''}><div><h3><label for="c-${g.k}">${g.n}</label></h3><p>${g.w}</p></div><b>${gb(g.g)}</b><button class="ui-btn ui-btn--sm" data-x="${g.k}" aria-expanded="${open === g.k}" aria-label="${open === g.k ? 'Hide' : 'Look at'} ${g.n}">${open === g.k ? 'Hide' : 'Look'}</button><div class="ex"${open === g.k ? '' : ' hidden'}><ul class="names">${g.x.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--sm" data-say="The full list opens here. Untick what should stay.">Show all, and choose</button></div></div>`;
+function draw() { const a = G.filter((g) => !gone.has(g.k)); $('safe').hidden = !a.some((g) => !g.look); $('look').hidden = !a.some((g) => g.look); $('gs').innerHTML = a.filter((g) => !g.look).map(row).join(''); $('gl').innerHTML = a.filter((g) => g.look).map(row).join('');
+  $('at').textContent = $('auto').checked ? `On the 1st, starting 1 January: copies, older versions, exports and what is over 30 days in the bin. You get an email with the list.` : 'Takes only what is safe to remove, and writes you what it took.'; head(); }
+document.addEventListener('change', (e) => { const k = e.target.dataset.k; if (k) { e.target.checked ? on.add(k) : on.delete(k); if (phase === 'done') phase = 'pick'; head(); } else if (e.target.id === 'auto') { draw(); ui.toast(e.target.checked ? 'On. First clean-up on 1 January.' : 'Off. Nothing goes by itself.'); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x) { open = open === b.dataset.x ? null : b.dataset.x; draw(); document.querySelector(`[data-x="${b.dataset.x}"]`).focus(); }
+  else if (b.id === 'go') { const s = sum(), take = G.filter((g) => on.has(g.k) && !gone.has(g.k)); phase = 'run'; freed = 0; draw(); $('top').focus(); clearInterval(t); t = setInterval(() => { freed += 12; if (freed >= 100) { clearInterval(t); take.forEach((g) => { gone.add(g.k); on.delete(g.k); }); used -= s; freed = s; phase = 'done'; draw(); $('top').focus(); ui.settle($('top')); ui.say(`${gb(s)} freed`); } else $('top').querySelector('progress').value = freed; }, 150); }
+  else if (b.id === 'undo') { const r = [...gone].filter((k) => k !== 'bin'); used += r.reduce((s, k) => s + G.find((g) => g.k === k).g, 0); r.forEach((k) => gone.delete(k)); phase = 'pick'; draw(); $('top').focus(); ui.toast('Brought back, except what was in the bin'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(t); on = new Set(['copy', 'ver', 'bin', 'exp']); gone = new Set(); used = 91.4; phase = 'pick'; open = null; $('auto').checked = s === 'nothing-to-remove'; if (s === 'cleaned') { gone = new Set(on); on.clear(); used = 76.2; freed = 15.2; phase = 'done'; } if (s === 'nothing-to-remove') { gone = new Set(G.map((g) => g.k)); on.clear(); used = 63.6; } draw(); });
+on = new Set(['copy', 'ver', 'bin', 'exp']); gone = new Set(); used = 91.4; draw();
+</script>
+</body>
+</html>

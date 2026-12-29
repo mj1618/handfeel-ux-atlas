@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search with a choice of where to look</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-12); max-width: 1160px; margin: 0 auto; padding: var(--sp-8); }
+  .way { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-4); margin: 0; min-width: 0; }
+  .way figcaption { color: var(--text-muted); } .way figcaption b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .ask { display: flex; gap: var(--sp-2); min-width: 0; } .ask .ui-control { flex: 1; min-width: 0; height: 48px; font-size: var(--fs-16); } .ask .ui-input { font-size: var(--fs-16); min-width: 0; } .ask > .ui-btn { height: 48px; padding-inline: 18px; }
+  /* The place to look is part of the field: same box, its own press */
+  .scope { display: inline-flex; align-items: center; gap: 6px; align-self: stretch; flex: none; margin-left: -11px; padding: 0 12px 0 16px; border: 0; border-right: 1px solid var(--line-press); border-radius: calc(var(--r-md) - 1px) 0 0 calc(var(--r-md) - 1px); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-14); font-weight: var(--fw-medium); cursor: pointer; }
+  .scope:hover { background: var(--wash-2); } .scope:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .ask .ui-token { flex: none; height: 32px; font-size: var(--fs-14); } .ask .ui-token button { position: relative; } .ask .ui-token button::before { content: ""; position: absolute; inset: -10px -8px; }
+  .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); margin: 0; min-height: 24px; overflow-wrap: anywhere; } .line h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); margin: 0; color: var(--text-muted); }
+  .out { display: grid; gap: var(--sp-2); min-width: 0; } .out .ui-list { border-top: 1px solid var(--line-press); } .out .ui-list__row { padding-inline: 4px; } .out b { font-weight: var(--fw-medium); }
+  .group + .group { margin-top: var(--sp-5); } .group h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; min-height: 32px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .group h3 b { color: var(--text); font-weight: var(--fw-strong); } .group h3 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .kind { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .state { min-width: 0; }
+  .none { padding: var(--sp-5) var(--sp-5) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-wrap: anywhere; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 4px 0 var(--sp-3); color: var(--text-muted); } .none__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ui-menu__item .ui-menu__end { font-variant-numeric: tabular-nums; }
+  .pic { --p: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); flex: none; width: 48px; height: 48px; border-radius: var(--r-md); background: var(--bg); }
+  .pic--1 { --p: var(--c1); } .pic--2 { --p: var(--c2); } .pic--3 { --p: var(--c3); } .pic--4 { --p: var(--c4); } .pic--5 { --p: var(--c5); } .pic--6 { --p: var(--c6); } .pic--8 { --p: var(--text); }
+  .pic .m { fill: color-mix(in oklab, var(--p) 58%, var(--surface)); } .pic .s { fill: color-mix(in oklab, var(--p) 24%, var(--surface)); } .pic .d { fill: color-mix(in oklab, var(--p) 84%, var(--surface)); }
+  .pic .w { fill: var(--surface); } .pic .k { fill: color-mix(in oklab, var(--text) 76%, var(--surface)); } .pic .g { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .pic .f { fill: var(--c4); }
+  .pic .t { fill: none; stroke: color-mix(in oklab, var(--p) 58%, var(--surface)); stroke-width: 4; stroke-linecap: round; } .pic .l { fill: none; stroke: color-mix(in oklab, var(--p) 84%, var(--surface)); stroke-width: 1.5; }
+  .ui-list__row .pic { width: 32px; height: 32px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); gap: var(--sp-10); } }
+  @media (max-width: 640px) { .ask > .ui-btn { display: none; } .scope { padding-inline: 14px 10px; } .out .ui-list__row { align-items: flex-start; padding-inline: 0; } .out .ui-two > * { white-space: normal; } .ui-list__end { flex-direction: column; align-items: flex-end; gap: 2px; } .wide { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Search in one place</h1>
+  <figure class="way" id="menu"><figcaption><b>Menu in front of the field</b>Choose where to look, then search</figcaption></figure>
+  <figure class="way" id="label"><figcaption><b>Label you can take away</b>Starts on the page you are on; remove it to search everything</figcaption></figure>
+</main>
+<script>
+{
+  /* ---- the shop: 3,400 items, made the same way every time ---- */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ITEMS = [];
+  const PREFIX = { Paper: 'PA', Pens: 'PE', Notebooks: 'NB', Filing: 'FI', 'Desk accessories': 'DA', 'Envelopes and labels': 'EL', 'Ink and toner': 'IN', Furniture: 'FU' };
+  const maker = (cat, pic, name) => ({ Paper: /Recycled|Copy/.test(name) ? 'Harlow Paper Mill' : 'Westgate Papers', Pens: /marker|Highlighter/.test(name) ? 'Brightline' : 'Penrose Pens', Notebooks: /Recycled|Legal/.test(name) ? 'Harlow Paper Mill' : 'Fieldnote Press', Filing: 'Archway Filing', 'Envelopes and labels': 'Westgate Papers', 'Ink and toner': 'Clearprint Supplies', Furniture: 'Standish Furniture' })[cat] ?? 'Archway Filing';
+  const count = {}, HUES = { black: 8, white: 0, grey: 7, blue: 1, red: 5, green: 6, yellow: 4, orange: 2, purple: 3, pink: 5, kraft: 2, cream: 4, oak: 4, walnut: 2, silver: 7, clear: 0, cyan: 1, magenta: 5 };
+  const add = (cat, pic, hue, name, price, about, sold = 0, stock) => {
+    const n = count[cat] = (count[cat] ?? 1000) + 1, r = rnd();
+    ITEMS.push({ i: ITEMS.length, cat, pic, hue: HUES[hue] ?? hue, name, price: Math.round(price * 20) / 20, about, code: `${PREFIX[cat]}-${n}`, maker: maker(cat, pic, name),
+      stock: stock ?? (r < .07 ? 0 : r < .16 ? Math.ceil(r * 40) : Math.round(12 + rnd() * 380)), sold: Math.round(sold * 10 + rnd() * 30) });
+  };
+  const each = (packs, rate, make) => { for (const p of packs) make(p, rate * Math.pow(p, .86)); }, colours = (s) => s.split(', ');
+  for (const [n, hue, rate, about, sold] of [
+    ['Copy paper, white', 0, 1, 'Everyday paper for printers and copiers. Does not jam.', 98], ['Recycled copy paper, white', 6, 1.1, '100% recycled, and just as white.', 80], ['Premium printer paper, white', 1, 1.7, 'Smooth and heavy, for reports and proposals.', 62],
+    ['Photo paper, gloss', 3, 5.2, 'Dries at once and keeps its colour.', 44], ['Photo paper, matt', 3, 4.9, 'No glare, for prints behind glass.', 35], ['Presentation card, white', 0, 3.4, 'Stiff card for covers and signs.', 30], ['Letterhead paper, cream', 4, 2.6, 'Lightly textured, for letters that matter.', 21],
+  ]) for (const [size, k] of [['A4', 1], ['A3', 2], ['A5', .6]]) for (const g of [80, 120]) each([100, 500, 2500], rate * k * g / 80 * .12, (p, price) => add('Paper', 'paper', hue, `${n}, ${size}, ${g} gsm, ${p} sheets`, price, about, sold - Math.abs(k - 1) * 10 - g / 10 - Math.abs(p - 500) / 200));
+  for (const c of colours('blue, green, yellow, pink, orange, purple, grey, red')) for (const [size, k] of [['A4', 1], ['A3', 2]]) each([100, 500], .19 * k, (p, price) => add('Paper', 'paper', c, `Coloured paper, ${c}, ${size}, 80 gsm, ${p} sheets`, price, 'For notices, flyers and craft.', 26 - k * 3));
+  for (const [n, pic, rate, about, sold] of [['Ballpoint pen', 'pen', .6, 'The everyday pen. Writes for two kilometres.', 97], ['Gel pen', 'pen', 1.6, 'Smooth, dark and quick to dry.', 88], ['Rollerball pen', 'pen', 2.4, 'Flows like ink, with no pressure.', 52], ['Fineliner', 'pen', 1.9, 'A fine tip for drawing and notes.', 41], ['Highlighter', 'marker', 1.3, 'Does not smudge ink or toner.', 70], ['Permanent marker', 'marker', 1.8, 'For boxes, plastic and metal.', 58], ['Whiteboard marker', 'marker', 1.9, 'Wipes off cleanly, even next week.', 66]])
+    for (const c of colours(n === 'Highlighter' ? 'yellow, pink, green, blue, orange, purple' : 'black, blue, red, green, purple, orange')) for (const t of ['fine', 'medium', 'broad']) each([5, 12, 50], rate, (p, price) => add('Pens', pic, c, `${n}, ${c}, ${t}, pack of ${p}`, price, about, sold - (HUES[c] % 7) * 3 - (t === 'medium' ? 0 : 6) - Math.abs(p - 12) / 6));
+  for (const [n, rate, about, sold] of [['Spiral notebook', 3.2, 'Lies flat. 80 gsm paper that takes a pen on both sides.', 84], ['Hardcover notebook', 8.9, 'A stitched spine and a ribbon. 100 gsm paper.', 72], ['Recycled notebook', 3.6, 'Recycled paper and a card cover.', 48], ['Legal pad', 2.4, 'Ruled paper that tears off cleanly.', 40], ['Meeting notebook', 6.5, 'Room for the date, who came and what to do next.', 33]])
+    for (const [size, k] of [['A4', 1], ['A5', .75], ['A6', .5]]) for (const r of ['ruled', 'plain', 'grid']) for (const c of colours('black, blue, red, grey')) each([1, 5, 10], rate * k, (p, price) => add('Notebooks', 'notebook', c, `${n}, ${size}, ${r}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (1 - k) * 12 - (r === 'ruled' ? 0 : 8) - { blue: 0, black: 2, red: 4, grey: 6 }[c] - p));
+  for (const [n, pic, rate, about, sold] of [['Ring binder', 'binder', 4.2, 'Two rings. Holds 190 sheets of A4 paper.', 76], ['Lever arch file', 'binder', 5.1, 'Holds 500 sheets of A4 paper, with a label on the spine.', 82], ['Document wallet', 'folder', .9, 'Keeps A4 paper together with a press stud.', 47], ['Suspension file', 'folder', 1.2, 'Hangs in any filing cabinet. Tabs included.', 45], ['Display book', 'binder', 3.8, '20 clear pockets for A4 paper.', 29], ['Recycled folder', 'folder', .7, 'Recycled card, for A4 paper.', 38]])
+    for (const c of colours('black, blue, red, green, yellow, grey, white, orange')) each([1, 5, 10, 25], rate, (p, price) => add('Filing', pic, c, `${n}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (HUES[c] % 8) * 2 - Math.abs(p - 5) / 4));
+  for (const [n, hue, price, about, sold, stock] of [
+    ['Stapler, desktop, black', 8, 14.5, 'Staples up to 25 sheets.', 88, 84], ['Stapler, desktop, blue', 1, 14.5, 'Staples up to 25 sheets.', 61, 41], ['Stapler, desktop, red', 5, 14.5, 'Staples up to 25 sheets.', 52, 6], ['Stapler, mini, black', 8, 6.9, 'Fits in a pencil case.', 47, 120], ['Stapler, mini, blue', 1, 6.9, 'Fits in a pencil case.', 31, 37],
+    ['Stapler, heavy duty, 100 sheets', 7, 58, 'For reports and booklets.', 34, 9], ['Stapler, heavy duty, 200 sheets', 7, 89, 'For reports and booklets.', 14, 0], ['Stapler, long arm', 8, 42, 'Reaches the middle of an A3 sheet.', 18, 18], ['Stapler, electric', 8, 76, 'Staples as soon as the paper is in.', 22, 11], ['Stapler, flat clinch, grey', 7, 24, 'Leaves the back flat, so paper stacks neatly.', 26, 64], ['Stapler and hole punch set', 8, 29.9, 'The two together, for a new desk.', 43, 22], ['Stapler, no staples needed', 6, 19.9, 'Folds up to 5 sheets together.', 16, 33],
+  ]) add('Desk accessories', 'stapler', hue, n, price, about, sold, stock);
+  for (const [n, pic, price, about, sold] of [['Hole punch, 2 hole', 'stapler', 12.5, 'Punches 20 sheets.', 55], ['Desk lamp, LED', 'lamp', 49, 'Three brightness levels and a USB socket.', 63], ['Letter tray', 'tray', 9.8, 'Stacks as high as you need.', 50], ['Pen holder', 'tray', 6.5, 'Three compartments.', 37], ['Monitor stand', 'tray', 39, 'Lifts a screen by 12 cm.', 58], ['Desk mat', 'folder', 24, 'Wipes clean. 80 by 40 cm.', 46], ['Waste paper bin', 'tray', 15.5, 'Holds 15 litres.', 28], ['Tape dispenser', 'stapler', 8.9, 'Heavy enough to use with one hand.', 32]]) for (const c of colours('black, white, grey, blue')) add('Desk accessories', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, rate] of [['Staples, 26/6', .004], ['Paper clips, 33 mm', .02], ['Bulldog clips, 25 mm', .2], ['Drawing pins', .03], ['Rubber bands', .02], ['Sticky tape, clear', 1.2]]) each([10, 100, 1000, 5000], rate * 2.4, (p, price) => add('Desk accessories', 'box', 7, `${n}, pack of ${p}`, price + 1.5, 'Always worth a spare box.', 34 - p / 300));
+  for (const [size, k] of [['C4', 1.8], ['C5', 1.2], ['C6', .9], ['DL', 1]]) for (const c of colours('white, kraft, cream, recycled')) for (const t of ['plain', 'window', 'peel and seal']) each([25, 100, 500], .22 * k, (p, price) => add('Envelopes and labels', 'envelope', c === 'recycled' ? 6 : c, `${c === 'recycled' ? 'Recycled envelope' : `Envelope, ${c}`}, ${size}, ${t}, pack of ${p}`, price, size === 'C4' ? 'Takes A4 paper without a fold.' : size === 'C5' ? 'Takes A4 paper folded once.' : size === 'C6' ? 'Takes A4 paper folded twice.' : 'Takes A4 paper folded in three.', 54 - k * 8 - p / 60));
+  for (const n of ['Address label', 'Shipping label', 'File label', 'Round label', 'Return label', 'Fragile sticker']) for (const c of colours('white, clear, yellow, kraft')) for (const z of ['small', 'medium', 'large']) each([100, 500, 1000], .06, (p, price) => add('Envelopes and labels', 'label', c, `${n}, ${c}, ${z}, pack of ${p}`, price + 2, 'On A4 sheets, for laser and inkjet printers.', 36 - p / 100));
+  for (const [n, pic, price, about, sold] of [['Office chair, mesh back', 'chair', 189, 'Adjusts five ways. Ten year warranty.', 74], ['Office chair, high back', 'chair', 249, 'Head and lower back support for long days.', 49], ['Meeting chair', 'chair', 95, 'Stacks four high.', 40], ['Drafting stool', 'chair', 139, 'For counters and standing desks.', 19]]) for (const c of colours('black, grey, blue, green')) add('Furniture', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, pic, price, about, sold] of [['Desk', 'desk', 219, 'A cable tray and a drawer.', 52], ['Standing desk, electric', 'desk', 549, 'From 65 to 130 cm in 12 seconds.', 68], ['Meeting table', 'desk', 399, 'Seats six.', 21], ['Bookcase, 4 shelves', 'cabinet', 159, 'Shelves move up and down.', 30], ['Filing cabinet, 3 drawers', 'cabinet', 199, 'Locks. Takes A4 suspension files.', 43]]) for (const c of colours('white, oak, walnut, black')) for (const w of n.startsWith('Filing') ? ['40 cm'] : ['100 cm', '120 cm', '160 cm']) add('Furniture', pic, c, `${n}, ${c}, ${w}`, price * (1 + parseInt(w) / 900), about, sold - HUES[c]);
+  /* Ink for many printers brings the shop to exactly 3,400 */
+  for (let i = 0; ITEMS.length < 3400; i++) { const c = ['black', 'cyan', 'magenta', 'yellow'][i % 4], t = Math.floor(i / 4) % 2, p = [1, 2, 4][Math.floor(i / 8) % 3], m = 110 + Math.floor(i / 24) * 5; add('Ink and toner', 'ink', c, `${t ? 'Toner cartridge' : 'Ink cartridge'} ${m}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, (t ? 68 : 24) * Math.pow(p, .9), t ? 'Prints about 2,300 pages.' : 'Prints about 400 pages.', 40 - i / 24); }
+
+  /* ---- finding: every word must be there, small slips are forgiven ---- */
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const split = (s) => norm(s).replace(/\bpart[\s-]paid\b/g, 'partpaid').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const digits = (w) => /^\d+$/.test(w), has = (hay, w) => (w.length < 3 || digits(w) ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set([...w, ...(r.tags ?? [])])) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  /** A number means that number: 100 is not 1008 and not 2100. Only when nothing has it whole is it the start of one. */
+  const match = (list, words) => { const ok = (r, w) => has(r.hay, w) || (w.length > 2 && r.tags?.some((t) => t.startsWith(w))), code = words.some((w, i) => digits(w) && /^(pa|pe|nb|fi|da|el|in|fu)$/.test(words[i - 1])), l = !code && words.some(digits) ? list.filter((r) => words.every((w) => (digits(w) ? ` ${r.hay} `.includes(` ${w} `) : ok(r, w)))) : []; return l.length ? l : list.filter((r) => words.every((w) => ok(r, w))); };
+  const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
+  /** The words, with a slip put right when nothing in the list contains the word as typed. */
+  const mend = (list, words) => words.map((w) => {
+    if (w.length < 4 || /\d/.test(w) || [...list.vocab.keys()].some((v) => has(v, w))) return w;
+    let best = w, score = 9; const max = w.length < 8 ? 1 : 2;
+    for (const [v, n] of list.vocab) { const d = apart(w, v, max); if (d <= max && d - n / 1e5 < score) { score = d - n / 1e5; best = v; } }
+    return best;
+  });
+  const search = (list, q, { exact } = {}) => {
+    const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? match(list, words) : list };
+  };
+  /** Marks the words. One or two letters count only at the start of a word. */
+  const hi = (text, words) => {
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 || digits(w) ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
+    for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
+    return out + ui.escape(text.slice(at));
+  };
+  const num = (n) => n.toLocaleString('en-AU'), many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`;
+  /* ---- customers, suppliers and two years of orders ---- */
+  const PLACES = ['Castlemaine', 'Northcote', 'Geelong', 'Hobart', 'Fremantle', 'Ballarat', 'Newtown', 'Unley', 'Daylesford', 'Bendigo', 'Launceston', 'Toowoomba'];
+  const CUSTOMERS = `Harlow and Finch Homewares|Owen Finch;Brightside Dental|Priya Harlow;Bellbird Primary School|Tamsin Oduya;Okafor Plumbing|Chidi Okafor;Hotel Marri|Ines Calloway;The Kettle Room Café|Lena Brandt;Saltbush Gifts|Marcus Adeyemi;Little River Accounting|Hana Sorensen;Quill Design Studio|Theo Marchetti;Eastside Physio|Nora Dunne;Fernhill Medical Centre|Aroha Tamihana;Moss Architects|Gwen Pellegrini;Paper Lantern Events|Yusuf Demir;Wren Property Group|Dilys Morgan;Nightjar Books|Petra Novak;Thornbury Community Centre|Joel Nakamura;Sunday Media|Bea Lindholm;Glasshouse Events|Rafael Ortega;Oat and Olive|Nina Vasquez;Hearth Supply Co|Callum Reid;Margaux Oyelaran|;Bartholomew Fitzgerald-Nakamura|;Ailsa McKinnon|;Rosa Beaumont|;Dev Chaudhary|;Freya Holm|;Tobias Lindgren|;Zainab Yusuf|;Gus Petrakis|;Maeve Costigan|`.split(';').map((s, i) => { const [name, contact] = s.split('|'); return { i, name, contact, town: PLACES[i % 12], trade: !!contact, email: `${norm(contact || name).split(' ')[0].replace(/[^a-z]/g, '')}@${contact ? split(name).filter((w) => !['the', 'and', 'co'].includes(w)).slice(0, 2).join('') : 'post'}.example`, orders: [], owes: 0 }; });
+  const SUPPLIERS = [['Harlow Paper Mill', 'Ruth Aldous', 'Harlow Road, Shepparton'], ['Westgate Papers', 'Pat Greville', 'Griffith'], ['Penrose Pens', 'Imran Shah', 'Williamstown'], ['Brightline', 'Claire Vautrin', 'Adelaide'], ['Fieldnote Press', 'Moira Tennant', 'Hobart'], ['Archway Filing', 'Anders Lund', 'Dandenong'], ['Clearprint Supplies', 'Sean Doyle', 'Newcastle'], ['Standish Furniture', 'Lucy Marsh', 'Ballarat']].map(([name, contact, town], i) => ({ i, name, contact, town }));
+  const ORDERS = [], DAY = 864e5, NOW = Date.UTC(2026, 11, 28);
+  const NOTES = { 4177: 'Please match the Harlow folders from last time.', 4169: 'Leave at the front desk.', 4158: 'Ring the side bell.', 4120: 'No prices on the slip, please.' };
+  for (let n = 0, ago = 0; n < 420; n++) {
+    const no = 4182 - n; ago += rnd() < .45 ? 0 : 1 + Math.floor(rnd() * 2); const r = rnd(), c = CUSTOMERS[n === 0 ? 0 : n === 5 ? 20 : r < .055 ? 0 : r < .08 ? 1 : 2 + Math.floor(rnd() * 28)];
+    const lines = Array.from({ length: 1 + Math.floor(rnd() * (c.trade ? 7 : 3)) }, () => ({ it: ITEMS[Math.floor(rnd() * 3400)], qty: 1 + Math.floor(rnd() * (c.trade ? 6 : 2)) }));
+    const total = Math.round(lines.reduce((s, l) => s + l.it.price * l.qty, 0) * 100) / 100, x = rnd();
+    const pay = n === 0 ? 'unpaid' : ago < 40 && c.trade ? (x < .55 ? 'unpaid' : x < .65 ? 'part-paid' : 'paid') : x < .035 ? 'refunded' : x < .06 && c.trade ? 'unpaid' : 'paid';
+    const o = { no, c, ago, date: new Date(NOW - ago * DAY), lines, total, pay, count: lines.reduce((s, l) => s + l.qty, 0), pack: ago < 2 ? 'to pack' : ago < 4 && x < .3 ? 'part sent' : ago < 9 && x > .94 ? 'on hold' : 'sent', from: c.trade ? 'trade' : x < .7 ? 'online' : 'shop', late: pay === 'unpaid' && ago > 30, note: NOTES[no] ?? '', to: n === 5 ? '14 Harlow Street, Northcote' : `${c.name === 'Bellbird Primary School' ? 'Office, ' : ''}${3 + (c.i * 17) % 90} ${['High', 'Barker', 'Station', 'Mostyn', 'Queen', 'Wharf'][c.i % 6]} Street, ${c.town}` };
+    ORDERS.push(o); c.orders.push(o); if (pay === 'unpaid') c.owes += total; if (pay === 'part-paid') c.owes += total / 2;
+  }
+  const day = (d) => `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}${d.getUTCFullYear() === 2026 ? '' : ` ${d.getUTCFullYear()}`}`;
+  const initials = (s) => split(s).filter((w) => !['the', 'and'].includes(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const PAY = { unpaid: ['warn', 'Unpaid'], 'part-paid': ['warn', 'Part paid'], refunded: ['', 'Refunded'], paid: ['', 'Paid'] };
+  const payText = (o) => (o.late ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : o.pay === 'paid' ? '<span class="ui-muted">Paid</span>' : `<span class="ui-badge ui-badge--${PAY[o.pay][0] || 'outline'}">${PAY[o.pay][1]}</span>`);
+  /* ---- small pictures of the goods, in the colours of the theme ---- */
+  const PIC = {
+    paper: '<path class="d" d="M23 9h28v38H23z"/><path class="m" d="M18 13h28v38H18z"/><path class="w" d="M13 17h28v38H13z"/><path class="l" d="M18 26h18M18 32h18M18 38h18M18 44h10"/>',
+    pen: '<g transform="rotate(45 32 32)"><path class="m" d="M28 8h8v36h-8z"/><path class="d" d="M28 6h8v9h-8zM28 38h8v6h-8z"/><path class="g" d="M36 9h3v15h-3z"/><path class="k" d="M28 44h8l-4 13z"/></g>',
+    marker: '<g transform="rotate(45 32 32)"><path class="m" d="M25 24h14v30H25z"/><path class="d" d="M25 8h14v17H25z"/><path class="w" d="M25 33h14v11H25z"/><path class="g" d="M39 11h3v14h-3z"/></g>',
+    notebook: '<path class="m" d="M16 9h30a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H16z"/><path class="d" d="M16 9h6v46h-6z"/><path class="w" d="M28 18h16v10H28z"/><path class="g" d="M12 14h7v3h-7zM12 23h7v3h-7zM12 32h7v3h-7zM12 41h7v3h-7zM12 50h7v2.500h-7z"/>',
+    binder: '<path class="m" d="M22 9h30v46H22z"/><path class="d" d="M12 9h11v46H12z"/><path class="w" d="M14.500 15h6v16h-6z"/><circle class="w" cx="17.500" cy="45" r="3"/><path class="s" d="M28 15h18v2H28z"/>',
+    folder: '<path class="d" d="M10 16h17l4 5h23v29H10z"/><path class="w" d="M15 19h34v20H15z"/><path class="m" d="M10 26h44v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z"/>',
+    stapler: '<path class="k" d="M9 47h46v5H9z"/><path class="g" d="M11 33h9v15h-9zM42 40h10v3H42z"/><path class="m" d="M10 36c0-9 4-15 12-15h30a3 3 0 0 1 3 3v8L18 41c-5 1-8-1-8-5z"/><path class="d" d="M19 33l36-6v5L18 41z"/>',
+    lamp: '<path class="t" d="M26 51V33l12-11"/><path class="k" d="M15 50h24v5H15z"/><path class="m" d="M33 13l17 11-5 9c-8 0-17-6-18-12z"/><path class="f" d="M40 30l5 3-4 5-6-4z"/>',
+    tray: '<path class="s" d="M14 15h36v9H14z"/><path class="m" d="M10 22h44v11H10z"/><path class="w" d="M16 24h32v3H16z"/><path class="m" d="M10 38h44v14H10z"/><path class="w" d="M16 40h32v3H16z"/><path class="d" d="M10 31h44v3H10zM10 49h44v3H10z"/>',
+    envelope: '<path class="m" d="M9 17h46v31H9z"/><path class="d" d="M9 48l19-17h8l19 17z"/><path class="s" d="M9 17h46L32 37z"/>',
+    label: '<path class="d" d="M20 12h32v32a4 4 0 0 1-4 4H20z"/><path class="m" d="M12 18h34v30a4 4 0 0 1-4 4H12z"/><path class="w" d="M17 23h11v7H17zM31 23h11v7H31zM17 32h11v7H17zM31 32h11v7H31zM17 41h11v6H17z"/>',
+    ink: '<path class="k" d="M18 11h28v7H18z"/><path class="g" d="M13 17h38v37H13z"/><path class="w" d="M19 24h26v24H19z"/><path class="m" d="M32 27c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/>',
+    box: '<path class="m" d="M10 24l22 8v24L10 47z"/><path class="d" d="M54 24l-22 8v24l22-9z"/><path class="s" d="M10 24l22-9 22 9-22 8z"/><path class="w" d="m19 20.300 22 8.300v7l-5-1.800v-4L14.500 22z"/>',
+    chair: '<path class="m" d="M21 8h22a3 3 0 0 1 3 3v18H18V11a3 3 0 0 1 3-3z"/><path class="d" d="M15 32h34v6a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z"/><path class="k" d="M30 40h4v9h-4zM17 49h30v3H17z"/><circle class="g" cx="19" cy="54" r="2.500"/><circle class="g" cx="32" cy="54" r="2.500"/><circle class="g" cx="45" cy="54" r="2.500"/>',
+    desk: '<path class="g" d="M11 25h4v29h-4zM49 25h4v29h-4z"/><path class="s" d="M35 25h14v13H35z"/><path class="k" d="M39 31h6v2h-6z"/><path class="m" d="M7 20h50v6H7z"/>',
+    cabinet: '<path class="d" d="M17 8h30v48H17z"/><path class="m" d="M19.500 10.500h25v13h-25zM19.500 25.500h25v13h-25zM19.500 40.500h25v13h-25z"/><path class="w" d="M28 16h8v2h-8zM28 31h8v2h-8zM28 46h8v2h-8z"/>',
+  };
+  const pic = (it, cls = '') => `<svg class="pic pic--${it.hue} ${cls}" viewBox="0 0 64 64" aria-hidden="true">${PIC[it.pic]}</svg>`;
+
+  const TAGS = { unpaid: ['unpaid'], 'part-paid': ['partpaid'], refunded: ['refunded'], paid: ['paid'] }; for (const o of ORDERS) o.tags = [...TAGS[o.pay], ...(o.late ? ['overdue'] : [])]; // words you see on the row find it too
+  index(CUSTOMERS, (c) => `${c.name} ${c.contact} ${c.email} ${c.town}`); index(ORDERS, (o) => `${o.no} ${o.c.name} ${o.c.contact} ${o.to} ${o.note}`); index(SUPPLIERS, (s) => `${s.name} ${s.contact} ${s.town}`); index(ITEMS, (r) => `${r.name} ${r.code} ${r.code.replace('-', '')}`);
+  /* Each kind: what it is called, its list, what counts as its name, how it is ordered, and one row */
+  const KINDS = {
+    customers: { one: 'customer', list: CUSTOMERS, name: (c) => c.name, sort: (a, b) => b.orders.length - a.orders.length, row: (c, w) => [`<span class="ui-avatar ui-avatar--square ui-avatar--${c.i % 6 + 1}">${initials(c.name)}</span>`, hi(c.name, w), why(w, c.name, [['Contact: ', c.contact], ['', c.town], ['', c.email]], [c.contact, c.town].filter(Boolean).join(', ')), c.owes ? `<span class="num ui-num">Owes ${ui.money(c.owes)}</span>` : '<span class="ui-muted wide">Nothing owing</span>'] },
+    orders: { one: 'order', list: ORDERS, name: (o) => `${o.no} ${o.c.name}`, sort: (a, b) => b.no - a.no, row: (o, w) => [`<span class="kind">${ui.icon('inbox')}</span>`, `<span class="ui-num">#${hi(String(o.no), w)}</span> ${hi(o.c.name, w)}`, `${day(o.date)}, ${why(w, `${o.no} ${o.c.name}`, [['contact: ', o.c.contact], ['deliver to ', o.to], ['note: ', o.note]], many(o.count, 'item'))}`, `<span class="state">${payText(o)}</span><span class="num ui-num">${ui.money(o.total)}</span>`] },
+    items: { one: 'item', list: ITEMS, name: (r) => r.name, sort: (a, b) => b.sold - a.sold, row: (r, w) => [pic(r), hi(r.name, w), `${hi(r.code, w)}, ${r.stock ? `${num(r.stock)} in stock` : 'none in stock'}`, `<span class="num ui-num">${ui.money(r.price)}</span>`] },
+    suppliers: { one: 'supplier', list: SUPPLIERS, name: (s) => s.name, sort: () => 0, row: (s, w) => [`<span class="kind">${ui.icon('truck')}</span>`, hi(s.name, w), why(w, s.name, [['Contact: ', s.contact], ['', s.town]], `${s.contact}, ${s.town}`), ''] },
+  };
+  /** The second line. When the name does not hold the words, it shows the field that does. */
+  const why = (w, name, fields, plain) => { const lost = w.filter((x) => !has(norm(name), x)); if (!lost.length) return ui.escape(plain); const f = fields.find(([, t]) => t && lost.some((x) => has(split(t).join(' '), x))); return f ? f[0] + hi(f[1], lost) : ui.escape(plain); };
+  const NAMES = { all: 'Everything', customers: 'Customers', orders: 'Orders', items: 'Items', suppliers: 'Suppliers' }, KEYS = Object.keys(KINDS), LOT = 20;
+  const HINT = { all: 'Search everything', customers: 'Name, contact or town', orders: 'Number, customer or note', items: 'Name or code', suppliers: 'Name, contact or town' };
+  const FIRST = { customers: 'Customers who order most', orders: 'Newest orders', items: 'Best sellers', suppliers: 'All suppliers' };
+  const e = ui.escape, says = (k, n) => many(n, KINDS[k].one);
+
+  /** One search. start: the place it begins with. It looks when Enter or Search is pressed, and again when the place changes. */
+  function scoped(root, { menu, start, text = '', few = 6 }) {
+    const id = root.id; let scope = start, asked = text, show = few;
+    root.insertAdjacentHTML('beforeend', `<form class="ask" role="search"><div class="ui-control">${menu ? `<button class="scope" type="button" data-ui-menu="${id}-m"><span class="ui-sr">Look in: </span><span data-name></span>${ui.icon('chevron-down', 'sm')}</button>` : `${ui.icon('search')}<span class="ui-token" data-label></span>`}<input class="ui-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"${menu ? ' data-ui-key="/"' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear hidden aria-label="Clear the words">${ui.icon('x', 'sm')}</button></div>${menu ? '<button class="ui-btn ui-btn--primary">Search</button>' : ''}</form>
+      ${menu ? `<div class="ui-menu ui-menu--sheet" id="${id}-m" popover aria-label="Look in">${Object.entries(NAMES).map(([k, n]) => `${k === 'customers' ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" type="button" role="menuitemradio" data-scope="${k}">${ui.icon('check')}<span>${n}</span><span class="ui-menu__end"></span></button>`).join('')}</div>` : ''}<div class="out"></div><p class="ui-sr" role="status"></p>`);
+    const f = root.querySelector('form'), q = f.querySelector('input'), out = root.querySelector('.out'), clear = f.querySelector('[data-clear]'), said = root.querySelector('[role=status]');
+    const inName = (k, r, w) => w.every((x) => has(split(KINDS[k].name(r)).join(' '), x));
+    const find = (k, w) => match(KINDS[k].list, w).map((r) => [inName(k, r, w), r]).sort((a, b) => b[0] - a[0] || KINDS[k].sort(a[1], b[1])).map((x) => x[1]);
+    const rows = (k, list, w) => `<ul class="ui-list">${list.map((r) => { const [pict, title, sub, end] = KINDS[k].row(r, w); return `<li><a class="ui-list__row" href="#record">${pict}<span class="ui-two"><b>${title}</b><small>${sub}</small></span><span class="ui-list__end">${end}</span></a></li>`; }).join('')}</ul>`;
+    const go = (k, label, cls = 'ui-btn--link') => `<button class="ui-btn ${cls}" type="button" data-scope="${k}">${label}</button>`;
+
+    function draw(quiet) {
+      const w = split(asked), hits = Object.fromEntries(KEYS.map((k) => [k, w.length ? find(k, w) : []])), total = KEYS.reduce((n, k) => n + hits[k].length, 0), others = KEYS.filter((k) => k !== scope && hits[k].length);
+      let tell = '';
+      /* the field says where it looks: in the menu or the label, and in the grey example */
+      q.placeholder = HINT[scope]; q.setAttribute('aria-label', scope === 'all' ? 'Search everything' : `Search ${NAMES[scope].toLowerCase()}`); clear.hidden = !q.value;
+      if (menu) { f.querySelector('[data-name]').textContent = NAMES[scope]; root.querySelectorAll('.ui-menu [data-scope]').forEach((b) => { const k = b.dataset.scope; b.setAttribute('aria-checked', k === scope); b.querySelector('.ui-menu__end').textContent = w.length ? num(k === 'all' ? total : hits[k].length) : ''; }); }
+      else { const l = f.querySelector('[data-label]'); l.hidden = scope === 'all'; if (scope !== 'all') l.innerHTML = `in ${NAMES[scope]}<button type="button" data-off aria-label="Search everything, not only ${NAMES[scope].toLowerCase()}">${ui.icon('x', 'sm')}</button>`; }
+
+      if (!w.length) out.innerHTML = scope === 'all' ? `<p class="also">Customers, orders, items and suppliers.${menu ? '' : ` ${go(start, `Only ${NAMES[start].toLowerCase()}`)}`}</p>` : `<div class="line"><h2>${FIRST[scope]}</h2></div>${rows(scope, [...KINDS[scope].list].sort(KINDS[scope].sort).slice(0, few), [])}`;
+      else if (!total) { // nowhere at all: say so, and offer the nearest spelling that does find something
+        const near = KEYS.map((k) => search(KINDS[k].list, asked)).find((r) => r.fixed && r.hits.length); tell = `Nothing found for ${asked}, in any of the four.`;
+        out.innerHTML = `<div class="none"><h2>Nothing found for “${e(asked)}”</h2><p>We looked in customers, orders, items and suppliers.${near ? '' : ' Check the spelling, or use fewer words.'}</p><div class="none__go">${near ? `<button class="ui-btn" type="button" data-try="${e(near.words.join(' '))}">Search for ${e(near.words.join(' '))}</button>` : '<button class="ui-btn" type="button" data-again>Clear the words</button>'}</div></div>`;
+      } else if (scope === 'all') { tell = `${many(total, 'result')} for ${asked}, everywhere.`;
+        const list = KEYS.filter((k) => hits[k].length).sort((a, b) => inName(b, hits[b][0], w) - inName(a, hits[a][0], w));
+        out.innerHTML = `<div class="line"><h2>${many(total, 'result')} for “${e(asked)}”</h2></div><div>${list.map((k) => `<section class="group"><h3><span><b>${NAMES[k]}</b> ${num(hits[k].length)}</span>${hits[k].length > 2 ? go(k, `Only ${NAMES[k].toLowerCase()}`) : ''}</h3>${rows(k, hits[k].slice(0, 2), w)}</section>`).join('')}</div>`;
+      } else if (!hits[scope].length) { // the wrong place: the answer is one press away
+        tell = `No ${NAMES[scope].toLowerCase()} for ${asked}. Found elsewhere: ${others.map((k) => says(k, hits[k].length)).join(', ')}.`;
+        out.innerHTML = `<div class="none"><h2>No ${NAMES[scope].toLowerCase()} for “${e(asked)}”</h2><p>But it was found somewhere else.</p><div class="none__go">${others.map((k) => go(k, says(k, hits[k].length), '')).join('')}${others.length > 1 ? go('all', `Everything, ${num(total)}`, '') : ''}</div></div>`;
+      } else { const n = hits[scope].length, left = n - show; tell = `${says(scope, n)} for ${asked}.`;
+        out.innerHTML = `<div class="line"><h2>${says(scope, n)} for “${e(asked)}”</h2></div>${others.length ? `<p class="also">Also found: ${others.map((k) => go(k, says(k, hits[k].length))).join('')}</p>` : ''}${rows(scope, hits[scope].slice(0, show), w)}${left > 0 ? `<div><button class="ui-btn" type="button" data-more>Show ${num(Math.min(LOT, left))} more</button></div>` : ''}`;
+      }
+      if (!quiet) said.textContent = tell;
+    }
+    const look = () => { asked = q.value.trim(); show = few; draw(); };
+    const move = (k) => { scope = k; look(); };
+    f.addEventListener('submit', (ev) => { ev.preventDefault(); look(); });
+    q.addEventListener('input', () => { clear.hidden = !q.value; });
+    q.addEventListener('keydown', (ev) => { if (ev.key === 'Backspace' && !q.value && !menu && scope !== 'all') { ev.preventDefault(); move('all'); said.textContent = 'Now searching everything.'; } else if (ev.key === 'Escape' && q.value) { ev.preventDefault(); q.value = ''; look(); } });
+    root.addEventListener('click', (ev) => { const b = ev.target.closest('button, a'); if (!b) return;
+      if (b.matches('a')) ev.preventDefault();
+      else if (b.dataset.scope) { const inMenu = b.closest('.ui-menu'); if (inMenu) ui.hide(inMenu); move(b.dataset.scope); if (!inMenu || !matchMedia('(pointer: coarse)').matches) q.focus(); }
+      else if ('off' in b.dataset) { move('all'); q.focus(); } else if ('clear' in b.dataset || 'again' in b.dataset) { q.value = ''; look(); q.focus(); }
+      else if (b.dataset.try) { q.value = b.dataset.try; look(); q.focus(); }
+      else if ('more' in b.dataset) { const at = show; show += LOT; draw(true); out.querySelectorAll('.ui-list__row')[at]?.focus({ preventScroll: true }); } });
+    q.value = text; draw(true);
+  }
+  const S = { default: ['orders', 'harlow'], everywhere: ['all', 'harlow'], 'wrong-place': ['items', 'harlow'], nothing: ['orders', 'zirconium'], misspelt: ['customers', 'brihgtside'], empty: ['orders', ''] }[ui.state];
+  scoped(document.getElementById('menu'), { menu: true, start: S[0], text: S[1] });
+  scoped(document.getElementById('label'), { start: ui.state === 'default' ? 'items' : 'orders', text: { 'wrong-place': 'stapler heavy' }[ui.state] ?? S[1] });
+}
+</script>
+</body>
+</html>

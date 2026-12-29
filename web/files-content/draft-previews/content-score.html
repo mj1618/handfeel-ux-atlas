@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content score with a checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { max-width: 1160px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .edit { display: grid; gap: 20px; } .edit .count { float: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .edit #text { min-height: 340px; line-height: 1.6; }
+  .top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h1 { margin: 0; font-size: var(--fs-20); }
+  .score { display: grid; gap: 16px; position: sticky; top: 24px; } .score__n { display: flex; align-items: baseline; gap: 8px; } .score__n b { font-size: 56px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .score h2, .score h3, .score p { margin: 0; } .score h3 { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+  .first { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .first b { font-size: var(--fs-16); line-height: 24px; } .first .ui-btn { margin-top: 8px; justify-self: start; }
+  .list { list-style: none; margin: 4px 0 0; padding: 0; } .list button, .list div { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; width: 100%; padding: 8px 4px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; } .list button { cursor: pointer; } .list button:hover { background: var(--wash-1); } .list .ui-icon { margin-top: 1px; } .list .must .ui-icon { color: var(--bad); } .list .ok .ui-icon { color: var(--good); } .list .could .ui-icon { color: var(--text-muted); }
+  .mini { display: none; } .hint { color: var(--text-muted); }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 96px; } html { --bar-bottom: 76px; } #side { display: none; } .mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); } .mini b { font-size: var(--fs-24); } .mini span { flex: 1; min-width: 0; font-size: var(--fs-13); } .score { position: static; } .list button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="app">
+  <header class="top"><h1>Edit article</h1><button class="ui-btn ui-btn--primary" type="button" id="pub">Publish</button></header>
+  <form class="edit" id="edit">
+    <div class="ui-field"><label class="ui-label" for="title">Title <span class="count" id="title-n"></span></label><input class="ui-input" id="title"></div>
+    <div class="ui-field"><label class="ui-label" for="desc">Description in search results <span class="count" id="desc-n"></span></label><textarea class="ui-textarea" id="desc" rows="2"></textarea></div>
+    <div class="ui-field"><label class="ui-label" for="alt">What the picture shows</label><input class="ui-input" id="alt"></div>
+    <div class="ui-field"><label class="ui-label" for="text">Text <span class="count" id="text-n"></span></label><textarea class="ui-textarea" id="text"></textarea></div>
+    <div class="ui-field"><label class="ui-label" for="topic">What people search for</label><input class="ui-input" id="topic" value="home office" aria-describedby="th"><p class="ui-help" id="th">The words this article should be found with.</p></div>
+  </form>
+  <aside id="side" aria-label="Content score"><div class="score" id="score"></div></aside>
+</div>
+<div class="mini" data-ui-foot><b class="ui-num" id="mn"></b><span id="mt"></span><button class="ui-btn" type="button" data-ui-dialog="sheet">See list</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Content score</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="score" id="score2"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish as it is?</h2></div><div class="ui-dialog__body"><p id="askp"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="yes">Publish anyway</button><button class="ui-btn ui-btn--primary" data-ui-close="fix" autofocus>Fix it first</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id);
+  const TEXT = `You need less space than you think. A wall of 90 cm, a window beside you and one good lamp are enough for a full day of work.
+
+Measure the wall first
+Stand where the chair will go and pull it back as if you were getting up, because most people measure only the desk and forget that they also need about 75 cm behind it to sit down and stand up again. Write the number down before you look at furniture.
+
+Put the window at your side
+With light from the side there is no glare on the screen and no shadow on the paper. If the only free wall is opposite the window, turn the desk by a quarter and use the short side.
+
+Hide the cables
+One power strip under the desk is enough. Fix it to the back edge so that nothing lies on the floor.`;
+  const sentences = t => [...t.matchAll(/[^.!?\n]+[.!?]?/g)].map(m => ({ s: m[0].trim(), at: m.index + m[0].search(/\S|$/) })).filter(x => x.s), count = t => (t.match(/[\p{L}\p{N}']+/gu) || []).length;
+  let shown = 0, asked = '', timer;
+  function checks() {
+    const T = $('title').value.trim(), D = $('desc').value.trim(), X = $('text').value, topic = $('topic').value.trim().toLowerCase(), has = t => topic && t.toLowerCase().includes(topic), long = sentences(X).filter(x => count(x.s) > 25), heads = X.split('\n').filter(l => l.trim() && count(l) <= 8 && !/[.!?:]$/.test(l.trim())), first = X.split(/\n\s*\n/)[0] || '';
+    return [
+      { id: 'desc', pts: 20, must: true, ok: D.length >= 70 && D.length <= 155, bad: !D ? 'Write a description for search results' : D.length < 70 ? 'Make the description longer' : 'Shorten the description', why: 'Between 70 and 155 characters. Without it, search engines pick a random sentence.', good: 'Description has a good length', to: 'desc' },
+      { id: 'alt', pts: 15, must: true, ok: count($('alt').value) >= 3, bad: 'Say what the picture shows', why: 'People who cannot see it hear these words.', good: 'Picture is described', to: 'alt' },
+      { id: 'title', pts: 15, must: true, ok: T.length >= 30 && T.length <= 60, bad: T.length < 30 ? 'Make the title longer' : 'Shorten the title', why: 'Between 30 and 60 characters, so it is not cut off in results.', good: 'Title has a good length', to: 'title' },
+      { id: 'long', pts: 15, ok: X.trim() && !long.length, bad: `Split ${long.length === 1 ? 'one long sentence' : long.length + ' long sentences'}`, why: 'Over 25 words is hard to follow on a phone.', good: 'Sentences are short', to: 'text', sel: long[0] },
+      { id: 'intro', pts: 10, ok: has(first), bad: `Say "${$('topic').value.trim() || '...'}" in the first paragraph`, why: 'Readers then see at once that they are in the right place.', good: 'First paragraph names the topic', to: 'text', sel: { at: 0, s: '' } },
+      { id: 'topic', pts: 10, ok: has(T), bad: `Say "${$('topic').value.trim() || '...'}" in the title`, why: 'It is what people type when they look for this.', good: 'Title names the topic', to: 'title' },
+      { id: 'heads', pts: 10, ok: heads.length >= 2, bad: 'Add headings', why: 'At least two, each on a line of its own.', good: `${heads.length} headings`, to: 'text' },
+      { id: 'size', pts: 5, ok: count(X) >= 100, bad: 'Write a little more', why: 'At least 100 words.', good: 'Long enough', to: 'text' }];
+  }
+  const total = c => c.reduce((n, x) => n + (x.ok ? x.pts : 0), 0);
+  function draw(speak) {
+    const c = checks(), todo = c.filter(x => !x.ok).sort((a, b) => !!b.must - !!a.must || b.pts - a.pts), good = c.filter(x => x.ok), n = total(c), first = todo[0], early = count($('text').value) < 30;
+    $('title-n').textContent = `${$('title').value.length} of 60`; $('desc-n').textContent = `${$('desc').value.length} of 155`; $('text-n').textContent = `${count($('text').value)} words`;
+    const row = x => `<li class="${x.ok ? 'ok' : x.must ? 'must' : 'could'}">${x.ok ? `<div>${ui.icon('check', 'sm')}<span>${x.good}</span></div>` : `<button type="button" data-go="${x.id}">${ui.icon(x.must ? 'alert' : 'circle', 'sm')}<span>${ui.escape(x.bad)}</span><span class="ui-num ui-muted">+${x.pts}</span></button>`}</li>`;
+    const html = early ? '<h2 class="ui-title">Content score</h2><p class="hint">Write at least 30 words. Then the score starts, with one thing to do next.</p>' : `<div class="score__n"><b>${n}</b><span class="ui-muted">of 100</span></div><progress class="ui-progress" max="100" value="${n}" aria-label="Content score"></progress>
+      ${first ? `<div class="first"><h3>Do this first</h3><b>${ui.escape(first.bad)}</b><p class="ui-muted">${first.why} +${first.pts} points.</p><button class="ui-btn" type="button" data-go="${first.id}">Go there</button></div>` : `<div class="first"><b>Ready to publish</b><p class="ui-muted">All 8 checks are fine. Read it aloud once: a score cannot tell if it is true or interesting.</p></div>`}
+      ${todo.length > 1 ? `<div><h3>Then</h3><ul class="list">${todo.slice(1).map(row).join('')}</ul></div>` : ''}${good.length ? `<div><h3>Fine already</h3><ul class="list">${good.map(row).join('')}</ul></div>` : ''}`;
+    if (html !== asked) { asked = html; $('score').innerHTML = html; $('score2').innerHTML = html; }
+    $('mn').textContent = early ? '' : n; $('mt').textContent = early ? 'The score starts at 30 words' : first ? first.bad : 'Ready to publish'; if (speak && n !== shown && !early) ui.say(`Score ${n}. ${first ? 'Next: ' + first.bad : 'Ready to publish'}`); shown = n;
+  }
+  function go(id) { const x = checks().find(x => x.id === id); ui.close('sheet'); requestAnimationFrame(() => { const f = $(x.to); f.focus(); if (x.sel) { f.setSelectionRange(x.sel.at, x.sel.at + x.sel.s.length); f.scrollTop = Math.max(0, f.scrollHeight * x.sel.at / f.value.length - f.clientHeight / 3); } }); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  $('edit').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => draw(true), 400); }); $('edit').addEventListener('submit', e => e.preventDefault());
+  const out = () => ui.toast('Published', { kind: 'good', action: 'Undo', onAction() {} }), musts = () => checks().filter(x => x.must && !x.ok);
+  $('pub').addEventListener('click', e => { draw(); const m = musts(); if (!m.length) return out(); $('askp').textContent = m.length === 1 ? `One thing is missing: ${m[0].bad.toLowerCase()}.` : `${m.length} things are missing: ${m.map(x => x.bad.toLowerCase()).join(', ')}.`; ui.open('ask', e.currentTarget); });
+  $('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes') out(); if ($('ask').returnValue === 'fix') go(musts()[0].id); });
+  document.addEventListener('ui:state', () => { const s = ui.state === 'first-draft' ? 'default' : ui.state; $('title').value = 'How to set up a home office in a small room'; $('text').value = TEXT;
+    if (s === 'ready') { $('desc').value = 'Set up a home office in a small room: how much wall you need, where the desk goes and how to hide the cables.'; $('alt').value = 'Small oak desk beside a window'; $('text').value = TEXT.replace('You need less', 'A home office needs less').replace('getting up, because most people measure only the desk and forget that they also need about', 'getting up. Most people measure only the desk. You also need').replace('behind it to sit down and stand up again', 'behind it'); }
+    if (s === 'just-started') { $('title').value = 'Home office'; $('text').value = 'You need less space than you think.'; } draw(); if (s === 'publish-anyway') queueMicrotask(() => $('pub').click()); });
+</script>
+</body>
+</html>

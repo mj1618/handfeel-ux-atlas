@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-screen incoming call with slide to answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .full { display: flex; flex-direction: column; align-items: center; min-height: 100dvh; padding: 48px 24px 36px; text-align: center; background: color-mix(in oklab, var(--c4) 9%, var(--surface)); }
+  .full .ui-avatar { width: 136px; height: 136px; margin: 20px 0 18px; font-size: 46px; animation: pulse 1.8s infinite; } .full.is-still .ui-avatar { animation: none; } @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 40%, transparent); } 80%, 100% { box-shadow: 0 0 0 26px transparent; } } @media (prefers-reduced-motion: reduce) { .full .ui-avatar, .slide__t { animation: none !important; } }
+  .full h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; overflow-wrap: anywhere; } .full p { margin: 4px 0 0; }
+  .low { display: grid; justify-items: center; gap: 24px; width: min(100%, 420px); margin-top: auto; padding-top: 28px; }
+  .slide { position: relative; width: 100%; height: 76px; border-radius: 38px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); touch-action: none; overflow: hidden; } .slide__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--x, 0px) + 76px); border-radius: 38px; background: color-mix(in oklab, var(--good) 20%, var(--surface)); } .slide__t { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 56px; font-size: var(--fs-16); font-weight: var(--fw-medium); pointer-events: none; }
+  .slide__k { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 64px; height: 64px; border: 0; border-radius: 32px; background: var(--good); color: var(--surface); transform: translateX(var(--x, 0px)); cursor: grab; touch-action: none; } .slide__k .ui-icon { width: 28px; height: 28px; } .slide.is-back .slide__k, .slide.is-back .slide__fill { transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); } .slide__k:focus-visible { outline: 3px solid var(--text); outline-offset: -5px; }
+  .two { display: flex; justify-content: space-between; gap: 12px; width: 100%; } .rnd { display: grid; flex: 1; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; } .rnd > span:first-child { display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid var(--line-press); border-radius: 30px; background: var(--surface); } .rnd:hover > span:first-child { background: var(--wash-2); } .rnd .ui-icon { width: 24px; height: 24px; } .rnd--no > span:first-child { background: var(--bad) !important; color: var(--surface); border-color: transparent; } .rnd--yes > span:first-child { background: var(--good) !important; color: var(--surface); border-color: transparent; }
+  .texts { display: grid; gap: 8px; width: 100%; } .texts .ui-btn { height: auto; min-height: 48px; padding-block: 10px; white-space: normal; }
+  [hidden] { display: none !important; }
+  @media (max-height: 700px) { .full { padding-block: 20px; } .full .ui-avatar { width: 92px; height: 92px; font-size: 32px; margin: 8px 0 12px; } .low { gap: 16px; } }
+</style>
+</head>
+<body>
+<main class="full" id="full"><p id="what" role="status">Incoming voice call</p><span class="ui-avatar ui-avatar--4" aria-hidden="true">CM</span><h1>Colleen Marchetti</h1><p>Bellbird Primary School</p><p class="ui-muted" id="line">Mobile 0491 570 156</p>
+  <div class="low" id="ring">
+    <div class="slide" id="slide"><div class="slide__fill"></div><span class="slide__t" id="st">Slide to answer</span><button class="slide__k" id="knob" type="button" aria-label="Answer" aria-describedby="how"><i data-ui-icon="phone"></i></button></div><span class="ui-sr" id="how">Slide right, or press Enter</span>
+    <div class="two" id="two"><button class="rnd rnd--no" data-a="decline"><span><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 11.8c4.4-4.4 10.600-4.400 15 0l-1.700 2.200-3.300-1.200v-2.300a9.500 9.500 0 0 0-5 0v2.300l-3.300 1.200z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>Decline</span></button><button class="rnd" data-a="remind"><span><i data-ui-icon="clock"></i></span><span>Remind me</span></button><button class="rnd" data-a="reply"><span><i data-ui-icon="chat"></i></span><span>Reply</span></button><button class="rnd rnd--yes" data-a="answer" id="yes" hidden><span><i data-ui-icon="phone"></i></span><span>Answer</span></button></div>
+  </div>
+  <div class="low" id="texts" hidden><div class="texts"><b>Decline and send</b><button class="ui-btn">I will call you back in 10 minutes.</button><button class="ui-btn">I am in a meeting. Can you write to me?</button><button class="ui-btn">I am on my way.</button><button class="ui-btn ui-btn--ghost" data-a="nope">Back, it still rings</button></div></div>
+  <div class="low" id="after" hidden><button class="ui-btn ui-btn--lg" data-a="again" id="againb"></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="rem" popover aria-label="Remind me to call back"><div class="ui-menu__label">Remind me to call back</div><button class="ui-menu__item"><span>In 10 minutes</span></button><button class="ui-menu__item"><span>In 1 hour</span></button><button class="ui-menu__item"><span>When I leave this meeting</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+const slide = $('#slide'), knob = $('#knob'); let x = 0, from = null, moved = false, at = 'ringing', t = 0, secs = 0;
+const max = () => slide.clientWidth - 76, put = (v) => { x = Math.max(0, Math.min(max(), v)); slide.style.setProperty('--x', `${x}px`); };
+function show(part) { for (const p of ['ring', 'texts', 'after']) $('#' + p).hidden = p !== part; $('#full').classList.toggle('is-still', part === 'after'); }
+function done(how, text) { at = how; clearTimeout(t); show('after'); put(0); $('#what').textContent = { answer: 'You are talking', decline: 'Call declined', missed: 'Missed call' }[how]; $('#line').textContent = text; $('#againb').innerHTML = how === 'answer' ? `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 11.8c4.4-4.4 10.600-4.400 15 0l-1.700 2.200-3.300-1.200v-2.300a9.500 9.500 0 0 0-5 0v2.300l-3.300 1.200z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Hang up` : how === 'missed' ? `${icon('phone')}Call back` : `${icon('phone')}Ring again`; ui.settle($('#after')); $('#againb').focus(); }
+function ring() { at = 'ringing'; show('ring'); $('#what').textContent = 'Incoming voice call'; $('#line').textContent = 'Mobile 0491 570 156'; clearTimeout(t); t = setTimeout(() => done('missed', 'Today, 10:04 am. Rang for 40 seconds.'), 40000); }
+const answer = () => { secs = 0; done('answer', '0:00'); };
+/* the knob: a slide answers past 80 percent; a plain tap only shows how. Enter and Space answer at once. */
+knob.addEventListener('pointerdown', (e) => { from = e.clientX - x; moved = false; slide.classList.remove('is-back'); knob.setPointerCapture(e.pointerId); });
+knob.addEventListener('pointermove', (e) => { if (from === null) return; put(e.clientX - from); if (x > 4) moved = true; $('#st').style.visibility = x > 60 ? 'hidden' : ''; });
+const drop = (e) => { if (from === null) return; from = null; $('#st').style.visibility = ''; if (e.type === 'pointerup' && x > max() * 0.8) return answer(); slide.classList.add('is-back'); put(0); if (!moved && e.type === 'pointerup') { put(42); $('#st').textContent = 'Slide to the right'; setTimeout(() => put(0), 260); } }; knob.addEventListener('pointerup', drop); knob.addEventListener('pointercancel', drop);
+knob.addEventListener('click', (e) => { if (e.detail === 0) answer(); });
+knob.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); slide.classList.add('is-back'); put(x + max() / 4); if (x >= max() - 1) answer(); } if (e.key === 'ArrowLeft') { e.preventDefault(); put(x - max() / 4); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+  if (a === 'answer') answer(); if (a === 'decline') done('decline', 'Colleen hears your voicemail.'); if (a === 'reply') { show('texts'); ui.settle($('#texts')); $('#texts button').focus(); } if (a === 'nope') { show('ring'); $('[data-a="reply"]').focus(); } if (a === 'again') at === 'answer' ? done('decline', `Call ended, ${time(secs)}`) || ($('#what').textContent = 'Call ended') : at === 'missed' ? (secs = 0, done('answer', '0:00')) : ring();
+  if (b.closest('.texts') && !a) done('decline', `Sent: ${b.textContent}`); if (a === 'remind') ui.show($('#rem'), b); if (b.closest('#rem')) { ui.hide($('#rem')); done('decline', `We remind you ${b.textContent.trim().replace(/^[IW]/, (c) => c.toLowerCase())}.`); } });
+ring(); if (ui.state === 'unlocked-buttons') { slide.hidden = true; $('#yes').hidden = false; $('#two').style.maxWidth = '420px'; } if (ui.state === 'reply-with-text') show('texts'); if (ui.state === 'missed') done('missed', 'Today, 10:04 am. Rang for 40 seconds.'); if (ui.state === 'answered') answer();
+setInterval(() => { if (at === 'answer' && !hf?.paused) { secs++; $('#line').textContent = time(secs); } }, 1000);
+</script>
+</body>
+</html>

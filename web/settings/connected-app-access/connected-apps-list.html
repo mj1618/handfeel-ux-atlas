@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected apps list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.apps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .app { border-top: 1px solid var(--line); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .app:first-child { border-top: 0; }
+.app__r { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; } .app__i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-md); background: var(--surface-2); } .app b { font-weight: 600; overflow-wrap: anywhere; } .app p { margin: 0; } .app .q { color: var(--text-muted); font-size: var(--fs-13); } .app .no { color: var(--bad); }
+.app__a { display: flex; gap: var(--sp-2); } .det { margin-left: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .det h3 { margin: 0 0 4px; font-size: var(--fs-13); } .det ul { margin: 0; padding-left: 18px; }
+.sec { display: grid; gap: var(--sp-2); } .sec h2 { margin: 0; font-size: var(--fs-16); } #msg:empty { display: none; }
+@media (max-width: 640px) { .app__a { grid-column: 1 / -1; } .app__a .ui-btn { flex: 1; } .det { margin-left: 0; } .sec .ui-spread .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">Apps with access to your account</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div id="msg"></div><div class="ui-stack ui-stack--lg" id="body"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="cut"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cut-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="cut-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep access</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Remove access</button></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const APPS = [
+  { id: 'timer', name: 'Hourglass Timer', by: 'Fenwick Software', icon: 'clock', reads: ['Your projects and tasks'], changes: ['Your time entries'], used: 'Today at 9:20 am', since: '3 Mar 2026', stops: 'The timer in your browser stops counting. Time already recorded stays.' },
+  { id: 'cal', name: 'Calendar Bridge', by: 'Northpost Tools', icon: 'calendar', reads: ['Your tasks with a date'], changes: [], used: 'Today at 8:00 am', since: '14 Jan 2026', stops: 'Due dates no longer show in your calendar.' },
+  { id: 'mail', name: 'Mail to Task', by: 'Corvid Labs', icon: 'mail', reads: ['Your projects and tasks'], changes: ['Your tasks'], used: '22 Dec', since: '9 Sep 2026', stops: 'Mails you forward no longer become tasks.' },
+  { id: 'report', name: 'Quarterly Reporting Connector for Finance and Operations', by: 'Tallow & Co', icon: 'chart', reads: ['All projects you can see', 'Budgets and hours'], changes: [], used: '1 Oct', since: '30 Jun 2026', stops: 'The next quarterly report will have no project hours.' },
+  { id: 'sheet', name: 'Sheet Export', by: 'Brightside Apps', icon: 'table', reads: ['All projects you can see', 'Names and emails of your team'], changes: [], used: '8 Mar', old: 1, since: '20 Feb 2026', stops: 'Sheets that refresh by themselves keep their last numbers.' },
+  { id: 'pad', name: 'Taskpad for phones', by: 'maker not checked', icon: 'phone', reads: ['Everything you can see'], changes: ['Everything you can change'], used: '19 Oct 2025', old: 1, all: 1, since: '2 Aug 2025', stops: 'Taskpad signs you out on every phone.' },
+];
+let list, open, cur, fail;
+const say = (a) => a.all ? 'Can see and change everything you can' : `Sees ${a.reads.map((r) => r[0].toLowerCase() + r.slice(1)).join(', ')}. ${a.changes.length ? `Changes ${a.changes.map((r) => r[0].toLowerCase() + r.slice(1)).join(', ')}` : 'Changes nothing'}`;
+const ul = (a) => a.length ? `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>` : 'Nothing';
+const row = (a) => a.gone ? `<li class="app" data-id="${a.id}"><div class="app__r"><span class="app__i">${ui.icon(a.icon)}</span><div><b>${esc(a.name)}</b><p class="q">Access removed just now. To use it again, connect it from ${esc(a.name)}.</p></div></div></li>` : `<li class="app" data-id="${a.id}"><div class="app__r"><span class="app__i">${ui.icon(a.icon)}</span><div><b>${esc(a.name)}</b><p>${say(a)}</p><p class="q">Last used ${a.used[0] === 'T' ? 't' + a.used.slice(1) : a.used}</p>${a.err ? '<p class="no" role="alert">Access is still there: the connection broke off. Try again.</p>' : ''}</div><div class="app__a"><button class="ui-btn ui-btn--sm ui-btn--ghost" data-det aria-expanded="${open.has(a.id)}" aria-label="Details of ${esc(a.name)}">Details</button><button class="ui-btn ui-btn--sm" data-cut aria-label="Remove access for ${esc(a.name)}">Remove access</button></div></div>
+  ${open.has(a.id) ? `<div class="det"><div><h3>It can see</h3>${ul(a.reads)}</div><div><h3>It can change</h3>${ul(a.changes)}</div><div><h3>Never</h3><ul><li>Your password</li><li>Your payment details</li></ul></div><div><h3>Connected</h3>${a.since}, by you<br>Made by ${esc(a.by)}</div></div>` : ''}</li>`;
+function draw() {
+  const live = list.filter((a) => !a.gone), old = list.filter((a) => a.old), now = list.filter((a) => !a.old), oldLive = old.filter((a) => !a.gone);
+  el('lead').textContent = live.length ? `${plural(live.length, 'app')} can use your account without your password.` : 'No other app can use your account.';
+  const sec = (t, d, l, b) => l.length ? `<section class="sec"><div class="ui-spread"><div><h2>${t}</h2>${d ? `<p class="ui-muted" style="margin:0">${d}</p>` : ''}</div>${b}</div><ul class="apps">${l.map(row).join('')}</ul></section>` : '';
+  el('body').innerHTML = list.length ? sec('Not used for 6 months', 'If you do not miss it, it does not need access.', old, oldLive.length > 1 ? `<button class="ui-btn" id="all">Remove both</button>` : '') + sec('In use', '', now, '') : `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing is connected</h3><p>When you let another app into your account, it is listed here, and this is where you stop it.</p></div>`;
+}
+function ask(l) { cur = l; el('cut-t').textContent = l.length > 1 ? `Remove access for ${l.length} apps?` : `Remove access for ${l[0].name}?`; el('cut-b').innerHTML = l.map((a) => `<p>${l.length > 1 ? `<b>${esc(a.name)}:</b> ` : ''}${a.stops}</p>`).join('') + `<p class="ui-muted">What ${l.length > 1 ? 'they have' : 'it has'} copied already stays with ${l.length > 1 ? 'them' : esc(l[0].by === 'maker not checked' ? 'its maker' : l[0].by)}. Ask there to have it deleted.</p>`; ui.open('cut'); }
+el('body').addEventListener('click', (e) => { if (e.target.closest('#all')) return ask(list.filter((a) => a.old && !a.gone)); const li = e.target.closest('.app'), b = e.target.closest('button'); if (!b) return; const a = list.find((x) => x.id === li.dataset.id);
+  if ('det' in b.dataset) { open.has(a.id) ? open.delete(a.id) : open.add(a.id); draw(); $(`[data-id="${a.id}"] [data-det]`).focus({ preventScroll: true }); } else ask([a]); });
+el('cut').addEventListener('close', () => { if (el('cut').returnValue !== 'yes') return; if (fail) { fail = false; cur.forEach((a) => { a.err = 1; }); draw(); return; } cur.forEach((a) => { a.gone = 1; a.err = 0; }); draw(); ui.settle(el('body')); setTimeout(() => el('h').focus({ preventScroll: true })); ui.toast(cur.length > 1 ? `${cur.length} apps no longer have access` : `${cur[0].name} no longer has access`); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : APPS.map((a) => ({ ...a })).filter((a) => s !== 'all-in-use' || !a.old); open = new Set(s === 'details' ? ['timer'] : []); fail = s === 'removal-fails'; if (s === 'details') list = list.filter((a) => !a.old).concat(list.filter((a) => a.old));
+  if (fail) list.find((a) => a.id === 'pad').err = 1, fail = false; draw(); });
+</script>
+</body>
+</html>

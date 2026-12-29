@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore selected records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.src { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: end; } .src p { margin: 0 0 8px; }
+.tb td .ui-two > * { white-space: normal; } del { color: var(--text-muted); } .was { font-weight: var(--fw-strong); } .cf { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--warn); } .cf .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.ui-toolbar .ui-segment { flex: none; } @media (max-width: 640px) { .src .ui-field { flex: 1 1 100%; } .ui-savebar .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Backups</a></li><li aria-current="page">Restore records</li></ol></nav><div class="ui-pagehead__title"><h1>Bring back only some records</h1></div><p class="ui-pagehead__lead">Compare a backup with now. Tick what should come back. Everything else stays as it is.</p></header>
+  <div class="src"><div class="ui-field"><label class="ui-label" for="bk">Compare now with</label><span class="ui-select"><select id="bk"><option value="a">Today, 2:05 pm, before price list import</option><option value="b">Today, 3:00 am, nightly</option></select></span></div></div>
+  <div><div class="ui-tabs" role="tablist" aria-label="Kinds" id="tabs"></div>
+  <div id="pan"><div class="ui-toolbar" style="margin:var(--sp-4) 0"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a record" placeholder="Find a record"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-toolbar__end ui-small ui-muted" id="n" role="status"></span></div><div id="tb"></div></div></div>
+  <div class="ui-savebar" id="sb" hidden><p id="st" role="status"></p><button class="ui-btn" id="un">Untick all</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+/* [name, second line, now, then, changed again after the backup] ; now '' = gone */
+const D = {
+  p: ['Products', 1284, [['Pallet jack 2.5 t', 'PJ-250', '$186.00', '$1,860.00'], ['Steel shelf, 5 levels', 'SH-5-90', '$24.90', '$249.00'], ['Packing tape, box of 36', 'TP-36', '$8.64', '$86.40'], ['Hand truck with solid wheels and folding toe plate', 'HT-210-F', '$14.90', '$149.00', 'Hannah Park set $145.00 at 2:21 pm'], ['Stretch film, 500 mm', 'SF-500', '$3.19', '$31.90'], ['Safety gloves, size 9', 'GL-9', '$1.25', '$12.50']], 'Price'],
+  c: ['Customers', 3, [['Tarn Timber', 'Bendigo, 41 orders', '', 'Deleted at 2:12 pm by Tomasz Zielinski'], ['Wattle Lane Early Learning Centre', 'Coburg, 6 orders', '', 'Deleted at 2:12 pm by Tomasz Zielinski'], ['Okafor and Daughters', 'Geelong, 18 orders', '', 'Deleted at 2:12 pm by Tomasz Zielinski']], 'What happened'],
+  o: ['Orders', 1, [['Order 20411', 'Tarn Timber, $2,418.00', '', 'Deleted at 2:12 pm with the customer', 'It needs the customer Tarn Timber. We tick it too.']], 'What happened'] };
+let k = 'p', on = new Set(), back = new Set(), all = false, t = 0;
+const id = (a, i) => `${a}-${i}`, cnt = (a) => D[a][1] - [...back].filter((x) => x[0] === a).length - (a === 'p' && back.has('all') ? 1284 - [...back].filter((x) => x[0] === 'p').length : 0), rows = () => back.has('all') && k === 'p' ? [] : D[k][2].map((r, i) => ({ r, i })).filter(({ r, i }) => !back.has(id(k, i)) && ui.matches(`${r[0]} ${r[1]}`, $('q').value));
+function tabs() { $('tabs').innerHTML = Object.keys(D).map((a) => `<button class="ui-tab" role="tab" data-value="${a}" aria-controls="pan" aria-selected="${a === k}" tabindex="${a === k ? 0 : -1}">${D[a][0]} <span class="ui-tab__n">${Math.max(0, cnt(a)).toLocaleString('en-AU')}</span></button>`).join(''); }
+function table() { const a = rows(), n = Math.max(0, cnt(k)); $('n').textContent = $('q').value ? `${a.length} found` : `${n.toLocaleString('en-AU')} ${k === 'p' ? 'differ from the backup' : 'missing now'}`;
+  const every = a.length && a.every((x) => on.has(id(k, x.i)));
+  $('tb').innerHTML = ui.state === 'comparing' ? `<div class="ui-stack"><p style="margin:0">Comparing 15,618 records. About 20 seconds.</p><progress class="ui-progress" max="100" value="38" aria-label="Comparing" style="width:100%"></progress></div>` : !a.length ? `<div class="ui-empty"><h3>${$('q').value ? `Nothing matches “${esc($('q').value)}”` : `${D[k][0]} are the same as in the backup`}</h3><p>${$('q').value ? 'Try part of a name or a code.' : 'There is nothing to bring back here.'}</p></div>`
+  : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="ev"${every || all && k === 'p' ? ' checked' : ''} aria-label="Tick all ${D[k][0].toLowerCase()}"></th><th>${D[k][0].slice(0, -1)}</th>${k === 'p' ? '<th class="is-num">Now</th><th class="is-num">In the backup</th>' : '<th>What happened</th>'}</tr></thead><tbody>${a.map(({ r, i }) => { const c = on.has(id(k, i)) || all && k === 'p', cf = r[4] ? `<span class="cf"><svg class="ui-icon" aria-hidden="true"><use href="#i-alert"/></svg><span>${k === 'p' ? `Changed again since: ${r[4]}. That would be lost.` : r[4]}</span></span>` : ''; return `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-c="${id(k, i)}"${c ? ' checked' : ''} aria-label="${esc(r[0])}"></td><td data-m="title"><span class="ui-two"><span>${ui.mark(r[0], $('q').value)}</span><small>${ui.mark(r[1], $('q').value)}</small></span>${cf}</td>${k === 'p' ? `<td class="is-num" data-m="meta"><del aria-label="Now ${r[4] ? '$145.00' : r[2]}">${r[4] ? '$145.00' : r[2]}</del></td><td class="is-num" data-m="end"><span class="was">${r[3]}</span></td>` : `<td data-m="meta">${r[3]}</td>`}</tr>`; }).join('')}</tbody></table></div>${k === 'p' && !$('q').value ? `<p class="ui-small ui-muted" style="margin:var(--sp-3) 0 0">6 of ${n.toLocaleString('en-AU')} shown. <button class="ui-btn ui-btn--link ui-btn--sm" id="al">${all ? 'Untick them all' : `Tick all ${n.toLocaleString('en-AU')}`}</button></p>` : ''}`;
+  foot(); }
+function foot() { const c = (a) => a === 'p' && all ? cnt('p') : [...on].filter((x) => x[0] === a).length, s = Object.keys(D).map((a) => [c(a), D[a][0].toLowerCase()]).filter((x) => x[0]), n = s.reduce((q, x) => q + x[0], 0); $('sb').hidden = !n; $('st').textContent = s.map(([x, l]) => `${x.toLocaleString('en-AU')} ${x === 1 ? l.slice(0, -1) : l}`).join(', '); $('go').textContent = `Bring back ${n.toLocaleString('en-AU')}`; if ($('ev')) { const b = [...document.querySelectorAll('[data-c]')]; $('ev').checked = b.every((x) => x.checked); $('ev').indeterminate = !$('ev').checked && b.some((x) => x.checked); } }
+const draw = () => { tabs(); table(); };
+document.addEventListener('change', (e) => { const c = e.target.dataset.c; if (c) { if (all && c[0] === 'p') { all = false; D.p[2].forEach((_, i) => on.add(id('p', i))); } e.target.checked ? on.add(c) : on.delete(c); if (c === 'o-0' && e.target.checked && !back.has('c-0')) on.add('c-0'); if (c === 'c-0' && !e.target.checked) on.delete('o-0'); foot(); } else if (e.target.id === 'ev') { rows().forEach((x) => e.target.checked ? on.add(id(k, x.i)) : on.delete(id(k, x.i))); if (k === 'o' && e.target.checked) on.add('c-0'); if (!e.target.checked && k === 'p') all = false; table(); $('ev').focus(); } else if (e.target.id === 'bk') { on.clear(); all = false; back.clear(); draw(); ui.say('Compared again'); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#tabs')) { k = e.detail.value; $('q').value = ''; table(); } }); $('q').addEventListener('input', table);
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'al') { all = !all; if (!all) [...on].forEach((x) => x[0] === 'p' && on.delete(x)); table(); $('al').focus(); } else if (b.id === 'un') { on.clear(); all = false; table(); $('q').focus(); } else if (b.id === 'go') { const o = new Set(on), a = all, was = new Set(back), n = $('go').textContent.replace('Bring back ', ''); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); on.forEach((x) => back.add(x)); if (a) back.add('all'); on.clear(); all = false; draw(); $('tabs').querySelector('[aria-selected=true]').focus(); ui.toast(`${n} back. Links to their orders and notes work again.`, { ms: 10000, action: 'Undo', onAction() { back = was; on = o; all = a; draw(); } }); }, 700); } });
+document.addEventListener('ui:state', () => { const s = ui.state; on = new Set(s === 'some-ticked' ? ['c-0', 'o-0', 'c-2'] : []); back.clear(); all = false; k = s === 'missing-customers' || s === 'some-ticked' ? 'c' : 'p'; if (s === 'nothing-missing') { back = new Set(['c-0', 'c-1', 'c-2', 'o-0', 'all']); } draw(); });
+draw();
+</script>
+</body>
+</html>

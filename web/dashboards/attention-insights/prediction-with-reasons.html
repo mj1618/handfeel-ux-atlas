@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction with its reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; display: grid; gap: 24px; } .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.012em; } .page > header p { margin: 2px 0 0; color: var(--text-muted); max-width: 70ch; }
+  .panes { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 40px; align-items: start; } .panes > * { min-width: 0; }
+  .who { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .who button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .who button:hover { background: var(--wash-1); } .who button[aria-current="true"] { background: var(--wash-accent); } .who small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .who .end { text-align: right; } .who b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .word { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); white-space: nowrap; } .word::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line-field); } .word--high { color: var(--bad); } .word--high::before { background: var(--bad); } .word--none { color: var(--text-muted); font-weight: var(--fw-regular); } .word--none::before { background: none; border: 1.5px solid var(--line-field); width: 5px; height: 5px; }
+  .card { display: grid; gap: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 24px; } .card:focus { outline: none; } .card h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .card h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; } .card p { margin: 0; line-height: 22px; }
+  .guess { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .guess strong { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .guess strong small { font-size: var(--fs-14); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  .scale { position: relative; height: 8px; margin: 10px 0 4px; border-radius: 4px; background: linear-gradient(to right, var(--surface-2) 0 calc(35% - 1px), var(--surface) 0 calc(35% + 1px), var(--surface-2) 0 calc(60% - 1px), var(--surface) 0 calc(60% + 1px), var(--surface-2) 0); } .scale i { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--text); } .scale i.is-high { background: var(--bad); } .ends { display: grid; grid-template-columns: 35% 25% 40%; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); }
+  .sums { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .sums > li { border-bottom: 1px solid var(--line); } .r { display: grid; grid-template-columns: minmax(0, 1fr) 170px 40px 16px; gap: 0 14px; align-items: center; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; } button.r { cursor: pointer; } button.r:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .r > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .r[aria-expanded="true"] > .ui-icon { rotate: 90deg; } .r .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 12px; background: linear-gradient(var(--line-press), var(--line-press)) 30% 0 / 1px 100% no-repeat; } .bar i { position: absolute; inset-block: 1px; border-radius: 2px; background: var(--text-muted); } .bar i.is-down { background: var(--surface); border: 1.5px solid var(--text-muted); } .r--sum { font-weight: var(--fw-strong); } .r--base { color: var(--text-muted); }
+  .proof { margin: 0; padding: 0 0 12px 16px; list-style: none; font-size: var(--fs-13); line-height: 22px; color: var(--text-muted); } .do { display: flex; flex-wrap: wrap; gap: 8px; } .note { font-size: var(--fs-13); color: var(--text-muted); } .back { display: none; justify-self: start; }
+  @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .panes:not(.is-open) > .right, .panes.is-open > .left { display: none; } .back { display: inline-flex; } .right { display: grid; gap: 12px; } }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 16px; } .page:has(.is-open) > header { display: none; } .card { padding: 16px; gap: 20px; } .r { grid-template-columns: minmax(0, 1fr) 40px 16px; } .r .bar { grid-row: 2; grid-column: 1 / -1; margin-top: 6px; } .do .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page"><header><h1>Who might leave</h1><p>A guess for each customer: will they stop booking within the next 3 months? Highest first.</p></header>
+  <div class="panes" id="panes"><section class="left" aria-label="Customers"><ul class="who" id="who"></ul></section><section class="right"><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left sm"></i>All customers</button><article class="card" id="card" tabindex="-1" aria-labelledby="name"></article></section></div></main>
+<div class="ui-menu ui-menu--sheet" id="wrong" popover aria-label="This is wrong">
+  <button class="ui-menu__item" data-why="They told us they are staying"><i data-ui-icon="chat"></i><span>They told us they are staying</span></button>
+  <button class="ui-menu__item" data-why="There is a reason that will pass"><i data-ui-icon="clock"></i><span>There is a reason that will pass</span></button>
+  <button class="ui-menu__item" data-why="A fact in the list is not right"><i data-ui-icon="edit"></i><span>A fact in the list is not right</span></button>
+</div>
+<!-- handfeel:component:end -->
+<script>
+/* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, BASE = 22;
+/* why: what it is, how many points it adds or takes away, and the records behind it. The points and the average make the score. */
+const make = () => [
+  { id: 'tide', name: 'Tide Street Dental', sub: 'Evening clean, every 2 weeks', first: 'Salma', old: [41, 63], why: [['Skipped 3 of the last 5 cleans', 24, ['30 November: cancelled by phone', '14 December: cancelled by email', '28 December: not booked']], ['2 complaints since October', 19, ['19 October: “The bins were still full”', '16 November: “The kitchen was not done”']], ['Pays later than before', 13, ['October invoice: paid after 9 days', 'November invoice: paid after 31 days']], ['A different team each time', 6, ['Team 1, Team 4, Team 2 and Team 5 since October']], ['Customer for 4 years', -6, ['First clean on 8 November 2022']]] },
+  { id: 'hall', name: 'Harbour Street Community Hall and Neighbourhood Learning Centre', sub: 'Kitchen deep clean, every 8 weeks', first: 'Joan', old: [30, 44], why: [['Last clean was 13 weeks ago', 21, ['Last clean: 28 September', 'Before that: every 7 to 9 weeks']], ['Asked for a list of our prices', 17, ['3 December, by email: “Please send all prices for next year”']], ['Rated the last clean 5 of 5', -4, ['29 September: “Lovely work as always”']]] },
+  { id: 'wex', name: 'Wexford Street Early Learning Centre', sub: 'Evening clean, every week', first: 'Office', old: [58, 52], why: [['An invoice could not be delivered', 14, ['INV-2063 came back on 23 December']], ['1 complaint since October', 9, ['4 November: “You came an hour late”']], ['Booked an extra clean', -5, ['23 December: kitchen deep clean, $640']]] },
+  { id: 'amara', name: 'Amara Okafor', sub: 'Home clean, about every 2 weeks', first: 'Amara', old: [19, 15], why: [['Booked 5 cleans in a row', -9, ['26 October, 9 November, 24 November, 7 December and 21 December']], ['Left 5 stars', -5, ['8 December: “Spotless as always”']], ['No plan, pays clean by clean', 4, ['All 5 cleans were single bookings']]] },
+  { id: 'marg', name: 'Margaret Sorensen', sub: 'Home clean, every week', first: 'Margaret', old: [8, 9], why: [['On the weekly plan', -8, ['Since 12 October']], ['Customer for 5 years', -7, ['First clean on 11 May 2021']], ['Moved one clean', 1, ['8 December, moved by a day']]] },
+  { id: 'jonah', name: 'Jonah Whitlock', sub: 'Home clean, 2 so far', first: 'Jonah', none: true },
+].map((c) => ({ ...c, score: c.none ? null : BASE + c.why.reduce((s, w) => s + w[1], 0) }));
+const band = (n) => n == null ? 'none' : n >= 60 ? 'high' : n >= 35 ? 'medium' : 'low', NAME = { high: 'High', medium: 'Medium', low: 'Low', none: 'No guess yet' };
+/* How often guesses of this height came true. This is what “how sure” means here. */
+const TRUE = { high: ['Fairly sure', 'Of the last 50 customers with a high score, 36 left within 3 months. 14 stayed.'], medium: ['Not very sure', 'Of the last 120 customers with a medium score, 41 left within 3 months. 79 stayed.'], low: ['Quite sure', 'Of the last 150 customers with a low score, 9 left within 3 months. 141 stayed.'] };
+const trend = (c) => { const d = c.score - c.old[1]; return Math.abs(d) < 3 ? 'About the same as in November' : `${d > 0 ? 'Up' : 'Down'} from ${c.old[1]} in November`; };
+let all, sel, stale = false; const open = new Set();
+const row = (c) => `<li><button data-id="${c.id}" ${c.id === sel ? 'aria-current="true"' : ''}><span><b>${esc(c.name)}</b><small>${c.set ? 'Set aside by you' : c.none ? 'Needs 4 bookings, has 2' : trend(c)}</small></span><span class="end"><span class="word word--${c.set ? 'none' : band(c.score)}">${c.set ? 'Set aside' : NAME[band(c.score)]}</span>${c.none || c.set ? '' : `<small class="ui-num">${c.score} of 100</small>`}</span></button></li>`;
+const drawList = () => { $('#who').innerHTML = all.map(row).join(''); };
+const bar = (n) => { const w = Math.abs(n) * 2.6; return `<span class="bar" aria-hidden="true"><i class="${n < 0 ? 'is-down' : ''}" style="${n < 0 ? `right:70%` : `left:30%`};width:${Math.min(w, n < 0 ? 30 : 70)}%"></i></span>`; }, sign = (n) => n > 0 ? `+${n}` : `−${-n}`;
+function draw(focus) {
+  const c = all.find((x) => x.id === sel), b = band(c.score), head = `<div><h2 id="name">${esc(c.name)}</h2><p class="ui-muted">${c.sub}</p></div>`;
+  if (c.none) { $('#card').innerHTML = `${head}<div><h3>No guess yet</h3><p>Jonah has booked 2 times. After 4 bookings there is enough to compare him with others, probably in February.</p></div><div><h3>What we know so far</h3><ul class="proof" style="padding:0"><li>26 November: home clean, $165</li><li>18 December: home clean, $165</li></ul></div>`; }
+  else if (c.set) $('#card').innerHTML = `${head}<div class="ui-alert">${icon('user')}<div class="ui-alert__body"><p class="ui-alert__title">You set this guess aside</p><p>${esc(c.set)}. It said ${c.score} of 100. We look again on 1 February.</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div><p class="note">Your answer counts more than the guess. It is also used to check how often high scores come true.</p>`;
+  else $('#card').innerHTML = `${head}${stale ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">This guess is from 21 December</p><p>Last night’s update did not run. Bookings and calls since then are not in it.</p></div></div>` : ''}
+    <div><div class="guess"><strong>${c.score} <small>of 100</small></strong><span class="word word--${b}">${NAME[b]} chance of leaving</span></div><div class="scale" role="img" aria-label="${c.score} of 100. Low is under 35, high is 60 and more"><i class="is-${b}" style="left:${c.score}%"></i></div><div class="ends" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div><p style="margin-top:8px">${c.old[0]} in October, ${c.old[1]} in November, ${c.score} now.</p></div>
+    <div><h3>Why</h3><ul class="sums"><li><div class="r r--base"><span>An average customer starts at</span><span class="bar" aria-hidden="true" style="background:none"></span><span class="n">${BASE}</span><span></span></div></li>${c.why.map(([t, n, p], i) => `<li><button class="r" data-r="${i}" aria-expanded="${open.has(i)}" aria-controls="w${i}"><span>${t}</span>${bar(n)}<span class="n"><span class="ui-sr">${n > 0 ? 'raises it by' : 'lowers it by'} </span>${sign(n)}</span>${icon('chevron-right', 'sm')}</button><ul class="proof" id="w${i}" ${open.has(i) ? '' : 'hidden'}>${p.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}<li><div class="r r--sum"><span>Score</span><span></span><span class="n">${c.score}</span><span></span></div></li></ul></div>
+    <div><h3>How sure: ${TRUE[b][0].toLowerCase()}</h3><p>${TRUE[b][1]} These are things that went together, not proven causes.</p></div>
+    <div class="do">${c.task ? `<button class="ui-btn ui-btn--done" aria-disabled="true">${icon('check')}Call planned for today</button>` : `<button class="ui-btn ${b === 'low' ? '' : 'ui-btn--primary'}" id="call">Plan a call with ${c.id === 'wex' ? 'the office' : c.first}</button>`}<button class="ui-btn" data-ui-menu="wrong">This is wrong${icon('chevron-down', 'sm')}</button></div><p class="note">From bookings, payments, ratings and emails up to ${stale ? '20 December' : 'last night'}. Name, address and suburb are not used.</p>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const pick = (id) => { sel = id; open.clear(); drawList(); draw(); $('#panes').classList.add('is-open'); ui.say($('#name').textContent); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const c = all.find((x) => x.id === sel);
+  if (b.dataset.id) { pick(b.dataset.id); if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('#card').focus({ preventScroll: true }); } else $(`[data-id="${sel}"]`).focus({ preventScroll: true }); }
+  if (b.id === 'back') { $('#panes').classList.remove('is-open'); $(`[data-id="${sel}"]`).focus(); }
+  if (b.dataset.r) { const i = +b.dataset.r, o = !open.has(i); o ? open.add(i) : open.delete(i); b.setAttribute('aria-expanded', o); $(`#w${i}`).hidden = !o; }
+  if (b.id === 'call') { c.task = true; draw('.ui-btn--done'); ui.toast(`Call with ${c.id === 'wex' ? 'the office' : c.first} is on your list for today`, { action: 'Undo', onAction() { c.task = false; if (sel === c.id) draw('#call'); } }); }
+  if (b.dataset.why) { ui.hide($('#wrong')); c.set = b.dataset.why; drawList(); draw('#undo'); ui.say('Set aside. We look again on 1 February.'); }
+  if (b.id === 'undo') { c.set = ''; drawList(); draw('[data-ui-menu="wrong"]'); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; all = make(); open.clear(); stale = s === 'out-of-date'; sel = { low: 'marg', 'not-enough-data': 'jonah' }[s] ?? 'tide'; if (s === 'reason-open') { open.add(0); open.add(1); } if (s === 'set-aside') all[0].set = 'There is a reason that will pass';
+  drawList(); draw(); $('#panes').classList.toggle('is-open', s !== 'default');
+});
+</script>
+</body>
+</html>

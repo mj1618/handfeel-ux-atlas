@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertain words marked in the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 48px; align-items: start; } .grid.is-one { grid-template-columns: minmax(0, 600px); justify-content: center; } .grid.is-one > :not(.is-shown) { display: none; }
+  .grid > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .grid { gap: 32px; } .card { padding: var(--sp-4); } }
+  /* ---- this option ---- */
+  main { max-width: 820px; margin: 0 auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } h1 { font-size: var(--fs-20); line-height: 28px; }
+  .text { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: var(--fs-16); line-height: 30px; max-width: none; } .text p + p { margin-top: 14px; }
+  .w { font: inherit; line-height: 24px; color: var(--text); border: 0; border-radius: 4px; padding: 1px 4px; margin: 0 -1px; cursor: pointer; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); border-bottom: 2px dotted var(--warn); text-align: left; } .w.is-low { background: color-mix(in oklab, var(--warn) 30%, var(--surface)); border-bottom-style: solid; } .w:hover, .w[aria-expanded="true"] { background: color-mix(in oklab, var(--warn) 40%, var(--surface)); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key .w { cursor: default; padding: 0 6px; font-size: var(--fs-13); line-height: 20px; }
+  .alt { width: min(320px, calc(100vw - 16px)); line-height: 20px; } .alt:popover-open { display: grid; gap: 10px; } .alt .opts { display: grid; gap: 6px; } .alt .ui-btn { justify-content: space-between; white-space: normal; text-align: left; } .alt form { display: flex; gap: 8px; align-items: end; } .alt form .ui-field { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { main { padding: 20px 16px 32px; } .text { padding: 16px; line-height: 36px; } .w { padding-block: 5px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div class="top"><div><h1>Call with Dana Whitlock, Fernhill Dental</h1><p class="ui-muted">Written down by AI from a recording, 28 December, 4 minutes</p></div><div class="btns"><button class="ui-btn" id="next">Next doubtful word</button><button class="ui-btn ui-btn--ghost" id="copy">Copy text</button></div></div>
+  <div class="text" id="text"></div>
+  <div class="key fine"><span id="n" role="status" style="color:var(--text)"></span><span class="k"><span class="w" aria-hidden="true">word</span> not quite sure</span><span class="k"><span class="w is-low" aria-hidden="true">word</span> mostly guessed</span></div>
+</main>
+<div class="ui-popover ui-popover--sheet alt" id="alt" popover tabindex="-1" aria-label="Other possibilities"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const TEXT = ['Dana wants to order {0} standing desks for the new practice in {1}. They need them before {2}, because the opening is on the Saturday after.', 'She asked for a price for all of them, with delivery. I said I would call back on {3}. The invoice goes to {4}, not to the old address.'];
+const WORDS = [{ v: '15', low: 1, o: [['15', 'most likely'], ['50', 'nearly as likely']], why: 'Both numbers sound alike on the phone.' }, { v: 'Ashgrove', o: [['Ashgrove', 'most likely'], ['Ash Grove', 'possible']], why: 'A place name, spelled in two ways.' }, { v: '12 February', o: [['12 February', 'most likely'], ['20 February', 'less likely']], why: 'A car passed by at this moment.' }, { v: 'Tuesday', low: 1, o: [['Tuesday', 'most likely'], ['Thursday', 'nearly as likely']], why: 'The first part of the word is not on the recording.' }, { v: 'Dana Whitlock-Okonkwo', o: [['Dana Whitlock-Okonkwo', 'most likely'], ['Dana Whitlock', 'in your customers']], why: 'Your customer list has another spelling.' }];
+let ws, open = -1; const alt = $('#alt');
+function draw() { const left = ws.filter((w) => !w.ok).length; let i = 0;
+  $('#text').innerHTML = TEXT.map((p) => `<p>${p.replace(/\{(\d)\}/g, (_, n) => ws[n].ok ? esc(ws[n].v) : `<button class="w${ws[n].low ? ' is-low' : ''}" type="button" data-w="${n}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(ws[n].v)}, ${ws[n].low ? 'mostly guessed' : 'not quite sure'}">${esc(ws[n].v)}</button>`)}</p>`).join('');
+  $('#n').textContent = left ? `${left} ${left === 1 ? 'word' : 'words'} to check` : 'Every doubtful word is checked'; $$('.k').forEach((k) => { k.hidden = !left; k.style.display = left ? '' : 'none'; }); $('#next').hidden = !left; }
+function tell(n) { const w = ws[n], by = $(`[data-w="${n}"]`); open = n; alt.innerHTML = `<div><h3>Which one is right?</h3><p class="fine">${w.why}</p></div><div class="opts">${w.o.map(([o, p]) => `<button class="ui-btn" type="button" data-pick="${esc(o)}"><span>${esc(o)}</span><span class="fine">${p}</span></button>`).join('')}</div><button class="words" type="button" data-play style="justify-self:start">Listen to these 3 seconds</button><form><div class="ui-field"><label class="ui-label" for="own">Something else</label><input class="ui-input" id="own" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Use</button></form>`; ui.show(alt, by, { align: 'start' }); by.setAttribute('aria-expanded', 'true'); alt.focus({ preventScroll: true }); }
+const next = (from) => { const l = ws.map((w, i) => i).filter((i) => !ws[i].ok); return l.find((i) => i > from) ?? l[0]; };
+function set(v) { const n = open, old = { ...ws[n] }; ws[n] = { ...old, v, ok: true }; open = -1; ui.hide(alt); draw(); const m = next(n); (m === undefined ? $('#copy') : $(`[data-w="${m}"]`)).focus({ preventScroll: true }); ui.toast(v === old.v ? `“${v}” kept` : `Changed to “${v}”`, { action: 'Undo', onAction() { ws[n] = old; draw(); $(`[data-w="${n}"]`).focus({ preventScroll: true }); } }); }
+alt.addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('.w[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); });
+let was = -1; document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('[data-w]'); was = b && alt.matches(':popover-open') && open === +b.dataset.w ? open : -1; }, true);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (b) { if (was === +b.dataset.w) { was = -1; return ui.hide(alt); } return tell(+b.dataset.w); } const p = e.target.closest('[data-pick]'); if (p) set(p.dataset.pick); const l = e.target.closest('[data-play]'); if (l) { l.textContent = 'Playing 1:12 to 1:15'; setTimeout(() => { l.textContent = 'Listen again'; }, 1500); } });
+alt.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#own').value.trim(); v ? set(v) : $('#own').focus(); });
+$('#next').onclick = () => { const f = document.activeElement?.dataset?.w; const n = next(open >= 0 ? open : f ? +f : -1); $(`[data-w="${n}"]`).scrollIntoView({ block: 'nearest' }); tell(n); };
+$('#copy').onclick = () => { const left = ws.filter((w) => !w.ok).length; ui.toast(left ? `Copied. ${left} doubtful ${left === 1 ? 'word is' : 'words are'} marked with (?)` : 'Copied'); };
+document.addEventListener('ui:state', () => { const s = ui.state; ws = WORDS.map((w, i) => ({ ...w, ok: s === 'all-checked' || s === 'one-left' && i !== 3 })); open = -1; ui.hide(alt); draw(); if (s === 'word-open') setTimeout(() => tell(0), 60); });
+</script>
+</body>
+</html>

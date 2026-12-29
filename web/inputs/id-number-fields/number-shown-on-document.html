@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID number with a picture of where to find it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.paper { display: block; width: 100%; height: auto; font-family: var(--font-ui); } .paper text { fill: var(--text); font-size: 13px; } .paper .sm { font-size: 11px; fill: var(--text-muted); } .paper .big { font-size: 16px; font-weight: 600; letter-spacing: .04em; } .paper .mid { font-size: 14px; } .paper .num { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .03em; } .paper :is(.mrz, .dot) { font-family: var(--font-mono); font-size: 14px; } .paper .dot { font-size: 18px; letter-spacing: 1px; } .paper .dot.sm2 { font-size: 13px; } .paper .inv { fill: var(--on-accent); } .paper .end { text-anchor: end; } .paper .eg { fill: var(--text-muted); font-weight: 400; }
+  .p1 { fill: color-mix(in oklab, var(--accent) 6%, var(--surface)); stroke: var(--line-press); } .p2 { fill: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .p3 { fill: color-mix(in oklab, var(--accent) 55%, var(--surface)); } .p4 { fill: oklch(.31 .03 45); } .p5 { fill: var(--accent); } .skin { fill: oklch(.83 .06 55); } .dark { fill: var(--strong); } .hair { stroke: var(--line-press); stroke-width: 2; } .ink { fill: none; stroke: var(--text); stroke-width: 1.4; } .bar { stroke: var(--text); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; max-width: 960px; margin: 0 auto; }
+  .look { position: sticky; top: 24px; display: grid; gap: 10px; min-width: 0; } .look p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .ring { fill: none; stroke: var(--bad); stroke-width: 3; transition: all var(--dur-3) var(--ease-out); } .turn { animation: turn .26s var(--ease-out); } @keyframes turn { from { transform: rotateY(70deg); opacity: .4; } } @media (prefers-reduced-motion: reduce) { .turn { animation: none; } .ring { transition: none; } }
+  .ui-segment { justify-self: start; } .form .ui-field { min-height: 86px; } .ui-input.mid2 { max-width: 220px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .look { top: 0; z-index: 2; padding: 12px 0; margin-top: -12px; background: var(--surface); } .look .paper { max-width: 300px; margin: 0 auto; } .look p { text-align: center; } .ui-input.mid2 { max-width: none; } }
+  @media (max-width: 760px) and (max-height: 520px) { .look .paper { max-width: 190px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="two">
+  <div class="look"><div id="pic"></div><p id="cap" aria-live="polite"></p></div>
+  <form class="form" novalidate aria-label="Your ID">
+    <span class="ui-segment" role="group" aria-label="Kind of ID" id="kind"><button type="button" aria-pressed="true" data-value="licence">Driver licence</button><button type="button" aria-pressed="false" data-value="passport">Passport</button></span>
+    <div id="fields" class="form"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg">Save ID</button><p class="done"></p>
+  </form>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+/* The papers, drawn. Each number sits at a known spot, so it can be marked, cut out and compared. */
+const FACE = (x, y, k) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect class="p2" width="92" height="116" rx="4"/><path class="p3" d="M10 116c2-26 16-36 36-36s34 10 36 36z"/><circle class="skin" cx="46" cy="50" r="22"/><path class="p4" d="M22 54c-4-32 14-40 25-40 14 0 28 10 23 40-3-14-8-20-15-23-9 6-23 5-28 5-3 4-4 10-5 18z"/></g>';
+const T = (x, y, s, c = '') => '<text x="' + x + '" y="' + y + '" class="' + c + '">' + s + '</text>', lines = (x, y, w, n) => Array.from({ length: n }, (_, i) => '<path class="hair" d="M' + x + ' ' + (y + i * 7) + 'h' + w + '"/>').join('');
+const papers = {
+  licence: { w: 400, h: 252, name: 'Driver licence, front', draw: (v) => '<rect class="p1" width="400" height="252" rx="14"/><path class="p5" d="M0 14A14 14 0 0 1 14 0h372a14 14 0 0 1 14 14v34H0z"/>' + T(18, 32, 'DRIVER LICENCE', 'big inv') + T(382, 32, 'SAMPLE STATE', 'sm inv end') + FACE(286, 66, 1) + T(18, 74, 'Licence number', 'sm') + T(18, 94, v.number, 'num') + T(18, 124, 'Priya RAGHUNATHAN', 'mid') + T(18, 142, '14 Wharf Street, Harbourside', 'sm') + T(18, 172, 'Expiry', 'sm') + T(18, 191, v.expiry, 'num') + T(150, 172, 'Date of birth', 'sm') + T(150, 191, '12 APR 1991', 'mid') + T(18, 222, 'Class', 'sm') + T(54, 222, 'C', 'mid') + '<path class="ink" d="M286 214c12-16 16 8 26-4s8 8 20-2 10 6 22-3"/>', spots: { number: [10, 58, 176, 46], expiry: [10, 156, 124, 45] } },
+  back: { w: 400, h: 252, name: 'Driver licence, back', draw: (v) => '<rect class="p1" width="400" height="252" rx="14"/><path class="dark" d="M0 26h400v44H0z"/>' + T(18, 106, 'Card number', 'sm') + T(18, 126, v.card, 'num') + T(18, 160, 'Conditions: none', 'sm') + T(18, 178, 'Report a lost card within 14 days', 'sm') + Array.from({ length: 34 }, (_, i) => '<path class="bar" d="M' + (250 + i * 4) + ' 104v84" stroke-width="' + (1 + (i * 7) % 3) + '"/>').join('') + lines(18, 204, 200, 3), spots: { card: [10, 90, 160, 46] } },
+  passport: { w: 400, h: 280, name: 'Passport, photo page', draw: (v) => '<rect class="p1" width="400" height="280" rx="8"/>' + T(18, 30, 'PASSPORT', 'big') + FACE(18, 52, 1.1) + T(272, 28, 'Passport no.', 'sm') + T(272, 48, v.pass, 'num') + T(138, 70, 'Surname', 'sm') + T(138, 88, 'RAGHUNATHAN', 'mid') + T(138, 112, 'Given names', 'sm') + T(138, 130, 'PRIYA', 'mid') + T(138, 154, 'Date of birth', 'sm') + T(138, 172, '12 APR 1991', 'mid') + T(272, 154, 'Date of expiry', 'sm') + T(272, 173, v.passExpiry, 'num') + '<path class="p2" d="M0 212h400v60a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z"/>' + T(16, 238, 'P&lt;XXXRAGHUNATHAN&lt;&lt;PRIYA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;', 'mrz') + T(16, 260, 'PX4471902&lt;8XXX9104126F3109308&lt;&lt;&lt;', 'mrz'), spots: { pass: [262, 12, 126, 46], passExpiry: [262, 138, 130, 45] } },
+  pack: { w: 400, h: 252, name: 'Side of the pack', draw: (v) => '<rect class="p1" width="400" height="252" rx="6"/><path class="p5" d="M0 0h400v70H0z"/>' + T(20, 44, 'Ground coffee 250 g', 'big inv') + lines(20, 98, 150, 6) + '<rect class="p2" x="200" y="94" width="180" height="118" rx="4"/>' + T(216, 122, 'BEST BEFORE END', 'sm') + T(216, 150, v.best, 'dot') + T(216, 180, 'LOT 4471 B', 'dot sm2') + T(216, 200, 'Keep cool and dry', 'sm') + lines(20, 164, 110, 5), spots: { best: [208, 104, 120, 56] } } };
+const paper = (k, v, inner = '') => { const p = papers[k]; return '<svg class="paper" viewBox="0 0 ' + p.w + ' ' + p.h + '" role="img" aria-label="' + p.name + '">' + p.draw(v) + inner + '</svg>'; };
+
+
+const EG = { number: '2094 4713', card: 'P 830 2217', expiry: '30 SEP 2031', pass: 'PX4471902', passExpiry: '30 SEP 2031' }; // what the picture shows until you type
+const today = ui.date.today(), due = (v) => { const d = ui.date.parse(v); return !d ? 'Write it as printed, like 30 Sep 2031.' : d < today ? 'It ended on ' + ui.date.text(d) + '. Use an ID that is still good.' : ''; }, squash = (v) => v.toUpperCase().replace(/[\s-]/g, '');
+const forms = {
+  licence: [
+    { id: 'number', on: 'licence', label: 'Licence number', cap: 'Licence number: front, top left', check: (v) => (/^P\d{7}$/.test(squash(v)) ? 'That is the card number from the back. We need the one marked in the picture.' : /^\d{8}$/.test(squash(v)) ? '' : 'The licence number has 8 digits.') },
+    { id: 'card', on: 'back', label: 'Card number', cap: 'Card number: turn the licence over', check: (v) => (/^\d{8}$/.test(squash(v)) ? 'That is the licence number from the front. Turn the card over.' : /^P\d{7}$/.test(squash(v)) ? '' : 'The card number is a P and 7 digits.') },
+    { id: 'expiry', on: 'licence', label: 'Expiry date', cap: 'Expiry: front, bottom left', check: due }],
+  passport: [
+    { id: 'pass', on: 'passport', label: 'Passport number', cap: 'Passport number: photo page, top right', check: (v) => (/^[A-Z]{2}\d{7}$/.test(squash(v)) ? '' : 'Two letters and 7 digits, like PX4471902.') },
+    { id: 'passExpiry', on: 'passport', label: 'Expiry date', cap: 'Expiry: photo page, right side', check: due }] };
+const pic = $('#pic'), cap = $('#cap'), fields = $('#fields'), form = $('form'), kind = $('#kind'); let set = 'licence', shown = '', spot = '';
+/* The picture shows what you typed in place of the example, so both can be compared with the real card */
+const values = () => Object.fromEntries(Object.keys(EG).map((k) => { const el = document.getElementById(k), v = el?.value.trim(); return [k, v ? ui.escape(v.toUpperCase().slice(0, 14)) : '<tspan class="eg">' + EG[k] + '</tspan>']; }));
+const mark = (f) => { const [x, y, w, h] = papers[f.on].spots[f.id], ring = $('.ring', pic);
+  if (shown !== f.on) { pic.innerHTML = paper(f.on, values(), '<rect class="ring" rx="8" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>'); if (shown) { pic.classList.remove('turn'); void pic.offsetWidth; pic.classList.add('turn'); } shown = f.on; }
+  else for (const [k, v] of Object.entries({ x, y, width: w, height: h })) { ring.setAttribute(k, v); ring.style[k] = v + 'px'; }
+  spot = f.id; if (cap.textContent !== f.cap) cap.textContent = f.cap; };
+const redraw = () => { const f = forms[set].find((x) => x.id === spot); shown = ''; pic.classList.remove('turn'); mark(f); };
+const judge = (f, loud) => { const el = document.getElementById(f.id); return wrong(el, el.value.trim() ? f.check(el.value) : loud ? 'Enter the ' + f.label.toLowerCase() + '.' : ''); };
+const dress = (k) => { set = k; fields.innerHTML = forms[k].map((f) => '<div class="ui-field"><label class="ui-label" for="' + f.id + '">' + f.label + '</label><input class="ui-input mid2 digits" id="' + f.id + '" autocomplete="off" autocapitalize="characters" spellcheck="false" ' + (f.id === 'number' ? 'inputmode="numeric" ' : '') + 'aria-describedby="' + f.id + '-e"><p class="ui-error" id="' + f.id + '-e" hidden></p></div>').join('');
+  forms[k].forEach((f) => { const el = document.getElementById(f.id); el.addEventListener('focus', () => mark(f)); el.addEventListener('input', () => { wrong(el, ''); redraw(); }); el.addEventListener('blur', () => landed(() => judge(f))); }); shown = ''; pic.classList.remove('turn'); mark(forms[k][0]); };
+kind.addEventListener('ui:change', (e) => { dress(e.detail.value); finish(form, ''); });
+form.addEventListener('input', () => finish(form, ''));
+form.addEventListener('submit', (e) => { e.preventDefault(); const bad = forms[set].filter((f) => judge(f, true)); if (bad.length) { document.getElementById(bad[0].id).focus(); return mark(bad[0]); } finish(form, set === 'passport' ? 'Passport saved.' : 'Licence saved.'); });
+document.addEventListener('ui:state', () => { const s = ui.state, p = s === 'passport'; $$('button', kind).forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'passport') === p))); dress(p ? 'passport' : 'licence'); if (s === 'wrong-number') { $('#number').value = 'P 830 2217'; redraw(); judge(forms.licence[0]); } if (s === 'back-of-card') { $('#number').value = '2094 4713'; mark(forms.licence[1]); } });
+</script>
+</body>
+</html>

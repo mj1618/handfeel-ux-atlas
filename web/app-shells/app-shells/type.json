@@ -3,7 +3,7 @@
   "name": "App shells",
   "section": "app-shells",
   "job": "Move around the product and still have room for the work.",
-  "summary": "Whole-page layouts for web apps: sidebar, top navigation, side panel, focus mode, full screen, quick exit.",
+  "summary": "Whole-page layouts for web apps: sidebar, top bar, side panel, ongoing activity bar, focus mode, quick exit.",
   "usefulness": 94,
   "aka": [
     "layout",
@@ -22,7 +22,14 @@
     "exit this page",
     "hide this page",
     "safe exit",
-    "panic button"
+    "panic button",
+    "ongoing activity bar",
+    "return to call",
+    "now playing bar",
+    "timer bar",
+    "call bar",
+    "mini player",
+    "picture in picture"
   ],
   "tags": [
     "layout",
@@ -68,6 +75,11 @@
       "if": "People spend long sessions on one document: an editor, a page builder, a planner or a map",
       "use": "full-screen-tool",
       "because": "One press leaves only the document, 1232 px wide in the test. Keep it for the desk: on a phone the tools could not be hidden and the text was very small."
+    },
+    {
+      "if": "A call, a timer, a player or a long upload runs on while people work elsewhere",
+      "use": "ongoing-activity-bar",
+      "because": "They can leave the page without losing it, and stop it from anywhere. Add it to any of the other layouts."
     },
     {
       "if": "Being seen on the page could put somebody in danger: violence at home, health, reporting wrongdoing",
@@ -139,6 +151,13 @@
         "Exit button across the top",
         "One press, to another website",
         "Start again, nothing is kept"
+      ],
+      "ongoing-activity-bar": [
+        "As the layout around it",
+        "984 px, 48 px less height",
+        "Bar above the bottom tabs",
+        "One press, it keeps running",
+        "One press on the name"
       ]
     }
   },
@@ -185,7 +204,10 @@
     "switchers",
     "list-and-detail",
     "page-headers",
-    "drawers"
+    "drawers",
+    "call-screens",
+    "time-tracking",
+    "uploads"
   ],
   "sources": [
     {
@@ -322,6 +344,22 @@
       "publisher": "Scottish Government Design System",
       "howUsed": "A red button that stays in view and removes the page from the browser history. More than one in ten visitors of the domestic abuse pages pressed it, on phones more often than on computers.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Document Picture-in-Picture API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Picture-in-Picture_API",
+      "publisher": "MDN",
+      "howUsed": "A page can open a small window that stays on top of other windows, for a player or a call with its own controls. Not in every browser. Informed the small window of ongoing-activity-bar.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Use huddles in Slack",
+      "url": "https://slack.com/help/articles/4402059015315-Use-huddles-in-Slack",
+      "publisher": "Slack",
+      "howUsed": "A call that runs in its own window while people go on working, with its controls at the bottom of that window. Informed the call in ongoing-activity-bar.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -1165,6 +1203,129 @@
         "projects",
         "analytics",
         "education"
+      ]
+    },
+    {
+      "id": "ongoing-activity-bar",
+      "name": "Ongoing activity bar",
+      "usefulness": 47,
+      "idea": "A slim bar keeps a call, timer or upload in reach on every page.",
+      "bestFor": "Anything that goes on while people work elsewhere in the product: calls, time tracking, players, recordings, long uploads.",
+      "avoidWhen": "It takes less than about 10 seconds, or nobody can do anything about it. Then a message at the end is enough.",
+      "tradeoffs": {
+        "gains": [
+          "People leave the page without losing the call or forgetting the timer",
+          "One press back to where it belongs",
+          "Stop, mute and pause are at hand everywhere"
+        ],
+        "costs": [
+          "48 px of every page for as long as it runs",
+          "Needs one place in the app that outlives page changes",
+          "Closing the browser tab still ends a call or an upload: the browser has to ask first"
+        ]
+      },
+      "seenIn": [
+        "Slack (a huddle runs on in its own window)",
+        "Players and calls in a picture-in-picture window (MDN)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The ordinary layout: sidebar, search bar, page.",
+          "On top of the page column, above the search bar, one dark line of 48 px. From the left: a dot that shows it is running, the name as a link, the time, one short line, then one or two buttons, \"+1\" when more is running, and a menu for where to show it.",
+          "Call: customer, time, Mute, End call. Timer: \"Packing order 4179\", time, Pause, Stop. Upload: \"Adding 48 item photos\", 31 of 48, a bar, Cancel.",
+          "Sidebar form: the same as a card at the foot of the sidebar.",
+          "Small window: the same as a 272 px card over the page, with a handle."
+        ],
+        "flow": [
+          "Start it where it belongs: on the order press Call or Time the packing, on Items press Add photos. The bar appears.",
+          "Go to any other page. The bar stays exactly where it is and the time goes on.",
+          "Press the name to go back to the order it is about.",
+          "Mute, pause or stop from the bar without going back.",
+          "End it: the bar goes, the page moves up, and a message says what was saved, with Undo for a timer and Call back for a call."
+        ],
+        "behaviour": [
+          "The bar belongs to the frame, not to the page: a page change never draws it again.",
+          "Time is counted from the moment it began, not second by second, so a sleeping laptop or a tab in the background does not make it wrong.",
+          "The name of the browser tab starts with it: \"4:12 Call | Orders\". So it can be seen from another tab.",
+          "Several at once: the bar shows one, first the call, then the timer, then the upload. \"+1\" opens the others with their own buttons.",
+          "One timer at a time: starting a second one stops and saves the first.",
+          "An upload that is done says so for 8 seconds, then leaves. If some files failed it stays until somebody decides.",
+          "On the page it belongs to, the bar stays but the name is no longer underlined.",
+          "Where to show it (bar, sidebar, small window) is each person’s choice.",
+          "The small window rests in one of four corners. Let go of it anywhere and it slides to the nearest one.",
+          "The bar sticks to the top with the search bar under it. In windows lower than 420 px it scrolls away."
+        ],
+        "states": [
+          "Call, timer, upload running.",
+          "Paused: the dot is empty, the button says Go on, the tab says Paused.",
+          "Muted: the button looks pressed and says Muted.",
+          "Upload done, upload with failed files.",
+          "Several at once.",
+          "Nothing is running: no bar, no empty space."
+        ],
+        "keyboard": [
+          "Tab: the bar comes first in the page, before the search",
+          "Enter on the name: goes to the page it belongs to",
+          "Space on Mute or Pause: switches it, the focus stays",
+          "Arrow keys on the handle of the small window: move it to another corner",
+          "Escape: closes the list of the others"
+        ],
+        "phone": "The bar stands at the bottom, directly above the tab bar, 56 px high, with the name over the time and two 44 px buttons. It is always this form on a phone; the small window and the sidebar form are for the desk. The others open as a sheet.",
+        "a11y": [
+          "A section named \"Running now\".",
+          "The time has the role timer and is not read out each second. Start, pause, mute and the end are.",
+          "Buttons have words; on a phone the words stay for screen readers.",
+          "The dot stops moving with reduced motion, and its meaning is in the words and the button.",
+          "The end of an activity moves the focus to the title of the page, not to nowhere."
+        ],
+        "copy": [
+          "The name says who or what: \"Miller Building Group\", \"Packing order 4179\". Not \"Call in progress\".",
+          "Buttons say what they do: \"End call\", \"Stop\", \"Go on\".",
+          "At the end say what was kept: \"24 min saved on order 4179\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "cutout-activity-pill",
+          "how": "In an app the system shows it around the camera and on the lock screen, also outside your app."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The bar on top, or the small window in a corner."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The running thing is the first screen: time and one large button to stop it."
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Only calls and players: one line under the map with one large button."
+        }
+      ],
+      "alternatives": [
+        "app-shells/sidebar-and-page",
+        "uploads/background-upload-queue",
+        "app-shells/with-a-side-helper"
+      ],
+      "states": [
+        "default",
+        "timer",
+        "upload",
+        "upload-failed",
+        "several-at-once",
+        "sidebar",
+        "window",
+        "nothing-running"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

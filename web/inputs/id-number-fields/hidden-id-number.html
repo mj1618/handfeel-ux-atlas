@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden ID number field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.seal { display: flex; align-items: center; gap: 4px; min-height: var(--h-lg); padding: 0 4px 0 11px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); } .seal[hidden] { display: none; }
+  .seal > .ui-icon { flex: none; color: var(--text-muted); margin-right: 6px; } .seal output { flex: 1; min-width: 0; white-space: nowrap; } .seal .ui-btn { flex: none; }
+  .form .ui-field { min-height: 86px; }
+  @media (max-width: 640px) { .seal { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states" id="grid"></div>
+<form class="form one" data-ui-when="try-it" hidden novalidate aria-label="Employee record">
+  <div class="ui-field"><label class="ui-label" for="who">Full name</label><input class="ui-input" id="who" value="Priya Raghunathan" autocomplete="name" spellcheck="false"></div>
+  <div id="one"></div>
+  <div class="ui-field"><label class="ui-label" for="job">Job title</label><input class="ui-input" id="job" value="Accounts assistant"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Save record</button><p class="done"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+/* Groups what is typed, at every key. The cursor stays, undo works, and nothing typed is thrown away. */
+const clean = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const groups = (r, sizes, by = ' ') => { const out = []; let i = 0; for (const n of sizes) { if (i < r.length) out.push(r.slice(i, i += n)); } if (i < r.length) out[out.length - 1] += r.slice(i); return out.join(by); };
+const tidy = (el, show) => { let was = el.value;
+  el.addEventListener('focus', () => { was = el.value; });
+  el.addEventListener('input', (e) => {
+    if (e.isComposing || /^history/.test(e.inputType)) { was = el.value; return; }
+    let r = clean(el.value), at = clean(el.value.slice(0, el.selectionStart)).length;
+    if (e.inputType === 'deleteContentBackward' && at && r === clean(was) && el.value.length < was.length) { r = r.slice(0, at - 1) + r.slice(at); at--; } // a space was deleted: take the character before it
+    const v = show(r); if (v !== el.value) { ui.write(el, v); let i = 0; for (let n = 0; n < at && i < v.length; i++) if (clean(v[i])) n++; el.setSelectionRange(i, i); }
+    was = v; }); };
+
+/* One entry per country: name of the number, where it is printed, groups, length and the sum that finds a wrong digit */
+const digits = (s, w) => w.reduce((a, x, i) => a + x * s[i], 0);
+const kinds = {
+  au: { land: 'Australia', name: 'Tax file number', where: '9 digits, on a letter from the tax office', eg: '123 456 782', groups: [3, 3, 3], len: 9, adds: (s) => digits(s, [1, 4, 3, 7, 5, 8, 6, 9, 10]) % 11 === 0 },
+  gb: { land: 'United Kingdom', name: 'National Insurance number', where: 'On your payslip or a benefit letter, like QQ 12 34 56 C', eg: 'QQ 12 34 56 C', groups: [2, 2, 2, 2, 1], len: 9, like: /^[A-Z]{2}\d{6}[A-D]$/, shape: 'Two letters, six digits and one letter, like QQ 12 34 56 C.' },
+  us: { land: 'United States', name: 'Social Security number', where: '9 digits, on your card or your W-2 form', eg: '987-65-4321', groups: [3, 2, 4], by: '-', len: 9 },
+  es: { land: 'Spain', name: 'DNI number', where: '8 digits and a letter, on the front of your ID card', eg: '12345678-Z', groups: [8, 1], by: '-', len: 9, like: /^\d{8}[A-Z]$/, shape: 'Eight digits and one letter, like 12345678-Z.', adds: (s) => 'TRWAGMYFPDXBNJZSQVHLCKE'[+s.slice(0, 8) % 23] === s[8] },
+  nl: { land: 'Netherlands', name: 'Citizen service number (BSN)', where: '9 digits, on the back of your ID card', eg: '111 222 333', groups: [3, 3, 3], len: 9, adds: (s) => digits(s, [9, 8, 7, 6, 5, 4, 3, 2, -1]) % 11 === 0 } };
+const show = (k) => (r) => groups(r, kinds[k].groups, kinds[k].by);
+/* What is wrong with it, in words that say what to do. Empty when it is right. */
+const fault = (k, v) => { const o = kinds[k], r = clean(v), n = r.length, unit = o.like ? 'characters' : 'digits';
+  if (!n) return 'Enter your ' + (/^[A-Z][a-z]+ [a-z]/.test(o.name) ? o.name[0].toLowerCase() + o.name.slice(1) : o.name) + '.';
+  if (!o.like && /[A-Z]/.test(r)) return 'Use digits only. There is a letter in it: ' + r.match(/[A-Z]/)[0] + '.';
+  if (n < o.len) return 'That is ' + n + ' of ' + o.len + ' ' + unit + '. ' + (o.len - n === 1 ? 'One is missing.' : o.len - n + ' are missing.');
+  if (n > o.len) return 'That is ' + n + ' ' + unit + '. It has only ' + o.len + '.';
+  if (o.like && !o.like.test(r)) return o.shape;
+  if (o.adds && !o.adds(r)) return (o.like ? 'A letter or digit' : 'A digit') + ' is wrong. Compare it with your papers, group by group.';
+  return ''; };
+
+const K = 'us', DOTS = '•••-••-', LOOK = 20; // seconds a shown number stays
+/* The field has two faces: an open box while you type, a sealed line afterwards */
+function field(id, { value = '', open = false, locked = false, old = false, help }) {
+  const root = document.createElement('div'); root.className = 'ui-field';
+  root.innerHTML = '<label class="ui-label" for="' + id + '">Social Security number</label><p class="ui-help" id="' + id + '-h">' + (help ?? 'Only payroll can see it. We use it to report your tax.') + '</p>'
+    + '<input class="ui-input digits" id="' + id + '" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="' + id + '-h ' + id + '-e">'
+    + '<div class="seal" role="group" aria-label="Social Security number" hidden>' + ui.icon('lock', 'sm') + '<output class="digits" for="' + id + '"></output>' + (locked ? '' : '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-show>Show</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-change>Change</button>') + '</div>'
+    + '<p class="ui-error" id="' + id + '-e" hidden></p><p class="say is-idle" data-note hidden></p>';
+  const el = $('input', root), seal = $('.seal', root), out = $('output', root), note = $('[data-note]', root), eye = $('[data-show]', root); let kept = value, timer;
+  const say = (t) => { note.hidden = !t; note.textContent = t; };
+  const cover = () => { clearInterval(timer); out.textContent = DOTS + clean(kept).slice(-4); out.setAttribute('aria-label', 'Hidden, ends in ' + clean(kept).slice(-4)); if (eye) { eye.textContent = 'Show'; eye.setAttribute('aria-label', 'Show Social Security number'); } if (seal.dataset.up) { delete seal.dataset.up; say(''); } };
+  const close = () => { el.hidden = true; seal.hidden = false; cover(); };
+  const bare = () => { let left = LOOK; seal.dataset.up = '1'; out.textContent = kept; out.removeAttribute('aria-label'); eye.textContent = 'Hide'; eye.setAttribute('aria-label', 'Hide Social Security number'); say('Hides again in ' + left + ' seconds.'); clearInterval(timer); timer = setInterval(() => { left--; if (left < 1) return cover(); say('Hides again in ' + left + (left === 1 ? ' second.' : ' seconds.')); }, 1000); };
+  tidy(el, show(K)); el.addEventListener('input', () => wrong(el, ''));
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kept) { e.preventDefault(); wrong(el, ''); say(''); close(); eye.focus(); } });
+  el.addEventListener('blur', () => landed(() => { if (el.hidden || (!el.value && !kept)) return; if (!el.value) { say(''); return close(); } if (!wrong(el, fault(K, el.value))) { kept = el.value; say(''); close(); } }));
+  eye?.addEventListener('click', () => (seal.dataset.up ? cover() : bare()));
+  $('[data-change]', root)?.addEventListener('click', () => { cover(); seal.hidden = true; el.hidden = false; el.value = ''; say('Type the whole number. Leave it empty to keep the old one.'); el.focus(); });
+  if (value && !open) close(); if (open) el.value = value;
+  root.show = bare; root.input = el; root.value = () => (el.hidden ? kept : el.value); root.close = () => { if (!el.hidden && !wrong(el, fault(K, el.value))) { kept = el.value; say(''); close(); } return !el.hidden; };
+  return root; }
+
+const cells = [['Empty', {}], ['While you type: you see it', { value: '987-65-43', open: true }], ['After you leave: hidden, last four stay', { value: '987-65-4321' }], ['Shown again, for 20 seconds', { value: '987-65-4321', up: true }], ['Left with a digit missing: stays open', { value: '987-65-432', open: true, bad: true }], ['For people without the right to see it', { value: '987-65-4321', locked: true, help: 'Ask payroll if it has to change.' }]];
+cells.forEach(([cap, o], i) => { const s = document.createElement('section'); s.innerHTML = '<h2 class="cap">' + cap + '</h2>'; const f = field('c' + i, o); s.append(f); $('#grid').append(s); if (o.up) f.show(); if (o.bad) queueMicrotask(() => wrong(f.input, fault(K, o.value))); });
+const f = field('ssn', {}); $('#one').append(f);
+const form = $('form'); form.addEventListener('input', () => finish(form, ''));
+form.addEventListener('submit', (e) => { e.preventDefault(); if (f.close()) return f.input.focus(); finish(form, 'Saved. The number is stored hidden.'); });
+</script>
+</body>
+</html>

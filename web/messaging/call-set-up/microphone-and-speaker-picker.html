@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microphone and speaker picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; max-width: 1040px; margin: 0 auto; padding: 32px 24px; align-items: start; } .page > section > h2 { margin: 0 0 16px; font-size: var(--fs-16); }
+  .pk { border-radius: 16px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .pk fieldset { min-width: 0; margin: 0; padding: 14px 8px 8px; border: 0; } .pk fieldset + fieldset { border-top: 1px solid var(--line); } .pk legend { float: left; width: 100%; margin: 0; padding: 0 10px 6px; font-weight: var(--fw-strong); } .pk legend + * { clear: both; }
+  .dv { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 10px; cursor: pointer; } .dv:hover { background: var(--wash-1); } .dv:has(input:checked) { background: var(--wash-accent); } .dv .ui-two { flex: 1; } .dv .ui-two > * { white-space: normal; }
+  .lvl { flex: none; display: flex; align-items: center; gap: 3px; height: 20px; } .lvl i { width: 4px; height: 8px; border-radius: 2px; background: var(--line-press); } .lvl i.is-up { height: 18px; background: var(--good); } .lvl--l { height: 24px; gap: 4px; } .lvl--l i { flex: 1; height: 10px; } .lvl--l i.is-up { height: 10px; }
+  .pk__f { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 16px; } .pk .ui-alert { margin: 12px 12px 0; }
+  .mb { display: flex; justify-content: center; margin-top: 14px; } .mb .ui-btn { height: 48px; } .mb .ui-btn--icon { width: 44px; }
+  .form { display: grid; gap: 20px; } .form .ui-row { gap: 8px; } .form .ui-row .ui-select { flex: 1; min-width: 0; } .form p { margin: 0; } [hidden] { display: none !important; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="page"><section aria-labelledby="h1"><h2 id="h1">In a call: the arrow beside Mute</h2>
+  <div class="pk" id="pk" role="group" aria-label="Microphone and speaker"><div class="ui-alert" id="al" role="status" hidden></div>
+    <fieldset><legend>Microphone</legend><div id="mics"></div></fieldset><fieldset><legend>Speaker</legend><div id="outs"></div></fieldset>
+    <div class="pk__f"><button class="ui-btn" id="test"><i data-ui-icon="play"></i><span>Play a test sound</span></button><button class="ui-btn" id="rec"><i data-ui-icon="mic"></i><span>Record and listen</span></button></div></div>
+  <div class="mb"><span class="ui-btn-group"><button class="ui-btn" id="mute"></button><button class="ui-btn ui-btn--icon" id="arr" aria-expanded="true" aria-controls="pk" aria-label="Choose microphone and speaker"><i data-ui-icon="chevron-down sm"></i></button></span></div></section>
+  <section class="form" aria-labelledby="h2"><h2 id="h2" style="margin:0 0 -4px">In settings or before a call: two fields</h2>
+    <div class="ui-field"><label class="ui-label" for="sm">Microphone</label><span class="ui-select"><select id="sm"></select></span><div class="lvl lvl--l" id="big" role="img" aria-label="Your microphone hears you"></div><p class="ui-help" id="mh" role="status"></p></div>
+    <div class="ui-field"><label class="ui-label" for="so">Speaker</label><div class="ui-row"><span class="ui-select"><select id="so"></select></span><button class="ui-btn ui-btn--lg" id="test2"><i data-ui-icon="play"></i>Test</button></div><p class="ui-help" id="oh" role="status"></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span class="ui-choice__text"><span>Change over when I plug something in</span><span class="ui-small ui-muted">And go back when I take it out</span></span></label></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+$('#big').innerHTML = '<i></i>'.repeat(20);
+let dev = [{ id: 'sys', n: 'Same as the computer', s: 'Now: built-in' }, { id: 'in', n: 'Built-in', s: 'Laptop' }, { id: 'usb', n: 'Desk headset', s: 'USB, with microphone' }], S = { mic: 'usb', out: 'usb', mute: false, quiet: false, blocked: false, rec: 0 };
+const BT = { id: 'bt', n: 'Wireless earbuds', s: 'Bluetooth, just connected' }, name = (id) => dev.find((d) => d.id === id)?.n || '';
+function lists() { const f = document.activeElement?.id; for (const [box, k, sel] of [['#mics', 'mic', '#sm'], ['#outs', 'out', '#so']]) { $(box).innerHTML = S.blocked && k === 'mic' ? '<p class="ui-muted" style="margin:0;padding:6px 10px 10px">No microphone: the browser blocks it.</p>' : dev.map((d) => `<label class="dv"><input class="ui-radio" type="radio" name="${k}" id="${k}-${d.id}" value="${d.id}"${S[k] === d.id ? ' checked' : ''}><span class="ui-two"><span>${d.n}</span><small>${d.s}</small></span>${k === 'mic' && S[k] === d.id ? `<span class="lvl" role="img" aria-label="Hears you"><i></i><i></i><i></i><i></i><i></i></span>` : ''}</label>`).join('');
+    $(sel).innerHTML = S.blocked && k === 'mic' ? '<option>No microphone</option>' : dev.map((d) => `<option value="${d.id}"${S[k] === d.id ? ' selected' : ''}>${d.n}</option>`).join(''); $(sel).disabled = S.blocked && k === 'mic'; } if (f && /^(mic|out)-/.test(f)) document.getElementById(f)?.focus(); help(); }
+const help = () => { $('#mh').textContent = S.blocked ? 'Allow the microphone in the address bar, then try again.' : S.quiet ? `We hear nothing from ${name(S.mic)}. Is its own mute switch on?` : S.mute ? 'Muted in the call. The meter still shows that it works.' : 'Say something. The green bars should move.'; $('#oh').textContent = `Sound comes from: ${name(S.out)}`; $('#mute').innerHTML = `${S.mute ? slash('mic') : icon('mic')}${S.mute ? 'Unmute' : 'Mute'}`; };
+const alertBox = (kind, i, t, p, b) => { const a = $('#al'); a.className = `ui-alert ui-alert--${kind}`; a.innerHTML = `${icon(i)}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p>${p ? `<p>${p}</p>` : ''}${b ? `<div class="ui-row ui-row--wrap" style="margin-top:8px">${b}</div>` : ''}</div>`; a.hidden = false; };
+const use = (k, id) => { if (S[k] === id) return; S[k] = id; if (k === 'mic') S.quiet = false; $('#al').hidden = true; lists(); ui.say(`${k === 'mic' ? 'Microphone' : 'Speaker'}: ${name(id)}`); };
+$('#pk').addEventListener('change', (e) => { if (e.target.name) use(e.target.name, e.target.value); }); $('#sm').onchange = (e) => use('mic', e.target.value); $('#so').onchange = (e) => use('out', e.target.value);
+$('#mute').onclick = () => { S.mute = !S.mute; help(); }; const pick = (on) => { $('#pk').hidden = !on; $('#arr').setAttribute('aria-expanded', on); }; $('#arr').onclick = () => pick($('#pk').hidden); $('#pk').addEventListener('keydown', (e) => { if (e.key === 'Escape') { pick(false); $('#arr').focus(); } });
+let ac; function beep() { try { ac ||= new AudioContext(); [523, 659, 784].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, ac.currentTime + i * 0.22); g.gain.exponentialRampToValueAtTime(0.12, ac.currentTime + i * 0.22 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + i * 0.22 + 0.3); o.connect(g).connect(ac.destination); o.start(ac.currentTime + i * 0.22); o.stop(ac.currentTime + i * 0.22 + 0.32); }); } catch { /* no sound here */ } }
+const play = (b, was) => { if (b.getAttribute('aria-disabled')) return; beep(); b.setAttribute('aria-disabled', 'true'); $('#oh').textContent = `Playing on ${name(S.out)}. Hear nothing? Choose another speaker.`; ui.say(`Playing on ${name(S.out)}`); setTimeout(() => { b.removeAttribute('aria-disabled'); help(); }, 1800); }; $('#test').onclick = () => play($('#test')); $('#test2').onclick = () => play($('#test2'));
+$('#rec').onclick = () => { if (S.rec || S.blocked) return; S.rec = 4; const l = $('#rec span'), go = () => { if (S.rec > 0) { l.textContent = `Speak now, ${S.rec}`; S.rec--; setTimeout(go, 1000); } else { l.textContent = 'Playing it back'; S.rec = -1; setTimeout(() => { l.textContent = 'Record and listen'; S.rec = 0; }, 2500); } }; go(); ui.say('Speak now, for 4 seconds'); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'bt') { S.mic = S.out = 'bt'; $('#al').hidden = true; lists(); $('#mic-bt').focus(); } if (a === 'keep') { $('#al').hidden = true; $('#mic-' + S.mic).focus(); } if (a === 'retry') { S.blocked = false; $('#al').hidden = true; lists(); $('#mic-' + S.mic).focus(); } });
+if (ui.state === 'new-device') { dev.push(BT); alertBox('info', 'info', 'Wireless earbuds connected', '', '<button class="ui-btn ui-btn--sm" data-a="bt">Use for both</button><button class="ui-btn ui-btn--sm" data-a="keep">Keep the headset</button>'); }
+if (ui.state === 'device-gone') { dev = dev.filter((d) => d.id !== 'usb'); S.mic = S.out = 'in'; alertBox('warn', 'alert', 'Desk headset is gone', 'You now talk and listen through the laptop. People nearby can hear the call.'); }
+if (ui.state === 'no-sound') { S.quiet = true; alertBox('warn', 'alert', 'We hear nothing from Desk headset', 'Look for a mute switch on the cable, or choose another microphone.'); } if (ui.state === 'blocked') { S.blocked = true; alertBox('bad', 'x-circle', 'The browser blocks your microphone', 'Press the microphone sign in the address bar and choose Allow.', '<button class="ui-btn ui-btn--sm" data-a="retry">Try again</button>'); } if (ui.state === 'closed') pick(false);
+lists(); let k = 0; setInterval(() => { if (hf?.paused) return; k++; const v = S.quiet || S.blocked ? 0 : [1, 3, 4, 2, 5, 3, 1, 0, 2, 4][k % 10]; $$('#pk .lvl i').forEach((n, j) => n.classList.toggle('is-up', j < v)); $$('#big i').forEach((n, j) => n.classList.toggle('is-up', j < v * 3.4)); }, 220);
+</script>
+</body>
+</html>

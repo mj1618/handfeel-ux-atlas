@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder size map (treemap)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-5); } .hd .ui-crumbs button { padding: 0; }
+.map { position: relative; height: min(56vh, 480px); min-height: 340px; } .map button { position: absolute; display: grid; align-content: start; gap: 0; padding: 8px 10px; overflow: hidden; border: 2px solid var(--surface); border-radius: var(--r-md); background: var(--f); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.map button:hover { border-color: var(--accent); } .map button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; } .map button > span { overflow: hidden; text-overflow: ellipsis; overflow-wrap: break-word; hyphens: auto; font-weight: var(--fw-medium); line-height: 18px; } .map button > small { font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; } .map .is-sm > * { display: none; } .map .is-low > small { display: none; }
+.a0 { --f: var(--surface-2); } .a1 { --f: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .a2 { --f: color-mix(in oklab, var(--accent) 42%, var(--surface)); } [data-theme$=dark] .a2, [data-theme$=dark] .a1 { color: var(--text); }
+.lg { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .lg li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--f); border: 1px solid var(--line-press); vertical-align: -1px; }
+.ui-list__row .ui-num { min-width: 64px; text-align: right; } .ls .share { width: 72px; } .ls .ui-list__row { width: 100%; } @media (max-width: 640px) { .ls .share { display: none; } .map { height: 360px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Storage map</li></ol></nav><div class="ui-pagehead__title"><h1>Where the space goes</h1></div><p class="ui-pagehead__lead">The larger the block, the more space it takes. Press one to look inside.</p></header>
+  <div class="hd"><nav aria-label="Where you are"><ol class="ui-crumbs" id="cr"></ol></nav><ul class="lg" aria-label="Last opened"><li class="a0">Opened this year</li><li class="a1">Over a year ago</li><li class="a2">Over 2 years ago</li></ul></div>
+  <div class="map" id="map" role="group" tabindex="-1"></div>
+  <section aria-labelledby="lt"><h2 class="h2" id="lt"></h2><ul class="ui-list ls" id="ls"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="f"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ft"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="fd" style="margin:0"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-say="Opens in its folder">Open</button><button class="ui-btn ui-btn--danger-quiet" data-ui-close="bin">Move to the bin</button></div></dialog>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+/* [name, GB or children, age: 0 this year, 1 over a year, 2 over two years, note] */
+const D = ['Marlow Supply', [
+  ['Products', [['Product videos', [['Shelving range, all angles, uncut.mov', 3.1, 2], ['Pallet jack demo.mp4', 1.4, 0, 'Shown on 3 product pages'], ['Racking install guide.mp4', 1.3, 0], ['Conveyor close-ups.mov', 1.2, 2], ['181 smaller videos', 15.1, 1]], 1], ['Photos 2026', [['Autumn range originals.zip', 1.9, 0], ['4,120 smaller photos', 5.4, 0]], 0], ['Photos 2019 to 2024', [['Catalogue 2019, print files.zip', 4.6, 2], ['310 smaller photos', 0.6, 2]], 2]], 0],
+  ['Marketing', [['Trade fair 2025', [['Trade fair stand walk-through.mov', 6.8, 1], ['Warehouse tour, long version.mp4', 2.2, 1], ['Stand photos.zip', 1.2, 1]], 1], ['Winter sale', [['Winter sale, all originals.zip', 2.9, 0], ['64 smaller files', 1.4, 0]], 0], ['Brand', [['Logo and type files.zip', 1.5, 0], ['Brochure drafts.zip', 0.9, 2]], 0]], 1],
+  ['Orders', [['Delivery photos', [['Delivery photos, October.zip', 0.8, 0], ['9,870 smaller photos', 6.2, 0]], 0], ['Invoices', [['Tax records 2020.pdf', 0.4, 2, 'Must be kept until June 2028'], ['8,204 smaller files', 3.7, 0]], 0], ['Returns', [['Photos of returns.zip', 1.1, 0], ['412 smaller files', 1.0, 1]], 0]], 0],
+  ['Email attachments', [['Site plans, Tarn Timber.zip', 1.9, 1], ['Photos of damaged goods.zip', 0.7, 0], ['6,202 smaller attachments', 8.7, 1]], 1],
+  ['Older versions', [['31 versions of Price list.xlsx', 1.6, 0], ['12 versions of Catalogue 2026.pdf', 1.1, 0], ['3,334 other versions', 3.4, 1]], 1],
+  ['Team', [['Training', [['Forklift safety training 2024.mp4', 3.8, 0]], 0], ['Meetings', [['Recordings 2023.zip', 1.4, 2], ['18 smaller recordings', 0.7, 0]], 1]], 0],
+  ['Bin', [['Old website.zip', 1.7, 1], ['Untitled recording.mov', 0.6, 0], ['146 smaller files', 1.1, 0]], 0]], 0];
+const AGE = ['Opened this year', 'Last opened over a year ago', 'Last opened over 2 years ago'];
+let tree, path = [], sel = null;
+const size = (n) => Array.isArray(n[1]) ? n[1].reduce((s, c) => s + size(c), 0) : n[1], gb = (n) => `${n.toFixed(1)} GB`, here = () => path.reduce((n, i) => n[1][i], tree), kids = () => here()[1].map((n, i) => ({ n, i, g: size(n) })).filter((x) => x.g > 0).sort((a, b) => b.g - a.g);
+/* Squarified layout: rows of blocks as near to square as they can be */
+function lay(items, x, y, w, h) { const out = [], tot = items.reduce((s, i) => s + i.g, 0); let a = items.map((i) => ({ ...i, a: i.g / tot * w * h })); const worst = (r, s) => { const t = r.reduce((q, i) => q + i.a, 0); return Math.max(...r.map((i) => Math.max(s * s * i.a / (t * t), t * t / (s * s * i.a)))); };
+  while (a.length) { const s = Math.min(w, h), r = [a[0]]; let k = 1; while (k < a.length && worst([...r, a[k]], s) <= worst(r, s)) r.push(a[k++]); a = a.slice(k); const t = r.reduce((q, i) => q + i.a, 0), d = t / s; let o = 0; for (const i of r) { const l = i.a / d; out.push(w >= h ? { ...i, x, y: y + o, w: d, h: l } : { ...i, x: x + o, y, w: l, h: d }); o += l; } if (w >= h) { x += d; w -= d; } else { y += d; h -= d; } } return out; }
+function draw(f) { const n = here(), k = kids(), W = $('map').clientWidth, H = $('map').clientHeight, tot = size(n);
+  $('cr').innerHTML = [tree[0], ...path.map((_, i) => path.slice(0, i + 1).reduce((q, j) => q[1][j], tree)[0])].map((t, i, a) => i === a.length - 1 ? `<li aria-current="page">${t}, ${gb(tot)}</li>` : `<li><button class="ui-link" data-up="${i}">${t}</button></li>`).join('');
+  $('map').setAttribute('aria-label', `${n[0]} as blocks by size`); $('lt').textContent = `${n[0]}, largest first`;
+  $('map').innerHTML = lay(k, 0, 0, W, H).map((b) => `<button data-i="${b.i}" class="a${b.n[2]} ${b.w < 56 || b.h < 34 ? 'is-sm' : b.h < 54 ? 'is-low' : ''}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px" aria-label="${esc(b.n[0])}, ${gb(b.g)}, ${AGE[b.n[2]]}" title="${esc(b.n[0])}, ${gb(b.g)}"><span>${b.n[0]}</span><small>${gb(b.g)}</small></button>`).join('');
+  $('ls').innerHTML = k.map((b) => `<li><button class="ui-list__row" data-i="${b.i}" style="border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer"><svg class="ui-icon" aria-hidden="true"><use href="#i-${Array.isArray(b.n[1]) ? 'folder' : 'file'}"/></svg><span class="ui-two ui-two--wrap ui-list__main"><span>${b.n[0]}</span><small>${b.n[3] || AGE[b.n[2]]}</small></span><progress class="ui-progress share" max="${tot}" value="${b.g}" aria-hidden="true"></progress><span class="ui-num">${gb(b.g)}</span></button></li>`).join('');
+  if (f) { ($('map').querySelector(`[data-i="${f}"]`) || $('map').querySelector('button') || $('map')).focus(); ui.settle($('map')); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.up !== undefined) { const c = path[+b.dataset.up]; path = path.slice(0, +b.dataset.up); draw(String(c)); }
+  else if (b.dataset.i) { const n = here()[1][b.dataset.i]; if (Array.isArray(n[1])) { path.push(+b.dataset.i); draw('x'); ui.say(`${n[0]}, ${gb(size(n))}`); } else { sel = n; $('ft').textContent = n[0]; $('fd').innerHTML = `<div><dt>Size</dt><dd class="ui-num">${gb(n[1])}</dd></div><div><dt>Used</dt><dd>${AGE[n[2]]}</dd></div>${n[3] ? `<div><dt>Good to know</dt><dd>${n[3]}</dd></div>` : ''}`; const bin = $('f').querySelector('[data-ui-close=bin]'); bin.disabled = !!n[3]; bin.hidden = path[0] === 6; ui.open('f', b); } } });
+$('f').addEventListener('close', () => { if ($('f').returnValue !== 'bin') return; const g = sel[1], n = sel, bin = tree[1][6]; sel[1] = 0; bin[1].push([n[0], g, 0]); draw('x'); ui.toast(`${n[0]} is in the bin. It takes space until the bin is empty.`, { action: 'Undo', onAction() { n[1] = g; bin[1].pop(); draw(); } }); });
+$('map').addEventListener('keydown', (e) => { const l = [...$('map').children], i = l.indexOf(document.activeElement); if (e.key === 'Backspace' && path.length) { e.preventDefault(); const c = path.pop(); return draw(String(c)); } const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!d || i < 0) return; e.preventDefault(); const c = (b) => [b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2], m = l[i], [mx, my] = c(m);
+  const next = l.filter((b) => d[0] > 0 ? b.offsetLeft >= m.offsetLeft + m.offsetWidth - 4 : d[0] < 0 ? b.offsetLeft + b.offsetWidth <= m.offsetLeft + 4 : d[1] > 0 ? b.offsetTop >= m.offsetTop + m.offsetHeight - 4 : b.offsetTop + b.offsetHeight <= m.offsetTop + 4).sort((a, b) => { const q = (o) => { const [x, y] = c(o); return d[0] ? Math.abs(x - mx) + 3 * Math.abs(y - my) : Math.abs(y - my) + 3 * Math.abs(x - mx); }; return q(a) - q(b); })[0]; next?.focus(); });
+new ResizeObserver(() => { if (tree && $('map').clientWidth !== lastW) { lastW = $('map').clientWidth; draw(); } }).observe($('map')); let lastW = 0;
+document.addEventListener('ui:state', () => { tree = structuredClone(D); path = ui.state === 'inside-a-folder' ? [0] : ui.state === 'files' ? [1, 0] : []; draw(); });
+tree = structuredClone(D); draw();
+</script>
+</body>
+</html>

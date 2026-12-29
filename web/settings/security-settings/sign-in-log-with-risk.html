@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in log with risk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.why { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); }
+.ui-dialog__body h3 { margin: var(--sp-6) 0 var(--sp-3); font-size: var(--fs-14); } .ui-dialog__body h3:first-child { margin-top: 0; }
+td[data-m=meta] .ui-two > * { white-space: normal; } tr.is-row { cursor: pointer; } .who { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover > span > span:first-child { text-decoration: underline; }
+.pg { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.hl { font-weight: var(--fw-strong); } .cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-13); } .cmp th, .cmp td { padding: 8px 8px 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .cmp thead th { border: 0; color: var(--text-muted); font-weight: var(--fw-regular); } .cmp tbody th { font-weight: var(--fw-regular); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Security</a></li><li aria-current="page">Sign-in log</li></ol></nav><div class="ui-pagehead__title"><h1>Sign-in log</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Which sign-ins" id="figs"></div>
+  <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Person, place or address" aria-label="Find a sign-in"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="when" aria-label="Period"><option value="0">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></span><span class="ui-toolbar__end ui-small ui-muted" id="n" role="status"></span></div>
+  <div id="tbl" tabindex="-1"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="det" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const M = 'Melbourne', L = 'Laptop, browser', F = 'Phone, app';
+/* r: 2 look at it, 1 unusual but explained, 0 normal. f: refused */
+const E = [
+  [0, '2:31 pm', 'Imogen Castellanos', 'Admin', M, L, 'Passkey', '203.0.113.18'], [0, '1:58 pm', 'Yusuf Demir', 'Contractor', 'Hobart', L, 'Password and text code', '192.0.2.7'],
+  [0, '1:20 pm', 'Dana Whitlock', 'Finance', M, L, 'Password', '203.0.113.18'], [0, '11:46 am', 'Tomasz Zielinski', 'Contractor', M, F, 'Password', '192.0.2.88', 0, 1, '4 wrong passwords'],
+  [0, '9:04 am', 'Marcus Bell', 'Admin', M, L, 'Password', '203.0.113.18'], [0, '8:40 am', 'Priya Raghunathan', 'Owner', M, L, 'Passkey', '203.0.113.18'],
+  [0, '3:12 am', 'Marcus Bell', 'Admin', 'Rotterdam, Netherlands', 'Windows computer, browser', 'Password', '198.51.100.77', 2, 0, 'Impossible travel, new device', ['16,600 km from his last sign-in, 9 hours 32 minutes earlier', 'A computer he has never used', '9 wrong passwords in the 9 minutes before', 'He is an admin and has no second step']],
+  [0, '3:02 am', 'Marcus Bell', 'Admin', 'Rotterdam, Netherlands', 'Windows computer, browser', 'Password', '198.51.100.77', 0, 1, '9 wrong passwords'],
+  [-1, '10:22 pm', 'Leilani Kahananui', 'Operations', 'Honolulu, United States', F, 'Password', '192.0.2.150', 1, 0, 'New country', ['First sign-in from the United States', 'Her own phone, used here since March', 'Her calendar says: away until 5 January']],
+  [-1, '5:40 pm', 'Marcus Bell', 'Admin', M, F, 'Password', '203.0.113.90'], [-1, '11:02 am', 'Ruth Vandermeer', 'Operations', 'Ballarat', F, 'Password and text code', '192.0.2.61'],
+  [-4, '4:18 pm', 'Oluwaseun Adeyemi-Blackwood', 'Contractor', 'Unknown place', 'Linux computer, browser', 'Password', '198.51.100.9', 2, 0, 'Hidden address', ['The address belongs to a service that hides where people are', 'A computer not used before', 'Downloaded 312 customer records two minutes later']],
+  [-4, '8:51 am', 'Marcus Bell', 'Admin', M, L, 'Password', '203.0.113.18'], [-5, '2:07 pm', 'Grace Ferreira', 'Operations', M, F, 'Password', '203.0.113.44', 0, 1, '2 wrong passwords'],
+  [-5, '9:12 am', 'Tom Okafor', 'Owner', M, L, 'Passkey', '203.0.113.18'], [-6, '7:55 am', 'Hannah Park', 'Operations', M, L, 'Password', '203.0.113.18'],
+  [-13, '9:20 am', 'Ailsa McKinnon', 'Finance', M, L, 'Company account', '203.0.113.18'], [-19, '4:44 pm', 'Ben Aldous', 'Operations', M, F, 'Password and text code', '203.0.113.52']
+].map((a, i) => ({ i, d: a[0], t: a[1], n: a[2], g: a[3], p: a[4], w: a[5], h: a[6], ip: a[7], r: a[8] || 0, f: a[9], s: a[10], y: a[11] }));
+const done = {}; let tab = 'all', cur = null;
+const inn = (e) => tab === 'all' || (tab === 'look' ? e.r === 2 && !done[e.i] || done[e.i] && e.r === 2 : e.f), hit = (e) => e.d >= -$('when').value && ui.matches(`${e.n} ${e.g} ${e.p} ${e.ip} ${e.w}`, $('q').value);
+const dl = (d) => d === 0 ? 'Today' : d === -1 ? 'Yesterday' : `${ui.date.DAYS[at(d).getDay()].slice(0, 3)} ${at(d).getDate()} ${ui.date.MONTHS[at(d).getMonth()].slice(0, 3)}`;
+const tag = (e) => done[e.i] === 'lock' ? '<span class="ui-badge">Locked out by you</span>' : done[e.i] === 'safe' ? '<span class="ui-badge">Marked as safe</span>' : e.r === 2 ? `<span class="ui-badge ui-badge--bad">${e.s}</span>` : e.r === 1 ? `<span class="ui-badge">${e.s}, explained</span>` : e.f ? `<span class="ui-muted">Refused: ${e.s}</span>` : '<span class="ui-muted">Normal</span>';
+function figs() { const c = (f) => E.filter((e) => hit(e) && f(e)).length, v = [['look', c((e) => e.r === 2 && !done[e.i]), 'Need a look', 'bad'], ['fail', c((e) => e.f), 'Refused'], ['all', c(() => 1), 'All sign-ins']]; $('figs').innerHTML = v.map(([k, n, t, b]) => `<button class="ui-fig${b && n ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}" aria-controls="tbl"><b>${n}</b><span>${t}</span></button>`).join(''); }
+function rows() { const a = E.filter((e) => inn(e) && hit(e)); $('n').textContent = a.length === 1 ? '1 sign-in' : `${a.length} sign-ins`;
+  $('tbl').innerHTML = ui.state === 'loading' ? `<div class="ui-stack">${'<span class="ui-skel" style="height:44px"></span>'.repeat(6)}</div>` : !a.length ? `<div class="ui-empty"><h3>${$('q').value ? `No sign-ins match “${esc($('q').value)}”` : 'Nothing needs a look'}</h3><p>${$('q').value ? 'Try a last name, a town or an address.' : 'We mark sign-ins from new places, new devices and hidden addresses.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">${$('q').value ? 'Clear search' : 'Show all sign-ins'}</button></div></div>`
+  : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>When</th><th>Person</th><th>Where and with what</th><th>Signed in with</th><th>Verdict</th></tr></thead><tbody>${a.map((e) => `<tr class="is-row" data-i="${e.i}"><td data-m="end" class="ui-num">${dl(e.d)}, ${e.t}</td><td data-m="title"><button class="who" data-i="${e.i}"><span class="ui-two"><span>${ui.mark(e.n, $('q').value)}</span><small>${e.g}</small></span></button></td><td data-m="meta"><span class="ui-two"><span>${ui.mark(e.p, $('q').value)}</span><small>${e.w}</small></span></td><td>${e.h}</td><td${e.r || e.f || done[e.i] ? ' data-m="status"' : ''}>${tag(e)}</td></tr>`).join('')}</tbody></table></div>`; }
+const draw = () => { figs(); rows(); };
+function show(i) { cur = i; const e = E[i], u = E.find((x) => x.n === e.n && !x.r && !x.f && x.i > i) || E.find((x) => x.n === e.n && !x.r && !x.f && x !== e); $('dt').textContent = `${e.n}, ${dl(e.d).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun)/, (m) => m[0].toUpperCase() + m.slice(1))} at ${e.t}`;
+  const df = (k) => u && u[k] !== e[k] ? ' class="hl"' : '';
+  $('db').innerHTML = `${e.y ? `<h3>${e.r === 2 ? 'Why it needs a look' : 'Why it is unusual'}</h3><ul class="why">${e.y.map((y) => `<li><svg class="ui-icon" aria-hidden="true"><use href="#i-${e.r === 2 ? 'alert' : 'info'}"/></svg><span>${y}</span></li>`).join('')}</ul>` : e.f ? `<h3>Refused</h3><p>${e.s}. Nobody got in.</p>` : '<h3>Normal</h3><p>Usual place, usual device.</p>'}<h3>Beside a usual sign-in</h3><table class="cmp"><thead><tr><th><span class="ui-sr">What</span></th><th scope="col">This one</th><th scope="col">Usual</th></tr></thead><tbody>${[['Place', 'p'], ['Device', 'w'], ['With', 'h'], ['Address', 'ip']].map(([l, k]) => `<tr><th scope="row">${l}</th><td${df(k)}>${e[k]}</td><td>${u ? u[k] : 'None yet'}</td></tr>`).join('')}</tbody></table>${done[i] === 'lock' ? `<h3>What happened</h3><p>Signed out everywhere at 2:40 pm. ${esc(e.n)} gets back in with a new password and a second step.</p>` : ''}`;
+  $('df').innerHTML = done[i] ? '<button class="ui-btn" id="undo">Undo</button>' : e.f ? '<button class="ui-btn" data-ui-close>Close</button>' : `<button class="ui-btn" id="safe">Mark as safe</button><button class="ui-btn ${e.r === 2 ? 'ui-btn--danger' : ''}" id="lock">Sign out and lock</button>`; }
+document.addEventListener('click', (e) => { const r = e.target.closest('tr.is-row'), b = e.target.closest('button');
+  if (r) { show(+r.dataset.i); return ui.open('det', r.querySelector('.who')); } if (!b) return;
+  if (b.id === 'lock' || b.id === 'safe') { const i = cur; done[i] = b.id; draw(); show(i); $('undo').focus(); ui.settle($('df')); ui.say(b.id === 'lock' ? `${E[i].n} is signed out and locked` : 'Marked as safe'); }
+  else if (b.id === 'undo') { delete done[cur]; draw(); show(cur); $('safe').focus(); }
+  else if (b.id === 'clr') { if ($('q').value) $('q').value = ''; else tab = 'all'; draw(); $('q').focus(); }
+  else if (b.id === 'exp') ui.toast(`${E.filter((x) => inn(x) && hit(x)).length} sign-ins saved as a spreadsheet`); });
+$('figs').addEventListener('ui:change', (e) => { tab = e.detail.value; rows(); }); $('q').addEventListener('input', draw); $('when').addEventListener('change', draw);
+document.addEventListener('ui:state', () => { const s = ui.state; tab = s === 'need-a-look' || s === 'nothing' ? 'look' : 'all'; for (const e of E) delete done[e.i]; if (s === 'nothing') E.forEach((e) => { if (e.r === 2) done[e.i] = 'safe'; }), E.forEach((e) => { if (e.r === 2) e.r = 0; }); $('q').value = s === 'no-match' ? 'zurich' : ''; draw(); if (s === 'detail') queueMicrotask(() => { show(6); ui.open('det'); }); });
+draw();
+</script>
+</body>
+</html>

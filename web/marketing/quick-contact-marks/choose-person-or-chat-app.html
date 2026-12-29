@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a person or chat app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+[tabindex="-1"]:focus { outline: 0; }
+main { width: min(1080px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.fine, figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .forms figure { display: flex; flex-direction: column; gap: 16px; } .forms figure > div { flex: 1; display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 172px; min-width: 0; padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; }
+.tap { display: inline-flex; align-items: center; min-height: 32px; }
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); } .dot--good { background: var(--good); } .dot--warn { background: var(--warn); } .dot--off { background: none; box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+.line { display: inline-flex; align-items: center; gap: 8px; }
+/* A phone with a web page in it */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: space-between; gap: 32px; } .phones figure { display: grid; gap: 12px; text-align: center; }
+.phone { position: relative; display: flex; flex-direction: column; height: 600px; overflow: hidden; border: 1px solid var(--line-field); border-radius: 32px; background: var(--surface); text-align: start; }
+.phone__url { display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 40px; padding: 0 20px; background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); }
+.phone__page { flex: 1; min-height: 0; overflow: auto; padding: 20px 20px 96px; } .phone__page > * + * { margin-top: 12px; } .phone__page:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.phone__page h3 { font-size: 22px; line-height: 28px; } .rows li { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.pick { display: none; }
+.app { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--primary); color: var(--on-primary); } .app svg { width: 28px; height: 28px; } .app--lg { width: 72px; height: 72px; border-radius: 18px; } .app--lg svg { width: 42px; height: 42px; }
+/* The chat app somebody lands in */
+.talk { display: grid; gap: 16px; } .talk .ui-chat { min-height: 120px; align-content: end; } .talk form { display: grid; gap: 8px; } .talk textarea { min-height: 84px; }
+@media (max-width: 860px) {
+  main { width: calc(100% - 32px); padding-block: 20px 40px; } h2 { font-size: 24px; line-height: 30px; } .forms { grid-template-columns: minmax(0, 1fr); } .forms figure > div { min-height: 140px; }
+  .pick { display: flex; justify-content: center; margin-bottom: 16px; } .phones { grid-template-columns: minmax(0, 380px); justify-content: center; } .phones figure:not(.is-on) { display: none; } .phone { height: min(600px, calc(100vh - 150px)); min-height: 440px; }
+}
+/* This option */
+.site { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; min-height: 520px; } .site article > * + * { margin-top: 16px; } .site .rows { max-width: 440px; }
+.dock { align-self: end; display: grid; justify-items: end; gap: 16px; }
+.panel { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-float); box-shadow: var(--shadow); } .panel header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 20px 12px 16px 20px; } .panel header p { grid-column: 1; }
+.who { display: grid; grid-template-columns: 40px minmax(0, 1fr) 20px; gap: 14px; align-items: center; width: 100%; min-height: 72px; padding: 12px 20px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; } .who:hover { background: var(--wash-1); } .who:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .who b, .who small { display: block; } .who small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .who small.line { display: flex; } .who > .ui-icon { color: var(--text-muted); } .who .mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); }
+.panel footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.hello { display: flex; align-items: start; gap: 4px; max-width: 300px; padding: 12px 8px 12px 16px; border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; background: var(--surface-float); box-shadow: var(--shadow); } .hello p { flex: 1; padding-block: 4px; }
+.round { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); cursor: pointer; } .round .ui-icon { width: 28px; height: 28px; }
+@media (max-width: 860px) { .site { display: block; padding-bottom: 96px; } .dock { position: fixed; z-index: 5; inset: auto 12px 12px; } .hello { max-width: min(300px, 100%); } }
+</style>
+</head>
+<body>
+<main class="site"><article><h1 style="font-size:28px;line-height:36px;margin:0">Check-up and clean</h1><p class="ui-muted">45 minutes with a dentist and a hygienist. X-rays only if you need them.</p><ul class="rows"><li><span>Adults</span><b>$189</b></li><li><span>Children under 18</span><b>$120</b></li><li><span>With most health funds</span><b>No gap to pay</b></li></ul><p class="ui-muted">14 Harbour Street, Geelong. Open today until 5:30 pm.</p></article>
+<div class="dock" id="dock"></div></main>
+<script>
+/* Shared by all options of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PHONE = '(03) 7010 5528', MOBILE = '0491 570 006';
+const TOOTH = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 7c-2-1.600-6-2.600-8 .4-2 3 0 6.600.8 9.600.6 2.600.8 6 2.600 6 2 0 1.800-6 4.600-6s2.600 6 4.600 6c1.800 0 2-3.400 2.600-6 .8-3 2.800-6.600.8-9.600-2-3-6-2-8-.4z"/></svg>';
+$$('.app').forEach((a) => { a.innerHTML = TOOTH; });
+/* Opening hours, minutes after midnight, Sunday first. The demo stands at Monday 28 December 2026, 10:42 am */
+const HOURS = [null, [480, 1050], [480, 1050], [480, 1050], [480, 1140], [480, 1020], [540, 780]], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = (m) => (Math.floor(m / 60) % 12 || 12) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '') + (m < 720 ? ' am' : ' pm');
+/* What happens when somebody leaves the site: a phone would open its chat app, with the text already in the box */
+function openChat(text, { back, app = 'chat app', to = 'Harbour Street Dental', away = '' } = {}) {
+  let d = document.getElementById('talk'); d?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="talk"><div class="ui-dialog__head"><h2 class="ui-dialog__title">${esc(to)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Back to the website">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body talk"><p class="fine">You are now in your ${esc(app)}. ${esc(away || 'Nothing is sent until you press Send.')}</p><div class="ui-chat"></div><form><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg">Send</button></form></div></dialog>`);
+  d = document.getElementById('talk'); $('textarea', d).value = text; ui.open('talk'); if (back) d.addEventListener('close', () => $(back)?.focus());
+  const box = $('textarea', d); box.focus(); box.setSelectionRange(text.length, text.length);
+  $('form', d).addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) { box.focus(); return; } $('.ui-chat', d).insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(t)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent 10:42 am</span>`); box.value = ''; ui.say('Sent'); $('.ui-dialog__body .fine', d).textContent = away || 'Sent. The answer arrives here, in your ' + app + '.'; });
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-call], [data-map]'); if (!a) return; e.preventDefault(); ui.toast(a.hasAttribute('data-call') ? 'Your phone now shows ' + PHONE + ', ready to call' : 'Your maps app opens at 14 Harbour Street', { icon: 'phone', replace: true }); });
+/* On a phone one form is shown at a time */
+$$('.pick').forEach((p) => p.addEventListener('ui:change', (e) => $$('.phones figure').forEach((f) => f.classList.toggle('is-on', f.dataset.form === e.detail.value))));
+/* This option */
+/* Who answers, and in which app. Real pages put the names and logos of the apps their customers use here */
+const PEOPLE = [['desk', 'Front desk', 'Appointments, prices, running late', 'Answers in about 10 minutes', 'FD', 1, true], ['bill', 'Hannah Brandt, accounts', 'Invoices and health funds', 'Answers by 5 pm today', 'HB', 3, true], ['nurse', 'Joel Adeyemi, dental nurse', 'Pain or questions after treatment', 'Back tomorrow at 8 am', 'JA', 5, false]];
+const APPS = [['Wavechat', 'chat', 'On your phone or computer'], ['Bluebubble', 'send', 'On your phone or computer'], ['Text message', 'mobile', 'Works without any app']];
+const dock = $('#dock'); let open = true, who = null, app = '', hello = true;
+const text = 'Hello, I have a question about the check-up and clean ($189).';
+function go(p, a) { app = a; open = false; who = null; draw(); openChat(text, { back: '#round', app: a === 'Text message' ? 'messages' : a, to: p[1], away: p[6] ? '' : 'Joel is back tomorrow at 8 am and answers then.' }); }
+function draw(focus) {
+  const round = `<button class="round" type="button" id="round" aria-expanded="${open}" aria-label="${open ? 'Close' : 'Message us'}">${ui.icon(open ? 'x' : 'chat')}</button>`;
+  if (!open) dock.innerHTML = (hello ? `<div class="hello"><p><b>Any questions?</b> Message us, we answer in about 10 minutes.</p><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="bye" aria-label="Hide this">${ui.icon('x', 'sm')}</button></div>` : '') + round;
+  else if (!who) dock.innerHTML = `<section class="panel" aria-labelledby="ph"><header><h2 id="ph" tabindex="-1" style="font-size:20px;line-height:28px">Hello. Who do you need?</h2><p class="ui-muted">Pick one, then continue in your own chat app.</p></header>${PEOPLE.map((p) => `<button class="who" type="button" data-who="${p[0]}"><span class="ui-avatar ui-avatar--lg ui-avatar--${p[5]}">${p[4]}</span><span><b>${p[1]}</b><small>${p[2]}</small><small class="line"><span class="dot ${p[6] ? 'dot--good' : 'dot--off'}"></span>${p[3]}</small></span>${ui.icon(app ? 'external' : 'chevron-right', 'sm')}</button>`).join('')}${app ? `<footer><span class="fine">Opens in ${app}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="other">Use another app</button></footer>` : ''}</section>` + round;
+  else dock.innerHTML = `<section class="panel" aria-labelledby="ph"><header><h2 id="ph" tabindex="-1" style="font-size:20px;line-height:28px">Continue in</h2><p class="ui-muted">To ${who[1]}. We remember this for next time.</p></header>${APPS.map((a) => `<button class="who" type="button" data-app="${a[0]}"><span class="mark">${ui.icon(a[1])}</span><span><b>${a[0]}</b><small>${a[2]}</small></span>${ui.icon('external', 'sm')}</button>`).join('')}<footer><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="back">${ui.icon('arrow-left', 'sm')}Back</button></footer></section>` + round;
+  if (focus) { $(focus, dock)?.focus({ preventScroll: true }); ui.settle(dock, 300); }
+}
+dock.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'round') { open = !open; who = null; hello = false; draw(open ? '#ph' : '#round'); } else if (b.id === 'bye') { hello = false; draw('#round'); } else if (b.id === 'back') { who = null; draw('#ph'); } else if (b.id === 'other') { app = ''; draw('#ph'); }
+  else if (b.dataset.who) { const p = PEOPLE.find((x) => x[0] === b.dataset.who); if (app) go(p, app); else { who = p; draw('#ph'); } } else if (b.dataset.app) go(who, b.dataset.app); });
+dock.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { if (who) { who = null; draw('#ph'); } else { open = false; draw('#round'); } } });
+const start = () => { open = ui.state !== 'greeting'; hello = true; who = ui.state === 'choose-app' ? PEOPLE[0] : null; app = ui.state === 'remembered' ? 'Wavechat' : ''; draw(); }; document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

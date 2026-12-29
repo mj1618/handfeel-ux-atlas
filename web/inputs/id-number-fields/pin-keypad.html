@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIN keypad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; } .grid[hidden] { display: none; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .form[hidden] { display: none; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .digits { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; min-height: 20px; } .say[hidden] { display: none; } .say > .ui-icon { flex: none; margin-top: 2px; } .say span { min-width: 0; } .say b { font-weight: var(--fw-strong); }
+  .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); } .say.is-idle { color: var(--text-muted); } .say .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+.pads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 40px 32px; } .pads[hidden] { display: none; } .pads > section { min-width: 0; }
+  .pad { width: 100%; max-width: 288px; margin: 0 auto; display: grid; justify-items: center; gap: 4px; outline: 0; border-radius: var(--r-lg); }
+  .pad h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-align: center; outline: 0; }
+  .pad .line { margin: 0; min-height: 40px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; text-wrap: balance; } .pad .line.is-bad { color: var(--bad); }
+  .dots { display: flex; gap: 18px; padding: 8px 0 20px; } .dots i { width: 14px; height: 14px; border: 1.5px solid var(--line-field); border-radius: 50%; transition: background var(--dur-1), transform var(--dur-1); } .dots i.on { background: var(--text); border-color: var(--text); transform: scale(1.08); }
+  .dots.is-good i { background: var(--good); border-color: var(--good); } .dots.is-bad { animation: no .32s; } .dots.is-bad i { border-color: var(--bad); } @keyframes no { 25%, 75% { transform: translateX(-7px); } 50% { transform: translateX(7px); } } @media (prefers-reduced-motion: reduce) { .dots.is-bad { animation: none; } }
+  .keys { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .key { min-width: 0; height: 56px; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; font-size: 22px; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .key:hover { background: var(--wash-1); } .key:active { background: var(--wash-3); } .key.bare { border-color: transparent; } .key[aria-disabled="true"] { color: var(--text-muted); background: var(--bg); border-color: var(--line); cursor: default; }
+  .pad:focus-visible, h3:focus-visible { outline: none; }
+  .under { min-height: 40px; display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+  .note { margin: 8px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+  .single { max-width: 320px; margin: 0 auto; } .single[hidden] { display: none; }
+  .touch { width: 128px; height: 128px; margin: 20px 0 16px; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; } .touch:hover { background: var(--wash-1); } .touch svg { width: 68px; height: 68px; } .touch.is-bad { color: var(--bad); border-color: var(--bad); }
+  .in { display: grid; gap: 12px; justify-items: center; padding: 72px 0; text-align: center; } .in > .ui-icon { width: 40px; height: 40px; color: var(--good); } .in p { margin: 0; color: var(--text-muted); }
+  .print { width: 26px; height: 26px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="pads" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Dots and a keypad</h2><div data-pad="plain"></div></section>
+  <section><h2 class="cap">Shuffled keys: nobody can guess from your hand</h2><div data-pad="shuffled"></div></section>
+  <section><h2 class="cap">Wrong PIN</h2><div data-pad="wrong"></div></section>
+</div>
+<div class="single" id="one" data-ui-when="try-it fingerprint-first choose-a-pin locked" hidden></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+const wrong = (el, text) => { const e = document.getElementById(el.id + '-e'); e.hidden = !text; e.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return text; };
+const tell = (el, kind, html) => { el.className = 'say is-' + kind; el.hidden = !html; el.innerHTML = html ? (kind === 'idle' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon({ good: 'check-circle', warn: 'info' }[kind] ?? 'info', 'sm')) + '<span>' + html + '</span>' : ''; };
+const finish = (form, text) => { const d = $('.done', form); d.innerHTML = text ? ui.icon('check-circle') + '<span>' + text + '</span>' : ''; if (text) ui.say(d.textContent); };
+
+const PRINT = '<svg class="ui-icon print" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4.2 4.6A8.2 8.2 0 0 1 16 5.2M2.6 11.5c-.3-2.3.1-4 .9-5.2M17.4 8.2c.5 2.2.3 4.7-.1 6.2M5 14.8c.6-1.7.4-3.2.4-4.6a4.6 4.6 0 0 1 9.2 0c0 2.4-.1 4.5-.8 6.3M7.3 17c.7-2 .8-4.4.8-6.6a1.9 1.9 0 0 1 3.8 0c0 2.9-.2 5.3-1 7.4M10 10.4c0 2-.1 3.6-.4 5"/></svg>';
+const PIN = '4281', TRIES = 3, WAIT = 30, EASY = /^(\d)\1+$|^(0123|1234|2345|3456|4567|5678|6789|9876|4321|2580)$|^(19|20)\d\d$/;
+const mix = () => { const a = [...'0123456789']; for (let i = 9; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* One pad. o: title, line, shuffled, print, used (tries already used), wait, forgot, done(pin), ask(pin) → text when it is refused */
+function pad(root, o) {
+  let typed = '', used = o.used ?? 0, busy = false, clock;
+  root.className = 'pad'; root.tabIndex = -1; root.setAttribute('role', 'group'); root.setAttribute('aria-label', o.title);
+  root.innerHTML = '<h3>' + o.title + '</h3><p class="line"></p><div class="dots" role="img">' + '<i></i>'.repeat(4) + '</div><div class="keys"></div><div class="under">' + (o.under ?? '<button type="button" class="ui-btn ui-btn--link" data-forgot>Forgot your PIN?</button>') + '</div>';
+  const line = $('.line', root), dots = $('.dots', root), keys = $('.keys', root);
+  const say = (t, bad) => { line.textContent = t; line.classList.toggle('is-bad', !!bad); if (bad) ui.say(t); };
+  const draw = () => { $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < typed.length)); dots.setAttribute('aria-label', typed.length + ' of 4 digits entered'); };
+  const lay = () => { const n = o.shuffled ? mix() : [...'1234567890']; keys.innerHTML = n.slice(0, 9).map((d) => '<button type="button" class="key" data-d="' + d + '">' + d + '</button>').join('') + (o.print ? '<button type="button" class="key bare" data-print aria-label="Use your fingerprint">' + PRINT + '</button>' : '<span></span>') + '<button type="button" class="key" data-d="' + n[9] + '">' + n[9] + '</button><button type="button" class="key bare" data-back aria-label="Delete the last digit">' + ui.icon('arrow-left') + '</button>'; };
+  const off = (v) => { busy = v; $$('.key', keys).forEach((k) => (v ? k.setAttribute('aria-disabled', 'true') : k.removeAttribute('aria-disabled'))); };
+  const lock = (s) => { off(true); clearInterval(clock); const tick = () => { say('Too many tries. Wait ' + s + (s === 1 ? ' second.' : ' seconds.')); line.classList.add('is-bad'); }; ui.say('Too many tries. Wait ' + s + ' seconds.'); tick(); clock = setInterval(() => { if (!root.isConnected) return clearInterval(clock); s--; if (s < 1) { clearInterval(clock); used = 0; off(false); return say('You can try again.'); } tick(); }, 1000); };
+  const refuse = (text) => { dots.classList.add('is-bad'); typed = ''; setTimeout(() => { dots.classList.remove('is-bad'); draw(); if (o.shuffled) lay(); if (text === true) lock(o.wait ?? WAIT); else { busy = false; say(text, true); } }, 340); };
+  const put = (d) => { if (busy || typed.length > 3) return; if (!typed) say(o.line ?? ''); typed += d; draw(); if (typed.length < 4) return; busy = true;
+    setTimeout(() => { if (!root.isConnected) return; if (o.ask) { const t = o.ask(typed); return t ? refuse(t) : 0; } if (typed === PIN) { dots.classList.add('is-good'); ui.say('Unlocked'); return setTimeout(() => (o.done ? o.done() : (dots.classList.remove('is-good'), typed = '', busy = false, used = 0, draw(), say('Right PIN. Unlocked.'))), 420); } used++; refuse(used >= TRIES ? true : 'Wrong PIN. ' + (TRIES - used === 1 ? 'One try left.' : TRIES - used + ' tries left.')); }, 160); };
+  const back = () => { if (busy || !typed) return; typed = typed.slice(0, -1); draw(); };
+  root.addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k || k.getAttribute('aria-disabled')) return; if (k.dataset.d) put(k.dataset.d); else if ('back' in k.dataset) back(); else if ('print' in k.dataset) o.print(); else if ('forgot' in k.dataset) say('Sign in with your password, then choose a new PIN.'); });
+  root.onkey = (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (/^\d$/.test(e.key)) { e.preventDefault(); if (!e.repeat) put(e.key); } else if (e.key === 'Backspace') { e.preventDefault(); back(); } };
+  root.addEventListener('keydown', root.onkey); lay(); draw(); say(o.first ?? o.line ?? '', o.bad); if (o.locked) lock(o.locked); return root; }
+
+const DEMO = 'In this demo the PIN is 4281';
+pad($('[data-pad="plain"]'), { title: 'Enter your PIN', line: DEMO });
+pad($('[data-pad="shuffled"]'), { title: 'Enter your PIN', line: 'The keys change places every time', shuffled: true });
+pad($('[data-pad="wrong"]'), { title: 'Enter your PIN', line: DEMO, first: 'Wrong PIN. 2 tries left.', bad: true, used: 1 });
+
+/* One at a time: the staff app on a shared tablet */
+const one = $('#one'), fresh = () => { one.innerHTML = '<div></div>'; return one.firstChild; }; let current;
+const inside = () => { current = null; one.innerHTML = '<div class="in">' + ui.icon('check-circle') + '<h3 class="ui-title" tabindex="-1">Hello Priya</h3><p>You are in. It locks again after 2 minutes.</p><button type="button" class="ui-btn ui-btn--lg" data-lock>Lock now</button></div>'; $('h3', one).focus(); $('[data-lock]', one).onclick = open; };
+const enter = (more = {}) => { current = pad(fresh(), { title: 'Enter your PIN', line: DEMO, print: ui.state === 'fingerprint-first' ? touch : null, done: inside, ...more }); };
+const touch = () => { current = null; const r = fresh(); r.className = 'pad'; let miss = 0;
+  r.innerHTML = '<h3 tabindex="-1">Unlock with your fingerprint</h3><p class="line">Touch the sensor</p><button type="button" class="touch" aria-label="Fingerprint sensor">' + PRINT + '</button><button type="button" class="ui-btn ui-btn--lg" data-pin>Use your PIN</button><p class="note">Demo: press the circle, or <button type="button" class="ui-link" data-wet>try a wet finger</button></p>';
+  $('.touch', r).onclick = () => { $('.line', r).className = 'line'; $('.line', r).textContent = 'Recognised'; ui.say('Recognised'); setTimeout(inside, 350); };
+  $('[data-pin]', r).onclick = () => { enter(); current.focus(); };
+  $('[data-wet]', r).onclick = () => { miss++; if (miss > 2) { enter({ first: 'Fingerprint not recognised 3 times. Use your PIN.', bad: true }); return current.focus(); } const l = $('.line', r); l.className = 'line is-bad'; l.textContent = 'Not recognised. Dry your finger and try again.'; $('.touch', r).classList.add('is-bad'); setTimeout(() => $('.touch', r)?.classList.remove('is-bad'), 700); ui.say(l.textContent); }; };
+const choose = (first) => { let pin = ''; const cancel = '<button type="button" class="ui-btn ui-btn--link" data-again hidden>Choose another PIN</button>';
+  const step = (o) => { current = pad(fresh(), { under: cancel, ...o }); if (!first) current.focus(); first = false; const b = $('[data-again]', one); b.hidden = !pin; b.onclick = () => choose(); };
+  step({ title: 'Choose a PIN', line: '4 digits you will remember', ask: (p) => { if (EASY.test(p)) return 'Too easy to guess. No years, rows or repeats.'; pin = p; step({ title: 'Type it once more', line: 'The same 4 digits', ask: (q) => { if (q !== pin) return 'Not the same. Try again, or choose another.'; current = null; one.innerHTML = '<div class="in">' + ui.icon('check-circle') + '<h3 class="ui-title" tabindex="-1">PIN set</h3><p>Use it to open the app on this device.</p><button type="button" class="ui-btn ui-btn--lg">Choose another PIN</button></div>'; $('h3', one).focus(); $('button', one).onclick = () => choose(); return ''; } }); return ''; } }); };
+const open = () => { const s = ui.state; s === 'fingerprint-first' ? touch() : s === 'choose-a-pin' ? choose(true) : enter(s === 'locked' ? { locked: WAIT } : {}); };
+/* On its own page the pad takes the number keys wherever the focus is */
+addEventListener('keydown', (e) => { if (current && !current.contains(e.target) && !e.target.closest('input')) current.onkey(e); });
+document.addEventListener('ui:state', () => { current = null; if (!/default|forms/.test(ui.state)) open(); });
+</script>
+</body>
+</html>

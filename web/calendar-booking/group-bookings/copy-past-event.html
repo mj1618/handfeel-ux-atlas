@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy last year’s event</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 860px; } .src { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .src b { font-size: var(--fs-16); line-height: 24px; } .src p { color: var(--text-muted); } .part { margin-top: 28px; } .part > h2 { margin-bottom: 4px; } .part > p { margin-bottom: 8px; }
+  .diff { border-top: 1px solid var(--line); } .d { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 20px; align-items: center; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--line); } .d.is-head { min-height: 0; padding: 6px 0; font-size: var(--fs-13); color: var(--text-muted); } .d > b { font-weight: var(--fw-medium); } .d .was { color: var(--text-muted); } .d .ui-control { max-width: 240px; } .d mark { padding: 0 2px; } .d .fine { margin-top: 4px; } .d .ui-textarea { width: 100%; }
+  .not { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin-top: 4px; list-style: none; color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; } .foot p { flex: 1 1 240px; } .ed { display: grid; gap: 6px; } .ed .ui-btn { justify-self: start; }
+  .pick .ui-choice--card { width: 100%; } .pick .ui-cards { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 640px) { .d { grid-template-columns: minmax(0, 1fr); align-items: start; } .d.is-head { display: none; } .d .was::before { content: "Last time: "; } .foot { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { width: 100%; } .foot p { flex-basis: 100%; } .d .ui-control { max-width: none; } html { --bar-bottom: 110px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="make">
+  <header class="top"><h1>Copy a past event</h1><p>Everything comes along except people and money. Nobody sees the copy until you publish it.</p></header>
+  <section class="src" id="src" aria-label="Event to copy"></section>
+  <div id="body"></div>
+</div><section class="done" id="done" hidden></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="other"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which event do you want to copy?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body pick"><div class="ui-cards" role="radiogroup" aria-label="Past events" id="past"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="use">Use this one</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const PAST = [{ n: 'Summer dinner', d: 'Saturday 24 January 2026, 7 pm', r: '57 of 60 places sold', day: '2027-01-23', near: 'The same Saturday of January', sale: 47, tix: [['Member', 58, 40, 40], ['Guest', 68, 17, 20]], cap: 60, ask: 'Anything you do not eat?', text: 'Join us for the 2026 summer dinner: three courses at long tables under the trees. Tickets until 16 January 2026.', fix: 'Join us for the 2027 summer dinner: three courses at long tables under the trees. Tickets until 15 January 2027.' }, { n: 'Open day', d: 'Sunday 13 September 2026, 9 am', r: '212 people came, free', day: '2027-09-12', near: 'The same Sunday of September', sale: 30, tix: [['Free place', 0, 212, 300]], cap: 300, ask: 'Which class would you like to try?', text: 'Try any class for free, meet the teachers and have breakfast with us.', fix: '' }, { n: 'Handstand workshop', d: 'Saturday 7 November 2026, 2 pm', r: '12 of 12 places sold in two days', day: '2027-02-06', near: 'Three months later, on a Saturday', sale: 21, tix: [['Workshop', 45, 12, 12]], cap: 12, ask: 'Any injuries we should know about?', text: 'Two hours, twelve people, one skill. Bring a mat if you have your own.', fix: '' }];
+let i = 0, date = s === 'date-chosen' || s === 'copied' ? PAST[0].day : '', text = PAST[0].text, fixed = false; const none = s === 'nothing-to-copy', nice = (v, y = true) => { const d = D.fromIso(v); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`; }, back = (v, n) => D.iso(D.addDays(D.fromIso(v), -n));
+$('#past').innerHTML = PAST.map((p, k) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p" value="${k}" ${k ? '' : 'checked'}><span class="ui-choice__text"><b>${p.n}</b><span class="ui-small ui-muted">${p.d}. ${p.r}</span></span></label>`).join('');
+const old = () => /2026/.test(text) || fixed;
+function draw() {
+  const p = PAST[i]; $('#src').innerHTML = `<div><b>${p.n}</b><p>${p.d}. ${p.r}</p></div><button class="ui-btn" type="button" id="chg">Copy another event</button>`; $('#chg').onclick = (e) => ui.open('other', e.currentTarget);
+  $('#body').innerHTML = `<section class="part"><h2>Look at these</h2><p class="ui-muted">They are different every time.</p><div class="diff"><div class="d is-head" aria-hidden="true"><span></span><span>Last time</span><span>This time</span></div>
+    <div class="d"><b id="l-d">Date</b><span class="was">${p.d.replace(/,.*/, '')}</span><div class="ed"><div class="ui-field"><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="dt" aria-labelledby="l-d" data-value="${date}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--sm" type="button" id="sug">Use ${nice(p.day)}</button><span class="fine" id="near">${p.near}</span></div></div>
+    <div class="d"><b>Tickets on sale</b><span class="was">${p.sale} days before</span><span id="sale"></span></div>
+    ${p.tix.map(([n, c, sold, of], k) => `<div class="d"><b id="l-p${k}">${n}</b><span class="was">${c ? ui.money(c) : 'Free'}, ${sold} of ${of} ${c ? 'sold' : 'taken'}</span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${k}" inputmode="decimal" value="${c.toFixed(2)}" aria-labelledby="l-p${k}"></div></div>`).join('')}
+    <div class="d"><b id="l-t">Text</b><span class="was" id="was"></span><div class="ed"><textarea class="ui-textarea" id="tx" rows="4" aria-labelledby="l-t">${ui.escape(text)}</textarea><button class="ui-btn ui-btn--sm" type="button" id="yr" hidden>Change to the new dates</button></div></div></div></section>
+    <section class="part"><h2>Comes along as it was</h2><ul class="not"><li>Place and picture</li><li>${p.cap} places</li><li>Question: ${p.ask}</li><li>Refund rule: until 7 days before</li></ul></section>
+    <section class="part"><h2>Does not come along</h2><ul class="not"><li>Guests and orders</li><li>Messages you sent</li><li>Discount codes</li></ul></section>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go">Make the copy</button><p class="ui-muted" id="todo" role="status"></p></div>`;
+  $('#sug').onclick = () => { date = p.day; $('#dbox').uiSet(date); fault($('#dt'), ''); rest(); $('#dt').focus(); }; $('#dbox').addEventListener('ui:change', (e) => { date = e.detail.value || ''; rest(); });
+  $('#tx').oninput = (e) => { text = e.target.value; rest(); }; $('#yr').onclick = () => { ui.write($('#tx'), p.fix); text = p.fix; rest(); $('#tx').focus(); }; $('#go').onclick = make; $$('[id^=p][inputmode]').forEach((x) => { x.onchange = () => { const v = parseFloat(x.value.replace(/[^\d.]/g, '')); ui.write(x, (Number.isNaN(v) ? p.tix[+x.id[1]][1] : v).toFixed(2)); }; }); rest();
+}
+function rest() { const p = PAST[i], y = /2026/.test(text); $('#sale').innerHTML = date ? (back(date, p.sale) <= '2026-12-28' ? `At once <span class="ui-muted">(${p.sale} days before is already past)</span>` : `From ${nice(back(date, p.sale))}`) : '<span class="ui-muted">Follows the date</span>'; $('#sug').hidden = $('#near').hidden = !!date; $('#was').innerHTML = y ? 'The old dates are still in it' : p.fix ? 'Dates are up to date' : 'No dates in it'; $('#yr').hidden = !y || !p.fix; $('#todo').textContent = !date ? 'Choose a date first.' : y ? 'The text still names 2026. You can also change it later.' : 'You can still change everything in the copy.'; }
+$('#other').addEventListener('close', (e) => { if (e.target.returnValue !== 'use') return; const k = +$('#past :checked').value; if (k === i) return; i = k; text = PAST[i].text; date = ''; draw(); $('#chg').focus(); });
+function make() { if (!date) { fault($('#dt'), 'Choose the new date, or use the one below'); $('#dt').focus(); return; } if ($('#dt').getAttribute('aria-invalid') === 'true') { $('#dt').focus(); return; } $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); done(); }, 600); }
+function done() { const p = PAST[i], h = $('#done'); $('#make').hidden = true; h.hidden = false; h.innerHTML = `<h2 tabindex="-1">${p.n} on ${nice(date)} is ready as a draft</h2><p class="ui-muted">Only you can see it. ${PAST[i].n} of last time is unchanged.</p><ul class="pairs">${p.tix.map(([n], k) => `<li><span>${n}</span><b class="ui-num">${+$('#p' + k).value ? ui.money(+$('#p' + k).value) : 'Free'}</b></li>`).join('')}<li><span>Places</span><b>${p.cap}</b></li></ul>${/2026/.test(text) ? '<p class="ui-error">The text still names 2026.</p>' : ''}<div class="done__do"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" onclick="ui.toast('The demo ends here')">Open the draft</button><button class="ui-btn ui-btn--xl" type="button" id="again">Back</button></div>`; ui.settle(h); $('h2', h).focus(); scrollTo(0, 0); $('#again').onclick = () => { h.hidden = true; $('#make').hidden = false; $('#go').focus(); }; }
+ready(() => { if (none) { $('.top p').textContent = 'Your next event can start from an old one.'; $('#src').hidden = true; $('#body').innerHTML = `<div class="ui-empty">${ui.art('calendar')}<h3>No past events yet</h3><p>Make the first one from the start. Next year you can copy it here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" onclick="ui.toast('The demo ends here')">New event</button></div></div>`; return; } if (s === 'date-chosen' || s === 'copied') text = PAST[0].fix; draw(); if (s === 'copied') queueMicrotask(done); });
+</script>
+</body>
+</html>

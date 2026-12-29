@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin list with settings panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pp { display: grid; grid-template-columns: 340px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-height: 540px; }
+.pp__l { border-right: 1px solid var(--line); padding: var(--sp-2); min-width: 0; } .pp__r { padding: var(--sp-6); min-width: 0; display: grid; gap: var(--sp-6); align-content: start; max-width: 640px; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); border-radius: var(--r-md); padding-right: var(--sp-3); } .it:hover { background: var(--wash-1); } .it.is-cur { background: var(--wash-accent); }
+.it > button { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px var(--sp-3); border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; border-radius: var(--r-md); overflow-wrap: anywhere; } .it.is-cur > button { font-weight: 600; } .it small { display: block; font-weight: 400; color: var(--bad); font-size: var(--fs-13); }
+.pp h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; } .pp h3 { margin: 0; font-size: var(--fs-16); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 48px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); flex-wrap: wrap; } .set label { flex: 1 1 180px; } .set small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .set .ui-select, .set .ui-input { width: 230px; } .set:first-of-type { border-top: 0; }
+.saved { font-size: var(--fs-13); color: var(--text-muted); display: inline-flex; gap: 4px; align-items: center; } .pp__r p { margin: 0; } .rights { margin: 0; padding-left: 18px; } .back { display: none; }
+@media (max-width: 640px) { .set .ui-select, .set .ui-input { width: 100%; } .set label { flex-basis: 160px; } }
+@media (max-width: 860px) { .pp { display: block; min-height: 0; border: 0; background: none; } .pp__l { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .pp__r { padding: 0; } .pp.is-open .pp__l, .pp:not(.is-open) .pp__r { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -8px; } .is-in header { display: none; } .it.is-cur { background: none; } .it.is-cur > button { font-weight: 400; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Plugins</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="pp" id="pp"><nav class="pp__l" aria-label="Plugins" id="list"></nav><section class="pp__r" id="pane" aria-labelledby="pt"></section></div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="box"></i><h3>No plugins yet</h3><p>When you add one, its switch and its settings are here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add Parcel Labels</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="del"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2></div><div class="ui-dialog__body"><p>Its settings are deleted too. To pause it, switch it off instead.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Remove</button></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const PLUGINS = [
+  { id: 'labels', name: 'Parcel Labels', by: 'Northpost Tools', icon: 'truck', what: 'Prints courier labels from an order', v: '4.2.1', on: true, used: 'Today', sees: ['Orders and delivery addresses'], changes: ['Order status and tracking number'] },
+  { id: 'reviews', name: 'Review Stars', by: 'Brightside Apps', icon: 'star', what: 'Asks for a review after delivery and shows stars on products', v: '2.8.4', on: true, used: 'Today', sees: ['Customer names and emails', 'What each customer bought'], changes: ['Product pages'] },
+  { id: 'basket', name: 'Basket Reminders', by: 'Brightside Apps', icon: 'mail', what: 'Emails people who left without paying', v: '3.1.0', on: true, used: 'Today', sees: ['Customer names and emails', 'Unpaid baskets'], changes: [] },
+  { id: 'prices', name: 'Bulk Price Editor', by: 'Tallow & Co', icon: 'percent', what: 'Changes many prices at once', v: '1.9.2', on: true, used: '19 Dec', sees: ['Products and prices'], changes: ['Products and prices'] },
+  { id: 'stock', name: 'Low Stock Alerts', by: 'Marlowe Home, made for us', icon: 'bell', what: 'Tells the buyer when a product runs low', v: '1.0.3', on: true, used: 'Today', sees: ['Stock levels'], changes: [] },
+  { id: 'barcode', name: 'Barcode Sheets for Thermal and A4 Label Printers', by: 'Fenwick Software', icon: 'barcode', what: 'Prints price and barcode stickers', v: '6.0.0', on: true, used: '2 Dec', sees: ['Products and prices'], changes: [] },
+  { id: 'size', name: 'Size Guide', by: 'Tallow & Co', icon: 'list', what: 'Adds a size table to product pages', v: '1.4.0', on: false, used: '4 Sep', sees: ['Products and prices'], changes: ['Product pages'] },
+  { id: 'loyalty', name: 'Loyalty Points', by: 'Corvid Labs', icon: 'gift', what: 'Gives points on every order', v: '5.2.7', on: false, used: '11 May', sees: ['Customer names and emails', 'What each customer bought'], changes: ['Discounts'] },
+];
+const SET = {
+  labels: [['sel', 'Label size', ['A6, one per page', 'A4, four per page', '100 × 150 mm roll'], ''], ['sw', 'Print the packing slip too', true, 'On the same printer, after the label'], ['sw', 'Mark the order as sent after printing', true, ''], ['txt', 'Reply address on the label', 'returns@marlowe.example', '']],
+  reviews: [['sel', 'Ask for a review', ['3 days after delivery', '7 days after delivery', '14 days after delivery'], ''], ['sw', 'Show stars in product lists', true, 'As soon as a product has 3 reviews'], ['sw', 'Hold back reviews with 1 or 2 stars', false, 'You read them before they show']],
+  basket: [['sel', 'First email', ['After 1 hour', 'After 4 hours', 'The next morning'], ''], ['sel', 'Second email', ['Do not send', 'After 2 days', 'After 4 days'], ''], ['txt', 'Subject line', 'You left something behind', '']],
+  prices: [['sel', 'Round prices to', ['Whole dollars', '95 cents', 'Do not round'], ''], ['sw', 'Ask before changing more than 100 prices', true, '']],
+  stock: [['txt', 'Warn when fewer are left than', '10', 'Products can have their own number'], ['txt', 'Send to', 'buying@marlowe.example', '']],
+  barcode: [['sel', 'Sheet', ['A4, 24 stickers', 'A4, 40 stickers', '38 mm roll'], ''], ['sw', 'Print the price', true, '']],
+  size: [], loyalty: [['txt', 'Points for each dollar', '1', ''], ['sw', 'Show points at the checkout', true, '']],
+};
+let list, cur, val, saved, t;
+const p = () => list.find((x) => x.id === cur);
+function drawList() {
+  el('lead').textContent = list.length ? `${list.filter((x) => x.on).length} of ${list.length} on. Choose one to change its settings.` : '';
+  el('list').innerHTML = list.map((x) => `<div class="it ${x.id === cur ? 'is-cur' : ''}" data-id="${x.id}"><button${x.id === cur ? ' aria-current="true"' : ''}>${ui.icon(x.icon)}<span>${esc(x.name)}${x.bad ? '<small>Stopped working</small>' : ''}</span></button><input class="ui-switch" type="checkbox" role="switch" aria-label="${esc(x.name)}"${x.on ? ' checked' : ''}></div>`).join('');
+  el('pp').hidden = !list.length; el('none').hidden = !!list.length;
+}
+function field(s, i) {
+  const k = `${cur}-${i}`, v = val[k] ?? (s[0] === 'sel' ? s[2][0] : s[2]), help = s[3] ? `<small id="h${i}">${s[3]}</small>` : '', d = s[3] ? ` aria-describedby="h${i}"` : '';
+  return `<div class="set"><label for="f${i}">${s[1]}${help}</label>${s[0] === 'sw' ? `<input class="ui-switch" type="checkbox" role="switch" id="f${i}"${v ? ' checked' : ''}${d}>` : s[0] === 'sel' ? `<span class="ui-select"><select id="f${i}">${s[2].map((o) => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></span>` : `<input class="ui-input" id="f${i}" value="${esc(v)}"${d}>`}</div>`;
+}
+function drawPane() {
+  const x = p(); if (!x) { el('pane').innerHTML = ''; return; } const ul = (a) => `<ul class="rights">${a.map((r) => `<li>${r}</li>`).join('')}</ul>`;
+  el('pane').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('chevron-left')}Plugins</button><div class="ui-stack ui-stack--sm"><h2 id="pt" tabindex="-1">${esc(x.name)}</h2><p class="ui-muted">${esc(x.what)}. Made by ${esc(x.by)}.</p></div>
+    ${x.bad ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Stopped working today at 9:12 am</p><p>The courier no longer accepts the password it uses. No labels were printed since.</p></div><button class="ui-btn ui-btn--sm" id="fix">Sign in again</button></div>` : x.on ? '' : `<div class="ui-alert"><i></i><div class="ui-alert__body"><p>This plugin is off. You can still change its settings; they count when you switch it on.</p></div></div>`.replace('<i></i>', ui.icon('info'))}
+    <section><div class="ui-heading"><h3>Settings</h3><span class="saved" id="saved" role="status">${ui.icon('check', 'sm')}Changes save by themselves</span></div>${SET[x.id].length ? SET[x.id].map(field).join('') : '<p class="ui-muted">This plugin has nothing to set. Edit the size table on each product.</p>'}</section>
+    <section class="ui-stack ui-stack--sm"><h3>What it can see and change</h3><p>It can see:</p>${ul(x.sees)}<p>${x.changes.length ? 'It can change:' : 'It cannot change anything.'}</p>${x.changes.length ? ul(x.changes) : ''}</section>
+    <div class="ui-spread"><span class="ui-small ui-muted">Version ${x.v}, added 12 Feb 2026</span><button class="ui-btn ui-btn--danger-quiet" id="rm">Remove plugin</button></div>`;
+}
+el('list').addEventListener('click', (e) => { const b = e.target.closest('.it > button'); if (!b) return; cur = b.parentNode.dataset.id; el('pp').classList.add('is-open'); el('page').classList.add('is-in'); drawList(); drawPane(); matchMedia('(max-width: 860px)').matches ? el('pt').focus() : $('.is-cur > button').focus(); });
+el('list').addEventListener('change', (e) => { const x = list.find((y) => y.id === e.target.closest('.it').dataset.id); x.on = e.target.checked; x.bad = x.bad && x.on; if (x.id === cur) drawPane(); el('lead').textContent = `${list.filter((y) => y.on).length} of ${list.length} on. Choose one to change its settings.`; ui.say(`${x.name} is ${x.on ? 'on' : 'off'}`); });
+el('list').addEventListener('keydown', (e) => { if (!/Arrow(Up|Down)/.test(e.key) || !e.target.matches('.it > button')) return; e.preventDefault(); const b = $$('.it > button'), n = b[b.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)]; n?.focus(); });
+el('pane').addEventListener('change', (e) => { const i = +e.target.id.slice(1), k = `${cur}-${i}`, s = SET[cur][i]; const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value.trim();
+  if (s[0] === 'txt') { const bad = !v || (/@/.test(s[2]) && !/^\S+@\S+\.\S+$/.test(v)) || (/^\d+$/.test(s[2]) && !/^\d+$/.test(v)); e.target.setAttribute('aria-invalid', bad); if (bad) { el('saved').innerHTML = `<span style="color:var(--bad)">Not saved. ${/@/.test(s[2]) ? 'Write a full email address' : /^\d+$/.test(s[2]) ? 'Write a whole number' : 'Write a subject line'}</span>`; return; } }
+  val[k] = v; el('saved').textContent = 'Saving'; clearTimeout(t); t = setTimeout(() => { el('saved').innerHTML = `${ui.icon('check', 'sm')}Saved: ${s[1]}`; }, 350); });
+el('pane').addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'back') { el('pp').classList.remove('is-open'); el('page').classList.remove('is-in'); $(`[data-id="${cur}"] > button`).focus(); }
+  if (id === 'rm') { el('del-t').textContent = `Remove ${p().name}?`; ui.open('del'); }
+  if (id === 'fix') { p().bad = false; drawList(); drawPane(); el('pt').focus(); ui.toast('Signed in again. Labels print now.'); } });
+el('del').addEventListener('close', () => { if (el('del').returnValue !== 'yes') return; const i = list.findIndex((x) => x.id === cur), x = list.splice(i, 1)[0], back = () => { list.splice(i, 0, x); cur = x.id; drawList(); drawPane(); }; cur = list[Math.min(i, list.length - 1)]?.id; el('pp').classList.remove('is-open'); el('page').classList.remove('is-in'); drawList(); drawPane(); $('.it > button')?.focus(); ui.toast(`${x.name} was removed`, { action: 'Undo', ms: 10000, onAction: back }); });
+el('first').onclick = () => { list = [{ ...PLUGINS[0] }]; cur = 'labels'; drawList(); drawPane(); $('.it > button').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : PLUGINS.map((x) => ({ ...x })); val = {}; cur = s === 'switched-off' ? 'loyalty' : 'labels'; if (s === 'stopped') list[0].bad = true; el('pp').classList.toggle('is-open', s === 'stopped' || s === 'switched-off'); el('page').classList.toggle('is-in', s === 'stopped' || s === 'switched-off'); drawList(); drawPane(); });
+</script>
+</body>
+</html>

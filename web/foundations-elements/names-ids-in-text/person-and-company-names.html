@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Person and company names</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .names { width: 100%; border-collapse: collapse; table-layout: fixed; } .names th, .names td { padding: 12px var(--sp-4); border-top: 1px solid var(--line); text-align: left; vertical-align: middle; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .names thead th { border: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .names td { font-size: var(--fs-16); line-height: 24px; } .names :is(th, td):first-child { width: 38%; } .names tbody th { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .names :is(th, td):last-child { width: 72px; }
+  .names .k { display: none; }
+  .who { padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover, .who[aria-expanded="true"] { border-color: currentColor; }
+  .msg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); } .msg + .msg { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .msg .ui-avatar { grid-row: 1 / span 2; } .msg p { grid-column: 2; }
+  .msg .gone { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; border-top: 1px solid var(--line); } .rows li:first-child { border: 0; } .rows span:last-child { min-width: 0; }
+  .co { display: grid; gap: var(--sp-3); } .co dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .co dd { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .tip { position: fixed; inset: auto; margin: 0; max-width: min(320px, 100vw - 32px); padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .names, .names tbody, .names tr, .names td, .names tbody th { display: block; width: auto !important; } .names thead { display: none; } .names tr { padding: var(--sp-4); border-top: 1px solid var(--line); } .names tr:first-child { border: 0; } .names tbody :is(th, td) { padding: 0; border: 0; } .names td { display: grid; grid-template-columns: 96px minmax(0, 1fr); font-size: var(--fs-14); line-height: 28px; } .names .k { display: block; color: var(--text-muted); font-size: var(--fs-13); } .who { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Person and company names</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">One person, one name for each place. The short form is what they asked to be called, never cut from the full name</h2>
+      <div class="ui-card"><table class="names"><thead><tr><th scope="col">Full name: contracts, invoices, profile</th><th scope="col">Display name: lists</th><th scope="col">Short: messages, greetings</th><th scope="col">Initials</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+    <section><h2 class="cap">Two with the same name: add what tells them apart, only while both are there</h2><div class="ui-card pane"><p class="foot"><span class="ui-segment" role="group" aria-label="Team list" id="two"><button aria-pressed="false" data-value="1">One Daniel Lee</button><button aria-pressed="true" data-value="2">Two</button></span></p><ul class="rows" role="list" id="team"></ul></div></section>
+    <section><h2 class="cap">Gone: the work stays, the name says what happened</h2><div class="ui-card pane"><p class="foot"><span class="ui-segment" role="group" aria-label="Priya’s account" id="gone"><button aria-pressed="false" data-value="here">Here</button><button aria-pressed="true" data-value="left">Left</button><button aria-pressed="false" data-value="deleted">Deleted</button></span></p><div id="msgs" aria-live="polite"></div></div></section>
+    <section><h2 class="cap">Company: the everyday name in the product, the registered one on paper</h2><div class="ui-card pane"><dl class="co"><div><dt>Lists and messages</dt><dd><strong>Harbour Supplies</strong></dd></div><div><dt>Invoices and contracts</dt><dd>Harbour Supplies (NSW) Pty Ltd</dd></div><div><dt>Two entries with one everyday name</dt><dd><strong>Harbour Supplies</strong> <span class="ui-muted">Newcastle</span></dd></div></dl></div></section>
+    <section><h2 class="cap">No name yet, or yourself</h2><div class="ui-card pane"><ul class="rows" role="list"><li><span class="ui-avatar ui-avatar--none"><i data-ui-icon="user sm"></i></span><span>sam@pellrowe.example <span class="ui-muted">invited, no name yet</span></span></li><li><span class="ui-avatar ui-avatar--2">IK</span><span><strong>Imogen Kerr</strong> <span class="ui-muted">(you)</span></span></li><li><span class="ui-avatar ui-avatar--none"><i data-ui-icon="user sm"></i></span><span class="ui-muted">Nobody assigned</span></li></ul></div></section>
+  </div>
+  <div class="tip" id="tip" popover="manual" role="tooltip"></div>
+</main>
+<script>
+const people = [['María José Carreño Quiñones', 'María José Carreño', 'María José', 'MC'], ['Nguyễn Thị Minh Anh', 'Nguyễn Minh Anh', 'Minh Anh', 'MA', 'Family name first'], ['Teguh', 'Teguh', 'Teguh', 'T', 'One name, nothing missing'], ['Bartholomew Featherstonehaugh-Cholmondeley', 'Bart Featherstonehaugh', 'Bart', 'BF']];
+document.getElementById('tb').innerHTML = people.map(([full, list, short, ini, note]) => `<tr><th scope="row">${full}${note ? `<br><span class="ui-small ui-muted" style="font-weight:400">${note}</span>` : ''}</th><td><span class="k">In lists</span><span>${list}</span></td><td><span class="k">In messages</span><span><button class="who" data-full="${full}">${short}</button></span></td><td><span class="k">Initials</span><span><span class="ui-avatar">${ini}</span></span></td></tr>`).join('');
+/* A short name gives the full one: point, focus or press. */
+const tip = document.getElementById('tip');
+const show = (b) => { if (b.dataset.full === b.textContent) return; tip.textContent = b.dataset.full; ui.show(tip, b, { align: 'start', manual: true }); b.setAttribute('aria-describedby', 'tip'); };
+const hide = () => { ui.hide(tip); document.querySelectorAll('.who[aria-describedby]').forEach((b) => b.removeAttribute('aria-describedby')); };
+document.querySelectorAll('.who').forEach((b) => { b.onpointerenter = (e) => e.pointerType === 'mouse' && show(b); b.onpointerleave = (e) => e.pointerType === 'mouse' && hide(); b.onfocus = () => b.matches(':focus-visible') && show(b); b.onblur = hide; b.onclick = () => show(b); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+const team = (two) => { document.getElementById('team').innerHTML = [['DL', 'Daniel Lee', two && 'Sales'], two && ['DL', 'Daniel Lee', 'Warehouse'], ['MO', 'Malik Osei']].filter(Boolean).map(([i, n, x], k) => `<li><span class="ui-avatar ui-avatar--${k + 3}">${i}</span><span><strong>${n}</strong>${x ? ` <span class="ui-muted">${x}</span>` : ''}</span></li>`).join(''); };
+const gone = (s) => {
+  const name = { here: '<strong>Priya Raghunathan</strong>', left: '<strong>Priya Raghunathan</strong> <span class="ui-muted">left the company</span>', deleted: '<span class="gone">Deleted user</span>' }[s];
+  const av = s === 'deleted' ? `<span class="ui-avatar ui-avatar--none">${ui.icon('user', 'sm')}</span>` : `<span class="ui-avatar${s === 'here' ? ' ui-avatar--5' : ''}">PR</span>`;
+  document.getElementById('msgs').innerHTML = `<div class="msg">${av}<span>${name}</span><p>I agreed on 30 days with Harbour Supplies.</p></div><div class="msg"><span class="ui-avatar ui-avatar--2">IK</span><strong>Imogen Kerr</strong><p>Thanks, <b>@${s === 'deleted' ? 'Deleted user' : 'Priya'}</b>. I will tell them.</p></div>`;
+};
+document.getElementById('two').addEventListener('ui:change', (e) => team(e.detail.value === '2'));
+document.getElementById('gone').addEventListener('ui:change', (e) => gone(e.detail.value));
+const press = (id, v) => document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+document.addEventListener('ui:state', () => { const s = { 'account-deleted': 'deleted' }[ui.state] || 'left', t = ui.state === 'no-double' ? '1' : '2'; press('gone', s); press('two', t); gone(s); team(t === '2'); if (ui.state === 'full-name-shown') setTimeout(() => show(document.querySelectorAll('.who')[3]), 80); });
+</script>
+</body>
+</html>

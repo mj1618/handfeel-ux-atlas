@@ -3,7 +3,7 @@
   "name": "Agents at work",
   "section": "ai",
   "job": "See what an AI agent is doing, answer its questions, and check that the work is right.",
-  "summary": "Step log, editable plan, task list, work on a task record, result with evidence, assumptions log.",
+  "summary": "Step log, editable plan, task list, work on a task record, result with evidence, assumptions log, tool call card.",
   "usefulness": 57,
   "aka": [
     "AI agent progress",
@@ -19,7 +19,16 @@
     "agentic workflow",
     "human in the loop",
     "AI teammate",
-    "AI assumptions"
+    "AI assumptions",
+    "tool call card",
+    "function call",
+    "tool use",
+    "tool activity",
+    "action log row",
+    "call chip",
+    "plan block",
+    "task card",
+    "MCP tool result"
   ],
   "tags": [
     "ai",
@@ -61,6 +70,11 @@
       "if": "The agent meets many small doubts that can be changed later",
       "use": "it-guesses-and-notes",
       "because": "It does not stop for each one, and one correction mends every record that followed from it."
+    },
+    {
+      "if": "The AI works inside a chat and uses other systems, such as mail, files or your books",
+      "use": "tool-call-card",
+      "because": "Each use is one line in the conversation, so people see what was read and what was changed."
     }
   ],
   "compare": {
@@ -120,6 +134,14 @@
         "One correction mends all",
         "The same list, full-width buttons",
         "High: link records to assumptions"
+      ],
+      "tool-call-card": [
+        "While it works, in a chat",
+        "One line per tool it used",
+        "It does not, use ai-permissions",
+        "Open the call, try again",
+        "The result goes under the name",
+        "Medium: names and results per tool"
       ]
     }
   },
@@ -143,7 +165,8 @@
     "Rows that jump to another group while somebody is about to press. Move them when the pointer has left the list.",
     "Letting a corrected mistake stand in the records that came from it.",
     "No named person who answers for the result.",
-    "Confidence percentages. Say what is unsure and why, and put it first."
+    "Confidence percentages. Say what is unsure and why, and put it first.",
+    "A failed call that is hidden inside a folded group. Failures come first and stay in view."
   ],
   "usedIn": [
     "accounting-screen",
@@ -300,6 +323,33 @@
       "howUsed": "A list of steps with an icon per state and a completed count.",
       "accessed": "2026-12-28",
       "verified": true
+    },
+    {
+      "title": "Tool",
+      "url": "https://elements.ai-sdk.dev/components/tool",
+      "publisher": "Vercel",
+      "howUsed": "A folding card per call with its input, its result or its error, and a label for the state: pending, running, completed, error. Basis for tool-call-card.",
+      "accessed": "2026-12-29",
+      "verified": true,
+      "product": "AI Elements"
+    },
+    {
+      "title": "ChatTool",
+      "url": "https://ui.nuxt.com/docs/components/chat-tool",
+      "publisher": "Nuxt UI",
+      "howUsed": "One line that changes from what it is doing to what it did, with the detail behind it. Informed the wording in tool-call-card.",
+      "accessed": "2026-12-29",
+      "verified": true,
+      "product": "Nuxt UI"
+    },
+    {
+      "title": "Plan block",
+      "url": "https://docs.slack.dev/reference/block-kit/blocks/plan-block",
+      "publisher": "Slack",
+      "howUsed": "Up to 50 tasks under one title inside a message, each with a status and its output, updated while the work goes on. Basis for the plan form of tool-call-card.",
+      "accessed": "2026-12-29",
+      "verified": true,
+      "product": "Slack"
     }
   ],
   "created": "2026-12-28",
@@ -690,6 +740,138 @@
         "projects",
         "content",
         "analytics"
+      ]
+    },
+    {
+      "id": "tool-call-card",
+      "name": "Tool call card",
+      "usefulness": 49,
+      "idea": "One line in the chat for each tool the AI used. Open it to see what it sent and what came back.",
+      "bestFor": "Assistants in a chat that look things up or change records, with 1 to about 20 calls per answer",
+      "avoidWhen": "Hundreds of calls, or nobody in the chat: use the step log and keep the calls behind it",
+      "tradeoffs": {
+        "gains": [
+          "People see which system was used and what it gave back",
+          "A failure stands at the place where it happened, with Try again",
+          "The same card works for every tool"
+        ],
+        "costs": [
+          "Many cards push the answer down. Group them, or show a plan",
+          "Tool names need plain words written for each one",
+          "Says what was called, not whether the result is right"
+        ]
+      },
+      "seenIn": [
+        "AI Elements (folding tool card with states)",
+        "Nuxt UI (one line that folds)",
+        "Slack (plan and task blocks in a message)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Between two paragraphs of the answer, in the order things happened: one card per call",
+          "The line: icon of the kind of tool, what it did in plain words, with what in grey, the result in a few words and the time, an arrow",
+          "Opened: “What it sent” as names and values, “What came back” as the first 3 rows and how many more, then “Exact data”",
+          "Exact data: request and reply as text, with Copy",
+          "Group: one line for many calls of one kind, “Read 84 bills, 2 not read”. Opened: one row per call",
+          "Plan: a title, “2 of 4 done” with a bar, and named steps. The calls sit inside the steps"
+        ],
+        "flow": [
+          "The AI starts a tool: the card appears with a spinner and says what it does now, “Searching the mailbox”",
+          "It finishes: the same line changes to what it did, with the result. The card does not move or open",
+          "Press the line to open it, press again to close",
+          "It fails: the line turns to “Could not look for bills sent twice”, and what happened stands below it with Try again, without opening",
+          "Try again runs that one call. If it works, the rest goes on from there",
+          "A call that changed something says so in the line and has its way back inside: “Remove the 79 drafts”"
+        ],
+        "behaviour": [
+          "Closed by default, also while running. What somebody opened stays open when the state changes",
+          "Say what the call did for the person, not the name of the function. The function is in Exact data",
+          "Reads and changes are told apart in words: “86 files” or “Added to your books”",
+          "From 3 calls of the same kind in a row: one group. In it failures come first, then the newest 3, then “and 79 more”",
+          "A failed call never disappears in a group or behind a finished plan: the line of the group says how many failed, and a failed step opens by itself",
+          "Before an error is shown it has tried again by itself, and says how often",
+          "If a failed call matters for the rest, the AI stops there and says why. If not, it goes on and says what is missing",
+          "Use the plan from about 4 steps on, or when the steps are known before the start. Steps have the states to do, working, done and failed",
+          "Passwords, keys and other people’s private data are never in Exact data"
+        ],
+        "states": [
+          "Working: spinner, words in the present, “Working”",
+          "Done: icon, result, time",
+          "Opened: sent, came back, Exact data",
+          "Group: one line, failures first inside",
+          "Failed: red icon, reason, Try again",
+          "Plan: steps with calls inside, a count and a bar",
+          "Changed something: result says so, way back inside"
+        ],
+        "keyboard": [
+          "Tab from line to line, Enter or Space opens and closes",
+          "Tab goes on to Try again of a failed call, then into an open card",
+          "Exact data can be scrolled with the arrow keys"
+        ],
+        "phone": "The result and the time go under the name, so nothing is cut off. Rows are at least 44 px high, Try again has the full width. Exact data scrolls sideways inside its box.",
+        "a11y": [
+          "Each line is a button with aria-expanded; its name holds what was done, the result and the state",
+          "State is in words, not only in the icon or its colour",
+          "Start and failure are announced once; progress inside a group is not",
+          "The present step of a plan has aria-current=\"step\""
+        ],
+        "copy": [
+          "“Searching the mailbox”, then “Searched the mailbox”: same words, other tense",
+          "Failure: what did not work, what it means, how often it was tried. “Nothing was changed.”",
+          "“What it sent” and “What came back”, not “Input” and “Output”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same cards; an open one may fill a sheet when the data is long"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same, or the opened call in a panel beside the chat"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One line per call that rewrites itself; a key prints the exact data"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only a failure that needs somebody"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "It says what it used in one sentence: “I looked through your bills mailbox”"
+        }
+      ],
+      "alternatives": [
+        "steps-in-plain-words",
+        "plan-first",
+        "ai-permissions/this-act-this-effect",
+        "ai-answers/how-it-got-there",
+        "long-jobs/stages-with-names"
+      ],
+      "states": [
+        "default",
+        "running",
+        "opened",
+        "grouped",
+        "failed",
+        "as-a-plan"
+      ],
+      "height": 940,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "support",
+        "projects",
+        "commerce",
+        "any"
       ]
     },
     {

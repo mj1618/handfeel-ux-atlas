@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large result panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 40px; align-items: start; }
+  .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .panel { --tone: var(--good); display: grid; justify-items: center; gap: 12px; padding: 40px 24px; border-radius: var(--r-lg); background: var(--tone); color: var(--surface); text-align: center; }
+  .panel[data-kind="partly"] { --tone: var(--warn); } .panel[data-kind="failed"] { --tone: var(--bad); }
+  .panel[data-kind="waiting"] { background: var(--surface-2); color: var(--text); }
+  .panel h1, .panel h2 { margin: 0; font-size: var(--fs-32); line-height: 40px; text-wrap: balance; outline: 0; }
+  .panel p { margin: 0; max-width: 46ch; font-size: var(--fs-16); line-height: 24px; }
+  .panel .ui-icon { width: 40px; height: 40px; }
+  .ref b { display: block; font-size: var(--fs-24); line-height: 32px; overflow-wrap: anywhere; }
+  .below { display: grid; gap: 20px; margin-top: 24px; } .below p { margin: 0; } .below h2 { margin: 0; font-size: var(--fs-16); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .fix { display: grid; gap: 16px; }
+  .side { display: grid; gap: 24px; }
+  .side .panel { justify-items: start; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding: 16px; text-align: left; } .side .panel .ui-icon { width: 24px; height: 24px; }
+  .side .panel h2 { font-size: var(--fs-16); line-height: 24px; } .side .panel p { grid-column: 2; font-size: var(--fs-14); line-height: 20px; }
+  .side .ui-btn { margin-top: 8px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } .panel { padding: 28px 16px; } .panel h1 { font-size: var(--fs-24); line-height: 32px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section aria-label="Result">
+    <div class="panel" id="panel"></div>
+    <div class="below" id="below"></div>
+  </section>
+  <div class="side" id="side">
+    <div><p class="cap">Not finished yet</p>
+      <div class="panel" data-kind="waiting"><i data-ui-icon="clock"></i><h2>Payment is on its way</h2><p>The bank needs one working day.</p></div>
+      <button class="ui-btn ui-btn--sm" type="button" id="tell">Email me when it arrives</button></div>
+    <div><p class="cap">Partly done</p>
+      <div class="panel" data-kind="partly"><i data-ui-icon="alert"></i><h2>22 of 24 invoices sent</h2><p>Two email addresses do not work.</p></div>
+      <button class="ui-btn ui-btn--sm" type="button" data-go="partly">Fix 2 addresses</button></div>
+    <div><p class="cap">Failed</p>
+      <div class="panel" data-kind="failed"><i data-ui-icon="x-circle"></i><h2>No invoices were sent</h2><p>The mail server did not answer.</p></div>
+      <button class="ui-btn ui-btn--sm" type="button" data-go="failed">Try again</button></div>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id), panel = $('panel'), below = $('below');
+  const sent = 'RUN-2046-118';
+  const next = `<div><h2>What happens next</h2></div><p>Each customer gets an email with the invoice and a Pay button. Replies go to accounts@harrow.example. Unpaid invoices get a reminder 3 days after they are due.</p>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Total</dt><dd class="ui-num">$38,420.50</dd></div><div><dt>Due</dt><dd>27 January 2027</dd></div><div><dt>Receipt sent to</dt><dd>imogen@harrow.example</dd></div></dl>`;
+  const views = {
+    done: () => ['check-circle', '24 invoices sent', `<p class="ref">Reference number <b class="ui-num">${sent}</b></p>`,
+      `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-say="Invoice list opened">See the 24 invoices</button><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="${sent}"><i data-ui-icon="copy"></i>Copy reference</button></div>${next}`],
+    waiting: () => ['clock', 'Your payment is on its way', '<p>$2,850.00 to Pellrowe Interiors. The bank needs one working day.</p>',
+      `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-mail>Email me when it arrives</button></div><div><h2>What happens next</h2></div><p>Expected Tuesday 29 December. You can cancel until 4 pm today under Payments.</p>`],
+    partly: () => ['alert', '22 of 24 invoices sent', '<p>Two came back because the email address does not work. Correct them and only those two are sent again.</p>',
+      `<form class="fix" id="fix" novalidate><h2>Correct 2 addresses</h2>${[['INV-2051', 'Marlow and Finch Property Management', 'accounts@marlowfinch'], ['INV-2063', 'Tidewater Dental', 'reception@tidewater,example']].map(([n, c, m], i) => `<div class="ui-field"><label class="ui-label" for="m${i}">${c} <span class="ui-label__hint">${n}</span></label><input class="ui-input" id="m${i}" type="email" value="${m}" aria-describedby="e${i}"><p class="ui-error" id="e${i}" hidden><i data-ui-icon="alert sm"></i><span>Write it like name@company.example</span></p></div>`).join('')}
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Send 2 again</button></div></form>`],
+    failed: () => ['x-circle', 'No invoices were sent', '<p>The mail server did not answer. Nothing left the building, and the 24 drafts are saved.</p>',
+      `<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-retry>Try again</button><button class="ui-btn ui-btn--lg" type="button" data-say="Drafts opened">Go to the drafts</button></div><p class="ui-muted">If it fails again, tell support the reference <b class="ui-num">ERR-7F3K-29Q</b>.</p>`] };
+  function show(kind, focus) {
+    const [icon, title, line, rest] = views[kind]();
+    panel.dataset.kind = kind; panel.innerHTML = `${ui.icon(icon)}<h1 tabindex="-1">${title}</h1>${line}`; below.innerHTML = rest;
+    if (focus) { panel.querySelector('h1').focus({ preventScroll: true }); panel.scrollIntoView({ block: 'nearest' }); ui.settle(below); }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go) show(b.dataset.go, true);
+    if (b.dataset.say) ui.toast(b.dataset.say);
+    if (b.hasAttribute('data-mail') || b.id === 'tell') { b.textContent = 'We will email you'; b.setAttribute('aria-disabled', 'true'); b.classList.remove('ui-btn--primary'); b.classList.add('ui-btn--done'); ui.say('We will email you when it arrives'); }
+    if (b.hasAttribute('data-retry') && b.getAttribute('aria-busy') !== 'true') { b.setAttribute('aria-busy', 'true'); setTimeout(() => show('done', true), 1100); }
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault(); let bad;
+    for (const f of e.target.querySelectorAll('input')) { const ok = /^[^@\s,]+@[^@\s,]+\.[^@\s,]+$/.test(f.value.trim()); f.setAttribute('aria-invalid', String(!ok)); $(f.id.replace('m', 'e')).hidden = ok; if (!ok) bad ??= f; }
+    if (bad) return bad.focus();
+    const b = e.target.querySelector('button'); b.setAttribute('aria-busy', 'true'); setTimeout(() => show('done', true), 1100);
+  });
+  document.addEventListener('ui:state', () => show(ui.state === 'default' ? 'done' : ui.state));
+</script>
+</body>
+</html>

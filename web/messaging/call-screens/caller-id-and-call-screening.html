@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caller ID, spam warning and call screening</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px; } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; align-items: start; }
+  .col > h2 { margin: 0 0 10px; font-size: var(--fs-16); } .call { display: flex; flex-direction: column; min-height: 520px; padding: 24px 20px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-align: center; } .call.is-bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 5%, var(--surface)); }
+  .call > .ui-avatar { align-self: center; width: 72px; height: 72px; margin-bottom: 12px; font-size: 26px; } .call.is-bad > .ui-avatar { background: var(--bad); color: var(--surface); } .call h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .call p { margin: 2px 0 0; }
+  .facts { display: grid; gap: 8px; margin: 18px 0; padding: 0; list-style: none; text-align: left; } .facts li { display: flex; gap: 8px; } .facts .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .is-bad .facts .ui-icon { color: var(--bad); }
+  .talk { display: grid; gap: 8px; margin: 16px 0; text-align: left; } .talk .ui-bubble { max-width: 92%; } .talk .ui-bubble--me { justify-self: end; } .talk .ui-small { padding: 0 4px; }
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; } .acts .is-wide { grid-column: 1 / -1; } .acts .ui-btn { height: auto; min-height: 44px; padding-block: 8px; white-space: normal; }
+  @media (max-width: 640px) { .page { padding: 16px; } .call { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="page"><h1 class="ui-sr">Incoming calls: known, unknown and suspected spam</h1><div class="cards">
+  <section class="col"><h2>Somebody you know</h2><article class="call" data-c="known" aria-label="Call from Colleen Marchetti"></article></section>
+  <section class="col"><h2>Unknown number: ask first</h2><article class="call" data-c="unknown" aria-label="Call from an unknown number"></article></section>
+  <section class="col"><h2>Suspected spam</h2><article class="call" data-c="spam" aria-label="Suspected spam call"></article></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+const HANG = `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 11.8c4.4-4.4 10.600-4.400 15 0l-1.700 2.200-3.300-1.200v-2.300a9.500 9.500 0 0 0-5 0v2.300l-3.300 1.200z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`, b = (a, i, t, cls = '') => `<button class="ui-btn ${cls}" data-a="${a}">${i}${t}</button>`, facts = (l) => `<ul class="facts">${l.map(([i, t]) => `<li>${icon(i, 'sm')}<span>${t}</span></li>`).join('')}</ul>`;
+const V = {
+  known: () => `<span class="ui-avatar ui-avatar--4" aria-hidden="true">CM</span><h3>Colleen Marchetti</h3><p>Bellbird Primary School</p><p class="ui-muted ui-num">0491 570 156</p>${facts([['box', 'Order 4182, to pack, $4,290.00'], ['history', 'Last call Wed 23 Dec with Priya: asked for a morning delivery'], ['check-circle', 'Number checked by the phone network']])}<div class="acts">${b('decline', HANG, 'Decline')}${b('answer', icon('phone'), 'Answer', 'ui-btn--primary')}</div>`,
+  unknown: () => `<span class="ui-avatar ui-avatar--none" aria-hidden="true">${icon('user')}</span><h3 class="ui-num">(03) 5550 0142</h3><p>Not in your contacts</p><p class="ui-muted">Geelong, Victoria</p>${facts([['history', 'Called once before, on Mon 21 Dec'], ['shield', 'Nobody has reported this number']])}<div class="acts">${b('ask', icon('chat'), 'Ask who is calling', 'ui-btn--primary is-wide')}${b('decline', HANG, 'Decline')}${b('answer', icon('phone'), 'Answer')}</div>`,
+  spam: () => `<span class="ui-avatar" aria-hidden="true">${icon('alert')}</span><h3>Suspected spam</h3><p class="ui-num">0491 570 110</p><p class="ui-muted">Says it is “Energy Saver Team”</p>${facts([['flag', '34 businesses reported it in the last 7 days'], ['clock', 'Most calls last under 20 seconds'], ['x-circle', 'The network could not check the number']])}<div class="acts">${b('block', icon('x-circle'), 'Block and report', 'is-wide')}${b('decline', HANG, 'Decline')}${b('answer', icon('phone'), 'Answer anyway')}</div>` };
+const card = (c) => $(`[data-c="${c}"]`), draw = (c) => { const n = card(c); n.classList.toggle('is-bad', c === 'spam'); n.innerHTML = V[c](); }; Object.keys(V).forEach(draw);
+const LINES = [['me', 'Hello. You have reached Imogen at Harrow Street. Who is calling, and what is it about?'], ['them', 'Hi, this is Dean from Westgate Community Hall.'], ['them', 'We want 40 folding tables for a fair on 16 January. Is that possible?']];
+let run = 0;
+function screen(fast) { const n = card('unknown'), my = ++run; n.innerHTML = `<h3 class="ui-num">(03) 5550 0142</h3><p id="ss" role="status">Asking who is calling. They cannot hear you.</p><div class="talk" id="talk" aria-live="polite"></div><div class="acts" id="sa">${b('answer', icon('phone'), 'Answer', 'ui-btn--primary')}${b('decline', HANG, 'Hang up')}${b('back', icon('clock'), 'I will call back')}${b('more', icon('chat'), 'Ask for more')}</div>`; $('[data-a="answer"]', n).focus();
+  let i = 0; const next = () => { if (my !== run || i >= LINES.length) return; const [w, t] = LINES[i++]; $('#talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble${w === 'me' ? ' ui-bubble--me' : ''}">${t}</div>`); if (i === 2) { $('#ss').textContent = 'Dean, Westgate Community Hall. Waiting for you.'; } if (fast) next(); else setTimeout(next, 1700); }; next(); }
+function close(c, title, text) { run++; const n = card(c); n.innerHTML = `<h3>${title}</h3><p class="ui-muted">${text}</p><div class="acts">${b('again', icon('refresh'), 'Ring again', 'is-wide')}</div>`; ui.settle($('.acts', n)); $('button', n).focus(); }
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-a]'); if (!x) return; const c = x.closest('[data-c]').dataset.c, a = x.dataset.a, asked = c === 'unknown' && $('#talk');
+  if (a === 'ask') screen(); if (a === 'again') { draw(c); $('button', card(c)).focus(); } if (a === 'answer') close(c, 'You are talking', { known: 'Colleen Marchetti', unknown: asked ? 'Dean, Westgate Community Hall' : '(03) 5550 0142', spam: 'Suspected spam. Never give codes or card numbers.' }[c]); if (a === 'decline') close(c, 'Declined', c === 'spam' ? 'The caller hears nothing.' : asked ? 'What Dean said is saved with the call.' : 'The caller hears your voicemail.');
+  if (a === 'back') close(c, 'Reminder set', 'Dean was told that you call back today. The number and his words are saved.'); if (a === 'more') { $('#talk').insertAdjacentHTML('beforeend', '<div class="ui-bubble ui-bubble--me">Which number is best to reach you?</div>'); setTimeout(() => $('#talk')?.insertAdjacentHTML('beforeend', '<div class="ui-bubble">This one is fine. I am here until 5.</div>'), 1400); x.remove(); $('#sa button')?.focus(); }
+  if (a === 'block') { close(c, 'Blocked and reported', 'This number cannot ring here again.'); ui.toast('0491 570 110 is blocked', { action: 'Undo', onAction() { draw('spam'); } }); } });
+if (ui.state === 'asking') screen(true); if (ui.state === 'blocked') close('spam', 'Blocked and reported', 'This number cannot ring here again.');
+if (ui.state !== 'default') document.activeElement?.blur?.();
+</script>
+</body>
+</html>

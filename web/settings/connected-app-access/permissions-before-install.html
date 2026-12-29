@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission list before adding</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[data-pol] { min-height: 24px; } .wrap { max-width: 520px; margin: 0 auto; width: 100%; } .box { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-6); display: grid; gap: var(--sp-5); } .box p, .box h1, .box h2 { margin: 0; } .box h1 { font-size: var(--fs-20); line-height: 28px; } .box h2 { font-size: var(--fs-14); }
+.hd { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-3); align-items: center; } .hd > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+.r { list-style: none; margin: 0; padding: 0; } .r li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); align-items: start; } .r li:first-child { border-top: 0; } .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r .is-new { background: var(--wash-accent); margin: 0 calc(-1 * var(--sp-3)); padding-inline: var(--sp-3); border-radius: var(--r-md); }
+.acts { display: flex; gap: var(--sp-2); justify-content: flex-end; flex-wrap: wrap; } .sec { display: grid; gap: var(--sp-1); }
+@media (max-width: 640px) { .box { padding: var(--sp-4); } .acts { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap"><section class="box" id="box" aria-labelledby="t"></section></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const R = { see: [['eye', 'Your projects and their tasks', 'To let you choose what you work on'], ['users', 'Names of people in those projects', 'To show who else is timing the same task']], change: [['edit', 'Your own time entries', 'It adds and corrects hours, never those of others']], opt: [['calendar', 'Your calendar', 'To suggest times from your meetings'], ['mail', 'Send you a weekly summary by email', 'Mondays at 8 am']], never: 'It cannot see budgets, invoices or messages, and never your password.' };
+let mode, opt, busy, note;
+const li = ([i, n, w], x = '') => `<li class="${x}">${ui.icon(i)}<span>${n}<small>${w}</small></span><span></span></li>`;
+const opts = (sw) => `<section class="sec"><h2>${sw ? 'Extras you can switch' : 'Only if you want'}</h2><ul class="r">${R.opt.map(([i, n, w], k) => `<li>${ui.icon(i)}<label for="o${k}">${n}<small>${w}</small></label><input class="${sw ? 'ui-switch' : 'ui-check'}" type="checkbox"${sw ? ' role="switch"' : ''} id="o${k}"${opt[k] ? ' checked' : ''}></li>`).join('')}</ul></section>`;
+const base = (never = true) => `<section class="sec"><h2>It can see</h2><ul class="r">${R.see.map((r) => li(r)).join('')}</ul></section><section class="sec"><h2>It can change</h2><ul class="r">${R.change.map((r) => li(r)).join('')}</ul></section>`;
+const head = (t, s) => `<header class="hd"><span>${ui.icon('clock')}</span><div><h1 id="t" tabindex="-1">${t}</h1><p class="ui-muted">${s}</p></div></header>`;
+function draw(f) {
+  const nv = `<p class="ui-small ui-muted">${R.never} Your data goes to Fenwick Software in Australia. <button class="ui-link" data-pol aria-expanded="false">How they use it</button></p><p class="ui-small" id="pol" hidden>Kept while the app is added, deleted 30 days after you remove it, never sold.</p>`;
+  el('box').innerHTML = {
+    ask: () => head('Add Hourglass Timer?', 'By Fenwick Software, used by 1,900 companies') + base() + opts() + nv + (note ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p>It was not added: Fenwick Software did not answer. Nothing was shared.</p></div></div>` : '') + `<div class="acts"><button class="ui-btn" data-a="no">Do not add</button><button class="ui-btn ui-btn--primary" data-a="yes"${busy ? ' aria-busy="true"' : ''}>${note ? 'Try again' : 'Allow and add'}</button></div>`,
+    added: () => head('What Hourglass Timer may do', 'Added today by you') + base() + opts(1) + nv + `<div class="acts"><button class="ui-btn ui-btn--danger-quiet" data-a="rm">Remove app and all access</button></div>`,
+    more: () => head('Hourglass Timer wants to do more', 'Version 5 is ready. Version 4 keeps working if you say no.') + `<section class="sec"><h2>New</h2><ul class="r">${li(['cash', 'See hourly rates in your projects', 'To show what your time is worth'], 'is-new')}</ul></section><details><summary>What it may do already</summary>${base()}</details>` + `<div class="acts"><button class="ui-btn" data-a="stay">Stay on version 4</button><button class="ui-btn ui-btn--primary" data-a="up">Allow and update</button></div>`,
+    admin: () => head('Ask to add Hourglass Timer', 'At Marlowe Home, admins decide about new apps') + base() + `<div class="ui-field"><label class="ui-label" for="why">Why do you need it?</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-a="send">Send to Priya Nair</button></div>`,
+    out: () => head('Hourglass Timer', 'By Fenwick Software') + `<p>${note}</p><div class="acts"><button class="ui-btn" data-a="again">Add it</button></div>`,
+    sent: () => head('Your request is with Priya Nair', 'Sent just now') + `<p>You get an email when she has decided. Until then nothing is shared with Hourglass Timer.</p><div class="acts"><button class="ui-btn" data-a="back">Withdraw request</button></div>` }[mode]();
+  if (f) { el('t').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(el('box')); }
+}
+el('box').addEventListener('change', (e) => { const k = e.target.id.slice(1); if (e.target.id[0] !== 'o') return; opt[k] = e.target.checked; if (mode === 'added') ui.toast(`${R.opt[k][1]}: ${e.target.checked ? 'allowed' : 'no longer allowed'}`); });
+el('box').addEventListener('click', (e) => { const p = e.target.closest('[data-pol]'); if (p) { el('pol').hidden = !el('pol').hidden; p.setAttribute('aria-expanded', !el('pol').hidden); return; }
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const go = (m, n = '') => { mode = m; note = n; draw(1); };
+  if (a === 'yes') { busy = 1; e.target.closest('button').setAttribute('aria-busy', 'true'); setTimeout(() => { busy = 0; go('added'); ui.toast('Hourglass Timer was added'); }, 900); }
+  if (a === 'no') go('out', 'Not added. Nothing was shared.'); if (a === 'rm') { go('out', 'Removed. It has no access any more. Your time entries stay.'); } if (a === 'again') go('ask');
+  if (a === 'stay') { mode = 'added'; note = ''; draw(1); ui.toast('Version 4 stays. It does not see hourly rates.'); } if (a === 'up') { R.see.push(['cash', 'Hourly rates in your projects', 'Allowed today']); go('added'); ui.toast('Hourglass Timer is now version 5'); }
+  if (a === 'send') { if (!el('why').value.trim()) { el('why-e').hidden = false; el('why-e').innerHTML = `${ui.icon('alert', 'sm')}<span>One sentence helps her decide</span>`; el('why').setAttribute('aria-invalid', 'true'); return el('why').focus(); } go('sent'); } if (a === 'back') go('admin'); });
+document.addEventListener('ui:state', () => { const s = ui.state; opt = [false, false]; busy = 0; note = s === 'not-added' ? 'x' : ''; mode = { added: 'added', 'wants-more': 'more', 'needs-admin': 'admin' }[s] || 'ask'; draw(); });
+</script>
+</body>
+</html>

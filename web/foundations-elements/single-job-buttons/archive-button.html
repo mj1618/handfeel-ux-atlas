@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 16px; border-top: 1px solid var(--line); } .rows li:first-child .row { border-top: 0; }
+  .row > .ui-two { flex: 1; min-width: 0; } .row > .ui-btn { flex: none; }
+  .ui-tabs { padding-inline: 16px; }
+  .none { margin: 0; padding: 32px 16px; text-align: center; color: var(--text-muted); }
+  .page { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .page__in { padding: 16px; display: grid; gap: 12px; justify-items: start; } .page h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .page p { margin: 0; }
+  .put { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 8px 10px 16px; background: var(--surface-2); } .put p { flex: 1 1 150px; min-width: 0; }
+  .stack { display: grid; gap: 28px; align-content: start; } .stack .cell { padding-top: 10px; }
+  @media (max-width: 640px) { .keys { display: none; } }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Archive button</h1>
+<section class="cell c7"><h2>In a list: it moves out, with Undo</h2>
+  <div class="ui-card">
+    <div class="ui-tabs" role="tablist" aria-label="Projects"><button class="ui-tab" role="tab" aria-controls="active" id="tabA">Projects <span class="ui-tab__n" id="nA"></span></button><button class="ui-tab" role="tab" aria-controls="archived" id="tabB">Archived <span class="ui-tab__n" id="nB"></span></button></div>
+    <div id="active"><ul class="rows" id="listA"></ul><p class="none" id="noneA" hidden>No projects here. Archived ones are one tab away.</p></div>
+    <div id="archived"><ul class="rows" id="listB"></ul><p class="none" id="noneB" hidden>Nothing archived yet. What you archive is kept here and can come back.</p></div>
+  </div>
+  <p class="note keys">With the focus on a row, <kbd class="ui-kbd">E</kbd> archives it.</p>
+</section>
+<div class="c5 stack">
+<section class="cell"><h2>On its own page: a line says so</h2>
+  <div class="page" id="page"><div class="put" id="put" hidden><p>Archived today by you. Nobody can change it.</p><button class="ui-btn ui-btn--sm" id="back">Restore</button></div>
+    <div class="page__in"><h3>Summer catalogue</h3><p class="ui-muted">Aroha Ngata, finished 19 December</p><button class="ui-btn" id="put-away"><i data-ui-icon="archive"></i>Archive project</button></div></div>
+</section>
+<section class="cell"><h2>By itself after some time</h2>
+  <div class="ui-field"><label class="ui-label" for="after">Archive finished projects</label><span class="ui-select"><select id="after" aria-describedby="next"><option value="30">After 30 days</option><option value="90" selected>After 90 days</option><option value="365">After a year</option><option value="0">Never</option></select></span><p class="ui-help" id="next"></p></div>
+</section></div>
+<section class="cell c3"><h2>In a row</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-show aria-label="Archive" data-ui-tip="Archive" data-ui-tip-key="e"><i data-ui-icon="archive"></i></button></section>
+<section class="cell c3"><h2>On a page</h2><button class="ui-btn" data-show><i data-ui-icon="archive"></i>Archive</button></section>
+<section class="cell c3"><h2>In a menu</h2><button class="ui-btn" data-ui-menu="more">More<i data-ui-icon="chevron-down sm"></i></button><div class="ui-menu" id="more" popover><button class="ui-menu__item" data-show><i data-ui-icon="archive"></i><span>Archive</span><kbd>E</kbd></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger"><i data-ui-icon="trash"></i><span>Delete</span></button></div></section>
+<section class="cell c3"><h2>The way back</h2><button class="ui-btn" data-show="Restored"><i data-ui-icon="undo"></i>Restore</button></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const items = [
+  { id: 1, name: 'Shop fit-out', who: 'Harbour Bakery', note: 'In progress' },
+  { id: 2, name: 'Van signage', who: 'Aroha Ngata', done: '2026-12-19' },
+  { id: 3, name: 'Website refresh', who: 'Priya Raghunathan', done: '2026-12-12' },
+  { id: 4, name: 'Annual stocktake and warehouse relabelling', who: 'Fitzgerald-Nakamura Holdings', done: '2026-11-20' },
+  { id: 5, name: 'Office move', who: 'Thornbury School', done: '2026-10-04' },
+  { id: 6, name: 'Till upgrade', who: 'Harbour Bakery', done: '2026-08-02', put: '1 November, by itself' },
+  { id: 7, name: 'Winter price list', who: 'Lindgren Supplies', done: '2026-06-30', put: '14 August by Imogen Kerr' },
+];
+const day = (iso) => ui.date.fromIso(iso), short = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+const btn = (it) => it.put ? `<button class="ui-btn" data-restore="${it.id}" aria-label="Restore ${esc(it.name)}">Restore</button>`
+  : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" data-archive="${it.id}" aria-label="Archive ${esc(it.name)}" data-ui-tip="Archive" data-ui-tip-key="e">${ui.icon('archive')}</button>`;
+const row = (it) => `<li data-id="${it.id}"><div class="row"><span class="ui-two ui-two--wrap"><span>${esc(it.name)}</span><small>${it.put ? `Archived ${esc(it.put)}` : `${esc(it.who)}, ${it.done ? `finished ${short(day(it.done))}` : 'in progress'}`}</small></span>${btn(it)}</div></li>`;
+function draw() {
+  const a = items.filter((i) => !i.put), b = items.filter((i) => i.put).sort((x, y) => (y.at || 0) - (x.at || 0));
+  $('listA').innerHTML = a.map(row).join(''); $('listB').innerHTML = b.map(row).join('');
+  $('nA').textContent = a.length; $('nB').textContent = b.length; $('noneA').hidden = a.length > 0; $('noneB').hidden = b.length > 0;
+}
+function move(it, away) {
+  const li = document.querySelector(`li[data-id="${it.id}"]`), list = li.parentElement, had = list.contains(document.activeElement), at = [...list.children].indexOf(li), was = { put: it.put, at: it.at };
+  it.put = away ? 'today by you' : undefined; it.at = away ? Date.now() : undefined;
+  const after = () => { draw(); ui.settle(list); if (had) (list.children[Math.min(at, list.children.length - 1)]?.querySelector('button') || $(away ? 'tabB' : 'tabA')).focus({ preventScroll: true }); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) after(); else li.animate([{ height: `${li.offsetHeight}px`, opacity: 1 }, { height: 0, opacity: 0 }], { duration: 180, easing: 'ease-out' }).onfinish = after;
+  ui.toast(away ? `${it.name} archived${it.done ? '' : '. Its reminders are off'}` : `${it.name} is back in Projects`, { action: 'Undo', onAction: () => { Object.assign(it, was); draw(); document.querySelector(`li[data-id="${it.id}"] button`)?.focus({ preventScroll: true }); } });
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-archive]'), r = e.target.closest('[data-restore]'), s = e.target.closest('[data-show]');
+  if (a) move(items.find((i) => i.id === +a.dataset.archive), true);
+  if (r) move(items.find((i) => i.id === +r.dataset.restore), false);
+  if (s) ui.toast(s.dataset.show || 'Archived', { action: 'Undo', onAction() {} });
+});
+$('listA').addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); if (!e.repeat) e.target.closest('li')?.querySelector('[data-archive]').click(); } });
+const page = (on, focus) => { $('put').hidden = !on; $('put-away').hidden = on; if (focus) { const b = $(on ? 'back' : 'put-away'); ui.settle(b); b.focus(); } };
+$('put-away').onclick = () => { page(true, true); ui.say('Summer catalogue archived'); }; $('back').onclick = () => { page(false, true); ui.say('Summer catalogue restored'); };
+const next = () => {
+  const n = +$('after').value, done = items.filter((i) => i.done && !i.put).map((i) => ({ i, on: ui.date.addDays(day(i.done), n) })).sort((x, y) => x.on - y.on), now = done.filter((d) => d.on <= ui.date.today());
+  $('next').textContent = !n ? 'Projects stay in the list until somebody archives them.' : now.length ? `${now.length === 1 ? now[0].i.name : `${now.length} projects`} will move tonight. You can restore ${now.length === 1 ? 'it' : 'them'} at any time.` : done.length ? `Next: ${done[0].i.name}, on ${short(done[0].on)}.` : 'Nothing is waiting to be archived.';
+};
+$('after').onchange = next;
+const base = items.map((i) => i.put);
+document.addEventListener('ui:state', () => {
+  items.forEach((i, n) => { i.put = base[n]; });
+  if (ui.state === 'all-archived') items.forEach((i) => { i.put ||= 'today by you'; });
+  if (ui.state === 'nothing-archived') items.splice(5);
+  draw(); next(); page(ui.state === 'all-archived');
+  if (ui.state === 'archived-list' || ui.state === 'nothing-archived') queueMicrotask(() => setTimeout(() => $('tabB').click()));
+});
+</script>
+</body>
+</html>

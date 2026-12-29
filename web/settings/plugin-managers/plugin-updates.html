@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin updates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.grp { display: grid; gap: var(--sp-1); } .grp h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .grp > p { margin: 0 0 var(--sp-2); }
+.up { padding: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); } .up:first-child { border-top: 0; }
+.up__top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; } .up__top > div:first-child { flex: 1 1 260px; min-width: 0; }
+.up b { font-weight: 600; } .up p { margin: 0; } .ver { color: var(--text-muted); font-size: var(--fs-13); } .up ul { margin: 0; padding-left: 18px; } .up li + li { margin-top: 4px; }
+.up__acts { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; } .up .bad { color: var(--bad); } .up .warn { font-weight: 500; }
+@media (max-width: 640px) { .up__acts { width: 100%; } .up__acts .ui-btn:not(.ui-btn--ghost) { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#plugins">Plugins</a></li><li aria-current="page">Updates</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions" id="allbox"><button class="ui-btn ui-btn--primary" id="all"></button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-stack ui-stack--lg" id="body"></div>
+  <section class="ui-stack" id="auto"><div class="ui-heading ui-heading--rule"><h2>Update by itself</h2></div><fieldset class="ui-choices"><legend class="ui-sr">Which updates happen by themselves</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="a" checked><span class="ui-choice__text"><span>Security fixes only</span><span class="ui-small ui-muted">Between 2 and 4 am, with a copy to go back to</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="a"><span class="ui-choice__text"><span>Everything, except updates that change how you work</span><span class="ui-small ui-muted">Those always wait for you here</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="a"><span>Nothing</span></label></fieldset></section>
+</main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const UP = [
+  { id: 'reviews', g: 'now', name: 'Review Stars', from: '2.8.4', to: '2.8.5', one: 'Closes a security hole: strangers could read customer emails.', news: ['Customer emails are no longer in the page source', 'Nothing else changes'], date: '27 Dec' },
+  { id: 'labels', g: 'safe', name: 'Parcel Labels', from: '4.2.1', to: '4.3.0', one: 'Prints several labels on one A4 sheet.', news: ['Four labels on one A4 sheet', 'Remembers the last printer', 'Fixes cut-off names longer than 30 letters'], date: '18 Dec' },
+  { id: 'barcode', g: 'safe', name: 'Barcode Sheets for Thermal and A4 Label Printers', from: '6.0.0', to: '6.0.2', one: 'Two small fixes.', news: ['Prints the dollar sign on older thermal printers', 'Starts faster'], date: '9 Dec' },
+  { id: 'loyalty', g: 'look', name: 'Loyalty Points', from: '5.2.7', to: '6.0.0', one: 'Points will expire after 12 months. Now they never do.', news: ['Points expire 12 months after the last order. 214 of your customers would lose points on day one', 'You can switch expiry off in its settings after the update', 'It also asks to see birthdays'], date: '1 Dec' },
+];
+const G = { now: ['Do this today', 'A fault that others can use against you.'], safe: ['Safe to update', 'Nothing you do changes.'], look: ['Look first', 'These change how your shop works.'] };
+let list, opened, okDate = 'today at 8:40 am', fail = false;
+const left = () => list.filter((u) => !u.s || u.s === 'failed');
+function row(u) {
+  const acts = u.s === 'run' ? '<span class="ui-row ui-muted"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Updating</span>' : u.s === 'wait' ? '<span class="ui-muted">Waiting</span>' : u.s === 'done' ? `<span class="ui-row">${ui.icon('check', 'sm')}Updated</span><button class="ui-btn ui-btn--sm" data-back aria-label="Go back to ${esc(u.name)} ${u.from}">Go back to ${u.from}</button>`
+    : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-news aria-expanded="${opened.has(u.id)}" aria-controls="n-${u.id}">What is new</button><button class="ui-btn ui-btn--sm" data-up aria-label="${u.s === 'failed' ? 'Try again: ' : 'Update '}${esc(u.name)}">${u.s === 'failed' ? 'Try again' : 'Update'}</button>`;
+  return `<li class="up" data-id="${u.id}"><div class="up__top"><div><b>${esc(u.name)}</b> <span class="ver ui-num">${u.s === 'done' ? u.to : `${u.from} to ${u.to}`}</span><p class="${u.g === 'look' ? 'warn' : 'ui-muted'}">${u.one}</p></div><div class="up__acts">${acts}</div></div>
+    ${u.s === 'failed' ? `<p class="bad" role="alert">The update did not finish: the download broke off. ${u.from} is still running and nothing was changed.</p>` : ''}
+    <div id="n-${u.id}"${opened.has(u.id) && !u.s ? '' : ' hidden'}><ul>${u.news.map((n) => `<li>${n}</li>`).join('')}</ul><p class="ui-small ui-muted" style="margin-top:8px">Released ${u.date}</p></div></li>`;
+}
+function draw() {
+  const n = left().length, safe = list.filter((u) => u.g !== 'look' && (!u.s || u.s === 'failed')).length, off = ui.state === 'offline';
+  el('h').textContent = off ? 'Updates could not be checked' : n ? `${plural(n, 'update')} for your plugins` : 'All plugins are up to date';
+  el('lead').textContent = off ? 'The plugin store did not answer. Last checked yesterday at 8:40 am.' : n ? `6 other plugins are up to date. Checked ${okDate}.` : `9 plugins checked ${okDate}.`;
+  el('allbox').hidden = !(off || safe > 1); el('all').textContent = off ? 'Check again' : `Update the ${safe} safe ones`; el('all').classList.toggle('ui-btn--primary', !off); el('all').disabled = list.some((u) => u.s === 'run');
+  el('body').innerHTML = off ? '' : Object.entries(G).map(([k, [t, d]]) => { const r = list.filter((u) => u.g === k); return r.length ? `<section class="grp"><h2>${t}</h2><p class="ui-muted">${d}</p><ul class="ui-card" style="list-style:none;margin:0;padding:0">${r.map(row).join('')}</ul></section>` : ''; }).join('') || (n ? '' : '<div class="ui-empty"><h3>Nothing to do</h3><p>New versions turn up here with what they change.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Check again</button></div></div>');
+  el('auto').hidden = off;
+}
+async function run(ids) {
+  ids.forEach((id) => { list.find((u) => u.id === id).s = 'wait'; }); draw();
+  for (const id of ids) { const u = list.find((x) => x.id === id); u.s = 'run'; draw(); await new Promise((r) => setTimeout(r, 1100)); if (fail && id === 'labels') { u.s = 'failed'; fail = false; } else u.s = 'done'; draw(); }
+  const bad = ids.filter((id) => list.find((u) => u.id === id).s === 'failed').length; ui.say(`${ids.length - bad} updated${bad ? `, ${bad} did not finish` : ''}`);
+  if (document.activeElement === document.body) (ids.length > 1 ? el('h') : $(`[data-id="${ids[0]}"] .up__acts button:last-child`) || el('h')).focus({ preventScroll: true });
+}
+el('all').onclick = () => { if (ui.state === 'offline') { ui.setState('default'); return; } run(list.filter((u) => u.g !== 'look' && (!u.s || u.s === 'failed')).map((u) => u.id)); };
+el('body').addEventListener('click', (e) => {
+  if (e.target.closest('#again')) { okDate = 'just now'; draw(); el('again').focus(); return ui.toast('No new versions'); }
+  const li = e.target.closest('.up'); if (!li) return; const u = list.find((x) => x.id === li.dataset.id), b = e.target.closest('button'); if (!b) return;
+  if ('news' in b.dataset) { opened.has(u.id) ? opened.delete(u.id) : opened.add(u.id); draw(); $(`[data-id="${u.id}"] [data-news]`).focus({ preventScroll: true }); }
+  if ('up' in b.dataset) run([u.id]);
+  if ('back' in b.dataset) { u.s = ''; draw(); $(`[data-id="${u.id}"] [data-up]`).focus({ preventScroll: true }); ui.toast(`${u.name} ${u.from} is running again`); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'up-to-date' ? [] : UP.map((u) => ({ ...u })); opened = new Set(['loyalty']); fail = s === 'one-fails'; if (fail) list.find((u) => u.id === 'labels').s = 'failed', fail = false; okDate = 'today at 8:40 am'; draw(); });
+</script>
+</body>
+</html>

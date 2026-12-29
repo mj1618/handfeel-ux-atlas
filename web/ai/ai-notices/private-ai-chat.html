@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private AI chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 48px; align-items: start; } .grid.is-one { grid-template-columns: minmax(0, 600px); justify-content: center; } .grid.is-one > :not(.is-shown) { display: none; }
+  .grid > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .grid { gap: 32px; } .card { padding: var(--sp-4); } }
+  /* ---- this option ---- */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100dvh; } .hist { padding: 16px 12px; border-right: 1px solid var(--line); background: var(--bg); } .hist h2 { padding: 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin: 16px 0 4px; } .hist .ui-list__row { font-size: var(--fs-14); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 100dvh; } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-bottom: 1px solid var(--line); } .bar b { font-size: var(--fs-16); }
+  .in { width: 100%; max-width: 720px; margin: 0 auto; padding: 24px; min-width: 0; } #body { align-self: start; } .dock { position: sticky; bottom: 0; padding-top: 0; padding-bottom: 16px; display: grid; gap: 8px; } .dock .fine { text-align: center; }
+  .start { display: grid; gap: 8px; padding-top: 12vh; justify-items: center; text-align: center; } .start ul { text-align: left; margin-top: 12px; display: grid; gap: 8px; } .start li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .start li .ui-icon { color: var(--text-muted); }
+  .is-private main { background: var(--surface-2); } .is-private .bar { background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .is-private .bar .ui-btn { background: transparent; color: var(--on-strong); border-color: currentColor; } .is-private .bar .ui-btn:hover { background: color-mix(in oklab, var(--on-strong) 16%, var(--strong)); } .is-private .said { background: var(--surface); border: 1px solid var(--line-press); } .is-private .box { border-style: dashed; border-width: 2px; border-color: var(--text-muted); } .is-private .bar :focus-visible { outline-color: var(--on-strong); }
+  .bar .name { display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .hist { display: none; } .bar { padding-inline: 16px; } .in { padding-inline: 16px; } .start { padding-top: 5vh; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="app" id="app"><aside class="hist" aria-label="Earlier chats"><button class="ui-btn ui-btn--block" id="new"><i data-ui-icon="plus"></i>New chat</button><h2>Earlier chats</h2><ul class="ui-list ui-list--flush" id="hist"></ul></aside>
+  <main><div class="bar" id="bar"></div><div class="in" id="body"></div><div class="in dock"><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" aria-describedby="line"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form><p class="fine" id="line"></p></div></main></div>
+<dialog class="ui-dialog ui-dialog--sm" id="end" aria-labelledby="eh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="eh">Leave this private chat?</h2></div><div class="ui-dialog__body"><p>It is not in your list, so you cannot open it again.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Stay</button><button class="ui-btn" data-ui-close="keep">Keep as a normal chat</button><button class="ui-btn ui-btn--primary" data-ui-close="leave">Leave</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const OLD = ['Overdue invoices', 'Reply to Kestrel Print Studio', 'November and October', 'Text for the standing desk']; let priv, talk, hist, timer, goal;
+const app = $('#app'), ASK = 'How do I tell my team that I am leaving in March?', ANS = 'Tell your manager first, then the team on the same day. Keep it short: that you are leaving, when, and who takes over what. You do not have to say why.';
+function draw(focus) { app.classList.toggle('is-private', priv);
+  $('#hist').innerHTML = hist.map((h, i) => `<li><button class="ui-list__row" type="button" data-h="${i}" style="width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer"><span class="ui-truncate">${esc(h)}</span></button></li>`).join('');
+  $('#bar').innerHTML = priv ? `<span class="name">${icon('eye-off')}<b>Private chat</b></span><span class="btns">${talk.length ? '<button class="ui-btn ui-btn--sm" type="button" data-a="keep">Keep this chat</button>' : ''}<button class="ui-btn ui-btn--sm" type="button" data-a="off">${talk.length ? 'Leave' : 'Switch off'}</button></span>` : `<b>${talk.length ? esc(talk[0][1].slice(0, 40)) : 'New chat'}</b><button class="ui-btn ui-btn--sm" type="button" data-a="on">${icon('eye-off')}${talk.length ? 'New private chat' : 'Private chat'}</button>`;
+  $('#say').placeholder = priv ? 'Ask privately' : 'Ask a question'; $('#line').textContent = priv ? 'Not saved and not remembered.' : 'Saved in your chats.';
+  $('#body').innerHTML = talk.length ? `<div class="talk" role="log" aria-label="Chat">${talk.map(([w, t]) => w === 'me' ? `<p class="said">${esc(t)}</p>` : w === 'busy' ? '<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Working</p>' : `<p class="reply">${t}</p>`).join('')}</div>` : priv ? `<div class="start"><h1 tabindex="-1">This chat stays out of your list</h1><ul><li>${icon('check')}<span>It is not in your chats, and it is not remembered</span></li><li>${icon('check')}<span>It is not used to improve the AI</span></li><li>${icon('check')}<span>It does not know what you told it before</span></li><li>${icon('info')}<span>A copy is kept for 30 days for safety checks, then deleted. Administrators at Marlowe Office Supply cannot open it.</span></li></ul></div>` : `<div class="start"><h1 tabindex="-1">What would you like to know?</h1><p class="ui-muted">This chat is saved, and the assistant may remember things from it.</p></div>`;
+  if (focus) $(focus)?.focus({ preventScroll: true }); }
+function start(p, focus = '#say') { clearTimeout(timer); priv = p; talk = []; draw(focus); ui.say(p ? 'Private chat is on. This chat is not saved.' : 'Normal chat. This chat is saved.'); }
+const leave = (then) => { if (priv && talk.length) { goal = then; ui.open('end'); } else then(); };
+const openOld = (i) => { clearTimeout(timer); priv = false; talk = [['me', hist[i]], ['ai', 'This is your earlier chat from the list.']]; draw('#say'); };
+function keep() { priv = false; const t = talk[0][1]; hist.unshift(t.length > 40 ? `${t.slice(0, 38)}…` : t); draw('#say'); ui.toast('Kept. It is in your chats now.', { action: 'Undo', onAction() { hist.shift(); priv = true; draw('#say'); } }); }
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a, h = e.target.closest('[data-h]'); if (a === 'on') start(true); if (a === 'off') leave(() => start(false)); if (a === 'keep') keep(); if (h) leave(() => openOld(+h.dataset.h)); });
+$('#new').onclick = () => leave(() => start(false)); $('#end').addEventListener('close', () => { const v = $('#end').returnValue; $('#end').returnValue = ''; setTimeout(() => { if (v === 'leave') goal(); if (v === 'keep') keep(); }); });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; if (!talk.length && !priv) hist.unshift(t.length > 40 ? `${t.slice(0, 38)}…` : t); talk = talk.filter((x) => x[0] !== 'busy'); talk.push(['me', t], ['busy', '']); draw(); $('.talk').lastElementChild.scrollIntoView({ block: 'nearest' }); clearTimeout(timer); timer = setTimeout(() => { talk.pop(); talk.push(['ai', /leav|team/i.test(t) ? ANS : /remember|know about me|who am i/i.test(t) && priv ? 'Nothing. In a private chat I do not see what you told me before.' : 'Here is a short answer. Tell me more if you want it in detail.']); draw(); $('.talk').lastElementChild.scrollIntoView({ block: 'nearest' }); }, 700); });
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); hist = [...OLD]; $('#say').value = ''; if ($('#end').open) $('#end').close(); priv = s !== 'normal-chat' && s !== 'kept'; talk = s === 'talking' || s === 'leaving' || s === 'kept' ? [['me', ASK], ['ai', ANS]] : []; if (s === 'kept') hist.unshift(`${ASK.slice(0, 38)}…`); goal = () => start(false); draw(); if (s === 'leaving') requestAnimationFrame(() => ui.open('end')); });
+</script>
+</body>
+</html>

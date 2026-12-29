@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marks in the text while writing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .app { max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } h1 { margin: 0 0 16px; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.01em; }
+  .paper { position: relative; } .paper > * { font: inherit; font-size: 17px; line-height: 30px; letter-spacing: 0; padding: 0; margin: 0; border: 0; white-space: pre-wrap; overflow-wrap: break-word; width: 100%; } .back { color: var(--text); } .paper textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .paper textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); color: transparent; } .paper:focus-within { outline: 2px solid var(--accent); outline-offset: 12px; border-radius: 2px; }
+  mark { padding: 0; color: inherit; font-weight: inherit; border-radius: 2px; background: none; box-shadow: none; text-decoration: none; text-underline-offset: 5px; } .m-long { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .m-word { text-decoration: underline solid var(--accent) 2px; } .m-passive { text-decoration: underline dotted var(--accent-2) 3px; } mark.on { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .side { position: sticky; top: 24px; display: grid; gap: 20px; } .side h2 { margin: 0; font-size: var(--fs-16); } .kinds { display: grid; gap: 4px; } .kinds .ui-choice { min-height: 32px; align-items: center; } .kinds .n { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .card { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .card p { margin: 0; } .card q { overflow-wrap: anywhere; } .card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; } .step { display: flex; align-items: center; justify-content: space-between; } .step div { display: flex; gap: 4px; }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 24px; gap: 24px; } h1 { font-size: var(--fs-24); line-height: 32px; } .side { position: static; } .cardbox { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 16px; } .cardbox .card { padding: 0; border: 0; } .cardbox .why { display: none; } html { --bar-bottom: 190px; } body { padding-bottom: 200px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="app">
+  <div><h1>How to set up a home office</h1><div class="paper"><div class="back" id="back" aria-hidden="true"></div><textarea id="text" aria-label="Text of the article" aria-describedby="sum" spellcheck="false"></textarea></div></div>
+  <aside class="side" aria-label="Marks in the text"><div class="cardbox"><div class="step"><h2 id="sum"></h2><div><button class="ui-btn ui-btn--icon ui-btn--sm" type="button" id="prev" data-ui-tip="Previous mark" data-ui-tip-side="bottom" data-ui-tip-key="shift+F8" aria-keyshortcuts="Shift+F8"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--icon ui-btn--sm" type="button" id="next" data-ui-tip="Next mark" data-ui-tip-side="bottom" data-ui-tip-key="F8" aria-keyshortcuts="F8"><i data-ui-icon="chevron-down"></i></button></div></div><div id="card"></div></div>
+    <div class="kinds" id="kinds" role="group" aria-label="What is marked"></div></aside>
+</div>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id), area = $('text');
+  const TEXT = `You need less space than you think. A wall of 90 cm is sufficient for a full day of work.
+
+Stand where the chair will go and pull it back as if you were getting up, because most people measure only the desk and forget that they also need about 75 cm behind it to sit down and stand up again. The number should be written down before you purchase any furniture.
+
+In order to avoid glare, put the window at your side. The desk is placed against the short wall if the room is narrow. Utilise one lamp with a warm light for the evening.`;
+  const WORDS = { 'in order to': 'to', utilise: 'use', purchase: 'buy', sufficient: 'enough', approximately: 'about', commence: 'start', assistance: 'help', additional: 'more', prior: 'before', obtain: 'get', numerous: 'many', demonstrate: 'show' };
+  const KIND = { long: ['Long sentences', 'This sentence has % words. Over 25 is hard to follow. Put a full stop where you would breathe.'], word: ['Difficult words', 'A shorter word says the same.'], passive: ['Who does it?', 'The sentence does not say who does this. Name the person: "you", "we" or a name.'] };
+  const FIX = [[/getting up, because most people measure only the desk and forget that they also need about 75 cm behind it to sit down and stand up again\./, 'getting up. Most people measure only the desk. You also need about 75 cm behind it.'], [/The number should be written down before you/, 'Write the number down before you'], [/The desk is placed against/, 'Put the desk against']];
+  const show = { long: true, word: true, passive: true }, skip = new Set(); let list = [], cur = -1, timer;
+  function find() {
+    const t = area.value, out = [], add = (kind, at, s, rep) => { if (show[kind] && !skip.has(kind + s)) out.push({ kind, at, end: at + s.length, s, rep }); };
+    for (const m of t.matchAll(/[^.!?\n]+[.!?]?/g)) { const n = (m[0].match(/[\p{L}\p{N}']+/gu) || []).length, lead = m[0].search(/\S|$/), s = m[0].slice(lead), at = m.index + lead; if (n > 25) { const f = FIX.find(f => f[0].test(s)); add('long', at, s, f && s.replace(...f)); out.at(-1)?.s === s && (out.at(-1).n = n); }
+      const p = /\b(?:is|are|was|were|be|been) (?!enough)[a-z]+(?:ed|ten|en)\b/.exec(s); if (p) { const f = FIX.find(f => f[0].test(s)), whole = f && f[0].exec(s); add('passive', at + p.index, p[0], undefined); const o = out.at(-1); if (whole && o?.kind === 'passive' && n <= 25) o.full = { at: at + whole.index, end: at + whole.index + whole[0].length, rep: f[1] }; } }
+    for (const m of t.matchAll(new RegExp(`\\b(${Object.keys(WORDS).join('|')})\\b`, 'gi'))) { const r = WORDS[m[0].toLowerCase()]; add('word', m.index, m[0], m[0][0] === m[0][0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); }
+    return out.sort((a, b) => a.at - b.at || b.end - a.end);
+  }
+  function paint() { // A long sentence may hold smaller marks, so the text is cut at every edge.
+    const t = area.value, edges = [...new Set([0, t.length, ...list.flatMap(m => [m.at, m.end])])].sort((a, b) => a - b); let h = '';
+    for (let i = 0; i < edges.length - 1; i++) { const [a, b] = [edges[i], edges[i + 1]], hit = list.filter(m => m.at <= a && m.end >= b), s = ui.escape(t.slice(a, b)); h += hit.length ? `<mark class="${hit.map(m => 'm-' + m.kind + (m === list[cur] ? ' on' : '')).join(' ')}">${s}</mark>` : s; } $('back').innerHTML = h + '\n';
+  }
+  const visible = () => { const m = list[cur]; if (!m) return; const r = $('back').querySelector('.on')?.getBoundingClientRect(), low = innerHeight - (matchMedia('(max-width: 860px)').matches ? 210 : 40); if (r && (r.top < 40 || r.bottom > low)) scrollBy({ top: r.top - innerHeight / 3 }); };
+  function side() {
+    const all = find(), m = list[cur], n = list.length; $('sum').textContent = n ? `${n} ${n === 1 ? 'mark' : 'marks'}` : 'No marks left'; $('prev').disabled = $('next').disabled = !n;
+    $('card').innerHTML = m ? `<div class="card" style="margin-top:8px"><p class="ui-small ui-muted">${KIND[m.kind][0]}</p><p><q>${ui.escape(m.s.length > 60 ? m.s.slice(0, 56).replace(/\s\S*$/, '') + ' ...' : m.s)}</q></p><p class="ui-small why">${KIND[m.kind][1].replace('%', m.n)}</p>${m.kind === 'long' && m.rep || m.full ? `<p class="ui-small">Suggested: ${ui.escape(m.full ? m.full.rep + ' ...' : m.rep)}</p>` : ''}<div class="row">${m.rep || m.full ? `<button class="ui-btn ui-btn--primary" type="button" id="rep">${m.kind === 'word' ? `Change to "${ui.escape(m.rep)}"` : 'Use this'}</button>` : ''}<button class="ui-btn" type="button" id="skip">Leave it</button></div></div>` : `<p class="ui-muted" style="margin:4px 0 0">${n ? 'Press a marked text to see what helps.' : 'Every sentence is easy to read.'}</p>`;
+    for (const k in show) $('n-' + k).textContent = show[k] ? all.filter(x => x.kind === k).length : 'Off';
+  }
+  $('kinds').innerHTML = Object.keys(show).map(k => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-kind="${k}" checked><span><mark class="m-${k}">${KIND[k][0]}</mark></span><span class="n ui-muted" id="n-${k}"></span></label>`).join('');
+  function run(keep) { const old = list[cur]; list = find(); cur = keep && old ? list.findIndex(m => m.kind === old.kind && m.s === old.s) : -1; paint(); side(); }
+  function choose(i, caret) { if (!list.length) return; cur = (i + list.length) % list.length; paint(); side(); visible(); const m = list[cur]; if (caret) { area.focus({ preventScroll: true }); area.setSelectionRange(m.at, m.at); } ui.say(`${KIND[m.kind][0]}: ${m.s}`); }
+  area.addEventListener('input', () => { const grown = area.value; list = list.filter(m => grown.slice(m.at, m.end) === m.s); cur = -1; paint(); clearTimeout(timer); timer = setTimeout(() => run(), 500); });
+  area.addEventListener('click', () => { const p = area.selectionStart; if (p !== area.selectionEnd) return; const hit = list.map((m, i) => [m, i]).filter(([m]) => m.at <= p && m.end >= p).sort((a, b) => (a[0].end - a[0].at) - (b[0].end - b[0].at))[0]; cur = hit ? hit[1] : -1; paint(); side(); });
+  const step = d => { const p = area.selectionStart; if (cur >= 0) return choose(cur + d, true); const i = d > 0 ? list.findIndex(m => m.at >= p) : list.findLastIndex(m => m.at < p); choose(i < 0 ? (d > 0 ? 0 : list.length - 1) : i, true); };
+  document.addEventListener('keydown', e => { if (e.key === 'F8' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); step(e.shiftKey ? -1 : 1); } });
+  $('next').addEventListener('click', () => step(1)); $('prev').addEventListener('click', () => step(-1));
+  $('kinds').addEventListener('change', e => { show[e.target.dataset.kind] = e.target.checked; run(); });
+  $('card').addEventListener('click', e => { const b = e.target.closest('button'), m = list[cur]; if (!b || !m) return; const i = cur;
+    if (b.id === 'rep') { const r = m.full ?? { at: m.at, end: m.end, rep: m.rep }; area.focus({ preventScroll: true }); area.setSelectionRange(r.at, r.end); document.execCommand('insertText', false, r.rep); clearTimeout(timer); ui.say('Changed'); }
+    else { skip.add(m.kind + m.s); ui.toast('Left as it is', { action: 'Undo', onAction() { skip.delete(m.kind + m.s); run(); } }); }
+    run(); if (list.length) choose(Math.min(i, list.length - 1), true); else area.focus(); ui.settle($('card')); });
+  document.addEventListener('ui:state', () => { const s = ui.state === 'marked' ? 'default' : ui.state; area.value = TEXT; if (s === 'no-marks') area.value = 'You need less space than you think. A wall of 90 cm is enough for a full day of work.\n\nPut the window at your side. Then there is no glare on the screen.'; if (s === 'only-long-sentences') { show.word = show.passive = false; document.querySelectorAll('[data-kind]').forEach(b => b.checked = show[b.dataset.kind]); } run(); if (s === 'default') { cur = 0; list.findIndex(m => m.kind === 'long') >= 0 && (cur = list.findIndex(m => m.kind === 'long')); paint(); side(); } });
+</script>
+</body>
+</html>

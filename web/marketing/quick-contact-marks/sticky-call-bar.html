@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call and message bar on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+[tabindex="-1"]:focus { outline: 0; }
+main { width: min(1080px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.fine, figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .forms figure { display: flex; flex-direction: column; gap: 16px; } .forms figure > div { flex: 1; display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 172px; min-width: 0; padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; }
+.tap { display: inline-flex; align-items: center; min-height: 32px; }
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); } .dot--good { background: var(--good); } .dot--warn { background: var(--warn); } .dot--off { background: none; box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+.line { display: inline-flex; align-items: center; gap: 8px; }
+/* A phone with a web page in it */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: space-between; gap: 32px; } .phones figure { display: grid; gap: 12px; text-align: center; }
+.phone { position: relative; display: flex; flex-direction: column; height: 600px; overflow: hidden; border: 1px solid var(--line-field); border-radius: 32px; background: var(--surface); text-align: start; }
+.phone__url { display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 40px; padding: 0 20px; background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); }
+.phone__page { flex: 1; min-height: 0; overflow: auto; padding: 20px 20px 96px; } .phone__page > * + * { margin-top: 12px; } .phone__page:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.phone__page h3 { font-size: 22px; line-height: 28px; } .rows li { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.pick { display: none; }
+.app { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--primary); color: var(--on-primary); } .app svg { width: 28px; height: 28px; } .app--lg { width: 72px; height: 72px; border-radius: 18px; } .app--lg svg { width: 42px; height: 42px; }
+/* The chat app somebody lands in */
+.talk { display: grid; gap: 16px; } .talk .ui-chat { min-height: 120px; align-content: end; } .talk form { display: grid; gap: 8px; } .talk textarea { min-height: 84px; }
+@media (max-width: 860px) {
+  main { width: calc(100% - 32px); padding-block: 20px 40px; } h2 { font-size: 24px; line-height: 30px; } .forms { grid-template-columns: minmax(0, 1fr); } .forms figure > div { min-height: 140px; }
+  .pick { display: flex; justify-content: center; margin-bottom: 16px; } .phones { grid-template-columns: minmax(0, 380px); justify-content: center; } .phones figure:not(.is-on) { display: none; } .phone { height: min(600px, calc(100vh - 150px)); min-height: 440px; }
+}
+/* This option */
+.bar { position: absolute; inset: auto 0 0; display: flex; gap: 8px; padding: 10px 12px 16px; border-top: 1px solid var(--line-press); background: var(--surface); transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .bar > * { flex: 1; min-width: 0; }
+.bar--three > * { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 4px; border-radius: var(--r-md); color: var(--text); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); text-decoration: none; border: 0; background: none; font-family: inherit; cursor: pointer; } .bar--three > *:hover { background: var(--wash-1); } .bar--three .is-main { background: var(--primary); color: var(--on-primary); } .bar--three .is-main:hover { background: var(--primary); filter: brightness(1.08); }
+.bar--round { inset: auto 16px 16px auto; padding: 0; border: 0; background: none; } .bar--round a { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); } .bar--round .ui-icon { width: 26px; height: 26px; }
+.phone.is-end .bar { transform: translateY(120%); visibility: hidden; } .contact { padding-top: 20px; } .contact .ui-btn { margin-top: 8px; } .phone .line { font-size: var(--fs-13); }
+.bar .ui-btn { white-space: normal; line-height: 18px; }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Call and message bar on a phone</h1>
+<div class="pick"><span class="ui-segment" role="group" aria-label="Form"><button aria-pressed="true" data-value="three">Three</button><button aria-pressed="false" data-value="two">Two</button><button aria-pressed="false" data-value="round">Round</button></span></div>
+<div class="phones">
+  <figure class="is-on" data-form="three"><div class="phone"></div><figcaption>Three buttons: call, message, directions</figcaption></figure>
+  <figure data-form="two"><div class="phone"></div><figcaption>Two buttons: call, and the online way</figcaption></figure>
+  <figure data-form="round"><div class="phone"></div><figcaption>Round call button, when calling is all that counts</figcaption></figure>
+</div></main>
+<script>
+/* Shared by all options of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PHONE = '(03) 7010 5528', MOBILE = '0491 570 006';
+const TOOTH = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 7c-2-1.600-6-2.600-8 .4-2 3 0 6.600.8 9.600.6 2.600.8 6 2.600 6 2 0 1.800-6 4.600-6s2.600 6 4.600 6c1.800 0 2-3.400 2.600-6 .8-3 2.800-6.600.8-9.600-2-3-6-2-8-.4z"/></svg>';
+$$('.app').forEach((a) => { a.innerHTML = TOOTH; });
+/* Opening hours, minutes after midnight, Sunday first. The demo stands at Monday 28 December 2026, 10:42 am */
+const HOURS = [null, [480, 1050], [480, 1050], [480, 1050], [480, 1140], [480, 1020], [540, 780]], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = (m) => (Math.floor(m / 60) % 12 || 12) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '') + (m < 720 ? ' am' : ' pm');
+/* What happens when somebody leaves the site: a phone would open its chat app, with the text already in the box */
+function openChat(text, { back, app = 'chat app', to = 'Harbour Street Dental', away = '' } = {}) {
+  let d = document.getElementById('talk'); d?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="talk"><div class="ui-dialog__head"><h2 class="ui-dialog__title">${esc(to)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Back to the website">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body talk"><p class="fine">You are now in your ${esc(app)}. ${esc(away || 'Nothing is sent until you press Send.')}</p><div class="ui-chat"></div><form><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg">Send</button></form></div></dialog>`);
+  d = document.getElementById('talk'); $('textarea', d).value = text; ui.open('talk'); if (back) d.addEventListener('close', () => $(back)?.focus());
+  const box = $('textarea', d); box.focus(); box.setSelectionRange(text.length, text.length);
+  $('form', d).addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) { box.focus(); return; } $('.ui-chat', d).insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(t)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent 10:42 am</span>`); box.value = ''; ui.say('Sent'); $('.ui-dialog__body .fine', d).textContent = away || 'Sent. The answer arrives here, in your ' + app + '.'; });
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-call], [data-map]'); if (!a) return; e.preventDefault(); ui.toast(a.hasAttribute('data-call') ? 'Your phone now shows ' + PHONE + ', ready to call' : 'Your maps app opens at 14 Harbour Street', { icon: 'phone', replace: true }); });
+/* On a phone one form is shown at a time */
+$$('.pick').forEach((p) => p.addEventListener('ui:change', (e) => $$('.phones figure').forEach((f) => f.classList.toggle('is-on', f.dataset.form === e.detail.value))));
+/* This option */
+function bar(form, closed) {
+  const call = 'href="tel:+61370105528" data-call', ask = 'type="button" data-ask';
+  if (form === 'three') return `<nav class="bar bar--three" aria-label="Contact"><a class="${closed ? '' : 'is-main'}" ${call}>${ui.icon('phone')}Call</a><button class="${closed ? 'is-main' : ''}" ${ask}>${ui.icon('chat')}Message</button><a href="#map" data-map>${ui.icon('map-pin')}Directions</a></nav>`;
+  if (form === 'two') return `<nav class="bar" aria-label="Contact">${closed ? `<button class="ui-btn ui-btn--xl" ${ask}>${ui.icon('chat')}Message</button>` : `<a class="ui-btn ui-btn--xl" ${call}>${ui.icon('phone')}Call</a>`}<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-book>Book online</button></nav>`;
+  return `<nav class="bar bar--round" aria-label="Contact"><a ${call} aria-label="Call ${PHONE}">${ui.icon('phone')}</a></nav>`;
+}
+const seen = [];
+function draw() { seen.splice(0).forEach((o) => o.disconnect()); const closed = ui.state === 'closed';
+  $$('.phones figure').forEach((f) => { const p = $('.phone', f), form = f.dataset.form; p.classList.remove('is-end');
+    p.innerHTML = `<div class="phone__url">${ui.icon('lock', 'sm')}harbourstreet.example</div><div class="phone__page" tabindex="0" role="region" aria-label="Website, ${form}"><p class="line"><span class="dot ${closed ? 'dot--off' : 'dot--good'}"></span>${closed ? 'Closed. Opens tomorrow 8 am' : 'Open until 5:30 pm'}</p><h3>Dentist in Geelong, open six days</h3><p class="ui-muted">Check-ups, fillings and same-day help when something hurts.</p><ul class="rows"><li><span>Check-up and clean</span><b>$189</b></li><li><span>Children’s check-up</span><b>$120</b></li><li><span>Filling</span><b>from $210</b></li><li><span>Tooth pain, same day</span><b>$95</b></li><li><span>Whitening</span><b>$480</b></li><li><span>Crown</span><b>from $1,650</b></li><li><span>Mouthguard</span><b>$160</b></li></ul><section class="contact"><h3>Reach us</h3><p class="ui-muted">14 Harbour Street, Geelong</p><a class="ui-btn ui-btn--lg ui-btn--block" href="tel:+61370105528" data-call>${ui.icon('phone')}Call ${PHONE}</a><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-ask>${ui.icon('chat')}Message us</button></section></div>` + bar(form, closed);
+    /* The page has the same buttons at its end: the bar steps aside there */
+    const o = new IntersectionObserver(([e]) => p.classList.toggle('is-end', e.isIntersecting), { root: $('.phone__page', p), threshold: .6 }); o.observe($('.contact', p)); seen.push(o);
+    if (ui.state === 'end-of-page') requestAnimationFrame(() => { const s = $('.phone__page', p); s.scrollTop = s.scrollHeight; }); }); }
+$('.phones').addEventListener('click', (e) => { if (e.target.closest('[data-ask]')) openChat('Hello, I have a question about ', { away: ui.state === 'closed' ? 'We are closed. The answer comes tomorrow from 8 am.' : '' }); if (e.target.closest('[data-book]')) ui.toast('The booking page opens here', { replace: true }); });
+document.addEventListener('ui:state', draw); draw();
+</script>
+</body>
+</html>

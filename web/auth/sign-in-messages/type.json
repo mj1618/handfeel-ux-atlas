@@ -1,9 +1,9 @@
 {
   "id": "sign-in-messages",
-  "name": "Check your email, link expired and account locked",
+  "name": "Sign-in messages: link sent, expired, locked, failed",
   "section": "auth",
   "job": "Tell people at the door what happened and give them the way on.",
-  "summary": "The small pages around sign-in: email sent, dead link, locked, suspended, signed out, was this you.",
+  "summary": "Small pages around sign-in: email sent, dead link, locked, failed, account exists, suspended, signed out.",
   "usefulness": 58,
   "aka": [
     "check your email page",
@@ -20,7 +20,25 @@
     "logged out page",
     "suspicious sign-in alert",
     "new device sign-in",
-    "was this you"
+    "was this you",
+    "sign-in failed",
+    "login failed page",
+    "auth error page",
+    "SSO error",
+    "sign-up denied",
+    "access denied at sign-in",
+    "wrong account",
+    "not in directory",
+    "trouble signing in",
+    "sign-in help",
+    "cannot log in",
+    "login problems",
+    "account already exists",
+    "email already registered",
+    "use another sign-in method",
+    "account linking",
+    "account conflict",
+    "popup blocked"
   ],
   "tags": [
     "account",
@@ -41,9 +59,19 @@
       "because": "Old links get pressed for months. One press for a new one saves a call to support."
     },
     {
+      "if": "People come in through a provider or their company, or call you because they cannot get in",
+      "use": "could-not-sign-you-in",
+      "because": "The provider sends them back with a code nobody understands. Say whose turn it is, and give one thing to press."
+    },
+    {
       "if": "You stop sign-in after several wrong passwords or codes",
       "use": "account-locked",
       "because": "The real owner is locked out too. Say until when, and let them in with another proof."
+    },
+    {
+      "if": "You offer more than one way to sign in or sign up",
+      "use": "account-exists-already",
+      "because": "People forget which button they pressed. Without this page they get a second, empty account and think their data is gone."
     },
     {
       "if": "People sign out, or are signed out by time or by another device",
@@ -111,6 +139,20 @@
         "Pay, or ask again",
         "The company",
         "Object, and take your data"
+      ],
+      "could-not-sign-you-in": [
+        "Back from a provider or company",
+        "Whose turn it is, and why",
+        "Ask, switch account, or email link",
+        "A rule, the provider, the browser",
+        "Choose the problem, write to support"
+      ],
+      "account-exists-already": [
+        "Signing up twice, or another button",
+        "Which way was used before",
+        "Go on the old way",
+        "You, by forgetting",
+        "Email me a link"
       ]
     }
   },
@@ -121,7 +163,9 @@
     "A button for the person's own mail service, when the address tells which one it is",
     "How long things last: links 15 to 60 minutes, locks 10 to 30 minutes, invitations 7 days",
     "A countdown in the button, or a clock time only",
-    "Was this you as a page, an email, or a banner after the next sign-in"
+    "Was this you as a page, an email, or a banner after the next sign-in",
+    "The error as a page of its own, or as a message above the sign-in form",
+    "Details for support: a short code and the time, with Copy"
   ],
   "pitfalls": [
     "One page for \"expired\", \"used\" and \"wrong\". People press the old link again and again. Say which one it is.",
@@ -135,7 +179,11 @@
     "Making No red and Yes large on \"Was this you?\". People press the easy one. Give both the same weight.",
     "A guessed place shown as a fact. Mobile networks can be a hundred kilometres off.",
     "A suspension that gives no rule, no date and no person, or that keeps people from their own data.",
-    "\"You are signed out\" while the company account is still open in the same browser."
+    "\"You are signed out\" while the company account is still open in the same browser.",
+    "\"Authentication failed\" or \"AADSTS50105\" as the whole message. Put the code in small print for support, and a sentence and a button on top.",
+    "Sending people back to the provider with the same wrong account. Ask it to show its list of accounts.",
+    "Joining two accounts because the addresses look the same, without proof that both are one person.",
+    "A help page for people who cannot sign in, behind the sign-in."
   ],
   "usedIn": [
     "banking-screen",
@@ -149,7 +197,8 @@
     "extra-checks",
     "transactional-emails",
     "profile-security",
-    "error-pages"
+    "error-pages",
+    "app-authorisation"
   ],
   "sources": [
     {
@@ -245,6 +294,22 @@
       "url": "https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout/",
       "publisher": "HM Revenue & Customs",
       "howUsed": "After a timeout, a signed-out page that says what happened to the answers.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Microsoft Entra authentication and authorization error codes",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes",
+      "publisher": "Microsoft",
+      "howUsed": "Why a company sign-in fails: not assigned to the app, not in the directory, a personal account where a work account is needed, or stopped by the person.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Account linking",
+      "url": "https://clerk.com/docs/guides/configure/auth-strategies/social-connections/account-linking",
+      "publisher": "Clerk",
+      "howUsed": "When two ways of signing in are joined by themselves, when the address must be proved first, and when they stay apart.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -459,6 +524,124 @@
       ]
     },
     {
+      "id": "could-not-sign-you-in",
+      "name": "Sign-in failed",
+      "usefulness": 60,
+      "idea": "Says why the sign-in did not work and whose turn it is, with one button that helps.",
+      "bestFor": "Sign-in through a company or provider, invited workspaces, and a \"Trouble signing in?\" link under every form.",
+      "avoidWhen": "The password is just wrong: say that in the form, under the field. For a lock or an old link use their own pages.",
+      "tradeoffs": {
+        "gains": [
+          "People know if they, their company or the provider must act",
+          "Every cause has a way on",
+          "Support gets a code instead of a photo of the screen"
+        ],
+        "costs": [
+          "Each cause needs its own words and has to be recognised",
+          "Shows a stranger a little: a company name, who manages it"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Entra: separate causes for not assigned, not in the directory and wrong kind of account"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Warning icon, title \"We could not sign you in\". It stays the same, so people recognise it",
+          "One or two sentences: the cause, with names. \"Cobalt Work knows you, but dana@fernbank.example has not been added to Fernbank Dental yet. Marcus Cole decides who gets in.\"",
+          "Wrong account only: two facts, the address you came with and what it has to end in",
+          "One filled button that solves this cause, one plain button with another way",
+          "Line: Something else? Trouble signing in",
+          "Small print: code and time for support, with Copy",
+          "Trouble signing in: six rows with what people see, each opens its answer and one button",
+          "Write to support: an address that works now, and what they see"
+        ],
+        "flow": [
+          "Not on the list: press Ask Marcus to add you. The page says when he was asked and that a mail comes.",
+          "Wrong account: press Switch account. The provider shows its list of accounts, not the last one again.",
+          "Stopped halfway: not an error. \"You are not signed in\", grey icon, Try again.",
+          "Provider down: a link by email comes first, trying again second.",
+          "Window blocked: sign in without a new window, or three steps to allow it.",
+          "None of these: Trouble signing in, choose a problem, and at the end write to support without an account."
+        ],
+        "behaviour": [
+          "Turn the code of the provider into one of these five causes. An unknown code gets \"Something went wrong at Cobalt Work\", Try again, and the code in small print.",
+          "Name the person who can let them in only when the provider has confirmed who is asking. Otherwise write \"the person who manages it\".",
+          "Asking is possible once a day. A second press says when it was asked.",
+          "Test the browser before you blame it: write and read back a cookie, and see if the window really opened.",
+          "Ask the provider for the account list after a wrong account (prompt=select_account), or it sends the same one at once.",
+          "Only one answer is open at a time. The rows are ordered by how often they happen.",
+          "Support never changes an account without proof. The page says so before people wait for it.",
+          "Write each failure to a log that the administrator of the company can read."
+        ],
+        "states": [
+          "default: not on the list, ask",
+          "asked: when, and what comes next",
+          "wrong-account: both facts, switch",
+          "cancelled: stopped by the person",
+          "provider-down: email link first",
+          "blocked: window or cookies",
+          "help: choose the problem",
+          "support: form, then a number"
+        ],
+        "keyboard": [
+          "The title has the focus when the page opens; Tab reaches the filled button first",
+          "Enter or Space on a problem: opens and closes the answer"
+        ],
+        "phone": "The same card with less air. Facts put the value under its name. In an app the provider opens in the browser and comes back to this page.",
+        "a11y": [
+          "The title is the h1 and takes the focus, so the message is read first",
+          "The cause is a sentence, never only an icon or a code",
+          "Problems are native disclosure rows",
+          "The form for support tells what is wrong at each field"
+        ],
+        "copy": [
+          "\"The fault is on their side. Your Tallyfield account is fine.\"",
+          "\"It has to end in @fernbank.example.\" Not \"invalid domain\".",
+          "Problems in the words of the caller: \"I have a new phone, or lost mine\". Not \"MFA reset\".",
+          "\"Never write your password here.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "sign-in-on-phone",
+          "how": "The app says the same in a sheet and opens the settings of the browser or the provider app"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "sign-in-on-terminal",
+          "how": "One sentence, the code, and the address of the page that solves it"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The help line asks for the short code first, then for proof"
+        }
+      ],
+      "alternatives": [
+        "sign-in/company-sign-in",
+        "sign-in-messages/account-locked",
+        "account-recovery",
+        "error-pages"
+      ],
+      "states": [
+        "default",
+        "asked",
+        "wrong-account",
+        "cancelled",
+        "provider-down",
+        "blocked",
+        "help",
+        "support"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
       "id": "account-locked",
       "name": "Account locked (too many tries)",
       "usefulness": 57,
@@ -667,6 +850,112 @@
         "any",
         "banking",
         "health"
+      ]
+    },
+    {
+      "id": "account-exists-already",
+      "name": "Account already exists",
+      "usefulness": 50,
+      "idea": "Says this email signs in another way, takes you there, and can join both ways.",
+      "bestFor": "Products with two or more sign-in buttons beside a password, and sign-up forms people fill in twice.",
+      "avoidWhen": "Only one way of signing in exists: the message under the email field is enough. Where having an account is private, tell it by email only.",
+      "tradeoffs": {
+        "gains": [
+          "No second, empty account",
+          "People learn which button is theirs",
+          "Joining takes one tick, because signing in is the proof"
+        ],
+        "costs": [
+          "Tells who holds an account, unless the address was proved first",
+          "One more page before people are in"
+        ]
+      },
+      "seenIn": [
+        "Clerk: joins by itself when both sides have checked the address, asks for proof when not",
+        "OWASP advice: tell it in the email, not on the page"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"You already have an account\"",
+          "The address in bold, since when it is used, and \"We did not make a second account.\"",
+          "Two rows: the way used before, with Your way in and the last day; the way pressed now, \"Not connected yet\"",
+          "Tick, off at first: \"Let Cobalt Work sign me in here too, from now on\"",
+          "Filled button: Continue with Postbox Mail. If the old way is a password, its field and Sign in",
+          "Use another email address",
+          "Cannot use it any more? Email me a link"
+        ],
+        "flow": [
+          "Press Continue with Cobalt Work. The address it hands over is known here already.",
+          "This page. Press Continue with Postbox Mail and say yes there.",
+          "Signed in to the old account, with all its data.",
+          "With the tick: both ways work from now on. The page lists them, with Remove at the new one.",
+          "In a sign-up form: when the person leaves the email field, a box under it says the same and offers the button.",
+          "Private products: everybody gets \"Check your email\". The mail says \"You already have an account\" and has the button."
+        ],
+        "behaviour": [
+          "Show the old way only when the provider has checked the address, or after a mail was opened. For an address somebody only typed, decide: message at the field (easy), or by email (private).",
+          "Never join by itself unless both sides have checked the address. A stranger could otherwise open an account first and wait.",
+          "The tick is off. Joining opens another door, so it is the person's choice. Send a mail about it.",
+          "Nothing is joined if the proof fails or is cancelled. Back on this page, the tick is remembered.",
+          "What was typed in the sign-up form is kept when the address is changed.",
+          "Several old ways: show the last used first, at most three.",
+          "An account that was opened but never confirmed does not count. Let the new person have the address.",
+          "Removing the last way of signing in is not possible."
+        ],
+        "states": [
+          "default: the old way is a provider",
+          "password: the old way is a password, field on the page",
+          "joined: both ways in a list",
+          "in-the-form: box under the email field of a sign-up form",
+          "by-email: neutral page, the news is in the mail",
+          "not joined: signed in, the new way is not connected"
+        ],
+        "keyboard": [
+          "The title has the focus; Tab: tick, filled button, other address, email link",
+          "Space: the tick. Enter in the password field: sign in"
+        ],
+        "phone": "The same card. The mark Your way in stays beside the name, and buttons fill the width.",
+        "a11y": [
+          "The title is the h1 and is read first",
+          "The box in the form is a status: announced once, and the focus stays where it is",
+          "Marks of the providers are decoration, the names are written"
+        ],
+        "copy": [
+          "\"You already have an account\", not \"Error: email in use\". Nothing is wrong.",
+          "Name both ways: the one before and the one just pressed",
+          "\"Press either one next time. They open the same account.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "sign-in-on-phone",
+          "how": "The app puts the button used before on top, so the page is rare"
+        },
+        {
+          "formFactor": "email",
+          "ref": "transactional-emails/email-with-one-button",
+          "how": "Where accounts are private the whole message is this email"
+        }
+      ],
+      "alternatives": [
+        "sign-in/providers-first",
+        "sign-in/email-first",
+        "sign-up",
+        "account-recovery/link-in-the-mail"
+      ],
+      "states": [
+        "default",
+        "password",
+        "joined",
+        "in-the-form",
+        "by-email"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

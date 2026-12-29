@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 28px; }
+  .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } h2, h3 { margin: 0; }
+  .mile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: center; padding: 32px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .mile .fig { display: block; font-size: clamp(56px, 9vw, 88px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .mile h2 { font-size: var(--fs-20); line-height: 28px; outline: 0; } .mile p { margin: 8px 0 20px; color: var(--text-muted); max-width: 48ch; }
+  .mile .x { position: absolute; top: 12px; right: 12px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .dots { width: 100%; height: auto; color: var(--accent); }
+  .low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .line { display: flex; gap: 12px; align-items: center; } .line p, .to p { margin: 0; } .line .ui-icon { flex: none; color: var(--accent); }
+  .to { display: grid; gap: 8px; } .to div { display: flex; justify-content: space-between; gap: 12px; }
+  .shot { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); } .opts { display: grid; gap: 4px; margin-top: 16px; }
+  .gone { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; } .gone h2 { font-size: var(--fs-16); }
+  @media (max-width: 760px) { main { padding: 16px; } .mile { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 20px; } .low { grid-template-columns: minmax(0, 1fr); } .dots { order: -1; max-width: 240px; } .mile .ui-btn:not(.x) { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section id="card"></section>
+  <div class="low" id="low">
+    <div><p class="cap">As one line in a list of news</p><div class="line"><i data-ui-icon="flag"></i><p><b>1,000th invoice paid</b><br><span class="ui-small ui-muted">Today, 2:41 pm. Tidewater Dental, $318.40</span></p></div></div>
+    <div><p class="cap">Before it is reached</p><div class="to"><div><b>$1 million collected</b><span class="ui-num ui-muted">94%</span></div><progress class="ui-progress" max="1000000" value="941320" aria-label="Collected so far"></progress><p class="ui-small ui-muted">$58,680.00 to go. At this pace in February.</p></div></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="share"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Share this milestone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div id="shot"></div><div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="amt"><span>Show the amount collected</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="yr" checked><span>Show since when</span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="copy"><i data-ui-icon="copy"></i>Copy text</button><button class="ui-btn ui-btn--primary" type="button" id="dl"><i data-ui-icon="download"></i>Download picture</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id);
+  // One dot for each invoice: 40 across, 25 down. The last one is ticked.
+  const dots = () => { let s = ''; for (let i = 0; i < 1000; i++) { const x = i % 40 * 8 + 6, y = Math.floor(i / 40) * 8 + 6; s += i === 999 ? `<circle cx="${x}" cy="${y}" r="9" fill="currentColor" stroke="var(--surface)" stroke-width="3"/><path d="M${x - 3.5} ${y}l2.500 2.500 4.500-5" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`; } return `<svg class="dots" viewBox="0 0 330 212" aria-hidden="true">${s}</svg>`; };
+  function card() { $('card').innerHTML = `<div class="mile"><div><span class="fig">1,000</span><h2 tabindex="-1">invoices paid</h2><p>Tidewater Dental paid number 1,000 today. The first one was in March 2023, and nine in ten were paid on time.</p>
+    <div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-share>${ui.icon('upload')}Share</button><button class="ui-btn" type="button" data-list>All milestones</button></div></div>${dots()}<button class="ui-btn ui-btn--ghost ui-btn--icon x" type="button" data-hide aria-label="Hide this milestone">${ui.icon('x')}</button></div>`; }
+  function hidden(toast) { $('card').innerHTML = `<div class="gone"><h2 tabindex="-1" id="gh">Overview</h2><button class="ui-btn" type="button" data-list>${ui.icon('flag')}Milestones</button></div>`; if (toast) { $('gh').focus(); ui.toast('Hidden. It stays under Milestones.', { action: 'Undo', onAction() { card(); $('card').querySelector('h2').focus(); } }); } }
+  function list() { $('card').innerHTML = `<div class="ui-heading"><h2 tabindex="-1">Milestones</h2><button class="ui-btn ui-btn--sm" type="button" data-back>Back</button></div><ul class="ui-list ui-list--flush">${[['1,000 invoices paid', 'Today'], ['$500,000 collected', '12 Aug 2025'], ['100 customers', '3 Feb 2025'], ['100 invoices paid', '19 Oct 2023'], ['First invoice paid', '14 Mar 2023']].map(r => `<li><div class="ui-list__row"><span>${r[0]}</span><span class="ui-list__end ui-muted">${r[1]}</span></div></li>`).join('')}</ul>`; }
+  const text = () => `1,000 invoices paid${$('yr').checked ? ' since March 2023' : ''}${$('amt').checked ? ', $941,320 collected' : ''}. Harrow Street Office`;
+  const svg = () => `<svg class="shot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 314" role="img" aria-label="${text()}" font-family="system-ui, sans-serif"><rect width="600" height="314" fill="var(--accent)"/><g fill="var(--on-accent)"><text x="40" y="150" font-size="120" font-weight="650" letter-spacing="-4">1,000</text><text x="44" y="194" font-size="28" font-weight="600">invoices paid</text><text x="44" y="226" font-size="18">${[$('yr').checked && 'since March 2023', $('amt').checked && '$941,320 collected'].filter(Boolean).join(', ')}</text><text x="44" y="280" font-size="18" font-weight="600">Harrow Street Office</text></g></svg>`;
+  const drawShot = () => $('shot').innerHTML = svg();
+  $('amt').addEventListener('change', drawShot); $('yr').addEventListener('change', drawShot);
+  $('copy').addEventListener('click', async e => { const b = e.currentTarget, old = b.innerHTML; try { await navigator.clipboard.writeText(text()); } catch { ui.toast('Could not copy. The text is: ' + text(), { ms: 0 }); return; } b.innerHTML = ui.icon('check') + 'Copied'; ui.say('Text copied'); setTimeout(() => b.innerHTML = old, 2000); });
+  $('dl').addEventListener('click', () => { const cs = getComputedStyle(document.documentElement), s = svg().replace(/var\((--[\w-]+)\)/g, (_, v) => cs.getPropertyValue(v).trim()), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })); a.download = '1000-invoices-paid.svg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.close('share'); ui.toast('Picture downloaded'); });
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if ('share' in b.dataset) { drawShot(); ui.open('share', b); } if ('hide' in b.dataset) hidden(true);
+    if ('list' in b.dataset) { list(); $('card').querySelector('h2').focus(); } if ('back' in b.dataset) { card(); $('card').querySelector('h2').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state === 'card' ? 'default' : ui.state; s === 'hidden' ? hidden() : s === 'all-milestones' ? list() : card(); if (s === 'share') queueMicrotask(() => { drawShot(); ui.open('share', document.querySelector('[data-share]')); }); });
+</script>
+</body>
+</html>

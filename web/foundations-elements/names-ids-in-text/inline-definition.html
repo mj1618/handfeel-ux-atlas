@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition inside the sentence</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .hero { padding: var(--sp-8); } .hero h2 { font-size: var(--fs-24); line-height: 32px; margin-bottom: var(--sp-3); }
+  .term { display: inline; padding: 2px 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--line-press); text-underline-offset: 6px; color: inherit; font: inherit; text-align: left; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .term::after { content: "+"; display: inline-block; margin-left: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 14px; line-height: 17px; font-weight: var(--fw-medium); text-align: center; vertical-align: 2px; text-decoration: none; }
+  .term:hover, .term[aria-expanded="true"] { text-decoration-color: var(--accent); } .term[aria-expanded="true"]::after { content: "–"; background: var(--primary); color: var(--on-primary); }
+  .def { margin-left: 6px; padding: 3px 6px; background: var(--wash-accent); border-radius: var(--r-sm); box-decoration-break: clone; -webkit-box-decoration-break: clone; } .def .def { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+  .def[hidden] { display: none; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .hero { padding: var(--sp-5) var(--sp-4); } .term { padding: 3px 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Definition inside the sentence</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Press the word: its meaning joins the sentence and the text moves on. Press again and it is gone</h2><div class="ui-card hero"><h2>When a delivery is not complete</h2>
+      <p class="read big">Harbour Supplies paid INV-2046, but two shelves never arrived. Do not change the invoice. Send a <button class="term" aria-expanded="false" aria-controls="d1">credit note</button><span id="d1" class="def" hidden>a document that takes money off an <button class="term" aria-expanded="false" aria-controls="d2">issued invoice</button><span id="d2" class="def" hidden>an invoice that has been sent, and can no longer be changed</span></span> for the two shelves, so that <button class="term" aria-expanded="false" aria-controls="d3">accounts receivable</button><span id="d3" class="def" hidden>all the money customers still owe you</span> shows what they really owe. When the next <button class="term" aria-expanded="false" aria-controls="d4">remittance advice</button><span id="d4" class="def" hidden>the customer’s note of which invoices a payment is for</span> arrives, match the credit note as well as the payment.</p></div></section>
+    <section><h2 class="cap">Written out the first time, short from then on</h2><div class="ui-card pane"><p class="read">Lodge the <dfn style="font-style:normal"><strong>business activity statement (BAS)</strong></dfn> by 28 February. If the BAS is late, a penalty is added for every 28 days.</p></div></section>
+    <section><h2 class="cap">Always there, in brackets: nothing to press</h2><div class="ui-card pane"><p class="read">Send a credit note (a document that takes money off an invoice) for the two shelves.</p></div></section>
+  </div>
+</main>
+<script>
+document.querySelectorAll('.term').forEach((b) => b.addEventListener('click', () => set(b, b.getAttribute('aria-expanded') !== 'true')));
+function set(b, open) { const d = document.getElementById(b.getAttribute('aria-controls')); b.setAttribute('aria-expanded', open); d.hidden = !open; if (open) ui.say(d.innerText); else d.querySelectorAll('.term').forEach((x) => set(x, false)); }
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = document.activeElement.closest('.def'), b = d ? document.querySelector(`[aria-controls="${d.id}"]`) : document.activeElement.closest('.term[aria-expanded="true"]'); if (b) { set(b, false); b.focus(); } });
+document.addEventListener('ui:state', () => { const b = document.querySelectorAll('.term'); set(b[0], ui.state !== 'closed'); if (ui.state === 'one-inside-another') set(b[1], true); });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redeem a code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 640px; margin-inline: auto; }
+.enter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-2); align-items: end; } .enter .ui-help, .enter .ui-error { grid-column: 1 / -1; } .enter input { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+.enter .ui-label { grid-column: 1 / -1; }
+.gives { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); } .gives h2 { font-size: var(--fs-24); line-height: var(--lh-24); } .gives p { text-wrap: pretty; }
+.ba { width: 100%; border-collapse: collapse; } .ba th { text-align: left; font-weight: var(--fw-regular); color: var(--text-muted); padding: 10px 0; } .ba td, .ba thead th:not(:first-child) { text-align: right; } .ba td { font-variant-numeric: tabular-nums; padding: 10px 0 10px var(--sp-3); } .ba tr + tr, .ba tbody tr { border-top: 1px solid var(--line); } .ba td:last-child { font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .try { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .gives { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <h1>Redeem a code</h1>
+  <form class="enter" id="f" novalidate><label class="ui-label" for="code">Promo, gift or activation code</label><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint err"><button class="ui-btn ui-btn--lg" id="chk">Check code</button><p class="ui-help" id="hint"></p><p class="ui-error" id="err" hidden></p></form>
+  <section class="gives" id="gives" hidden aria-label="What the code gives"></section>
+  <section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Codes on this account</h2></div><dl class="ui-dl ui-dl--rows" id="had"></dl></section>
+  <p class="try"><span>Codes in this demo</span><span id="try"></span></p>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const C = {
+  'GIFT-50-KTRW': { t: '$50.00 credit', d: 'Pays your next invoices by itself. The rest stays until it is used up, at the latest 28 December 2027.', r: [['Payment on 14 January', '$48.00', '$0.00'], ['Credit left', '$0.00', '$2.00'], ['Payment on 14 February', '$48.00', '$46.00']], b: 'Add $50.00 credit', had: '$50.00 credit, $50.00 left' },
+  'HALF-2027': { t: '50% off for 3 months', d: 'From your next payment. After 3 months the price goes back by itself.', r: [['Payments in January, February and March', '$48.00', '$24.00'], ['From 14 April', '$48.00', '$48.00']], b: 'Take 50% off', had: '50% off until 14 April 2027' },
+  'TEAM-6M-9QXD': { t: 'Team plan for 6 months', d: 'Up to 15 people. You move from Studio today, and the 17 paid days of Studio left are added at the end.', r: [['Plan', 'Studio', 'Team'], ['Payment on 14 January', '$48.00', '$0.00'], ['First payment', '14 January', '$48.00 on 15 July, back on Studio']], b: 'Start Team today', had: 'Team plan until 15 July 2027' } };
+const BAD = { 'SPRING-25': 'This code ended on 30 November 2026. Ask whoever sent it for a new one', 'WELCOME-10': 'You used this code on 3 March 2026. It works once per company', 'NEWBIE-20': 'This code is for new customers only. You have had a plan since March 2026' };
+const i = $('#code'), er = $('#err'), g = $('#gives'), had = [['WELCOME-10', '10% off the first payment, used 3 March 2026']];
+const drawHad = () => { $('#had').innerHTML = had.map(([a, b]) => `<div><dt class="ui-mono">${a}</dt><dd>${b}</dd></div>`).join(''); }; drawHad();
+$('#try').innerHTML = [...Object.keys(C), ...Object.keys(BAD), 'ABC-123'].map(c => `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-mono" data-try="${c}">${c}</button>`).join(' ');
+$('#hint').textContent = 'Capitals, spaces and dashes do not matter.';
+const plain = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), find = (o, v) => Object.keys(o).find(k => plain(k) === plain(v));
+const err = t => { er.hidden = !t; er.textContent = t; $('#hint').hidden = !!t; if (t) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
+let cur = '';
+function check(link, focus = true) { const v = i.value.trim(); g.hidden = true; cur = ''; if (!v) { err('Type or paste the code first'); return i.focus(); }
+  const used = had.some(h => plain(h[0]) === plain(v)), k = find(C, v), b = find(BAD, v);
+  if (!k || used) { err(b ? BAD[b] : used ? 'This code is already on your account, see below' : 'We do not know this code. Compare it with the email: O and 0, I and 1 look alike'); if (focus) { i.focus(); i.select(); } return; }
+  err(''); cur = k; ui.write(i, k); const c = C[k]; g.hidden = false;
+  g.innerHTML = `<div class="ui-stack ui-stack--sm">${link ? '<p class="ui-small ui-muted">From the link you opened</p>' : ''}<h2 tabindex="-1">${c.t}</h2><p>${c.d}</p></div><table class="ba"><thead><tr><th><span class="ui-sr">What changes</span></th><th>Now</th><th>With the code</th></tr></thead><tbody>${c.r.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><div class="ui-stack ui-stack--sm"><p>For <b>Harrow and Finch</b>, signed in as Imogen Kaur. A code cannot be moved to another company later.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="use">${c.b}</button><button class="ui-btn" data-do="no">Not now</button></div></div>`;
+  ui.settle(g); if (focus) g.querySelector('h2').focus(); }
+function use(focus = true) { const c = C[cur]; had.unshift([cur, c.had + ', added today']); drawHad(); g.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1">Added: ${c.t}</h2><p class="ui-muted">${c.r[0][0]}: ${c.r[0][2]} instead of ${c.r[0][1]}. It is listed below and on your next invoice.</p></div>`; ui.write(i, ''); cur = ''; if (focus) g.querySelector('h2').focus(); }
+$('#f').addEventListener('submit', e => { e.preventDefault(); check(); });
+i.addEventListener('input', () => { if (!er.hidden) err(''); if (cur && plain(i.value) !== plain(cur)) { g.hidden = true; cur = ''; } });
+g.addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do; if (a === 'use') use(); if (a === 'no') { g.hidden = true; cur = ''; ui.write(i, ''); i.focus(); ui.toast('Nothing was used. The code still works'); } });
+$('#try').addEventListener('click', e => { const t = e.target.dataset.try; if (t) { ui.write(i, t); check(); } });
+queueMicrotask(() => { if (S === 'empty') return; ui.write(i, { expired: 'SPRING-25', 'plan-code': 'TEAM-6M-9QXD' }[S] || 'GIFT-50-KTRW'); check(S === 'default' || S === undefined, false); if (S === 'added') use(false); });
+</script>
+</body>
+</html>

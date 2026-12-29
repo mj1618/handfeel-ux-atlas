@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealed bid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 36px 24px 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+main.solo { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+main > *, .box > *, .cells > *, .stack > * { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; } .stack { display: grid; gap: 12px; } .tight { display: grid; gap: 4px; } .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.cells { display: grid; gap: 28px; } .cell { border-top: 1px solid var(--line); padding-top: 12px; } .cell:first-child { border: 0; padding: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty, .say:empty { display: none; }
+.it { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; } .it > * { min-width: 0; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it .n { text-align: right; } .it .w { grid-column: 2 / -1; } .it:has(.w) > .pic { grid-row: span 2; }
+.pic { display: block; width: 56px; height: 56px; border-radius: var(--r-md); background: oklch(.94 .008 80); }
+.lines > li { padding: 14px 0; border-top: 1px solid var(--line); } .lines > li:first-child { border-top: 0; padding-top: 0; } .lines > li:last-child { padding-bottom: 0; }
+.sum { display: grid; gap: 6px; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .all { padding-top: 10px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .acts > .grow { flex: 1 1 180px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.tile:hover { background: var(--wash-1); } .tile:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.say { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.is-5 > :last-child { grid-column: 1 / -1; min-height: 48px; } main { padding: 16px 16px 40px; } .box { padding: 16px; } }
+/* This option */
+main.solo { max-width: 960px; } .two { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; } .ph { width: 100%; height: auto; aspect-ratio: 1; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ph { aspect-ratio: 16 / 9; } }
+.how { display: grid; gap: 6px; } .how li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; } .env { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 28px 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); position: relative; background: linear-gradient(to bottom right, transparent calc(50% - .5px), var(--line-press) 50%, transparent calc(50% + .5px)) top left / 50% 64px no-repeat, linear-gradient(to bottom left, transparent calc(50% - .5px), var(--line-press) 50%, transparent calc(50% + .5px)) top right / 50% 64px no-repeat; padding-top: 84px; } .env b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.res li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--line); } .res li:first-child { border-top: 0; } .res .me { background: var(--wash-accent); font-weight: var(--fw-strong); border-radius: var(--r-md); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beans" viewBox="0 0 56 56"><path d="M17 14h22l3 32H14z" fill="oklch(.42 .05 50)"/><path d="M17 9h22v6H17z" fill="oklch(.34 .04 50)"/><path d="M20 24h16v14H20z" fill="oklch(.93 .03 80)"/><ellipse cx="28" cy="31" rx="3.4" ry="5" fill="oklch(.45 .07 50)"/></symbol>
+<symbol id="mach" viewBox="0 0 56 56"><path d="M10 12h36v11H10z" fill="oklch(.72 .01 240)"/><path d="M14 23h28v18H14z" fill="oklch(.36 .01 240)"/><path d="M8 41h40v5H8z" fill="oklch(.55 .01 240)"/><path d="M22 23h12v4H22z" fill="oklch(.85 .01 240)"/><path d="M20 26h16" stroke="oklch(.85 .01 240)" stroke-width="2"/><path d="M24 34h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" fill="oklch(.95 .01 90)"/><circle cx="16" cy="17.5" r="2.5" fill="oklch(.36 .01 240)"/><circle cx="40" cy="17.5" r="2.5" fill="oklch(.6 .14 30)"/><path d="M14 8h28v4H14z" fill="oklch(.6 .01 240)"/><path d="M42 24q6 2 4 12" fill="none" stroke="oklch(.72 .01 240)" stroke-width="2"/></symbol></svg>
+<main class="solo">
+<h1 class="ui-sr">Sealed bid</h1>
+<div class="two"><section class="stack" aria-label="The thing"><svg class="pic ph" aria-hidden="true"><use href="#mach"/></svg><div class="tight"><h2 class="big">Espresso machine, refurbished</h2><p class="q">From Harbour Coffee. New ones cost about $980. The last three like this went for $430 to $560.</p></div></section>
+<section class="ui-card box" id="p" aria-label="Your bid" tabindex="-1"></section></div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), D = ui.date, today = D.today(), R2 = (n) => Math.round(n * 100) / 100;
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (n) => { const d = D.addDays(today, n); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  const pic = (n) => '<svg class="pic" aria-hidden="true"><use href="#' + n + '"/></svg>';
+  /** Draws a part again and leaves the focus on the same control. */
+  const put = (el, html) => { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus(); };
+  let st, bid, old, err; const MIN = 300, END = 'Friday 8 January, 5 pm';
+  const HOW = '<ol class="how"><li><i data-ui-icon="lock"></i><span>You write one bid. Nobody sees it, not even the seller.</span></li><li><i data-ui-icon="clock"></i><span>You can change it or take it back until <b>' + END + '</b>.</span></li><li><i data-ui-icon="mail"></i><span>Then all bids are opened together. The highest one wins and pays what it says.</span></li></ol>';
+  function draw() { const P = $('#p'); P.innerHTML = { form: () => '<div class="tight"><h2 class="big">' + (old ? 'Change your bid' : 'One bid, opened at the end') + '</h2></div>' + HOW + '<form class="stack" novalidate><div class="ui-field"><label class="ui-label" for="amt">Your bid</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off" value="' + (bid || '') + '" aria-describedby="ah ae"></div><p class="ui-help" id="ah">Whole dollars, from $' + MIN + '. Write what it is worth to you: there is no second round.</p><p class="ui-error" id="ae" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Check my bid</button>' + (old ? '<button class="ui-btn ui-btn--block" type="button" id="keep">Keep $' + old + '</button>' : '') + '</form>',
+      check: () => '<h2 class="big">Is this right?</h2><dl class="sum"><div><dt>Your bid</dt><dd>' + M(bid) + '</dd></div><div><dt>Delivery</dt><dd>$18.00</dd></div><div class="all"><dt>You pay if you win</dt><dd>' + M(bid + 18) + '</dd></div></dl><p>If yours is the highest, you have bought it. If not, you pay nothing.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl grow" id="seal">Seal my bid of $' + bid + '</button><button class="ui-btn ui-btn--xl" id="edit">Change it</button></div>',
+      sealed: () => '<div class="env"><span class="q">Your sealed bid</span><b>$' + bid + '</b><span>Opened on ' + END + '</span></div><p>How many people bid stays hidden until then, for you too. We write to you with the result.</p><div class="acts"><button class="ui-btn grow" id="edit">Change my bid</button><button class="ui-btn grow" id="take">Take it back</button></div>',
+      won: () => '<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">You won with $' + bid + '</p><p>Pay by Monday 11 January.</p></div></div>' + list([['You', 520], ['Bidder 4', 505], ['Bidder 1', 460], ['Bidder 2', 380]]) + '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay">Pay ' + M(bid + 18) + ' with delivery</button>',
+      lost: () => '<div class="tight"><h2 class="big">Another bid was higher</h2><p>You pay nothing. Bids were opened on Friday 8 January, 5 pm.</p></div>' + list([['Bidder 4', 505], ['You', 480], ['Bidder 1', 460], ['Bidder 2', 380]]) + '<button class="ui-btn ui-btn--primary" style="justify-self:start" id="like">Tell me about the next one</button>' }[st](); }
+  const list = (a) => '<div><h3 class="ui-label" style="margin-bottom:8px">All 4 bids</h3><ol class="res">' + a.map((x, i) => '<li' + (x[0] === 'You' ? ' class="me"' : '') + '><span>' + (i + 1) + '</span><span>' + x[0] + '</span><span class="ui-num">' + M(x[1]) + '</span></li>').join('') + '</ol></div>';
+  const go = (s, f) => { st = s; draw(); ui.settle($('#p')); (f ? $(f) : $('#p')).focus(); };
+  const P = $('#p'); P.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#amt').value.replace(/[$,\s]/g, ''), v = /^\d+$/.test(t) ? +t : NaN, bad = Number.isNaN(v) ? 'Write your bid in whole dollars, such as 480.' : v < MIN ? 'The lowest bid is $' + MIN + '.' : ''; $('#ae').hidden = !bad; $('#ae span').textContent = bad; if (bad) return $('#amt').focus(); bid = v; go('check'); });
+  P.addEventListener('input', () => { $('#ae').hidden = true; });
+  P.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'seal') { old = bid; go('sealed'); ui.say('Your bid is sealed.'); } if (id === 'edit') go('form', '#amt'); if (id === 'keep') { bid = old; go('sealed'); } if (id === 'take') { const b = bid; bid = old = 0; go('form', '#amt'); ui.toast('Your bid is taken back', { action: 'Undo', onAction() { bid = old = b; go('sealed'); } }); } if (id === 'pay') ui.toast('Next: payment'); if (id === 'like') ui.toast('We write to you when the next one is listed', { kind: 'good' }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; bid = old = 0; st = 'form'; if (s === 'check') { bid = 480; st = 'check'; } if (s === 'bid-placed') { bid = old = 480; st = 'sealed'; } if (s === 'opened-won') { bid = 520; st = 'won'; } if (s === 'opened-lost') { bid = 480; st = 'lost'; } draw(); });
+})();
+</script>
+</body>
+</html>

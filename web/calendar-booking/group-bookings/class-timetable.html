@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class timetable with Book buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 860px; } .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; } .week button { display: grid; justify-items: center; gap: 0; min-height: 60px; padding: 8px 2px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; } .week button:hover { background: var(--wash-1); } .week button[aria-selected="true"] { background: var(--primary); color: var(--on-primary); } .week small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .week [aria-selected="true"] small { color: inherit; } .week b { font-size: var(--fs-16); line-height: 24px; } .week i { width: 6px; height: 6px; border-radius: 50%; } .week .is-mine i { background: currentColor; }
+  .headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 8px; }
+  .list { padding: 0; list-style: none; border-top: 1px solid var(--line); } .cls { display: grid; grid-template-columns: 92px minmax(0, 1fr) 132px 156px; gap: 4px 16px; align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); } .cls time { font-variant-numeric: tabular-nums; } .cls time b { display: block; font-size: var(--fs-16); line-height: 24px; } .cls small, .cls time span { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .cls h3 { font: var(--fw-medium) 16px/24px var(--font-ui); } .cls__do { display: flex; justify-content: flex-end; align-items: center; gap: 8px; } .cls .few { color: var(--warn); } .cls.is-past h3, .cls.is-past time b { color: var(--text-muted); font-weight: var(--fw-regular); } .yes { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--fw-medium); } .yes svg { color: var(--good); }
+  @media (max-width: 640px) { .week { gap: 2px; margin-inline: -8px; } .cls { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 2px 8px; } .cls time b { white-space: nowrap; } .cls__do .ui-btn--soft { max-width: 96px; } .cls__left { grid-area: 2 / 2; } .cls time { grid-row: 1 / 3; align-self: start; } .cls__do { grid-area: 1 / 3 / 3; flex-direction: column; align-items: flex-end; gap: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1>Classes</h1><p>Eastside Studio. Each class costs 1 credit, and you have <b id="cr"></b>.</p></header>
+  <div class="week" role="tablist" aria-label="Day" id="week"></div>
+  <div class="headrow"><h2 id="day-h"></h2><span class="ui-select ui-select--sm"><select id="kind" aria-label="Kind of class"><option value="">All classes</option><option>Yoga</option><option>Pilates</option><option>Strength</option></select></span></div>
+  <div data-ui-when="loading" hidden><p class="ui-sr">Loading classes</p><ul class="list" id="skel"></ul></div>
+  <div id="panel" role="tabpanel" aria-labelledby="day-h"><ul class="list" id="list"></ul></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="late"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel without getting your credit back?</h2></div><div class="ui-dialog__body"><p id="late-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep my place</button><button class="ui-btn ui-btn--danger" data-ui-close="cancel">Cancel, credit is lost</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const T0 = D.today(), NOW = 9 * 60 + 40, PLAN = [['6:00 am', 'Yoga', 'Morning yoga', 'Hannah Lim', 'Room 1', 45, 16], ['9:00 am', 'Pilates', 'Pilates for beginners', 'Marco Silva', 'Room 2', 50, 12], ['11:30 am', 'Yoga', 'Slow yoga', 'Hannah Lim', 'Room 1', 60, 16], ['12:15 pm', 'Strength', 'Strength, 30 minutes', 'Tomas Novak', 'Room 2', 30, 14], ['5:30 pm', 'Strength', 'Strength and conditioning for all levels', 'Tomas Novak', 'Room 2', 55, 14], ['6:45 pm', 'Pilates', 'Pilates with equipment', 'Marco Silva', 'Room 3', 50, 8]];
+const LEFT = [[0, 0, 5, 9, 0, 2], [7, 4, 10, 12, 1, 0], [9, 3, 6, 14, 6, 2], [0, 8, 12, 7, 10, 5], null, [3, 0, 2, 9, 6, 4], [6, 5, 1, 8, 12, 3]], QUEUE = { '0-4': 3, '0-0': 2, '0-1': 1, '1-5': 4, '3-0': 5, '5-1': 1 };
+let day = { 'no-classes': 4, booked: 1 }[s] ?? 0, credits = s === 'no-credits' ? 0 : 6, kind = ''; const mine = new Set(['0-2']), wait = new Set(); if (s === 'booked') { mine.add('1-1'); credits--; }
+const mins = (t) => { const [, h, m, x] = t.match(/(\d+):(\d+) (.)/); return (+h % 12 + (x === 'p' ? 12 : 0)) * 60 + +m; }, name = (d) => { const x = D.addDays(T0, d); return `${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][d]} ${x.getDate()} ${x.getMonth() ? 'December' : 'January'}`; };
+$('#skel').innerHTML = '<li class="cls"><span class="ui-skel"></span><span class="ui-skel" style="width:60%"></span><span class="ui-skel"></span><span></span></li>'.repeat(4);
+function row(id) {
+  const [d, i] = id.split('-').map(Number), [t, , n, who, room, len, cap] = PLAN[i], left = LEFT[d][i], past = d === 0 && mins(t) < NOW, me = mine.has(id), w = wait.has(id), q = QUEUE[id] ?? 0;
+  const places = past ? 'Finished' : me ? `${left} of ${cap} left` : w ? `You are number ${q + 1}` : left ? `<span class="${left < 4 ? 'few' : ''}">${left} of ${cap} left</span>` : `Full${q ? `, ${q} waiting` : ''}`;
+  const act = past ? '' : me ? `<span class="yes">${ui.icon('check', 'sm')}Booked</span><button class="ui-btn ui-btn--ghost" type="button" data-do="cancel" aria-label="Cancel ${n}">Cancel</button>` : w ? `<button class="ui-btn" type="button" data-do="leave" aria-label="Leave the waiting list for ${n}">Stop waiting</button>` : left ? `<button class="ui-btn" type="button" data-do="book" aria-label="Book ${n}, ${t}">Book</button>` : `<button class="ui-btn ui-btn--soft ui-btn--wrap" type="button" data-do="wait" aria-label="Join the waiting list for ${n}">Wait for a place</button>`;
+  return `<li class="cls${past ? ' is-past' : ''}" data-id="${id}"><time><b>${t}</b><span>${len} min</span></time><div><h3>${n}</h3><small>${who}, ${room}</small></div><span class="cls__left ui-small">${places}</span><div class="cls__do">${act}</div></li>`;
+}
+const pills = () => { $('#cr').textContent = many(credits, 'credit'); $$('#week button').forEach((b, d) => { b.setAttribute('aria-selected', d === day); b.tabIndex = d === day ? 0 : -1; const m = [...mine].some((x) => +x[0] === d); b.classList.toggle('is-mine', m); $('.ui-sr', b).textContent = m ? ', you have a class' : ''; }); };
+$('#week').innerHTML = [0, 1, 2, 3, 4, 5, 6].map((d) => `<button type="button" role="tab" aria-controls="panel"><small>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d]}</small><b>${D.addDays(T0, d).getDate()}</b><i></i><span class="ui-sr"></span></button>`).join('');
+function draw() { pills(); $('#day-h').textContent = day ? name(day) : 'Today, ' + name(0); const P = LEFT[day] ? PLAN.map((p, i) => [p, i]).filter(([p]) => !kind || p[1] === kind) : []; $('#list').innerHTML = P.map(([, i]) => row(`${day}-${i}`)).join('') || `<li class="ui-empty"><h3>${LEFT[day] ? `No ${kind.toLowerCase()} on this day` : 'Closed on New Year’s Day'}</h3><p>${LEFT[day] ? 'Try another day or all classes.' : 'The next class is Saturday at 6:00 am.'}</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="nx">${LEFT[day] ? 'Show all classes' : 'Go to Saturday'}</button></div></li>`; const b = $('#nx'); if (b) b.onclick = () => { if (LEFT[day]) { kind = ''; $('#kind').value = ''; draw(); $('#kind').focus(); } else go(5); }; }
+const go = (d) => { day = d; draw(); $$('#week button')[d].focus(); };
+$('#week').onclick = (e) => { const b = e.target.closest('button'); if (b) go($$('#week button').indexOf(b)); };
+$('#week').onkeydown = (e) => { const d = { ArrowRight: Math.min(6, day + 1), ArrowLeft: Math.max(0, day - 1), Home: 0, End: 6 }[e.key]; if (d !== undefined) { e.preventDefault(); go(d); } };
+$('#kind').onchange = (e) => { kind = e.target.value; draw(); };
+function put(id, focus = true) { const li = $(`[data-id="${id}"]`); if (li) { li.outerHTML = row(id); const nu = $(`[data-id="${id}"]`); ui.settle(nu); if (focus) $('button', nu)?.focus(); } pills(); }
+let late = '';
+function free(id, back) { const [d, i] = id.split('-'); mine.delete(id); LEFT[d][i]++; if (back) credits++; put(id); }
+function take(id) { const [d, i] = id.split('-'); mine.add(id); LEFT[d][i]--; credits--; put(id); }
+$('#list').onclick = (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('li').dataset.id, [d, i] = id.split('-').map(Number), p = PLAN[i], soon = d * 1440 + mins(p[0]) - NOW;
+  if (b.dataset.do === 'book') { if (!credits) { ui.toast('You have no credits left', { kind: 'warn', action: 'Buy a pack', onAction() { ui.toast('The demo ends here'); } }); return; } take(id); ui.toast(`Booked: ${p[2]}, ${d ? name(d) : 'today'}, ${p[0]}`, { action: 'Undo', onAction() { free(id, true); } }); }
+  if (b.dataset.do === 'wait') { wait.add(id); put(id); ui.toast(`You are number ${(QUEUE[id] ?? 0) + 1}. We book you in and tell you when a place opens. No credit until then.`); }
+  if (b.dataset.do === 'leave') { wait.delete(id); put(id); ui.toast('You are off the waiting list', { action: 'Undo', onAction() { wait.add(id); put(id); } }); }
+  if (b.dataset.do === 'cancel') { if (soon < 720) { ask(id); } else { free(id, true); ui.toast('Cancelled, and 1 credit is back', { action: 'Undo', onAction() { take(id); } }); } }
+};
+function ask(id) { late = id; const p = PLAN[+id.split('-')[1]], m = mins(p[0]) - NOW; $('#late-t').textContent = `${p[2]} starts in ${Math.floor(m / 60)} h ${m % 60} min. Credits come back until 12 hours before. Not coming without cancelling costs a credit and $10.`; ui.open('late', $(`[data-id="${id}"] [data-do="cancel"]`)); }
+$('#late').addEventListener('close', (e) => { if (e.target.returnValue === 'cancel') { free(late, false); ui.toast('Cancelled. The credit is used, and somebody else can have the place.'); } });
+ready(() => { if (s === 'loading') { $('#panel').hidden = true; $('#day-h').textContent = 'Today, ' + name(0); pills(); return; } draw(); if (s === 'late-cancel') ask('0-2'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installed plugins list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.plug { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
+.plug__i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-md); background: var(--surface-2); }
+.plug b { font-weight: 600; overflow-wrap: anywhere; } .plug small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.plug button { padding: 2px 0; min-height: 26px; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; } .plug button:hover { text-decoration: underline; }
+.why { color: var(--bad) !important; } .ends { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); }
+.lst td { padding-block: 10px; } .rights { margin: 0; padding-left: 18px; }
+#msg:empty { display: none; } .onp { display: none; }
+@media (max-width: 720px) { .onp { display: inline; } }
+@media (max-width: 640px) { .plug button { min-height: 44px; } .plug button + small { margin-top: -8px; } .tools { width: 100%; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Plugins</h1></div><div class="ui-pagehead__actions" id="add"><button class="ui-btn" id="addb"><i data-ui-icon="plus"></i>Add a plugin</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-stack">
+    <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a plugin" placeholder="Find a plugin"></div><div class="tools"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="on">On</button><button aria-pressed="false" data-value="off">Off</button></span></div></div>
+    <div id="msg"></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow lst"><thead><tr><th>Plugin</th><th>Version</th><th>Last used</th><th class="is-num">On</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="none"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="about" aria-labelledby="ab-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ab-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="ab-b"></div></dialog>
+<dialog class="ui-dialog" id="del"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2></div><div class="ui-dialog__body ui-stack" id="del-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Remove plugin</button></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const PLUGINS = [
+  { id: 'labels', name: 'Parcel Labels', by: 'Northpost Tools', icon: 'truck', what: 'Prints courier labels from an order', v: '4.2.1', on: true, used: 'Today', sees: ['Orders and delivery addresses'], changes: ['Order status and tracking number'] },
+  { id: 'reviews', name: 'Review Stars', by: 'Brightside Apps', icon: 'star', what: 'Asks for a review after delivery and shows stars on products', v: '2.8.4', on: true, used: 'Today', sees: ['Customer names and emails', 'What each customer bought'], changes: ['Product pages'] },
+  { id: 'basket', name: 'Basket Reminders', by: 'Brightside Apps', icon: 'mail', what: 'Emails people who left without paying', v: '3.1.0', on: true, used: 'Today', sees: ['Customer names and emails', 'Unpaid baskets'], changes: [] },
+  { id: 'prices', name: 'Bulk Price Editor', by: 'Tallow & Co', icon: 'percent', what: 'Changes many prices at once', v: '1.9.2', on: true, used: '19 Dec', sees: ['Products and prices'], changes: ['Products and prices'] },
+  { id: 'stock', name: 'Low Stock Alerts', by: 'Marlowe Home, made for us', icon: 'bell', what: 'Tells the buyer when a product runs low', v: '1.0.3', on: true, used: 'Today', sees: ['Stock levels'], changes: [] },
+  { id: 'barcode', name: 'Barcode Sheets for Thermal and A4 Label Printers', by: 'Fenwick Software', icon: 'barcode', what: 'Prints price and barcode stickers', v: '6.0.0', on: true, used: '2 Dec', sees: ['Products and prices'], changes: [] },
+  { id: 'size', name: 'Size Guide', by: 'Tallow & Co', icon: 'list', what: 'Adds a size table to product pages', v: '1.4.0', on: false, used: '4 Sep', sees: ['Products and prices'], changes: ['Product pages'] },
+  { id: 'loyalty', name: 'Loyalty Points', by: 'Corvid Labs', icon: 'gift', what: 'Gives points on every order', v: '5.2.7', on: false, used: '11 May', sees: ['Customer names and emails', 'What each customer bought'], changes: ['Discounts'] },
+];
+const NEW = { labels: '4.3.0', reviews: '2.9.0' }, DATA = { labels: '1,204 printed labels', reviews: '318 reviews', loyalty: 'the points of 906 customers', basket: '42 reminder emails', size: '6 size tables' };
+let list, show = 'all', cur = null, locked = false, busy = {};
+const by = (id) => list.find((p) => p.id === id);
+function draw() {
+  const q = el('q').value.trim(), rows = list.filter((p) => (show === 'all' || (show === 'on') === p.on) && (!q || ui.matches(`${p.name} ${p.what} ${p.by}`, q)));
+  const on = list.filter((p) => p.on).length;
+  el('lead').textContent = list.length ? `${plural(list.length, 'plugin')} added to Marlowe Home, ${on} on.` : 'Extra functions made by other companies.';
+  el('rows').innerHTML = rows.map((p) => `<tr data-id="${p.id}"><td data-m="title"><div class="plug"><span class="plug__i">${ui.icon(p.icon)}</span><span><button data-about>${ui.mark(p.name, q)}</button><small>${ui.mark(p.what, q)}</small>${p.bad ? `<small class="why">${p.bad}</small>` : ''}</span></div></td>
+    <td data-m="meta">${busy[p.id] ? '<span class="ui-row"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Updating</span>' : `<span class="ui-num">${p.v}</span>${NEW[p.id] && p.v !== NEW[p.id] && !locked ? ` <button class="ui-btn ui-btn--sm" data-up aria-label="Update ${esc(p.name)} to ${NEW[p.id]}">Update</button>` : ''}`}</td>
+    <td data-m="status" class="ui-muted"><span class="onp">Last used: </span>${p.used}</td>
+    <td data-m="end"><span class="ends"><input class="ui-switch" type="checkbox" role="switch" aria-label="${esc(p.name)}"${p.on ? ' checked' : ''}${locked ? ' disabled' : ''}>${locked ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="More for ${esc(p.name)}">${ui.icon('more')}</button>`}</span></td></tr>`).join('');
+  el('wrap').hidden = !rows.length; el('tools').hidden = !list.length;
+  el('none').innerHTML = rows.length ? '' : list.length ? `<div class="ui-empty"><h3>No plugin found</h3><p>${q ? `Nothing in this list matches “${esc(q)}”.` : `No plugin is ${show}.`}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all ${list.length}</button></div></div>` : `<div class="ui-empty"><i data-ui-art="box"></i><h3>No plugins yet</h3><p>A plugin adds something Marlowe Home does not do by itself, such as printing courier labels.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add Parcel Labels</button></div></div>`;
+}
+function flip(p, on, quiet) { const was = p.bad; p.on = on; p.bad = ''; draw(); if (!quiet) ui.toast(`${p.name} is ${on ? 'on' : 'off'}. ${on ? '' : 'Its settings are kept.'}`, { action: 'Undo', onAction() { p.bad = was; p.on = !on; draw(); } }); }
+el('rows').addEventListener('change', (e) => { const id = e.target.closest('tr').dataset.id; flip(by(id), e.target.checked); (el('rows').querySelector(`[data-id="${id}"] .ui-switch`) || el('q')).focus(); });
+el('rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr'); if (!tr) return; const p = by(tr.dataset.id);
+  if (e.target.closest('[data-about]')) about(p);
+  if (e.target.closest('[data-up]')) { busy[p.id] = 1; draw(); setTimeout(() => { delete busy[p.id]; const old = p.v; p.v = NEW[p.id]; draw(); ui.toast(`${p.name} is now ${p.v}`, { action: `Back to ${old}`, onAction() { p.v = old; draw(); } }); }, 1200); }
+  const m = e.target.closest('[data-more]');
+  if (m) { cur = p; el('menu').innerHTML = `<div class="ui-menu__label">${esc(p.name)}</div><button class="ui-menu__item" data-do="about">${ui.icon('settings')}<span>Settings and access</span></button><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${!p.hand}" data-do="auto">${ui.icon('check')}<span>Update by itself</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Remove</span></button>`; ui.show(el('menu'), m, { align: 'end' }); }
+});
+el('menu').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide(el('menu'));
+  if (d === 'about') about(cur); if (d === 'auto') { cur.hand = !cur.hand; ui.toast(cur.hand ? `${cur.name} waits for you before it updates` : `${cur.name} updates by itself at night`); }
+  if (d === 'del') { el('del-t').textContent = `Remove ${cur.name}?`; el('del-b').innerHTML = `<p>${esc(cur.what)}. This stops at once${cur.on ? '' : ' for good'}. If you may need it again, switch it off instead.</p>${DATA[cur.id] ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="wipe"><span>Also delete ${DATA[cur.id]}</span></label>` : ''}`; ui.open('del'); } });
+el('del').addEventListener('close', () => { if (el('del').returnValue !== 'yes') return; const i = list.indexOf(cur), wipe = el('wipe')?.checked, p = cur; list.splice(i, 1); draw(); el('q').focus(); wipe ? ui.toast(`${p.name} and its data were removed`) : ui.toast(`${p.name} was removed${DATA[p.id] ? '. Its data is kept for 30 days.' : ''}`, { action: 'Undo', ms: 10000, onAction() { list.splice(i, 0, p); draw(); } }); });
+function about(p) { const ul = (a) => a.length ? `<ul class="rights">${a.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p class="ui-muted">Nothing</p>'; el('ab-t').textContent = p.name; el('ab-b').innerHTML = `<p>${esc(p.what)}.</p>${locked ? '' : `<section class="ui-stack ui-stack--sm"><h3>Settings</h3><div class="ui-field"><label class="ui-label" for="use">Who may use it</label><span class="ui-select"><select id="use"><option>Everybody</option><option${p.only ? ' selected' : ''}>Managers only</option></select></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tell"${p.quiet ? '' : ' checked'}><span>Email me when it stops working</span></label></section>`}<section class="ui-stack ui-stack--sm"><h3>It can see</h3>${ul(p.sees)}</section><section class="ui-stack ui-stack--sm"><h3>It can change</h3>${ul(p.changes)}</section><dl class="ui-dl ui-dl--rows"><div><dt>Made by</dt><dd>${esc(p.by)}</dd></div><div><dt>Version</dt><dd>${p.v}</dd></div><div><dt>Added</dt><dd>12 Feb 2026 by Priya Nair</dd></div><div><dt>Last used</dt><dd>${p.used}</dd></div></dl>`; cur = p; ui.open('about'); }
+el('ab-b').addEventListener('change', (e) => { if (e.target.id === 'use') cur.only = e.target.selectedIndex; else cur.quiet = !e.target.checked; ui.toast(`Saved for ${cur.name}`); });
+el('q').oninput = draw; el('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+el('none').addEventListener('click', (e) => { if (e.target.closest('#clear')) { el('q').value = ''; $('#seg [data-value="all"]').click(); draw(); el('q').focus(); } if (e.target.closest('#first')) add(); });
+function add() { const p = PLUGINS.find((x) => !by(x.id)); if (!p) return ui.toast('Every plugin in this demo is added already'); list.push({ ...p, on: true, used: 'Not yet' }); draw(); ui.toast(`${p.name} was added and is on`); }
+el('addb').onclick = add;
+function start() {
+  const s = ui.state; locked = s === 'no-permission'; list = s === 'empty' ? [] : PLUGINS.map((p) => ({ ...p })); el('add').hidden = locked || s === 'empty';
+  if (s === 'stopped') { const p = by('reviews'); p.on = false; p.bad = 'Switched off today at 9:12 am, because product pages did not load with it. Update it, then switch it on.'; list.sort((a, b) => !!b.bad - !!a.bad); }
+  if (s === 'many') for (let i = 1; i <= 34; i++) { const p = PLUGINS[i % 8]; list.push({ ...p, id: `x${i}`, name: `${p.name} ${i + 1}`, on: i % 3 > 0, used: `${1 + i % 28} Nov` }); }
+  el('msg').innerHTML = locked ? `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Only Priya Nair and Tom Okafor can change plugins. Ask one of them to add or switch off something.</p></div></div>` : '';
+  draw();
+}
+document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access per project</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.sum { font-size: var(--fs-16); font-weight: 600; margin: 0; } .pl { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .pl__h { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .pl ul { list-style: none; margin: 0; padding: 0; }
+.pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-2) var(--sp-4); min-height: 56px; border-top: 1px solid var(--line); } .pr:first-child { border-top: 0; } .pr b { font-weight: 500; overflow-wrap: anywhere; } .pr small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .pr .lock { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+.hd { display: flex; gap: var(--sp-3); align-items: center; } .hd > span { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-md); background: var(--surface-2); } .hd p { margin: 0; } .where .ui-choice { min-height: 0; } #none p { margin: 0; padding: var(--sp-5) var(--sp-4); }
+@media (max-width: 640px) { .pr { grid-template-columns: minmax(0, 1fr); padding-block: var(--sp-3); } .pr .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#apps">Connected apps</a></li><li aria-current="page">Hourglass Timer</li></ol></nav><div class="ui-pagehead__title"><h1>Where may Hourglass Timer work?</h1></div><p class="ui-pagehead__lead">It can never go further than you can yourself.</p></header>
+  <fieldset class="ui-choices ui-choices--list where" id="where"><legend class="ui-sr">Where it may work</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="press"><span class="ui-choice__text"><span>Only when I press its button</span><span class="ui-small ui-muted">In the project that is open, until I leave it</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="some"><span class="ui-choice__text"><span>In projects I choose</span><span class="ui-small ui-muted">Change includes seeing. In all others it asks first</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span class="ui-choice__text"><span>In all my projects</span><span class="ui-small ui-muted">Also in new ones, without asking</span></span></label></fieldset>
+  <section class="ui-stack" id="proj"><p class="sum" id="sum" role="status"></p><div class="pl"><div class="pl__h"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a project" placeholder="Find a project"></div></div><ul id="list"></ul><div id="none" hidden><p></p></div></div></section>
+  <p class="ui-muted" id="note" hidden></p>
+</main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const P = [['Kitchen refit, Harbour Bakery', 'Last timed today', 'change'], ['Showroom move to Geelong', 'Last timed 22 Dec', 'change'], ['Spring catalogue', 'It asked on 18 Dec', 'see'], ['Website redesign', '', 'ask'], ['Trade fair Melbourne 2027', '', 'ask'], ['Warehouse shelving and safety inspection for all four locations', '', 'ask'], ['Supplier contracts', 'You said no on 2 Dec', 'no'], ['Staff reviews 2026', 'Closed to all apps by Priya Nair', 'lock'], ['Christmas window display', '', 'ask']];
+const NAME = { ask: 'Ask first', see: 'See', change: 'Change', no: 'Never' }, SAY = { ask: 'It asks first in', see: 'It can only see', change: 'It can see and change', no: 'It can never open' };
+let list, where;
+function sum() {
+  const c = list.filter((p) => p.v === 'change').length, s = list.filter((p) => p.v === 'see').length, n = list.length; el('q').closest('.pl__h').hidden = n < 6;
+  el('sum').textContent = !n ? '' : c + s ? `It can open ${c + s} of your ${n} projects${c ? `, and change time in ${c}` : ''}.` : `It can open none of your ${n} projects without asking.`;
+}
+function draw() {
+  $(`[name=w][value=${where}]`).checked = true; el('proj').hidden = where !== 'some'; el('note').hidden = where === 'some';
+  el('note').textContent = where === 'all' ? `It can open ${list.length - list.filter((p) => p.v === 'lock').length} projects now. “Staff reviews 2026” stays closed, because Priya Nair closed it to all apps.` : 'It can open nothing by itself. What you chose per project is kept and counts again when you switch back.';
+  const q = el('q').value.trim(), hit = list.filter((p) => ui.matches(p.n, q));
+  el('list').innerHTML = hit.map((p) => `<li class="pr" data-i="${list.indexOf(p)}"><div><b>${ui.mark(p.n, q)}</b>${p.s ? `<small>${p.s}</small>` : ''}</div>${p.v === 'lock' ? `<span class="lock">${ui.icon('lock', 'sm')}Always closed</span>` : `<span class="ui-segment" role="group" aria-label="Hourglass in ${esc(p.n)}">${['no', 'ask', 'see', 'change'].map((v) => `<button aria-pressed="${p.v === v}" data-value="${v}">${NAME[v]}</button>`).join('')}</span>`}</li>`).join('');
+  el('none').hidden = !!hit.length; $('#none p').innerHTML = list.length ? `No project matches “${esc(q)}”.` : 'You are in no project yet. When you join one, the app asks before it opens it.'; sum();
+}
+el('list').addEventListener('ui:change', (e) => { const p = list[e.target.closest('.pr').dataset.i], old = p.v; if (old === e.detail.value) return; p.v = e.detail.value; p.s = ''; e.target.closest('.pr').querySelector('small')?.remove(); sum(); ui.toast(`${SAY[p.v]} “${p.n}”`, { action: 'Undo', onAction() { p.v = old; draw(); } }); });
+el('where').addEventListener('change', (e) => { const old = where; where = e.target.value; draw(); if (where === 'all') ui.toast('It can open all your projects now', { action: 'Undo', onAction() { where = old; draw(); } }); });
+el('q').oninput = draw;
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'no-projects' ? [] : P.map(([n, s2, v]) => ({ n, s: s2, v })); if (s === 'many') for (let i = 1; i <= 60; i++) list.push({ n: `Shop fitting ${2026 - (i % 3)}, job ${1200 + i}`, s: '', v: 'ask' }); where = s === 'everywhere' ? 'all' : s === 'on-press' ? 'press' : 'some'; draw(); });
+</script>
+</body>
+</html>

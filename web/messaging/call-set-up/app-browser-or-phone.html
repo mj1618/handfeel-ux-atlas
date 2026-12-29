@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose app, browser or phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pick { max-width: 640px; min-height: 100dvh; margin: 0 auto; padding: 48px 24px; display: grid; align-content: center; gap: 24px; } .pick h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .pick p { margin: 0; }
+  .ways { display: grid; gap: 12px; } .way { border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: hidden; } .way__b { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 14px 20px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .way__b:hover { background: var(--wash-1); } .way__b:focus-visible { outline-offset: -4px; } .way__b > .ui-icon:first-child { flex: none; width: 28px; height: 28px; } .way__b > .ui-icon:last-child { flex: none; margin-left: auto; color: var(--text-muted); } .way__t { min-width: 0; } .way__t b { display: block; font-size: var(--fs-16); } .way__t span { color: var(--text-muted); } .way.is-main { border-color: var(--primary); } .way.is-main .way__b { background: var(--primary); color: var(--on-primary); } .way.is-main .way__t span, .way.is-main .way__b > .ui-icon:last-child { color: inherit; } .way.is-main .way__b:hover { background: color-mix(in oklab, var(--primary) 90%, var(--text)); } .way.is-main .way__b:focus-visible { outline-color: var(--on-primary); }
+  .dial { display: grid; gap: 20px; padding: 4px 20px 20px; } .num { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; } .num b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .call { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; } .call .ui-field { flex: 1 1 200px; }
+  .only-touch { display: none; } [hidden] { display: none !important; }
+  @media (max-width: 640px) { .pick { padding: 24px 16px; align-content: start; } .way__b { padding: 12px 14px; } .dial { padding: 4px 14px 16px; } .num b { font-size: var(--fs-16); } .only-touch { display: flex; } }
+</style>
+</head>
+<body>
+<main class="pick"><header class="ui-stack ui-stack--sm"><h1 id="h">Weekly order review</h1><p class="ui-muted" id="sub">Today, 10:00 to 10:30 am. Priya and Tom are in the call.</p></header>
+  <form class="ui-stack" id="code" hidden novalidate><div class="ui-field"><label class="ui-label" for="c">Meeting code</label><input class="ui-input ui-input--xl" id="c" inputmode="numeric" placeholder="482 913 077" autocomplete="off" aria-describedby="ch ce"><p class="ui-help" id="ch">Nine numbers. You find them in the invitation.</p><p class="ui-error" id="ce" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" style="justify-self:start">Find the call</button></form>
+  <div class="ways" id="ways">
+    <div class="way is-main"><button class="way__b" id="web"><i data-ui-icon="globe"></i><span class="way__t"><b>Join in this browser</b><span>No account, nothing to install</span></span><i data-ui-icon="arrow-right"></i></button></div>
+    <div class="way"><button class="way__b" id="app"><i data-ui-icon="laptop"></i><span class="way__t"><b>Open the app</b><span>If you have it. Best for sharing your screen</span></span><i data-ui-icon="external"></i></button>
+      <div class="dial" id="appmsg" role="status" hidden></div></div>
+    <div class="way"><button class="way__b" id="tel" aria-expanded="false" aria-controls="dial"><i data-ui-icon="phone"></i><span class="way__t"><b>Dial in by phone</b><span>Sound only, works without internet</span></span><i data-ui-icon="chevron-down"></i></button>
+      <div class="dial" id="dial" hidden><a class="ui-btn ui-btn--lg only-touch" href="#dial-now"><i data-ui-icon="phone"></i>Call and enter the PIN</a>
+        <div class="num"><span>Call</span><b>(03) 7010 0418</b><button class="ui-btn ui-btn--sm" data-ui-copy="+61370100418">Copy</button><span>PIN</span><b>482 913 #</b><button class="ui-btn ui-btn--sm" data-ui-copy="482913">Copy</button></div>
+        <form class="call" id="cm" novalidate><div class="ui-field"><label class="ui-label" for="mine">Or let the call ring you</label><input class="ui-input" id="mine" type="tel" autocomplete="tel" placeholder="Your phone number" aria-describedby="me"><p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Write the whole number, such as 0491 570 156</span></p></div><button class="ui-btn ui-btn--lg" id="ring">Call me</button></form><p id="rs" role="status" hidden></p></div></div></div>
+  <div class="ui-spread" id="foot"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rem"><span>Use my choice next time</span></label><button class="ui-btn ui-btn--link" id="other">I have another code</button></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+let t = []; const later = (ms, f) => t.push(setTimeout(f, ms));
+const open = (on) => { $('#dial').hidden = !on; $('#tel').setAttribute('aria-expanded', on); };
+$('#tel').onclick = () => open($('#dial').hidden);
+$('#web').onclick = () => { ui.toast(`You would see your own picture next, then join${$('#rem').checked ? '. We remember: this browser' : ''}`); };
+function app(fast) { const m = $('#appmsg'); m.hidden = false; m.innerHTML = `<span class="ui-row"><span class="ui-spinner ui-spinner--sm"></span>Opening the app. Your browser may ask first.</span>`; const no = () => { m.innerHTML = `<p><b>Did the app not open?</b> It may not be on this computer.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="againapp">Try again</button><button class="ui-btn" id="inweb">Join in this browser</button></div>`; $('#againapp').onclick = () => { app(); $('#app').focus(); }; $('#inweb').onclick = () => $('#web').click(); }; t.forEach(clearTimeout); fast ? no() : later(3000, no); } $('#app').onclick = () => app();
+$('#cm').onsubmit = (e) => { e.preventDefault(); const v = $('#mine').value.replace(/\D/g, ''), bad = v.length < 8; $('#me').hidden = !bad; $('#mine').setAttribute('aria-invalid', bad); if (bad) return $('#mine').focus(); ring(); };
+function ring() { const s = $('#rs'), b = $('#ring'); t.forEach(clearTimeout); s.hidden = false; s.innerHTML = `<b>Calling ${esc($('#mine').value)}.</b> Answer, then press 1 to join.`; b.textContent = 'Stop'; b.type = 'button'; b.onclick = (e) => { e.preventDefault(); reset(); s.textContent = 'Stopped. Your phone does not ring any more.'; }; later(6000, () => { reset(); s.innerHTML = '<b>You are in the call, by phone.</b> Hang up to leave.'; }); }
+function reset() { t.forEach(clearTimeout); const b = $('#ring'); b.textContent = 'Call me'; b.onclick = null; setTimeout(() => { b.type = 'submit'; }); }
+const NICE = (v) => v.replace(/\D/g, '').slice(0, 9).replace(/(\d{3})(?=\d)/g, '$1 ');
+function code(on) { $('#code').hidden = !on; $('#ways').hidden = $('#foot').hidden = on; $('#h').textContent = on ? 'Join with a code' : 'Weekly order review'; $('#sub').hidden = on; if (on) $('#c').focus(); }
+$('#other').onclick = () => code(true); const ce = (m) => { $('#ce').hidden = !m; $('#ce span').textContent = m; $('#c').setAttribute('aria-invalid', !!m); };
+$('#c').onchange = () => ui.write($('#c'), NICE($('#c').value)); $('#code').onsubmit = (e) => { e.preventDefault(); const v = $('#c').value.replace(/\D/g, ''); if (v.length !== 9) { ce(`A code has 9 numbers, this has ${v.length}`); return $('#c').focus(); } if (v !== '482913077') { ce('No call with this code. Check it with the person who invited you'); return $('#c').focus(); } ce(''); code(false); ui.settle($('#ways')); $('#web').focus(); };
+$('.only-touch').onclick = (e) => { e.preventDefault(); ui.toast('Your phone would call and type the PIN by itself'); };
+if (ui.state === 'dial-in') open(true); if (ui.state === 'app-did-not-open') app(true); if (ui.state === 'phone-rings') { open(true); $('#mine').value = '0491 570 156'; ring(); t.forEach(clearTimeout); } if (ui.state === 'enter-a-code') code(true); if (ui.state === 'wrong-code') { code(true); $('#c').value = '482 913 700'; ce('No call with this code. Check it with the person who invited you'); }
+</script>
+</body>
+</html>

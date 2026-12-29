@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature cards with switches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.fc__f .ui-icon { display: inline-block; vertical-align: -3px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--sp-3); }
+.fc { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-4); display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-2); min-width: 0; } .fc__t { display: flex; gap: var(--sp-2); align-items: center; } .fc__t label { flex: 1; font-weight: 600; min-width: 0; overflow-wrap: anywhere; } .fc p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .fc__f { font-size: var(--fs-13); min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; }
+.sec h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); } .fresh { background: var(--wash-accent); }
+#msg:empty { display: none; }
+
+@media (max-width: 640px) { .fc { grid-template-rows: none; gap: 4px; } .fc__f:empty { display: none; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar"><div class="ui-switcher"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span class="ui-switcher__text"><b>Marlowe Home</b><small class="ui-muted">Shop plan</small></span></div><nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav></aside>
+  <main class="ui-main"><div class="ui-page">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Features</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+    <div id="msg"></div>
+    <div class="ui-stack ui-stack--lg" id="body"></div>
+  </div></main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="off"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="off-t"></h2></div><div class="ui-dialog__body" id="off-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it on</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Turn off</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="plan"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="plan-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="plan-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="plan-y"></button></div></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const F = [
+  { id: 'quotes', g: 'Selling', icon: 'receipt', name: 'Quotes', what: 'Send a price first, turn it into an order when the customer says yes.', on: 1, use: '12 open quotes', off: '12 open quotes stay as they are, but customers can no longer accept them online.' },
+  { id: 'gift', g: 'Selling', icon: 'gift', name: 'Gift cards', what: 'Sell cards with a balance to spend later.', on: 0, menu: 'Gift cards' },
+  { id: 'subs', g: 'Selling', icon: 'refresh', name: 'Subscriptions', what: 'Send the same order every month and charge by itself.', plan: 1 },
+  { id: 'trade', g: 'Selling', icon: 'briefcase', name: 'Trade prices', what: 'Give business customers their own prices.', on: 0 },
+  { id: 'po', g: 'Stock', icon: 'list-check', name: 'Purchase orders', what: 'Order from suppliers and book in what arrives.', on: 1, use: '3 on the way', off: '3 purchase orders are on the way. You could not book them in.' },
+  { id: 'places', g: 'Stock', icon: 'map-pin', name: 'Several locations', what: 'Count stock separately in each shop and warehouse.', plan: 1 },
+  { id: 'count', g: 'Stock', icon: 'barcode', name: 'Stock counts', what: 'Count shelves with a phone and correct the numbers.', on: 0 },
+  { id: 'returns', g: 'Customers', icon: 'undo', name: 'Returns', what: 'Customers ask online, you approve and print the label.', on: 1, use: '5 waiting', off: '5 returns wait for an answer. Customers could not ask for new ones.' },
+  { id: 'loyal', g: 'Customers', icon: 'heart', name: 'Loyalty points', what: 'Points for every order, spent at the checkout.', on: 0 },
+];
+let list, locked, cur, fresh, plus, fail, said = {};
+const card = (f) => { const lock = f.plan && !plus; return `<div class="fc" data-id="${f.id}"><div class="fc__t">${ui.icon(f.icon)}<label for="s-${f.id}">${f.name}</label>${lock ? ui.icon('lock', 'sm') : `<input class="ui-switch" type="checkbox" role="switch" id="s-${f.id}" aria-describedby="d-${f.id}"${f.on ? ' checked' : ''}${locked ? ' disabled' : ''}>`}</div><p id="d-${f.id}">${f.what}</p><div class="fc__f">${said[f.id] ? `<span role="status">${said[f.id]}</span>` : lock ? `<span class="ui-muted">In the Plus plan</span>${locked ? '' : `<button class="ui-btn ui-btn--sm" data-plan aria-label="See the plan for ${f.name}">See the plan</button>`}` : f.on && f.use ? `<span class="ui-muted">${f.use}</span>` : ''}</div></div>`; };
+function draw() {
+  const on = list.filter((f) => f.on).length;
+  el('lead').textContent = `${on} of ${list.length} are on for everybody at Marlowe Home. A feature that is off is not in the menu.`;
+  el('body').innerHTML = ['Selling', 'Stock', 'Customers'].map((g) => `<section class="sec"><h2>${g}</h2><div class="cards">${list.filter((f) => f.g === g).map(card).join('')}</div></section>`).join('');
+  const nav = [['home', 'Home'], ['cart', 'Orders'], ['tag', 'Products'], ...list.filter((f) => f.on).map((f) => [f.icon, f.name, f.id]), ['users', 'Customers'], ['settings', 'Features', 'me']];
+  el('nav').innerHTML = nav.map(([i, n, id]) => `<li><a class="ui-nav__item ${id === fresh ? 'fresh' : ''}" href="#${n.toLowerCase().replace(/ /g, '-')}"${id === 'me' ? ' aria-current="page"' : ''}>${ui.icon(i)}<span>${n}</span>${id && id === fresh ? '<span class="ui-badge">New</span>' : ''}</a></li>`).join('');
+}
+const focus = (id) => { const n = el(`s-${id}`) || $(`[data-id="${id}"] button`); n?.focus({ preventScroll: true }); };
+function set(f, on) { said = {}; f.on = on; fresh = on ? f.id : ''; said[f.id] = on ? `${ui.icon('check', 'sm')} Now in the menu` : 'Off. Nothing was deleted'; draw(); focus(f.id); }
+el('body').addEventListener('change', (e) => { const f = list.find((x) => x.id === e.target.closest('.fc').dataset.id);
+  if (fail) { fail = false; e.target.checked = !!f.on; said = { [f.id]: `<span style="color:var(--bad)">Not changed: no connection. Try again</span>` }; draw(); return focus(f.id); }
+  if (e.target.checked || !f.use) return set(f, e.target.checked ? 1 : 0); cur = f; e.target.checked = true; el('off-t').textContent = `Turn off ${f.name.toLowerCase()} for everybody?`; el('off-b').innerHTML = `<p>${f.off}</p><p style="margin-top:8px">Nothing is deleted. Turn it on again and all of it is back.</p>`; ui.open('off'); });
+el('body').addEventListener('click', (e) => { if (!e.target.closest('[data-plan]')) return; cur = list.find((x) => x.id === e.target.closest('.fc').dataset.id); el('plan-t').textContent = `${cur.name} is in the Plus plan`; el('plan-b').innerHTML = `<p>Plus costs $79 a month. You pay $39 now, so this is $40 more.</p><p>It also has: ${list.filter((x) => x.plan && x !== cur).map((x) => x.name.toLowerCase()).join(', ')} and 10 more staff.</p><p class="ui-muted">Today you pay $5.16 for the rest of December. You can go back at any time.</p>`; el('plan-y').textContent = 'Change to Plus and turn on'; ui.open('plan'); });
+el('off').addEventListener('close', () => { if (el('off').returnValue === 'yes') set(cur, 0); });
+el('plan').addEventListener('close', () => { if (el('plan').returnValue !== 'yes') return; plus = true; $('.ui-switcher small').textContent = 'Plus plan'; set(cur, 1); ui.toast('You are on the Plus plan'); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = F.map((f) => ({ ...f, on: s === 'all-off' ? 0 : f.on })); locked = s === 'no-permission'; fail = s === 'save-fails'; plus = false; said = {}; fresh = '';
+  el('msg').innerHTML = locked ? `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Only owners can turn features on or off. Yours is Priya Nair.</p></div></div>` : fail ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>The connection is weak. A change counts only when its card says so.</p></div></div>` : ''; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider with marked steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cap { display: block; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .stage { max-width: 520px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 44px; grid-template-columns: minmax(0, 1fr); }
+  .stage > section { min-width: 0; } .q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding-top: 16px; }
+  .q > label { font-size: var(--fs-16); font-weight: var(--fw-medium); } .q > b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  /* The thumb hangs half over each end of the track, so the marks are inset by the same half */
+  .track { --half: 9px; grid-column: 1 / -1; position: relative; margin-top: 6px; } .track > input { position: relative; z-index: 1; }
+  .dots, .marks { position: relative; margin: 0 var(--half); } .dots { position: absolute; inset: 0 0 auto; height: 24px; }
+  .dots > i { position: absolute; left: var(--at); top: 50%; width: 2px; height: 12px; margin: -6px 0 0 -1px; background: var(--line-field); }
+  .marks { height: 36px; cursor: pointer; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .marks > span { position: absolute; top: 2px; left: var(--at); transform: translateX(-50%); white-space: nowrap; } .marks > .is-on { color: var(--text); font-weight: var(--fw-strong); } .marks > span:hover { color: var(--text); }
+  .out { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; padding-top: 12px; } .out b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  @media (pointer: coarse), (max-width: 640px) { .track { --half: 12px; } .dots, .marks { height: 44px; } } @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">Only the marked values</h2>
+    <div class="q"><label for="team">Team members</label><b id="team-o" class="ui-num" aria-hidden="true"></b>
+      <div class="track" id="team-t"><input class="ui-range" type="range" id="team" min="0" step="1"></div></div>
+    <div class="out"><span class="ui-muted" id="each"></span><b class="ui-num" id="price"></b></div></section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">Any value, and it catches at the marks</h2>
+    <div class="q"><label for="dep">Deposit</label><b id="dep-o" class="ui-num" aria-hidden="true"></b>
+      <div class="track" id="dep-t"><input class="ui-range" type="range" id="dep" min="0" max="100" step="1" aria-describedby="dep-h"></div></div>
+    <div class="out"><span class="ui-muted" id="dep-h">Arrow keys move by 1%</span><b class="ui-num" id="sum"></b></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), n = (v) => v.toLocaleString('en-AU'), money = (v) => `$${v.toLocaleString('en-AU', v % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {})}`;
+  /* Marks under a slider. A press on a label, or anywhere in their row, goes to the nearest one. */
+  function marks(input, list, go) {
+    const span = input.max - input.min, box = input.parentElement, pc = (at) => `${((at - input.min) / span) * 100}%`;
+    box.insertAdjacentHTML('afterbegin', `<div class="dots" aria-hidden="true">${list.map(([at]) => `<i style="--at:${pc(at)}"></i>`).join('')}</div>`);
+    box.insertAdjacentHTML('beforeend', `<div class="marks" aria-hidden="true">${list.map(([at, label]) => `<span style="--at:${pc(at)}">${label}</span>`).join('')}</div>`);
+    const row = box.lastElementChild; row.addEventListener('pointerdown', (e) => e.preventDefault());
+    row.addEventListener('click', (e) => { const r = row.getBoundingClientRect(), at = +input.min + ((e.clientX - r.left) / r.width) * span; go(list.reduce((a, b) => (Math.abs(b[0] - at) < Math.abs(a[0] - at) ? b : a))[0]); input.focus({ focusVisible: false }); });
+    return (v) => { input.style.setProperty('--v', pc(v)); [...row.children].forEach((x, i) => x.classList.toggle('is-on', list[i][0] === v)); };
+  }
+
+  /* 1. The slider counts stops, not people: 5 to 10 is as far as 100 to 250. */
+  const STOPS = [[5, 12], [10, 12], [25, 11], [50, 10], [100, 9], [250, 8]], team = $('team'); team.max = STOPS.length - 1;
+  const mark1 = marks(team, STOPS.map(([v], i) => [i, n(v)]), (i) => { team.value = i; show1(); });
+  function show1() {
+    const i = +team.value, [v, each] = STOPS[i], top = i === STOPS.length - 1; mark1(i); $('team-o').textContent = `Up to ${n(v)}`;
+    $('each').textContent = `$${each} a person`; $('price').textContent = `${money(v * each)} a month`; team.setAttribute('aria-valuetext', `Up to ${n(v)} people, ${money(v * each)} a month${top ? ', the most' : ''}`);
+  }
+  team.addEventListener('input', show1);
+
+  /* 2. A drag that comes within 2 of a mark lands on it. Drag on and it lets go. The arrow keys do not catch, so 24 and 26 can be reached. */
+  const MARKS = [0, 10, 25, 50, 75, 100], dep = $('dep'), BILL = 2400; let byHand = false;
+  const mark2 = marks(dep, MARKS.map((v) => [v, `${v}%`]), (v) => { dep.value = v; show2(); });
+  function show2() { const v = +dep.value; mark2(v); $('dep-o').textContent = `${v}%`; $('sum').textContent = `${money((BILL * v) / 100)} of ${money(BILL)}`; dep.setAttribute('aria-valuetext', `${v}%, ${money((BILL * v) / 100)}`); }
+  dep.addEventListener('pointerdown', () => { byHand = true; }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(() => { byHand = false; }));
+  dep.addEventListener('input', () => { if (byHand) { const near = MARKS.find((x) => Math.abs(x - dep.value) <= 2); if (near !== undefined) dep.value = near; } show2(); });
+  dep.addEventListener('keydown', (e) => {
+    const v = +dep.value, to = e.key === 'PageUp' ? MARKS.find((x) => x > v) ?? 100 : e.key === 'PageDown' ? MARKS.findLast((x) => x < v) ?? 0 : null;
+    if (to !== null) { e.preventDefault(); dep.value = to; show2(); }
+  });
+  const S = ui.state; team.value = S === 'last-step' ? 5 : S === 'first-step' ? 0 : 2; dep.value = S === 'between-marks' ? 33 : S === 'first-step' ? 0 : S === 'last-step' ? 100 : 25; show1(); show2();
+});
+</script>
+</body>
+</html>

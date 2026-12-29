@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules with dependencies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+#msg:empty { display: none; }
+.mods { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.mod { border-top: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-3); } .mod:first-child { border-top: 0; } .mod.is-hit { background: var(--wash-accent); }
+.mod__r { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; } .mod b { font-weight: 600; } .mod p { margin: 0; } .mod__r p { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+.ask { margin-left: 32px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); display: grid; gap: var(--sp-3); } .ask ul { margin: 0; padding-left: 18px; } .ask li + li { margin-top: 4px; } .ask h3 { margin: 0; font-size: var(--fs-14); } .ask__a { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+@media (max-width: 640px) { .mod { padding: var(--sp-3); } .mod__r { grid-template-columns: 20px minmax(0, 1fr) auto; } .mod__r .ui-badge { grid-column: 2; grid-row: 2; justify-self: start; } .ask { margin-left: 0; } .ask__a .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Modules</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div id="msg"></div><ul class="mods" id="mods"></ul>
+</main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const M = [
+  { id: 'stock', icon: 'box', name: 'Stock', what: 'Counts what you have', on: 1, loss: 'Products no longer show how many are left' },
+  { id: 'places', icon: 'map-pin', name: 'Several locations', what: 'Stock per shop and warehouse', needs: ['stock'], on: 1, loss: '4 locations are hidden. Orders are packed from the main one' },
+  { id: 'transfer', icon: 'truck', name: 'Transfers', what: 'Move goods between locations', needs: ['places', 'stock'], on: 0, loss: 'You can no longer book moves' },
+  { id: 'po', icon: 'list-check', name: 'Purchase orders', what: 'Order from suppliers, book in what arrives', needs: ['stock'], on: 1, loss: '3 orders on the way cannot be booked in' },
+  { id: 'reorder', icon: 'refresh', name: 'Automatic reordering', what: 'Writes a purchase order when stock runs low', needs: ['po', 'stock'], on: 0, loss: 'Nothing is ordered by itself' },
+  { id: 'quotes', icon: 'receipt', name: 'Quotes', what: 'A price first, an order later', on: 0, loss: 'Open quotes cannot be accepted online' },
+  { id: 'trade', icon: 'briefcase', name: 'Trade accounts', what: 'Own prices and payment terms for businesses', on: 1, loss: '38 business customers see normal prices' },
+  { id: 'invoice', icon: 'bank', name: 'Pay by invoice', what: 'Trade customers order now and pay in 30 days', needs: ['trade'], on: 1, loss: '7 unpaid invoices stay, but no new ones can be sent' },
+];
+let list, ask, locked, undo;
+const g = (id) => list.find((m) => m.id === id), low = (s) => s.toLowerCase(), names = (a) => { const n = a.map((m) => m.name); return n.length < 2 ? n[0] : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`; };
+const up = (m) => list.filter((x) => (m.needs || []).includes(x.id) && !x.on), down = (m) => { const s = new Set([m.id]); let n; do { n = s.size; list.forEach((x) => { if (x.on && (x.needs || []).some((k) => s.has(k))) s.add(x.id); }); } while (s.size > n); s.delete(m.id); return list.filter((x) => s.has(x.id)); };
+function draw() {
+  const m = ask && g(ask), more = m ? (m.on ? down(m) : up(m)) : [];
+  el('lead').textContent = `${list.filter((x) => x.on).length} of ${list.length} are on. Some need another one to work.`;
+  el('mods').innerHTML = list.map((x) => { const hit = more.includes(x), dep = list.filter((y) => y.on && (y.needs || [])[0] === x.id || y.on && (y.needs || []).includes(x.id)).length, needs = (x.needs || []).slice(0, 1).map(g);
+    return `<li class="mod ${hit ? 'is-hit' : ''}" data-id="${x.id}"><div class="mod__r">${ui.icon(x.icon)}<div><label for="s-${x.id}"><b>${x.name}</b></label><p id="d-${x.id}">${x.what}${needs.length ? `. Needs ${low(names(needs))}` : ''}${x.on && dep ? `. ${dep} other${dep > 1 ? 's' : ''} need${dep > 1 ? '' : 's'} it` : ''}</p></div>${hit ? `<span class="ui-badge">Goes ${m.on ? 'off' : 'on'} too</span>` : '<span hidden></span>'}<input class="ui-switch" type="checkbox" role="switch" id="s-${x.id}" aria-describedby="d-${x.id}"${x.on ? ' checked' : ''}${locked ? ' disabled' : ''}></div>${x === m ? box(m, more) : ''}</li>`; }).join('');
+}
+function box(m, more) {
+  const n = more.length + 1;
+  return m.on ? `<div class="ask" role="group" aria-labelledby="ask-t"><h3 id="ask-t" tabindex="-1">${more.length === 1 ? `${names(more)} needs ${low(m.name)}, so it goes off too` : `${more.length} others need ${low(m.name)}, so they go off too`}</h3><p>What stops at once:</p><ul>${[m, ...more].map((x) => `<li><b>${x.name}:</b> ${low(x.loss[0]) + x.loss.slice(1)}</li>`).join('')}</ul><p class="ui-muted">Nothing is deleted. It is all back when you turn them on again.</p><div class="ask__a"><button class="ui-btn ui-btn--primary" data-go>Turn off all ${n}</button><button class="ui-btn" data-no>Keep them on</button></div></div>`
+    : `<div class="ask" role="group" aria-labelledby="ask-t"><h3 id="ask-t" tabindex="-1">${m.name} needs ${low(names(more))}, which ${more.length > 1 ? 'are' : 'is'} off</h3><ul>${more.map((x) => `<li><b>${x.name}:</b> ${low(x.what[0]) + x.what.slice(1)}</li>`).join('')}</ul><p class="ui-muted">${more.some((x) => x.id === 'stock') ? 'Stock starts at 0 for every product until you count or import it.' : 'There is nothing else to set up first.'}</p><div class="ask__a"><button class="ui-btn ui-btn--primary" data-go>Turn on ${n > 2 ? `all ${n}` : 'both'}</button><button class="ui-btn" data-no>Cancel</button></div></div>`;
+}
+function flip(ms, v) { const snap = list.map((x) => x.on), id = ms[0].id; ms.forEach((x) => { x.on = v; }); ask = null; draw(); el(`s-${id}`).focus({ preventScroll: true }); ui.toast(ms.length > 1 ? `${ms.length} modules are ${v ? 'on' : 'off'}: ${names(ms)}` : `${ms[0].name} is ${v ? 'on' : 'off'}`, { action: 'Undo', ms: 10000, onAction() { list.forEach((x, i) => { x.on = snap[i]; }); draw(); } }); }
+el('mods').addEventListener('change', (e) => { const m = g(e.target.closest('.mod').dataset.id), more = m.on ? down(m) : up(m); if (!more.length) return flip([m], m.on ? 0 : 1); ask = m.id; draw(); el('ask-t').focus({ preventScroll: true }); $('.ask').scrollIntoView({ block: 'nearest' }); ui.settle($('.ask')); });
+const cancel = () => { const id = ask; ask = null; draw(); el(`s-${id}`)?.focus({ preventScroll: true }); };
+el('mods').addEventListener('click', (e) => { if (e.target.closest('[data-no]')) cancel(); if (e.target.closest('[data-go]')) { const m = g(ask); flip(m.on ? [m, ...down(m)] : [m, ...up(m)], m.on ? 0 : 1); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ask) cancel(); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = M.map((x) => ({ ...x, on: s === 'all-off' ? 0 : x.on })); locked = s === 'no-permission'; ask = s === 'turning-off' || (s === 'default' && hf.preview) ? 'stock' : s === 'all-off' ? 'reorder' : null;
+  el('msg').innerHTML = locked ? `<div class="ui-alert ui-alert--info">${ui.icon('lock')}<div class="ui-alert__body"><p>Only Priya Nair can turn modules on or off, because they change the shop for all 24 people.</p></div></div>` : ''; draw(); });
+</script>
+</body>
+</html>

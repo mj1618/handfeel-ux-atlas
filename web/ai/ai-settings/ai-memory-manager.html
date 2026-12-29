@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI memory manager</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .page > header { display: grid; gap: 6px; }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows > li:first-child { border-top: 1px solid var(--line); } .rows small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 24px 16px 48px; gap: 28px; } }
+  /* ---- this option ---- */
+  .page { max-width: 1120px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; } .left, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); min-width: 0; }
+  .side { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .side .reply, .side .said { font-size: var(--fs-14); } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); }
+  .page > .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; } .find { display: flex; flex-wrap: wrap; gap: 8px; } .find .ui-control { flex: 1 1 220px; min-width: 0; }
+  #list > li.is-new { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; } #list form, #add { display: grid; gap: 8px; grid-column: 1 / -1; } #list textarea, #add textarea { min-height: 60px; field-sizing: content; } .acts { display: flex; align-self: start; } .none { padding: 24px 0; }
+  .upd { padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .upd .btns { gap: 0 14px; margin-top: 2px; font-size: var(--fs-13); }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1>What the assistant remembers</h1><p class="ui-muted" id="lead"></p></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on"><span>Remember things from chats</span></label></header>
+  <div class="two"><div class="left">
+    <div class="ui-tabs" role="tablist" aria-label="Where it is used" id="tabs"><button class="ui-tab" role="tab" aria-controls="panel" data-value="all">All <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="any">Every chat <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="cat">Autumn catalogue <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="tax">Tax year <span class="ui-tab__n"></span></button></div>
+    <div id="panel" class="left"><div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a word" aria-label="Find in what it remembers"></div><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>Add</button></div>
+      <form id="add" hidden><textarea class="ui-textarea" id="add-t" aria-label="What to remember" placeholder="For example: We are closed on Mondays"></textarea><div class="btns"><button class="ui-btn ui-btn--primary">Remember</button><button class="ui-btn" type="button" id="add-no">Cancel</button></div></form>
+      <ul class="rows" id="list"></ul><div id="none" class="none" role="status" hidden></div><div><button class="ui-btn ui-btn--danger-quiet" id="wipe" data-ui-dialog="sure">Forget everything</button></div></div>
+  </div>
+  <aside class="side" aria-labelledby="ch"><h2 class="cap" id="ch"><b>In the chat:</b> it says when it has learned something</h2><div class="talk" id="talk" role="log" aria-label="Chat"></div>
+    <form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Tell it something"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p>The assistant starts again from nothing. Your chats stay. You cannot get this back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Forget everything</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const WHERE = { any: 'Every chat', cat: 'Autumn catalogue', tax: 'Tax year 2026' };
+const ALL = [['Invoices always show amounts with cents.', 'any', '5 August', 58], ['Sign emails with “Thank you”, not “Kind regards”.', 'any', '3 August', 63], ['Fernhill Dental does not answer emails. Call Dana Whitlock on Mondays.', 'any', '14 December', 2], ['Marcus Bell approves refunds over $500.00.', 'any', '12 August', 5], ['Harbour Cafe is closed on Tuesdays and Wednesdays.', 'any', '9 November', 1], ['St Mary’s Primary School Parents and Friends Association pays after the school holidays, so do not remind them in January.', 'any', '14 October', 2], ['Prices in the catalogue include tax.', 'cat', '2 September', 11], ['The cover shows the standing desk, not the chair.', 'cat', '18 September', 4], ['Text for each product has 40 words at most.', 'cat', '2 September', 19], ['Helen Marsh checks every figure before it goes to the accountant.', 'tax', '1 July', 7], ['The office moved on 1 March, so there are two rents this year.', 'tax', '22 July', 3]].map(([t, w, from, used], i) => ({ id: i + 1, t, w, from, used }));
+let mem, tab = 'all', edit = 0, fresh = 0, next = 50, note = 0, timer;
+const tabs = $('#tabs'), talk = $('#talk');
+function draw(focus) {
+  const on = $('#on').checked, q = $('#find').value.trim(), l = mem.filter((m) => (tab === 'all' || m.w === tab) && (!q || ui.matches(m.t, q)));
+  $('#lead').textContent = !on ? 'Paused. It learns nothing new and does not use this list.' : mem.length ? `${mem.length} things. It uses them to answer you, nobody else sees them.` : 'Nothing yet.';
+  $$('.ui-tab', tabs).forEach((b) => { $('.ui-tab__n', b).textContent = b.dataset.value === 'all' ? mem.length : mem.filter((m) => m.w === b.dataset.value).length; });
+  $('#list').innerHTML = l.map((m) => `<li${m.id === fresh ? ' class="is-new"' : ''}>${edit === m.id ? `<form data-save="${m.id}"><textarea class="ui-textarea" aria-label="What to remember">${esc(m.t)}</textarea><div class="btns"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>` : `<div>${q ? ui.mark(m.t, q) : esc(m.t)}<small>${m.from === 'you' ? 'You added it today' : m.from === 'Today' ? 'From your chat today' : `From your chat on ${m.from}`}. ${m.used ? `Used ${m.used} ${m.used === 1 ? 'time' : 'times'}` : 'Not used yet'}${tab === 'all' ? `. ${m.w === 'any' ? 'Every chat' : `Only in ${WHERE[m.w]}`}` : ''}</small></div><span class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${m.id}" aria-label="Correct: ${esc(m.t)}">${icon('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${m.id}" aria-label="Forget: ${esc(m.t)}">${icon('trash')}</button></span>`}</li>`).join('');
+  $('#none').hidden = l.length > 0; $('#none').innerHTML = q ? `<p>Nothing about “${esc(q)}”.</p>` : `<h2>Nothing remembered ${tab === 'all' || tab === 'any' ? 'yet' : 'for this project'}</h2><p class="fine">Tell the assistant in a chat, for example “We are closed on Mondays”, or add it here.</p>`;
+  $('#wipe').hidden = !mem.length || !!q || tab !== 'all'; $('#sure-t').textContent = `Forget all ${mem.length} things?`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+function drop(id, say = true) { const i = mem.findIndex((m) => m.id === id); if (i < 0) return; const [m] = mem.splice(i, 1), row = $$('[data-del]').findIndex((b) => +b.dataset.del === id); draw(); if (say) ($$('[data-del]')[Math.min(row, $$('[data-del]').length - 1)] || $('#new')).focus({ preventScroll: true }); drawNote(); ui.toast('Forgotten', { action: 'Undo', onAction() { mem.splice(i, 0, m); draw(`[data-del="${id}"]`); drawNote(); } }); }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.edit) { edit = +b.dataset.edit; draw('#list textarea'); const f = $('#list textarea'); f.setSelectionRange(f.value.length, f.value.length); } if ('cancel' in b.dataset) { const id = edit; edit = 0; draw(`[data-edit="${id}"]`); } if (b.dataset.del) drop(+b.dataset.del); });
+$('#list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) $('[data-cancel]').click(); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) e.target.form?.requestSubmit(); });
+$('#list').addEventListener('submit', (e) => { e.preventDefault(); const f = $('textarea', e.target), id = edit; if (!f.value.trim()) return f.focus(); mem.find((m) => m.id === id).t = f.value.trim(); edit = 0; draw(`[data-edit="${id}"]`); drawNote(); ui.say('Saved'); });
+const put = (t, from) => { fresh = next++; mem.unshift({ id: fresh, t, w: tab === 'cat' || tab === 'tax' ? from === 'you' ? tab : 'any' : 'any', from, used: 0 }); return fresh; };
+$('#new').onclick = () => { $('#add').hidden = false; $('#add-t').focus(); }; $('#add-no').onclick = () => { $('#add').hidden = true; $('#new').focus(); };
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#add-t').value.trim(); if (!v) return $('#add-t').focus(); put(v, 'you'); $('#add-t').value = ''; $('#add').hidden = true; draw('#new'); ui.say('Remembered'); });
+$('#find').addEventListener('input', () => draw()); $('#on').addEventListener('change', () => { draw(); ui.say($('#lead').textContent); }); tabs.addEventListener('ui:change', (e) => { tab = e.detail.value; edit = 0; draw(); });
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes') { mem = []; note = 0; draw('#new'); drawNote(); ui.toast('Everything is forgotten'); } });
+/* The notice in the chat: what was learned, with a way to correct or take it back */
+const add = (h) => { talk.insertAdjacentHTML('beforeend', h); return talk.lastElementChild; };
+function drawNote() { const el = $('#upd'); if (!el || !note) return; const m = mem.find((x) => x.id === note); el.innerHTML = m ? `<div class="was">${icon('bookmark')}<div><b>Remembered</b><br>${esc(m.t)}<div class="btns"><button class="words" type="button" data-n="edit">Correct</button><button class="words" type="button" data-n="undo">Forget it</button></div></div></div>` : `<div class="was">${icon('x')}<div>Forgotten. It is not used any more.</div></div>`; }
+talk.addEventListener('click', (e) => { const n = e.target.closest('[data-n]')?.dataset.n; if (n === 'undo') { drop(note, false); $('#say').focus({ preventScroll: true }); } if (n === 'edit') { tab = 'all'; $('#find').value = ''; $('[data-value=all]').click(); edit = note; draw('#list textarea'); $('#list textarea').scrollIntoView({ block: 'nearest' }); } });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; clearTimeout(timer); $('#upd')?.removeAttribute('id'); $$('.upd [data-n]').forEach((b) => b.closest('.btns').remove()); add(`<p class="said">${esc(t)}</p>`); const w = add('<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Working</p>');
+  timer = setTimeout(() => { w.remove(); if (/\?$/.test(t)) add('<p class="reply">I looked at your orders. Nothing new to remember from this question.</p>'); else if (!$('#on').checked) add('<p class="reply">Thank you. Remembering is paused, so I use this only in this chat.</p>'); else { add('<p class="reply">Thank you, I will keep that in mind.</p>'); note = put(t.replace(/([^.!?])$/, '$1.'), 'Today'); add('<div class="upd" id="upd"></div>'); drawNote(); draw(); } }, 700); });
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); mem = s === 'empty' ? [] : ALL.map((m) => ({ ...m })); $('#on').checked = s !== 'paused'; $('#find').value = s === 'nothing-found' ? 'parking' : ''; edit = s === 'editing' ? 3 : 0; fresh = 0; talk.innerHTML = ''; $('#add').hidden = true; tab = s === 'one-project' ? 'cat' : 'all';
+  if (s !== 'empty') { add('<p class="said">Dana at Fernhill Dental never answers emails. Please call her on Mondays.</p>'); add('<p class="reply">Done. The call is in your tasks for Monday 4 January.</p>'); note = 3; add('<div class="upd" id="upd"></div>'); drawNote(); } else note = 0;
+  draw(); queueMicrotask(() => setTimeout(() => { if (s === 'one-project') $('[data-value=cat]').click(); }, 30)); });
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face or fingerprint check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } h1:focus { outline: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; } .nb { white-space: nowrap; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; padding: 24px 16px 12px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  .door { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; background: var(--surface); }
+  .form { width: min(400px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0 24px; display: grid; gap: var(--sp-6); align-content: start; }
+  .form .ui-stack { display: grid; gap: 8px; } .stop { justify-self: start; }
+  .note { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); text-wrap: pretty; } .note .ui-icon { flex: none; }
+  .accounts { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; } .accounts li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--line); }
+
+  /* The window of the device. A browser draws this for you: only its title and the account come from your site */
+  .sys { width: min(372px, calc(100vw - 32px)); border-radius: 20px; } .sys__in { display: grid; justify-items: center; gap: 14px; padding: 14px 24px 20px; text-align: center; }
+  .sys__by { display: flex; align-items: center; justify-content: center; gap: 6px; justify-self: stretch; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  .sys h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; text-wrap: balance; } .sys h2 + p { margin-top: -8px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .spot { display: grid; place-items: center; width: 136px; height: 136px; margin: 6px 0; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--bg); color: var(--accent); cursor: pointer; } .spot:hover { background: var(--wash-accent); border-color: var(--accent); } .spot svg { width: 72px; height: 72px; } .spot--face { border-radius: 32px; } .spot--key, .spot--phone { width: 200px; border-radius: 24px; } .spot--key svg { width: 128px; height: 64px; }
+  .spot.is-bad { border-color: var(--bad); color: var(--bad); animation: no .32s; } @keyframes no { 25% { translate: -6px; } 75% { translate: 6px; } } .spot.is-good { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .says { min-height: 40px; display: grid; align-content: center; text-wrap: balance; } .says.is-bad { color: var(--bad); }
+  .sys .ui-stack { justify-self: stretch; display: grid; gap: 8px; } .sys form { justify-self: stretch; display: grid; gap: 12px; text-align: left; } .sys .ui-input--code { max-width: none; }
+  .stand { justify-self: stretch; margin: 2px -24px -20px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+  .others { justify-self: stretch; border-top: 1px solid var(--line); margin-top: 4px; text-align: left; } .other { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .other:hover { background: var(--wash-1); } .other .ui-two { flex: 1; } .other .ui-icon { color: var(--text-muted); }
+  @media (max-width: 640px) { .form { padding-top: 28px; } .sys { width: calc(100vw - 16px); max-width: none; margin: auto 8px 8px; } }
+  @media (prefers-reduced-motion: reduce) { .spot.is-bad { animation: none; } }
+</style>
+</head>
+<body>
+<div class="door"><main class="form" id="page"></main><div class="demo" role="group" aria-label="Demo, not part of the product" id="strip"><span>Demo:</span></div></div>
+<dialog class="ui-dialog sys" id="sys" aria-labelledby="sys-t" data-ui-strict><div class="sys__in" id="in"></div></dialog>
+<script>
+  const id = (s) => document.getElementById(s), I = ui.icon, PHONE = matchMedia('(max-width: 640px)').matches, DEV = PHONE ? 'phone' : 'laptop', PIN = '2580';
+  const BRAND = '<div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft Credit Union</div>';
+  const svg = (box, d) => `<svg viewBox="${box}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ART = {
+    finger: svg('0 0 20 20', '<path stroke-width="1.100" d="M4 7.500A6.800 6.800 0 0 1 16.500 9.500c.1 2-.1 3.500-.5 5M3.300 11v-.8M5.700 15c-.3-1.500-.2-3-.2-4.500a4.500 4.500 0 0 1 9 0c0 2.500-.2 4.500-1 6.300M8 16.800c-.4-2-.3-4-.3-6.200a2.300 2.300 0 0 1 4.600 0c0 2.800-.1 4.800-.8 6.800M10 10.800c.1 2.400 0 4.400-.4 6.400"/>'),
+    face: svg('0 0 48 48', '<path stroke-width="2.600" d="M4 14V9a5 5 0 0 1 5-5h5M34 4h5a5 5 0 0 1 5 5v5M44 34v5a5 5 0 0 1-5 5h-5M14 44H9a5 5 0 0 1-5-5v-5M16 17v4M32 17v4M24.500 17v9h-2.500M17 32c4 3.500 10 3.500 14 0"/>'),
+    key: svg('0 0 96 48', '<g stroke-width="2.400"><rect x="4" y="12" width="58" height="24" rx="7"/><path d="M62 16h22v16H62M71 22h6M71 26h6"/><circle cx="35" cy="24" r="7"/><circle cx="14" cy="24" r="2.500"/></g>'),
+    phone: svg('0 0 48 48', '<g stroke-width="2.400"><rect x="15" y="5" width="20" height="38" rx="5"/><path d="M22 38h6M8 17a12 12 0 0 0 0 14M42 17a12 12 0 0 1 0 14"/></g>')
+  };
+  const NAMES = { finger: ['Your fingerprint', `On this ${DEV}`, 'lock'], face: ['Your face', `The camera of this ${DEV}`, 'user'], pin: [`The PIN of this ${DEV}`, 'The one you unlock it with', 'hash'], key: ['A security key', 'Plug it in and touch it', 'key'], phone: [PHONE ? 'Another device nearby' : 'Your phone nearby', 'Its finger or face, over Bluetooth', 'mobile'] };
+  let way = 'finger', misses = 0, busy = 0, open = false, opener = null;
+
+  /* ---- the page of the credit union, behind the window ---- */
+  const page = (html, focus) => { id('page').innerHTML = `${BRAND}${html}`; if (focus) (id('page').querySelector('[data-first]') ?? id('page').querySelector('h1')).focus(); };
+  const ask = (focus, note = '') => page(`<div><h1 tabindex="-1">Confirm it is you</h1><p class="lead">Your password was right. Now use the lock of this ${DEV}: your fingerprint, face or PIN.</p></div>${note ? `<p class="note" role="status">${I('info')}<span>${note}</span></p>` : ''}<div class="ui-stack"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-do="open" data-first>${note ? 'Try again' : 'Confirm'}</button><button class="ui-btn ui-btn--lg ui-btn--block" type="button" data-do="code">Text me a code instead</button></div><p class="ui-small ui-muted">Your fingerprint and face stay on the ${DEV}. We only hear yes or no.</p><button class="ui-btn ui-btn--link stop" type="button" data-do="leave">Cancel sign-in</button>`, focus);
+  const cancelled = (focus) => ask(focus, 'You closed the window, so nothing was confirmed. Try again, or take the code.');
+  const passed = (focus, how = 'fingerprint') => page(`<div><h1 tabindex="-1">Good morning, Odile</h1><p class="lead">Confirmed with your ${how}. We do not ask again on this ${DEV} for 30 days.</p></div><ul class="accounts" aria-label="Your accounts"><li><span class="ui-two"><span>Everyday</span><small>Ends in 2207</small></span><span class="ui-num ui-strong">$2,314.88</span></li><li><span class="ui-two"><span>Bills</span><small>3 payments due this week</small></span><span class="ui-num ui-strong">$1,068.40</span></li></ul><button class="ui-btn stop" type="button" data-do="again">Sign in again</button>`, focus);
+
+  /* ---- the window of the device ---- */
+  const HOW = { finger: 'Touch the fingerprint sensor', face: `Look at the ${DEV}`, key: 'Put your key in, then touch it', phone: PHONE ? 'Unlock your other device' : 'Unlock your phone' };
+  const STAND = { finger: ['Touch it', 'Wet finger'], face: ['Look at it', 'Too dark'], key: ['Touch the key', 'Wrong key'], phone: ['Unlock it', 'Too far away'] };
+  const BAD = { finger: ['Not recognised. Dry your finger and lay it flat.', 'Still not recognised. One more try, then the PIN.'], face: ['Too dark to see you. Turn to the light.', 'Still not recognised. One more try, then the PIN.'], key: ['This key does not belong to your account. Try your other one.', 'Not this one either. You can also use the PIN.'], phone: ['We cannot reach it. Bring it next to this ' + DEV + ' and switch Bluetooth on.', 'Still out of reach. You can also use the PIN.'] };
+  const frame = (title, body) => { id('in').innerHTML = `<span class="sys__by">${I(PHONE ? 'mobile' : 'laptop', 'sm')}Your ${DEV} asks</span><h2 id="sys-t" tabindex="-1">${title}</h2><p>pebblecroft.example, for odile@fairweather.example</p>${body}`; };
+  function draw(to = way, msg = '') {
+    way = to; busy++;
+    if (way === 'list') frame('Choose another way', `<div class="others">${Object.entries(NAMES).map(([k, [a, b, icon]]) => `<button class="other" type="button" data-way="${k}">${I(icon)}<span class="ui-two"><span>${a}</span><small>${b}</small></span>${I('chevron-right', 'sm')}</button>`).join('')}</div><div class="ui-stack"><button class="ui-btn ui-btn--block" type="button" data-do="shut">Cancel</button></div>`);
+    else if (way === 'pin') frame(`Enter the PIN of this ${DEV}`, `${msg ? `<p>${msg}</p>` : ''}<form id="pf" novalidate><div class="ui-field"><label class="ui-label" for="pin">PIN</label><input class="ui-input ui-input--code" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="pin-e"><p class="ui-help" id="pin-h">For this demo: ${PIN}</p><p class="ui-error" id="pin-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">OK</button></form><div class="ui-stack"><button class="ui-btn ui-btn--block" type="button" data-do="list">Other ways</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" data-do="shut">Cancel</button></div>`);
+    else frame('Confirm it is you', `<button type="button" class="spot spot--${way}" id="spot" aria-label="${STAND[way][0]}">${ART[way]}</button><p class="says" id="says" role="status">${HOW[way]}</p><div class="ui-stack">${way === 'finger' || way === 'face' ? '<button class="ui-btn ui-btn--block" type="button" data-way="pin">Use the PIN</button>' : ''}<button class="ui-btn ui-btn--block" type="button" data-do="list">Other ways</button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" data-do="shut">Cancel</button></div><div class="stand"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="yes">${STAND[way][0]}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="no">${STAND[way][1]}</button></div>`);
+    if (open) { (id('pin') ?? id('spot') ?? id('sys-t')).focus(); ui.settle(id('in')); }
+  }
+  function show(to) { misses = 0; open = true; if (!id('sys').open) ui.open(id('sys')); draw(to); }
+  function yes(how) {
+    const turn = ++busy, spot = id('spot'); if (spot) { spot.classList.remove('is-bad'); spot.classList.add('is-good'); spot.innerHTML = I('check'); } if (id('says')) { id('says').className = 'says'; id('says').textContent = 'Confirmed'; }
+    setTimeout(() => { if (turn !== busy || !id('sys').open) return; open = false; ui.close(id('sys'), 'ok'); passed(true, how); ui.settle(id('page')); }, 550);
+  }
+  function no() {
+    misses++; const spot = id('spot'), says = id('says');
+    if (misses > 2) { draw('pin', way === 'finger' || way === 'face' ? 'Three tries did not match, so this needs your PIN once.' : 'Your PIN works too.'); return; }
+    spot.classList.remove('is-bad'); void spot.offsetWidth; spot.classList.add('is-bad'); says.className = 'says is-bad'; says.textContent = BAD[way][misses - 1];
+  }
+  const acts = {
+    open: () => show('finger'), shut: () => ui.close(id('sys')), list: () => draw('list'), yes: () => yes(WORD[way]), no, again: () => ui.setState('default'),
+    code: () => ui.toast('This opens the code field. See One-time code input in this index.', { kind: 'info' }),
+    leave: () => { page(`<div><h1 tabindex="-1">You are not signed in</h1><p class="lead">We stopped before anything was opened.</p></div><button class="ui-btn ui-btn--primary stop" type="button" data-do="again" data-first>Sign in again</button>`, true); }
+  };
+  const WORD = { finger: 'fingerprint', face: 'face', key: 'security key', phone: PHONE ? 'other device' : 'phone' };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'spot') { if (!b.matches('.is-good')) yes(WORD[way]); } else if (b.dataset.way) { misses = 0; draw(b.dataset.way); } else if (b.dataset.do) acts[b.dataset.do](); else if (b.dataset.go) ui.setState(b.dataset.go); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = id('pin'), ok = i.value === PIN, err = id('pin-e'); if (ok) { yes('PIN'); return; } err.hidden = false; id('pin-h').hidden = true; err.innerHTML = `${I('alert', 'sm')}<span>${i.value ? 'That is not the PIN of this ' + DEV + '.' : 'Enter your PIN.'} For this demo: ${PIN}</span>`; i.setAttribute('aria-invalid', 'true'); i.focus(); i.select(); ui.say(err.textContent); });
+  id('sys').addEventListener('close', () => { if (!open) return; open = false; busy++; cancelled(true); });
+
+  const STATES = { default: ['Fingerprint', () => { ask(); show('finger'); }], face: ['Face', () => { ask(); show('face'); }], 'no-match': ['Not recognised', () => { ask(); show('finger'); no(); }], pin: ['PIN after 3 tries', () => { ask(); show('finger'); misses = 2; no(); }], 'security-key': ['Security key', () => { ask(); show('key'); }], 'phone-nearby': [PHONE ? 'Other device' : 'Phone nearby', () => { ask(); show('phone'); }], 'other-ways': ['Other ways', () => { ask(); show('list'); }], cancelled: ['Closed', () => cancelled()], passed: ['Confirmed', () => passed()] };
+  id('strip').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, [n]]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${k}">${n}</button>`).join(''));
+  document.addEventListener('ui:state', () => { const s = STATES[ui.state] ? ui.state : 'default'; open = false; if (id('sys').open) ui.close(id('sys')); document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); queueMicrotask(() => STATES[s][1]()); });
+</script>
+</body>
+</html>

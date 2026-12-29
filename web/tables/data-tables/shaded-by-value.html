@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cells coloured by value: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); overflow: hidden; }
+.fit { height: 100dvh; padding: var(--sp-6) var(--sp-8); gap: var(--sp-3); grid-template-rows: auto auto minmax(0, 1fr); }
+.both { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); min-height: 0; align-items: start; }
+.both.is-open { grid-template-columns: minmax(0, 1fr) 336px; }
+.frame { --pin: 228px; position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
+.frame:focus-visible { outline-offset: -2px; }
+.tt { --_row: 36px; width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-13); }
+.tt :is(th, td) { white-space: nowrap; } .tt td.is-num { min-width: 92px; }
+.tt thead th { position: sticky; top: 0; z-index: 2; height: 40px; border-bottom-color: var(--line-press); } .tt thead th small { font-size: var(--fs-12); font-weight: var(--fw-regular); }
+.tt .pin { position: sticky; left: 0; z-index: 1; max-width: var(--pin); background: var(--surface); text-align: left; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; }
+.tt thead .pin { z-index: 3; }
+.tt tbody tr:last-child > * { border-bottom: 0; } .tt tbody tr:hover { background: none; }
+.tt tbody tr:hover > * { box-shadow: inset 0 1px var(--line-press), inset 0 -1px var(--line-press); }
+/* The four looks. The text is always the normal text colour: only what is behind it changes */
+.tt tr.is-tint > *, .tt tr.is-tint > .pin { background: var(--row); }
+.tt td.is-cell { background: var(--cell) !important; }
+.tt tr.is-edge > .pin { border-left: 4px solid var(--edge); padding-left: 8px; }
+.tt td .ui-icon { display: inline-block; color: var(--ink); margin-right: 6px; vertical-align: -3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px var(--sp-6); align-items: center; min-height: 24px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; } .legend small { font-size: var(--fs-12); color: var(--text-muted); }
+.swatch { width: 18px; height: 18px; border-radius: 3px; background: var(--cell); border: 1px solid var(--line); } .swatch--edge { background: linear-gradient(to right, var(--edge) 4px, var(--surface) 4px); }
+.ramp { width: 72px; height: 18px; border-radius: 3px; border: 1px solid var(--line); background: var(--ramp); }
+/* The rules */
+.panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; max-height: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.panel__head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-bottom: 1px solid var(--line); } .panel__head h2 { margin: 0 auto 0 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.rules { margin: 0; padding: 0; list-style: none; overflow: auto; } .rule { display: grid; gap: 8px; padding: 10px 16px 14px; border-bottom: 1px solid var(--line); }
+.rule__top { display: flex; align-items: center; } .rule__top b { margin-right: auto; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pair .ui-input { width: 100%; min-width: 0; }
+.scales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.scales label { display: grid; gap: 4px; font-size: var(--fs-12); cursor: pointer; } .scales input { position: absolute; opacity: 0; } .scales i { height: 28px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--ramp); }
+.scales :checked + i { outline: 2px solid var(--accent); outline-offset: 1px; } .scales :focus-visible + i { outline-offset: 3px; }
+.sample { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: var(--fs-12); font-variant-numeric: tabular-nums; } .sample span { padding: 5px 6px; text-align: right; white-space: nowrap; } .sample span + span { border-left: 1px solid var(--line); }
+.sample .is-cell { background: var(--cell); } .sample .is-tint { background: var(--row); } .sample .is-edge { box-shadow: inset 4px 0 var(--edge); } .sample .ui-icon { display: inline-block; color: var(--ink); vertical-align: -3px; margin-right: 2px; }
+.rule p { margin: 0; font-size: var(--fs-12); color: var(--text-muted); }
+.panel__foot { padding: 12px 16px; }
+#sheet .panel { border: 0; max-height: none; } #sheet .panel__head { display: none; } #sheet .ui-dialog__body { padding: 0; } #sheet .rules { overflow: visible; }
+@media (max-width: 640px) {
+  .fit { padding: var(--sp-4) var(--sp-4) 0; } .ui-toolbar > .ui-select { order: 3; }
+  .frame { --pin: 132px; margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-bottom: 0; border-radius: 0; }
+  .tt { --_row: 48px; } .tt .pin { width: 132px; min-width: 132px; padding-left: 16px; padding-right: 8px; white-space: normal; line-height: 17px; } .tt td.is-num { min-width: 82px; } .tt .cat { display: none; }
+  .legend { gap: 6px var(--sp-4); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page fit">
+  <header class="ui-toolbar">
+    <h1 class="ui-title" style="margin-right:auto">Product performance</h1>
+    <span class="ui-select"><select id="cat" aria-label="Category"><option value="">All categories</option></select></span>
+    <button class="ui-btn" id="edit" type="button" aria-expanded="false"></button>
+  </header>
+  <ul class="legend" id="legend" aria-label="What the colours mean"></ul>
+  <div class="both" id="both">
+    <div class="frame" tabindex="0" role="region" aria-label="Products, scrolls"><table class="ui-table tt" id="table"></table></div>
+    <aside class="panel" id="panel" aria-labelledby="rules-title" hidden>
+      <div class="panel__head"><h2 id="rules-title">Colour rules</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="close" type="button" aria-label="Close the rules"><i data-ui-icon="x"></i></button></div>
+      <ol class="rules" id="rules"></ol>
+      <div class="panel__foot"><button class="ui-btn" id="add" type="button"><i data-ui-icon="plus"></i>Add a rule</button></div>
+    </aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Colour rules</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"></div></dialog>
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const COLS = [['price', 'Price', '$', 2], ['margin', 'Margin', '%', 1], ['sold', 'Sold', '', 0], ['returns', 'Returns', '%', 1], ['rating', 'Rating', '', 1], ['stock', 'In stock', '', 0]].map(([k, name, unit, dp]) => ({ k, name, unit, dp }));
+const LIST = PRODUCTS.filter((p) => p.weeks && p.state !== 'archived'), col = (k) => COLS.find((c) => c.k === k);
+const say = (c, v) => `${c.unit === '$' ? '$' : ''}${num(v, Number.isInteger(v) ? 0 : c.dp)}${c.unit === '%' ? '%' : ''}`;
+/* Strengths that keep the text at 4.5:1 in the light and the dark theme */
+const mix = (colour, s) => `color-mix(in oklab, var(${colour}) ${Math.round(s * 100)}%, var(--surface))`;
+const SCALES = {
+  high: { name: 'High is dark', at: (t) => mix('--c1', t * .3) },
+  low: { name: 'Low is dark', at: (t) => mix('--c1', (1 - t) * .3) },
+  ends: { name: 'Two ends', at: (t) => (t < .5 ? mix('--warn', (.5 - t) * .6) : mix('--c1', (t - .5) * .6)) },
+};
+const TONES = { bad: ['Problem', 'alert'], warn: ['Warning', 'alert'], good: ['Good', 'check-circle'] };
+const LOOKS = { cell: 'Colour the cell', icon: 'Add an icon', row: 'Tint the whole row', edge: 'Stripe at the edge' };
+const OPS = { scale: 'shade by value', over: 'is over', under: 'is under', between: 'is between' };
+const R = (k, op, v, look = 'cell', tone = 'bad', v2 = '') => ({ k, op, v, v2, look, tone, scale: 'high' });
+let rules = {
+  'two-ends': [{ ...R('margin', 'scale'), scale: 'ends' }, { ...R('stock', 'scale'), scale: 'low' }],
+  'whole-row': [R('returns', 'over', 8, 'row', 'bad'), R('stock', 'under', 10, 'edge', 'warn')],
+  'no-rules': [],
+}[ui.state] ?? [R('margin', 'scale'), R('returns', 'over', 8), R('stock', 'under', 10, 'icon', 'warn')];
+/* A scale runs from the 5th to the 95th of every hundred products, over all of them and not only those showing: one odd value does not wash out the rest, and a filter does not change a colour */
+const ends = Object.fromEntries(COLS.map((c) => { const v = LIST.map((p) => p[c.k]).sort((a, b) => a - b), q = (x) => v[Math.round((v.length - 1) * x)]; return [c.k, [q(.05), q(.95), [0, .25, .5, .75, 1].map(q)]]; }));
+const fits = (r, v) => (r.op === 'scale' ? true : r.v === '' ? false : r.op === 'over' ? v > r.v : r.op === 'under' ? v < r.v : r.v2 !== '' && v >= Math.min(r.v, r.v2) && v <= Math.max(r.v, r.v2));
+const shade = (r, v) => { const [a, b] = ends[r.k]; return SCALES[r.scale].at(Math.min(1, Math.max(0, (v - a) / (b - a || 1)))); };
+const look = (r, v) => (r.op === 'scale' ? { cls: 'is-cell', css: `--cell:${shade(r, v)}` } : { cell: { cls: 'is-cell', css: `--cell:${mix(`--${r.tone}`, .22)}` }, icon: { cls: '', css: `--ink:var(--${r.tone})`, icon: ui.icon(TONES[r.tone][1], 'sm') }, row: { cls: 'is-tint', css: `--row:${mix(`--${r.tone}`, .13)}` }, edge: { cls: 'is-edge', css: `--edge:var(--${r.tone})` } }[r.look]);
+const onRow = (r) => r.op !== 'scale' && (r.look === 'row' || r.look === 'edge');
+const words_ = (r) => { const c = col(r.k); return r.op === 'scale' ? c.name : `${c.name} ${{ over: 'over', under: 'under', between: 'from' }[r.op]} ${r.v === '' ? '…' : say(c, r.v)}${r.op === 'between' ? ` to ${r.v2 === '' ? '…' : say(c, r.v2)}` : ''}`; };
+const ramp = (s) => `linear-gradient(to right, ${[0, .25, .5, .75, 1].map((t) => SCALES[s].at(t)).join(', ')})`;
+/* From the top: the first rule that fits a cell, or a row, decides */
+const winner = (p, k) => rules.find((r) => !onRow(r) && r.k === k && fits(r, p[k])), rowWinner = (p) => rules.find((r) => onRow(r) && fits(r, p[r.k]));
+
+function draw() {
+  const cat = $('cat').value, list = LIST.filter((p) => !cat || p.category === cat);
+  const hits = new Map(rules.map((r) => [r, 0])), hit = (r) => { if (r) hits.set(r, hits.get(r) + 1); };
+  const rows = list.map((p) => {
+    const w = rowWinner(p), a = w ? look(w, p[w.k]) : null; hit(w);
+    return `<tr${a ? ` class="${a.cls}" style="${a.css}"` : ''}><th scope="row" class="pin"${p.name.length > 32 ? ` title="${esc(p.name)}"` : ''}>${esc(p.name)}${w ? `<span class="ui-sr">, ${words_(w)}</span>` : ''}</th><td class="cat">${p.category}</td>${COLS.map((c) => { const r = winner(p, c.k), l = r ? look(r, p[c.k]) : null; hit(r); return `<td class="is-num ${l?.cls ?? ''}"${l ? ` style="${l.css}"` : ''}>${l?.icon ?? ''}${num(p[c.k], c.dp)}${r && r.op !== 'scale' ? `<span class="ui-sr">, ${words_(r)}</span>` : ''}</td>`; }).join('')}</tr>`;
+  });
+  if (!$('table').tHead) $('table').innerHTML = `<caption class="ui-sr">Products. Colours follow the rules listed above the table.</caption><thead><tr><th scope="col" class="pin">Product</th><th scope="col" class="cat">Category</th>${COLS.map((c) => `<th scope="col" class="is-num">${c.name}${c.unit ? ` <small>${c.unit}</small>` : ''}</th>`).join('')}</tr></thead><tbody></tbody>`;
+  $('table').tBodies[0].innerHTML = rows.join('');
+  $('legend').innerHTML = rules.map((r) => { const c = col(r.k); if (r.op === 'scale') return `<li><span>${c.name}</span><small>${say(c, ends[r.k][0])}</small><span class="ramp" style="--ramp:${ramp(r.scale)}"></span><small>${say(c, ends[r.k][1])}</small></li>`; const l = look(r, 0); return `<li>${l.icon ? `<span style="${l.css};color:var(--ink);display:grid">${l.icon}</span>` : `<span class="swatch${r.look === 'edge' ? ' swatch--edge' : ''}" style="${l.css}${r.look === 'row' ? `;--cell:${mix(`--${r.tone}`, .13)}` : ''}"></span>`}<span>${words_(r)}</span><small>${hits.get(r)}</small></li>`; }).join('') || '<li class="ui-muted">No colour rules. Every cell looks the same.</li>';
+  $('edit').innerHTML = `Colour rules${rules.length ? ` <span class="ui-count">${rules.length}</span>` : ''}`;
+  // samples and counts in the panel, without touching its fields
+  rules.forEach((r, i) => { const li = $('rules').children[i]; if (!li) return; const n = hits.get(r), c = col(r.k);
+    li.querySelector('.sample').innerHTML = ends[r.k][2].map((v) => { const l = fits(r, v) ? look(r, v) : null; return `<span class="${l?.cls ?? ''}" style="${l?.css ?? ''}">${l?.icon ?? ''}${num(v, c.dp)}</span>`; }).join('');
+    li.querySelector('p').textContent = r.op === 'scale' ? `From ${say(c, ends[r.k][0])} to ${say(c, ends[r.k][1])}` : r.v === '' || (r.op === 'between' && r.v2 === '') ? 'Type a number to use this rule' : `Marks ${n} of ${list.length} products`; });
+}
+const choose = (list, now, name, f) => `<span class="ui-select"><select data-f="${f}" aria-label="${name}">${Object.entries(list).map(([k, t]) => `<option value="${k}"${k === now ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+function panel() {
+  $('rules').innerHTML = rules.map((r, i) => `<li class="rule" data-i="${i}"><div class="rule__top"><b>Rule ${i + 1}</b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="up" aria-label="Move rule ${i + 1} up"${i ? '' : ' disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="down" aria-label="Move rule ${i + 1} down"${i < rules.length - 1 ? '' : ' disabled'}>${ui.icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="gone" aria-label="Remove rule ${i + 1}">${ui.icon('trash', 'sm')}</button></div>
+    <div class="pair">${choose(Object.fromEntries(COLS.map((c) => [c.k, c.name])), r.k, 'Column', 'k')}${choose(OPS, r.op, 'Condition', 'op')}</div>
+    ${r.op === 'scale' ? `<fieldset class="scales"><legend class="ui-sr">Shades</legend>${Object.entries(SCALES).map(([k, s]) => `<label><input type="radio" name="s${i}" value="${k}" data-f="scale"${k === r.scale ? ' checked' : ''}><i style="--ramp:${ramp(k)}"></i>${s.name}</label>`).join('')}</fieldset>`
+    : `<div class="pair"${r.op === 'between' ? '' : ' style="grid-template-columns:minmax(0,1fr)"'}><input class="ui-input" type="number" step="any" inputmode="decimal" data-f="v" value="${r.v}" aria-label="${r.op === 'between' ? 'From' : 'Limit'}">${r.op === 'between' ? `<input class="ui-input" type="number" step="any" inputmode="decimal" data-f="v2" value="${r.v2}" aria-label="To">` : ''}</div><div class="pair">${choose(LOOKS, r.look, 'What it does', 'look')}${choose(Object.fromEntries(Object.entries(TONES).map(([k, t]) => [k, t[0]])), r.tone, 'Meaning', 'tone')}</div>`}
+    <div class="sample" aria-hidden="true"></div><p></p></li>`).join('');
+  draw();
+}
+const small = () => innerWidth < 960;
+function show(is) {
+  if (is && small()) { $('sheet').querySelector('.ui-dialog__body').append($('panel')); $('panel').hidden = false; ui.open('sheet', $('edit')); } else { if ($('panel').parentElement !== $('both')) $('both').append($('panel')); $('panel').hidden = !is; $('both').classList.toggle('is-open', is); }
+  $('edit').setAttribute('aria-expanded', is);
+}
+$('edit').onclick = () => { const is = small() || $('panel').hidden; show(is); if (is && !small()) $('rules').querySelector('select')?.focus(); };
+$('close').onclick = () => { show(false); $('edit').focus(); };
+$('sheet').addEventListener('close', () => $('edit').setAttribute('aria-expanded', 'false'));
+$('panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !small()) { show(false); $('edit').focus(); } });
+$('rules').addEventListener('input', (e) => { const f = e.target.dataset.f; if (f !== 'v' && f !== 'v2') return; rules[e.target.closest('.rule').dataset.i][f] = e.target.value === '' ? '' : +e.target.value; draw(); });
+$('rules').addEventListener('change', (e) => {
+  const f = e.target.dataset.f, i = +e.target.closest('.rule').dataset.i, r = rules[i]; if (!f || f === 'v' || f === 'v2') return; r[f] = e.target.value;
+  if (f === 'k' && r.op !== 'scale') { r.v = ends[r.k][r.op === 'under' ? 0 : 1]; r.v2 = ''; } // a limit that marks something, to start from
+  if (f === 'op' && e.target.value !== 'scale' && r.v == null) r.v = ends[r.k][e.target.value === 'under' ? 0 : 1];
+  if (f === 'op' || f === 'k') { panel(); $('rules').children[i].querySelector(`[data-f="${f}"]`).focus(); } else draw();
+});
+$('rules').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.closest('.rule').dataset.i, was = [...rules], what = b.dataset.do, to = i + (what === 'up' ? -1 : 1);
+  if (what === 'gone') { rules.splice(i, 1); panel(); ($('rules').children[Math.min(i, rules.length - 1)]?.querySelector('[data-do="gone"]') ?? $('add')).focus(); return ui.toast('Rule removed', { action: 'Undo', onAction: () => { rules = was; panel(); } }); }
+  [rules[i], rules[to]] = [rules[to], rules[i]]; panel(); const li = $('rules').children[to]; (li.querySelector(`[data-do="${what}"]:not(:disabled)`) ?? li.querySelector('[data-do]:not(:disabled)')).focus(); ui.say(`Now rule ${to + 1}`);
+});
+$('add').onclick = () => { const free = COLS.find((c) => !rules.some((r) => r.k === c.k)) ?? COLS[0]; rules.push(R(free.k, 'scale')); panel(); const li = $('rules').lastElementChild; li.scrollIntoView({ block: 'nearest' }); li.querySelector('select').focus(); };
+$('cat').insertAdjacentHTML('beforeend', CATEGORIES.map((c) => `<option>${c}</option>`).join('')); $('cat').addEventListener('change', draw);
+panel(); if (ui.state === 'rules-open' && !small()) show(true); else if (ui.state === 'rules-open') queueMicrotask(() => show(true));
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting starting soon bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .mb { display: flex; align-items: center; gap: 12px 16px; min-height: 68px; padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--wash-accent); } .mb + .mb { border-top: 0; } .mb__t { display: flex; align-items: center; gap: 12px; min-width: 0; margin-right: auto; } .mb__t > .ui-icon { flex: none; } .mb .ui-avatars { flex: none; } .mb__t .ui-two > span { font-weight: var(--fw-strong); } .mb__t .ui-two > * { white-space: normal; } .mb.is-now { background: var(--strong); color: var(--on-strong); } .mb.is-now .ui-two > small { color: inherit; } .mb.is-now .ui-btn--primary { background: var(--on-strong); color: var(--strong); border-color: transparent; } .mb.is-now .ui-btn--ghost { color: inherit; } .mb.is-now .ui-btn--ghost:hover { background: color-mix(in oklab, var(--on-strong) 16%, var(--strong)); }
+  .top { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .top b { margin-right: auto; } .page { max-width: 1120px; margin: 0 auto; padding: 24px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 20px; } [hidden] { display: none !important; }
+  @media (max-width: 640px) { .mb { flex-wrap: wrap; padding: 12px 16px; } .mb__t { flex: 1 1 calc(100% - 60px); } .mb .ui-avatars { display: none; } .mb .ui-btn--lg { flex: 1; } .mb__x { order: 1; } .mb__a { order: 2; flex: 1 1 100%; } .mb__a .ui-btn { flex: 1; } .top, .page { padding-inline: 16px; } }
+  .mb__a { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div id="bars" role="region" aria-label="Next meeting"></div>
+<header class="top"><b>Orders</b><button class="ui-btn" id="chip" hidden><i data-ui-icon="video"></i><span></span></button></header>
+<main class="page"><div class="try"><span class="ui-small ui-muted">See it at</span><span class="ui-segment" role="group" aria-label="Time" id="when"><button aria-pressed="true" data-value="5">5 min before</button><button aria-pressed="false" data-value="0">Start</button><button aria-pressed="false" data-value="-4">4 min late</button></span></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+$('#rows').innerHTML = [['4182', 'Bellbird Primary School', 'To pack', '4,290.00'], ['4181', 'Okafor and Daughters', 'To pack', '412.50'], ['4180', 'Ailsa McKinnon', 'Sent', '318.40'], ['4179', 'Harbour Physiotherapy', 'Sent', '1,204.00'], ['4178', 'Priory Lane Cafe', 'Sent', '86.90']].map((r) => `<tr><td data-m="meta">${r[0]}</td><td data-m="title">${r[1]}</td><td data-m="status"><span class="ui-status${r[2] === 'Sent' ? ' ui-status--done' : ''}">${r[2]}</span></td><td class="is-num" data-m="end">$${r[3]}</td></tr>`).join('');
+const M = { review: { name: 'Weekly order review', who: ['priya', 'tom'], text: 'Priya, Tom and 2 more', in: ['priya', 'tom'] }, bank: { name: 'Year end with the accountant', who: ['malik'], text: 'Malik', in: [] }, room: { name: 'Fire safety walk', who: ['tom'], text: 'Tom and 6 more', room: 'Meeting room 2, first floor' } };
+let min = 5, list = ['review'], hidden = false, joined = null;
+const starts = () => min > 0 ? `starts in ${min} min` : min === 0 ? 'starts now' : `started ${-min} min ago`;
+function bar(k, i) { const m = M[k], late = min <= 0, waits = m.in?.length && late; return `<div class="mb${late ? ' is-now' : ''}" data-m="${k}"><div class="mb__t">${icon(m.room ? 'map-pin' : 'video')}<span class="ui-two"><span>${m.name} ${starts()}</span><small>${m.room ? `${m.room}. ${m.text}` : waits ? `${m.in.map((p) => PEOPLE[p].name.split(' ')[0]).join(' and ')} are in the call` : `10:00 to 10:30 am with ${m.text}`}</small></span></div><span class="ui-avatars" aria-hidden="true">${m.who.map((p) => avatar(p, 'ui-avatar--sm')).join('')}</span><div class="mb__a">${m.room ? `<button class="ui-btn ui-btn--lg" data-a="map">Show the way</button>` : `<button class="ui-btn ${i ? '' : 'ui-btn--primary'} ui-btn--lg" data-a="join">Join</button>`}</div><button class="ui-btn ui-btn--ghost ui-btn--icon mb__x" data-a="hide" aria-label="Hide ${m.name}" data-ui-tip="Hide">${icon('x')}</button></div>`; }
+function draw() { const chip = $('#chip'), show = list.length && !joined && !hidden; const had = document.activeElement?.closest?.('.mb')?.dataset.m; $('#bars').innerHTML = show ? list.map(bar).join('') : ''; if (had && show) $(`[data-m="${had}"] [data-a="join"]`)?.focus();
+  chip.hidden = !list.length || show; $('span', chip).textContent = joined ? 'Back to the call' : min > 0 ? `Order review in ${min} min` : 'Join order review'; if (!list.length) chip.hidden = true; }
+$('#bars').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const k = b.closest('.mb').dataset.m; if (b.dataset.a === 'join') { joined = k; draw(); $('#chip').focus(); ui.toast(`You joined ${M[k].name} with your microphone off`, { kind: 'good', action: 'Leave', onAction() { joined = null; draw(); } }); } if (b.dataset.a === 'hide') { if (list.length > 1) { list = list.filter((x) => x !== k); draw(); $('#bars button')?.focus(); } else { hidden = true; draw(); $('#chip').focus(); } } if (b.dataset.a === 'map') ui.toast('Meeting room 2: up the stairs, second door on the left'); });
+$('#chip').onclick = () => { if (joined) return ui.toast('The call would open here'); hidden = false; draw(); $('#bars button').focus(); };
+$('#when').addEventListener('ui:change', (e) => { min = +e.detail.value; if (min === 0) hidden = false; draw(); ui.say(`${M[list[0]].name} ${starts()}`); }); const set = (v) => { min = v; $$('#when button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === v)); };
+if (ui.state === 'started') set(-4); if (ui.state === 'two-at-once') list = ['review', 'bank']; if (ui.state === 'in-a-room') list = ['room']; if (ui.state === 'hidden') hidden = true; if (ui.state === 'joined') joined = 'review';
+draw(); setInterval(() => { if (hf?.paused || ui.state !== 'default') return; if (min > -10) { min--; draw(); $$('#when button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === min)); } }, 60000);
+</script>
+</body>
+</html>

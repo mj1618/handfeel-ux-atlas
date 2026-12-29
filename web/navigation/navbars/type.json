@@ -4,7 +4,7 @@
   "section": "navigation",
   "usefulness": 95,
   "job": "See where you are and get to the main pages, search and your account.",
-  "summary": "Top bars: simple links, dropdowns, mega menu, central search, two rows, utility bar, priority-plus and shrinking.",
+  "summary": "Top bars: simple links, dropdowns, mega menu, search, two rows, utility bar, priority-plus, hiding and shrinking.",
   "aka": [
     "top nav",
     "header",
@@ -21,7 +21,12 @@
     "top strip",
     "secondary navigation",
     "eyebrow bar",
-    "service navigation"
+    "service navigation",
+    "auto-hide header",
+    "hide on scroll",
+    "headroom",
+    "floating header",
+    "smart sticky header"
   ],
   "tags": [
     "menu",
@@ -67,9 +72,14 @@
       "because": "The bar shows as many links as fit, and you choose which ones go first."
     },
     {
-      "if": "The page is a long read",
+      "if": "People scroll long lists or feeds, above all on a phone",
+      "use": "hides-going-down",
+      "because": "The page gets the whole screen, and the menu is a small move up away."
+    },
+    {
+      "if": "The page is a long read with one main action",
       "use": "slims-down",
-      "because": "The bar gets out of the way while people read."
+      "because": "A slim line keeps the title and the button in view while people read."
     }
   ],
   "compare": {
@@ -145,6 +155,14 @@
         "72 px, 44 while reading",
         "Title, button and menu while reading",
         "Yes, as a title while scrolling"
+      ],
+      "hides-going-down": [
+        "3 to 6",
+        "All, except while scrolling down",
+        "2",
+        "60 px, none going down",
+        "Same, with a Menu button",
+        "In the menu only"
       ]
     }
   },
@@ -216,7 +234,7 @@
       "title": "Sticky Headers: 5 Ways to Make Them Better",
       "url": "https://www.nngroup.com/articles/sticky-headers/",
       "publisher": "Nielsen Norman Group",
-      "howUsed": "Small height, solid background, and how a bar that returns on scrolling up should be triggered and timed (300 to 400 ms).",
+      "howUsed": "Small height, solid background, and how a bar that returns on scrolling up should be triggered and timed (300 to 400 ms). Its advice on partially persistent headers, which come back as soon as people scroll up, informed hides-going-down.",
       "accessed": "2026-12-28",
       "verified": true
     },
@@ -383,6 +401,14 @@
       "url": "https://www.gov.wales/",
       "publisher": "Welsh Government",
       "howUsed": "A choice between English and Cymraeg at the very top, each by its own name.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Headroom.js",
+      "url": "https://wicky.nillia.ms/headroom.js/",
+      "publisher": "Nick Williams",
+      "howUsed": "A header that slides out of view on the way down and back in on the way up, with an offset and a tolerance for each direction. Basis for hides-going-down.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -1109,6 +1135,117 @@
         "phone"
       ],
       "height": 660,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "hides-going-down",
+      "name": "Hide-on-scroll navbar",
+      "usefulness": 59,
+      "idea": "The bar slides away as you scroll down and is back as soon as you scroll up.",
+      "bestFor": "Long lists, feeds, product pages and articles, above all on phones, where 60 px of bar is a tenth of the screen.",
+      "avoidWhen": "People use the bar all the time, such as the areas of a work tool or a search field. Then let it stay.",
+      "tradeoffs": {
+        "gains": [
+          "The whole screen for the page while people go down",
+          "The menu is one small move up from anywhere, not a long way back to the top",
+          "Works the same on a phone and a computer"
+        ],
+        "costs": [
+          "Nothing on the screen says that the menu will come back",
+          "It covers the line above when somebody scrolls up to read again",
+          "What sticks below the bar has to move with it"
+        ]
+      },
+      "seenIn": [
+        "Headroom.js (its own site)",
+        "Phone sites with a partially sticky header (Nielsen Norman Group)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "An ordinary 60 px bar: logo, links with the current one underlined, account at the right.",
+          "Below it, part of the page: the title, then a row with the number of products and Sort by. That row sticks too, directly under the bar.",
+          "The page."
+        ],
+        "flow": [
+          "At the top of the page the bar is simply there.",
+          "Scroll down: after 8 px in one go the bar slides up and out in 240 ms. The sort row moves up into its place.",
+          "Scroll up by 12 px, from anywhere: the bar slides back in over the page, and the sort row moves down under it.",
+          "Go on down: it leaves again.",
+          "At the end of the page it comes back by itself, because people want to go on from there."
+        ],
+        "behaviour": [
+          "Both distances are counted from the point where the direction changed. A finger that is not quite still changes nothing.",
+          "Within the first 60 px of the page the bar is always there, and it never leaves a gap.",
+          "It stays while its menu is open, and while the keyboard focus is in it.",
+          "The bounce at the top and the end of a page on a phone does not count as scrolling.",
+          "When the page moves by itself (a new sort order, a jump to a heading, Back) the bar does not react.",
+          "A new page starts with the bar.",
+          "The bar lies over the page: showing and hiding it never moves what is being read.",
+          "Things that stick below it use the same variable for their distance from the top, so there is never a hole or an overlap."
+        ],
+        "states": [
+          "At the top: bar, a thin line below.",
+          "Going down: no bar, the sort row at the top edge.",
+          "Going up: bar over the page, the sort row under it.",
+          "Menu open: the bar stays.",
+          "End of the page: the bar is back."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab: when the focus is about to enter the bar, the bar is back before it gets there, and the page does not jump",
+          "Space, Page Down, arrow keys: scroll, and count like any scrolling",
+          "Escape: closes an open menu, the bar stays until the next scroll down"
+        ],
+        "phone": "The same, and worth the most here: 60 px with the logo and a Menu button. The menu opens under the bar over the whole page, and the bar stays while it is open.",
+        "a11y": [
+          "The bar is moved out of view, not removed: screen readers find the links at any time.",
+          "No scroll-padding on the page for the bar, because focus inside a sticky bar would then scroll the page. The things people jump to have a scroll-margin instead.",
+          "With reduced motion it appears and goes without sliding.",
+          "At 200% zoom it takes a fifth of a small window, so hiding it helps most there."
+        ],
+        "copy": [
+          "No words of its own. If people do not find the menu, add a link \"Back to the top\" at the end of the page, not a hint in the bar."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "page-headers/shrinks-and-stays",
+          "how": "In apps the bar shrinks to a title or slides away with the list, and the tab bar may go with it."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same as on a computer."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The menu goes when focus moves down into the content and is back when focus reaches the top row."
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "No sliding: a tap at the top edge shows the bar, because each change redraws the screen."
+        }
+      ],
+      "alternatives": [
+        "navbars/slims-down",
+        "navbars/links-and-account",
+        "phone-navigation/bottom-bar"
+      ],
+      "states": [
+        "default",
+        "top",
+        "going-down",
+        "going-up",
+        "menu-open",
+        "phone"
+      ],
+      "height": 640,
       "width": "full",
       "apps": [
         "any"

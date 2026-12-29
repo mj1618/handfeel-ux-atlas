@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar stack with count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 64px; }
+  .head { max-width: 680px; } .head h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-3); font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+
+  .main { display: grid; justify-items: center; text-align: center; padding: 8px 0 64px; }
+  .main .ui-btn--primary { min-width: 200px; }
+  .main > .fine { margin-top: 10px; }
+  .crowd { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; margin-top: 32px; padding: 8px 16px 8px 8px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; text-align: start; }
+  button.crowd { cursor: pointer; } button.crowd:hover, button.crowd[aria-expanded="true"] { background: var(--wash-1); } .crowd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .faces { display: flex; flex: none; } .faces > * { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px var(--surface); } .faces > * + * { margin-inline-start: -10px; } .faces svg { display: block; width: 100%; height: 100%; }
+  .faces .ui-avatar { font-size: 14px; }
+  .main .faces > * { width: 56px; height: 56px; } .main .faces > * + * { margin-inline-start: -14px; } .main .faces .ui-avatar { font-size: 17px; }
+  .crowd__text { min-width: 0; } .crowd__text b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .crowd__text > span { display: block; }
+  .main .crowd__text { font-size: 17px; line-height: 25px; } .main .crowd__text b { font-size: 20px; }
+  .crowd__text small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .crowd__text u { margin-inline-start: 6px; color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--line-press); white-space: nowrap; } .faces .ui-avatar + .ui-avatar { margin-inline-start: -5px; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); } .forms > div { min-width: 0; padding: 20px 24px 28px; } .forms > div + div { border-inline-start: 1px solid var(--line); } .forms > div:first-child { padding-inline-start: 0; } .forms > div:last-child { padding-inline-end: 0; }
+  .forms h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .forms .crowd { margin: 16px 0 0; padding: 0; border-radius: var(--r-md); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; margin-inline-end: 6px; } .stars svg { width: 17px; height: 17px; } .stars path { stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+  .crowd small a { display: inline-block; padding-block: 3px; }
+  .live { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; } .live .ui-btn { flex: none; }
+  .tick { display: inline-block; } @media (prefers-reduced-motion: no-preference) { .tick.is-new { animation: up var(--dur-3) var(--ease-out); } .faces > .is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes up { from { transform: translateY(60%); opacity: 0; } } @keyframes in { from { transform: translateX(-16px); opacity: 0; } } }
+  @media (min-width: 641px) { .ui-popover#who { width: 380px; } } .who__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .who__top .ui-btn { flex: none; margin: -6px -8px 0 0; } #who:focus { outline: 0; } #who h3 { font-size: var(--fs-16); line-height: 24px; }
+  #who li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } #who li .pic { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; } #who li svg { display: block; width: 100%; height: 100%; } #who li p { min-width: 0; } #who li b { font-weight: var(--fw-medium); } #who li small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } #who .fine { margin-top: 12px; }
+  @media (max-width: 860px) { .main { padding: 0 0 40px; } .forms { grid-template-columns: minmax(0, 1fr); } .forms > div, .forms > div:first-child, .forms > div:last-child { padding: 18px 0 22px; } .forms > div + div { border-inline-start: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 640px) { .main .ui-btn--primary { width: 100%; } .main .crowd { flex-direction: column; gap: 10px; padding: 12px 16px; border-radius: var(--r-lg); text-align: center; } .main .faces > * { width: 48px; height: 48px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="main" aria-label="Under the main button">
+    <button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go">Start free</button><p class="fine">30 days free, no card needed</p>
+    <button class="crowd" type="button" data-ui-popover="who" id="crowd"><span class="faces" id="f-main"></span><span class="crowd__text" id="t-main"></span></button>
+    <div class="crowd" id="young" hidden><span class="faces" id="f-young"></span><span class="crowd__text"><span><b>Priya, Marco and 39 others</b></span><small>have paid for Marlowbook since we opened in May</small></span></div>
+  </section>
+  <section class="forms" aria-label="Other forms">
+    <div><h3>With stars from a review site</h3><div class="crowd"><span class="faces" data-f="marco amara jess"></span><span class="crowd__text"><span><span class="stars" id="stars" role="img" aria-label="4.6 out of 5 stars"></span><b>4.6</b></span><small><a class="ui-link" href="#reviews">812 reviews on Toolrate</a></small></span></div></div>
+    <div><h3>Live: counts up when somebody joins</h3><div class="live"><div class="crowd"><span class="faces" id="f-live"></span><span class="crowd__text"><span><b class="tick" id="n-live">23</b> joined today</span><small id="last">Last one 4 min ago</small></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="pause"></button></div></div>
+    <div><h3>No photos yet: initials</h3><div class="crowd"><span class="faces"><span class="ui-avatar ui-avatar--1">MB</span><span class="ui-avatar ui-avatar--3">RC</span><span class="ui-avatar ui-avatar--5">LH</span></span><span class="crowd__text"><span><b>1,310</b> salons</span><small>use it on 1 December 2026</small></span></div></div>
+  </section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="who" popover aria-labelledby="who-n" tabindex="-1" autofocus><div class="who__top"><h3 id="who-n">Five of the 6,240</h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><ul id="who-l"></ul><p class="fine">All of them said yes to being shown. 6,240 is every paying business that took a booking in the 30 days before 1 December 2026. Free trials are not in it.</p></div>
+<script>
+/* ---- People, drawn from a few numbers. In a product these are real photos and films of real customers. ---- */
+const c = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
+const PEOPLE = {
+  priya: { skin: [25, 46, 56], hair: c(18, 24, 15), top: c(176, 38, 32), wall: c(168, 26, 84), style: 'long', set: 'clinic' },
+  marco: { skin: [25, 58, 74], hair: c(20, 26, 20), top: c(222, 26, 28), wall: c(22, 52, 84), style: 'short', beard: true, set: 'salon' },
+  jess: { skin: [22, 66, 80], hair: c(20, 58, 40), top: c(208, 44, 40), wall: c(206, 30, 80), style: 'bun', set: 'van' },
+  thomas: { skin: [24, 60, 80], hair: c(40, 46, 58), top: c(8, 46, 46), wall: c(48, 46, 82), style: 'short', set: 'shelf' },
+  lin: { skin: [30, 52, 76], hair: c(230, 16, 14), top: c(210, 20, 92), wall: c(200, 34, 82), style: 'bob', set: 'clinic' },
+  amara: { skin: [22, 42, 36], hair: c(16, 26, 11), top: c(44, 72, 58), wall: c(268, 22, 84), style: 'curls', set: 'shelf' },
+};
+/* 200 by 220, the face at (100, 92). talk 0 to 1 opens the mouth, blink closes the eyes. */
+function bust(who, talk = 0, blink = 0) {
+  const p = PEOPLE[who], [a, b, l] = p.skin, skin = c(a, b, l), shade = c(a, b, l - 9), ink = c(18, 28, 14), H = p.hair;
+  const back = { long: `<path d="M56 92C52 40 148 40 144 92c2 30 6 54 12 76-34 10-78 10-112 0 6-22 10-46 12-76Z" fill="${H}"/>`, bob: `<path d="M56 90C54 36 146 36 144 90v38c-10 8-78 8-88 0Z" fill="${H}"/>`, bun: `<circle cx="100" cy="32" r="17" fill="${H}"/>`, curls: [[62, 72], [58, 96], [142, 96], [138, 72], [74, 50], [100, 40], [126, 50], [64, 116], [136, 116]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${H}"/>`).join(''), short: '' }[p.style];
+  const front = { long: `<path d="M63 92C60 60 78 50 104 50c20 0 36 12 33 42-6-14-16-24-32-28-14 10-34 12-42 28Z" fill="${H}"/>`, bob: `<path d="M63 88C60 58 76 48 100 48s40 10 37 40l-2-12c-20 4-50 4-70 0Z" fill="${H}"/>`, bun: `<path d="M63 86C60 58 78 46 100 46s40 12 37 40c-4-14-16-22-37-22s-33 8-37 22Z" fill="${H}"/>`, curls: `<path d="M64 80C64 58 80 50 100 50s36 8 36 30c-8-10-20-14-36-14s-28 4-36 14Z" fill="${H}"/>`, short: `<path d="M62 86C56 54 76 42 104 44c24 0 38 14 34 42-3-8-6-14-9-17-18 2-40 1-58-3-4 5-7 11-9 20Z" fill="${H}"/>` }[p.style];
+  const eye = (x) => `<ellipse cx="${x}" cy="90" rx="3.6" ry="${4.4 * (1 - blink) + .7}" fill="${ink}"/><path d="M${x - 8} 78q8-5 16 0" fill="none" stroke="${H}" stroke-width="3" stroke-linecap="round"/>`;
+  const beard = p.beard ? `<path d="M64 96c0 34 16 46 36 46s36-12 36-46c-4 12-10 16-18 16-6-4-30-4-36 0-8 0-14-4-18-16Z" fill="${H}"/>` : '';
+  const mouth = talk > .06 ? `<ellipse cx="100" cy="117" rx="${11 - 2 * talk}" ry="${1.5 + 6.5 * talk}" fill="${c(4, 44, 26)}"/><path d="M${92 + talk} ${115.6 - 4 * talk}h${16 - 2 * talk}" stroke="${c(0, 0, 97)}" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M88 114q12 10 24 0" fill="none" stroke="${p.beard ? c(12, 50, 72) : c(6, 42, l < 45 ? 22 : 40)}" stroke-width="3.4" stroke-linecap="round"/>`;
+  return back + `<path d="M8 262v-40c2-46 34-58 70-64h44c36 6 68 18 70 64v40Z" fill="${p.top}"/><path d="M82 122h36v36c-6 14-30 14-36 0Z" fill="${shade}"/><path d="M74 158c6 22 46 22 52 0" fill="none" stroke="${c(0, 0, 0, .16)}" stroke-width="5"/>`
+    + `<circle cx="63" cy="94" r="7" fill="${shade}"/><circle cx="137" cy="94" r="7" fill="${shade}"/><path d="M63 84c0-26 16-36 37-36s37 10 37 36c0 34-14 54-37 54S63 118 63 84Z" fill="${skin}"/>` + beard + eye(84) + eye(116) + `<path d="M100 92l-4 11h7" fill="none" stroke="${shade}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + mouth + front;
+}
+const faceSvg = (who) => `<svg viewBox="36 14 128 128" aria-hidden="true"><path fill="${PEOPLE[who].wall}" d="M0 0h200v220H0z"/>${bust(who)}</svg>`;
+const $ = (id) => document.getElementById(id);
+const five = [['priya', 'Priya Nair', 'Norrlane Physio, Brunswick'], ['marco', 'Marco Bellini', 'Fern & Finch Hair, Hobart'], ['jess', 'Jess Cooper', 'Coopers Creek Plumbing, Geelong'], ['thomas', 'Thomas Ekberg', 'Oakline Tutoring, Adelaide'], ['amara', 'Amara Obi', 'Stillwater Yoga, Cairns']];
+const faces = (list) => list.map((n) => `<span>${faceSvg(n)}</span>`).join('');
+$('f-main').innerHTML = faces(five.map(([n]) => n)); $('f-young').innerHTML = faces(['priya', 'marco']);
+$('t-main').innerHTML = '<span><b>6,240 businesses</b> take bookings with Marlowbook</span><small>Counted 1 December 2026 <u>See who</u></small>';
+document.querySelectorAll('[data-f]').forEach((n) => { n.innerHTML = faces(n.dataset.f.split(' ')); });
+$('who-l').innerHTML = five.map(([n, name, firm]) => `<li><span class="pic">${faceSvg(n)}</span><p><b>${ui.escape(name)}</b><small>${ui.escape(firm)}</small></p></li>`).join('');
+// The last star is filled to six tenths, not rounded up.
+const star = (part, i) => `<svg viewBox="0 0 20 20"><defs><linearGradient id="s${i}"><stop offset="${part}" stop-color="currentColor"/><stop offset="${part}" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path fill="url(#s${i})" d="m10 3 2.15 4.5 4.85.65-3.55 3.4.9 4.85L10 14.05 5.65 16.4l.9-4.85L3 8.15l4.85-.65z"/></svg>`;
+$('stars').innerHTML = [1, 1, 1, 1, .6].map(star).join('');
+$('go').onclick = () => ui.toast('Opens the sign-up page', { replace: true });
+document.querySelector('a[href="#reviews"]').onclick = (e) => { e.preventDefault(); ui.toast('Opens the reviews on toolrate.example', { replace: true }); };
+
+/* The live form: a new face and a new number only when somebody really joins. Here, somebody does every nine seconds. */
+const names = ['lin', 'amara', 'marco', 'priya', 'thomas', 'jess']; let n = 23, running = true, timer = 0, at = 0, shown = ['jess', 'thomas', 'priya'];
+const drawLive = (fresh) => { $('f-live').innerHTML = faces(shown); $('n-live').textContent = n; for (const x of [$('n-live'), $('f-live').firstElementChild]) { x.classList.remove('is-new'); if (fresh) { void x.offsetWidth; x.classList.add('is-new'); } } };
+const drawPause = () => { $('pause').innerHTML = ui.icon(running ? 'pause' : 'play', 'sm'); $('pause').setAttribute('aria-label', running ? 'Stop counting' : 'Go on counting'); };
+const join = () => { n += 1; shown = [names[at++ % names.length], ...shown].slice(0, 3); if (shown[0] === shown[2]) shown[2] = 'thomas'; $('last').textContent = 'Last one just now'; drawLive(true); };
+function wait() { clearInterval(timer); if (running) timer = setInterval(() => { if (!document.hidden && !hf.paused) join(); }, 9000); }
+$('pause').onclick = () => { running = !running; drawPause(); wait(); };
+drawLive(); drawPause(); wait();
+document.addEventListener('ui:state', () => {
+  const s = ui.state; $('crowd').hidden = s === 'new-company'; $('young').hidden = s !== 'new-company';
+  document.querySelector('.forms').hidden = s === 'new-company';
+  if (s === 'live') { join(); join(); }
+  if (s === 'who-open') setTimeout(() => $('crowd').click(), 60);
+});
+</script>
+</body>
+</html>

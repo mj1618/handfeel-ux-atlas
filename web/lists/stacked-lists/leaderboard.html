@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .show { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: var(--sp-8); align-items: start; max-width: 1144px; width: 100%; margin-inline: auto; }
+  .main { display: grid; gap: var(--sp-4); min-width: 0; } .forms { display: grid; gap: var(--sp-6); min-width: 0; }
+  .forms h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+  .me { margin: 0; } .me b { font-weight: var(--fw-strong); } .left { margin-left: auto; }
+  .board { list-style: none; margin: 0; padding: 0; } #card { overflow: visible; }
+  .place { display: grid; grid-template-columns: 32px 44px 32px minmax(0, 1fr) minmax(60px, 200px) 88px; align-items: center; gap: 0 var(--sp-3); min-height: 56px; padding: 6px 16px 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .board > :first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .no-moves .place { grid-template-columns: 32px 32px minmax(0, 1fr) minmax(60px, 200px) 88px; }
+  .rank { font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .move { display: flex; align-items: center; gap: 2px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .who { min-width: 0; overflow-wrap: anywhere; } .who > span { font-weight: var(--fw-medium); white-space: normal; }
+  .score { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .len { height: 8px; border-radius: 4px; background: var(--wash-2); overflow: hidden; } .len::before { content: ""; display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: 4px; background: var(--c1); }
+  /* My own row: tinted, and it sticks to the edge of the screen when the full list scrolls past it */
+  .is-me { background: color-mix(in oklab, var(--accent) 11%, var(--surface)); position: sticky; top: 0; bottom: 0; z-index: 1; }
+  .gap { padding: 6px 16px 6px 56px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); background: var(--bg); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); } .foot .ui-btn { margin-left: -4px; } .foot span { flex: 1 1 180px; }
+  /* Podium: first in the middle and highest. In the markup it is still first, second, third */
+  .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; list-style: none; margin: 0; padding: var(--sp-4) var(--sp-4) 0; text-align: center; font-size: var(--fs-13); }
+  .podium li { display: grid; justify-items: center; gap: 2px; min-width: 0; } .podium li:nth-child(1) { order: 2; } .podium li:nth-child(2) { order: 1; } .podium li:nth-child(3) { order: 3; }
+  .podium b { font-weight: var(--fw-medium); overflow-wrap: anywhere; line-height: 17px; margin-top: 4px; } .podium small { color: var(--text-muted); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  .step { width: 100%; height: var(--h); margin-top: 6px; display: grid; place-items: start center; padding-top: 6px; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--wash-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .podium li:first-child .step { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+  /* Top five in a tile: the bar lies behind the name, so no column is needed for it */
+  .five { list-style: none; margin: 0; padding: var(--sp-3) var(--sp-4); display: grid; gap: 4px; font-size: var(--fs-13); } .five li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; }
+  .five span:first-child { position: relative; isolation: isolate; padding: 6px 8px; min-height: 32px; } .five span:first-child::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--w) * 100%); border-radius: var(--r-sm); background: color-mix(in oklab, var(--c1) 22%, var(--surface)); } .five b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .skel { display: grid; gap: 22px; padding: 20px 16px; }
+  @media (max-width: 960px) { .show { grid-template-columns: minmax(0, 720px); justify-content: center; } }
+  @media (max-width: 640px) {
+    .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .main > .ui-card { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; } .board > :first-child { border-radius: 0; }
+    .place { grid-template-columns: 28px 34px 32px minmax(0, 1fr) auto; gap: 0 8px; padding-left: 8px; } .no-moves .place { grid-template-columns: 28px 32px minmax(0, 1fr) auto; } .place .len { display: none; } .gap { padding-left: 44px; }
+    .ui-toolbar .ui-segment { flex: 1 1 100%; } .ui-toolbar .ui-segment > * { flex: 1; } .left { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="show">
+    <section class="main">
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Sales leaderboard</h1></div></header>
+      <div class="ui-toolbar">
+        <span class="ui-segment" id="when" role="group" aria-label="Period"><button type="button" data-value="week">This week</button><button type="button" data-value="month">This month</button><button type="button" data-value="year">This year</button></span>
+        <span class="ui-select"><select id="whom" aria-label="Who is ranked"><option value="all">Everyone</option><option value="team">My team</option><option value="follow">People I follow</option><option value="teams">Teams</option></select></span>
+        <span class="left ui-small ui-muted" id="left"></span>
+      </div>
+      <p class="me" id="me" role="status"></p>
+      <div class="ui-card" id="card"></div>
+    </section>
+    <aside class="forms" aria-label="Two shorter forms">
+      <section><h2>Podium: top three</h2><div class="ui-card"><ol class="podium" id="podium"></ol></div></section>
+      <section><h2>Tile: top five products</h2><div class="ui-card"><ol class="five" id="five"></ol></div></section>
+    </aside>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* Who sells for the same online shop. name | team | sales this month | sales this year | place a month ago | I follow */
+const ME = 'Rosa Lindholm';
+const PEOPLE = `Priya Raman|Sydney|48210|512400|2|y
+Marcus Oyelaran|Online|45980|548900|1
+Theo Marsh|Melbourne|41350|430200|5|y
+Bianca Ferraro|Sydney|39870|455100|3
+Alexandria Papadopoulos-Whitfield|Perth|36400|398700|4
+Jonas Weber|Online|33950|371200|8
+Imogen Clarke|Melbourne|33950|402600|6|y
+Samuel Adeyemi|Sydney|30120|344800|9
+Grace Tanaka|Perth|28760|360500|7
+Luca Moretti|Online|27300|298400|12
+Hannah Doyle|Sydney|25110|310900|10
+Noah Fitzgerald|Melbourne|23680|287300|15|y
+Amara Nwosu|Perth|22040|301200|11
+Rosa Lindholm|Melbourne|20800|318600|17
+Ethan Park|Online|19450|244100|13
+Chloe Bennett|Sydney|18230|262700|14
+Oscar Lindqvist|Perth|16900|219800|16
+Farah Haddad|Melbourne|15240|198300|21|y
+Daniel Kowalski|Online|13870|225600|18
+Mei Chen|Sydney|12050|187400|20
+Patrick O'Shea|Perth|10400|176900|19
+Yusuf Demir|Online|8120|64300|0
+Ella Novak|Melbourne|6350|141200|22
+Tomas Silva|Perth|0|98700|23`.split('\n').map((l) => { const [name, team, month, year, was, follow] = l.split('|'); return { name, team, month: +month, year: +year, was: +was, follow: !!follow }; });
+const WEEK = { 'Marcus Oyelaran': 3120, 'Priya Raman': 2480, 'Jonas Weber': 1950, 'Hannah Doyle': 1240, 'Mei Chen': 980, 'Imogen Clarke': 640, 'Grace Tanaka': 310 };
+const YEAR_AGO = [3, 1, 6, 2, 5, 8, 4, 9, 7, 13, 10, 12, 14, 11, 16, 15, 17, 20, 18, 21, 19, 0, 22, 23];
+PEOPLE.forEach((p, i) => { p.week = WEEK[p.name] ?? 0; p.wasYear = YEAR_AGO[i]; });
+if (ui.state === 'first-place') PEOPLE.find((p) => p.name === ME).month = 50350;
+if (ui.state === 'empty') PEOPLE.forEach((p) => { p.week = 0; });
+const dollars = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'}`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+let when = ['week', 'empty'].includes(ui.state) ? 'week' : 'month', whom = { 'my-team': 'team', teams: 'teams' }[ui.state] ?? 'all', whole = ui.state === 'all-shown';
+const TOP = 5;
+
+/* Same score, same place; the next place is skipped: 6, 6, 8. Places before are ranked again among the people showing */
+function rank(list, score, was) {
+  const old = was ? [...list].filter((p) => p[was]).sort((a, b) => a[was] - b[was]).map((p) => p.name) : [], on = list.filter((p) => score(p) > 0).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+  return on.map((p) => { const n = on.findIndex((x) => score(x) === score(p)) + 1, o = old.indexOf(p.name) + 1; return { ...p, score: score(p), n, tie: on.filter((x) => score(x) === score(p)).length > 1, move: was ? (o ? o - n : 'new') : null }; });
+}
+function board() {
+  if (whom === 'teams') { const T = [...new Set(PEOPLE.map((p) => p.team))].map((team) => { const of = PEOPLE.filter((p) => p.team === team); return { name: team, team: `${of.length} people`, week: 0, avg: of.reduce((a, p) => a + p[when], 0) / of.length, mine: PEOPLE.find((p) => p.name === ME).team === team }; }); return { list: rank(T, (t) => t.avg), all: T.length }; }
+  const mine = PEOPLE.find((p) => p.name === ME), among = PEOPLE.filter((p) => whom === 'all' || p === mine || (whom === 'team' ? p.team === mine.team : p.follow));
+  return { list: rank(among, (p) => p[when], { month: 'was', year: 'wasYear' }[when]).map((p) => ({ ...p, mine: p.name === ME })), all: among.length };
+}
+const move = (m) => (m === 'new' ? '<span class="move">New</span>' : m ? `<span class="move">${ui.icon(m > 0 ? 'arrow-up' : 'arrow-down', 'sm')}<span aria-hidden="true">${Math.abs(m)}</span><span class="ui-sr">${m > 0 ? 'up' : 'down'} ${Math.abs(m)} ${Math.abs(m) === 1 ? 'place' : 'places'}</span></span>` : '<span class="move"><span aria-hidden="true">–</span><span class="ui-sr">same place</span></span>');
+function draw() {
+  const { list, all } = board(), at = list.findIndex((p) => p.mine), me = list[at], teams = whom === 'teams', noun = teams ? 'teams' : 'people';
+  for (const b of $('when').children) b.setAttribute('aria-pressed', b.dataset.value === when); $('whom').value = whom;
+  $('left').textContent = { week: 'Started today', month: '3 days left', year: '3 days left' }[when];
+  if (ui.state === 'loading') { $('me').hidden = true; $('card').innerHTML = `<div class="skel" role="status"><span class="ui-sr">Loading the leaderboard</span>${[70, 62, 66, 48, 54, 40].map((w) => `<span class="ui-skel" style="width:${w}%"></span>`).join('')}</div>`; return; }
+  // The sentence says my place and what the next one takes
+  const above = at > 0 ? list.slice(0, at).reverse().find((p) => p.score > me.score) : null, name = (p) => `<b>${esc(p.name)}</b>`;
+  $('me').innerHTML = !list.length ? '' : !me ? `You have no sales yet this ${when}. The first one puts you on the list.` : teams ? (above ? `Your team is ${nth(me.n)}. ${dollars(above.score - me.score + 1)} more for each person takes it past ${name(above)}.` : 'Your team is first.') : above ? `You are <b>${nth(me.n)}</b> of ${list.length}. ${dollars(above.score - me.score + 1)} more takes you past ${name(above)}.` : `You are <b>first</b>${list[1] ? `, ${dollars(me.score - list[1].score)} ahead of ${name(list[1])}` : ''}.`;
+  $('me').hidden = !list.length;
+  if (!list.length) { $('card').innerHTML = `<div class="ui-empty"><h3>No sales yet this week</h3><p>The week started today. The first sale opens the list.</p><button class="ui-btn" type="button" id="last">See this month</button></div>`; $('last').onclick = () => { when = 'month'; draw(); $('when').children[1].focus(); }; return; }
+  // Short form: the top five, then me with one neighbour on each side. A gap of one is shown, not named
+  const shown = list.map((p, i) => whole || list.length <= TOP + 3 || i < TOP || (at >= 0 && Math.abs(i - at) <= 1)); shown.forEach((s, i) => { if (!s && shown[i - 1] !== false && shown[i + 1]) shown[i] = true; });
+  let html = '', skip = 0; const flush = () => { if (skip) html += `<li class="gap">${skip} more ${noun}</li>`; skip = 0; };
+  list.forEach((p, i) => { if (!shown[i]) { skip += 1; return; } flush();
+    html += `<li class="place${p.mine ? ' is-me' : ''}"${p.mine ? ' aria-current="true"' : ''}><span class="rank"><span class="ui-sr">Place </span>${p.n}</span>${p.move === null ? '' : move(p.move)}<span class="ui-avatar" aria-hidden="true">${teams ? ui.icon('users', 'sm') : initials(p.name)}</span><span class="who ui-two"><span>${esc(p.name)}${p.mine && !teams ? ' <span class="ui-badge">You</span>' : ''}</span><small>${p.team}${p.tie ? ', same score' : ''}</small></span><span class="len" style="--w:${(p.score / list[0].score).toFixed(3)}" aria-hidden="true"></span><span class="score">${dollars(p.score)}</span></li>`; });
+  flush();
+  const idle = all - list.length, can = whole ? list.length > TOP + 3 : shown.includes(false);
+  $('card').innerHTML = `<ol class="board${list[0].move === null ? ' no-moves' : ''}" role="list" aria-label="Ranked by sales">${html}</ol><div class="foot">${can ? `<button class="ui-btn ui-btn--sm" type="button" id="more">${whole ? 'Show the short list' : `Show all ${list.length} ${noun}`}</button>` : ''}<span>${teams ? 'Sales for each person, so that small teams can win.' : `Paid orders, without tax.${idle ? ` ${idle} ${idle === 1 ? 'person has' : 'people have'} no sales yet.` : ''}`}</span></div>`;
+  if ($('more')) $('more').onclick = () => { whole = !whole; draw(); $('more')?.focus({ preventScroll: true }); if (!whole) scrollTo(0, 0); ui.say(whole ? `All ${list.length} ${noun}` : 'Short list'); };
+}
+$('when').addEventListener('ui:change', (e) => { when = e.detail.value; whole = false; draw(); });
+$('whom').addEventListener('change', () => { whom = $('whom').value; whole = false; draw(); });
+const three = rank(PEOPLE, (p) => p.month).slice(0, 3), H = [76, 52, 36];
+$('podium').innerHTML = three.map((p, i) => `<li><span class="ui-avatar" aria-hidden="true">${initials(p.name)}</span><b>${esc(p.name)}</b><small>${dollars(p.score)}</small><span class="step" style="--h:${H[i]}px"><span><span class="ui-sr">Place </span>${p.n}</span></span></li>`).join('');
+const FIVE = [['Cotton T-shirt, navy', 412], ['Ceramic mug, white', 368], ['Linen sheet set, sage', 291], ['Table lamp, brass', 174], ['Notebook, black', 152]];
+$('five').innerHTML = FIVE.map(([n, v]) => `<li><span style="--w:${(v / FIVE[0][1]).toFixed(3)}">${n}</span><b>${v} sold</b></li>`).join('');
+draw();
+</script>
+</body>
+</html>

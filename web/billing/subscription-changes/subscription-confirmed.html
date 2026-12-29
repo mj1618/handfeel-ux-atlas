@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription confirmed page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 620px; margin-inline: auto; padding-top: var(--sp-10); }
+.top { display: grid; justify-items: center; text-align: center; gap: var(--sp-3); }
+.mark { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in oklab, var(--_c, var(--good)) 14%, var(--surface)); color: var(--_c, var(--good)); }
+.mark .ui-icon { width: 26px; height: 26px; }
+.top h1 { font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .top p { text-wrap: pretty; max-width: 46ch; }
+.next { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); }
+.next h2 { font-size: var(--fs-16); } .inv { display: flex; gap: var(--sp-2); align-items: flex-end; } .inv .ui-field { flex: 1; min-width: 0; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+@media (max-width: 640px) { .ui-page { padding-top: var(--sp-6); } .next { padding: var(--sp-4); } .inv { flex-direction: column; align-items: stretch; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <div class="top" id="top"></div>
+  <section class="next" id="next" hidden></section>
+  <dl class="ui-dl ui-dl--rows" id="facts"></dl>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const month = D.addMonths(today, 1);
+const V = {
+  on: { i: 'check', t: 'Studio is on', d: 'Thank you. Everything in the plan works from now on.', next: 1, f: [['Plan', 'Studio, monthly, 5 people'], ['Paid today', '$48.00, card ending 4471'], ['Next payment', '$48.00 on ' + wday(month)], ['Receipt', 'Sent to accounts@harrowfinch.example']], b: ['receipt', 'manage'] },
+  pending: { i: 'clock', c: 'var(--warn)', t: 'Your bank is checking the payment', d: 'This often takes a minute. You can leave this page: we email you when Studio is on.', f: [['Plan', 'Studio, monthly, 5 people'], ['To pay', '$48.00, card ending 4471'], ['Status', 'Not charged yet']], b: ['check'] },
+  later: { i: 'calendar-check', t: 'You move to Studio on Thursday 14 January', d: 'Until then you stay on Solo, which is paid. Nothing was charged today.', f: [['Now', 'Solo, paid until 14 January'], ['Then', 'Studio, monthly, 5 people'], ['First payment', '$48.00 on Thursday 14 January'], ['Card', 'ending 4471']], b: ['now', 'undo'] },
+  failed: { i: 'x', c: 'var(--bad)', t: 'Studio is not on yet', d: 'The bank declined the card ending 4471. Nothing was charged, and your work is as you left it.', f: [['Plan', 'Studio, monthly, 5 people'], ['To pay', '$48.00'], ['Reason', 'Not enough money on the card']], b: ['other', 'retry'] } };
+const B = { receipt: ['Download receipt', 'download'], manage: ['Manage plan', ''], check: ['Check again', 'refresh'], now: ['Start Studio today instead', ''], undo: ['Stay on Solo', ''], other: ['Use the card ending 0923', '', 1], retry: ['Try the same card again', ''] };
+let step = 0, timer;
+function show(k, focus = true) { clearTimeout(timer); const v = V[k];
+  $('#top').innerHTML = `<span class="mark" style="--_c:${v.c || 'var(--good)'}">${ui.icon(v.i)}</span><h1 tabindex="-1">${v.t}</h1><p class="ui-muted">${v.d}</p>`;
+  $('#facts').innerHTML = v.f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#foot').innerHTML = v.b.map(b => `<button class="ui-btn${B[b][2] ? ' ui-btn--primary' : ''}" data-do="${b}">${B[b][1] ? ui.icon(B[b][1]) : ''}${B[b][0]}</button>`).join('');
+  $('#next').hidden = !v.next; if (v.next) next(false);
+  if (k === 'pending') timer = setTimeout(() => show('on'), 9000);
+  if (focus) ui.settle($('#foot')), $('#top h1').focus(); }
+function next(focus = true, sent) { const n = $('#next');
+  n.innerHTML = step ? `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1">${sent ? 'Invitation sent to ' + esc(sent) : 'You can invite people later under Team'}</h2><p class="ui-muted">Back to where you were: invoice INV-2046 for Bellbird Primary School.</p></div><div><button class="ui-btn ui-btn--primary" data-do="work">Go on with INV-2046</button></div>`
+    : `<div class="ui-stack ui-stack--sm"><h2>Next: invite your team</h2><p class="ui-muted">Studio has 5 places and you use 1. They get an email with a link.</p></div><form class="inv" id="inv" novalidate><div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input" id="em" type="email" autocomplete="off" aria-describedby="em-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Send invitation</button></form><p class="ui-error" id="em-e" hidden></p><div><button class="ui-btn ui-btn--link" data-do="skip">Not now, go on with INV-2046</button></div>`;
+  if (focus) { ui.settle(n); (n.querySelector('h2[tabindex]') || n.querySelector('input')).focus(); } }
+document.addEventListener('submit', e => { e.preventDefault(); const i = $('#em'), v = i.value.trim(), bad = !/^\S+@\S+\.\S+$/.test(v), er = $('#em-e'); i.setAttribute('aria-invalid', bad); er.hidden = !bad; if (bad) { er.textContent = 'Write the whole address, like malik@harrowfinch.example'; return i.focus(); } step = 1; next(true, v); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const a = b.dataset.do;
+  if (a === 'receipt') ui.toast('Receipt R-10482 downloaded'); if (a === 'manage') ui.toast('This opens Billing'); if (a === 'work' || a === 'skip') ui.toast('This opens INV-2046, where you left it');
+  if (a === 'check' || a === 'other' || a === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (a === 'other') V.on.f[1][1] = '$48.00, card ending 0923'; if (a === 'retry') { b.removeAttribute('aria-busy'); return ui.toast('Declined again. Nothing was charged', { kind: 'bad' }); } show('on'); }, 700); }
+  if (a === 'now') { V.on.f[1][1] = '$41.20, card ending 4471'; V.on.d = 'You paid $41.20: $48.00 less $6.80 left from Solo.'; show('on'); }
+  if (a === 'undo') { $('#next').hidden = true; $('#top').innerHTML = `<span class="mark" style="--_c:var(--text-muted)">${ui.icon('check')}</span><h1 tabindex="-1">You stay on Solo</h1><p class="ui-muted">$19.00 a month, as before. Nothing was charged.</p>`; $('#facts').innerHTML = '<div><dt>Next payment</dt><dd>$19.00 on Thursday 14 January</dd></div>'; $('#foot').innerHTML = '<button class="ui-btn" data-do="again">Move to Studio after all</button>'; $('#top h1').focus(); }
+  if (a === 'again') show('later'); });
+show({ pending: 'pending', 'starts-later': 'later', declined: 'failed' }[S] || 'on', false);
+</script>
+</body>
+</html>

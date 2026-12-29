@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over 18? Yes or no</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+.mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--bad); color: var(--text); font-size: 14px; font-weight: 700; flex: none; } .mark--lg { width: 72px; height: 72px; border-width: 5px; font-size: 28px; }
+  .poster { display: block; width: 100%; } .n1 { fill: color-mix(in oklab, var(--accent) 34%, var(--strong)); } .n2 { fill: color-mix(in oklab, var(--accent) 12%, var(--strong)); } .n3 { fill: var(--strong); } .n4 { fill: color-mix(in oklab, var(--c2) 55%, var(--surface)); }
+  .film { background: var(--surface); min-height: calc(100dvh - 60px); } .film .poster { height: 300px; } .film__text { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 14px; } .film__text p { margin: 0; } .film__facts { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+  .what { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .what b { display: block; font-weight: var(--fw-strong); } .what small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .what .poster { width: 72px; height: 72px; border-radius: var(--r-md); flex: none; }
+  .no { width: 44px; height: 44px; color: var(--text-muted); }
+  .card { justify-items: center; text-align: center; } .card .stack { width: 100%; } .keep { margin-top: -4px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+const POSTER = '<svg class="poster" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="n1" d="M0 0h640v300H0z"/><circle class="n4" cx="508" cy="74" r="34"/><path class="n2" d="M0 190h54v-60h62v84h40v-120h70v96h38v-52h66v76h46v-140h58v110h44v-44h72v70h90v90H0z"/><path class="n4" d="M178 112h8v12h-8zm18 0h8v12h-8zm-18 26h8v12h-8zm196-46h8v12h-8zm18 26h8v12h-8zM76 150h8v12h-8zm196 6h8v12h-8zm232 26h8v12h-8z"/><path class="n3" d="M0 246c120-18 220 14 330 0s210-12 310 4v50H0z"/></svg>';
+const FILM = { name: 'The Long Night Shift', facts: 'Thriller, 2026, 1 h 52 min', why: 'Strong violence and strong language' };
+const watch = (how) => { go('<header class="bar">' + BRAND + '<div class="bar__end"><button type="button" class="ui-btn ui-btn--ghost" data-reset>Start the demo again</button></div></header><main class="film">' + POSTER + '<div class="film__text"><h1 tabindex="-1">' + FILM.name + '</h1><p class="film__facts"><span class="mark">18</span>' + FILM.facts + '</p><p>A nurse finds a stranger’s phone at two in the morning. It keeps ringing.</p><div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">' + ui.icon('play') + 'Play</button></div><p class="ui-small ui-muted">' + how + '</p></div></main>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const others = () => '<div class="stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-go="other">Films for everyone</button><button type="button" class="ui-btn ui-btn--lg" data-go="home">Go to the start page</button></div>';
+const elsewhere = (name) => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">' + name + '</h1><p>The product goes on here.</p></div><button type="button" class="ui-btn ui-btn--lg" data-reset>Start the demo again</button></main></div>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const forget = () => { try { sessionStorage.removeItem('hf-age'); } catch { /* private window */ } };
+
+
+const kept = () => { try { return sessionStorage.getItem('hf-age'); } catch { return null; } }, keep = (v) => { try { sessionStorage.setItem('hf-age', v); } catch { /* private window */ } };
+const ask = (focus) => { go('<div class="gate">' + BRAND + '<main class="card"><span class="mark mark--lg" aria-hidden="true">18</span><div><h1 tabindex="-1">Are you 18 or older?</h1><p>“' + FILM.name + '” is for adults only: ' + FILM.why.toLowerCase() + '.</p></div><div class="stack"><button type="button" class="ui-btn ui-btn--lg ui-btn--primary" data-yes>Yes, I am 18 or older</button><button type="button" class="ui-btn ui-btn--lg" data-no>No, I am under 18</button></div><p class="ui-small ui-muted keep">We ask again on this device after 30 days.</p></main></div>', focus);
+  $('[data-yes]', app).onclick = () => { keep('yes'); inside(); }; $('[data-no]', app).onclick = () => { keep('no'); refused(true); }; };
+const inside = () => watch('You said you are 18 or older. We ask again on 27 January.');
+const refused = (focus) => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">This film is for adults</h1><p>There is plenty more to watch.</p></div>' + others() + '<button type="button" class="ui-btn ui-btn--link" data-back>I pressed the wrong button</button></main></div>', focus); $('[data-back]', app).onclick = () => ask(true); $$('[data-go]', app).forEach((b) => { b.onclick = () => elsewhere(b.textContent); }); };
+const begin = () => ask(true);
+document.addEventListener('ui:state', () => { (({ refused: () => refused(false), 'asked-before': inside })[ui.state] ?? (() => (kept() === 'yes' ? inside() : ask(false))))(); });
+</script>
+</body>
+</html>

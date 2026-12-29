@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next free appointment line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } h3 { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+[tabindex="-1"]:focus { outline: 0; }
+main { width: min(1080px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.fine, figcaption { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .forms figure { display: flex; flex-direction: column; gap: 16px; } .forms figure > div { flex: 1; display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 172px; min-width: 0; padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; }
+.tap { display: inline-flex; align-items: center; min-height: 32px; }
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); } .dot--good { background: var(--good); } .dot--warn { background: var(--warn); } .dot--off { background: none; box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+.line { display: inline-flex; align-items: center; gap: 8px; }
+/* A phone with a web page in it */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: space-between; gap: 32px; } .phones figure { display: grid; gap: 12px; text-align: center; }
+.phone { position: relative; display: flex; flex-direction: column; height: 600px; overflow: hidden; border: 1px solid var(--line-field); border-radius: 32px; background: var(--surface); text-align: start; }
+.phone__url { display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 40px; padding: 0 20px; background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); }
+.phone__page { flex: 1; min-height: 0; overflow: auto; padding: 20px 20px 96px; } .phone__page > * + * { margin-top: 12px; } .phone__page:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.phone__page h3 { font-size: 22px; line-height: 28px; } .rows li { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.pick { display: none; }
+.app { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--primary); color: var(--on-primary); } .app svg { width: 28px; height: 28px; } .app--lg { width: 72px; height: 72px; border-radius: 18px; } .app--lg svg { width: 42px; height: 42px; }
+/* The chat app somebody lands in */
+.talk { display: grid; gap: 16px; } .talk .ui-chat { min-height: 120px; align-content: end; } .talk form { display: grid; gap: 8px; } .talk textarea { min-height: 84px; }
+@media (max-width: 860px) {
+  main { width: calc(100% - 32px); padding-block: 20px 40px; } h2 { font-size: 24px; line-height: 30px; } .forms { grid-template-columns: minmax(0, 1fr); } .forms figure > div { min-height: 140px; }
+  .pick { display: flex; justify-content: center; margin-bottom: 16px; } .phones { grid-template-columns: minmax(0, 380px); justify-content: center; } .phones figure:not(.is-on) { display: none; } .phone { height: min(600px, calc(100vh - 150px)); min-height: 440px; }
+}
+/* This option */
+.card { padding: 32px; border: 1px solid var(--line); border-radius: var(--r-lg); } .card + .two { margin-top: 24px; } .card .free { margin-top: 16px; }
+.free { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .free p { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 26px; } .free .ui-icon { flex: none; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } .two figure { display: flex; flex-direction: column; gap: 12px; } .two .card { flex: 1; padding: 24px; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .times .ui-btn { min-width: 116px; height: auto; min-height: 52px; padding-block: 6px; } .times .ui-btn span { display: grid; line-height: 20px; } .times small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.per li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-block: 10px; } .per li + li { border-top: 1px solid var(--line); } .per small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.form { display: grid; gap: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .card { padding: 20px 16px; } .free > .ui-btn { width: 100%; } .times .ui-btn { flex: 1 1 40%; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Next free appointment line</h1>
+<section class="card" aria-label="Line under a title"><h2>Check-up and clean</h2><p class="ui-muted">45 minutes, $189. X-rays only if you need them.</p><div class="free" id="line" aria-live="polite"></div></section>
+<div class="two">
+  <figure><section class="card"><h3>Tooth pain, same day</h3><div class="times" id="times"></div></section><figcaption>Buttons for the next three times</figcaption></figure>
+  <figure><section class="card"><h3>Our dentists</h3><ul class="per" id="per"></ul></section><figcaption>Per person</figcaption></figure>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="book"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="bb"></div></dialog>
+<script>
+/* Shared by all options of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const PHONE = '(03) 7010 5528', MOBILE = '0491 570 006';
+const TOOTH = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 7c-2-1.600-6-2.600-8 .4-2 3 0 6.600.8 9.600.6 2.600.8 6 2.600 6 2 0 1.800-6 4.600-6s2.600 6 4.600 6c1.800 0 2-3.400 2.600-6 .8-3 2.800-6.600.8-9.600-2-3-6-2-8-.4z"/></svg>';
+$$('.app').forEach((a) => { a.innerHTML = TOOTH; });
+/* Opening hours, minutes after midnight, Sunday first. The demo stands at Monday 28 December 2026, 10:42 am */
+const HOURS = [null, [480, 1050], [480, 1050], [480, 1050], [480, 1140], [480, 1020], [540, 780]], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = (m) => (Math.floor(m / 60) % 12 || 12) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '') + (m < 720 ? ' am' : ' pm');
+/* What happens when somebody leaves the site: a phone would open its chat app, with the text already in the box */
+function openChat(text, { back, app = 'chat app', to = 'Harbour Street Dental', away = '' } = {}) {
+  let d = document.getElementById('talk'); d?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="talk"><div class="ui-dialog__head"><h2 class="ui-dialog__title">${esc(to)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Back to the website">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body talk"><p class="fine">You are now in your ${esc(app)}. ${esc(away || 'Nothing is sent until you press Send.')}</p><div class="ui-chat"></div><form><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg"></textarea><button class="ui-btn ui-btn--primary ui-btn--lg">Send</button></form></div></dialog>`);
+  d = document.getElementById('talk'); $('textarea', d).value = text; ui.open('talk'); if (back) d.addEventListener('close', () => $(back)?.focus());
+  const box = $('textarea', d); box.focus(); box.setSelectionRange(text.length, text.length);
+  $('form', d).addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) { box.focus(); return; } $('.ui-chat', d).insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(t)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent 10:42 am</span>`); box.value = ''; ui.say('Sent'); $('.ui-dialog__body .fine', d).textContent = away || 'Sent. The answer arrives here, in your ' + app + '.'; });
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-call], [data-map]'); if (!a) return; e.preventDefault(); ui.toast(a.hasAttribute('data-call') ? 'Your phone now shows ' + PHONE + ', ready to call' : 'Your maps app opens at 14 Harbour Street', { icon: 'phone', replace: true }); });
+/* On a phone one form is shown at a time */
+$$('.pick').forEach((p) => p.addEventListener('ui:change', (e) => $$('.phones figure').forEach((f) => f.classList.toggle('is-on', f.dataset.form === e.detail.value))));
+/* This option */
+const WHO = [['Dr Amara Osei', 'AO', 2, 'Speaks English and Twi'], ['Dr Felix Lindqvist', 'FL', 4, 'Children and nervous patients'], ['Dr Mei-Lin Castellanos', 'MC', 6, 'Crowns and implants']];
+let slots, gone = false, waiting = false;
+/* Soonest first: [day, time, person]. "Today" and "tomorrow" in words, then the weekday with its date */
+const fresh = () => [['today', '2:40 pm', 0], ['today', '3:20 pm', 1], ['today', '4:50 pm', 0], ['tomorrow', '8 am', 2], ['tomorrow', '9:30 am', 1], ['Wed 30 Dec', '11 am', 0], ['Wed 30 Dec', '1:20 pm', 2]];
+const say = (s) => s[0] + ' ' + s[1], btn = (s, inner, cls = '', name = '') => `<button class="ui-btn ${cls}" type="button" data-slot="${slots.indexOf(s)}" ${name ? `aria-label="${name}"` : ''}>${inner}</button>`;
+function draw() {
+  const s = slots[0], line = $('#line');
+  line.innerHTML = s ? `<p>${ui.icon('calendar-check')}<span>${gone ? 'That time has just gone. ' : ''}Next free: <b>${say(s)}</b>, ${WHO[s[2]][0]}</span></p>${btn(s, 'Book ' + s[1], 'ui-btn--primary ui-btn--lg')}<a class="ui-link tap" href="#all" data-all>Other times</a>`
+    : waiting ? `<p>${ui.icon('check-circle')}<span>We text you as soon as a time opens before 5 January.</span></p><button class="ui-btn ui-btn--ghost" type="button" data-stop>Stop</button>`
+    : `<p>${ui.icon('calendar')}<span>Full this week. Next free: <b>Tue 5 Jan 9 am</b></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-late>Book 5 January</button><button class="ui-btn ui-btn--ghost" type="button" data-wait>Text me if one opens</button>`;
+  $('#times').innerHTML = slots.length ? slots.slice(0, 3).map((x) => btn(x, `<span>${x[1]}<small>${x[0]}</small></span>`, '', x[1] + ' ' + x[0])).join('') : `<p>No time this week. If it hurts, call <a class="ui-link" href="tel:+61370105528" data-call>${PHONE}</a>.</p>`;
+  $('#per').innerHTML = WHO.map((w, i) => { const x = slots.find((q) => q[2] === i); return `<li><span class="ui-avatar ui-avatar--lg ui-avatar--${w[2]}">${w[1]}</span><span><b>${w[0]}</b><small>${x ? 'Next free ' + say(x) : 'Away until 5 January'}</small></span>${x ? btn(x, x[1], '', 'Book ' + w[0] + ', ' + say(x)) : ''}</li>`; }).join('');
+}
+function ask(s) { $('#bt').textContent = 'Book ' + say(s);
+  $('#bb').innerHTML = `<form class="form" novalidate><p>With ${WHO[s[2]][0]}, 14 Harbour Street. We keep this time for you for 5 minutes.</p><div class="ui-field"><label class="ui-label" for="bn">Your name</label><input class="ui-input" id="bn" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="bm">Mobile</label><input class="ui-input" id="bm" inputmode="tel" autocomplete="tel" aria-describedby="bm-h"><p class="ui-help" id="bm-h">For the confirmation and a reminder. Nothing else.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Book ${say(s)}</button></form>`;
+  ui.open('book'); $('#bn').focus();
+  $('#bb form').onsubmit = (e) => { e.preventDefault(); const bad = [['bn', 'Write your name'], ['bm', 'Write a mobile number with 10 digits']].filter(([id, msg]) => { const i = document.getElementById(id), ok = id === 'bn' ? i.value.trim() : i.value.replace(/\D/g, '').length >= 10; $('#' + id + '-e')?.remove(); i.toggleAttribute('aria-invalid', false); if (!ok) { i.setAttribute('aria-invalid', 'true'); i.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${msg}</span></p>`); i.setAttribute('aria-errormessage', id + '-e'); } return !ok; }); if (bad.length) { document.getElementById(bad[0][0]).focus(); return; }
+    const m = $('#bm').value; slots = slots.filter((x) => x !== s); gone = false; draw(); $('#bt').textContent = 'You are booked'; $('#bb').innerHTML = `<div class="form"><p><b>${say(s)[0].toUpperCase() + say(s).slice(1)}</b> with ${WHO[s[2]][0]}. Confirmation goes to ${esc(m)}.</p><p class="ui-muted">Need to change it? Use the link in that message, up to 24 hours before.</p><button class="ui-btn ui-btn--lg" data-ui-close>Done</button></div>`; $('#bb button').focus(); ui.settle($('#bb')); };
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.slot) ask(slots[b.dataset.slot]); else if (b.hasAttribute('data-late')) ask(['Tue 5 Jan', '9 am', 2]); else if (b.hasAttribute('data-wait')) { waiting = true; draw(); $('[data-stop]').focus(); } else if (b.hasAttribute('data-stop')) { waiting = false; draw(); $('[data-wait]').focus(); } else if (b.hasAttribute('data-all')) { e.preventDefault(); ui.toast('The calendar with all free times opens here', { replace: true }); } });
+const start = () => { slots = fresh(); gone = ui.state === 'just-gone'; waiting = false; if (gone) slots.shift(); if (ui.state === 'none-this-week') slots = []; draw(); if (ui.state === 'booking') ask(slots[0]); }; document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

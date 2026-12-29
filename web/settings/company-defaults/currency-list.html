@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency list with rates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 940px; margin-inline: auto; }
+.cur { list-style: none; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .cur > li + li { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr) 84px; gap: 2px var(--sp-4); align-items: center; padding: 12px var(--sp-5); min-height: 64px; } .code { font-weight: var(--fw-strong); font-family: var(--font-mono); } .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .row .b { text-align: right; } .row .p { text-align: right; font-variant-numeric: tabular-nums; }
+.ed { padding: var(--sp-5); border-top: 1px solid var(--line); background: var(--bg); display: grid; gap: var(--sp-4); } .ed .line { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-end; } .ed .ui-field { flex: 0 1 240px; min-width: 0; } .res { font-size: var(--fs-16); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .acts .far { margin-left: auto; }
+@media (max-width: 720px) { .row { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .row .r { grid-column: 2; } .row .p { grid-column: 2; text-align: left; } .row .b { grid-column: 3; grid-row: 1 / span 3; } .ed { padding: var(--sp-4); } .ed .ui-field { flex: 1 1 100%; } .acts .far { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-spread"><div class="ui-stack ui-stack--sm"><h1>Currencies</h1><p class="ui-muted">Your books are in Australian dollars. This cannot change after the first invoice.</p></div><button class="ui-btn" id="add" data-ui-menu="more"><i data-ui-icon="plus"></i>Add currency</button></header>
+  <div class="ui-alert ui-alert--warn" id="stale" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Rates are from Friday 25 December</p><p>Today's rates did not arrive. New invoices use Friday's until they do.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+  <ul class="cur" id="cur"></ul>
+  <p class="ui-small ui-muted" id="note">A sent invoice keeps the rate of its day. Changes here count for new prices and invoices.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const DAY_RATE = { USD: 1.528, NZD: .9125, GBP: 1.934, EUR: 1.621, SGD: 1.142, CAD: 1.096, JPY: .0098, CHF: 1.732 }, NAME = { USD: 'US dollar', NZD: 'New Zealand dollar', GBP: 'British pound', EUR: 'Euro', SGD: 'Singapore dollar', CAD: 'Canadian dollar', JPY: 'Japanese yen', CHF: 'Swiss franc' }, OPEN = { USD: 6 };
+const stale = S === 'rates-late'; let list = S === 'one-currency' ? [] : [{ c: 'USD', mode: 'day', margin: 2, rate: 1.5 }, { c: 'NZD', mode: 'day', margin: 0, rate: .91 }, { c: 'GBP', mode: 'fixed', margin: 0, rate: 1.87 }, { c: 'EUR', mode: 'day', margin: 2, rate: 1.6 }], open = S === 'editing' ? 'USD' : '', draft = null;
+const rt = v => v < .1 ? v.toFixed(5) : v.toFixed(4), out = (x, aud = 100) => { const r = x.mode === 'day' ? DAY_RATE[x.c] / (1 + x.margin / 100) : x.rate, v = aud / r; return x.c + ' ' + v.toLocaleString('en-AU', { minimumFractionDigits: x.c === 'JPY' ? 0 : 2, maximumFractionDigits: x.c === 'JPY' ? 0 : 2 }); };
+const how = x => x.mode === 'day' ? (stale ? 'Rate of Friday' : 'Daily rate, today 9:00 am') + (x.margin ? ', plus ' + x.margin + '% margin' : '') : 'Fixed by hand since ' + (x.since || '1 July');
+const L = $('#cur');
+function row(x) { const li = document.getElementById('c-' + x.c), o = open === x.c; li.innerHTML = `<div class="row"><span class="code">${x.c}</span><span>${NAME[x.c]}${x.off ? '<small>Not for new invoices</small>' : OPEN[x.c] ? `<small>${OPEN[x.c]} open invoices</small>` : ''}</span><span class="r">1 ${x.c} = ${rt(x.mode === 'day' ? DAY_RATE[x.c] : x.rate)} AUD<small>${how(x)}</small></span><span class="p">${out(x)}<small>for a $100.00 item</small></span><span class="b"><button class="ui-btn ui-btn--ghost" data-a="edit" aria-expanded="${o}" aria-label="${o ? 'Close' : 'Change'} ${x.c}">${o ? 'Close' : 'Change'}</button></span></div>${o ? form(x) : ''}`; if (o) live(x); }
+function form(x) { draft = { ...x }; return `<form class="ed" novalidate><span class="ui-segment" role="group" aria-label="Rate for ${x.c}" style="justify-self:start"><button type="button" data-value="day" aria-pressed="${x.mode === 'day'}">Daily rate</button><button type="button" data-value="fixed" aria-pressed="${x.mode === 'fixed'}">Fixed by hand</button></span><div class="line"><div class="ui-field" data-for="day"><label class="ui-label" for="mg">Margin on top</label><div class="ui-control"><input class="ui-input ui-input--num" id="mg" inputmode="decimal" value="${x.margin}" aria-describedby="fe mg-h"><span class="ui-control__affix">%</span></div></div><div class="ui-field" data-for="fixed"><label class="ui-label" for="fx">1 ${x.c} is</label><div class="ui-control"><input class="ui-input ui-input--num" id="fx" inputmode="decimal" value="${rt(x.rate)}" aria-describedby="fe mg-h"><span class="ui-control__affix">AUD</span></div></div></div><p class="ui-error" id="fe" hidden></p><div><p class="res" id="res" aria-live="polite"></p><p class="ui-small ui-muted" id="mg-h"></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Save</button><button type="button" class="ui-btn" data-a="edit">Cancel</button><button type="button" class="ui-btn ui-btn--danger-quiet far" data-a="off">${x.off ? 'Use ' + x.c + ' again' : 'Stop using ' + x.c}</button></div></form>`; }
+const bad = () => { const v = draft.mode === 'day' ? draft.margin : draft.rate; return draft.mode === 'day' ? (v >= 0 && v <= 20 ? '' : 'Write a margin from 0 to 20') : (v > 0 ? '' : 'Write what 1 ' + draft.c + ' costs in AUD, like ' + rt(DAY_RATE[draft.c])); };
+function live() { document.querySelectorAll('.ed [data-for]').forEach(f => f.hidden = f.dataset.for !== draft.mode); const b = bad(); if (b) { $('#res').textContent = '...'; return; }
+  $('#res').innerHTML = `An item of $100.00 costs <b class="ui-num">${out(draft)}</b>`; const diff = (draft.rate / DAY_RATE[draft.c] - 1) * 100;
+  $('#mg-h').textContent = draft.mode === 'day' ? `Covers bank fees and moves in the rate. Without margin: ${out({ ...draft, margin: 0 })}.` : `Today's daily rate is ${rt(DAY_RATE[draft.c])}. Yours is ${Math.abs(diff) < .05 ? 'the same' : Math.abs(diff).toFixed(1) + '% ' + (diff < 0 ? 'lower' : 'higher')}. We tell you when it is more than 5% off.`; }
+function err(t) { const e = $('#fe'), i = draft.mode === 'day' ? $('#mg') : $('#fx'); e.hidden = !t; e.textContent = t; t ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (t) i.focus(); }
+function all() { L.innerHTML = `<li><div class="row"><span class="code">AUD</span><span>Australian dollar</span><span class="r">Your books<small>Reports and tax</small></span><span class="p">AUD 100.00</span></div></li>` + list.map(x => `<li id="c-${x.c}"></li>`).join(''); list.forEach(row);
+  $('#more').innerHTML = Object.keys(NAME).filter(c => !list.some(x => x.c === c)).map(c => `<button class="ui-menu__item" data-c="${c}"><span>${NAME[c]}</span><span class="ui-menu__end">${c}</span></button>`).join(''); $('#add').hidden = !$('#more').children.length;
+  if (!list.length) $('#note').textContent = 'You invoice in Australian dollars only. Add a currency when a customer pays in another one.'; else $('#note').textContent = 'A sent invoice keeps the rate of its day. Changes here count for new prices and invoices.'; }
+const get = e => list.find(x => 'c-' + x.c === e.target.closest('li')?.id), focusBtn = c => document.querySelector(`#c-${c} [data-a=edit]`)?.focus();
+L.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a, x = get(e); if (!a || !x) return;
+  if (a === 'edit') { const was = open; open = open === x.c ? '' : x.c; if (was && was !== x.c) row(list.find(y => y.c === was)); row(x); open ? document.querySelector('.ed .ui-segment [aria-pressed=true]').focus() : focusBtn(x.c); }
+  if (a === 'off') { open = ''; const n = OPEN[x.c]; if (x.off) { x.off = 0; row(x); focusBtn(x.c); return ui.toast(x.c + ' can be used again'); } if (n) { x.off = 1; row(x); focusBtn(x.c); return ui.toast(`${n} open invoices stay in ${x.c}. New ones cannot use it`); } const i = list.indexOf(x); list.splice(i, 1); all(); $('#add').focus(); ui.toast(x.c + ' removed', { action: 'Undo', onAction() { list.splice(i, 0, x); all(); focusBtn(x.c); } }); } });
+L.addEventListener('ui:change', e => { if (!draft || !e.target.closest('.ui-segment')) return; draft.mode = e.detail.value; err(''); live(); });
+L.addEventListener('input', e => { const v = parseFloat(e.target.value.replace(',', '.')); if (e.target.id === 'mg') draft.margin = v; if (e.target.id === 'fx') draft.rate = v; if (!$('#fe').hidden && !bad()) err(''); live(); });
+L.addEventListener('submit', e => { e.preventDefault(); const t = bad(); if (t) return err(t); const x = get(e); if (draft.mode === 'fixed' && (x.mode !== 'fixed' || x.rate !== draft.rate)) draft.since = 'today'; Object.assign(x, draft); open = ''; row(x); focusBtn(x.c); ui.toast(`Saved. $100.00 is now ${out(x)}`); });
+$('#more').addEventListener('click', e => { const c = e.target.closest('[data-c]')?.dataset.c; if (!c) return; ui.hide($('#more')); list.push({ c, mode: 'day', margin: 2, rate: DAY_RATE[c] }); open = c; all(); setTimeout(() => document.querySelector('.ed .ui-segment [aria-pressed=true]').focus(), 30); });
+$('#stale').hidden = !stale; $('#again').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Still no rates from today. We try every hour', { kind: 'warn' }); }, 700); };
+all();
+</script>
+</body>
+</html>

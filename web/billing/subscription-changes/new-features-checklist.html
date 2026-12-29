@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New features to switch on</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 760px; margin-inline: auto; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--sp-3) var(--sp-6); } .head > div { min-width: 0; flex: 1 1 300px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+.prog { flex: 0 1 200px !important; display: grid; gap: 6px; }
+.list { list-style: none; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.list > li + li { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-4); }
+.row h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); } .row p { color: var(--text-muted); font-size: var(--fs-13); }
+.ok { color: var(--good); } .open { padding: 0 var(--sp-4) var(--sp-5) 52px; }
+.open form { display: flex; gap: var(--sp-2); align-items: flex-end; flex-wrap: wrap; } .open .ui-field { flex: 1 1 200px; max-width: 300px; min-width: 0; }
+@media (max-width: 640px) { .row { grid-template-columns: 24px minmax(0, 1fr); } .row > .end { grid-column: 2; } .open { padding-left: var(--sp-4); } .open form .ui-btn { flex: 1 1 100%; } .open .ui-field { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="head"><div><h1 id="t">New in Studio, for you</h1><p class="ui-muted" id="lead"></p></div><div class="prog"><span class="ui-small" id="pt"></span><progress class="ui-progress" id="pb" max="5" value="0" aria-labelledby="pt"></progress></div></header>
+  <ul class="list" id="list"></ul>
+  <p class="ui-small ui-muted" id="foot">You find this list again under Help. <button class="ui-btn ui-btn--link" id="hide">Hide it from the start page</button></p>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const F = [
+  { id: 'rem', t: 'Automatic reminders', d: 'Late invoices are chased for you. 3 are late today, $6,150.00 together.', b: 'Switch on', form: () => `<div class="ui-field"><label class="ui-label" for="rem-f">First reminder</label><span class="ui-select"><select id="rem-f"><option>3 days after the due date</option><option>7 days after the due date</option><option>14 days after the due date</option></select></span></div>`, go: 'Switch on reminders', done: v => 'On. First one ' + v },
+  { id: 'rep', t: 'Repeating invoices', d: 'The same invoice every month, sent without you. You sent Okafor and Daughters the same one 4 times.', b: 'Set up', form: () => `<div class="ui-field"><label class="ui-label" for="rep-f">Send on day of the month</label><input class="ui-input" id="rep-f" inputmode="numeric" value="1" aria-describedby="rep-e"></div>`, test: v => +v >= 1 && +v <= 28 ? '' : 'Choose a day from 1 to 28', go: 'Repeat for Okafor and Daughters', done: v => 'Okafor and Daughters, on day ' + v + ' of every month' },
+  { id: 'team', t: '4 more people', d: 'They write and send, you see who did what.', b: 'Invite', form: () => `<div class="ui-field"><label class="ui-label" for="team-f">Email</label><input class="ui-input" id="team-f" type="email" aria-describedby="team-e"></div>`, test: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Write the whole address, like malik@harrowfinch.example', go: 'Send invitation', done: v => 'Invited ' + v },
+  { id: 'app', t: 'Approval above an amount', d: 'Large invoices wait for a second person before they go out.', b: 'Set up', form: () => `<div class="ui-field"><label class="ui-label" for="app-f">Ask above</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="app-f" inputmode="numeric" value="5,000" aria-describedby="app-e"></div></div>`, test: v => +v.replace(/,/g, '') > 0 ? '' : 'Enter an amount above 0', go: 'Ask for approval', done: v => 'Above $' + v },
+  { id: 'jobs', t: 'Costs per job', d: 'See what a job earned after hours and materials.', b: 'Open', link: 1, done: () => 'Opened' } ];
+const done = {}; if (S === 'some-done') { done.rem = 'On. First one 3 days after the due date'; done.team = 'Invited malik@harrowfinch.example'; } if (S === 'all-done') F.forEach((f, i) => done[f.id] = f.done(['3 days after the due date', '1', 'malik@harrowfinch.example', '5,000'][i]));
+const mine = S === 'member' ? F.filter(f => f.id !== 'team' && f.id !== 'app') : F, list = $('#list'); let open = '';
+list.innerHTML = mine.map(f => `<li id="${f.id}"></li>`).join('');
+function row(f) { const li = document.getElementById(f.id), d = done[f.id], o = open === f.id;
+  li.innerHTML = `<div class="row"><span class="${d ? 'ok' : 'ui-muted'}">${ui.icon(d ? 'check-circle' : 'circle')}</span><div><h2 tabindex="-1">${f.t}${d ? '<span class="ui-sr">, done</span>' : ''}</h2><p>${d ? esc(d) : f.d}</p></div><span class="end">${d ? (f.link ? '<button class="ui-btn ui-btn--ghost" data-a="link">Open</button>' : '<button class="ui-btn ui-btn--ghost" data-a="undo">Undo</button>') : f.link ? `<button class="ui-btn" data-a="link">${f.b}</button>` : `<button class="ui-btn" data-a="open" aria-expanded="${o}">${o ? 'Close' : f.b}</button>`}</span></div>${o ? `<div class="open"><form novalidate>${f.form()}<button class="ui-btn ui-btn--primary ui-btn--lg">${f.go}</button></form><p class="ui-error" id="${f.id}-e" hidden></p></div>` : ''}`; }
+function head() { const n = mine.filter(f => done[f.id]).length, all = n === mine.length; $('#pt').textContent = n + ' of ' + mine.length + ' in use'; $('#pb').max = mine.length; $('#pb').value = n;
+  $('#lead').textContent = S === 'member' ? 'Imogen Kaur moved the company to Studio today. This is what you can use.' : all ? 'You use everything in the plan. This list goes away tomorrow.' : 'Paid until 28 January. Take what helps, leave the rest.'; }
+mine.forEach(row); head();
+list.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const f = F.find(x => x.id === b.closest('li').id), li = b.closest('li');
+  if (b.dataset.a === 'open') { const was = open; open = open === f.id ? '' : f.id; if (was && was !== f.id) row(F.find(x => x.id === was)); row(f); (open ? li.querySelector('input, select') : li.querySelector('[data-a]')).focus(); }
+  if (b.dataset.a === 'undo') { delete done[f.id]; row(f); head(); li.querySelector('[data-a]').focus(); ui.toast(f.t + ' is off again'); }
+  if (b.dataset.a === 'link') { done[f.id] = 'You have looked at it'; row(f); head(); li.querySelector('[data-a]').focus(); ui.toast('This opens ' + f.t); } });
+list.addEventListener('submit', e => { e.preventDefault(); const li = e.target.closest('li'), f = F.find(x => x.id === li.id), i = li.querySelector('input, select'), t = f.test?.(i.value.trim()) || '', er = document.getElementById(f.id + '-e'); er.textContent = t; er.hidden = !t; if (t) { i.setAttribute('aria-invalid', 'true'); return i.focus(); } done[f.id] = f.done(i.value.trim()); open = ''; row(f); head(); ui.settle(list); li.querySelector('h2').focus(); });
+$('#hide').onclick = () => { list.hidden = !list.hidden; $('#hide').textContent = list.hidden ? 'Show it again' : 'Hide it from the start page'; };
+</script>
+</body>
+</html>

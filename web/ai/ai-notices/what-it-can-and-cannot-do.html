@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What this AI can and cannot do</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 48px; align-items: start; } .grid.is-one { grid-template-columns: minmax(0, 600px); justify-content: center; } .grid.is-one > :not(.is-shown) { display: none; }
+  .grid > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .grid { gap: 32px; } .card { padding: var(--sp-4); } }
+  /* ---- this option ---- */
+  main { max-width: 860px; margin: 0 auto; padding: 24px 32px 0; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-6); } .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; } .bar b { font-size: var(--fs-16); } .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; display: grid; gap: 8px; }
+  .cando { display: grid; gap: var(--sp-6); align-self: center; } .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; align-items: start; } .cols h3 { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .can { display: grid; gap: 8px; } .can button { display: grid; gap: 2px; width: 100%; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .can button:hover { background: var(--surface-2); } .can small, .cannot small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); display: block; } .cannot li { padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .cannot li:first-child { padding-top: 2px; }
+  #again .cando { align-self: start; } .talk { align-self: start; }
+  @media (max-width: 640px) { main { padding: 16px 16px 0; } .dock { padding-bottom: 12px; } .cando { align-self: start; gap: 20px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><div class="bar"><b>Assistant</b><button class="ui-btn ui-btn--ghost" id="what" data-ui-dialog="again" hidden><i data-ui-icon="help"></i>What can it do?</button></div>
+  <div id="body" style="display:grid"></div>
+  <div class="dock"><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Ask about your business"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form></div></main>
+<dialog class="ui-dialog ui-dialog--lg" id="again" aria-labelledby="ah"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ah">What the assistant can and cannot do</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="again-b" style="padding-bottom:24px"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const CAN = [['Find orders, invoices and customers', 'Which invoices are overdue?', 'books'], ['Write emails for you to check', 'Remind Fernhill Dental about INV-2031', ''], ['Compare months and customers', 'Compare November with October', 'books'], ['Explain how to do something here', 'How do I give a refund?', '']];
+const CANNOT = [['Send, pay or delete anything', 'It writes the draft. You press the button.'], ['Give tax or legal advice', 'Ask Helen Marsh, your accountant.'], ['See what happened after last night', 'New orders are read once a day, at 2:00 am.']];
+let connected, started, timer;
+const list = (h) => `<div class="cando">${h ? `<div><h1 tabindex="-1">What it can and cannot do</h1><p class="ui-muted" style="margin-top:4px">Good with facts from your own records. With adding up it is sometimes wrong, so check totals.</p></div>` : ''}<div class="cols"><section><h3>${icon('check')}It can</h3><ul class="can">${CAN.filter((c) => connected || !c[2]).map((c) => `<li><button type="button" data-ask="${esc(c[1])}"><span>${c[0]}</span><small>Try: “${esc(c[1])}”</small></button></li>`).join('')}</ul></section><section><h3>${icon('x')}It cannot</h3><ul class="cannot">${connected ? '' : '<li>See your orders and invoices yet<small>Ask Marcus Bell to connect your accounts.</small></li>'}${CANNOT.slice(0, connected ? 3 : 2).map((c) => `<li>${c[0]}<small>${c[1]}</small></li>`).join('')}</ul></section></div>${h ? '' : '<p class="fine">With adding up it is sometimes wrong, so check totals.</p>'}</div>`;
+function draw() { $('#what').hidden = !started; if (!started) $('#body').innerHTML = list(true); $('#again-b').innerHTML = list(false); }
+const REPLY = [[/pay|send|delete/i, 'I cannot send or pay anything myself. I wrote the email as a draft for you: open it, check it, then press Send.'], [/tax|legal|law/i, 'I do not give tax or legal advice. Helen Marsh, your accountant, can answer this. Shall I write her an email?'], [/overdue|invoice/i, '14 invoices are overdue, $20,846.65 in all. Please check the total before you use it.'], [/compare|november/i, 'November was $48,210.00, October $44,230.00. That is 9% more.'], [/refund|how do i/i, 'Open the order, press Refund, choose the items. The money goes back to the same card.'], [/remind/i, 'I wrote a reminder to Dana Whitlock. Check it, then send it yourself.']];
+function ask(t) { if (!started) { started = true; $('#body').innerHTML = '<div class="talk" id="talk" role="log" aria-label="Chat"></div>'; draw(); } const talk = $('#talk'), add = (h) => { talk.insertAdjacentHTML('beforeend', h); talk.lastElementChild.scrollIntoView({ block: 'nearest' }); return talk.lastElementChild; }; add(`<p class="said">${esc(t)}</p>`); const w = add('<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Looking</p>'); clearTimeout(timer); timer = setTimeout(() => { w.remove(); add(`<p class="reply">${(REPLY.find((r) => r[0].test(t)) || [0, 'I looked in your orders and customers and found nothing about this.'])[1]}</p>`); }, 700); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; if ($('#again').open) ui.close('again'); const f = $('#say'); ui.write(f, b.dataset.ask); setTimeout(() => { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 30); });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; ask(t); f.focus({ preventScroll: true }); });
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); connected = s !== 'not-connected'; started = false; $('#say').value = ''; if ($('#again').open) ui.close('again'); draw(); if (s === 'after-first-question' || s === 'opened-again') { started = true; $('#body').innerHTML = '<div class="talk" id="talk" role="log" aria-label="Chat"><p class="said">Which invoices are overdue?</p><p class="reply">14 invoices are overdue, $20,846.65 in all. Please check the total before you use it.</p></div>'; draw(); } if (s === 'opened-again') requestAnimationFrame(() => ui.open('again')); });
+</script>
+</body>
+</html>

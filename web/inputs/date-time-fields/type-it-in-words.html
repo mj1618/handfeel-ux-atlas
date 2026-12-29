@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date typed in words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+
+  .wrap { --w: 760px; }
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; padding: 24px 28px 28px; }
+  .two > section { min-width: 0; display: grid; gap: 14px; align-content: start; } .room { min-height: 336px; }
+  .cap { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 20px; color: var(--text-muted); }
+  .say { padding: 4px; } .say .ui-option { gap: 4px 16px; } .say .ui-option > :last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; } .say .ui-option.is-active > :last-child { color: var(--text); }
+  .say .foot { margin: 4px -4px 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  /* The words that are read as a date are marked behind the text: the same letters stand under the box, see-through, with a wash behind the date. */
+  .line { position: relative; min-width: 0; } .line > div { position: absolute; inset: 1px; padding: 0 11px; display: flex; align-items: center; overflow: hidden; white-space: pre; color: transparent; pointer-events: none; }
+  .line > div > span { white-space: pre; } .line mark { margin: 0 -2px; padding: 3px 2px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 20%, var(--surface)); color: transparent; }
+  .line > input { position: relative; background: transparent; }
+  .made { display: grid; gap: 10px; } .made > .task { display: flex; gap: 10px; align-items: flex-start; min-width: 0; } .task > .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .task > div { min-width: 0; display: grid; gap: 6px; justify-items: start; } .task p { margin: 0; overflow-wrap: anywhere; } .task .ui-token { height: auto; min-height: 26px; white-space: normal; }
+  .list { margin: 0; padding: 0; list-style: none; } .list li { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); } .list li > span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) { .wrap { --w: 440px; } .two { grid-template-columns: minmax(0, 1fr); padding: 16px; } .room { min-height: 396px; } .say .ui-option { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card two">
+    <section class="room" aria-labelledby="c1"><h2 class="cap" id="c1">In a field of its own</h2>
+      <div class="ui-field"><label class="ui-label" for="due">Due date</label>
+        <input class="ui-input" id="due" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ways" aria-describedby="due-back">
+        <div id="due-back"></div></div></section>
+    <section aria-labelledby="c2"><h2 class="cap" id="c2">Inside a line of text</h2>
+      <div class="ui-field"><label class="ui-label" for="task">New task</label>
+        <div class="line"><div aria-hidden="true"><span id="behind"></span></div><input class="ui-input" id="task" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="made"></div></div>
+      <div class="made" id="made"></div>
+      <ul class="list" id="list" aria-label="Tasks"></ul></section>
+  </div>
+</main>
+<div class="ui-popover say" id="pop" popover="manual"><div class="ui-listbox" id="ways" role="listbox" aria-label="Dates that fit" style="padding:0"></div><p class="foot" id="foot"></p></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for three weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+
+  /* Reads a date the way people write one. Gives { d }, { either: [a, b] } when it could be two days, or { bad } with the reason. Day before month. */
+  function readDate(text, { first = today, last } = {}) {
+    const s = text.trim().toLowerCase().replace(/,/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b(on|the|of)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return {};
+    const month = (w) => (w.length > 2 ? D.MONTHS.findIndex((m) => m.toLowerCase().startsWith(w === 'sept' ? 'sep' : w)) : -1);
+    const weekday = (w) => (w.length > 2 ? D.DAYS.findIndex((x) => x.toLowerCase().startsWith(w)) : -1);
+    const real = (y, m, d) => { const x = make(y, m, d); return x.getMonth() === m && x.getDate() === d ? x : null; };
+    const full = (y) => +y + (y.length < 3 ? 2000 : 0);
+    const fits = (d) => d && (gap(first, d) >= 0) && (!last || gap(d, last) >= 0);
+    const next = (m, d) => { for (let y = YEAR; y < YEAR + (m === 1 && d === 29 ? 5 : 2); y++) { const x = real(y, m, d); if (x && gap(today, x) >= 0) return x; } return null; }; // no year: the next time that day comes round
+    const missing = (m, y = YEAR) => { const n = make(y, m + 1, 0).getDate(); return { bad: `${D.MONTHS[m]}${y === YEAR ? '' : ` ${y}`} has ${n} days.` }; };
+    let m;
+    if (s === 'today' || s === 'tod') return { d: today }; if (s === 'tomorrow' || s === 'tom') return { d: D.addDays(today, 1) }; if (s === 'yesterday') return { d: D.addDays(today, -1) };
+    if ((m = /^(?:in |\+) ?(\d{1,3}) ?(d|days?|w|weeks?|m|months?)?$/.exec(s))) return { d: m[2]?.[0] === 'm' ? D.addMonths(today, +m[1]) : D.addDays(today, m[1] * (m[2]?.[0] === 'w' ? 7 : 1)) };
+    if ((m = /^(this |next )?([a-z]+)$/.exec(s)) && weekday(m[2]) >= 0) {
+      const soon = D.addDays(today, (weekday(m[2]) - today.getDay() + 7) % 7 || 7);
+      return m[1] === 'next ' ? { either: [soon, D.addDays(soon, 7)] } : { d: soon };
+    }
+    if (/^end month$/.test(s)) return { d: make(YEAR, today.getMonth() + 1, 0) };
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) { const d = real(+m[1], m[2] - 1, +m[3]); return d ? { d } : { bad: 'There is no such day.' }; }
+    if ((m = /^(?:([a-z]+) )?(\d{1,2}) ?([a-z]{3,})(?: ?(\d{4}|\d{2}))?$/.exec(s)) || (m = /^(?:([a-z]+) )?([a-z]{3,}) ?(\d{1,2})(?: (\d{4}|\d{2}))?$/.exec(s))) {
+      const flip = /^\d/.test(m[2]), n = +(flip ? m[2] : m[3]), mo = month(flip ? m[3] : m[2]);
+      if (mo >= 0 && (!m[1] || weekday(m[1]) >= 0)) {
+        const y = m[4] && full(m[4]), d = n ? (y ? real(y, mo, n) : next(mo, n)) : null; if (!d) return missing(mo, y);
+        return m[1] && weekday(m[1]) !== d.getDay() ? { bad: `${d.getDate()} ${D.MONTHS[mo]}${year(d)} is a ${D.DAYS[d.getDay()]}.` } : { d };
+      }
+    }
+    if ((m = /^(\d{1,2})[ /.-](\d{1,2})(?:[ /.-](\d{4}|\d{2}))?$/.exec(s))) {
+      const [a, b] = [+m[1], +m[2]], y = m[3] && full(m[3]), at = (d, mo) => (mo < 1 || mo > 12 || !d ? null : y ? real(y, mo - 1, d) : next(mo - 1, d));
+      const here = at(a, b), there = a === b ? null : at(b, a);
+      if (here && there) return fits(here) && fits(there) ? { either: [here, there] } : { d: fits(there) && !fits(here) ? there : here }; // only ask when both could be meant
+      if (here || there) return { d: here ?? there };
+      return b >= 1 && b <= 12 ? missing(b - 1, y || YEAR) : { bad: 'There is no such day.' };
+    }
+    if ((m = /^(\d{1,2})$/.exec(s))) { const n = +s; for (let i = 0; i < 12 && n > 0 && n < 32; i++) { const d = real(YEAR, today.getMonth() + i, n) ?? make(YEAR, today.getMonth() + i, n); if (d.getDate() === n && gap(today, d) >= 0) return { d }; } }
+    if ((m = /^([a-z]+)(?: (\d{4}))?$/.exec(s)) && month(m[1]) >= 0) { const mo = month(m[1]); return { month: make(m[2] ? +m[2] : mo < today.getMonth() ? YEAR + 1 : YEAR, mo, 1), bad: `Which day in ${D.MONTHS[mo]}?` }; }
+    return { bad: 'That does not read as a date.', lost: true };
+  }
+
+  /* ---- Words. Gives { days: [..], time } or { bad }. More than one day means: ask. ---- */
+  const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }, NTH = { first: 1, second: 2, third: 3, fourth: 4, last: -1 };
+  const wd = (w) => (w?.length > 2 ? D.DAYS.findIndex((x) => x.toLowerCase().startsWith(w.replace(/^(tues|thur|thurs|weds)$/, (s) => s.slice(0, 3)))) : -1), mo = (w) => (w?.length > 2 ? D.MONTHS.findIndex((x) => x.toLowerCase().startsWith(w === 'sept' ? 'sep' : w)) : -1);
+  const coming = (k, base = today) => D.addDays(base, (k - base.getDay() + 7) % 7 || 7), endOf = (y, m) => make(y, m + 1, 0), monday = D.addDays(today, -((today.getDay() + 6) % 7));
+  const shift = (d, n, u) => (u[0] === 'm' ? D.addMonths(d, n) : D.addDays(d, n * (u[0] === 'f' ? 14 : u[0] === 'w' ? 7 : 1)));
+  const yearOf = (m) => (m < today.getMonth() ? YEAR + 1 : YEAR);
+  const clock = (t) => { if (t === 720) return 'noon'; const h = Math.floor(t / 60), m = t % 60; return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  function read(text) {
+    let s = text.trim().toLowerCase().replace(/[’']/g, '').replace(/,/g, ' ').replace(/\s+/g, ' '), time = null, m;
+    if ((m = /(?:^| )(?:at )?(?:(\d{1,2})(?:[:.](\d{2}))? ?(am|pm)|(\d{1,2}):(\d{2})|(noon))$/.exec(s))) {
+      const h = m[6] ? 12 : m[4] ? +m[4] : (+m[1] % 12) + (m[3] === 'pm' ? 12 : 0), min = +(m[2] ?? m[5] ?? 0);
+      if (h > 23 || min > 59 || +m[1] > 12) return { bad: 'There is no such time.' }; time = h * 60 + min; s = s.slice(0, m.index).trim() || 'today';
+    }
+    const yes = (...days) => ({ days, time });
+    s = s.replace(/^(on|by|due) /, '').replace(/\bthe /g, ''); if (!s) return {};
+    if (/^(today|tonight)$/.test(s)) return yes(today); if (/^(tomorrow|tmrw?)$/.test(s)) return yes(D.addDays(today, 1));
+    if (s === 'next week') return yes(D.addDays(monday, 7)); if (s === 'next month') return yes(make(YEAR, today.getMonth() + 1, 1)); if (/^(this )?weekend$/.test(s)) return yes(coming(6));
+    if (/^end of (this )?week$/.test(s)) return yes(D.addDays(monday, 4)); if (/^(end of (this )?month|eom)$/.test(s)) return yes(endOf(YEAR, today.getMonth())); if (s === 'end of next month') return yes(endOf(YEAR, today.getMonth() + 1)); if (/^end of (this )?quarter$/.test(s)) return yes(endOf(YEAR, today.getMonth() - (today.getMonth() % 3) + 2));
+    if ((m = /^(end|mid|middle|start) (?:of )?([a-z]+)$/.exec(s)) && mo(m[2]) >= 0) { const k = mo(m[2]), y = yearOf(k); return yes(m[1] === 'end' ? endOf(y, k) : make(y, k, m[1] === 'start' ? 1 : 15)); }
+    if ((m = /^(this |next )?([a-z]+)$/.exec(s)) && wd(m[2]) >= 0) { const d = coming(wd(m[2])); return m[1] === 'next ' && gap(monday, d) < 7 ? yes(d, D.addDays(d, 7)) : yes(d); } // next friday: this week's or next week's?
+    if ((m = /^(?:in )?(\d{1,3}|[a-z]+) (days?|weeks?|months?|fortnights?)(?: from (now|today|tomorrow|[a-z]+))?$/.exec(s))) {
+      const n = NUM[m[1]] ?? (/^\d+$/.test(m[1]) ? +m[1] : null), k = wd(m[3]), base = !m[3] || /now|today/.test(m[3]) ? today : m[3] === 'tomorrow' ? D.addDays(today, 1) : k >= 0 ? coming(k) : null;
+      if (n !== null && base) return yes(shift(base, n, m[2]));
+    }
+    if ((m = /^(first|second|third|fourth|last) ([a-z]+)(?: (?:of|in) (this month|next month|[a-z]+))?$/.exec(s)) && wd(m[2]) >= 0) {
+      const k = !m[3] || m[3] === 'this month' ? today.getMonth() : m[3] === 'next month' ? today.getMonth() + 1 : mo(m[3]), y = mo(m[3]) >= 0 ? yearOf(k) : YEAR;
+      if (k >= 0) { const w = wd(m[2]), at = (yy, kk) => { if (NTH[m[1]] < 0) { const e = endOf(yy, kk); return D.addDays(e, -((e.getDay() - w + 7) % 7)); } const f = make(yy, kk, 1); return D.addDays(f, ((w - f.getDay() + 7) % 7) + 7 * (NTH[m[1]] - 1)); }; const d = at(y, k); return yes(d < today && !m[3] ? at(y, k + 1) : d); }
+    }
+    const r = readDate(s); return r.d ? yes(r.d) : r.either ? yes(...r.either) : { bad: r.lost ? 'That does not read as a date.' : r.bad, lost: r.lost };
+  }
+  const when = (d, t) => short(d) + (t === null || t === undefined ? '' : `, ${clock(t)}`), when2 = (d, t) => long(d) + (t === null || t === undefined ? '' : `, ${clock(t)}`);
+
+  /* ---- What the first letters could become. Everything offered can also be typed in full. ---- */
+  const cap = (s) => s[0].toUpperCase() + s.slice(1), nice = (s) => cap(s).replace(new RegExp(`\\b(${[...D.DAYS, ...D.MONTHS].join('|')})\\b`, 'gi'), cap), nth = (k) => `${k}${k % 100 > 10 && k % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] ?? 'th'}`, days = [2, 3, 4, 5, 6, 0, 1].map((k) => D.DAYS[k].toLowerCase()), months = Array.from({ length: 12 }, (_, i) => D.MONTHS[(today.getMonth() + 1 + i) % 12].toLowerCase());
+  const POOL = ['today', 'tomorrow', ...days, 'next week', 'next month', 'end of week', 'end of month', 'end of next month', 'end of quarter', ...days.map((x) => `next ${x}`), 'in 2 days', 'in 1 week', 'in 2 weeks', 'in 1 month', ...months.map((x) => `end of ${x}`), 'this weekend', ...['first', 'last'].flatMap((n) => days.map((x) => `${n} ${x} of next month`)), ...days.map((x) => `a week from ${x}`)];
+  function offers(text) {
+    const s = text.trimStart().toLowerCase().replace(/\s+/g, ' '), t = s.trim(); if (!t) return ['tomorrow', 'friday', 'next week', 'in 2 weeks', 'end of month'].map((w) => row(w));
+    const r = read(t); if (r.days?.length > 1) return r.days.map((d) => { const n = gap(monday, d); return { say: /^\d/.test(t) ? long(d) : `${D.DAYS[d.getDay()]} ${n < 7 ? 'this' : 'next'} week`, d, time: r.time, ask: true }; });
+    const out = r.days ? [{ say: /^\d{1,2}$/.test(t) ? `The ${nth(+t)}` : nice(t), d: r.days[0], time: r.time }] : [], n = /^(?:in )?(\d{1,2}|two|three|four|five|six)(?: ([a-z]*))?$/.exec(t);
+    if (n) for (const u of ['days', 'weeks', 'months']) if (u.startsWith(n[2] ?? '')) out.push(row(`in ${n[1]} ${n[1] === '1' ? u.slice(0, -1) : u}`));
+    const at = /^(.*?)( (?:at )?\d[\d:.]* ?(?:am|pm)?)$/.exec(t); // "fri 3pm": the day is completed, the time stays
+    for (const w of POOL) if (w.startsWith(t) || (t.length > 1 && w.includes(` ${t}`))) out.push(row(w)); else if (at && read(t).days && w.startsWith(at[1]) && w !== at[1]) break;
+    const seen = new Set(); return out.filter((o) => o && gap(today, o.d) >= 0 && !seen.has(iso(o.d) + o.time) && seen.add(iso(o.d) + o.time)).slice(0, 5);
+  }
+  function row(w) { const r = read(w); return r.days ? { say: nice(w), d: r.days.at(-1), time: r.time } : null; }
+
+  const due = $('#due'), back = $('#due-back'), pop = $('#pop'), ways = $('#ways'), foot = $('#foot'), HINT = 'Say it your way: friday, in 3 weeks, end of june.'; let taken = null, rows = [];
+  const line = (html, bad) => { back.innerHTML = `<p class="back${bad ? ' is-bad' : ''}">${bad ? icon('alert', 'sm') : ''}<span>${html}</span></p>`; if (bad) due.setAttribute('aria-invalid', true); else due.removeAttribute('aria-invalid'); };
+  const nav = ui.listbox(due, ways, { pick: (o) => take(rows[+o.dataset.i]) }), isOpen = () => pop.matches(':popover-open');
+  const shut = () => { ui.hide(pop); due.setAttribute('aria-expanded', false); due.removeAttribute('aria-activedescendant'); };
+  function offer() {
+    rows = offers(due.value); const ask = rows[0]?.ask; if (!rows.length) return shut();
+    ways.innerHTML = rows.map((o, i) => `<div class="ui-option" role="option" aria-selected="false" id="way-${i}" data-i="${i}"><span class="ui-option__text">${ui.escape(o.say)}</span><span>${when(o.d, o.time)}</span></div>`).join('');
+    foot.textContent = ask ? 'Two days fit. Choose one.' : due.value.trim() ? 'Enter takes the first one' : 'Or type any other day'; pop.style.width = `${due.offsetWidth}px`; ui.show(pop, due, { align: 'start', manual: true }); due.setAttribute('aria-expanded', true);
+    nav.refresh(); if (ask || !due.value.trim()) nav.set(null);
+  }
+  /* The box ends up with the day itself. What was typed stays readable under it, so a wrong reading is seen. */
+  function take(o) {
+    const typed = due.value.trim(); taken = o; ui.write(due, when2(o.d, o.time)); shut(); fresh = true;
+    line(typed && typed.toLowerCase() !== due.value.toLowerCase() ? `${cap(away(o.d))}, from “${ui.escape(typed.length < o.say.length && !o.ask ? o.say[0].toLowerCase() + o.say.slice(1) : typed)}”` : cap(away(o.d))); say(`${when2(o.d, o.time)}, ${away(o.d)}`);
+  }
+  function settle(leaving) {
+    if (taken) return shut(); const t = due.value.trim(); if (!t) { shut(); return line(HINT); }
+    const r = read(t); if (r.days?.length === 1) { if (gap(today, r.days[0]) >= 0) return take({ say: t, d: r.days[0], time: r.time }); shut(); return line(`${long(r.days[0])} has passed. A due date is today or later.`, true); }
+    if (r.days) { if (leaving) { shut(); line(`Two days fit “${ui.escape(t)}”. Choose one, or type the date.`, true); } else { offer(); say('Two days fit. Choose one.'); } return; }
+    shut(); line(r.lost ? 'That does not read as a date. Try friday, in 3 weeks or 28 may.' : r.bad, true);
+  }
+  let fresh = false;
+  due.addEventListener('input', () => { taken = null; line(HINT); offer(); });
+  due.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); settle(); due.select(); }
+    else if (e.key === 'ArrowDown' && !isOpen()) { e.preventDefault(); offer(); }
+    else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); }
+  });
+  due.addEventListener('focus', () => { fresh = true; due.select(); }); due.addEventListener('click', () => { if (!isOpen() && !taken) offer(); if (fresh && due.selectionStart === due.selectionEnd) due.select(); fresh = false; });
+  due.addEventListener('blur', () => settle(true));
+
+  /* ---- A date inside a line: the longest stretch of words that is surely a date, the last one in the line ---- */
+  const task = $('#task'), behind = $('#behind'), made = $('#made'), list = $('#list'); let found = null, plain = null;
+  const sure = (s) => { const w = s.toLowerCase(); return !/^(on|by|due|at) *$/.test(w) && (/^(?:(on|by|due) )?(mon|tues|wednes|thurs|fri|satur|sun)day\b/.test(w) || /^(today|tonight|tomorrow|next |this |in |end of |first |last |second |third |on |by |due )/.test(w) || /^\d{1,2}(st|nd|rd|th)? [a-z]{3,}/.test(w) || /^\d{1,2}\/\d{1,2}/.test(w)) && !/ (on|by|at|in)$/.test(w); };
+  function find(text) {
+    const w = [...text.matchAll(/\S+/g)]; let best = null;
+    for (let i = 0; i < w.length; i++) for (let j = Math.min(w.length, i + 7); j > i; j--) {
+      const a = w[i].index, z = w[j - 1].index + w[j - 1][0].length, s = text.slice(a, z).replace(/[.,;!]$/, ''); if (!sure(s) || (plain && (plain.includes(s.toLowerCase()) || s.toLowerCase().includes(plain)))) continue;
+      const r = read(s); if (r.days && gap(today, r.days.at(-1)) >= 0) { best = { a, z: a + s.length, s, d: r.days[0], other: r.days[1], time: r.time }; i = j - 1; break; }
+    }
+    return best;
+  }
+  const rest = () => (found ? (task.value.slice(0, found.a) + task.value.slice(found.z)).replace(/\s+/g, ' ').trim() : task.value.trim());
+  const follow = () => { behind.style.font = getComputedStyle(task).font; behind.style.letterSpacing = getComputedStyle(task).letterSpacing; behind.style.transform = `translateX(${-task.scrollLeft}px)`; };
+  function look() {
+    const v = task.value; found = find(v); behind.innerHTML = found ? `${ui.escape(v.slice(0, found.a))}<mark>${ui.escape(v.slice(found.a, found.z))}</mark>${ui.escape(v.slice(found.z))}` : ui.escape(v); follow();
+    if (!v.trim()) { made.innerHTML = '<p class="back">Write the task and its day in one go: call Priya on friday at 3pm.</p>'; return; }
+    made.innerHTML = `<div class="task">${icon('circle')}<div><p>${ui.escape(rest()) || '<span class="ui-muted">Add what the task is</span>'}</p>${found ? `<span class="ui-token">Due ${when(found.d, found.time)}<button type="button" data-no aria-label="Not a date, keep the words in the task">${icon('x', 'sm')}</button></span>${found.other ? `<button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-other>Or ${when(found.other, found.time)}?</button>` : ''}` : '<span class="ui-small ui-muted">No date</span>'}</div></div><div><button type="button" class="ui-btn" data-add>Add task</button></div>`;
+  }
+  function add() {
+    if (!rest()) { task.focus(); return; } const text = task.value, li = document.createElement('li'); li.innerHTML = `<span>${ui.escape(rest())}</span><span>${found ? when(found.d, found.time) : 'No date'}</span>`; list.prepend(li);
+    ui.toast(`Task added${found ? `, due ${when(found.d, found.time)}` : ''}`, { action: 'Undo', onAction() { li.remove(); task.value = text; look(); task.focus(); } }); ui.write(task, ''); plain = null; look(); task.focus();
+  }
+  task.addEventListener('input', () => { if (plain && !task.value.toLowerCase().includes(plain)) plain = null; look(); }); task.addEventListener('scroll', follow); task.addEventListener('keyup', follow); task.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); } });
+  made.addEventListener('click', (e) => { if (e.target.closest('[data-no]')) { plain = found.s.toLowerCase(); look(); task.focus(); } else if (e.target.closest('[data-other]')) { const f = found; const t = `${short(f.other).slice(4)}${f.time === null ? '' : ` ${clock(f.time)}`}`; ui.write(task, task.value.slice(0, f.a) + t + task.value.slice(f.z)); look(); task.focus(); } else if (e.target.closest('[data-add]')) add(); });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'suggestions'; line(HINT);
+  task.value = S === 'not-a-date' ? 'Read the Friday report' : S === 'two-days-fit' ? 'Call Bellbird School next friday' : 'Call Bellbird School friday 3pm'; if (S === 'not-a-date') plain = 'friday'; if (S === 'empty') task.value = ''; look(); document.fonts?.ready.then(follow); addEventListener('resize', follow);
+  const type = (t) => { due.value = t; fresh = false; };
+  if (S === 'suggestions') { type('end'); offer(); } if (S === 'two-days-fit') { type('next friday'); offer(); }
+  if (S === 'taken') { type('in 3 weeks'); settle(); } if (S === 'not-a-date') { type('when the paint is dry'); settle(); }
+});
+</script>
+</body>
+</html>

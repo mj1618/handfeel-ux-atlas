@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause a subscription</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 940px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.plan { padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+.plan h2 { font-size: var(--fs-16); margin-bottom: var(--sp-4); }
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-13); }
+.works ul { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 6px; } .works li { display: flex; gap: 6px; } .works .ui-icon { flex: none; margin-top: 1px; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.box { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-5); max-width: 640px; margin-inline: auto; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .plan, .box { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="choose" class="ui-stack ui-stack--lg" hidden>
+    <header class="ui-stack ui-stack--sm"><h1>Pause your Studio plan</h1><p class="ui-muted">Stop paying for a while. Your invoices, customers and settings stay as they are.</p></header>
+    <div class="two">
+      <form id="f" class="ui-stack ui-stack--lg">
+        <fieldset class="ui-choices ui-choices--list" id="len"><legend class="ui-sr">Pause for</legend></fieldset>
+        <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button type="button" class="ui-btn ui-btn--lg" id="keep">Keep my plan</button></div>
+      </form>
+      <section class="plan" aria-label="What happens" aria-live="polite"><h2>What happens</h2><ol class="ui-timeline" id="line"></ol>
+        <div class="works"><div><b>While paused you can</b><ul><li><i data-ui-icon="check sm"></i>Read and search everything</li><li><i data-ui-icon="check sm"></i>Download and export</li><li><i data-ui-icon="check sm"></i>Get paid for sent invoices</li></ul></div><div><b>What stops</b><ul><li><i data-ui-icon="minus sm"></i>New invoices and quotes</li><li><i data-ui-icon="minus sm"></i>Reminders and repeats</li><li><i data-ui-icon="minus sm"></i>Sign-in for 3 team members</li></ul></div></div></section>
+    </div>
+  </div>
+  <section id="state" class="box" hidden></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="back"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Start Studio again today?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl"><dt>Paid today</dt><dd class="ui-num">$48.00</dd><dt>Card</dt><dd>ending 4471</dd><dt>Next payment</dt><dd id="nextpay"></dd></dl><p class="ui-small ui-muted">Everything works again at once, and your 3 team members can sign in.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Stay paused</button><button class="ui-btn ui-btn--primary" data-ui-close="pay">Pay $48.00 and start</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const paidTo = D.fromIso('2027-01-14'), end = n => D.addMonths(paidTo, n);
+let len = S === 'open-ended' ? 0 : 2;
+$('#len').insertAdjacentHTML('beforeend', [1, 2, 3, 0].map(n => `<label class="ui-choice"><input class="ui-radio" type="radio" name="len" value="${n}"${n === len ? ' checked' : ''}><span class="ui-choice__text"><span>${n ? n + (n > 1 ? ' months' : ' month') : 'Until I come back'}</span><span class="ui-small ui-muted">${n ? 'Starts again ' + wday(end(n)) : 'No date. You start it again yourself, any day in the next 12 months'}</span></span></label>`).join(''));
+const stop = () => len ? 'Studio starts again. $48.00 goes to the card ending 4471. We email you 7 days before' : 'You press Start again. $48.00 is paid that day, not before. We email you every 3 months';
+function draw() { $('#line').innerHTML = `<li class="is-done"><b>Until ${date(paidTo)}</b><span class="ui-small ui-muted">All works as now. This month is already paid</span></li><li class="is-now"><b>${date(paidTo)}${len ? ' to ' + date(end(len)) : ', no end date'}</b><span class="ui-small ui-muted">Paused. You pay $0.00</span></li><li class="is-next"><b>${len ? wday(end(len)) : 'When you come back'}</b><span class="ui-small ui-muted">${stop()}</span></li>`;
+  $('#go').textContent = 'Pause from ' + date(paidTo); }
+const box = $('#state'), VIEWS = {
+  scheduled: () => [`Studio pauses on ${wday(paidTo)}`, `Until then all works. No payment on 14 January. ${len ? 'It starts again on ' + wday(end(len)) + ' for $48.00.' : 'It starts again when you say so.'}`, '<button class="ui-btn" data-do="undo">Do not pause</button><button class="ui-btn ui-btn--ghost" data-do="change">Change the length</button>'],
+  paused: () => [len ? `Studio is paused until ${wday(end(len))}` : 'Studio is paused', `You pay $0.00. Everything can be read and exported. ${len ? 'On ' + date(end(len)) + ' it starts again and $48.00 goes to the card ending 4471.' : 'It stays paused until you start it, at the latest on 14 January 2028.'}`, '<button class="ui-btn ui-btn--primary" data-do="resume" data-ui-dialog="back">Start again now</button><button class="ui-btn" data-do="longer">Pause one month longer</button>'],
+  yearly: () => ['A yearly plan cannot be paused', 'You have paid until 11 October 2027, and that time stays yours. To pause, go monthly when the year ends.', '<button class="ui-btn ui-btn--primary" data-do="monthly">Go monthly on 11 October</button><button class="ui-btn" data-do="keep">Keep the year</button>'],
+  monthly: () => ['Studio goes monthly on 11 October 2027', 'Then it costs $48.00 a month and can be paused at any time. Nothing changes before.', '<button class="ui-btn" data-do="yearly">Undo</button>'],
+  active: () => ['Studio is running', 'Next payment $48.00 on ' + wday(nextPay) + ', from the card ending 4471.', '<button class="ui-btn" data-do="change">Pause Studio</button>'] };
+let nextPay = paidTo, longer = 0, was = 'active';
+function show(v, focus = true) { const c = v === 'choose'; $('#choose').hidden = !c; box.hidden = c; if (c) { draw(); if (focus) document.querySelector('[name=len]:checked').focus(); return; }
+  const [t, d, b] = VIEWS[v](); box.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1" style="font-size:var(--fs-20)">${t}</h1><p>${d}</p></div><div class="acts">${b}</div>`;
+  if (v === 'paused' && longer >= 3) box.querySelector('[data-do=longer]').remove();
+  if (v === 'paused' && !len) box.querySelector('[data-do=longer]')?.remove();
+  if (focus) ui.settle(box), box.querySelector('h1').focus(); }
+$('#len').addEventListener('change', e => { len = +e.target.value; draw(); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); show('scheduled'); });
+$('#keep').onclick = () => { show('active'); };
+box.addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do;
+  if (a === 'undo') { show('active'); ui.toast('Studio goes on as before'); } if (a === 'change') show('choose');
+  if (a === 'monthly' || a === 'yearly') show(a); if (a === 'keep') { nextPay = D.fromIso('2027-10-11'); VIEWS.active = () => ['Studio is running', 'Paid until 11 October 2027. The year renews that day for $480.00.', '']; show('active'); }
+  if (a === 'longer') { len++; longer++; show('paused'); ui.toast('Paused until ' + date(end(len))); } });
+$('#nextpay').textContent = wday(D.addMonths(today, 1));
+$('#back').addEventListener('close', e => { if (e.target.returnValue !== 'pay') return; nextPay = D.addMonths(today, 1); show('active'); ui.toast('Paid $48.00. Studio is running again'); });
+if (S === 'paused') paidTo.setMonth(11, 14), paidTo.setFullYear(2026);
+show({ scheduled: 'scheduled', paused: 'paused', 'yearly-plan': 'yearly' }[S] || 'choose', false);
+</script>
+</body>
+</html>

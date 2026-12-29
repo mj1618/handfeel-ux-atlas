@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentages that add up to 100</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cap { display: block; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .stage { max-width: 800px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 32px 44px; align-items: start; }
+  .stage > section { min-width: 0; display: grid; gap: 14px; } .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; } .head h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px 32px; gap: 0 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .rows .ui-num:not(input) { text-align: right; color: var(--text-muted); } .rows label { overflow-wrap: anywhere; } .rows .rest { grid-column: 1 / 4; justify-self: end; }
+  .rows > li > :nth-child(5):not([hidden]) { margin-bottom: 2px; }
+  .bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--wash-3); } .bar > i { flex: 0 0 auto; width: var(--w); background: var(--primary); } .bar > i:nth-child(even) { background: color-mix(in oklab, var(--primary) 62%, var(--surface)); } .bar.is-over > i { background: var(--bad); }
+  .sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; } .sum > b { font-weight: var(--fw-strong); } .sum .st { grid-column: 1 / -1; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sum .st.is-bad { color: var(--bad); } .sum .st.is-ok { display: flex; gap: 6px; align-items: center; } .st.is-ok .ui-icon { color: var(--good); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slides { display: grid; gap: 8px; } .slides > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; gap: 0 8px; align-items: center; } .slides [data-out] { text-align: right; } .slides [data-out] small { color: var(--text-muted); font-size: var(--fs-13); margin-left: 8px; } .slides input { grid-column: 1 / 4; } .slides [data-lock] { color: var(--text-muted); } .slides [data-lock][aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+  @media (max-width: 720px) { .stage { grid-template-columns: minmax(0, 1fr); max-width: 440px; padding: 20px 16px; } .rows > li { grid-template-columns: minmax(0, 1fr) 84px 44px; } .rows > li > .ui-num:not(input) { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--fs-13); } .rows > li > .ui-control { grid-row: 1 / 3; grid-column: 2; } .rows > li > [data-del] { grid-row: 1 / 3; grid-column: 3; } .rows .rest { grid-column: 1 / 3; } .slides > div { grid-template-columns: minmax(0, 1fr) auto 44px; } .slides { gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">Type the shares, the rest is counted</h2>
+    <div class="head"><h3>Split this bill<small>$2,400.00 between departments</small></h3><button type="button" class="ui-btn ui-btn--sm" id="even">Split evenly</button></div>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum"><b>Total</b><b class="ui-num" id="total"></b><div class="bar" id="bar" style="grid-column:1/-1" aria-hidden="true"></div><p class="st" id="st" role="status" style="margin:4px 0 0"></p></div>
+    <div class="foot"><button type="button" class="ui-btn ui-btn--primary" id="save">Save split</button><button type="button" class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add department</button></div>
+  </section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">Drag one, the others give way</h2>
+    <div class="head"><h3>Split this budget<small>$2,400.00, always 100%</small></h3></div>
+    <div class="slides" id="slides"></div>
+    <p class="ui-help" id="sl-st" role="status" style="margin:0"></p>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), WHOLE = 240000, S = ui.state; // the whole in cents, the shares in tenths of a percent
+  const pc = (t) => `${(t / 10).toLocaleString('en-AU', { maximumFractionDigits: 1 })}%`, cash = (c) => ui.money(c / 100), NAMES = ['Sales', 'Marketing', 'Customer support', 'Operations', 'Research and development', 'Finance'];
+  /* Deals out a whole by weight, so that the parts add up exactly: the biggest leftovers get what rounding dropped. */
+  function deal(whole, weights) { const sum = weights.reduce((a, b) => a + b, 0) || 1, raw = weights.map((w) => (whole * w) / sum), out = raw.map(Math.floor); let left = whole - out.reduce((a, b) => a + b, 0); raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, left).forEach(([, i]) => out[i]++); return out; }
+
+  /* ---- 1. Boxes. t is tenths of a percent, null while empty, NaN when it is not a number. ---- */
+  let rows = [], id = 0, last = null; /* the row changed last is what the person wants: the others make room */ const list = $('rows'), row = (name, t) => ({ id: ++id, name, t });
+  const text = (t) => (t === null ? '' : String(t / 10)), parse = (v) => { const s = v.replace(/[%\s]/g, '').replace(',', '.'); return !s ? null : /^\d{0,3}(\.\d+)?$/.test(s) && s !== '.' ? Math.round(s * 10) : NaN; };
+  function build() {
+    list.innerHTML = rows.map((r) => `<li data-id="${r.id}"><label for="s${r.id}">${r.name}</label><div class="ui-control"><input class="ui-input ui-input--num" id="s${r.id}" inputmode="decimal" autocomplete="off" value="${text(r.t)}" aria-describedby="st"><span class="ui-control__affix">%</span></div><span class="ui-num"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del aria-label="Remove ${r.name}">${ui.icon('x', 'sm')}</button><button type="button" class="ui-btn ui-btn--link ui-btn--sm rest" data-rest hidden></button></li>`).join('');
+    count();
+  }
+  const sum = () => rows.reduce((a, r) => a + (r.t || 0), 0);
+  /* The line that matters: what is left, or how much too much, in percent and in money. The way out stands on the row it changes. */
+  function count(tried) {
+    const total = sum(), left = 1000 - total, bad = rows.some((r) => Number.isNaN(r.t)), exact = !left && !bad, parts = exact ? deal(WHOLE, rows.map((r) => r.t || 0)) : rows.map((r) => Math.round((WHOLE * (r.t || 0)) / 1000));
+    const pickRow = (ok) => [rows.findLastIndex((x) => x.id !== last && ok(x)), rows.findLastIndex(ok)].find((k) => k >= 0) ?? -1, most = Math.max(...rows.filter((x) => x.id !== last).map((x) => x.t || 0));
+    const taker = left > 0 ? [rows.findLastIndex((x) => !x.t && x.id !== last), pickRow(() => true)].find((k) => k >= 0) : pickRow((x) => (x.t || 0) + left >= 0 && (x.id === last || x.t === most || most + left < 0));
+    [...list.children].forEach((li, i) => { const r = rows[i], to = (r.t || 0) + left, b = li.querySelector('[data-rest]'), inp = li.querySelector('input'); li.querySelector(':scope > .ui-num').textContent = cash(parts[i]); li.querySelector('[data-del]').hidden = rows.length < 3;
+      if (Number.isNaN(r.t)) inp.setAttribute('aria-invalid', true); else inp.removeAttribute('aria-invalid');
+      b.hidden = bad || !left || i !== taker; b.textContent = left > 0 ? `Give the other ${pc(left)} to ${r.name}` : `Make ${r.name} ${pc(to)}`; });
+    $('total').textContent = `${pc(total)}`; $('bar').innerHTML = rows.map((r) => `<i style="--w:${((r.t || 0) / Math.max(1000, total)) * 100}%"></i>`).join(''); $('bar').classList.toggle('is-over', left < 0);
+    const st = $('st'); st.className = `st${bad || left < 0 || (tried && left) ? ' is-bad' : exact ? ' is-ok' : ''}`;
+    const say = bad ? 'Enter a number from 0 to 100.' : left > 0 ? `${pc(left)} left to give out, ${cash((WHOLE * left) / 1000)}` : left < 0 ? `${pc(-left)} too much, ${cash((-WHOLE * left) / 1000)}` : `Adds up to ${cash(WHOLE)}`; if (st.textContent !== say) st.innerHTML = exact ? `${ui.icon('check', 'sm')}<span>${say}</span>` : `<span>${say}</span>`;
+    return exact;
+  }
+  const put = (r, t) => { r.t = t; const i = $(`s${r.id}`); ui.write(i, text(t)); };
+  const even = () => { deal(1000, rows.map(() => 1)).forEach((t, i) => put(rows[i], t)); count(); };
+  const of = (el) => rows.find((r) => r.id === +el.closest('li').dataset.id);
+  list.addEventListener('input', (e) => { const r = of(e.target); r.t = parse(e.target.value); last = r.id; count(); });
+  list.addEventListener('change', (e) => { const r = of(e.target); if (!Number.isNaN(r.t)) put(r, r.t); count(); });
+  list.addEventListener('keydown', (e) => {
+    if (!e.target.matches('input')) return; const all = [...list.querySelectorAll('input')], i = all.indexOf(e.target), by = { ArrowUp: 10, ArrowDown: -10 }[e.key];
+    if (by) { e.preventDefault(); const r = of(e.target); last = r.id; put(r, Math.min(1000, Math.max(0, (r.t || 0) + by))); count(); } else if (e.key === 'Enter') { e.preventDefault(); const r = of(e.target); if (!Number.isNaN(r.t)) put(r, r.t); count(); (all[i + 1] ?? $('save')).focus(); all[i + 1]?.select(); }
+  });
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rest]'), x = e.target.closest('[data-del]'); if (b) { const r = of(b); put(r, (r.t || 0) + 1000 - sum()); count(); $(`s${r.id}`).focus(); }
+    if (x) { const r = of(x), was = [...rows], i = rows.indexOf(r); rows = rows.filter((q) => q !== r); build(); $(`s${(rows[i] ?? rows.at(-1)).id}`).focus(); ui.toast(`${r.name} removed${r.t ? `, ${pc(r.t)} is free again` : ''}`, { action: 'Undo', onAction() { rows = was; build(); } }); }
+    $('add').disabled = rows.length >= NAMES.length;
+  });
+  $('even').onclick = () => { const was = rows.map((r) => [r, r.t]); even(); ui.toast('Split evenly', { action: 'Undo', onAction() { was.forEach(([r, t]) => rows.includes(r) && put(r, t)); count(); } }); };
+  $('add').onclick = () => { const name = NAMES.find((x) => !rows.some((r) => r.name === x)); rows.push(row(name, null)); build(); $(`s${rows.at(-1).id}`).focus(); $('add').disabled = rows.length >= NAMES.length; };
+  $('save').onclick = () => { if (count(true)) return ui.toast(`Split saved: ${rows.map((r) => `${r.name} ${pc(r.t || 0)}`).join(', ')}`, { kind: 'good' }); const wrong = rows.find((r) => Number.isNaN(r.t)); (wrong ? $(`s${wrong.id}`) : list.querySelector('[data-rest]:not([hidden])') ?? list.querySelector('input')).focus(); };
+
+  /* ---- 2. Sliders. Whole percents. The others share what is left in the proportion they had when the drag began. Locked ones stay. ---- */
+  const box = $('slides'), parts = [['Sales', 50], ['Marketing', 30], ['Customer support', 20]].map(([name, v]) => ({ name, v, lock: false })); let start = null;
+  box.innerHTML = parts.map((p, i) => `<div><label for="r${i}">${p.name}</label><span class="ui-num" data-out aria-hidden="true"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-lock="${i}" aria-pressed="false" aria-label="Keep ${p.name} as it is">${ui.icon('lock', 'sm')}</button><input class="ui-range" type="range" id="r${i}" min="0" max="100" step="1"></div>`).join('');
+  function draw() { parts.forEach((p, i) => { const r = $(`r${i}`), d = r.parentElement; r.value = p.v; r.style.setProperty('--v', `${p.v}%`); r.disabled = p.lock; r.setAttribute('aria-valuetext', `${p.v}%, ${cash(WHOLE * p.v / 100)}`); d.querySelector('[data-out]').innerHTML = `<b>${p.v}%</b><small>${cash(WHOLE * p.v / 100)}</small>`; const b = d.querySelector('[data-lock]'); b.setAttribute('aria-pressed', p.lock); }); }
+  const HELP = 'Lock a part to keep it as it is.', tell = (t) => { if ($('sl-st').textContent !== t) $('sl-st').textContent = t; };
+  function slide(i, v) {
+    start ??= parts.map((p) => p.v); const others = parts.map((_, k) => k).filter((k) => k !== i && !parts[k].lock), kept = parts.reduce((a, p) => a + (p.lock ? p.v : 0), 0), most = 100 - kept;
+    if (!others.length) { draw(); return tell('Both others are locked. Unlock one to change this.'); }
+    parts[i].v = Math.min(v, most); const w = others.map((k) => start[k]); deal(most - parts[i].v, w.some(Boolean) ? w : w.map(() => 1)).forEach((x, k) => { parts[others[k]].v = x; });
+    draw(); tell(v > most ? `At most ${most}%: the rest is locked.` : HELP);
+  }
+  box.addEventListener('input', (e) => slide(+e.target.id.slice(1), +e.target.value)); box.addEventListener('change', () => { start = null; });
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-lock]'); if (b) { const p = parts[b.dataset.lock]; p.lock = !p.lock; draw(); tell(p.lock ? `${p.name} stays at ${p.v}%.` : HELP); } });
+
+  const set = { default: [50, 30, null], 'too-much': [50, 45, 15], complete: [50, 30, 20], evenly: [0, 0, 0], 'not-a-number': [50, null, null] }[S] ?? [50, 30, null];
+  rows = set.map((v, i) => row(NAMES[i], v === null ? null : v * 10)); build(); if (S === 'evenly') even(); if (S === 'not-a-number') { const r = rows[1]; $(`s${r.id}`).value = 'half'; r.t = NaN; count(); }
+  if (S === 'complete') { parts[0].lock = true; } draw(); tell(S === 'complete' ? 'Sales stays at 50%.' : HELP);
+});
+</script>
+</body>
+</html>

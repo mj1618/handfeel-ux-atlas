@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .lv { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .lv svg { display: block; flex: none; } .lv .on { fill: currentColor; } .lv .off { fill: color-mix(in oklab, var(--text) 18%, var(--surface)); } .lv.is-bad svg { color: var(--bad); } .lv.is-warn svg { color: var(--warn); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } .three > div { display: grid; justify-items: center; gap: 12px; padding: 24px 12px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; } .three .lv { display: grid; justify-items: center; gap: 12px; font-size: var(--fs-16); font-weight: var(--fw-medium); white-space: normal; } .three p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .try { max-width: 420px; margin: 20px auto 0; } .set { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; } .what { display: block; margin-left: 28px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 640px) { .three { gap: 8px; } .three > div { padding: 16px 6px 12px; } .three .big svg { width: 48px; height: auto; } .ui-table td { white-space: normal; } }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Level mark</h1>
+<section class="cell c12"><h2>One level, three marks</h2><div class="three"><div><span id="b1" class="big"></span><p>Bars: few steps</p></div><div><span id="b2" class="big"></span><p>Battery: how much is left</p></div><div><span id="b3" class="big"></span><p>Word and shape: a verdict</p></div></div>
+  <div class="ui-field try"><label class="ui-label" for="level">Level <output id="out" for="level" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="level" min="0" max="100" value="62"></div></section>
+<section class="cell c3"><h2>Bars</h2><ul class="set" id="s1"></ul></section>
+<section class="cell c3"><h2>Battery</h2><ul class="set" id="s2"></ul></section>
+<section class="cell c3"><h2>Word and shape</h2><ul class="set" id="s3"></ul></section>
+<section class="cell c3"><h2>Difficulty</h2><ul class="set" id="s4"></ul></section>
+<section class="cell c12"><h2>In a table: only what needs attention has colour</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Card reader</th><th>Signal</th><th>Battery</th><th>Paper</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const mark = (svg, word, tone, label) => `<span class="lv${tone ? ` is-${tone}` : ''}">${svg}<span>${label ? `<span class="ui-sr">${label}: </span>` : ''}${word}</span></span>`;
+/* bars: 0 to 4 filled, the empty ones stay visible so the maximum is known */
+const bars = (n, z = 20) => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true">${[5, 8, 12, 16].map((h, i) => `<rect class="${i < n ? 'on' : 'off'}" x="${1.5 + i * 4.5}" y="${18 - h}" width="3.5" height="${h}" rx="1"/>`).join('')}${n === null ? '<path d="M3 3l14 14" stroke="currentColor" stroke-width="1.6"/>' : ''}</svg>`;
+const cell = (p, z = 20, bolt) => `<svg width="${z * 1.4}" height="${z}" viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect x="1.750" y="4.750" width="21.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M25.5 8.500v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>${p === null ? '<path d="M12.5 8v2.500M12.5 12.400v.100" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' : `<rect class="on" x="3.5" y="6.5" width="${Math.max(p ? 1.5 : 0, p * 0.18)}" height="7" rx="1.5"/>`}${bolt ? '<path d="M14.5 3 9 11h4l-1 6 6-8.500h-4z" fill="currentColor" stroke="var(--surface)" stroke-width="1.5"/>' : ''}</svg>`;
+/* a different outline per level: told apart without colour */
+const SHAPE = { low: '<path class="on" d="M10 16.5 2.5 4.500h15z"/>', mid: '<path class="on" d="M10 2.5 17.5 10 10 17.5 2.5 10z"/>', high: '<circle class="on" cx="10" cy="10" r="7"/>', peak: '<path class="on" d="M10 3 18 16.500H2z"/>', none: '<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5"/>' };
+const shape = (k, z = 20) => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true">${SHAPE[k]}</svg>`;
+const steps = (p) => (p <= 0 ? 0 : p <= 25 ? 1 : p <= 50 ? 2 : p <= 75 ? 3 : 4), BW = ['No signal', 'Weak', 'Fair', 'Good', 'Strong'];
+const signal = (p, z) => mark(bars(p === null ? null : steps(p), z), p === null ? 'Not connected' : BW[steps(p)], p === null || p <= 0 ? 'bad' : p <= 25 ? 'warn' : '', z ? '' : 'Signal');
+const power = (p, z, bolt) => mark(cell(p, z, bolt), p === null ? 'Not known' : `${p}%${bolt ? ', charging' : ''}`, p === null || bolt ? '' : p <= 10 ? 'bad' : p <= 20 ? 'warn' : '', z ? '' : 'Battery');
+const stock = (p, z) => { const k = p === null ? 'none' : p <= 20 ? 'low' : p <= 60 ? 'mid' : 'high'; return mark(shape(k, z), { none: 'Not known', low: p === 0 ? 'Empty' : 'Low', mid: 'Medium', high: 'High' }[k], k === 'low' ? (p === 0 ? 'bad' : 'warn') : '', z ? '' : 'Level'); };
+const show = () => { const p = +$('level').value; $('b1').innerHTML = signal(p, 64); $('b2').innerHTML = power(p, 64); $('b3').innerHTML = stock(p, 64); };
+$('level').oninput = show;
+/* how hard, not how much: the shape gets sharper, and a line says what it means */
+const hard = [['high', 'Easy', 'No training needed'], ['mid', 'Medium', 'Read the guide first'], ['peak', 'Hard', 'Trained staff only']];
+$('s4').innerHTML = hard.map((h) => `<li>${mark(shape(h[0]), h[1])}<span class="what">${h[2]}</span></li>`).join('');
+const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
+$('s1').innerHTML = li([100, 70, 40, 20, 0].map((p) => signal(p)).concat(signal(null))); $('s2').innerHTML = li([power(100), power(56), power(18), power(6), power(34, 0, true).replace('width="0" height="0"', 'width="28" height="20"'), power(null)]); $('s3').innerHTML = li([stock(90), stock(40), stock(15), stock(0), stock(null)]);
+$('rows').innerHTML = [['Front counter', 90, 84, 70], ['Warehouse door', 20, 47, 45], ['Van 2', 60, 8, 12], ['Trade fair spare', null, null, null]].map((r) => `<tr><td data-m="title">${r[0]}</td><td data-m="meta">${signal(r[1])}</td><td data-m="end">${power(r[2])}</td><td data-m="meta-end">${stock(r[3])}</td></tr>`).join('');
+document.addEventListener('ui:state', () => { $('level').value = { low: 8, full: 100 }[ui.state] ?? 62; show(); });
+</script>
+</body>
+</html>

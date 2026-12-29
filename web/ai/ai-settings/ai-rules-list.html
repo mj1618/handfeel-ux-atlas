@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI rules list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .page > header { display: grid; gap: 6px; }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows > li:first-child { border-top: 1px solid var(--line); } .rows small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 24px 16px 48px; gap: 28px; } }
+  /* ---- this option ---- */
+  .page > .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .rows > li { align-items: start; } .rows label.name { cursor: pointer; } .end { display: flex; align-items: center; gap: 4px; } .end .ui-switch { margin-right: 4px; } .is-out .name { color: var(--text-muted); } .lock { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .edit { grid-column: 1 / -1; display: grid; gap: var(--sp-3); padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .edit .ui-textarea { min-height: 64px; field-sizing: content; } .edit .ui-field { max-width: 100%; } .edit .ui-select { max-width: 280px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .bar .ui-select { width: 240px; max-width: 100%; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="top"><div><h1>Rules for the assistant</h1><p class="ui-muted">One sentence each. Switch a rule off to see how it answers without it.</p></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add rule</button></header>
+  <div class="bar"><label class="ui-label" for="where" style="margin:0">Show rules used for</label><span class="ui-select"><select id="where"></select></span><span class="fine" id="n" role="status"></span></div>
+  <div id="clash" hidden></div>
+  <div class="edit" id="add" hidden></div>
+  <section aria-labelledby="yh" id="mine"><h2 id="yh">Your rules</h2><ul class="rows" id="list"></ul><div id="none" hidden></div></section>
+  <section aria-labelledby="ch"><div><h2 id="ch">Set by your company</h2><p class="fine">These come first. Only an administrator can change them.</p></div><ul class="rows" id="firm"></ul></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const W = { all: 'Everything', mail: 'Emails to customers', sum: 'Summaries', cat: 'Project: Autumn catalogue' };
+const ALL = [['Keep answers to three sentences.', 'all', 1], ['Sign emails with “Thank you”, never “Kind regards”.', 'mail', 1], ['Offer a phone call when a customer has written more than twice about the same order.', 'mail', 1], ['Start with what I have to do.', 'sum', 1], ['Use at most 40 words for each product.', 'cat', 0]];
+const FIRM = [['Never promise a delivery date. Say “expected on”.', 'mail'], ['Do not give tax or legal advice. Name the accountant instead.', 'all']];
+let rules, open = null, next, clashing = false;
+$('#where').innerHTML = Object.entries(W).map(([v, n]) => `<option value="${v}">${v === 'all' ? 'Any task' : n}</option>`).join('');
+const form = (r) => `<form><div class="ui-field"><label class="ui-label" for="rt">Rule</label><textarea class="ui-textarea" id="rt" aria-describedby="rh" placeholder="For example: Write dates like 4 January">${esc(r.t)}</textarea><p class="ui-help" id="rh">One wish in one sentence. Say what to do, not only what to avoid.</p></div><div class="ui-field" style="margin:12px 0"><label class="ui-label" for="rw">Use it for</label><span class="ui-select"><select id="rw">${Object.entries(W).map(([v, n]) => `<option value="${v}"${r.w === v ? ' selected' : ''}>${n}</option>`).join('')}</select></span></div><div class="btns"><button class="ui-btn ui-btn--primary">${r.id ? 'Save' : 'Add rule'}</button><button class="ui-btn" type="button" data-no>Cancel</button></div></form>`;
+/* Two rules about length cannot both be followed */
+const long = (r) => r.on && /detail|explain|in full/i.test(r.t), short = (r) => r.on && /(three|two|one) sentence|short|brief/i.test(r.t), meet = (x, y) => x.w === y.w || x.w === 'all' || y.w === 'all';
+function draw(focus) {
+  const w = $('#where').value, fits = (r) => w === 'all' || r.w === 'all' || r.w === w, l = rules.filter(fits), firm = FIRM.filter((r) => fits({ w: r[1] }));
+  $('#list').innerHTML = l.map((r) => open === r.id ? `<li><div class="edit">${form(r)}</div></li>` : `<li class="${r.on ? '' : 'is-out'}"><div><label class="name" for="r${r.id}">${esc(r.t)}</label><small>${W[r.w]}</small></div><span class="end"><input class="ui-switch" type="checkbox" role="switch" id="r${r.id}" data-on="${r.id}"${r.on ? ' checked' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" data-menu="${r.id}" data-ui-menu="acts" data-ui-align="end" aria-label="More for: ${esc(r.t)}">${icon('more')}</button></span></li>`).join('');
+  $('#firm').innerHTML = firm.map((r) => `<li><div>${r[0]}<small>${W[r[1]]}</small></div><span class="lock">${icon('lock', 'sm')}Always on</span></li>`).join('');
+  $('#none').hidden = l.length > 0; $('#none').innerHTML = rules.length ? '<p class="ui-muted">None of your rules are for this task.</p>' : '<p class="ui-muted">No rules yet. Add one when you have corrected the same thing twice.</p>';
+  const on = l.filter((r) => r.on).length + firm.length; $('#n').textContent = `${on} ${on === 1 ? 'rule is' : 'rules are'} used`;
+  $('#new').hidden = open === 'new'; $('#add').hidden = open !== 'new'; if (open === 'new' && !$('#add form')) $('#add').innerHTML = form({ t: '', w: w }); if (open !== 'new') $('#add').innerHTML = '';
+  const s = rules.find(short), g = rules.find((r) => long(r) && s && meet(r, s) && r !== s); $('#clash').hidden = !g;
+  if (g) $('#clash').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Two rules disagree about ${g.w === 'all' && s.w === 'all' ? 'every answer' : W[g.w === 'all' ? s.w : g.w].toLowerCase()}</p><p>“${esc(s.t)}” and “${esc(g.t)}” Until you choose, the newer one counts.</p><div class="btns" style="margin-top:10px"><button class="ui-btn ui-btn--sm" data-off="${g.id}">Keep the short one</button><button class="ui-btn ui-btn--sm" data-off="${s.id}">Keep the detailed one</button></div></div></div>`;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="acts" popover><button class="ui-menu__item" data-a="edit">${icon('edit')}<span>Edit</span></button><button class="ui-menu__item" data-a="copy">${icon('copy')}<span>Duplicate</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del">${icon('trash')}<span>Delete</span></button></div>`);
+let at = 0; document.addEventListener('click', (e) => { const m = e.target.closest('[data-menu]'); if (m) at = +m.dataset.menu; }, true);
+$('#acts').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide($('#acts')); const i = rules.findIndex((r) => r.id === at), r = rules[i];
+  if (a === 'edit') { open = at; draw(); setTimeout(() => { const f = $('#rt'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 30); } if (a === 'copy') { rules.splice(i + 1, 0, { ...r, id: next }); draw(`[data-menu="${next++}"]`); ui.say('Duplicated'); }
+  if (a === 'del') { rules.splice(i, 1); draw(); setTimeout(() => ($(`[data-menu="${rules[Math.min(i, rules.length - 1)]?.id}"]`) || $('#new')).focus({ preventScroll: true }), 30); ui.toast('Rule deleted', { action: 'Undo', onAction() { rules.splice(i, 0, r); draw(`[data-menu="${r.id}"]`); } }); } });
+$('#new').onclick = () => { open = 'new'; draw('#rt'); };
+document.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#rt').value.trim(), w = $('#rw').value; if (!t) return $('#rt').focus(); const id = open; if (id === 'new') rules.unshift({ id: next++, t, w, on: true }); else Object.assign(rules.find((r) => r.id === id), { t, w }); open = null; if ($('#where').value !== 'all' && w !== 'all' && w !== $('#where').value) $('#where').value = 'all'; draw(id === 'new' ? '#new' : `[data-menu="${id}"]`); ui.say('Saved. Used from the next answer.'); });
+const cancel = () => { const id = open; open = null; draw(id === 'new' ? '#new' : `[data-menu="${id}"]`); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-no], [data-off]'); if (!b) return; if ('no' in b.dataset) return cancel(); const r = rules.find((x) => x.id === +b.dataset.off); r.on = false; draw(`#r${r.id}`); ui.toast('That rule is off', { action: 'Undo', onAction() { r.on = true; draw(); } }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && e.target.closest('form')) cancel(); });
+document.addEventListener('change', (e) => { if (e.target.dataset.on) { const r = rules.find((x) => x.id === +e.target.dataset.on); r.on = e.target.checked; draw(`#r${r.id}`); } if (e.target.id === 'where') draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; next = 20; open = s === 'adding' ? 'new' : s === 'editing' ? 2 : null; rules = s === 'empty' ? [] : ALL.map(([t, w, on], i) => ({ id: i + 1, t, w, on: !!on })); if (s === 'two-disagree') rules.unshift({ id: 9, t: 'Explain every figure in detail.', w: 'sum', on: true }); $('#where').value = s === 'one-task' ? 'mail' : 'all'; $('#add').innerHTML = ''; draw(); });
+</script>
+</body>
+</html>

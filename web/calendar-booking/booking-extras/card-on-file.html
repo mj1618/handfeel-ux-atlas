@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card on file, charged only for a late cancel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 640px; } h2 { margin: 28px 0 4px; } h2 + .fine { margin-bottom: 12px; }
+  .costs { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 4px; padding: 0; list-style: none; } .costs li { min-width: 0; padding: 12px 0 0; border-top: 6px solid var(--line-press); } .costs li:nth-child(1) { border-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .costs li:nth-child(2) { border-color: color-mix(in oklab, var(--accent) 58%, var(--surface)); } .costs li:nth-child(3) { border-color: var(--accent); } .costs b { display: block; font: var(--fw-strong) 20px/28px var(--font-display); font-variant-numeric: tabular-nums; } .costs span { display: block; font-weight: var(--fw-medium); } .costs small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); padding-right: 8px; }
+  .costs.is-two { grid-template-columns: 1fr 1fr; } .costs.is-two li:nth-child(1) { border-color: color-mix(in oklab, var(--accent) 58%, var(--surface)); } .costs.is-two li:nth-child(2) { border-color: var(--accent); }
+  .agree { margin: 20px 0; align-items: start; } #go { margin-bottom: 10px; } .saved { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-md); } .saved > span { flex: 1; min-width: 0; } #bad { margin-bottom: 16px; } #rule-late { margin-bottom: 16px; }
+  @media (max-width: 480px) { .costs, .costs.is-two { grid-template-columns: minmax(0, 1fr); gap: 0; } .costs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0 10px 14px; border-top: 0; border-left: 6px solid; } .costs b { grid-area: 1 / 2 / 3; align-self: center; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="pick">
+  <header class="top"><h1>Nothing to pay today</h1><p>Your card holds Tuesday 5 January at 10:30 am. You pay $110.00 at the clinic, after your sports massage.</p></header>
+  <h2>If your plans change</h2><p class="fine" id="lead">We only charge the card if you cancel late or do not come.</p>
+  <ul class="costs" id="costs"></ul>
+  <h2>Card to hold the time</h2><p class="fine">We ask your bank whether the card works. That costs $0.</p>
+  <div class="ui-alert ui-alert--bad" id="bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">This card cannot hold the time</p><p>Your bank did not accept it. Your time is still kept for 10 minutes: try another card or ring 02 5550 0142.</p></div></div>
+  <div id="card-f"></div>
+  <div class="ui-field agree"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok"><span>Northside Physio may charge this card up to <b>$110.00</b> if I cancel late or do not come.</span></label></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go" type="button">Book and hold my card</button>
+  <p class="fine">Changing to another time is free until the same moment.</p>
+</div><section class="done" id="done" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+/* The card: numbers are grouped when you leave the field, and checked then. */
+const cardForm = () => `<div class="ui-fields"><div class="ui-field"><label class="ui-label" for="c-no">Card number</label><div class="ui-control"><i data-ui-icon="card"></i><input class="ui-input" id="c-no" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="c-ex">Expires</label><input class="ui-input" id="c-ex" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="c-cv">Security code</label><input class="ui-input" id="c-cv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="3 digits"></div></div>`;
+const digits = (id) => $(id).value.replace(/\D/g, '');
+const CHECK = { 'c-no': () => fault($('#c-no'), digits('#c-no').length >= 15 ? '' : 'Type all 16 digits on the front of the card'), 'c-ex': () => { const d = digits('#c-ex'), m = +d.slice(0, 2), y = 2000 + +d.slice(2, 4); return fault($('#c-ex'), d.length !== 4 || m < 1 || m > 12 ? 'Write it like 09/28' : y * 12 + m < 2026 * 12 + 12 ? 'This card has expired' : ''); }, 'c-cv': () => fault($('#c-cv'), digits('#c-cv').length >= 3 ? '' : 'The 3 digits on the back') };
+const cardOk = () => { const bad = Object.keys(CHECK).filter((k) => !CHECK[k]()); if (bad[0]) $('#' + bad[0]).focus(); return !bad.length; };
+const cardFill = (no = '4242424242424242') => { $('#c-no').value = no.replace(/(.{4})(?=.)/g, '$1 '); $('#c-ex').value = '09/28'; $('#c-cv').value = '123'; };
+document.addEventListener('change', (e) => { const i = e.target; if (!CHECK[i.id] || !i.value) return; if (i.id === 'c-no') ui.write(i, digits('#c-no').slice(0, 19).replace(/(.{4})(?=.)/g, '$1 ')); if (i.id === 'c-ex' && digits('#c-ex').length === 4) ui.write(i, digits('#c-ex').replace(/(..)/, '$1/')); CHECK[i.id](); });
+const soon = s === 'short-notice';
+if (soon) { $('.top p').textContent = 'Your card holds today at 3:30 pm. You pay $110.00 at the clinic, after your sports massage.'; $('#lead').textContent = 'It is less than a day away, so cancelling already costs something. You have one hour to change your mind for free.'; }
+const COSTS = soon ? [['$55.00', 'From 10:40 am today', 'Half the price. Free until then'], ['$110.00', 'Not coming', 'Or cancelling after 1:30 pm']] : [['Free', 'Until Mon 4 January', 'up to 10:30 am, one day before'], ['$55.00', 'After that', 'half the price'], ['$110.00', 'Not coming', 'or less than 2 hours before']];
+$('#costs').classList.toggle('is-two', soon); $('#costs').innerHTML = COSTS.map(([a, b, c]) => `<li><b>${a}</b><span>${b}</span><small>${c}</small></li>`).join('');
+let saved = s === 'saved-card', end = '';
+function card() { $('#card-f').innerHTML = saved ? `<div class="saved">${ui.icon('card')}<span class="ui-two"><span>Card ending 4242</span><small>Expires 09/28. Used on 12 November</small></span><button class="ui-btn" type="button" id="other">Use another card</button></div>` : cardForm(); if (saved) $('#other').onclick = () => { saved = false; card(); $('#c-no').focus(); }; }
+$('#ok').onchange = () => fault($('#ok'), '');
+$('#go').onclick = () => {
+  const b = $('#go'); if (b.getAttribute('aria-busy') === 'true') return; $('#bad').hidden = true; if (!saved && !cardOk()) return; if (!$('#ok').checked) { fault($('#ok'), 'Tick this to book, or ring us to book without a card'); $('#ok').focus(); return; }
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (!saved && digits('#c-no').endsWith('0002')) { $('#bad').hidden = false; $('#c-no').focus(); $('#bad').scrollIntoView({ block: 'nearest' }); } else { end = saved ? '4242' : digits('#c-no').slice(-4); done(); } }, 900);
+};
+function show(html) { $('#pick').hidden = true; const h = $('#done'); h.hidden = false; h.innerHTML = html; ui.settle(h); $('h2', h).focus(); scrollTo(0, 0); }
+function done() {
+  show(`<h2 tabindex="-1">You are booked. Nothing was charged.</h2><p class="ui-muted">Sports massage, ${soon ? 'today at 3:30 pm' : 'Tuesday 5 January at 10:30 am'}, with Priya Raman.</p><ul class="pairs"><li><span>Card held</span><b>Ending ${end}</b></li><li><span>Charged today</span><b class="ui-num">$0.00</b></li><li><span>Cancel free until</span><b>${soon ? '10:40 am today' : 'Mon 4 January, 10:30 am'}</b></li></ul><p class="fine">We send a reminder a few hours before that moment.</p><div class="done__do"><button class="ui-btn ui-btn--xl" type="button" id="cancel">Cancel booking</button></div>`);
+  $('#cancel').onclick = () => show(`<h2 tabindex="-1">Cancel for free?</h2><p class="ui-muted">It is Monday 28 December, 9:40 am, and you can cancel for free until ${soon ? '10:40 am today' : 'Monday 4 January, 10:30 am'}. The card will be let go.</p><div class="done__do"><button class="ui-btn ui-btn--xl" type="button" id="keep">Keep my time</button><button class="ui-btn ui-btn--danger-quiet ui-btn--xl" type="button" id="yes">Cancel, $0.00</button></div>`) || ($('#keep').onclick = done, $('#yes').onclick = () => { show('<h2 tabindex="-1">Cancelled. Your card was not charged.</h2><p class="ui-muted">The time is free for somebody else now.</p><div class="done__do"><button class="ui-btn ui-btn--xl" type="button" id="again">Book again</button></div>'); $('#again').onclick = () => { $('#done').hidden = true; $('#pick').hidden = false; $('#go').focus(); }; });
+}
+card();
+ready(() => { if (s === 'card-declined') { cardFill('4000000000000002'); $('#ok').checked = true; $('#bad').hidden = false; } if (s === 'booked') { end = '4242'; done(); } });
+</script>
+</body>
+</html>

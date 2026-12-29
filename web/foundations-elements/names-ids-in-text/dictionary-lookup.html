@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionary lookup on any word</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .hero { padding: var(--sp-8) var(--sp-8) var(--sp-10); } .hero h2 { font-size: var(--fs-24); line-height: 32px; } .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-3); }
+  .hero .read { cursor: text; } .hero .read::selection { background: color-mix(in oklab, var(--accent) 28%, var(--surface)); color: var(--text); }
+  ::highlight(word) { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); color: var(--text); }
+  .card { width: min(380px, 100vw - 32px); padding: 0; font-size: var(--fs-14); line-height: 22px; } .card :is(h3, p, ol) { margin: 0; } .card__b { padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+  .card__h { display: flex; align-items: baseline; gap: var(--sp-2); padding-right: 32px; flex-wrap: wrap; } .card h3 { font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card .x { position: absolute; top: 8px; right: 8px; } .card ol { padding-left: 20px; } .card li + li { margin-top: 4px; } .card li.is-here { font-weight: var(--fw-medium); }
+  .card__f { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); justify-content: space-between; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .hero { padding: var(--sp-5) var(--sp-4); } .card { position: fixed !important; inset: auto 0 0 !important; width: auto; max-width: none; border-radius: 14px 14px 0 0; } .card__f .ui-link { padding: 11px 0; } .hero .read { padding-bottom: 20vh; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Dictionary lookup on any word</h1>
+  <div class="ui-card hero"><div class="top"><h2>When a delivery is not complete</h2><button class="ui-btn" id="ask"><i data-ui-icon="search"></i>Look up a word</button></div>
+    <p class="ui-muted" style="margin-bottom:var(--sp-4)" id="hint">Double-click any word. On a phone, press and hold it.</p>
+    <p class="read big" id="text">Harbour Supplies settled INV-2046 in full, but two of the shelves never arrived. Do not amend the invoice. Issue a credit note for the discrepancy, so that the outstanding balance is right. When their next payments come in, match the credit note as well, and keep the correspondence with the order.</p></div>
+  <div class="ui-popover card" id="card" popover="manual" role="dialog" aria-label="Dictionary"></div>
+</main>
+<script>
+const D = { settle: ['verb', ['To pay everything that is owed.', 'To end an argument by agreement.', 'To make a home somewhere.'], 0], amend: ['verb', ['To change a document a little, to correct it.'], 0], discrepancy: ['noun', ['A difference between two things that should be the same.'], 0], outstanding: ['adjective', ['Extremely good.', 'Not yet paid, or not yet done.'], 1], balance: ['noun', ['The amount that is in an account or still has to be paid.', 'The ability to stay upright.'], 0], correspondence: ['noun', ['Letters and emails between people.', 'A close likeness between two things.'], 0], issue: ['verb', ['To give out something official.'], 0], arrive: ['verb', ['To reach a place.'], 0], shelf: ['noun', ['A flat board on which things are kept.'], 0], match: ['verb', ['To find what belongs together.', 'To be equal to something.'], 0], payment: ['noun', ['An amount of money that is paid.'], 0], invoice: ['noun', ['A list of what was supplied and what has to be paid for it.'], 0], delivery: ['noun', ['Bringing goods to somebody.'], 0], 'credit note': ['noun', ['A document that takes money off an invoice already sent.'], 0, 'Your company’s glossary'] };
+const forms = { settled: 'settle', arrived: 'arrive', shelves: 'shelf', payments: 'payment', credit: 'credit note', note: 'credit note', 'credit notes': 'credit note' };
+const card = document.getElementById('card'), text = document.getElementById('text'), ask = document.getElementById('ask'); let word = '', timer, by = null;
+const paint = (w, typed) => {
+  const k = w.toLowerCase(), base = D[k] ? k : forms[k], e = D[base];
+  card.innerHTML = `<div class="card__b"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" data-shut aria-label="Close"><i data-ui-icon="x sm"></i></button>${typed ? '<form id="f"><label class="ui-label" for="w">Word</label><input class="ui-input" id="w" autocomplete="off" autocapitalize="off"></form>' : ''}<div id="r" class="card__b" style="padding:0"></div></div>`;
+  fill(w);
+  return e;
+};
+function fill(w) {
+  word = w; const k = w.toLowerCase(), base = D[k] ? k : forms[k], e = D[base], r = card.querySelector('#r'); if (!w) { r.innerHTML = '<p class="ui-muted">Type a word and press Enter.</p>'; return; }
+  r.innerHTML = e ? `<div class="card__h"><h3>${ui.escape(base)}</h3><span class="ui-muted">${e[0]}${base !== k ? `, from “${ui.escape(w)}”` : ''}</span></div>${e[1].length > 1 ? `<ol>${e[1].map((m, i) => `<li class="${i === e[2] ? 'is-here' : ''}">${m}${i === e[2] ? ' <span class="ui-badge">Fits here</span>' : ''}</li>`).join('')}</ol>` : `<p>${e[1][0]}</p>`}<p class="ui-small ui-muted">${e[3] || 'English dictionary'}</p>` : `<h3>${ui.escape(w)}</h3><p>Not in the dictionary. It may be a name.</p><p><a class="ui-link" href="#web" data-web>Search the web for “${ui.escape(w)}”</a></p>`;
+  ui.say(e ? `${base}: ${e[1][e[2]]}` : `${w} is not in the dictionary`);
+}
+const place = (rect) => { by = rect; if (innerWidth <= 760) ui.show(card, text, { manual: true }); else ui.show(card, text, { at: { x: rect.left, y: rect.bottom + 6 }, manual: true }); };
+const hl = (r) => { if (window.CSS && CSS.highlights) { CSS.highlights.delete('word'); if (r) CSS.highlights.set('word', new Highlight(r)); } };
+/* One to three words marked by any means: double-click, press and hold, or Shift and arrows. Longer selections are for copying. */
+const look = () => { const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !text.contains(s.anchorNode) || !text.contains(s.focusNode)) return; const t = s.toString().trim().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''); if (!t || t.split(/\s+/).length > 3) { shut(); return; } if (t === word && card.matches(':popover-open')) return; const r = s.getRangeAt(0).cloneRange(); hl(r); paint(t); place(r.getBoundingClientRect()); };
+document.addEventListener('selectionchange', () => { clearTimeout(timer); timer = setTimeout(look, 350); });
+/* Press and hold: most phones select the word themselves. Where they do not, we do it after 0.45 s. */
+let hold, spot;
+text.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; spot = [e.clientX, e.clientY]; hold = setTimeout(() => { if (String(getSelection())) return; const c = document.caretPositionFromPoint?.(...spot), r = c ? null : document.caretRangeFromPoint?.(...spot), n = c ? c.offsetNode : r?.startContainer, o = c ? c.offset : r?.startOffset; if (n !== text.firstChild) return; const a = n.data.slice(0, o).search(/[\p{L}\d-]+$/u), b = n.data.slice(o).match(/^[\p{L}\d-]*/u)[0].length, from = a < 0 ? o : a; if (o + b > from) getSelection().setBaseAndExtent(n, from, n, o + b); }, 450); });
+['pointerup', 'pointercancel'].forEach((k) => text.addEventListener(k, () => clearTimeout(hold)));
+text.addEventListener('pointermove', (e) => { if (spot && Math.hypot(e.clientX - spot[0], e.clientY - spot[1]) > 10) clearTimeout(hold); });
+const shut = (back) => { hl(); word = ''; if (!card.matches(':popover-open')) return; const inside = card.contains(document.activeElement); ui.hide(card); if (back && inside) ask.focus(); };
+ask.addEventListener('click', () => { paint('', true); const b = ask.getBoundingClientRect(); if (innerWidth <= 760) ui.show(card, ask, { manual: true }); else ui.show(card, ask, { align: 'end', manual: true }); card.querySelector('#w').focus(); });
+card.addEventListener('submit', (e) => { e.preventDefault(); fill(card.querySelector('#w').value.trim()); });
+card.addEventListener('click', (e) => { if (e.target.closest('[data-shut]')) shut(true); if (e.target.closest('[data-web]')) { e.preventDefault(); ui.toast(`Searches the web for “${word}”`); } });
+document.addEventListener('pointerdown', (e) => { if (!card.contains(e.target) && !ask.contains(e.target)) shut(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { getSelection().removeAllRanges(); shut(true); } });
+const pick = (w) => { const n = text.firstChild, i = n.data.indexOf(w), r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + w.length); hl(r); paint(w); place(r.getBoundingClientRect()); };
+document.addEventListener('ui:state', () => { shut(); if (ui.state !== 'closed') setTimeout(() => pick({ 'word-not-found': 'INV-2046', 'other-form-of-the-word': 'settled' }[ui.state] || 'outstanding'), 80); });
+</script>
+</body>
+</html>

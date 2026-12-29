@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short ID with copy button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .hero { display: grid; gap: var(--sp-2); padding: var(--sp-8) var(--sp-6); }
+  .hero .line { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+  .hero .id { font-size: 34px; line-height: 48px; }
+  .id { padding: 2px 4px; margin: 0 -4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font-family: var(--font-mono); font-size: 14px; line-height: 22px; text-align: left; overflow-wrap: anywhere; cursor: pointer; min-width: 0; }
+  .id:hover { background: var(--wash-1); } .id .dots { color: var(--text-muted); padding: 0 1px; }
+  .id .mid { color: var(--text-muted); } .id b { font-weight: var(--fw-strong); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 48px; padding: 4px 0; border-top: 1px solid var(--line); } .rows li:first-child { border: 0; }
+  .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .facts { display: grid; gap: var(--sp-4); } .facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); }
+  .facts dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .facts dd { grid-column: 1; margin: 0; font-size: 20px; line-height: 30px; font-variant-numeric: tabular-nums; } .facts .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
+  .g { display: inline-block; margin-right: .38em; }
+  .addr { font-family: var(--font-mono); font-size: 18px; line-height: 32px; } .addr .g { margin-right: .7em; color: var(--text-muted); } .addr .g.end { color: var(--text); font-weight: var(--fw-strong); }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin-top: var(--sp-4); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .hero.hero { padding: var(--sp-6) var(--sp-4); } .hero .id { font-size: 22px; line-height: 34px; } .rows .id, .hero .id { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Short ID with copy button</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Middle left out. Press the ID to see all of it, press the button to copy all of it</h2>
+      <div class="ui-card hero"><p class="ui-muted">Payment ID</p><div class="line"><button class="id" id="main" data-id="pay_8Kq2VtR7mZx4LcN9sWd3HfB6" aria-expanded="false"></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="copymain" data-ui-copy="pay_8Kq2VtR7mZx4LcN9sWd3HfB6" aria-label="Copy payment ID"><i data-ui-icon="copy"></i></button></div></div></section>
+    <section><h2 class="cap">In a list: if two look the same when cut, more characters stay</h2><div class="ui-card pane"><ul class="rows" role="list" id="list"></ul></div></section>
+    <section><h2 class="cap">Numbers people read out: grouped, never cut, copied without the spaces</h2><div class="ui-card pane"><dl class="facts" id="facts"></dl></div></section>
+    <section><h2 class="cap">Checked before money is sent: all of it, both ends dark</h2><div class="ui-card pane"><p class="ui-small ui-muted">Send USDC on Ethereum to</p><p class="addr" id="addr"></p><p class="foot"><button class="ui-btn" id="copyaddr" data-ui-copy=""><i data-ui-icon="copy"></i>Copy address</button><span class="ui-small ui-muted">Compare the first and last four after pasting.</span></p></div></section>
+    <section><h2 class="cap">Better than any long ID: a short number for people</h2><div class="ui-card pane"><ul class="rows" role="list"><li><span><strong>Invoice INV-2046</strong><small>Counts up, easy to search</small></span></li><li><span><strong>Support code K7M-29Q</strong><small>Six characters, no O or 0, no I or 1</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="K7M-29Q" aria-label="Copy support code"><i data-ui-icon="copy"></i></button></li><li><span><strong>Change 9f3c1ab</strong><small>First 7 of 40 characters of a commit</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="9f3c1ab27d5e08c46b1f90a3d2e7c85b4a6f1d03" aria-label="Copy the whole commit ID"><i data-ui-icon="copy"></i></button></li></ul></div></section>
+  </div>
+</main>
+<script>
+const pays = [['pay_5TnX2bQe8YwJ0uKs7RgC1vMa', 'Harbour Supplies', 1240], ['pay_8Kq2VtR7mZx4LcN9sWd3HfB6', 'Osei Consulting', 480.5], ['pay_8Kq2VhP3nFy6DjT1aGr8HfB6', 'Osei Consulting', 480.5]];
+/* The first 8 (a prefix such as pay_ and 4 more) and the last 4. While another ID in the same list looks the same, 2 more from the front. */
+const cut = (id, others) => { let n = 8; const s = (x) => x.slice(0, n) + x.slice(-4); while (n < id.length - 6 && others.some((o) => o !== id && s(o) === s(id))) n += 1; return n; };
+const esc = ui.escape;
+const paint = (b) => {
+  const id = b.dataset.id, n = +b.dataset.n || 8, open = b.getAttribute('aria-expanded') === 'true';
+  b.innerHTML = open ? `${esc(id.slice(0, n))}<span class="mid">${esc(id.slice(n, -4))}</span>${esc(id.slice(-4))}` : `<span aria-hidden="true">${esc(id.slice(0, n))}<span class="dots">…</span>${esc(id.slice(-4))}</span><span class="ui-sr">ID ending in ${esc(id.slice(-4).split('').join(' '))}, show all of it</span>`;
+};
+document.getElementById('list').innerHTML = pays.map(([id, who, sum]) => `<li><span><button class="id" data-id="${id}" data-n="${cut(id, pays.map((p) => p[0]))}" aria-expanded="false"></button><small>${who}</small></span><span class="ui-num">${ui.money(sum)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${id}" aria-label="Copy ID ending in ${id.slice(-4)}"><i data-ui-icon="copy"></i></button></li>`).join('');
+document.querySelectorAll('.id').forEach(paint);
+document.addEventListener('click', (e) => { const b = e.target.closest('.id'); if (!b || String(getSelection())) return; b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); paint(b); });
+/* Marking a cut ID and pressing copy gives the whole ID, not the dots. */
+document.addEventListener('copy', (e) => { const r = getSelection().rangeCount && getSelection().getRangeAt(0); if (!r || r.collapsed) return; const n = r.commonAncestorContainer, b = (n.nodeType === 1 ? n : n.parentElement).closest('.id'); if (b) { e.clipboardData.setData('text/plain', b.dataset.id); e.preventDefault(); } });
+const groups = (t, cls = () => '') => t.split(' ').map((g, i, a) => `<span class="g ${cls(i, a.length)}">${g}</span>`).join('');
+document.getElementById('facts').innerHTML = [['Account number (IBAN)', 'DE89 3704 0044 0532 0130 00'], ['BSB and account number', '062-000 1234 5678'], ['Card', '•••• 4242']].map(([k, v]) => `<div><dt>${k}</dt><dd>${groups(v)}</dd>${v[0] === '•' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${v.replace(/ /g, '')}" aria-label="Copy ${k.toLowerCase()}"><i data-ui-icon="copy"></i></button>`}</div>`).join('');
+const addr = '0x4F3a 91bC 07dE 5528 Ae60 1c9B f7D4 3E82 6a0F C5d1 b27E';
+document.getElementById('addr').innerHTML = groups(addr, (i, n) => (i === 0 || i === n - 1 ? 'end' : ''));
+document.getElementById('copyaddr').dataset.uiCopy = addr.replace(/ /g, '');
+document.addEventListener('ui:state', () => { const m = document.getElementById('main'); m.setAttribute('aria-expanded', ui.state === 'shown-in-full'); paint(m); if (ui.state === 'copied') queueMicrotask(() => { const b = document.getElementById('copymain'); b.innerHTML = ui.icon('check'); b.insertAdjacentHTML('afterend', '<span class="ui-small">Copied</span>'); }); });
+</script>
+</body>
+</html>

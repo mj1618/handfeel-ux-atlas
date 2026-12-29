@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break down by</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; } .tools label { color: var(--text-muted); font-size: var(--fs-13); }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .plot { height: 320px; } .side { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6); align-items: start; } .side.is-one { grid-template-columns: minmax(0, 1fr); } .side.is-one .key { display: none; }
+  .key { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .key button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 40px; align-items: center; gap: var(--sp-2); width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .key button::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--_s); } .key button > * { font-variant-numeric: tabular-nums; } .key em { color: var(--text-muted); font-style: normal; font-size: var(--fs-13); text-align: right; } .key button:hover:not(:disabled), .key button.is-lit { background: var(--wash-1); } .key button:disabled { cursor: default; color: var(--text); } .key small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); }
+  .bar2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .key p { margin: 0 0 4px; padding: 0 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .side { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .key button { min-height: 44px; } } @media (max-width: 640px) { .plot { height: 250px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+    <div class="tools"><span class="ui-segment" id="form" role="group" aria-label="Draw as"><button type="button" data-value="stacked" aria-pressed="true">Bars</button><button type="button" data-value="line" aria-pressed="false">Lines</button></span></div></header>
+  <div class="bar2"><button class="ui-btn" type="button" id="open" data-ui-menu="dims"><span id="now"></span><i data-ui-icon="chevron-down sm"></i></button><span id="chips" class="bar2"></span></div>
+  <div class="side" id="side"><div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div><div class="key" id="key" role="group" aria-label="Parts"></div></div>
+  <div class="ui-menu ui-menu--sheet" id="dims" popover aria-label="Break down by"></div>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const tick = (n) => `${n < 0 ? '−' : ''}$${Math.abs(n) >= 1000 ? `${+(Math.abs(n) / 1000).toFixed(1)}k` : Math.abs(n)}`;
+  const MON = ui.date.MONTHS, M3 = MON.map((m) => m.slice(0, 3)), DAY1 = ui.date.fromIso('2025-01-01');
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5); };
+  const LAST = dayNo('2026-12-28'), short = (i, year) => { const d = dateOf(i); return `${d.getDate()} ${M3[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`; };
+  function dice(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(lo, hi, parts = 4) { const raw = Math.max(1e-9, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m, r = (v) => +v.toFixed(6); return { step, bottom: r(Math.floor(lo / step + .001) * step), top: r(Math.ceil(hi / step - .001) * step) }; }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Scale, grid and dates. Every option draws its own marks on top. */
+  function frame(plot, { n, lo = 0, hi, label, bold = () => false, now = null, fmt = tick, parts = 4, L = 48, R = 8, T = 16, B = 30, axis = true }) {
+    const W = plot.clientWidth, H = plot.clientHeight, { step, bottom, top } = scale(lo, hi, parts), slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - (v - bottom) / (top - bottom)); let s = '';
+    if (axis) for (let v = bottom; v <= top + step / 9; v += step) { const z = Math.abs(v) < step / 9; s += `<line class="${z || bottom > 0 && v === bottom ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(z ? 0 : +v.toFixed(6))}</text>`; }
+    const names = [...Array(n)].map((_, i) => label(i)), wide = Math.max(...names.map((t) => t.length)) * 6.6 + 14, every = [1, 2, 3, 4, 6, 7, 14, 28, 56].find((k) => k * slot >= wide) ?? n;
+    s += names.map((t, i) => (i === now || (n - 1 - i) % every === 0 && (now === null || Math.abs(now - i) >= every) ? `<text class="ui-chart__tick${i === now || bold(i) ? ' is-now' : ''}" x="${clamp(x(i), L + 4, W - R - t.length * 2)}" y="${H - 8}" text-anchor="middle">${t}</text>` : '')).join('');
+    return { W, H, L, R, T, B, x, y, slot, bottom, top, step, s, at: (px) => clamp(Math.floor((px - L) / slot), 0, n - 1) };
+  }
+  const paint = (plot, g, s) => { const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); el.innerHTML = s; };
+  const bar = (x, w, y0, y1, cls, more = '') => { const h = Math.max(0, y0 - y1), r = Math.min(3, h, w / 2); return `<path class="${cls}" d="M${x - w / 2} ${y0}v${r - h}q0-${r} ${r}-${r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" ${more}/>`; };
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, press, page = 3 }) {
+    el.setAttribute('role', 'slider'); el.tabIndex = 0; el.setAttribute('aria-valuemin', 1);
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1), own = (e) => !e.target.closest('button');
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    if (press) el.addEventListener('click', (e) => { if (own(e)) press(from(e), e); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? count() - 1); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return; const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } else if (press && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(k, e); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => { el.setAttribute('aria-label', name); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  /* A homewares business. Every order from 1 January 2025 to 28 December 2026, made by rule. Each figure in each option is added up from these. */
+  const CHANNEL = [['Online store', .52], ['City shop', .26], ['Marketplace', .14], ['Wholesale', .08]], GROUP = [['Bedding', .22, 148], ['Lighting', .19, 126], ['Tableware', .24, 64], ['Rugs', .1, 232], ['Storage', .14, 52], ['Candles and gifts', .11, 31]];
+  const COUNTRY = [['Australia', .6], ['New Zealand', .17], ['United Kingdom', .1], ['United States', .07], ['Singapore', .03], ['Germany', .02], ['Japan', .01]], DEVICE = [['Phone', .57], ['Computer', .36], ['Tablet', .07]];
+  const FIRST = ['Amelia', 'Noah', 'Priya', 'Tomas', 'Grace', 'Hugo', 'Mei', 'Oscar', 'Leila', 'Daniel', 'Ines', 'Kofi', 'Ruth', 'Samir', 'Bernadette', 'Yuki'], FAMILY = ['Clarke', 'Nguyen', 'Raghunathan', 'Novak', 'Oyelaran', 'Whitfield', 'Tan', 'Costa', 'Haddad', 'McAllister', 'Berg', 'Mensah', 'Petrov', 'Sato', 'Okafor-Lindqvist'];
+  const ORDERS = (() => {
+    const r = dice(20261228), from = (list) => { let k = r(); return list.find((e) => (k -= e[1]) < 0) ?? list[0]; }, out = [], SEASON = [.84, .8, .88, .92, 1, .93, .9, .95, 1, 1.06, 1.3, 1.32], WEEK = [.9, 1.04, .96, .98, 1, 1.1, 1.08];
+    const fri = { 2025: dayNo('2025-11-28'), 2026: dayNo('2026-11-27') }, out1 = dayNo('2026-10-14'), out2 = dayNo('2026-10-16'), sale1 = dayNo('2026-09-01'), sale2 = dayNo('2026-09-14');
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), f = fri[d.getFullYear()]; let n = 8.2 * SEASON[m] * WEEK[d.getDay()] * (1 + .2 * i / 365) * (.8 + r() * .4);
+      if (i >= f - 4 && i <= f + 3) n *= i === f ? 2.7 : 1.7; if (i >= sale1 && i <= sale2) n *= 1.55; if (m === 11 && dd === 25) n = 1.2; if (m === 11 && dd > 25) n *= .8; if (i === LAST) n *= .95;
+      for (let k = Math.round(n); k > 0; k--) {
+        const c = from(CHANNEL)[0], g = from(GROUP), h = 7 + Math.floor((r() + r()) * 7.5); if (c === 'Online store' && i >= out1 && i <= out2) continue;
+        out.push({ day: i, hour: i === LAST ? Math.min(h, 14) : h, min: Math.floor(r() * (i === LAST ? 40 : 60)), who: `${FIRST[Math.floor(r() * FIRST.length)]} ${FAMILY[Math.floor(r() * FAMILY.length)]}`, channel: c, group: g[0], country: c === 'City shop' ? 'Australia' : from(COUNTRY)[0], device: c === 'City shop' || c === 'Wholesale' ? 'Not online' : from(DEVICE)[0], total: Math.round(g[2] * (.5 + r() * 1.1) * (c === 'Wholesale' ? 3.2 : 1) * 20) / 20 });
+      }
+    }
+    out.sort((a, b) => a.day - b.day || a.hour - b.hour || a.min - b.min).forEach((o, k) => { o.no = 1001 + k; });
+    return out;
+  })();
+  const perDay = (test = () => true) => { const a = Array(LAST + 1).fill(0); ORDERS.forEach((o) => { if (test(o)) a[o.day] += o.total; }); return a; };
+  const perMonth = (year, test = () => true) => { const a = Array(12).fill(0); ORDERS.forEach((o) => { const d = dateOf(o.day); if (d.getFullYear() === year && test(o)) a[d.getMonth()] += o.total; }); return a; };
+  /* One set of figures, drawn as any of the kinds. D has labels and one or more series. */
+  const NICE = { line: 'Line', bars: 'Bars', stacked: 'Stacked bars', area: 'Area', across: 'Bars across', donut: 'Donut', table: 'Table' };
+  const arc = (cx, cy, r, a, z) => { const p = (t) => `${(cx + r * Math.sin(t * 6.28318)).toFixed(2)} ${(cy - r * Math.cos(t * 6.28318)).toFixed(2)}`; return `M${p(a)}A${r} ${r} 0 ${z - a > .5 ? 1 : 0} 1 ${p(Math.min(z, a + .9999))}`; };
+  const partsOf = (D) => { const t = D.series.length > 1 ? D.series.map((s) => ({ name: s.name, c: s.c, v: sum(s.v) })) : D.labels.map((l, i) => ({ name: l, c: i < 6 ? i + 1 : 0, v: D.series[0].v[i] })); return t; };
+  function picture(plot, kind, D, { seen = null, mini = false, one = null } = {}) {
+    const n = D.labels.length, S = D.series, tot = D.labels.map((_, i) => sum(S.map((s) => s.v[i]))), opt = mini ? { axis: false, L: 2, R: 2, T: 4, B: 2, label: () => '' } : { label: (i) => D.short?.[i] ?? D.labels[i], now: D.time ? seen : null }, dim = (s) => (one && one !== s.name ? ' style="opacity:.22"' : '');
+    if (kind === 'donut') { const P = partsOf(D), all = sum(P.map((p) => p.v)), W = plot.clientWidth, H = plot.clientHeight, r = Math.min(W, H) * (mini ? .34 : .36), w = r * .5; let a = 0, s = ''; P.forEach((p) => { const z = a + p.v / all; s += `<path class="ui-s${p.c}" fill="none" stroke="var(--_s)" stroke-width="${w}" d="${arc(W / 2, H / 2, r, a + (mini ? 0 : .002), z - (mini ? 0 : .002))}"${dim(p)}/>`; a = z; }); if (!mini) s += `<text class="mark" style="font-size:20px;font-weight:600" x="${W / 2}" y="${H / 2 + 2}" text-anchor="middle">${dollars(all)}</text><text class="ui-chart__tick" x="${W / 2}" y="${H / 2 + 20}" text-anchor="middle">${D.whole}</text>`; return { W, H, s, at: () => 0, L: 0, slot: W }; }
+    if (kind === 'across') { const P = [...partsOf(D)]; if (!D.time) P.sort((a, b) => b.v - a.v); const W = plot.clientWidth, H = plot.clientHeight, L = mini ? 2 : Math.min(150, W * .36), R = mini ? 4 : 64, h = H / P.length, top = Math.max(...P.map((p) => p.v)); return { W, H, at: () => 0, L, slot: W, s: P.map((p, i) => { const w = (W - L - R) * p.v / top, y = i * h + h * .18; return `<rect class="ui-chart__bar ui-s1" x="${L}" y="${y}" width="${w}" height="${Math.min(34, h * .64)}" rx="${mini ? 1 : 3}"${dim(p)}/>${mini ? '' : `<text class="mark" style="font-weight:400" x="${L - 10}" y="${y + Math.min(34, h * .64) / 2 + 5}" text-anchor="end">${esc(p.name)}</text><text class="mark" x="${L + w + 8}" y="${y + Math.min(34, h * .64) / 2 + 5}">${tick(Math.round(p.v / 100) * 100)}</text>`}`; }).join('') }; }
+    const piled = kind === 'stacked' || kind === 'area' && S.length > 1, g = frame(plot, { n, hi: Math.max(...(piled ? tot : S.flatMap((s) => s.v))), ...opt }), low = Array(n).fill(0); let s = g.s;
+    if (seen !== null && D.time && (kind === 'line' || kind === 'area')) s += `<line class="cross" x1="${g.x(seen)}" x2="${g.x(seen)}" y1="${g.T}" y2="${g.H - g.B}"/>`;
+    S.forEach((l, k) => {
+      const w = Math.min(44, g.slot * .72);
+      if (kind === 'line') s += `<path class="ui-chart__line ui-s${l.c}" d="${path(l.v.map((v, i) => [g.x(i), g.y(v)]))}"${dim(l)}/>${seen === null || mini ? '' : `<circle class="ui-chart__dot ui-s${l.c}" cx="${g.x(seen)}" cy="${g.y(l.v[seen])}" r="4.5"${dim(l)}/>`}`;
+      if (kind === 'bars') s += l.v.map((v, i) => bar(g.x(i) + (k - (S.length - 1) / 2) * w / S.length, w / S.length - (S.length > 1 && w > 20 ? 1 : 0), g.y(0), g.y(v), `ui-chart__bar ui-s${l.c}`, dim(l) || (seen !== null && seen !== i ? 'style="opacity:.5"' : ''))).join('');
+      if (kind === 'stacked') s += l.v.map((v, i) => { const y0 = g.y(low[i]); low[i] += v; return `<rect class="ui-chart__bar ui-s${l.c}" x="${g.x(i) - w / 2}" width="${w}" y="${g.y(low[i])}" height="${Math.max(0, y0 - g.y(low[i]) - (mini ? 0 : 1))}"${dim(l) || (seen !== null && seen !== i ? ' style="opacity:.5"' : '')}/>`; }).join('');
+      if (kind === 'area') { const down = low.map((v, i) => [g.x(i), g.y(v)]).reverse(); l.v.forEach((v, i) => { low[i] += v; }); s += `<path class="ui-s${l.c}" fill="var(--_s)" fill-opacity="${one && one !== l.name ? .12 : S.length > 1 ? .78 : .2}" d="${path([...low.map((v, i) => [g.x(i), g.y(v)]), ...down])}Z"/>${S.length > 1 ? '' : `<path class="ui-chart__line ui-s${l.c}" d="${path(low.map((v, i) => [g.x(i), g.y(v)]))}"/>`}`; }
+    });
+    return { ...g, s };
+  }
+  function rows(D) { const many = D.series.length > 1; return `<div class="ui-tablewrap ui-tablewrap--scroll" style="--max:360px" tabindex="0" role="region" aria-label="${esc(D.title)}"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr><th scope="col" class="is-pin">${D.head}</th>${D.series.map((s) => `<th scope="col" class="is-num">${esc(s.name)}</th>`).join('')}${many ? '<th scope="col" class="is-num">Total</th>' : ''}</tr></thead><tbody>${D.labels.map((l, i) => `<tr><th scope="row" class="is-pin" style="font-weight:400">${esc(l)}</th>${D.series.map((s) => `<td class="is-num">${dollars(s.v[i])}</td>`).join('')}${many ? `<td class="is-num"><b>${dollars(sum(D.series.map((s) => s.v[i])))}</b></td>` : ''}</tr>`).join('')}</tbody></table></div>`; }
+  const DIM = { channel: ['Channel', 'channels'], group: ['Product group', 'product groups'], country: ['Country', 'countries'], device: ['Device', 'devices'] }, IN = ORDERS.filter((o) => o.day >= dayNo('2026-01-01')), plot = $('#plot'), tip = $('.ui-chart__tip', plot);
+  let by = { 'not-broken-down': null, 'many-values': 'country', 'one-value-only': 'group' }[ui.state] ?? 'channel', form = 'stacked', only = ui.state === 'one-value-only' ? [['channel', 'Online store']] : [], seen = null, one = null, g, D, P, HOME = {}; if (ui.state === 'not-broken-down') by = null;
+  const values = (k) => [...new Set(IN.map((o) => o[k]))], count = (k) => values(k).length, month = (o) => dateOf(o.day).getMonth();
+  /* A value keeps its colour, whatever is filtered: colours follow the order over the whole year. */
+  for (const k in DIM) { const t = {}; IN.forEach((o) => { t[o[k]] = (t[o[k]] ?? 0) + o.total; }); HOME[k] = Object.keys(t).sort((a, b) => t[b] - t[a]); }
+  function build() {
+    const list = IN.filter((o) => only.every(([k, v]) => o[k] === v)), series = {}; list.forEach((o) => { const n = by ? (HOME[by].indexOf(o[by]) < 4 || HOME[by].length === 5 ? o[by] : 'Other') : 'Net sales'; (series[n] ??= Array(12).fill(0))[month(o)] += o.total; });
+    const S = Object.entries(series).map(([name, v]) => ({ name, v, c: !by ? 1 : name === 'Other' ? 0 : by === 'channel' ? CHANNEL.findIndex((q) => q[0] === name) + 1 : HOME[by].indexOf(name) + 1 })).sort((a, b) => (a.name === 'Other') - (b.name === 'Other') || sum(b.v) - sum(a.v)); D = { title: by ? `Net sales by ${DIM[by][0].toLowerCase()}` : 'Net sales', head: 'Month', time: true, labels: MON, short: M3, series: S };
+  }
+  function draw() {
+    if (!plot.clientWidth) return; g = picture(plot, form, D, { seen, one }); paint(plot, g, g.s); const i = seen ?? 11, S = D.series; says(plot, D.title, i, 12, `${MON[i]}: ${S.map((s) => `${s.name} ${dollars(s.v[i])}`).join(', ')}`);
+    if (seen === null) tip.hidden = true; else placeTip(tip, g.x(i), g.W, `<b>${MON[i]}</b>${S.map((s) => `<div class="ui-s${s.c}">${s.name}<b>${dollars(s.v[i])}</b></div>`).join('')}${S.length > 1 ? `<p>Total ${dollars(sum(S.map((s) => s.v[i])))}</p>` : ''}`);
+  }
+  function all() {
+    build(); const T = sum(D.series.map((s) => sum(s.v))); $('#t').textContent = D.title; $('#sub').textContent = `January to December 2026${only.length ? `, ${only.map((f) => f[1]).join(', ')} only` : ''}`; $('#now').innerHTML = by ? `Break down by: <b>${DIM[by][0].toLowerCase()}</b>` : 'Break down by'; pick('form', form);
+    $('#chips').innerHTML = only.map(([k, v]) => `<span class="ui-chip"><span style="padding:0 0 0 10px">${DIM[k][0]} <b>${v}</b></span><button type="button" data-k="${k}" aria-label="Show every ${DIM[k][0].toLowerCase()} again"><i data-ui-icon="x sm"></i></button></span>`).join('');
+    $('#side').classList.toggle('is-one', !by); const left = Object.keys(DIM).filter((k) => k !== by && !only.some((f) => f[0] === k)), rest = by ? HOME[by].length - 4 : 0;
+    $('#key').innerHTML = by ? `${left.length ? '<p>Press one to look inside it</p>' : ''}${D.series.map((s) => `<button type="button" class="ui-s${s.c}" data-n="${esc(s.name)}" ${s.name === 'Other' || !left.length ? 'disabled' : ''}><span>${s.name}</span><span>${dollars(sum(s.v))}</span><em>${Math.round(sum(s.v) / T * 100)}%</em>${s.name === 'Other' ? `<small>${rest} smaller ${DIM[by][1]}: ${HOME[by].slice(4).join(', ')}</small>` : ''}</button>`).join('')}` : ''; draw();
+  }
+  function menu() { $('#dims').innerHTML = `<button class="ui-menu__item" type="button" role="menuitemradio" data-v="" aria-checked="${!by}"><i data-ui-icon="check"></i><span>Nothing, one total</span></button><div class="ui-menu__sep"></div>` + Object.keys(DIM).map((k) => { const f = only.find((x) => x[0] === k); return `<button class="ui-menu__item" type="button" role="menuitemradio" data-v="${k}" aria-checked="${by === k}" ${f ? 'disabled' : ''}><i data-ui-icon="check"></i><span>${DIM[k][0]}</span><span class="ui-menu__end">${f ? `${f[1]} only` : count(k)}</span></button>`; }).join(''); }
+  menu(); $('#dims').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') menu(); });
+  $('#dims').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; by = b.dataset.v || null; one = null; ui.hide($('#dims')); all(); ui.say(D.title); });
+  /* Looking inside a part: keep only that part, and split it by the next thing that is not used yet. */
+  $('#key').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; only.push([by, b.dataset.n]); by = Object.keys(DIM).find((k) => !only.some((f) => f[0] === k)); one = null; all(); ($('#key button:not(:disabled)') ?? $('#open')).focus({ preventScroll: true }); ui.settle($('#key')); ui.say(`${b.dataset.n} only. ${D.title}`); });
+  const lit = (e) => { const n = e.target.closest('button')?.dataset.n ?? null; if (n !== one) { one = n; draw(); } }; $('#key').addEventListener('pointerover', (e) => e.pointerType === 'mouse' && lit(e)); $('#key').addEventListener('pointerleave', () => { one = null; draw(); });
+  $('#chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; only = only.filter((f) => f[0] !== k); by = k; all(); $('#open').focus(); }); $('#form').addEventListener('ui:change', (e) => { form = e.detail.value; draw(); });
+  reader(plot, { count: () => 12, at: (px) => g.at(px), read: (i) => { seen = i; draw(); } }); all(); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect an app in the chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .page > header { display: grid; gap: 6px; }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows > li:first-child { border-top: 1px solid var(--line); } .rows small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 24px 16px 48px; gap: 28px; } }
+  /* ---- this option ---- */
+  main { max-width: 760px; margin: 0 auto; padding: 32px 32px 0; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-6); } .talk { align-self: start; } .talk > * { scroll-margin-bottom: 96px; } .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; }
+  .con { display: grid; gap: var(--sp-4); padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); max-width: 560px; } .con .head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; align-items: center; } .tile { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-md); } .con li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 8px; padding: 3px 0; line-height: 20px; } .con h3 { font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; } .dock { padding-bottom: 12px; } .con { padding: 16px; } .con .btns .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+  <div class="dock"><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Message the assistant"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form></div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="sign" data-ui-strict aria-labelledby="gh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gh">Sign in to Calendar</h2></div><div class="ui-dialog__body"><p>This is the calendar’s own sign-in window. The assistant never sees your password.</p><p style="margin-top:12px"><span class="ui-person"><span class="ui-avatar ui-avatar--5">PN</span><span class="ui-two"><span>Priya Nair</span><small>priya@marlowe.example</small></span></span></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Allow reading</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const talk = $('#talk'); let card, st, timer, asked;
+const add = (h) => { talk.insertAdjacentHTML('beforeend', h); const el = talk.lastElementChild; if (talk.dataset.used) el.scrollIntoView({ block: 'nearest' }); return el; };
+const after = (yes) => { $('#after')?.remove(); add(`<div id="after" class="reply">${yes ? '<p>You are free on Thursday 7 January from 10:00 am to noon, and all of Friday morning. Fernhill Dental is open at both times.</p><p>Shall I suggest Thursday at 10:00 am to Dana Whitlock?</p>' : '<p>Without your calendar I can only say when Fernhill Dental is open: Monday to Friday, 8:30 am to 5:00 pm.</p><p>Tell me which mornings suit you, and I write to Dana Whitlock.</p>'}</div>`); };
+const line = (m, t, s) => `<div class="was" tabindex="-1">${icon(m)}<div>${t}<small>${s}</small></div></div>`, words = (t, a) => `<button class="words" type="button" data-a="${a}">${t}</button>`;
+function draw(focus) {
+  card.innerHTML = st === 'on' ? line('check', 'Calendar connected. I can read it, not change it.', words('Disconnect', 'off'))
+    : st === 'skip' ? line('minus', 'Answered without your calendar', words('Connect it now', 'connect'))
+    : st === 'admin' ? `<section class="con" aria-labelledby="ch"><div class="head"><span class="tile">${icon('calendar')}</span><h3 id="ch" tabindex="-1">Your company has not allowed Calendar yet</h3></div><p>${asked ? 'Asked Marcus Bell today. You get an email when he has decided.' : 'Marcus Bell decides which apps the assistant may use.'}</p><div class="btns">${asked ? '' : '<button class="ui-btn ui-btn--primary" data-a="ask">Ask Marcus</button>'}<button class="ui-btn" data-a="skip">Go on without it</button></div></section>`
+    : `<section class="con" aria-labelledby="ch"><div class="head"><span class="tile">${icon('calendar')}</span><h3 id="ch" tabindex="-1">Connect your calendar to answer this?</h3></div>${st === 'failed' ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p>The sign-in was not finished, so nothing is connected.</p></div></div>` : ''}<ul><li>${icon('check')}<span>Sees when you are free and what your meetings are called</span></li><li>${icon('x')}<span>Cannot add, move or delete anything</span></li></ul><div class="btns"><button class="ui-btn ui-btn--primary" data-a="connect"${st === 'busy' ? ' aria-busy="true"' : ''}>${st === 'failed' ? 'Try again' : 'Connect calendar'}</button><button class="ui-btn" data-a="skip">Not now</button></div><p class="fine">Stays connected for later chats, until you turn it off.</p></section>`;
+  if (focus) $(focus === 1 ? '.was, h3' : focus, card)?.focus({ preventScroll: true });
+}
+const set = (s, f = 1) => { st = s; draw(f); ui.say($('.was, h3', card).innerText); };
+const work = (t, f) => { clearTimeout(timer); $('#after')?.remove(); const w = add(`<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>${t}</p>`); timer = setTimeout(() => { w.remove(); f(); }, 900); };
+talk.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; talk.dataset.used = 1; if (a === 'connect') { $('#sign').returnValue = ''; ui.open('sign', b); } if (a === 'skip') { set('skip'); work('Looking up the customer', () => after(false)); } if (a === 'ask') { asked = true; draw(1); ui.toast('Sent to Marcus Bell'); } if (a === 'off') { set('skip'); $('#after')?.remove(); ui.toast('Calendar disconnected', { action: 'Undo', onAction() { set('on'); after(true); } }); } });
+$('#sign').addEventListener('close', () => { if ($('#sign').returnValue === 'yes') setTimeout(() => { set('on'); work('Reading the first week of January', () => after(true)); }); else setTimeout(() => set('failed', '[data-a=connect]')); });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; talk.dataset.used = 1; if (st === 'ask' || st === 'failed') { st = 'skip'; draw(); } $('#after')?.removeAttribute('id'); add(`<p class="said">${esc(t)}</p>`); clearTimeout(timer); const w = add('<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Working</p>'); timer = setTimeout(() => { w.remove(); add(`<p class="reply">${st === 'on' ? 'Thank you. I wrote an email to Dana Whitlock for you to check.' : 'Thank you. I use what you told me and do not look at your calendar.'}</p>`); }, 700); });
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); if ($('#sign').open) $('#sign').close(); delete talk.dataset.used; asked = false; talk.innerHTML = ''; add('<p class="said">When can I visit Fernhill Dental next week?</p>'); add('<p class="reply">To find a time, I need to see when you are free.</p>'); card = add('<div></div>'); st = { connected: 'on', skipped: 'skip', 'not-finished': 'failed', 'ask-administrator': 'admin' }[s] || 'ask'; draw(); if (st === 'on') after(true); if (st === 'skip') after(false); if (s === 'signing-in') requestAnimationFrame(() => ui.open('sign')); });
+</script>
+</body>
+</html>

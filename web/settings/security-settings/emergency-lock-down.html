@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency lock-down</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.box { width: 100%; max-width: 680px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .box h1 { margin: 0 0 6px; font-size: var(--fs-24); line-height: var(--lh-24); } .box .lead { margin: 0; color: var(--text-muted); }
+.who { display: grid; gap: var(--sp-3); } .who .ui-segment { justify-self: start; } .who .ui-combo { max-width: 400px; }
+.cut { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); min-height: 60px; } .cut p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .cut b { font-weight: var(--fw-medium); } .cut .ui-icon.is-ok { color: var(--good); } .cut .wt { color: var(--text-muted); }
+.go { display: grid; gap: var(--sp-2); } .go p { margin: 0; } .ui-dl { margin: 0; }
+@media (max-width: 640px) { .box { padding-top: var(--sp-5); } .who .ui-segment { justify-self: stretch; } .who .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="box"><div id="hd" tabindex="-1"></div>
+  <section class="who" id="w" aria-label="Who to lock"><span class="ui-segment" role="group" aria-label="Lock"><button aria-pressed="true" data-value="one">One person</button><button aria-pressed="false" data-value="all">The whole company</button></span>
+    <div class="ui-field" id="pf"><label class="ui-label" for="p">Person</label><div class="ui-combo" data-ui-combo id="pc"><div class="ui-control"><input class="ui-input" id="p" placeholder="Find a person"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show people"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div></div></section>
+  <section aria-labelledby="ct"><h2 class="h2" id="ct"></h2><div class="rows" id="cl"></div></section>
+  <div class="go" id="go"></div></main>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const P = [['Marcus Bell', 'Admin, strange sign-in at 3:12 am', [3, 12, 2, 1, 1]], ['Oluwaseun Adeyemi-Blackwood', 'Contractor', [2, 4, 0, 1, 0]], ['Dana Whitlock', 'Finance', [2, 7, 1, 0, 0]], ['Hannah Park', 'Operations', [1, 0, 0, 0, 0]], ['Tomasz Zielinski', 'Contractor', [2, 1, 1, 0, 0]]];
+const ALL = [96, 214, 11, 6, 3];
+$('pc').querySelector('.ui-listbox').innerHTML = P.map((p, i) => `<div class="ui-option" role="option" data-value="${i}" data-label="${p[0]}" aria-selected="${!i}"><span class="ui-two"><span>${p[0]}</span><small>${p[1]}</small></span></div>`).join('');
+const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const C = [['Signed-in devices', (n) => `${pl(n, 'device is', 'devices are')} signed out at once`, 'devices signed out'], ['Password', (n, all) => all ? 'Everyone chooses a new one' : 'Stops working. A new one is needed to come back', 'Password stopped'], ['Shared links', (n) => `${pl(n, 'link stops', 'links stop')} opening for people outside`, 'links stopped'], ['Connected apps', (n) => `${pl(n, 'app loses', 'apps lose')} access`, 'apps cut off'], ['Access keys', (n) => `${pl(n, 'key stops', 'keys stop')}. Whatever uses it stops too`, 'keys stopped'], ['Mail forwarding', (n) => `${pl(n, 'rule', 'rules')} that sends mail outside is switched off`, 'forwarding switched off']];
+let all = false, who = 0, off = new Set(), phase = 'plan', done = 0, back = new Set(), t = 0;
+const cnt = (k) => { const a = all ? ALL : P[who][2]; return k === 1 ? 1 : a[k ? k - 1 : 0]; }, name = () => all ? 'the whole company' : P[who][0], use = () => C.map((c, k) => k).filter((k) => cnt(k)), first = () => all ? 'Everyone but you' : P[who][0].split(' ')[0];
+const ok = '<svg class="ui-icon is-ok" role="img" aria-label="Done"><use href="#i-check-circle"/></svg>';
+function draw() { const ks = use(), doing = ks.filter((k) => !off.has(k)); $('w').hidden = phase !== 'plan'; $('pf').hidden = all;
+  $('hd').innerHTML = phase === 'plan' ? '<h1>Lock down now</h1><p class="lead">For a stolen laptop, a leaked password or somebody inside who should not be. It cuts every way in at once. Nothing is deleted.</p>' : phase === 'run' ? `<h1>Locking ${esc(name())}</h1><p class="lead">This takes a few seconds. You can close the page, it carries on.</p>` : `<h1>${all ? 'The whole company is' : `${esc(name())} is`} locked down</h1><p class="lead">Today at 2:40 pm, by you. ${all ? '47 people have' : `${first()} has`} been told by text message, and the other owners by email.</p>`;
+  $('ct').textContent = phase === 'plan' ? 'What stops' : phase === 'run' ? `${done} of ${doing.length}` : 'What stopped';
+  $('cl').innerHTML = (phase === 'plan' ? ks : doing).map((k, i) => { const n = cnt(k), [t1, f] = C[k]; if (phase === 'plan') return `<label class="cut"><input class="ui-check" type="checkbox" data-k="${k}"${off.has(k) ? '' : ' checked'}><span><b>${t1}</b><p>${f(n, all)}</p></span></label>`;
+    return `<div class="cut">${phase === 'run' ? (i < done ? ok : i === done ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : '<span></span>') : back.has(k) ? '<span></span>' : ok}<span><b>${t1}</b><p>${phase === 'run' && i >= done ? (i === done ? 'Stopping' : 'Waiting') : back.has(k) ? 'Working again' : k === 1 ? 'Stopped' : `${n} stopped`}</p></span>${phase === 'done' && k > 1 ? `<button class="ui-btn ui-btn--sm" data-b="${k}" aria-label="${back.has(k) ? 'Stop again' : 'Bring back'}: ${t1}">${back.has(k) ? 'Stop again' : 'Bring back'}</button>` : ''}</div>`; }).join('');
+  $('go').innerHTML = phase === 'plan' ? `<button class="ui-btn ui-btn--danger ui-btn--xl ui-btn--wrap" id="run"${doing.length ? '' : ' disabled'}>Lock ${esc(all ? 'the whole company' : name())} out now</button><p class="ui-small ui-muted">${all ? 'You stay signed in here. Orders from the online shop keep coming in.' : `${first()} sees “Your admin locked this account” and your name.`} You can let them back in at any time.</p>` : phase === 'done' ? `<h2 class="h2">Next</h2><div class="rows" style="margin:0"><div class="set"><div><b class="t">Look at what happened since 3:12 am</b><p>${all ? '418 changes by 31 people' : '14 changes, among them a new bank account on supplier Tarn Timber'}</p></div><button class="ui-btn ui-btn--sm" data-say="The change history opens here, already filtered">Open</button></div><div class="set"><div><b class="t">Let ${all ? 'people' : esc(first())} back in</b><p>With a new password and a second step, on a device they have with them.</p></div><button class="ui-btn ui-btn--sm" id="let">Send the way back in</button></div></div>` : ''; }
+function run() { phase = 'run'; done = 0; draw(); $('hd').focus(); const n = use().filter((k) => !off.has(k)).length; clearInterval(t); t = setInterval(() => { done++; if (done >= n) { clearInterval(t); phase = 'done'; back.clear(); draw(); $('hd').focus(); ui.settle($('go')); ui.say('Locked down'); } else draw(); }, 420); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'run') run(); else if (b.dataset.b) { const k = +b.dataset.b; back.has(k) ? back.delete(k) : back.add(k); draw(); document.querySelector(`[data-b="${k}"]`).focus(); } else if (b.id === 'let') { b.textContent = 'Sent'; b.disabled = true; ui.toast(all ? 'Sent to 47 people by text message' : `Sent to ${first()}’s phone, ending 006`); } });
+document.addEventListener('change', (e) => { const k = e.target.dataset.k; if (k === undefined) return; e.target.checked ? off.delete(+k) : off.add(+k); $('run').disabled = use().every((x) => off.has(x)); });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) { all = e.detail.value === 'all'; off.clear(); draw(); } else if (e.target.id === 'pc' && e.detail.value !== '' && P[e.detail.value]) { who = +e.detail.value; off.clear(); draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(t); all = s === 'whole-company'; document.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'all') === all))); phase = s === 'locked' ? 'done' : 'plan'; draw(); });
+draw();
+</script>
+</body>
+</html>

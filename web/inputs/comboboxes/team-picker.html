@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 480px; margin: 0 auto; padding: 40px 20px 48px; }
+  .ui-combo > :is(.ui-help, .ui-error) { min-height: 18px; margin-top: 6px; }
+  .ui-combo > .ui-control > input { text-overflow: ellipsis; }
+  /* The list: a thin busy line, the rows, and one line that says how many there are */
+  .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(var(--tall, 400px), var(--room, 100dvh)); overflow: hidden; }
+  .pick[popover]:not(:popover-open) { display: none; }
+  .ui-combo:has(> .pick:popover-open) > :is(.ui-help, .ui-error) { visibility: hidden; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
+  .pick [role="group"] { background: inherit; }
+  .pick [role="group"] + [role="group"] { margin-top: 4px; }
+  .pick .ui-option { min-height: 48px; }
+  .pick .ui-option[aria-disabled="true"]:hover { background: none; }
+  .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .ui-option__end { max-width: 44%; white-space: normal; text-align: right; line-height: 18px; }
+  /* A row that is always in sight, whatever the list above it does */
+  .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
+  .pick [role="group"]:first-child.pick__last { margin-top: -4px; border-top: 0; }
+  .pick__foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pick__foot:empty { display: none; }
+  .pick__busy { position: absolute; inset: 0 0 auto; height: 2px; z-index: 2; overflow: hidden; background: var(--wash-2); }
+  .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
+  @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .pick .ui-option__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ui-option--note { cursor: default; color: var(--text-muted); }
+  .full .ui-command__head { padding-left: 4px; }
+  /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  /* On a phone the field only opens the full screen, but it is not a read-only field and must not look like one */
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):not(:focus-within) { background: var(--surface); border-color: var(--line-field); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly]):focus-within { background: var(--surface); }
+  .ui-combo > .ui-control:has(> .ui-input[readonly][aria-invalid="true"]) { border-color: var(--bad); }
+  @media (max-width: 640px) {
+    .stage { padding: 24px 16px 40px; }
+    .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
+    .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  }
+  /* One working field with its list open, and the other forms of the same field beside it */
+  .sheet { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 440px); justify-content: center; gap: 28px 64px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 48px; min-height: 620px; } .sheet__more { display: grid; gap: 28px; align-content: start; }
+  .pick[popover] { --tall: 520px; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  /* A team row: press it to choose the team, press its arrow to look inside */
+  .in { position: relative; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -4px; border-radius: var(--r-md); color: var(--text-muted); } .in:hover { background: var(--wash-3); color: var(--text); } .in::before { content: ""; position: absolute; inset: -4px; }
+  .pick .ui-option__end { display: flex; align-items: center; gap: 6px; } .pick .ui-option--up { min-height: 40px; color: var(--text-muted); }
+  /* Who that is: the answer to "who gets this?" stands under the field */
+  .who { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); } .who__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .who ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px var(--sp-4); margin: var(--sp-1) 0 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+  .mixed .ui-token .ui-icon { color: var(--text-muted); } .mixed .ui-listbox .ui-option { min-height: 44px; }
+  @media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; } .sheet__open { min-height: 470px; } }
+  @media (max-width: 640px) { .sheet__open { min-height: 0; } .in { width: 44px; height: 44px; } .who ul { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <h1 class="ui-sr">Team picker</h1>
+  <figure class="sheet__open"><figcaption>One team</figcaption><div class="ui-field"><label class="ui-label" for="team">Team</label><div class="ui-combo" id="field"></div></div><div class="who" id="who"></div></figure>
+  <div class="sheet__more">
+    <figure><figcaption>Teams and people in one field</figcaption><div class="ui-field"><label class="ui-label" for="share">Share with</label><div class="ui-combo mixed" data-ui-combo data-ui-multi id="mixed"><div class="ui-control"><input class="ui-input" id="share" placeholder="Add a team or a person" aria-describedby="reach"></div><div class="ui-listbox" role="listbox" aria-label="Teams and people" id="mixlist"></div></div><p class="ui-help" id="reach"></p></div></figure>
+    <figure><figcaption>Chosen</figcaption><div class="ui-field"><label class="ui-label" for="t-chosen">Team</label><div class="ui-combo" id="f-chosen"></div></div></figure>
+    <figure><figcaption>Error</figcaption><div class="ui-field"><label class="ui-label" for="t-error">Team</label><div class="ui-combo" id="f-error"></div></div></figure>
+    <figure><figcaption>Disabled</figcaption><div class="ui-field"><label class="ui-label" for="t-off">Team</label><input class="ui-input" id="t-off" value="Finance" disabled aria-describedby="off-h"><p class="ui-help" id="off-h">Invoices always go to Finance.</p></div></figure>
+  </div>
+</main>
+<script>
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, D = ui.date, at = (id) => document.getElementById(id);
+
+  /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const split = (q) => fold(q).split(/[\s\-,.·’'&]+/).filter(Boolean);
+  const digits = (s) => s.replace(/\D/g, '');
+  /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
+  const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** Each typed word needs a word of its own: "sarah s" is not Sarah alone. True when the names have enough words for those that start alike. */
+  const enough = (w, names) => w.every((x) => { const k = w.filter((y) => y.startsWith(x)).length; return k < 2 || split(names).filter((y) => y.startsWith(x)).length >= k; });
+  /** The text as safe HTML with the matching word starts in <mark>. */
+  function hit(text, q) {
+    const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
+    const plain = [...text].map((c) => fold(c)[0] ?? c).join(''), at = new RegExp(`(^|[^a-z0-9])(${w.map((x) => x.replace(/[^a-z0-9]/g, '\\$&')).join('|')})`, 'g');
+    let out = '', from = 0;
+    for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
+    return out + esc(text.slice(from));
+  }
+  const count = (n) => n.toLocaleString('en-AU');
+
+  /* ---------- The field. A list under it on a wide screen, a full screen with its own text box on a phone. ----------
+     o.search(q) answers { rows, total }; o.view(q, answer) says what to show: [{ label, rows: [{ html, off, run }] }] and a foot line. */
+  function combo(root, o) {
+    const id = o.id;
+    root.innerHTML = `<div class="ui-control${o.small ? ' ui-control--sm' : ''}">${o.icon ? ui.icon(o.icon) : ''}<input class="ui-input" id="${id}" placeholder="${esc(o.placeholder)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear ${esc(o.name)}" hidden>${ui.icon('x', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-arrow tabindex="-1" aria-label="Show ${esc(o.many)}">${ui.icon('chevron-down', 'sm')}</button></div>
+      <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-list" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      <p class="ui-help" id="${id}-help"></p>
+      <dialog class="ui-dialog ui-dialog--command full" aria-label="Choose ${esc(o.name)}">
+        <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form">${ui.icon('arrow-left')}</button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="${esc(o.placeholder)}" aria-label="Choose ${esc(o.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden>${ui.icon('x')}</button></div>
+        <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-full" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      </dialog>`;
+    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), arrow = $('[data-arrow]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
+    let value = null, typed = false, kept = '', live = null; // live: the surface that is open; kept: words typed on the full screen and not used yet
+    const surface = (text, wrap) => {
+      const list = $('[role="listbox"]', wrap), foot = $('.pick__foot', wrap), busy = $('.pick__busy', wrap);
+      let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
+      const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
+      const run = (r) => r.run(me);
+      const draw = ({ groups, foot: line = '', first = true, current, say }) => {
+        rows = []; list.innerHTML = groups.map((g) => {
+          const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
+          return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
+        }).join('');
+        foot.textContent = line; list.scrollTop = 0; const now = current ? rows.findIndex((r) => r.record === current) : -1;
+        if (me.popup) fit();
+        nav.set(now >= 0 ? list.querySelector(`[data-i="${now}"]`) : first ? nav.all()[0] : null, now >= 0);
+        clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
+        const only = nav.all(); if (queued && only.length === 1 && rows[+only[0].dataset.i].record) run(rows[+only[0].dataset.i]); queued = false;
+      };
+      /** Asks 100 ms after the last key. The old rows stay until the new ones are there; an answer to an older question is thrown away. */
+      const ask = (q, now) => {
+        const mine = ++job; clearTimeout(wait); clearTimeout(slow); busy.hidden = true;
+        if (!q.trim()) { pending = false; draw(o.before(value)); return; }
+        pending = true; slow = setTimeout(() => { busy.hidden = false; }, 400);
+        wait = setTimeout(async () => {
+          let next; try { next = o.view(q, await o.search(q)); } catch { next = o.failed(q, () => ask(q, true)); }
+          if (mine !== job) return; clearTimeout(slow); busy.hidden = true; pending = false; draw(next);
+        }, now ? 0 : 100);
+      };
+      text.addEventListener('keydown', (e) => {
+        if (e.isComposing || !me.isOpen()) return;
+        if (e.key === 'Enter' && pending) { e.preventDefault(); e.stopImmediatePropagation(); queued = true; }
+        else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); if (nav.all().length) { nav.set(nav.all()[0]); if (o.checkFirst) hf.announce(o.checkFirst); } }
+        else if (e.key === 'Tab' && !e.shiftKey && !pending && nav.active && rows[+nav.active.dataset.i].record && me.popup) run(rows[+nav.active.dataset.i]);
+      }, true);
+      const me = { patch: (record, html) => rows.forEach((r, i) => { if (r.record === record) list.querySelector(`[data-i="${i}"]`).innerHTML = html(r); }), text, wrap, list, nav, ask, draw, stop: () => { job++; clearTimeout(wait); clearTimeout(slow); clearTimeout(speak); busy.hidden = true; pending = queued = false; nav.set(null); }, isOpen: () => live === me };
+      return me;
+    };
+
+    /** The list never covers the field: it is as tall as the larger space above or below it, and it has a limit. */
+    const fit = () => { const b = box.getBoundingClientRect(); under.wrap.style.setProperty('--room', `${Math.max(innerHeight - b.bottom, b.top) - 16}px`); under.wrap.style.width = `${b.width}px`; ui.place(under.wrap, box, { width: true }); };
+    const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
+    input.setAttribute('aria-describedby', help.id);
+    const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
+    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; arrow.hidden = !!input.value; };
+    const put = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
+    wipe.addEventListener('click', () => { put(''); over.text.focus(); over.ask('', true); });
+    const tell = (text = '', bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
+
+    function open(q = '', quiet) {
+      if (live) return; input.setAttribute('aria-expanded', true);
+      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); put(q); if (!quiet) over.text.select(); over.text.focus(); over.ask(q, true); return; }
+      live = under; fit(); ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
+    }
+    function shut() {
+      const was = live; if (!was) return; live = null; was.stop(); input.setAttribute('aria-expanded', false);
+      if (was === over) { ui.close(dialog); input.focus({ preventScroll: true }); } else ui.hide(under.wrap);
+    }
+    function set(record, quiet) {
+      value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record); rest();
+    }
+    /** A chosen record is one piece: it is selected, so the next letter starts a new search instead of being added to the name. Its start stays in sight. */
+    const rest = () => { if (!value || document.activeElement !== input) return; input.setSelectionRange(0, narrow.matches ? 0 : input.value.length, 'backward'); input.scrollLeft = 0; };
+    under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
+    over.text.addEventListener('input', () => { put(over.text.value); over.ask(kept); });
+    input.addEventListener('keydown', (e) => {
+      if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); e.stopImmediatePropagation(); open(typed ? input.value : ''); }
+      else if (narrow.matches && !live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(''); }
+      else if (e.key === 'Escape' && live) { e.preventDefault(); shut(); }
+      else if (e.key === 'Escape' && typed) { e.preventDefault(); set(value, true); }
+    }, true);
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clear]')) return; const by = e.target.closest('[data-arrow]');
+      if (by && live) { shut(); input.focus(); return; }
+      if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : '');
+    });
+    clear.addEventListener('click', () => { set(null); input.focus(); });
+    for (const b of [clear, arrow]) b.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the focus in the text box
+    input.addEventListener('blur', () => { if (live === over || document.activeElement === input) return; if (live) shut(); leave(); });
+    document.addEventListener('pointerdown', (e) => { if (live === under && document.activeElement !== input && !root.contains(e.target)) shut(); });
+    /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
+    const leave = () => { if (!typed) return; if (!input.value.trim()) set(null); else { const m = o.unfinished(input.value.trim()); if (m) tell(m, true); } };
+    dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });
+    for (const s of [under, over]) for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-autocomplete': 'list', 'aria-controls': s.list.id })) s.text.setAttribute(k, v);
+    over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
+    addEventListener('resize', () => { if (live === under) fit(); });
+    narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
+    return { set, redraw() { live?.ask('', true); }, get isOpen() { return !!live; }, focus() { input.focus({ preventScroll: true }); rest(); }, hold(q, keep) { if (!keep) value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; },
+      /** As if somebody typed q. quiet: when the page opens with it. */
+      type(q, quiet) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q, quiet); }, patch: (record, html) => live?.patch(record, html), retype(q) { if (live === over) put(q); else { typed = true; input.value = q; } live.ask(q, true); } };
+  }
+  /** The first look at the page: the list is already open. On a phone that would cover everything, so there it waits for a press. */
+  const showing = (state) => hf.preview || state !== 'default' || !matchMedia('(max-width: 640px)').matches;
+
+  /* ---------- The company: teams inside teams. People belong to the smallest team; a larger one has everybody in the teams inside it. ---------- */
+  const T = (name, lead, people, inside = [], more) => ({ name, lead, own: people, inside, ...more });
+  const TREE = [
+    T('Customer care', 'Priya Patel', '', [T('Support', 'James Chen', 'James Chen,Emma Wilson,Tom Baker,Nadia Rossi,Ben Foster,Chloe Martin,Yusuf Khan,Grace Turner'), T('Billing', 'Olivia Garcia', 'Olivia Garcia,Priya Patel,Daniel Hughes,Ruth Allen'), T('Technical', 'Emma Wilkinson', 'Emma Wilkinson,Liam O’Brien,Aisha Bello')]),
+    T('Finance', 'Helen Moore', 'Helen Moore,Peter Lang,Mina Shah,Oscar Reid,Laura King'),
+    T('Marketing', 'Sofia Lopez', 'Sofia Lopez,Jack Green,Anna Kowalski'),
+    T('Operations', 'Mark Davis', '', [T('Deliveries', 'Carlos Vega', 'Carlos Vega,Ian Scott,Megan Price,Leo Brown,Fatima Noor,Dean Walsh'), T('Purchasing', 'Diana Wood', 'Diana Wood,Aaron Lee'), T('Warehouse', 'Mark Davis', '', [T('Day shift', 'Mark Davis', 'Mark Davis,Kevin Hall,Wendy Clark,Samuel Adu,Jane Morris,Victor Hill,Lucy Bennett,Paul Young'), T('Night shift', 'Rebecca Stone', 'Rebecca Stone,George Ward,Elena Popa,Frank White,Tariq Aziz')])]),
+    T('Sales', 'David Lee', '', [T('Shop', 'Rachel Adams', 'Rachel Adams,Nicole Evans,John Stevens,Maria Santos,Eric Cooper'), T('Trade accounts and wholesale partners', 'David Lee', 'David Lee,Susan Parker,Anthony Reed')]),
+  ];
+  const TEAMS = []; const walk = (t, up) => { t.up = up; t.path = up ? [...up.path, up.name] : []; TEAMS.push(t); t.inside.forEach((x) => walk(x, t)); t.people = [...new Set([...t.own.split(',').filter(Boolean), ...t.inside.flatMap((x) => x.people)])]; t.text = words(`${t.name} team`); };
+  TREE.forEach((t) => walk(t, null));
+  const byName = (n) => TEAMS.find((t) => t.name === n), YOURS = [byName('Support'), byName('Technical')];
+  const heads = (n) => `${n} ${n === 1 ? 'person' : 'people'}`, whole = (t) => heads(t.people.length);
+  const tint = (n) => ([...n].reduce((s, c) => s + c.charCodeAt(0), 0) % 6) + 1, short = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+  const face = (n, cls = '') => `<span class="ui-avatar ui-avatar--${tint(n)} ${cls}" aria-hidden="true">${esc(short(n))}</span>`;
+  const mark = `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('users', 'sm')}</span>`;
+
+  /** A field for one team. It keeps the place where somebody was looking until it closes. */
+  function team(root, id, more = {}) {
+    let here = null; // the team whose inside is shown; null is the top
+    const row = (t, { q = '', all, path } = {}) => ({ record: t, on: field.value === t, run: () => { here = null; field.set(t); },
+      html: `${mark}<span class="ui-two"><span>${all ? `Everybody in ${esc(t.name)}` : hit(t.name, q)}</span><small>${whole(t)}${path && t.path.length ? ` · ${esc(t.path.join(', '))}` : t.inside.length ? ` · ${t.inside.length} teams inside` : ''}</small></span><span class="ui-option__end">${field.value === t ? ui.icon('check', 'sm') : ''}${t.inside.length && !all ? `<span class="in" data-in="${TEAMS.indexOf(t)}" title="Look inside ${esc(t.name)}">${ui.icon('chevron-right', 'sm')}</span>` : ''}</span>` });
+    const to = (t) => { here = t; field.redraw(); };
+    const field = combo(root, { id, name: 'team', many: 'Teams', placeholder: 'Search teams', icon: 'users', hint: '',
+      search: (q) => new Promise((yes) => setTimeout(() => { const w = split(q); yes(TEAMS.filter((t) => w.every((x) => t.text.includes(` ${x}`))).sort((a, b) => fold(b.name).startsWith(w[0]) - fold(a.name).startsWith(w[0]) || a.name.localeCompare(b.name))); }, 60)),
+      label: (t) => t.name,
+      after: (t) => `${whole(t)}${t.path.length ? ` · part of ${esc(t.path.at(-1))}` : ''} · led by ${esc(t.lead)}`,
+      unfinished: () => 'Choose a team from the list',
+      before: (now) => (here ? { current: here, say: `Inside ${here.name}. ${here.inside.length} teams.`, foot: '', groups: [
+          { rows: [{ up: true, run: () => to(here.up), html: `${ui.icon('arrow-left', 'sm')}<span class="ui-option__text">${here.up ? esc(here.up.name) : 'All teams'}</span>` }] },
+          { label: [...here.path, here.name].join(' › '), rows: [row(here, { all: true }), ...here.inside.map((t) => row(t))] }] }
+        : { first: false, foot: '', say: `${TREE.length} teams, and your ${YOURS.length} first`, groups: [{ label: 'Your teams', rows: YOURS.map((t) => row(t, { path: true })) }, { label: 'All teams', rows: TREE.map((t) => row(t)) }] }),
+      view: (q, found) => { here = null; return found.length ? { groups: [{ rows: found.map((t) => row(t, { q, path: true })) }], say: `${found.length} teams` } : { say: 'No team by that name', groups: [{ rows: [{ note: true, html: `<span class="ui-two"><span>No team matches “${esc(q.trim())}”</span><small>Look for the department instead</small></span>` }] }] }; },
+      failed: () => ({ groups: [{ rows: [{ note: true, html: 'Search failed' }] }] }), ...more });
+    /* The arrow at the end of a row, by mouse or finger, and the arrow keys, which do the same. */
+    root.addEventListener('click', (e) => { const b = e.target.closest('[data-in]'); if (b) { e.preventDefault(); e.stopPropagation(); to(TEAMS[b.dataset.in]); } }, true);
+    root.addEventListener('keydown', (e) => { if (!field.isOpen || !/^Arrow(Left|Right)$/.test(e.key)) return; const x = e.target, active = at(x.getAttribute('aria-activedescendant') ?? '');
+      if (e.key === 'ArrowRight' && x.selectionEnd === x.value.length) { const b = active?.querySelector('[data-in]'); if (b) { e.preventDefault(); e.stopPropagation(); to(TEAMS[b.dataset.in]); } }
+      else if (e.key === 'ArrowLeft' && here) { e.preventDefault(); e.stopPropagation(); to(here.up); } }, true);
+    at(id).addEventListener('blur', () => { if (!field.narrow) here = null; });
+    return { ...field, get value() { return field.value; }, inside: (t) => { here = t; field.open('', true); } };
+  }
+
+  /* ---------- Under the chosen team: who is in it. A team is a promise that these people will see it. ---------- */
+  function who(t) {
+    const w = at('who'); if (!t) { w.innerHTML = ''; return; } const p = [t.lead, ...t.people.filter((x) => x !== t.lead)];
+    w.innerHTML = `<div class="who__line"><span class="ui-avatars">${p.slice(0, 5).map((n) => face(n)).join('')}${p.length > 5 ? `<span class="ui-avatar">+${p.length - 5}</span>` : ''}</span><button class="ui-btn ui-btn--link ui-btn--fold" type="button" aria-expanded="false" aria-controls="members">See who is in it</button></div><ul id="members" hidden>${p.map((n) => `<li class="ui-person">${face(n)}<span class="ui-two"><span>${esc(n)}</span>${n === t.lead ? '<small>Leads the team</small>' : ''}</span></li>`).join('')}</ul>`;
+    $('button', w).onclick = (e) => { const l = at('members'); l.hidden = !l.hidden; e.currentTarget.setAttribute('aria-expanded', !l.hidden); e.currentTarget.textContent = l.hidden ? 'See who is in it' : 'Hide the names'; };
+  }
+  const main = team(at('field'), 'team', { change: who });
+  team(at('f-chosen'), 't-chosen').set(byName('Warehouse'), true);
+  const wrong = team(at('f-error'), 't-error'); wrong.hold('suport'); wrong.tell('Choose a team from the list', true);
+
+  /* ---------- Teams and people in one field: teams first, and the number says how many people that is in all ---------- */
+  const PEOPLE = [...new Set(TEAMS.flatMap((t) => t.people))].sort(), leaf = (n) => TEAMS.find((t) => !t.inside.length && t.people.includes(n)).name;
+  at('mixlist').innerHTML = `<div class="ui-listbox__label">Teams</div>${[...TEAMS].sort((a, b) => a.name.localeCompare(b.name)).map((t) => `<div class="ui-option" role="option" aria-selected="${t.name === 'Finance'}" data-value="t:${esc(t.name)}" data-label="${esc(t.name)}">${mark}<span class="ui-two"><span>${esc(t.name)}</span><small>${whole(t)}</small></span></div>`).join('')}<div class="ui-listbox__label">People</div>${PEOPLE.map((n) => `<div class="ui-option" role="option" aria-selected="${n === 'James Chen'}" data-value="p:${esc(n)}" data-label="${esc(n)}">${face(n)}<span class="ui-two"><span>${esc(n)}</span><small>${esc(leaf(n))}</small></span></div>`).join('')}`;
+  const reach = () => { const v = [at('mixed').uiValue ?? []].flat(), all = new Set(v.flatMap((x) => (x[0] === 't' ? byName(x.slice(2))?.people ?? [] : [x.slice(2)]))); at('reach').textContent = all.size ? `${heads(all.size)} will see it` : 'Only you can see it'; };
+  at('mixed').addEventListener('ui:change', reach);
+
+  addEventListener('DOMContentLoaded', () => { queueMicrotask(reach); const s = ui.state;
+    if (s === 'chosen') { main.set(byName('Support'), true); who(byName('Support')); $('#who button').click(); return; }
+    if (s === 'closed' || !showing(s)) return;
+    if (hf.preview) main.box.classList.add('is-focus'); else if (s !== 'default') main.input.focus({ preventScroll: true });
+    if (s === 'inside') main.inside(byName('Operations')); else if (s === 'typing') main.type('sh', true); else if (s === 'no-match') main.type('legal', true); else main.open('', true);
+  });
+</script>
+</body>
+</html>

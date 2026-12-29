@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced search form: orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); } h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); margin-bottom: var(--sp-5); }
+  .simple { display: flex; gap: var(--sp-2); max-width: 720px; } .simple .ui-control { flex: 1; min-width: 0; } .under { margin: var(--sp-2) 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); } .is-wide { grid-column: span 2; } .grid .ui-field { min-width: 0; align-content: start; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--sp-2); color: var(--text-muted); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } fieldset > legend { margin-bottom: 6px; padding: 0; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .go .ui-btn--primary { min-width: 168px; font-variant-numeric: tabular-nums; }
+  .hint { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .hint p { margin: 0; color: var(--text-muted); }
+  /* The search, written out. Each part opens the form at its own field. */
+  .said { margin: 0 0 var(--sp-4); font-size: var(--fs-20); line-height: 32px; overflow-wrap: anywhere; text-wrap: pretty; } .said button { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-decoration-thickness: 1px; text-underline-offset: 5px; } .said button:hover { color: var(--accent); text-decoration-color: currentColor; } .said button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-2); } .sum h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; outline: 0; } .sum p { margin: 0; color: var(--text-muted); } .sum .ui-btn { margin-left: auto; }
+  .more { margin-top: var(--sp-3); }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 104px; } .grid { grid-template-columns: minmax(0, 1fr); } .is-wide { grid-column: auto; } .simple { flex-wrap: wrap; }
+    /* The answer to every change stays in sight above the thumb */
+    .go { position: sticky; bottom: 0; z-index: 3; margin: var(--sp-5) calc(var(--sp-4) * -1) 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top-color: var(--line-press); } .go .ui-btn--primary { flex: 1; } .hint { order: -1; width: 100%; } .hint:empty { display: none; } .said { font-size: var(--fs-16); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="plain" hidden>
+    <div class="head"><h1>Orders</h1></div>
+    <form class="simple" id="quick" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q0" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search orders" aria-label="Search orders"></div><button class="ui-btn ui-btn--lg">Search</button></form>
+    <p class="under"><button class="ui-btn ui-btn--link" type="button" id="open">Advanced search</button></p>
+  </section>
+  <form id="form" role="search" aria-labelledby="title" novalidate>
+    <div class="head"><h1 id="title">Advanced search</h1><button class="ui-btn ui-btn--link" type="button" id="close">Simple search</button></div>
+    <div class="grid">
+      <div class="ui-field is-wide"><label class="ui-label" for="words">Words</label><input class="ui-input" id="words" autocomplete="off" spellcheck="false" aria-describedby="words-h"><p class="ui-help" id="words-h">Items, names, notes and addresses. You can use OR, “exact words” and -without.</p></div>
+      <div class="ui-field"><label class="ui-label" for="no">Order number</label><input class="ui-input" id="no" inputmode="text" autocomplete="off" placeholder="4120 or 4100-4150" aria-describedby="no-e"><p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number, or two with a dash: 4100-4150</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="cust">Customer</label><div class="ui-combo" data-ui-combo id="custbox"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Any customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="custlist"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="pay">Payment</label><span class="ui-select"><select id="pay"><option value="">Any</option><option value="unpaid">Unpaid</option><option value="overdue">Overdue</option><option value="part-paid">Part paid</option><option value="paid">Paid</option><option value="refunded">Refunded</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="pack">Packing</label><span class="ui-select"><select id="pack"><option value="">Any</option><option value="to pack">To pack</option><option value="part sent">Part sent</option><option value="on hold">On hold</option><option value="sent">Sent</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="when">Placed</label><div class="ui-control" data-ui-date="range" id="whenbox"><input class="ui-input" id="when" placeholder="Such as November"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <fieldset class="ui-field"><legend class="ui-label">Total</legend><div class="pair"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="min" inputmode="decimal" autocomplete="off" aria-label="Total from"></div><span>to</span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="max" inputmode="decimal" autocomplete="off" aria-label="Total to" aria-describedby="max-e"></div></div><p class="ui-error" id="max-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+      <div class="ui-field"><label class="ui-label" for="from">Came from</label><span class="ui-select"><select id="from"><option value="">Anywhere</option><option value="trade">Trade account</option><option value="online">Online shop</option><option value="shop">Shop counter</option></select></span></div>
+    </div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="run">Search</button><button class="ui-btn ui-btn--lg" type="button" id="wipe">Clear form</button><div class="hint" id="hint"></div></div>
+  </form>
+  <section id="found" hidden></section>
+  <p class="ui-sr" role="status" id="status"></p>
+</main>
+<script>
+{
+  /* ---- the shop: 3,400 items, made the same way every time ---- */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ITEMS = [];
+  const PREFIX = { Paper: 'PA', Pens: 'PE', Notebooks: 'NB', Filing: 'FI', 'Desk accessories': 'DA', 'Envelopes and labels': 'EL', 'Ink and toner': 'IN', Furniture: 'FU' };
+  const maker = (cat, pic, name) => ({ Paper: /Recycled|Copy/.test(name) ? 'Harlow Paper Mill' : 'Westgate Papers', Pens: /marker|Highlighter/.test(name) ? 'Brightline' : 'Penrose Pens', Notebooks: /Recycled|Legal/.test(name) ? 'Harlow Paper Mill' : 'Fieldnote Press', Filing: 'Archway Filing', 'Envelopes and labels': 'Westgate Papers', 'Ink and toner': 'Clearprint Supplies', Furniture: 'Standish Furniture' })[cat] ?? 'Archway Filing';
+  const count = {}, HUES = { black: 8, white: 0, grey: 7, blue: 1, red: 5, green: 6, yellow: 4, orange: 2, purple: 3, pink: 5, kraft: 2, cream: 4, oak: 4, walnut: 2, silver: 7, clear: 0, cyan: 1, magenta: 5 };
+  const add = (cat, pic, hue, name, price, about, sold = 0, stock) => {
+    const n = count[cat] = (count[cat] ?? 1000) + 1, r = rnd();
+    ITEMS.push({ i: ITEMS.length, cat, pic, hue: HUES[hue] ?? hue, name, price: Math.round(price * 20) / 20, about, code: `${PREFIX[cat]}-${n}`, maker: maker(cat, pic, name),
+      stock: stock ?? (r < .07 ? 0 : r < .16 ? Math.ceil(r * 40) : Math.round(12 + rnd() * 380)), sold: Math.round(sold * 10 + rnd() * 30) });
+  };
+  const each = (packs, rate, make) => { for (const p of packs) make(p, rate * Math.pow(p, .86)); }, colours = (s) => s.split(', ');
+  for (const [n, hue, rate, about, sold] of [
+    ['Copy paper, white', 0, 1, 'Everyday paper for printers and copiers. Does not jam.', 98], ['Recycled copy paper, white', 6, 1.1, '100% recycled, and just as white.', 80], ['Premium printer paper, white', 1, 1.7, 'Smooth and heavy, for reports and proposals.', 62],
+    ['Photo paper, gloss', 3, 5.2, 'Dries at once and keeps its colour.', 44], ['Photo paper, matt', 3, 4.9, 'No glare, for prints behind glass.', 35], ['Presentation card, white', 0, 3.4, 'Stiff card for covers and signs.', 30], ['Letterhead paper, cream', 4, 2.6, 'Lightly textured, for letters that matter.', 21],
+  ]) for (const [size, k] of [['A4', 1], ['A3', 2], ['A5', .6]]) for (const g of [80, 120]) each([100, 500, 2500], rate * k * g / 80 * .12, (p, price) => add('Paper', 'paper', hue, `${n}, ${size}, ${g} gsm, ${p} sheets`, price, about, sold - Math.abs(k - 1) * 10 - g / 10 - Math.abs(p - 500) / 200));
+  for (const c of colours('blue, green, yellow, pink, orange, purple, grey, red')) for (const [size, k] of [['A4', 1], ['A3', 2]]) each([100, 500], .19 * k, (p, price) => add('Paper', 'paper', c, `Coloured paper, ${c}, ${size}, 80 gsm, ${p} sheets`, price, 'For notices, flyers and craft.', 26 - k * 3));
+  for (const [n, pic, rate, about, sold] of [['Ballpoint pen', 'pen', .6, 'The everyday pen. Writes for two kilometres.', 97], ['Gel pen', 'pen', 1.6, 'Smooth, dark and quick to dry.', 88], ['Rollerball pen', 'pen', 2.4, 'Flows like ink, with no pressure.', 52], ['Fineliner', 'pen', 1.9, 'A fine tip for drawing and notes.', 41], ['Highlighter', 'marker', 1.3, 'Does not smudge ink or toner.', 70], ['Permanent marker', 'marker', 1.8, 'For boxes, plastic and metal.', 58], ['Whiteboard marker', 'marker', 1.9, 'Wipes off cleanly, even next week.', 66]])
+    for (const c of colours(n === 'Highlighter' ? 'yellow, pink, green, blue, orange, purple' : 'black, blue, red, green, purple, orange')) for (const t of ['fine', 'medium', 'broad']) each([5, 12, 50], rate, (p, price) => add('Pens', pic, c, `${n}, ${c}, ${t}, pack of ${p}`, price, about, sold - (HUES[c] % 7) * 3 - (t === 'medium' ? 0 : 6) - Math.abs(p - 12) / 6));
+  for (const [n, rate, about, sold] of [['Spiral notebook', 3.2, 'Lies flat. 80 gsm paper that takes a pen on both sides.', 84], ['Hardcover notebook', 8.9, 'A stitched spine and a ribbon. 100 gsm paper.', 72], ['Recycled notebook', 3.6, 'Recycled paper and a card cover.', 48], ['Legal pad', 2.4, 'Ruled paper that tears off cleanly.', 40], ['Meeting notebook', 6.5, 'Room for the date, who came and what to do next.', 33]])
+    for (const [size, k] of [['A4', 1], ['A5', .75], ['A6', .5]]) for (const r of ['ruled', 'plain', 'grid']) for (const c of colours('black, blue, red, grey')) each([1, 5, 10], rate * k, (p, price) => add('Notebooks', 'notebook', c, `${n}, ${size}, ${r}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (1 - k) * 12 - (r === 'ruled' ? 0 : 8) - { blue: 0, black: 2, red: 4, grey: 6 }[c] - p));
+  for (const [n, pic, rate, about, sold] of [['Ring binder', 'binder', 4.2, 'Two rings. Holds 190 sheets of A4 paper.', 76], ['Lever arch file', 'binder', 5.1, 'Holds 500 sheets of A4 paper, with a label on the spine.', 82], ['Document wallet', 'folder', .9, 'Keeps A4 paper together with a press stud.', 47], ['Suspension file', 'folder', 1.2, 'Hangs in any filing cabinet. Tabs included.', 45], ['Display book', 'binder', 3.8, '20 clear pockets for A4 paper.', 29], ['Recycled folder', 'folder', .7, 'Recycled card, for A4 paper.', 38]])
+    for (const c of colours('black, blue, red, green, yellow, grey, white, orange')) each([1, 5, 10, 25], rate, (p, price) => add('Filing', pic, c, `${n}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, price, about, sold - (HUES[c] % 8) * 2 - Math.abs(p - 5) / 4));
+  for (const [n, hue, price, about, sold, stock] of [
+    ['Stapler, desktop, black', 8, 14.5, 'Staples up to 25 sheets.', 88, 84], ['Stapler, desktop, blue', 1, 14.5, 'Staples up to 25 sheets.', 61, 41], ['Stapler, desktop, red', 5, 14.5, 'Staples up to 25 sheets.', 52, 6], ['Stapler, mini, black', 8, 6.9, 'Fits in a pencil case.', 47, 120], ['Stapler, mini, blue', 1, 6.9, 'Fits in a pencil case.', 31, 37],
+    ['Stapler, heavy duty, 100 sheets', 7, 58, 'For reports and booklets.', 34, 9], ['Stapler, heavy duty, 200 sheets', 7, 89, 'For reports and booklets.', 14, 0], ['Stapler, long arm', 8, 42, 'Reaches the middle of an A3 sheet.', 18, 18], ['Stapler, electric', 8, 76, 'Staples as soon as the paper is in.', 22, 11], ['Stapler, flat clinch, grey', 7, 24, 'Leaves the back flat, so paper stacks neatly.', 26, 64], ['Stapler and hole punch set', 8, 29.9, 'The two together, for a new desk.', 43, 22], ['Stapler, no staples needed', 6, 19.9, 'Folds up to 5 sheets together.', 16, 33],
+  ]) add('Desk accessories', 'stapler', hue, n, price, about, sold, stock);
+  for (const [n, pic, price, about, sold] of [['Hole punch, 2 hole', 'stapler', 12.5, 'Punches 20 sheets.', 55], ['Desk lamp, LED', 'lamp', 49, 'Three brightness levels and a USB socket.', 63], ['Letter tray', 'tray', 9.8, 'Stacks as high as you need.', 50], ['Pen holder', 'tray', 6.5, 'Three compartments.', 37], ['Monitor stand', 'tray', 39, 'Lifts a screen by 12 cm.', 58], ['Desk mat', 'folder', 24, 'Wipes clean. 80 by 40 cm.', 46], ['Waste paper bin', 'tray', 15.5, 'Holds 15 litres.', 28], ['Tape dispenser', 'stapler', 8.9, 'Heavy enough to use with one hand.', 32]]) for (const c of colours('black, white, grey, blue')) add('Desk accessories', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, rate] of [['Staples, 26/6', .004], ['Paper clips, 33 mm', .02], ['Bulldog clips, 25 mm', .2], ['Drawing pins', .03], ['Rubber bands', .02], ['Sticky tape, clear', 1.2]]) each([10, 100, 1000, 5000], rate * 2.4, (p, price) => add('Desk accessories', 'box', 7, `${n}, pack of ${p}`, price + 1.5, 'Always worth a spare box.', 34 - p / 300));
+  for (const [size, k] of [['C4', 1.8], ['C5', 1.2], ['C6', .9], ['DL', 1]]) for (const c of colours('white, kraft, cream, recycled')) for (const t of ['plain', 'window', 'peel and seal']) each([25, 100, 500], .22 * k, (p, price) => add('Envelopes and labels', 'envelope', c === 'recycled' ? 6 : c, `${c === 'recycled' ? 'Recycled envelope' : `Envelope, ${c}`}, ${size}, ${t}, pack of ${p}`, price, size === 'C4' ? 'Takes A4 paper without a fold.' : size === 'C5' ? 'Takes A4 paper folded once.' : size === 'C6' ? 'Takes A4 paper folded twice.' : 'Takes A4 paper folded in three.', 54 - k * 8 - p / 60));
+  for (const n of ['Address label', 'Shipping label', 'File label', 'Round label', 'Return label', 'Fragile sticker']) for (const c of colours('white, clear, yellow, kraft')) for (const z of ['small', 'medium', 'large']) each([100, 500, 1000], .06, (p, price) => add('Envelopes and labels', 'label', c, `${n}, ${c}, ${z}, pack of ${p}`, price + 2, 'On A4 sheets, for laser and inkjet printers.', 36 - p / 100));
+  for (const [n, pic, price, about, sold] of [['Office chair, mesh back', 'chair', 189, 'Adjusts five ways. Ten year warranty.', 74], ['Office chair, high back', 'chair', 249, 'Head and lower back support for long days.', 49], ['Meeting chair', 'chair', 95, 'Stacks four high.', 40], ['Drafting stool', 'chair', 139, 'For counters and standing desks.', 19]]) for (const c of colours('black, grey, blue, green')) add('Furniture', pic, c, `${n}, ${c}`, price, about, sold - HUES[c]);
+  for (const [n, pic, price, about, sold] of [['Desk', 'desk', 219, 'A cable tray and a drawer.', 52], ['Standing desk, electric', 'desk', 549, 'From 65 to 130 cm in 12 seconds.', 68], ['Meeting table', 'desk', 399, 'Seats six.', 21], ['Bookcase, 4 shelves', 'cabinet', 159, 'Shelves move up and down.', 30], ['Filing cabinet, 3 drawers', 'cabinet', 199, 'Locks. Takes A4 suspension files.', 43]]) for (const c of colours('white, oak, walnut, black')) for (const w of n.startsWith('Filing') ? ['40 cm'] : ['100 cm', '120 cm', '160 cm']) add('Furniture', pic, c, `${n}, ${c}, ${w}`, price * (1 + parseInt(w) / 900), about, sold - HUES[c]);
+  /* Ink for many printers brings the shop to exactly 3,400 */
+  for (let i = 0; ITEMS.length < 3400; i++) { const c = ['black', 'cyan', 'magenta', 'yellow'][i % 4], t = Math.floor(i / 4) % 2, p = [1, 2, 4][Math.floor(i / 8) % 3], m = 110 + Math.floor(i / 24) * 5; add('Ink and toner', 'ink', c, `${t ? 'Toner cartridge' : 'Ink cartridge'} ${m}, ${c}${p > 1 ? `, pack of ${p}` : ', single'}`, (t ? 68 : 24) * Math.pow(p, .9), t ? 'Prints about 2,300 pages.' : 'Prints about 400 pages.', 40 - i / 24); }
+
+  /* ---- finding: every word must be there, small slips are forgiven ---- */
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const split = (s) => norm(s).replace(/\bpart[\s-]paid\b/g, 'partpaid').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const digits = (w) => /^\d+$/.test(w), has = (hay, w) => (w.length < 3 || digits(w) ? (' ' + hay).includes(' ' + w) : hay.includes(stem(w)));
+  const index = (list, text) => { const vocab = new Map(); for (const r of list) { const w = split(text(r)); r.hay = w.join(' '); for (const x of new Set([...w, ...(r.tags ?? [])])) vocab.set(x, (vocab.get(x) ?? 0) + 1); } list.vocab = vocab; };
+  /** A number means that number: 100 is not 1008 and not 2100. Only when nothing has it whole is it the start of one. */
+  const match = (list, words) => { const ok = (r, w) => has(r.hay, w) || (w.length > 2 && r.tags?.some((t) => t.startsWith(w))), code = words.some((w, i) => digits(w) && /^(pa|pe|nb|fi|da|el|in|fu)$/.test(words[i - 1])), l = !code && words.some(digits) ? list.filter((r) => words.every((w) => (digits(w) ? ` ${r.hay} `.includes(` ${w} `) : ok(r, w)))) : []; return l.length ? l : list.filter((r) => words.every((w) => ok(r, w))); };
+  const apart = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return 9; let p2, p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; } return p.at(-1); };
+  /** The words, with a slip put right when nothing in the list contains the word as typed. */
+  const mend = (list, words) => words.map((w) => {
+    if (w.length < 4 || /\d/.test(w) || [...list.vocab.keys()].some((v) => has(v, w))) return w;
+    let best = w, score = 9; const max = w.length < 8 ? 1 : 2;
+    for (const [v, n] of list.vocab) { const d = apart(w, v, max); if (d <= max && d - n / 1e5 < score) { score = d - n / 1e5; best = v; } }
+    return best;
+  });
+  const search = (list, q, { exact } = {}) => {
+    const typed = split(q), words = exact ? typed : mend(list, typed), fixed = words.some((w, i) => w !== typed[i]);
+    return { words, fixed, asked: q.trim(), used: fixed ? words.join(' ') : q.trim(), hits: words.length ? match(list, words) : list };
+  };
+  /** Marks the words. One or two letters count only at the start of a word. */
+  const hi = (text, words) => {
+    const list = (words ?? []).filter(Boolean).sort((a, b) => b.length - a.length).map((w) => (w.length < 3 || digits(w) ? `(?<![a-z0-9])${w}` : stem(w) === w ? w : `${stem(w)}s?`)); if (!list.length) return ui.escape(text);
+    const plain = [...text].map((c) => norm(c)[0] ?? c).join(''), re = new RegExp(list.join('|'), 'gi'); let out = '', at = 0;
+    for (const m of plain.matchAll(re)) { out += ui.escape(text.slice(at, m.index)) + `<mark>${ui.escape(text.slice(m.index, m.index + m[0].length))}</mark>`; at = m.index + m[0].length; }
+    return out + ui.escape(text.slice(at));
+  };
+  const num = (n) => n.toLocaleString('en-AU'), many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`;
+  /* ---- customers, suppliers and two years of orders ---- */
+  const PLACES = ['Castlemaine', 'Northcote', 'Geelong', 'Hobart', 'Fremantle', 'Ballarat', 'Newtown', 'Unley', 'Daylesford', 'Bendigo', 'Launceston', 'Toowoomba'];
+  const CUSTOMERS = `Harlow and Finch Homewares|Owen Finch;Brightside Dental|Priya Harlow;Bellbird Primary School|Tamsin Oduya;Okafor Plumbing|Chidi Okafor;Hotel Marri|Ines Calloway;The Kettle Room Café|Lena Brandt;Saltbush Gifts|Marcus Adeyemi;Little River Accounting|Hana Sorensen;Quill Design Studio|Theo Marchetti;Eastside Physio|Nora Dunne;Fernhill Medical Centre|Aroha Tamihana;Moss Architects|Gwen Pellegrini;Paper Lantern Events|Yusuf Demir;Wren Property Group|Dilys Morgan;Nightjar Books|Petra Novak;Thornbury Community Centre|Joel Nakamura;Sunday Media|Bea Lindholm;Glasshouse Events|Rafael Ortega;Oat and Olive|Nina Vasquez;Hearth Supply Co|Callum Reid;Margaux Oyelaran|;Bartholomew Fitzgerald-Nakamura|;Ailsa McKinnon|;Rosa Beaumont|;Dev Chaudhary|;Freya Holm|;Tobias Lindgren|;Zainab Yusuf|;Gus Petrakis|;Maeve Costigan|`.split(';').map((s, i) => { const [name, contact] = s.split('|'); return { i, name, contact, town: PLACES[i % 12], trade: !!contact, email: `${norm(contact || name).split(' ')[0].replace(/[^a-z]/g, '')}@${contact ? split(name).filter((w) => !['the', 'and', 'co'].includes(w)).slice(0, 2).join('') : 'post'}.example`, orders: [], owes: 0 }; });
+  const SUPPLIERS = [['Harlow Paper Mill', 'Ruth Aldous', 'Harlow Road, Shepparton'], ['Westgate Papers', 'Pat Greville', 'Griffith'], ['Penrose Pens', 'Imran Shah', 'Williamstown'], ['Brightline', 'Claire Vautrin', 'Adelaide'], ['Fieldnote Press', 'Moira Tennant', 'Hobart'], ['Archway Filing', 'Anders Lund', 'Dandenong'], ['Clearprint Supplies', 'Sean Doyle', 'Newcastle'], ['Standish Furniture', 'Lucy Marsh', 'Ballarat']].map(([name, contact, town], i) => ({ i, name, contact, town }));
+  const ORDERS = [], DAY = 864e5, NOW = Date.UTC(2026, 11, 28);
+  const NOTES = { 4177: 'Please match the Harlow folders from last time.', 4169: 'Leave at the front desk.', 4158: 'Ring the side bell.', 4120: 'No prices on the slip, please.' };
+  for (let n = 0, ago = 0; n < 420; n++) {
+    const no = 4182 - n; ago += rnd() < .45 ? 0 : 1 + Math.floor(rnd() * 2); const r = rnd(), c = CUSTOMERS[n === 0 ? 0 : n === 5 ? 20 : r < .055 ? 0 : r < .08 ? 1 : 2 + Math.floor(rnd() * 28)];
+    const lines = Array.from({ length: 1 + Math.floor(rnd() * (c.trade ? 7 : 3)) }, () => ({ it: ITEMS[Math.floor(rnd() * 3400)], qty: 1 + Math.floor(rnd() * (c.trade ? 6 : 2)) }));
+    const total = Math.round(lines.reduce((s, l) => s + l.it.price * l.qty, 0) * 100) / 100, x = rnd();
+    const pay = n === 0 ? 'unpaid' : ago < 40 && c.trade ? (x < .55 ? 'unpaid' : x < .65 ? 'part-paid' : 'paid') : x < .035 ? 'refunded' : x < .06 && c.trade ? 'unpaid' : 'paid';
+    const o = { no, c, ago, date: new Date(NOW - ago * DAY), lines, total, pay, count: lines.reduce((s, l) => s + l.qty, 0), pack: ago < 2 ? 'to pack' : ago < 4 && x < .3 ? 'part sent' : ago < 9 && x > .94 ? 'on hold' : 'sent', from: c.trade ? 'trade' : x < .7 ? 'online' : 'shop', late: pay === 'unpaid' && ago > 30, note: NOTES[no] ?? '', to: n === 5 ? '14 Harlow Street, Northcote' : `${c.name === 'Bellbird Primary School' ? 'Office, ' : ''}${3 + (c.i * 17) % 90} ${['High', 'Barker', 'Station', 'Mostyn', 'Queen', 'Wharf'][c.i % 6]} Street, ${c.town}` };
+    ORDERS.push(o); c.orders.push(o); if (pay === 'unpaid') c.owes += total; if (pay === 'part-paid') c.owes += total / 2;
+  }
+  const day = (d) => `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}${d.getUTCFullYear() === 2026 ? '' : ` ${d.getUTCFullYear()}`}`;
+  const initials = (s) => split(s).filter((w) => !['the', 'and'].includes(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const PAY = { unpaid: ['warn', 'Unpaid'], 'part-paid': ['warn', 'Part paid'], refunded: ['', 'Refunded'], paid: ['', 'Paid'] };
+  const payText = (o) => (o.late ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : o.pay === 'paid' ? '<span class="ui-muted">Paid</span>' : `<span class="ui-badge ui-badge--${PAY[o.pay][0] || 'outline'}">${PAY[o.pay][1]}</span>`);
+
+  const $ = (id) => document.getElementById(id), e = ui.escape, D = ui.date, LOT = 10, form = $('form'), TOP = ORDERS[0].no, END = ORDERS.at(-1).no;
+  for (const o of ORDERS) o.hay = split(`${o.lines.map((l) => l.it.name).join(' ')} ${o.note} ${o.to} ${o.c.name} ${o.c.contact ?? ""}`).join(' ');
+  $('custlist').innerHTML = [...CUSTOMERS].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<div class="ui-option" role="option" aria-selected="false" data-value="${c.i}"><span class="ui-option__text">${e(c.name)}</span></div>`).join('');
+
+  /* ---- words: AND between them, OR, "exact words", -without ---- */
+  function read(text) {
+    const parts = text.match(/-?["“][^"”]*["”]|\S+/g) ?? [], all = []; let or = false;
+    for (const p of parts) { if (/^(or|\|)$/i.test(p) && all.length) { or = true; continue; } if (/^and$/i.test(p)) continue;
+      const not = p[0] === '-' && p.length > 1, exact = /["“]/.test(p), t = p.replace(/^-|["“”]/g, ''), w = split(t); if (!w.length) continue; const one = { t, w, not, exact };
+      if (or && !not && !all.at(-1)[0].not) all.at(-1).push(one); else all.push([one]); or = false; }
+    return all;
+  }
+  const holds = (o, x) => (x.exact ? ` ${o.hay} `.includes(` ${x.w.join(' ')} `) : x.w.every((w) => has(o.hay, w)));
+  const inWords = (g) => g.map((x) => (x.exact ? `“${x.t}”` : x.t)).join(' or ');
+
+  /* ---- the form as a list of conditions. Each has its field, its words for the sentence and its test. ---- */
+  const amount = (id) => { const s = $(id).value.replace(/[$,\s]/g, ''); return s === '' ? null : /^\d+(\.\d+)?$/.test(s) ? +s : NaN; }, cash = (n) => ui.money(n).replace('.00', '');
+  function conditions() {
+    const l = [], add = (id, say, test) => l.push({ id, say, test }), w = read($('words').value), yes = w.filter((g) => !g[0].not), no = w.filter((g) => g[0].not);
+    if (yes.length) add('words', ['with', yes.map(inWords).join(' and ')], (o) => yes.every((g) => g.some((x) => holds(o, x))));
+    if (no.length) add('words', ['but without', no.map(inWords).join(' or ')], (o) => !no.some((g) => holds(o, g[0])));
+    const n = /^#?(\d+)(?:\s*(?:-|–|to)\s*#?(\d+))?$/.exec($('no').value.trim()); if (n) { const [a, b] = [+n[1], +(n[2] ?? n[1])].sort((x, y) => x - y); add('no', ['numbered', a === b ? `${a}` : `${a} to ${b}`], (o) => o.no >= a && o.no <= b); }
+    const c = $('custbox').uiValue; if (c !== '' && c != null && CUSTOMERS[c]) add('cust', ['from', CUSTOMERS[c].name], (o) => o.c === CUSTOMERS[c]);
+    const v = (id) => $(id).value, t = (id) => $(id).selectedOptions[0].text.toLowerCase();
+    if (v('from')) add('from', ['through the', t('from')], (o) => o.from === v('from'));
+    if (v('pay')) { const p = v('pay'); add('pay', ['', t('pay')], (o) => (p === 'overdue' ? o.late : o.pay === p)); }
+    if (v('pack')) { const p = v('pack'); add('pack', ['', t('pack')], (o) => o.pack === p); }
+    const d = $('whenbox').uiValue; if (d) { const [a, b] = d.split('/'), day2 = (s) => D.text(D.fromIso(s), s.slice(0, 4) !== '2026'); add('when', ['placed', a === b ? day2(a) : `${day2(a)} to ${day2(b)}`], (o) => { const i = o.date.toISOString().slice(0, 10); return i >= a && i <= b; }); }
+    const lo = amount('min'), hi2 = amount('max'); if (lo != null || hi2 != null) add('min', ['worth', lo != null && hi2 != null ? `${cash(lo)} to ${cash(hi2)}` : lo != null ? `${cash(lo)} or more` : `up to ${cash(hi2)}`], (o) => o.total >= (lo ?? 0) && o.total <= (hi2 ?? Infinity));
+    return l;
+  }
+  const hits = (l) => ORDERS.filter((o) => l.every((c) => c.test(o)));
+  /** What is wrong, one field at a time. Shown when a field is left, not while somebody types. */
+  function faults(show) {
+    const bad = [], no = $('no').value.trim(), lo = amount('min'), hi2 = amount('max');
+    if (no && !/^#?\d+(\s*(-|–|to)\s*#?\d+)?$/.test(no)) bad.push(['no', '']);
+    if (Number.isNaN(lo) || Number.isNaN(hi2)) bad.push(['max', 'Write an amount, such as 250', Number.isNaN(lo) ? 'min' : 'max']); else if (lo != null && hi2 != null && hi2 < lo) bad.push(['max', `Must be ${cash(lo)} or more, or leave it empty`]);
+    if ($('when').getAttribute('aria-invalid') === 'true') bad.push(['when', '']);
+    if (show) for (const id of ['no', 'max']) { const b = bad.find((x) => x[0] === id); $(`${id}-e`).hidden = !b; $(id).setAttribute('aria-invalid', !!b); if (b?.[1]) $(`${id}-e`).querySelector('span').textContent = b[1]; }
+    return bad;
+  }
+  /** The button always says how many orders wait behind it. With none, it says which condition is in the way. */
+  let speak; function tally() {
+    const l = conditions(), bad = faults(false), n = bad.length ? 0 : hits(l).length, run = $('run'), hint = $('hint');
+    run.textContent = bad.length || !l.length ? 'Search' : n ? `Show ${many(n, 'order')}` : 'No orders match'; run.setAttribute('aria-disabled', !bad.length && !!l.length && !n);
+    const free = !bad.length && l.length > 1 && !n ? l.map((c) => [c, hits(l.filter((x) => x !== c)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 2) : [];
+    hint.innerHTML = free.length ? `<p>Without</p>${free.map(([c, k]) => `<button class="ui-btn" type="button" data-drop="${c.id}">${e(c.say[1])}: ${num(k)}</button>`).join('')}` : l.length > 1 && !n && !bad.length ? '<p>Nothing fits even with one less. Clear the form and start with what you are sure of.</p>' : '';
+    clearTimeout(speak); speak = setTimeout(() => { $('status').textContent = l.length && !bad.length ? (n ? `${many(n, 'order')} match` : 'No orders match') : ''; }, 600);
+    return { l, n, bad };
+  }
+  const setCust = (v) => $('custbox').uiSet(v), empty = (id) => { if (id === 'cust') setCust(''); else if (id === 'when') $('whenbox').uiSet(''); else if (id === 'min') { $('min').value = ''; $('max').value = ''; } else $(id).value = ''; };
+  const ALL = ['words', 'no', 'cust', 'pay', 'pack', 'when', 'min', 'from'];
+
+  let show = LOT;
+  function results(focus) {
+    const { l, bad } = tally(); if (bad.length) { faults(true); $(bad[0][2] ?? bad[0][0]).focus(); return; }
+    const list = hits(l), sum = list.reduce((s, o) => s + o.total, 0); view('found');
+    $('found').innerHTML = `<p class="said">${l.length ? `Orders ${l.map((c, i) => `${i && c.say[0] !== 'but without' ? ', ' : ' '}${c.say[0] || (i ? '' : 'that are')} <button type="button" data-edit="${c.id}" aria-label="${e(c.say[1])}, change">${e(c.say[1])}</button>`).join('').trim()}` : 'All orders'}</p>
+      <div class="sum"><h2 tabindex="-1">${list.length ? many(list.length, 'order') : 'No orders match'}</h2>${list.length ? `<p class="ui-num">${ui.money(sum)} in all</p>` : ''}<button class="ui-btn" type="button" data-edit="words">Edit search</button></div>
+      ${list.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Packing</th><th>Payment</th><th class="is-num">Total</th></tr></thead><tbody>${list.slice(0, show).map((o) => `<tr><td class="ui-num" data-m="meta">#${o.no}</td><td data-m="title">${e(o.c.name)}</td><td class="ui-num" data-m="meta-end">${day(o.date)}</td><td>${o.pack[0].toUpperCase() + o.pack.slice(1)}</td><td data-m="status">${payText(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`).join('')}</tbody></table></div>${list.length > show ? `<button class="ui-btn more" type="button" data-more>Show ${Math.min(LOT * 2, list.length - show)} more</button>` : ''}` : '<p class="ui-muted">Press a part of the sentence to change it.</p>'}`;
+    if (focus) { $('found').querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0); }
+  }
+  /** One of three at a time: the plain field, the form, or the results with the sentence on top. */
+  function view(v) { $('plain').hidden = v !== 'plain'; form.hidden = v !== 'form'; $('found').hidden = v !== 'found'; }
+  const edit = (id) => { view('form'); tally(); $(id).focus(); $(id).scrollIntoView({ block: 'center' }); };
+
+  form.addEventListener('submit', (ev) => { ev.preventDefault(); const { n, l } = tally(); if (l.length && !n && !faults(false).length) return; show = LOT; results(true); });
+  for (const t of ['input', 'change', 'ui:change']) form.addEventListener(t, () => queueMicrotask(tally));
+  for (const id of ['no', 'min', 'max']) $(id).addEventListener('change', () => faults(true));
+  for (const id of ['min', 'max']) $(id).addEventListener('change', () => { const n = amount(id); if (n != null && !Number.isNaN(n)) ui.write($(id), n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })); });
+  $('wipe').addEventListener('click', () => { ALL.forEach(empty); faults(true); tally(); $('words').focus(); });
+  $('hint').addEventListener('click', (ev) => { const b = ev.target.closest('[data-drop]'); if (!b) return; empty(b.dataset.drop); tally(); $('run').focus(); });
+  $('found').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.edit) edit(b.dataset.edit); else { show += LOT * 2; results(); } });
+  $('open').addEventListener('click', () => { $('words').value = $('q0').value; edit('words'); });
+  $('close').addEventListener('click', () => { $('q0').value = $('words').value; view('plain'); $('q0').focus(); });
+  $('quick').addEventListener('submit', (ev) => { ev.preventDefault(); ALL.forEach(empty); $('words').value = $('q0').value; show = LOT; results(true); });
+
+  addEventListener('DOMContentLoaded', () => queueMicrotask(() => {
+    const s = ui.state, fill = (o) => { for (const [k, v] of Object.entries(o)) if (k === 'when') $('whenbox').uiSet(v); else if (k === 'cust') setCust(v); else $(k).value = v; };
+    if (s === 'default' || s === 'results') fill({ words: 'notebook OR envelope', pay: 'unpaid', when: '2026-11-01/2026-12-28', min: '200' });
+    if (s === 'no-match') fill({ words: 'chair', pay: 'unpaid', pack: 'to pack' });
+    if (s === 'mistake') { fill({ min: '500', max: '200', no: 'A-41' }); faults(true); }
+    view(s === 'simple' ? 'plain' : 'form'); tally(); if (s === 'results') results();
+  }));
+}
+</script>
+</body>
+</html>

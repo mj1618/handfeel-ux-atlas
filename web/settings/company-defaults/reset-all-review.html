@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset all with a list of changes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.card { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .card > * { padding: var(--sp-5); } .card > * + * { border-top: 1px solid var(--line); }
+.tb { width: 100%; border-collapse: collapse; } .card > .tbw { padding: 0 var(--sp-5); } .tb th { text-align: left; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); padding: 10px var(--sp-3) 10px 0; } .tb td { padding: 12px var(--sp-3) 12px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; } .tb td:first-child, .tb th:first-child { width: 34px; } .tb label { font-weight: var(--fw-medium); } .tb .new { font-weight: var(--fw-strong); } .tb .same .new { font-weight: var(--fw-regular); color: var(--text-muted); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; } .foot p { flex: 1 1 220px; }
+@media (max-width: 640px) { .card > * { padding: var(--sp-4); } .card > .tbw { padding: 0 var(--sp-4); } .tb thead { display: none; } .tb tr { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 12px 0; } .tb tr + tr { border-top: 1px solid var(--line); } .tb td { border: 0; padding: 0; } .tb td:nth-child(n+3) { grid-column: 2; font-size: var(--fs-13); } .tb td[data-l]::before { content: attr(data-l) ": "; color: var(--text-muted); font-weight: var(--fw-regular); } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="card" id="card" aria-labelledby="t"></section></main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const DEF = { terms: '30 days', late: 'No late fee', remind: '7 days after the due date', copy: 'Off', round: 'To the cent', foot: '' };
+const NOW = { terms: '14 days', late: '2% after 14 days', remind: '7 days after the due date', copy: 'On', round: 'To the cent', foot: 'Thank you for your business. Bank details are on page 2.' };
+const SET = [['terms', 'Payment terms', ['On receipt', '7 days', '14 days', '30 days', '60 days']], ['late', 'Late fee', ['No late fee', '1% after 30 days', '2% after 14 days', '$25.00 after 14 days']], ['remind', 'First reminder', ['Never', '3 days after the due date', '7 days after the due date', '14 days after the due date']], ['copy', 'Send me a copy of every invoice', 'switch'], ['round', 'Round the total', ['To the cent', 'To 5 cents', 'To the dollar']], ['foot', 'Text at the bottom', 'text']];
+const words = (id, x) => id === 'foot' ? (x ? '“' + x + '”' : 'No text') : x;
+let v = S === 'nothing-to-reset' ? { ...DEF } : { ...NOW }; const lock = S === 'one-locked' ? 'terms' : '', c = $('#card'), title = id => SET.find(s => s[0] === id)[1];
+const list = () => SET.map(s => s[0]).filter(id => v[id] !== DEF[id]); let pick = new Set(list().filter(id => id !== lock)), old = null; if (S === 'some-kept') { pick.delete('foot'); pick.delete('copy'); }
+const h = (t, d) => `<div class="ui-stack ui-stack--sm"><h1 id="t" tabindex="-1" style="font-size:var(--fs-20)">${t}</h1><p class="ui-muted">${d}</p></div>`;
+function ask(focus) { const l = list(); if (!l.length) c.innerHTML = h('Nothing to reset', 'All 6 invoice defaults are as they came.') + '<div class="foot"><button class="ui-btn" data-a="back">Back to invoice defaults</button></div>';
+  else { c.innerHTML = h('Reset invoice defaults', `${l.length} of ${SET.length} settings were changed. Untick what you want to keep.`) + `<div class="tbw"><table class="tb"><thead><tr><th><input class="ui-check" type="checkbox" id="all" aria-label="Reset all"></th><th>Setting</th><th>Now</th><th>After the reset</th></tr></thead><tbody>${l.map(id => `<tr id="r-${id}"><td><input class="ui-check" type="checkbox" id="${id}"${pick.has(id) ? ' checked' : ''}${id === lock ? ' disabled' : ''}></td><td><label for="${id}">${title(id)}</label>${id === lock ? '<br><span class="ui-small ui-muted">Managed by Harrow Group, stays</span>' : ''}</td><td data-l="Now">${esc(words(id, v[id]))}</td><td class="new" data-l="After"></td></tr>`).join('')}</tbody></table></div><div class="foot"><p class="ui-small ui-muted">Counts for new invoices. Sent invoices, customers and your logo are not touched.</p><button class="ui-btn" data-a="back">Cancel</button><button class="ui-btn ui-btn--primary" data-a="go"></button></div>`; draw(); }
+  if (focus) $('#t').focus(); }
+function draw() { const l = list().filter(id => id !== lock), n = pick.size; list().forEach(id => { const r = document.getElementById('r-' + id), on = pick.has(id); r.className = on ? '' : 'same'; r.querySelector('.new').textContent = on ? words(id, DEF[id]) : 'Stays'; }); const a = $('#all'); a.checked = n === l.length; a.indeterminate = n > 0 && n < l.length; const g = c.querySelector('[data-a=go]'); g.textContent = n ? `Reset ${n} setting${n > 1 ? 's' : ''}` : 'Reset'; g.disabled = !n; }
+function done(focus) { const n = pick.size, kept = list(); c.innerHTML = h(`${n} setting${n > 1 ? 's are' : ' is'} back to the default`, kept.length ? 'Kept: ' + kept.map(title).join(', ').toLowerCase() + '.' : 'Invoice defaults are as they came.') + `<div><dl class="ui-dl ui-dl--rows">${[...pick].map(id => `<div><dt>${title(id)}</dt><dd>${esc(words(id, DEF[id]))}</dd></div>`).join('')}</dl></div><div class="foot"><p class="ui-small ui-muted">You can take this back for 30 days, here or under History.</p><button class="ui-btn" data-a="undo">Put the old settings back</button></div>`; ui.settle(c); if (focus) $('#t').focus(); }
+c.addEventListener('change', e => { if (e.target.id === 'all') { pick = new Set(e.target.checked ? list().filter(id => id !== lock) : []); list().forEach(id => { if (id !== lock) document.getElementById(id).checked = pick.has(id); }); } else e.target.checked ? pick.add(e.target.id) : pick.delete(e.target.id); draw(); });
+const go = f => { old = { ...v }; pick.forEach(id => v[id] = DEF[id]); done(f); };
+c.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'go') go(true); if (a === 'undo') { v = old; ask(true); ui.toast('The old settings are back'); } if (a === 'back') ui.toast('Nothing was changed. This goes back to invoice defaults'); });
+S === 'done' ? go(false) : ask(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery codes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } h1:focus { outline: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; } .nb { white-space: nowrap; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; padding: 24px 16px 12px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  body { background: var(--surface); } .screen { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+  .page { width: min(640px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 24px; display: grid; gap: var(--sp-6); align-content: start; } .page--door { width: min(400px, calc(100% - 40px)); padding-top: 72px; }
+  .page form { display: grid; gap: var(--sp-5); }
+  .left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; } .left b { font-weight: var(--fw-strong); }
+  /* The codes: big enough to copy by hand, two columns, numbered so that nobody loses the place */
+  .codes { display: grid; grid: repeat(5, auto) / auto-flow minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .codes li { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; min-height: 52px; padding: 6px 20px; border-top: 1px solid var(--line); } .codes li:nth-child(5n + 1) { border-top: 0; } .codes li:nth-child(n + 6) { border-left: 1px solid var(--line); }
+  .codes i { width: 18px; font-style: normal; font-size: var(--fs-13); color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; } .codes b { font: 500 18px/28px var(--font-mono); letter-spacing: .02em; user-select: all; } .codes small { font-size: var(--fs-12); color: var(--text-muted); } .codes .is-used b { color: var(--text-muted); text-decoration: line-through; font-weight: 400; } .codes.is-shut b { user-select: none; letter-spacing: .12em; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts > .end { margin-left: auto; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .page .ui-stack { display: grid; gap: 8px; }
+  .again { display: grid; justify-items: start; gap: 4px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .next { border-top: 1px solid var(--line); } .next > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 68px; padding: 10px 0; border-bottom: 1px solid var(--line); } .next .ui-two { flex: 1 1 220px; }
+  @media (max-width: 640px) { .page { width: calc(100% - 32px); padding-top: 24px; } .page--door { padding-top: 32px; } .codes li { padding: 6px 8px 6px 10px; gap: 0 8px; } .codes b { font-size: 16px; } .codes small { width: 100%; padding-left: 26px; } .acts .ui-btn { flex: 1 1 100px; } .acts > .end { margin-left: 0; flex-basis: 100%; } }
+  @media print { .top, .demo, .acts, .left, .fine, .warnbox { display: none !important; } .screen { display: block; } }
+</style>
+</head>
+<body>
+<div class="screen"><div id="bar"></div><main class="page" id="page"></main><div class="demo ui-noprint" role="group" aria-label="Demo, not part of the product" id="strip"><span>Demo:</span></div></div>
+<dialog class="ui-dialog" id="renew" aria-labelledby="renew-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="renew-t">Make ten new codes?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>All codes on your old page stop working, also the ones you have not used. Throw that page away.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Keep the old ones</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="yes">Make new codes</button></div></dialog>
+<script>
+  const id = (s) => document.getElementById(s), I = ui.icon, MOBILE = '1800&nbsp;555&nbsp;014';
+  const BRAND = '<div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><ellipse cx="16" cy="22.500" rx="9" ry="3.700"/><ellipse cx="15.200" cy="15.200" rx="6.400" ry="3"/><ellipse cx="16.600" cy="9.300" rx="3.800" ry="2.300"/></g></svg>Pebblecroft Credit Union</div>';
+  const OLD = ['R7WD-2XFN', 'M9GE-4TRK', 'HK4T-9QMB', 'C3VJ-8LPA', 'X2NB-7HQW', 'F6SK-3DYC', 'T8PL-5VJM', 'W4RX-9BGE', 'J7QA-2MNF', 'D5HY-6KTS'], NEW = ['P4KC-7RWX', 'G9TM-2HVD', 'B6FY-8NQJ', 'N3XE-5LSA', 'V8DR-4CKT', 'K2WJ-9PGH', 'Y7QB-3MXF', 'S5LN-6TVE', 'H9CA-2DRY', 'E4GP-8JWK'];
+  const START = { 'R7WD-2XFN': '3 November', 'M9GE-4TRK': '19 November' };
+  let codes, used, made, saved, tries; const left = () => codes.length - Object.keys(used).length;
+  const bare = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), count = (n) => `${n} code${n === 1 ? '' : 's'}`;
+  const reset = () => { codes = OLD; used = { ...START }; made = '14 March 2026'; saved = true; tries = 5; };
+  const put = (html, { door = false, move = true } = {}) => {
+    id('bar').innerHTML = door ? '' : `<header class="top">${BRAND}<span class="ui-truncate">Odile Fairweather</span></header>`; id('page').className = 'page' + (door ? ' page--door' : ''); id('page').innerHTML = (door ? BRAND : '') + html;
+    if (move) { scrollTo(0, 0); (id('page').querySelector('[data-first]') ?? id('page').querySelector('h1')).focus({ preventScroll: true }); ui.settle(id('page')); }
+  };
+  const busy = (b, then) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (b.isConnected) then(); }, 550); };
+  const wrong = (i, text) => { const e = id(i.id + '-e'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + `<span>${text}</span>` : ''; if (text) { i.setAttribute('aria-invalid', 'true'); i.focus(); i.select(); ui.say(e.textContent); } else i.removeAttribute('aria-invalid'); return !!text; };
+  const list = (shut) => `<ol class="codes${shut ? ' is-shut' : ''}" aria-label="${shut ? 'Your codes, hidden' : 'Your codes'}">${codes.map((c, i) => `<li class="${used[c] ? 'is-used' : ''}"><i>${i + 1}</i><b>${shut ? '<span aria-hidden="true">••••-••••</span><span class="ui-sr">hidden</span>' : used[c] ? `<s>${c}</s>` : c}</b>${used[c] ? `<small>Used ${used[c]}</small>` : ''}</li>`).join('')}</ol>`;
+  const HEAD = '<div><h1 tabindex="-1">Recovery codes</h1><p class="lead">For the day your phone is lost, broken or flat. Each code signs you in once, in place of the code from your phone.</p></div>';
+  const status = () => { const n = left(); return `<div class="left">${n < 4 ? `<span class="ui-badge ui-badge--warn">Only ${n} left</span><span>Make new ones before the last is gone.</span>` : `<b>${n} of ${codes.length} left</b>`}<span class="ui-muted">Made ${made}</span></div>`; };
+
+  /* ---- under Security: the page of codes ---- */
+  const covered = (move) => { put(`${HEAD}${status()}${list(true)}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="show">${I('eye')}Show the codes</button><button class="ui-btn end" type="button" data-do="renew">Make new codes</button></div><p class="fine">Showing them asks for your password first. We tell you by email each time a code is used.</p>`, { move }); };
+  const proof = () => { put(`<div><h1 tabindex="-1">Your password, please</h1><p class="lead">Whoever has these codes can get past your phone. So we ask before we show them.</p></div><form id="pf" novalidate><input type="email" value="odile@fairweather.example" autocomplete="username" hidden readonly><div class="ui-field"><label class="ui-label" for="pw">Password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e" data-first><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div><p class="ui-help">In this demo any password works.</p><p class="ui-error" id="pw-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Show the codes</button><button class="ui-btn" type="button" data-do="covered">Back</button></div></form>`); id('pf').onsubmit = (e) => { e.preventDefault(); if (!wrong(id('pw'), id('pw').value ? '' : 'Enter your password')) busy(e.submitter ?? e.target.querySelector('.ui-btn--primary'), () => shown(true)); }; };
+  const shown = (move) => {
+    put(`${saved ? HEAD : '<div><h1 tabindex="-1">Save your ten new codes</h1><p class="lead">The old ones have stopped working. Print these, or keep them in a password manager. Not only on the phone they stand in for.</p></div>'}${saved ? status() : `<div class="ui-alert ui-alert--warn warnbox" id="unsaved"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>Not saved yet</p></div></div>`}${list()}<div class="acts"><button class="ui-btn${saved ? '' : ' ui-btn--primary'}" type="button" data-do="print">${I('printer')}Print</button><button class="ui-btn" type="button" data-do="load">${I('download')}Download</button><button class="ui-btn" type="button" data-do="copy">${I('copy')}Copy</button>${saved ? '<button class="ui-btn end" type="button" data-do="renew">Make new codes</button>' : '<button class="ui-btn end" type="button" data-do="done">I have saved them</button>'}</div><p class="fine">${saved ? 'Keep them on paper at home or in a password manager. Print, download and copy take only the codes you have not used.' : 'You can look at them again later under Security.'}</p>`, { move });
+  };
+  const good = () => codes.filter((c) => !used[c]), text = () => `Pebblecroft Credit Union: recovery codes\nodile@fairweather.example, made ${made}\nEach code works once.\n\n${good().join('\n')}\n`;
+  const kept = (how) => { ui.toast(how, { kind: 'good' }); const w = id('unsaved'); if (w) { w.className = 'ui-alert ui-alert--good warnbox'; w.innerHTML = `${I('check')}<div class="ui-alert__body"><p>${how}</p></div>`; const b = document.querySelector('[data-do="done"]'); b.classList.add('ui-btn--primary'); document.querySelector('[data-do="print"]').classList.remove('ui-btn--primary'); } };
+
+  /* ---- at the door: one code in place of the phone ---- */
+  const door = (move, value = '', err = '') => {
+    put(`<div><h1 tabindex="-1">Enter a recovery code</h1><p class="lead">One of the ten you saved when you turned two-step sign-in on. It takes the place of the code from your phone.</p></div>
+      <form id="cf" novalidate><div class="ui-field"><label class="ui-label" for="rc">Recovery code</label><input class="ui-input ui-input--xl ui-mono" id="rc" value="${ui.escape(value)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" maxlength="40" aria-describedby="rc-h rc-e" data-first><p class="ui-help" id="rc-h">Capitals, spaces and the dash do not matter. For this demo: HK4T-9QMB</p><p class="ui-error" id="rc-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Sign in</button></form>
+      <div class="again"><button class="ui-btn ui-btn--link" type="button" data-do="phone">I have my phone after all</button><button class="ui-btn ui-btn--link" type="button" data-do="none">I do not have the codes either</button></div>`, { door: true, move });
+    id('cf').onsubmit = (e) => { e.preventDefault(); const i = id('rc'), b = e.target.querySelector('.ui-btn--primary'); if (b.getAttribute('aria-busy') === 'true') return; const v = bare(i.value); if (!wrong(i, v.length === 8 ? '' : v ? `A recovery code has 8 letters and digits, this has ${v.length}` : 'Enter one of your codes')) busy(b, () => { b.removeAttribute('aria-busy'); check(v); }); };
+    if (err) wrong(id('rc'), err);
+  };
+  const check = (v) => {
+    const hit = codes.find((c) => bare(c) === v), i = id('rc');
+    if (hit && !used[hit]) { used[hit] = 'today'; inside(true, hit); return; }
+    if (hit) { wrong(i, `That code was used ${used[hit] === 'today' ? 'today' : `on ${used[hit]}`}. Each one works once, so take the next one on your page`); return; } // no try is lost: it was yours
+    if (--tries < 1) { stuck(true, true); return; }
+    wrong(i, `We do not know that code. Is it from an older page? Only the newest page works. ${tries} ${tries === 1 ? 'try' : 'tries'} left`);
+  };
+  const inside = (move, hit) => { put(`<div><h1 tabindex="-1">You are signed in</h1><p class="lead">With code ${hit}. Cross it out, it does not work again. You have <b class="ui-strong">${count(left())}</b> left.</p></div>
+      <div class="next"><div><span class="ui-two ui-two--wrap"><span class="ui-strong">Is the phone gone for good?</span><small>Set up the new one now, or next time costs another code.</small></span><button class="ui-btn ui-btn--primary" type="button" data-do="newphone">Set up my new phone</button></div><div><span class="ui-two ui-two--wrap"><span class="ui-strong">Was it stolen?</span><small>Sign it out, so that nobody can use the app on it.</small></span><button class="ui-btn" type="button" data-do="signout">Sign the phone out</button></div><div><span class="ui-two ui-two--wrap"><span class="ui-strong">Only left it at home?</span><small>Nothing to do. It works as before.</small></span><button class="ui-btn" type="button" data-do="covered">Go to my account</button></div></div><p class="fine">We sent an email to odile@fairweather.example about this sign-in.</p>`, { move }); };
+  const stuck = (move, rest) => put(`<div><h1 tabindex="-1">${rest ? 'Codes rest for 15 minutes' : 'Get back in without phone or codes'}</h1><p class="lead">${rest ? 'Five did not match. After that you can try again. Or prove it is you in another way.' : 'This is slower, so that nobody else can do it in your name.'}</p></div><dl class="ui-dl ui-dl--start"><dt>At a branch</dt><dd>Today, with your passport or driver licence</dd><dt>By phone</dt><dd>In 2 days. Call ${MOBILE}</dd></dl>${rest ? '' : '<div class="acts"><button class="ui-btn" type="button" data-do="door">Back to the code</button></div>'}`, { door: true, move });
+
+  const acts = {
+    show: proof, covered: () => covered(true), door: () => door(true), none: () => stuck(true), renew: () => ui.open('renew'),
+    print: () => { kept('Sent to the printer'); setTimeout(() => print(), 300); }, load: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); a.download = 'pebblecroft-recovery-codes.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); kept('Downloaded as pebblecroft-recovery-codes.txt'); },
+    copy: () => { navigator.clipboard?.writeText(text()).catch(() => {}); kept(`${count(good().length)} copied. Paste them into your password manager`); }, done: () => { saved = true; covered(true); ui.toast('Your new codes are ready', { kind: 'good' }); },
+    phone: () => ui.toast('This opens the code field. See One-time code input in this index.', { kind: 'info' }), newphone: () => ui.toast('This opens the set-up. See Two-factor setup in this index.', { kind: 'info' }), signout: (b) => busy(b, () => { b.outerHTML = `<span class="ui-badge ui-badge--good">Signed out</span>`; ui.say('The phone is signed out'); })
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) ui.setState(b.dataset.go); else if (b.dataset.do) acts[b.dataset.do](b); });
+  id('renew').addEventListener('close', () => { if (id('renew').returnValue !== 'yes') return; codes = NEW; used = {}; made = '28 December 2026'; saved = false; shown(true); });
+  const STATES = { default: ['The codes', () => shown(false)], covered: ['Hidden', () => covered(false)], 'few-left': ['Two left', () => { for (const c of OLD.slice(2, 8)) used[c] = 'in December'; shown(false); }], 'new-codes': ['New codes', () => { codes = NEW; used = {}; made = '28 December 2026'; saved = false; shown(false); }], 'use-one': ['Use one to sign in', () => door(false)], 'used-before': ['Used before', () => door(false, 'M9GE-4TRK', 'That code was used on 19 November. Each one works once, so take the next one on your page')], 'signed-in': ['Signed in with one', () => { used['HK4T-9QMB'] = 'today'; inside(false, 'HK4T-9QMB'); }], 'no-codes': ['No codes either', () => stuck(false)] };
+  id('strip').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([k, [n]]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="${k}">${n}</button>`).join(''));
+  document.addEventListener('ui:state', () => { const s = STATES[ui.state] ? ui.state : 'default'; reset(); document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === s)); STATES[s][1](); });
+</script>
+</body>
+</html>

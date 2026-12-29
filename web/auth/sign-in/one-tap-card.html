@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-tap sign-in card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar > :last-child { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+  /* The page somebody came to read. It stays as it is, whatever happens in the card */
+  .page { max-width: 640px; margin: 0 max(32px, calc(50vw - 560px)) 0; padding: 48px 0 64px; display: grid; gap: 20px; }
+  .page h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); text-wrap: balance; outline: 0; }
+  .page .lead { font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); text-wrap: pretty; }
+  .page h2 { margin-top: 12px; font-size: var(--fs-20); line-height: 28px; } .page > p { font-size: var(--fs-16); line-height: 26px; text-wrap: pretty; }
+  .use { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sheet { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .sheet > header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; } .sheet table { width: 100%; } .sheet :is(td, th):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .try { color: var(--text-muted); font-size: var(--fs-13); } .try .ui-btn { margin-left: -10px; color: var(--text-muted); } #tries { max-width: min(340px, calc(100vw - 32px)); }
+
+  /* The card: top right beside the text, or from below when there is no room beside it */
+  .card { position: fixed; z-index: 10; top: 72px; right: 24px; width: 368px; border-radius: calc(var(--r-lg) + 4px); background: var(--surface-float); box-shadow: var(--shadow); outline: 1px solid var(--line); overflow: hidden; animation: ui-rise var(--dur-3) var(--ease-out); }
+  .card__head { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 6px 4px 20px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .card__head > span { flex: 1; min-width: 0; } .card__head .mk { width: 20px; height: 20px; flex: none; color: var(--c2); } .mk .cut { stroke: var(--surface-float); }
+  .card__body { display: grid; gap: 16px; padding: 18px 20px 20px; } .card__body h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .card__body h2 + p { margin-top: 2px; }
+  .who { display: flex; align-items: center; gap: 12px; } .who .ui-two { flex: 1; min-width: 0; } .who small { overflow-wrap: anywhere; } .who > .ui-icon { color: var(--text-muted); }
+  .picks { display: grid; margin: 0 -20px -20px; border-top: 1px solid var(--line); } .pick { width: 100%; min-height: 60px; padding: 8px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick:focus-visible { outline-offset: -3px; } .pick + .pick { border-top: 1px solid var(--line); } .pick .other { display: grid; place-items: center; width: 32px; height: 32px; }
+  .fill { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; } .fill i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: fill 5s linear both; } @keyframes fill { from { transform: scaleX(0); } }
+  .ok { display: flex; gap: 8px; } .ok .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 1100px) {
+    .page { margin: 0 auto; padding: 32px 24px 48px; }
+    .card { top: auto; right: 0; bottom: 0; left: 0; width: auto; max-width: 480px; margin: 0 auto; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    body:has(.card) .page { padding-bottom: 360px; }
+  }
+  @media (max-width: 640px) { .bar { padding: 0 16px; } .bar .wide { display: none; } .page { padding-inline: 16px; padding-top: 24px; } .page h1 { font-size: var(--fs-24); line-height: 32px; } }
+</style>
+</head>
+<body>
+<header class="bar"><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Plainbook</span><div id="me"></div></header>
+<div id="spot"></div>
+<main class="page">
+  <div><h1 tabindex="-1" id="t">Invoice template for designers</h1></div>
+  <p class="lead">One page with your hours, your rate and the day it is due. Free to copy, print and change.</p>
+  <div class="use"><button type="button" class="ui-btn ui-btn--soft ui-btn--lg" id="use">Use this template</button><button type="button" class="ui-btn ui-btn--lg" id="print"><i data-ui-icon="printer"></i>Print it empty</button></div>
+  <div class="sheet"><header><span class="ui-two"><span class="ui-strong">Invoice INV-1042</span><small>Bright Dental Studio</small></span><span class="ui-two" style="text-align: right"><span class="ui-strong ui-num">$3,235.00</span><small>Due 1 January 2027</small></span></header>
+    <table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>$360.00</td></tr><tr><td>Support, 5 hours</td><td>$475.00</td></tr></tbody></table></div>
+  <h2>What to write on it</h2>
+  <p>Name the work in the words your client used when they asked for it. Put one line for each part they can say yes or no to, and the due day as a date, not as a number of days.</p>
+  <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+</main>
+<script>
+  const id = (s) => document.getElementById(s), I = ui.icon, PROVIDER = 'Postbox Mail';
+  const MARK = '<svg class="mk" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5.500h18v11.500H2z" fill="currentColor"/><path class="cut" d="m3 6.500 8 6 8-6" fill="none" stroke-width="2"/></svg>';
+  const ANNA = { name: 'Anna Keller', first: 'Anna', mail: 'anna.keller@postbox.example', n: 1 }, STUDIO = { name: 'Keller Studio', first: 'Keller Studio', mail: 'hello.kellerstudio@postbox.example', n: 4 };
+  let timer = 0, user = null, wants = false;
+  const face = (p) => `<span class="ui-avatar ui-avatar--${p.n}">${p.name.split(' ').map((w) => w[0]).join('')}</span>`;
+  const who = (p, extra = '') => `<span class="ui-two"><span class="ui-strong">${p.name}</span><small>${p.mail}${extra}</small></span>`;
+
+  function bar() {
+    id('me').innerHTML = user ? `<button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="mine"><span class="ui-avatar ui-avatar--sm ui-avatar--${user.n}">${user.name[0]}</span><span class="ui-truncate">${user.name}</span>${I('chevron-down', 'sm')}</button><div class="ui-menu" id="mine" popover><div class="ui-menu__label">${user.mail}</div><button class="ui-menu__item" id="out">${I('logout')}<span>Sign out</span></button></div>`
+      : '<button type="button" class="ui-btn ui-btn--ghost" id="signin">Sign in</button><button type="button" class="ui-btn wide" id="join">Create account</button>';
+  }
+  /** The card stands beside the page: no shade, and it never takes the focus from what somebody is doing. */
+  function card(name, html) {
+    clearTimeout(timer); const moved = id('spot').contains(document.activeElement);
+    id('spot').innerHTML = `<section class="card" role="dialog" aria-modal="false" aria-labelledby="card-t"><div class="card__head">${MARK}<span>Sign in with ${PROVIDER}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close, stay signed out">${I('x')}</button></div><div class="card__body">${html}</div></section>`;
+    const c = id('spot').firstElementChild; if (moved) { (c.querySelector('[data-first]') ?? id('shut')).focus(); ui.settle(c.querySelector('.card__body')); }
+  }
+  const shut = () => { clearTimeout(timer); const moved = id('spot').contains(document.activeElement); id('spot').replaceChildren(); if (moved) id('signin')?.focus(); };
+  const big = (key, text, first = true) => `<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="${key}"${first ? ' data-first' : ''}>${text}</button>`;
+  const views = {
+    default: () => card('back', `<div><h2 id="card-t">${wants ? 'Sign in to use this template' : 'Sign in to Plainbook'}</h2><p class="ui-small ui-muted">You used this account last time, on 12 December.</p></div><div class="who">${face(ANNA)}${who(ANNA)}</div>${big('anna', 'Continue as Anna')}`),
+    'new-here': () => card('new', `<div><h2 id="card-t">Create your Plainbook account</h2><p class="ui-small ui-muted">No form and no password.</p></div><div class="who">${face(ANNA)}${who(ANNA)}</div>${big('create', 'Create account as Anna')}<p class="ui-small ui-muted">${PROVIDER} gives Plainbook your name, address and picture. See our <a class="ui-link" href="#x">terms</a> and <a class="ui-link" href="#x">privacy</a>.</p>`),
+    several: () => card('several', `<h2 id="card-t">Choose an account for Plainbook</h2><div class="picks"><button type="button" class="who pick" data-act="anna" data-first>${face(ANNA)}${who(ANNA)}<span class="ui-badge">Last used</span></button><button type="button" class="who pick" data-act="studio">${face(STUDIO)}${who(STUDIO)}</button><button type="button" class="who pick" data-act="page"><span class="other">${I('user-plus')}</span><span>Use another account</span></button></div>`),
+    'by-itself': () => { card('auto', `<div><h2 id="card-t">Signing you in as Anna</h2><p class="ui-small ui-muted">In 5 seconds, unless you cancel.</p></div><div class="who">${face(ANNA)}${who(ANNA)}</div><div class="fill" aria-hidden="true"><i></i></div><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-act="stop" data-first>Cancel</button>`); ui.say('Signing you in as Anna in 5 seconds. Cancel is in the card.'); timer = setTimeout(() => enter(ANNA), 5000); },
+    ended: () => card('ended', `<div><h2 id="card-t">${PROVIDER} needs you to sign in again</h2><p class="ui-small ui-muted">Your session there has ended. Plainbook is fine.</p></div><div class="who">${face(ANNA)}${who(ANNA)}</div>${big('popup', `Sign in at ${PROVIDER}`)}<button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-act="page">Other ways to sign in</button>`),
+    closed: () => shut(), 'signed-in': () => enter(ANNA, false)
+  };
+  function enter(p, say = true, fresh = false) {
+    const moved = id('spot').contains(document.activeElement); clearTimeout(timer); user = p; bar();
+    id('spot').innerHTML = `<section class="card" role="status"><div class="card__head" style="border: 0"><span class="ok" style="color: var(--text)">${I('check-circle')}<span>${fresh ? 'Your account is ready. ' : ''}Signed in as ${p.name}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close">${I('x')}</button></div></section>`;
+    if (moved) id('t').focus({ preventScroll: true });
+    if (wants) { wants = false; copy(); } if (say) timer = setTimeout(() => { if (!id('spot').matches(':hover, :focus-within')) id('spot').replaceChildren(); }, 6000);
+  }
+  const copy = () => ui.toast('The template is in your drafts', { kind: 'good', at: 'left' });
+  const page = () => ui.toast('This opens the sign-in page with every way in. See Social sign-in in this index.', { kind: 'info', at: 'left' });
+  const busy = (b, then) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); timer = setTimeout(then, 700); };
+  const acts = { anna: (b) => busy(b, () => enter(ANNA)), create: (b) => busy(b, () => enter(ANNA, true, true)), studio: (b) => busy(b, () => enter(STUDIO)), popup: (b) => busy(b, () => enter(ANNA)), stop: () => views.default(), page };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a'); if (!b) return; if (b.matches('a[href="#x"]')) e.preventDefault();
+    if (b.dataset.act) acts[b.dataset.act](b); else if (b.dataset.go) ui.setState(b.dataset.go);
+    else if (b.id === 'shut') { wants = false; shut(); } else if (b.id === 'signin' || b.id === 'join') page();
+    else if (b.id === 'use') { if (user) copy(); else { wants = true; views.default(); id('spot').querySelector('[data-first]').focus(); } }
+    else if (b.id === 'print') window.print();
+    else if (b.id === 'out') { user = null; bar(); id('spot').replaceChildren(); id('signin').focus(); ui.say('Signed out'); } // no card now: it would sign in again
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && id('spot').contains(document.activeElement)) { wants = false; shut(); } });
+  id('tries').innerHTML = [['default', 'Been here before', 'One press'], ['new-here', 'First visit', 'Creates the account'], ['several', 'Two accounts in this browser', 'Choose one'], ['by-itself', 'Signs in by itself', 'With 5 seconds to say no'], ['ended', 'Signed out at the provider', 'The card says so'], ['closed', 'Closed the card', 'It stays away: 2 hours, a day, a week']].map(([k, a, b]) => `<button class="ui-menu__item" data-go="${k}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></button>`).join('');
+  document.addEventListener('ui:state', () => { user = null; wants = false; bar(); (views[ui.state] ?? views.default)(); });
+</script>
+</body>
+</html>

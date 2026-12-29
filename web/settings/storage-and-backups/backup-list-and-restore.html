@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of backups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.last { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .last > .ui-icon { width: 24px; height: 24px; color: var(--good); } .last.is-bad { border-color: var(--bad); } .last.is-bad > .ui-icon { color: var(--bad); } .last h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .last p { margin: 2px 0 0; color: var(--text-muted); }
+.ui-dialog .ui-choices { gap: var(--sp-3); } .lose { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--warn); border-radius: var(--r-md); } .lose p { margin: 0; } .lose p + p { margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+.ui-table td .ui-two > * { white-space: normal; }
+@media (max-width: 640px) { .last { grid-template-columns: 24px minmax(0, 1fr); padding: var(--sp-4); } .last > .ui-btn { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Backups</li></ol></nav><div class="ui-pagehead__title"><h1>Backups</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="mk">Back up now</button></div></header>
+  <section class="last" id="last" aria-live="polite"></section>
+  <section aria-labelledby="h1"><h2 class="h2" id="h1">When</h2><div class="rows"><div class="set"><div><h3><label for="how">Automatic backup</label></h3><p>At 3:00 am. Each is kept for 30 days, the first of a month for a year.</p></div><span class="ui-select"><select id="how"><option>Every night</option><option>Every 6 hours</option><option>Every week</option></select></span></div><div class="set"><div><h3 id="bn">Back up before each big change</h3><p id="bt">Before an import, a bulk change or an update. Takes about a minute.</p></div><input class="ui-switch" type="checkbox" role="switch" checked id="bs" aria-labelledby="bn" aria-describedby="bt"></div></div></section>
+  <section aria-labelledby="h2"><div class="ui-spread"><h2 class="h2" id="h2">Your backups</h2><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="big">Before big changes</button></span></div><div id="tb" style="margin-top:var(--sp-3)"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="try"><i data-ui-icon="check-circle"></i><span>Try it out</span></button><button class="ui-menu__item" data-m="dl"><i data-ui-icon="download"></i><span>Download</span></button><button class="ui-menu__item" data-m="keep"><i data-ui-icon="pin"></i><span id="kl">Keep it</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog" id="res"><form method="dialog" id="rf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body">
+  <div class="ui-choices" role="radiogroup" aria-labelledby="rt"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="side" checked autofocus><span class="ui-choice__text"><span>Open it beside the live one</span><span class="ui-small ui-muted">A second workspace, to look in or copy from. Nobody’s work changes. It goes by itself after 7 days.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="over"><span class="ui-choice__text"><span>Put it in place of the live one</span><span class="ui-small ui-muted">Everyone is signed out for about 12 minutes.</span></span></label></div>
+  <div class="lose" id="lose" hidden><p id="lt"></p><p>We back up today’s state first, so you can go forward again.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="rb"></button></div></form></dialog>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+/* n: when, y: why, s: size, t: tried out ok|no|bad, lost: what came after it */
+const B0 = [
+  { id: 'a', d: 0, h: '2:05 pm', y: 'Before price list import', by: 'Tomasz Zielinski', s: '91.3 GB', t: 'no', big: 1, lost: '11 orders and 2 customers' },
+  { id: 'b', d: 0, h: '3:00 am', y: 'Nightly', s: '91.2 GB', t: 'ok', lost: '38 orders and 6 customers' },
+  { id: 'c', d: -1, h: '3:00 am', y: 'Nightly', s: '91.0 GB', t: 'ok', lost: '52 orders and 7 customers' },
+  { id: 'd', d: -3, h: '3:00 am', y: 'Nightly', s: '', t: 'bad', e: 'Stopped halfway: the connection was lost' },
+  { id: 'e', d: -6, h: '4:32 pm', y: 'Before merging 214 duplicate customers', by: 'Dana Whitlock', s: '90.1 GB', t: 'ok', big: 1, lost: '204 orders and 19 customers' },
+  { id: 'f', d: -9, h: '10:15 am', y: 'By hand', by: 'Priya Raghunathan', s: '89.7 GB', t: 'ok', keep: 1, lost: '310 orders and 28 customers' },
+  { id: 'g', d: -27, h: '3:00 am', y: 'First of the month', s: '86.4 GB', t: 'ok', lost: '902 orders and 71 customers' }];
+let L, show = 'all', cur, live = null, side = null, t = 0;
+const dl = (d) => d === 0 ? 'Today' : d === -1 ? 'Yesterday' : `${ui.date.DAYS[at(d).getDay()].slice(0, 3)} ${at(d).getDate()} ${ui.date.MONTHS[at(d).getMonth()].slice(0, 3)}`, nm = (b) => `${dl(b.d)}, ${b.h}`, low = (b) => nm(b).replace(/^(Today|Yesterday)/, (m) => m.toLowerCase());
+function last() { $('last').hidden = !L.length && !live; if (!L.length && !live) return; const g = L.find((b) => b.t === 'ok'), l = $('last'), old = ui.state === 'no-good-backup'; l.classList.toggle('is-bad', old && !live);
+  l.innerHTML = live ? `<span class="ui-spinner"></span><div><h2>${live.t}</h2><p>${live.p}</p></div>` : side ? `<svg class="ui-icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><h2>${side.t}</h2><p>${side.p}</p></div><button class="ui-btn" id="${side.over ? 'fw' : 'op'}">${side.over ? 'Go forward again' : 'Open it'}</button>` : old ? `<svg class="ui-icon" aria-hidden="true"><use href="#i-x-circle"/></svg><div><h2>No good backup for 9 days</h2><p>The last 9 nights failed: the backup space is full. The last good one is from 19 December.</p></div><button class="ui-btn" data-say="Storage opens here">Make room</button>` : `<svg class="ui-icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><h2>Last good backup: ${low(g)}</h2><p>Tried out by itself at 3:40 am: it opened, and all 12,406 orders were there.</p></div><button class="ui-btn" data-r="${g.id}">Restore</button>`; }
+function table() { const a = L.filter((b) => show === 'all' || b.big);
+  $('tb').innerHTML = !L.length ? '<div class="ui-empty"><h3>No backups yet</h3><p>The first one is made tonight at 3:00 am.</p></div>' : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Made</th><th>Why</th><th class="is-num">Size</th><th>Tried out</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${a.map((b) => `<tr><td data-m="title" class="ui-num"><b style="font-weight:var(--fw-medium)">${nm(b)}</b></td><td data-m="meta"><span class="ui-two"><span>${b.y}</span>${b.by || b.keep ? `<small>${[b.by, b.keep && 'kept until you delete it'].filter(Boolean).join(', ')}</small>` : ''}</span></td><td class="is-num">${b.s || '0 GB'}</td><td data-m="status">${b.t === 'ok' ? '<span class="ui-status ui-status--done">Works</span>' : b.t === 'try' ? '<span class="ui-status ui-status--part">Trying it out</span>' : b.t === 'no' ? '<span class="ui-status">Not tried yet</span>' : `<span class="ui-badge ui-badge--bad" title="${b.e}">Failed</span>`}</td><td data-m="end"><span class="ui-row" style="justify-content:flex-end">${b.t === 'bad' ? `<button class="ui-btn ui-btn--sm" data-say="${b.e}. The next night went well.">Why</button>` : `<button class="ui-btn ui-btn--sm" data-r="${b.id}" aria-label="Restore ${nm(b)}">Restore</button><button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-id="${b.id}" aria-label="More for ${nm(b)}"><svg class="ui-icon" aria-hidden="true"><use href="#i-more"/></svg></button>`}</span></td></tr>`).join('')}</tbody></table></div>`; }
+const draw = () => { last(); table(); }, get = (id) => L.find((b) => b.id === id);
+const work = (o, ms, fn) => { live = o; draw(); clearTimeout(t); t = setTimeout(() => { live = null; fn(); draw(); }, ms); };
+const rf = () => { const over = $('rf').w.value === 'over'; $('lose').hidden = !over; $('rb').textContent = over ? 'Replace the live one' : 'Open beside it'; $('rb').className = `ui-btn ${over ? 'ui-btn--danger' : 'ui-btn--primary'}`; };
+$('rf').addEventListener('change', rf);
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r;
+  if (b.dataset.id) { cur = get(b.dataset.id); $('kl').textContent = cur.keep ? 'Do not keep it longer' : 'Keep it until I delete it'; }
+  if (id) { cur = get(id); $('rt').textContent = `Restore ${low(cur)}`; $('lt').innerHTML = `<b>You lose what came after it: ${cur.lost}.</b>`; $('rf').w.value = 'side'; rf(); ui.open('res', b); }
+  else if (b.dataset.m) { const k = b.dataset.m, c = cur; if (k === 'keep') { c.keep = !c.keep; draw(); ui.toast(c.keep ? 'Kept until you delete it' : `Goes by itself on ${day(at(30 + c.d))}`); } else if (k === 'dl') ui.toast('We make the file and email you a link, in about 10 minutes'); else if (k === 'try') { c.t = 'try'; draw(); setTimeout(() => { c.t = 'ok'; draw(); ui.toast(`${nm(c)} works: it opened, and every order was there`); }, 1800); } else { const i = L.indexOf(c); if (c === L.find((x) => x.t === 'ok')) return ui.toast('This is the last good backup. Make another first.', { kind: 'warn' }); L.splice(i, 1); draw(); ui.toast('Backup deleted', { action: 'Undo', onAction() { L.splice(i, 0, c); draw(); }, ms: 10000 }); } }
+  else if (b.id === 'mk') { b.setAttribute('aria-busy', 'true'); work({ t: 'Making a backup', p: 'You can keep working.' }, 1600, () => { b.removeAttribute('aria-busy'); L.unshift({ id: 'n' + L.length, d: 0, h: '2:40 pm', y: 'By hand', by: 'You', s: '91.4 GB', t: 'no', lost: 'nothing' }); ui.toast('Backup made. It is tried out tonight.'); }); }
+  else if (b.id === 'fw') { side = null; draw(); ui.toast('Back to the state of 2:40 pm'); } else if (b.id === 'op') ui.toast('Opens in a new window, with “Copy of 28 December” in its bar'); });
+$('rf').addEventListener('submit', (e) => { e.preventDefault(); const over = $('rf').w.value === 'over', c = cur; ui.close('res'); side = null; work(over ? { t: `Putting back ${low(c)}`, p: 'First a backup of now, then the swap. Everyone else is signed out.' } : { t: `Opening ${low(c)} beside the live one`, p: 'You can keep working.' }, 2000, () => { side = over ? { over, t: `You are back at ${low(c)}`, p: 'People can sign in again. The state before is kept for 30 days.' } : { t: `${nm(c)} is open beside the live one`, p: 'Only owners and admins can open it. It goes by itself on 4 January.' }; if (over) L.unshift({ id: 'z' + L.length, d: 0, h: '2:40 pm', y: 'Before a restore', by: 'You', s: '91.4 GB', t: 'no', big: 1, lost: 'nothing' }); }); });
+$('bs').addEventListener('change', (e) => ui.toast(e.target.checked ? 'On' : 'Off. An import can no longer be taken back this way.'));
+document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) { show = e.detail.value; table(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(t); live = side = null; L = s === 'none-yet' ? [] : structuredClone(B0); if (s === 'no-good-backup') L = [0, -1, -2, -3, -4, -5, -6, -7, -8].map((d) => ({ id: 'x' + d, d, h: '3:00 am', y: 'Nightly', t: 'bad', e: 'The backup space is full' })).concat(L.slice(5)); if (s === 'open-beside') side = { t: 'Today, 3:00 am is open beside the live one', p: 'Only owners and admins can open it. It goes by itself on 4 January.' }; draw(); });
+L = structuredClone(B0); draw();
+</script>
+</body>
+</html>

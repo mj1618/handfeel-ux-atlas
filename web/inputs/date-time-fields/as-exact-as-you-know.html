@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date with unknown parts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+
+  .wrap { --w: 488px; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0; font-weight: var(--fw-medium); }
+  .hint { margin: 2px 0 12px; }
+  .parts { display: grid; grid-template-columns: 112px 88px minmax(0, 136px) 88px; gap: 8px 12px; align-items: start; }
+  .parts .ui-field { gap: 4px; min-width: 0; } .parts .ui-field > label { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .parts .ui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--bad); }
+  .un { min-height: 28px; gap: 6px; font-size: var(--fs-13); align-items: center; } .un .ui-check { margin: 0; }
+  .got { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); min-height: 63px; } .got p { margin: 0; } .got .big { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .got .ui-btn { margin-top: 8px; }
+  @media (max-width: 520px) { .parts { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); } .parts > :first-child { grid-column: 1 / -1; } .un { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card">
+    <fieldset aria-describedby="hint">
+      <legend>When was it bought?</legend>
+      <p class="ui-help hint" id="hint">Fill in what you know. The year is enough.</p>
+      <div class="parts">
+        <div class="ui-field"><label for="how">How sure</label><span class="ui-select"><select id="how"><option value="">Exactly</option><option value="about">About</option><option value="before">Before</option><option value="after">After</option></select></span></div>
+        <div class="ui-field"><label for="d">Day</label><input class="ui-input ui-num" id="d" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="got"><label class="ui-choice un"><input class="ui-check" type="checkbox" id="nd" aria-label="Day not known"><span>Not known</span></label></div>
+        <div class="ui-field"><label for="m">Month</label><span class="ui-select"><select id="m" aria-describedby="got"></select></span><label class="ui-choice un"><input class="ui-check" type="checkbox" id="nm" aria-label="Month not known"><span>Not known</span></label></div>
+        <div class="ui-field"><label for="y">Year</label><input class="ui-input ui-num" id="y" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="got"></div>
+      </div>
+      <div class="got" id="got" aria-live="polite"></div>
+    </fieldset>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for three weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+
+  const d = $('#d'), m = $('#m'), y = $('#y'), nd = $('#nd'), nm = $('#nm'), how = $('#how'), got = $('#got'), set = $('fieldset');
+  m.innerHTML = '<option value=""></option>' + D.MONTHS.map((x, i) => `<option value="${i + 1}">${x}</option>`).join('');
+  const full = (x) => `${x.getDate()} ${D.MONTHS[x.getMonth()]} ${x.getFullYear()}`, days = (yy, mm) => make(yy, mm, 0).getDate();
+  /* Reads the parts. A missing part is not an error: it makes the answer wider. Gives the words and the first and last day it can be. */
+  function read() {
+    const D1 = d.value.trim(), Y = y.value.trim(), M = +m.value; if (!D1 && !M && !Y) return { empty: true };
+    if (!Y) return { bad: 'y', say: 'Add the year. A guess is fine: choose About.' };
+    if (!/^\d{4}$/.test(Y)) return { bad: 'y', say: 'The year needs four figures, such as 2019.' }; const yy = +Y;
+    if (yy < 1950) return { bad: 'y', say: `${yy} is before 1950. Check the year.` };
+    if (D1 && !M) return { bad: 'm', say: 'A day needs its month. Add the month, or tick Not known for the day.' };
+    if (D1 && !(/^\d{1,2}$/.test(D1) && +D1 >= 1 && +D1 <= days(yy, M))) return { bad: 'd', say: `${D.MONTHS[M - 1]} ${yy} has ${days(yy, M)} days.`, unknown: true };
+    let a = make(yy, M ? M - 1 : 0, D1 ? +D1 : 1), b = D1 ? a : M ? make(yy, M, 0) : make(yy, 11, 31); if (a > today) return { bad: yy > YEAR || !M ? 'y' : 'dm', say: `${D1 ? full(a) : M ? `${D.MONTHS[M - 1]} ${yy}` : yy} has not come yet.` }; if (b > today) b = today;
+    const text = D1 ? full(a) : M ? `${D.MONTHS[M - 1]} ${yy}` : `${yy}`, h = how.value;
+    const span = h === 'before' ? `Any day up to ${full(D.addDays(a, -1))}` : h === 'after' ? `Any day from ${full(D.addDays(b, 1))}` : D1 ? (h ? 'Near this day' : cap(away(a))) : `${h ? 'Near' : 'Some day from'} ${full(a)} to ${b === today ? 'today' : full(b)}`;
+    if (h === 'after' && b >= today) return { bad: 'y', say: 'After this there is no day left before today.' };
+    return { text: h ? `${cap(h)} ${text}` : text, span };
+  }
+  const cap = (s) => s[0].toUpperCase() + s.slice(1), clean = () => [d, m, y].forEach((x) => x.removeAttribute('aria-invalid'));
+  function show(done) {
+    const r = read(); clean(); if (r.empty) { got.innerHTML = '<p class="back">Nothing filled in yet.</p>'; return; }
+    if (r.bad) { if (!done) { got.innerHTML = `<p class="back">${y.value.trim().length < 4 ? 'The year is still missing.' : ''}</p>`; return; } for (const x of [d, m, y]) if (r.bad.includes(x.id)) x.setAttribute('aria-invalid', true); got.innerHTML = `<p class="back is-bad">${icon('alert', 'sm')}<span>${r.say}</span></p>${r.unknown ? '<button type="button" class="ui-btn ui-btn--sm" id="drop">I do not know the day</button>' : ''}`; return; }
+    got.innerHTML = `<p class="big">${r.text}</p><p class="back">${r.span}</p>`;
+  }
+  /* A tick empties its box, and what is finer than it. Filling a box takes its tick off. */
+  const tick = () => { if (nm.checked) { m.value = ''; nd.checked = true; } if (nd.checked) d.value = ''; };
+  nd.addEventListener('change', () => { if (!nd.checked) nm.checked = false; tick(); show(true); if (!nd.checked) (m.value ? d : m).focus(); });
+  nm.addEventListener('change', () => { tick(); show(true); if (!nm.checked) m.focus(); });
+  d.addEventListener('input', () => { if (d.value.trim()) { nd.checked = false; nm.checked = false; } show(); }); m.addEventListener('change', () => { if (m.value) nm.checked = false; show(y.value.trim().length === 4); });
+  y.addEventListener('input', () => show(/^\d{4}$/.test(y.value.trim()))); how.addEventListener('change', () => show(y.value.trim().length === 4));
+  /* On leaving with a year: what is still empty is ticked as not known, so nobody has to say it, and everybody sees it. */
+  set.addEventListener('focusout', (e) => { if (set.contains(e.relatedTarget)) return; setTimeout(() => { if (set.contains(document.activeElement)) return; const r = read(); if (r.text) { nm.checked = !m.value; nd.checked = !d.value.trim(); } show(true); }, 150); });
+  set.addEventListener('focusin', (e) => { if (e.target === d || e.target === y) e.target.select(); });
+  set.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target === d || e.target === y)) { const r = read(); if (r.text) { nm.checked = !m.value; nd.checked = !d.value.trim(); } show(true); if (r.bad) $(`#${r.bad[0]}`).focus(); } });
+  /* A whole date typed or pasted into the day box is shared out */
+  d.addEventListener('input', () => { const w = /^(\d{1,2})[\s/.-]+(\d{1,2})[\s/.-]+(\d{4})$/.exec(d.value.trim()); if (w && +w[2] >= 1 && +w[2] <= 12) { d.value = w[1]; m.value = +w[2]; y.value = w[3]; y.focus(); show(true); } });
+  got.addEventListener('click', (e) => { if (e.target.closest('#drop')) { nd.checked = true; tick(); show(true); nd.focus(); } });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'month-and-year', put = (h, a, b, c) => { how.value = h; d.value = a; m.value = b; y.value = c; if (c) { nd.checked = !a; nm.checked = !b; } show(true); };
+  ({ 'month-and-year': () => put('', '', 3, '2019'), 'only-a-year': () => put('about', '', '', '2015'), before: () => put('before', '', 6, '2012'), exact: () => put('', '14', 3, '2019'), 'year-missing': () => { m.value = 3; show(true); }, 'no-such-day': () => put('', '31', 6, '2018'), empty: () => show() })[S]?.();
+});
+</script>
+</body>
+</html>

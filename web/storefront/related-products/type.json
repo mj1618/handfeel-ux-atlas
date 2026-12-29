@@ -3,7 +3,7 @@
   "name": "Related products and add-ons",
   "section": "storefront",
   "job": "Show what goes with a product, or could replace it, without getting in the way.",
-  "summary": "Similar products, sets, small extras and missing parts, on the product page and in the basket.",
+  "summary": "Similar products, sets, extras, missing parts, one featured product, and what you viewed before.",
   "usefulness": 58,
   "aka": [
     "upsell",
@@ -18,14 +18,25 @@
     "complementary products",
     "accessories",
     "compare with similar items",
-    "complete the set"
+    "complete the set",
+    "recently viewed",
+    "recently viewed products",
+    "browsing history",
+    "continue shopping",
+    "pick up where you left off",
+    "featured product",
+    "product spotlight",
+    "product showcase",
+    "buy box in an article"
   ],
   "tags": [
     "shop",
     "product page",
     "basket",
     "suggestions",
-    "accessories"
+    "accessories",
+    "history",
+    "featured"
   ],
   "decide": [
     {
@@ -52,6 +63,16 @@
       "if": "People hesitate between near versions and decide by figures",
       "use": "compare-with-similar-products",
       "because": "The differences stand side by side, including what is cheaper."
+    },
+    {
+      "if": "A guide, a story or the home page is about one product",
+      "use": "one-featured-product",
+      "because": "People can choose and buy it right there, without losing the page they are reading."
+    },
+    {
+      "if": "People compare over several visits before they buy",
+      "use": "recently-viewed",
+      "because": "It leads back to what they already found, fills itself and needs no upkeep."
     }
   ],
   "compare": {
@@ -103,13 +124,28 @@
         "Everybody, before buying",
         "Exact data on fit",
         "One below the other"
+      ],
+      "one-featured-product": [
+        "Buy one thing right here",
+        "Inside a home page or guide",
+        "Not made for extras",
+        "Everybody who reads the page",
+        "Picked and written by hand",
+        "Picture, choices, then button"
+      ],
+      "recently-viewed": [
+        "Get back to earlier finds",
+        "End of pages, home page",
+        "Not made for extras",
+        "Those who come back",
+        "None, it fills itself",
+        "Swipe sideways"
       ]
     }
   },
   "smallVariations": [
     "A row or a grid, 3 to 6 cards across",
     "The same row elsewhere: in the drawer after adding, on an empty basket, on a sold-out product",
-    "A row \"You looked at these\" from this visit",
     "Rows named by brand, series or room: \"More from this series\"",
     "Extras as unticked boxes right above the buy button, instead of a block of their own",
     "A discount for the whole set, shown as a line in the total",
@@ -129,7 +165,9 @@
     "Adding an extra that moves the checkout button under the finger.",
     "Made-up urgency: timers, \"3 people are looking\", a set price that is always on.",
     "Alternatives in the basket or the checkout. They reopen a decision that was made.",
-    "Suggestions that load late and push the page down while somebody reads."
+    "Suggestions that load late and push the page down while somebody reads.",
+    "A history that cannot be cleared. On a shared computer it gives away a present.",
+    "The product somebody is looking at, shown again in its own \"Recently viewed\" row."
   ],
   "usedIn": [
     "product-pages",
@@ -147,7 +185,8 @@
     "comparisons",
     "card-grids",
     "ratings",
-    "toasts"
+    "toasts",
+    "content-sections"
   ],
   "sources": [
     {
@@ -242,6 +281,30 @@
       "publisher": "Nielsen Norman Group",
       "howUsed": "Few products per table, facts people care about, no gaps in the data, about two products on a phone, and no table for things people buy several of. Informed compare-with-similar-products.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Impulse theme: features",
+      "url": "https://themes.shopify.com/themes/impulse/presets/impulse",
+      "publisher": "Shopify Theme Store",
+      "howUsed": "Lists \"Recently viewed\" and \"Recommended products\" as two separate features of a shop theme. Basis for keeping history apart from suggestions in recently-viewed.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "How to implement recently viewed products",
+      "url": "https://racklify.com/encyclopedia/how-to-implement-recently-viewed-products-ux-data-and-tracking/",
+      "publisher": "Racklify",
+      "howUsed": "Names the places it stands (row on the product page, drawer from the header, the cart) and says to keep only the id, the time and the version. Basis for the row, the drawer and the limits in recently-viewed.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Blocks reference",
+      "url": "https://developer.woocommerce.com/docs/block-development/reference/block-references/",
+      "publisher": "WooCommerce",
+      "howUsed": "The Featured Product block shows one product or one version of it inside any page, at normal, wide or full width. Basis for the split and the full-width form of one-featured-product.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -710,6 +773,235 @@
       "width": "container",
       "apps": [
         "commerce"
+      ]
+    },
+    {
+      "id": "one-featured-product",
+      "name": "Featured product",
+      "usefulness": 47,
+      "idea": "One product inside another page, with a large picture, its choices, price and buy button.",
+      "bestFor": "A guide, a story or a home page that talks about one product: the reader can buy it on the spot.",
+      "avoidWhen": "Several products fit equally well, or the product needs a size table, reviews and questions first. Then show a row, or link to its page.",
+      "tradeoffs": {
+        "gains": [
+          "Buying takes one press from the text that made somebody want it",
+          "Room for a large picture and one good reason",
+          "Choices are made here, so nothing wrong lands in the basket"
+        ],
+        "costs": [
+          "Picked and written by hand, and out of date when the product changes",
+          "Interrupts the text: more than one per page reads as advertising",
+          "Only one product, so most visitors may not care for it"
+        ]
+      },
+      "seenIn": [
+        "WooCommerce (Featured Product block)",
+        "Shopify themes (featured product section)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A section between two parts of the page, with a line above and below. No box, no second background",
+          "Left, a little more than half: one large picture 4:3 of the product as it is used or complete",
+          "Right: name as a link, rating with the number of ratings, one sentence that ties it to this page (\"The one we use in this guide\")",
+          "Then the choices that change the price, as radio rows with name, one line of help and price. Two or three at most",
+          "Then the one filled button of the page, with the price in it: \"Add to basket, $189.00\". Under it the day of arrival at the left and \"All details\" at the right",
+          "Form with numbers: four numbered points on the picture and the same four as a list below it, each with name and one line",
+          "Form over the full width: the picture runs over the whole window and the buying part stands on it as a white panel at the right, 380 px wide"
+        ],
+        "flow": [
+          "The reader comes to the section while reading and sees what it is, what it costs and when it comes",
+          "Choosing another row changes the price in the button at once",
+          "The button adds it. In its place now stand a tick with \"Added, $338.00\", \"Remove\" and \"See basket\". The page does not move",
+          "Choosing the other row after that offers \"Change to this one, $189.00\", which swaps and does not add a second one",
+          "The name and \"All details\" open the product page"
+        ],
+        "behaviour": [
+          "The cheapest complete choice is marked first. If the product needs something else to work, the line of help says so",
+          "At most one featured product on a page, and never above the first thing the page is about",
+          "Price, stock and rating are read live. Only the picture and the sentence are written by hand",
+          "Pressing a number marks the point on the picture and its line in the list, pressing it again lets go. All texts can be read without pressing",
+          "After a change of the button the new one takes no press for half a second, so a double press does not add and remove",
+          "If the product is taken off sale the section leaves the page"
+        ],
+        "states": [
+          "Default: picture beside the buying part",
+          "With points: numbers on the picture, list below it",
+          "Full width: picture over the whole window",
+          "Sold out: the choices are gone, the button says \"Email me when it is back\" and the line below gives the day. After a press: the address it goes to, and Undo",
+          "Added: tick, Remove and See basket in place of the button"
+        ],
+        "keyboard": [
+          "Tab: name, points in the list, choices as one stop, button, All details",
+          "Up and Down: move through the choices",
+          "Enter or Space: presses the button. The focus stays in its place, on Remove"
+        ],
+        "phone": "One column: picture, points as one list, name, choices, button over the full width. The points on the picture keep a target of 44 px. The full-width form puts the panel under the picture.",
+        "a11y": [
+          "The section is named by the product",
+          "The numbers on the picture are hidden from screen readers, because the list says the same",
+          "The choices are a radio group named \"What you get\"",
+          "Adding and removing are announced with the name and the version"
+        ],
+        "copy": [
+          "One sentence on why it stands on this page, not the first line of the product page",
+          "Button with the sum: \"Add to basket, $338.00\"",
+          "No \"Deal of the week\" unless it ends"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same section in one column, picture first and the button within reach of the thumb"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Picture and buying part side by side from 760 px"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "One product fills the screen, with the choices as large tiles and a code to finish on the phone"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The product of the day on the waiting screen: one press opens its choices"
+        }
+      ],
+      "alternatives": [
+        "recommendation-row",
+        "content-sections/featured-item",
+        "product-pages/quick-view",
+        "product-listings/shop-the-look-page"
+      ],
+      "states": [
+        "default",
+        "with-points",
+        "full-width",
+        "sold-out",
+        "added"
+      ],
+      "height": 780,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "recently-viewed",
+      "name": "Recently viewed",
+      "usefulness": 46,
+      "idea": "A row of the products you opened before, newest first, with the full list in a drawer.",
+      "bestFor": "Shops where people look at many near things over days: tools, furniture, clothes, electronics.",
+      "avoidWhen": "People buy the same few things each week, where \"Buy again\" helps more, or the shop has under about 20 products.",
+      "tradeoffs": {
+        "gains": [
+          "Finds again what had no bookmark and no basket",
+          "Never wrong: it shows only what the person chose to open",
+          "Works from the second product on, without data on anybody else"
+        ],
+        "costs": [
+          "Nothing to show on a first visit",
+          "Shows what others on the same device should not see, so it needs a way to clear it",
+          "Low on the page: a person has to remember that it is there"
+        ]
+      },
+      "seenIn": [
+        "Shopify themes (Recently viewed)",
+        "WooCommerce and Adobe Commerce (recently viewed products)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "On product pages, lists and the basket: the last section before the footer. Heading \"Recently viewed\", at the right \"1 to 5\", the button \"See all 12\" and two arrows",
+          "Card, five across: picture 4:3 with a small cross in its corner, name, price, then only if there is news one line, then the day it was opened",
+          "Drawer from the right: the whole list in groups Today, Yesterday, Friday, 9 December. Each row has a small picture, name, price, news, time and a cross",
+          "Foot of the drawer: a switch \"Remember what I look at. On this device, for 30 days\" and the button \"Clear the list\"",
+          "Coming back after a day or more, on the home page: the last product large, with what was still open, its price today, \"Continue\" and \"Not now\". The row below is then called \"You also looked at\""
+        ],
+        "flow": [
+          "Opening a product puts it first in the list. Opening it again moves it to the front, it never stands there twice",
+          "A press anywhere on a card opens the product, with the version that was chosen last time",
+          "\"See all\" opens the drawer over the page, so the place on the page is kept",
+          "A cross takes one product off. A note offers Undo",
+          "\"Continue\" opens the product at the choice that was missing"
+        ],
+        "behaviour": [
+          "The product of this page is left out",
+          "Row: the last 10. Drawer: up to 50, for 30 days. Products no longer sold leave the list by themselves",
+          "News is told against the day of the visit: cheaper in green with the difference, dearer or sold out in grey. No news, no line",
+          "Kept on the device. After signing in it is joined with the list of the account",
+          "Not kept in a private window, and not for people who turned it off. Nothing here needs a cookie banner of its own if it stays on the device and serves only this row: check your local rule",
+          "Fewer than 5: no \"See all\", no arrows. None: the section is not there"
+        ],
+        "states": [
+          "Default: ten cards, five in view",
+          "All open: the drawer, grouped by day",
+          "Coming back: the last product large above the row",
+          "Few: two cards at their normal size, at the left",
+          "Empty: the section is gone from the page. The drawer, if opened from a menu, says \"Nothing here yet\" and what will stand here"
+        ],
+        "keyboard": [
+          "Tab: See all, arrows, then name and cross of each card",
+          "Enter on a name: opens the product",
+          "Enter on a cross: takes it off, the focus goes to the next cross",
+          "Escape: closes the drawer, the focus returns to See all"
+        ],
+        "phone": "The row moves with the finger, 2.3 cards wide, so a cut card shows that there is more. Arrows and count go. \"See all\" opens the drawer over almost the full width. Crosses are 40 px.",
+        "a11y": [
+          "The section is named by its heading, the cards are a list",
+          "Each cross names its product: \"Take Work gloves off the list\"",
+          "The days in the drawer are headings",
+          "Taking off and clearing are announced through the note"
+        ],
+        "copy": [
+          "\"Recently viewed\" is the name everybody knows. Not \"Your history\", not \"Inspired by your visit\"",
+          "News in full: \"$20.00 less than when you looked\"",
+          "Never use it to press: no \"Still thinking about it?\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same row, moved with the thumb. In an app also as a list behind the search box before anything is typed"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Three and a half cards, moved by finger"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A shelf \"You looked at these\" on the first screen, after signing in"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Go back to the trimmer I looked at on Saturday\" opens it on the phone"
+        }
+      ],
+      "alternatives": [
+        "recommendation-row",
+        "saved-items-pages",
+        "wayfinding/recently-viewed-menu",
+        "product-pages"
+      ],
+      "states": [
+        "default",
+        "all-open",
+        "coming-back",
+        "few",
+        "empty"
+      ],
+      "height": 440,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

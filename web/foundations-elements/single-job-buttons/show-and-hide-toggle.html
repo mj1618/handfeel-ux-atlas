@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show and hide toggle</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 2px 6px 2px 16px; border-top: 1px solid var(--line); } .rows li:first-child { border-top: 0; }
+  .rows .name { flex: 1; min-width: 0; } .rows .is-off .name { color: var(--text-muted); } .rows .tag { color: var(--text-muted); font-size: var(--fs-13); }
+  .paper { margin: 0; padding: 18px; max-width: none; min-height: 288px; display: grid; gap: 10px; align-content: start; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none; font-size: var(--fs-13); line-height: 18px; } .paper p { margin: 0; } .paper > div { display: flex; justify-content: space-between; gap: 12px; } .paper b { font-size: var(--fs-16); line-height: 24px; } .paper .sum { border-top: 1px solid var(--line); padding-top: 10px; font-weight: var(--fw-strong); }
+  .fold { display: flex; align-items: center; border-top: 1px solid var(--line); padding: 6px 6px 6px 8px; } .fold .ui-btn:first-child { margin-right: auto; } .fold .ui-btn[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .low { background: var(--surface-2); } .low li:first-child { border-top: 1px solid var(--line); } .none { margin: 0; padding: 20px 16px; color: var(--text-muted); }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Show and hide toggle</h1>
+<section class="cell c4"><h2>Eye on the row</h2><div class="ui-card"><ul class="rows" id="parts"></ul></div></section>
+<section class="cell c4"><h2>What the customer sees</h2><div class="ui-paper paper" id="paper" aria-live="off"></div></section>
+<section class="cell c4"><h2>Hidden ones collected below</h2><div class="ui-card"><ul class="rows" id="shown"></ul><p class="none" id="none" hidden>Every figure is hidden.</p>
+  <div class="fold" id="fold"><button class="ui-btn ui-btn--ghost ui-btn--fold" id="more" aria-expanded="false" aria-controls="low"><i data-ui-icon="chevron-right sm"></i><span id="count"></span></button><button class="ui-btn ui-btn--ghost" id="all">Show all</button></div><ul class="rows low" id="low" hidden></ul></div></section>
+<section class="cell c3"><h2>Shown</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" aria-label="Hide discount" data-ui-tip="Hide" data-set="hide"><i data-ui-icon="eye"></i></button></section>
+<section class="cell c3"><h2>Hidden</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" aria-label="Show discount" data-ui-tip="Show" data-set="show"><i data-ui-icon="eye-off"></i></button></section>
+<section class="cell c3"><h2>With words</h2><button class="ui-btn" data-set="hide"><i data-ui-icon="eye-off"></i>Hide</button></section>
+<section class="cell c3"><h2>Always shown</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" aria-disabled="true" aria-label="The total is always shown" data-ui-tip="The total is always shown"><i data-ui-icon="lock"></i></button></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const PARTS = [['due', 'Due date'], ['po', 'Purchase order'], ['discount', 'Discount'], ['tax', 'Tax number'], ['thanks', 'Thank-you note'], ['total', 'Total']];
+const FIGS = [['Sales today', '$1,204'], ['Orders to pack', '12'], ['Unpaid invoices', '$11,874'], ['Visitors', '318'], ['Returns this month', '4']];
+let off = new Set(), away = [], open = false;
+const eye = (hidden, name) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" aria-label="${hidden ? 'Show' : 'Hide'} ${esc(name.toLowerCase())}" data-ui-tip="${hidden ? 'Show' : 'Hide'}">${ui.icon(hidden ? 'eye-off' : 'eye')}</button>`;
+/* the row stays where it is, so a second press takes it back */
+const paint = (li) => { const [key, name] = PARTS.find((p) => p[0] === li.dataset.key), h = off.has(key), b = li.querySelector('button'); li.classList.toggle('is-off', h); li.querySelector('.tag').textContent = h ? 'Hidden' : ''; if (key === 'total') return; b.innerHTML = ui.icon(h ? 'eye-off' : 'eye'); b.setAttribute('aria-label', `${h ? 'Show' : 'Hide'} ${name.toLowerCase()}`); b.dataset.uiTip = h ? 'Show' : 'Hide'; };
+$('parts').innerHTML = PARTS.map(([key, name]) => `<li data-key="${key}"><span class="name">${name}</span><span class="tag"></span>${key === 'total' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" aria-disabled="true" aria-label="The total is always shown" data-ui-tip="Always shown">${ui.icon('lock')}</button>` : eye(false, name)}</li>`).join('');
+const paper = () => { const s = (k, html) => (off.has(k) ? '' : html); $('paper').innerHTML = `<div><b>Invoice 2046</b></div><p>Harbour Bakery</p>${s('due', '<div><span>Due</span><span>11 January 2027</span></div>')}${s('po', '<div><span>Purchase order</span><span>HB-118</span></div>')}<div><span>Shelf fitting</span><span class="ui-num">${off.has('discount') ? '$420.00' : '$480.00'}</span></div>${s('discount', '<div><span>Discount</span><span class="ui-num">-$60.00</span></div>')}<div class="sum"><span>Total</span><span class="ui-num">$420.00</span></div>${s('tax', '<p>Tax number 51 000 000 000</p>')}${s('thanks', '<p>Thank you for your business.</p>')}`; };
+function flip(key) { off.has(key) ? off.delete(key) : off.add(key); paint($('parts').querySelector(`[data-key="${key}"]`)); paper(); ui.say(`${PARTS.find((p) => p[0] === key)[1]} ${off.has(key) ? 'hidden' : 'shown'}`); }
+$('parts').onclick = (e) => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-disabled') !== 'true') flip(b.closest('li').dataset.key); };
+document.addEventListener('click', (e) => { const k = e.target.closest('[data-set]')?.dataset.set; if (k && off.has('discount') === (k === 'show')) flip('discount'); });
+const fig = (i, hidden) => `<li data-i="${i}"><span class="name">${FIGS[i][0]}</span>${hidden ? '' : `<span class="ui-num ui-strong">${FIGS[i][1]}</span>`}${eye(hidden, FIGS[i][0])}</li>`;
+function figs() { const on = FIGS.map((_, i) => i).filter((i) => !away.includes(i)); $('shown').innerHTML = on.map((i) => fig(i)).join(''); $('low').innerHTML = away.map((i) => fig(i, true)).join(''); $('none').hidden = on.length > 0; $('fold').hidden = !away.length; if (!away.length) open = false; $('low').hidden = !open; $('more').setAttribute('aria-expanded', open); $('count').textContent = `${away.length} hidden`; }
+function put(i, hide) { const list = hide ? $('shown') : $('low'), at = [...list.children].findIndex((l) => +l.dataset.i === i); away = hide ? [...away, i] : away.filter((x) => x !== i); figs(); ui.settle(list); (list.children[Math.min(at, list.children.length - 1)]?.querySelector('button') || (away.length ? $('more') : $('shown').querySelector('button')))?.focus({ preventScroll: true });
+  ui.toast(`${FIGS[i][0]} ${hide ? 'hidden' : 'is back in its place'}`, { action: 'Undo', onAction: () => { away = hide ? away.filter((x) => x !== i) : [...away, i]; figs(); } }); }
+$('shown').onclick = (e) => { const b = e.target.closest('button'); if (b) put(+b.closest('li').dataset.i, true); };
+$('low').onclick = (e) => { const b = e.target.closest('button'); if (b) put(+b.closest('li').dataset.i, false); };
+$('more').onclick = () => { open = !open; figs(); };
+$('all').onclick = () => { const was = away; away = []; figs(); $('shown').querySelector('button').focus({ preventScroll: true }); ui.toast('All figures are shown', { action: 'Undo', onAction: () => { away = was; figs(); } }); };
+document.addEventListener('ui:state', () => { off = new Set({ 'nothing-hidden': [], 'most-hidden': ['due', 'po', 'discount', 'tax', 'thanks'] }[ui.state] || ['discount']); away = { 'nothing-hidden': [], 'most-hidden': [0, 1, 2, 3, 4] }[ui.state] || [3, 4]; open = ui.state === 'most-hidden'; [...$('parts').children].forEach(paint); paper(); figs(); });
+</script>
+</body>
+</html>

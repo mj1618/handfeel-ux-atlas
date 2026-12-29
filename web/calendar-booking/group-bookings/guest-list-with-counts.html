@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest list with counts that filter it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 1040px; } .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; } .head .top { margin: 0; } .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 12px; } .tools .ui-control { width: 280px; } .tools .ui-btn { margin-left: auto; } .ui-figs { margin-bottom: 4px; }
+  .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px; } #wrap { min-height: 300px; } .more { margin-top: 12px; }
+  @media (max-width: 640px) { .tools .ui-control { width: 100%; } .tools .ui-btn { margin: 0; width: 100%; } .head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><header class="top"><h1>Summer dinner guests</h1><p>Saturday 23 January, 7 pm. <span id="seats"></span></p></header><button class="ui-btn" type="button" id="invite"><i data-ui-icon="user-plus"></i>Invite people</button></div>
+  <div class="ui-figs" role="tablist" aria-label="Guests by answer" id="figs"></div>
+  <div id="panel" role="tabpanel" aria-label="Guests">
+  <div class="tools" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a guest" placeholder="Find a guest"></div><button class="ui-btn" type="button" id="msg"><i data-ui-icon="mail"></i><span id="msg-t"></span></button></div>
+  <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="b-msg">Message</button><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="ans">Set answer</button></div>
+  <div id="wrap"></div></div>
+</main>
+<div class="ui-menu" id="ans" popover><button class="ui-menu__item" data-a="yes"><span>Coming</span></button><button class="ui-menu__item" data-a="no"><span>Not coming</span></button><button class="ui-menu__item" data-a="wait"><span>No answer yet</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="to" id="to"></div><div class="ui-field"><label class="ui-label" for="body">Message</label><textarea class="ui-textarea" id="body" rows="5" autofocus></textarea><p class="ui-help">Each person gets their own email, with a button to answer.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" type="button" id="send"></button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const F = ['Ailsa McKinnon', 'Amara Obi', 'Ben Carter', 'Bruno Costa', 'Chloe Nguyen-Papadopoulos', 'Daniel Osei', 'Dina Aziz', 'Ella Brandt', 'Farid Haddad', 'Fiona Walsh', 'Grace Tully', 'Hannah Lim', 'Hugo Blanc', 'Ivan Petrov', 'Jess Moore', 'Joel Fraser', 'Kofi Mensah', 'Laura Quinn', 'Leo Marchetti', 'Marco Silva', 'Mei Tan', 'Nadia Farouk', 'Noah Weber', 'Olive Grant', 'Pablo Ruiz', 'Priya Raman', 'Rosa Delgado', 'Ruth Adler', 'Sam Okoro', 'Tomas Novak', 'Uma Pillai', 'Zoe Hartmann'];
+const MAP = 'ywynywyywyywnyyywymywywynyywywyy', MEAL = ['Fish', 'Vegetarian', 'Beef'], WORD = { yes: 'Coming', no: 'Not coming', maybe: 'Maybe', wait: 'No answer' }, KEY = { y: 'yes', n: 'no', m: 'maybe', w: 'wait' };
+let G = s === 'empty' ? [] : F.map((n, i) => { const a = KEY[MAP[i]], first = n.split(' ')[0].toLowerCase(); return { n, mail: `${first}@${n.split(' ')[1].toLowerCase().replace(/[^a-z]/g, '')}.example`, a, plus: a === 'yes' && i % 4 === 0 ? 1 : 0, meal: a === 'yes' ? i % 9 === 3 ? '' : MEAL[i % 3] : '', when: a === 'wait' ? (i % 3 ? 'Invited 4 December' : 'Reminded 18 December') : `${4 + i % 20} December` }; });
+let tab = s === 'no-answer' ? 'wait' : 'all', q = s === 'nobody-found' ? 'Wilhelmina' : '', who = [];
+const count = (k) => k === 'all' ? G.length : G.filter((g) => g.a === k).length, heads = () => G.filter((g) => g.a === 'yes').reduce((x, g) => x + 1 + g.plus, 0), shown = () => G.filter((g) => (tab === 'all' || g.a === tab) && ui.matches(g.n + ' ' + g.mail, q));
+$('#figs').innerHTML = [['all', 'Invited'], ['yes', 'Coming'], ['maybe', 'Maybe'], ['wait', 'No answer'], ['no', 'Not coming']].map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === tab}"><b></b><span>${t}</span></button>`).join('');
+const cellAns = (g) => g.a === 'yes' ? `<span class="ui-status ui-status--done">Coming${g.plus ? ', plus 1' : ''}</span>` : g.a === 'wait' ? '<span class="ui-status">No answer</span>' : g.a === 'maybe' ? '<span class="ui-status ui-status--part">Maybe</span>' : '<span class="ui-status ui-status--stopped">Not coming</span>';
+function draw() {
+  $$('#figs b').forEach((b) => { b.textContent = count(b.parentNode.dataset.value); }); const h = heads(); $('#seats').textContent = G.length ? `${h} of 60 seats taken, plus ones counted.` : '60 seats.'; const L = shown(), c = tab === 'all' ? count('wait') : L.length;
+  $('#tools').hidden = $('#figs').hidden = !G.length; $('#msg').hidden = !c; $('#msg-t').textContent = tab === 'all' || tab === 'wait' ? `Remind the ${tab === 'wait' ? c : count('wait')} who have not answered` : `Message these ${c}`;
+  $('#bulk').hidden = true; $('#wrap').innerHTML = !G.length ? `<div class="ui-empty">${ui.art('people')}<h3>Nobody invited yet</h3><p>Paste email addresses or choose members. Answers turn up here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="inv2">Invite people</button></div></div>` : !L.length ? `<div class="ui-empty"><h3>${q ? `Nobody called “${ui.escape(q)}”` : 'Nobody here'}</h3><p>${q ? `Looked in ${tab === 'all' ? 'everybody invited' : WORD[tab].toLowerCase()}.` : 'Answers move people between these lists.'}</p>${q ? '<div class="ui-empty__actions"><button class="ui-btn" type="button" id="clr">Clear the search</button></div>' : ''}</div>` :
+  `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Guest</th><th>Answer</th><th>Meal</th><th>Since</th></tr></thead><tbody>${L.map((g) => `<tr data-n="${g.n}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${g.n}"></td><td data-m="title"><span class="ui-two"><span>${ui.mark(g.n, q)}</span><small>${ui.mark(g.mail, q)}</small></span></td><td data-m="status">${cellAns(g)}</td><td data-m="meta">${g.meal || (g.a === 'yes' ? '<span class="ui-muted">Not chosen</span>' : '')}</td><td data-m="meta-end" class="ui-muted">${g.when}</td></tr>`).join('')}</tbody></table></div>`;
+  const i = $('#inv2'), x = $('#clr'); if (i) i.onclick = $('#invite').onclick; if (x) x.onclick = () => { q = $('#q').value = ''; draw(); $('#q').focus(); };
+}
+const picked = () => $$('tbody tr').filter((r) => $('input', r).checked).map((r) => G.find((g) => g.n === r.dataset.n));
+$('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+$('#q').oninput = (e) => { q = e.target.value.trim(); draw(); };
+$('#invite').onclick = () => ui.toast('The demo ends here');
+function write(list, by) { who = list; const wait = list.every((g) => g.a === 'wait'); $('#w-h').textContent = wait ? `Remind ${many(list.length, 'guest')}` : `Message ${many(list.length, 'guest')}`; $('#to').innerHTML = list.slice(0, 5).map((g) => `<span class="ui-token">${g.n}</span>`).join('') + (list.length > 5 ? `<span class="ui-muted">and ${list.length - 5} more</span>` : ''); $('#body').value = wait ? 'Hello {first name}, will you join us for the summer dinner on Saturday 23 January at 7 pm? Please tell us by Friday 15 January, so we can order the food.' : 'Hello {first name}, '; $('#send').textContent = `Send to ${list.length}`; fault($('#body'), ''); ui.open('write', by); }
+$('#msg').onclick = (e) => write(tab === 'all' ? G.filter((g) => g.a === 'wait') : shown(), e.currentTarget); $('#b-msg').onclick = (e) => write(picked(), e.currentTarget);
+$('#send').onclick = () => { const v = $('#body').value.trim(); if (!v || v === 'Hello {first name},') { fault($('#body'), 'Write a message first'); $('#body').focus(); return; } who.forEach((g) => { if (g.a === 'wait') g.when = 'Reminded today'; }); ui.close('write'); draw(); ui.toast(`Sent to ${many(who.length, 'guest')}`); };
+$('#ans').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const L = picked(), was = L.map((g) => ({ ...g })); L.forEach((g) => { g.a = a; g.when = 'Set today'; if (a !== 'yes') { g.plus = 0; g.meal = ''; } }); draw(); ui.toast(`${many(L.length, 'guest')} set to ${WORD[a].toLowerCase()}. They were not told.`, { action: 'Undo', onAction() { L.forEach((g, i) => Object.assign(g, was[i])); draw(); } }); };
+ready(() => { $('#q').value = q; draw(); if (s === 'selected') $$('tbody .ui-check').slice(1, 4).forEach((c) => c.click()); if (s === 'message') write(G.filter((g) => g.a === 'wait'), $('#msg')); });
+</script>
+</body>
+</html>

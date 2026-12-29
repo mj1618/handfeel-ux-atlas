@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People who can act for me</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ppl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .pp { border-top: 1px solid var(--line); padding: var(--sp-4); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); align-items: start; } .pp:first-child { border-top: 0; } .pp p { margin: 0; } .pp b { font-weight: 600; overflow-wrap: anywhere; } .q { color: var(--text-muted); font-size: var(--fs-13); }
+.log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .log li:first-child { border-top: 0; } .log time { color: var(--text-muted); } .acts { display: flex; gap: var(--sp-2); } .never { margin: 0; }
+@media (max-width: 640px) { .acts { grid-column: 1 / -1; } .acts .ui-btn { flex: 1; } .log li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">People who can act for you</h1></div><div class="ui-pagehead__actions" id="addb"><button class="ui-btn" data-add><i data-ui-icon="user-plus"></i>Add a person</button></div><p class="ui-pagehead__lead">They use their own sign-in. Everything they do shows their name and yours.</p></header>
+  <div id="list"></div>
+  <section class="ui-stack ui-stack--sm" id="logbox"><div class="ui-heading ui-heading--rule"><h2>What they did for you</h2></div><ul class="log" id="log"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="inv" data-ui-strict aria-labelledby="inv-t"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="inv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field" id="whof"><label class="ui-label" for="who">Who?</label><span class="ui-select"><select id="who"><option value="">Choose a colleague</option><option>Imogen Pryce</option><option>Mei Lindqvist</option><option>Ruth Callaghan</option><option>Tom Okafor</option></select></span><p class="ui-error" id="who-e" hidden></p></div>
+    <fieldset class="ui-choices" id="can"><legend>What may they do for you?</legend></fieldset><p class="ui-error" id="can-e" hidden></p>
+    <fieldset class="ui-choices"><legend>Until when?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="date" checked><span>Until a day</span></label><div id="dbox" style="padding-left:28px"><div class="ui-control" data-ui-date style="max-width:220px"><input class="ui-input" id="day" aria-label="Last day" data-value="2027-01-15" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="open"><span>Until I stop it</span></label></fieldset>
+    <p class="ui-small ui-muted never">They can never see your password, your payslips or your private notes, and cannot let in anybody else.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const CAN = [['time', 'Approve time and leave', 'For the 6 people in your team'], ['tasks', 'Change your tasks and dates', ''], ['reply', 'Answer comments for you', 'Shown as “Imogen Pryce for Priya Nair”'], ['buy', 'Approve purchases up to $500', '']];
+const LOG = [['Today, 9:14 am', 'Imogen Pryce approved 3 days of leave for Jack Tauiliili'], ['23 Dec, 4:02 pm', 'Imogen Pryce moved “Order display lights” to 11 January'], ['19 Dec, 11:30 am', 'Tom Okafor approved a purchase of $318.40 from Fenwick Electrical']];
+let list, cur;
+const first = (n) => n.split(' ')[0], low = (s) => s[0].toLowerCase() + s.slice(1), nice = (iso) => ui.date.text(ui.date.fromIso(iso));
+function draw() {
+  el('addb').hidden = !list.length; el('logbox').hidden = !list.length; el('log').innerHTML = LOG.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('');
+  el('list').innerHTML = list.length ? `<ul class="ppl">${list.map((p, i) => `<li class="pp" data-i="${i}"><span class="ui-avatar ui-avatar--${p.c}">${p.n.split(' ').map((w) => w[0]).join('')}</span><div><b>${p.n}</b><p>${p.can.map((k, j) => (j ? low : String)(CAN.find((c) => c[0] === k)[1])).join(', ')}</p><p class="q">${p.wait ? `Invited just now. ${first(p.n)} has to say yes first` : p.over ? `Ended on ${p.over}` : p.end ? `Until ${nice(p.end)}` : 'Until you stop it'}${!p.wait && !p.over && p.last ? `. Last did something ${p.last}` : ''}</p></div><div class="acts">${p.over ? `<button class="ui-btn ui-btn--sm" data-edit aria-label="Let ${p.n} act again">Let in again</button>` : `<button class="ui-btn ui-btn--sm" data-edit aria-label="Change what ${p.n} may do">Change</button><button class="ui-btn ui-btn--sm" data-stop aria-label="${p.wait ? 'Withdraw invitation to' : 'Stop'} ${p.n}">${p.wait ? 'Withdraw' : 'Stop'}</button>`}</div></li>`).join('')}</ul>` : `<div class="ui-empty"><i data-ui-art="people"></i><h3>Nobody acts for you</h3><p>Going on leave? Let a colleague approve and answer in your place, without giving away your password.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Add a person</button></div></div>`;
+}
+const err = (id, t) => { el(id).hidden = !t; el(id).innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; };
+function form(p) { cur = p; el('inv-t').textContent = p ? `What ${p.n} may do` : 'Let a person act for you'; el('whof').hidden = !!p; el('who').value = ''; el('ok').textContent = p ? 'Save' : 'Send invitation'; el('can').innerHTML = '<legend>What may they do for you?</legend>' + CAN.map(([k, n, s]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="c" value="${k}"${p?.can.includes(k) ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span>${s ? `<span class="ui-small ui-muted">${s.replace('Imogen Pryce', p ? p.n : 'their name')}</span>` : ''}</span></label>`).join('');
+  $(`[name=end][value=${p && !p.end ? 'open' : 'date'}]`).checked = true; el('day').closest('[data-ui-date]').uiSet?.(p?.end || '2027-01-15'); el('dbox').hidden = !!(p && !p.end); err('who-e'); err('can-e'); ui.open('inv'); (p ? $('[name=c]') : el('who')).focus(); }
+el('f').addEventListener('change', (e) => { if (e.target.name === 'end') el('dbox').hidden = e.target.value !== 'date'; if (e.target.id === 'who') { err('who-e'); el('who').removeAttribute('aria-invalid'); } if (e.target.name === 'c') err('can-e'); });
+el('f').addEventListener('submit', (e) => { e.preventDefault(); const n = cur ? cur.n : el('who').value, can = $$('[name=c]:checked').map((c) => c.value), end = $('[name=end]:checked').value === 'date' ? el('day').closest('[data-ui-date]').uiValue : '';
+  if (!n) { err('who-e', 'Choose who it is'); el('who').setAttribute('aria-invalid', 'true'); return el('who').focus(); } if (!cur && list.some((p) => p.n === n && !p.over)) { err('who-e', `${n} can act for you already. Use Change in the list`); return el('who').focus(); } if (!can.length) { err('can-e', 'Tick at least one thing'); return $('[name=c]').focus(); } if ($('[name=end]:checked').value === 'date' && !end) return el('day').focus();
+  if (cur) { Object.assign(cur, { can, end, over: '' }); } else { list = list.filter((p) => p.n !== n); list.push({ n, can, end, wait: 1, c: 1 + n.length % 6 }); } ui.close('inv'); draw(); ui.toast(cur ? `Saved for ${n}` : `Invitation sent to ${n}`); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-add]')) return form(); const li = e.target.closest('.pp'); if (!li) return; const p = list[li.dataset.i]; if (e.target.closest('[data-edit]')) form(p);
+  if (e.target.closest('[data-stop]')) { const old = list.slice(); list.splice(li.dataset.i, 1); draw(); el('h').focus({ preventScroll: true }); ui.settle(el('list')); ui.toast(p.wait ? 'Invitation withdrawn' : `${p.n} can no longer act for you`, { action: 'Undo', ms: 10000, onAction() { list = old; draw(); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : [{ n: 'Imogen Pryce', c: 2, can: ['time', 'tasks', 'reply'], end: '2027-01-15', last: 'today' }, { n: 'Tom Okafor', c: 5, can: ['buy'], end: '', last: 'on 19 December' }]; if (s === 'ended') Object.assign(list[0], { over: '27 December', last: '' }); if (s === 'invited') list.push({ n: 'Ruth Callaghan', c: 3, can: ['reply'], end: '2027-01-15', wait: 1 }); draw(); if (s === 'adding') queueMicrotask(() => setTimeout(() => form(), 0)); });
+</script>
+</body>
+</html>

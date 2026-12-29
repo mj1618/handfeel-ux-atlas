@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyebrow and lead paragraph</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .hero { padding: var(--sp-8) var(--sp-10) var(--sp-10); } .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .eb { display: block; margin-bottom: var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); color: var(--accent); } a.eb { width: fit-content; padding: 2px 0; text-decoration: none; } a.eb:hover { text-decoration: underline; }
+  .hero h2 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; max-width: 18em; }
+  .lead { margin-top: var(--sp-4); font-size: 24px; line-height: 34px; max-width: 30em; text-wrap: pretty; }
+  .hero .read { margin-top: var(--sp-5); } .lead.is-plain { font-size: 18px; line-height: 30px; max-width: 34em; }
+  .cap1::first-letter { float: left; margin: 7px 10px 0 0; font-family: var(--font-display); font-size: 84px; line-height: 68px; font-weight: var(--fw-strong); }
+  .sm h3 { font-size: 20px; line-height: 28px; } .sm p:last-child { margin-top: var(--sp-2); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .hero { padding: var(--sp-5) var(--sp-4); } .hero h2 { font-size: 30px; line-height: 36px; } .lead { font-size: 20px; line-height: 30px; } a.eb { padding: 12px 0; margin: -12px 0 -4px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Eyebrow and lead paragraph</h1>
+  <h2 class="cap">Turn each part off to see what it does</h2>
+  <div class="bar" role="group" aria-label="Parts"><button class="ui-btn ui-btn--toggle" id="b1" data-ui-press aria-pressed="true">Line above</button><button class="ui-btn ui-btn--toggle" id="b2" data-ui-press aria-pressed="true">Larger first paragraph</button><button class="ui-btn ui-btn--toggle" id="b3" data-ui-press aria-pressed="false">Large first letter</button></div>
+  <div class="forms">
+    <article class="ui-card hero wide"><p class="eb" id="eb">Guide to invoicing</p><h2>Get paid on time without chasing anybody</h2><p class="lead" id="lead">Send the invoice on the day of the delivery, say the due date in words, and remind people three days before it, not after.</p>
+      <p class="read" id="body">Most late payments are not a refusal. The invoice lies in the wrong inbox, the order number is missing, or nobody knows who has to approve it. All three can be solved before you send it. Ask for the right address and the order number once, and keep both with the customer.</p></article>
+    <section><h2 class="cap">Line above as a link to all pieces of this kind</h2><div class="ui-card pane sm"><a class="eb" href="#news">Product news</a><h3>Reminders now go out by themselves</h3><p class="ui-muted">Choose the day and the words once.</p></div></section>
+    <section><h2 class="cap">Line above for a part of a page: where am I, in two words</h2><div class="ui-card pane sm"><p class="eb">Step 2 of 4</p><h3>Who gets the invoice?</h3><p class="ui-muted">Often it is not the person who ordered.</p></div></section>
+  </div>
+</main>
+<script>
+const el = (id) => document.getElementById(id), set = (id, v) => el(id).setAttribute('aria-pressed', v), is = (id) => el(id).getAttribute('aria-pressed') === 'true';
+const draw = () => { el('eb').hidden = !is('b1'); el('lead').classList.toggle('is-plain', !is('b2')); const t = is('b2') ? 'body' : 'lead'; ['body', 'lead'].forEach((x) => el(x).classList.toggle('cap1', is('b3') && x === t)); };
+['b1', 'b2', 'b3'].forEach((b) => el(b).addEventListener('click', () => setTimeout(draw)));
+document.querySelector('a.eb').addEventListener('click', (e) => { e.preventDefault(); ui.toast('Opens all product news'); });
+document.addEventListener('ui:state', () => { const plain = ui.state === 'without'; set('b1', !plain); set('b2', !plain); set('b3', ui.state === 'large-first-letter'); draw(); });
+</script>
+</body>
+</html>

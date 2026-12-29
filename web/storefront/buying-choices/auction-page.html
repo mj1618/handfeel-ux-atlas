@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auction page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 36px 24px 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+main.solo { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+main > *, .box > *, .cells > *, .stack > * { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; } .stack { display: grid; gap: 12px; } .tight { display: grid; gap: 4px; } .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.cells { display: grid; gap: 28px; } .cell { border-top: 1px solid var(--line); padding-top: 12px; } .cell:first-child { border: 0; padding: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty, .say:empty { display: none; }
+.it { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; } .it > * { min-width: 0; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it .n { text-align: right; } .it .w { grid-column: 2 / -1; } .it:has(.w) > .pic { grid-row: span 2; }
+.pic { display: block; width: 56px; height: 56px; border-radius: var(--r-md); background: oklch(.94 .008 80); }
+.lines > li { padding: 14px 0; border-top: 1px solid var(--line); } .lines > li:first-child { border-top: 0; padding-top: 0; } .lines > li:last-child { padding-bottom: 0; }
+.sum { display: grid; gap: 6px; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .all { padding-top: 10px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .acts > .grow { flex: 1 1 180px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.tile:hover { background: var(--wash-1); } .tile:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.say { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.is-5 > :last-child { grid-column: 1 / -1; min-height: 48px; } main { padding: 16px 16px 40px; } .box { padding: 16px; } }
+/* This option */
+main.solo { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 32px; align-items: start; grid-template-rows: auto 1fr; } .two > .box { grid-column: 2; grid-row: 1 / 3; } .hist { grid-column: 1; } .ph { width: 100%; height: auto; aspect-ratio: 1; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .two > .box, .hist { grid-column: 1; grid-row: auto; } .hist { order: 3; } .ph { aspect-ratio: 16 / 9; } }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } .now b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .now .soon b { color: var(--bad); } .st { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-weight: var(--fw-strong); } .st small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; } .st--good { background: color-mix(in oklab, var(--good) 12%, var(--surface)); } .st--bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.bidrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; } .other { display: grid; border-top: 1px solid var(--line); } .other > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .log li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; padding: 6px 0; font-size: var(--fs-13); line-height: 20px; } .log .me { font-weight: var(--fw-strong); } .log time { color: var(--text-muted); min-width: 64px; text-align: right; }
+@media (max-width: 420px) { .bidrow { grid-template-columns: minmax(0, 1fr); } .now b { font-size: 24px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beans" viewBox="0 0 56 56"><path d="M17 14h22l3 32H14z" fill="oklch(.42 .05 50)"/><path d="M17 9h22v6H17z" fill="oklch(.34 .04 50)"/><path d="M20 24h16v14H20z" fill="oklch(.93 .03 80)"/><ellipse cx="28" cy="31" rx="3.4" ry="5" fill="oklch(.45 .07 50)"/></symbol>
+<symbol id="mach" viewBox="0 0 56 56"><path d="M10 12h36v11H10z" fill="oklch(.72 .01 240)"/><path d="M14 23h28v18H14z" fill="oklch(.36 .01 240)"/><path d="M8 41h40v5H8z" fill="oklch(.55 .01 240)"/><path d="M22 23h12v4H22z" fill="oklch(.85 .01 240)"/><path d="M20 26h16" stroke="oklch(.85 .01 240)" stroke-width="2"/><path d="M24 34h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" fill="oklch(.95 .01 90)"/><circle cx="16" cy="17.5" r="2.5" fill="oklch(.36 .01 240)"/><circle cx="40" cy="17.5" r="2.5" fill="oklch(.6 .14 30)"/><path d="M14 8h28v4H14z" fill="oklch(.6 .01 240)"/><path d="M42 24q6 2 4 12" fill="none" stroke="oklch(.72 .01 240)" stroke-width="2"/></symbol></svg>
+<main class="solo">
+<h1 class="ui-sr">Auction page</h1>
+<div class="two">
+  <section class="stack" aria-label="The thing"><svg class="pic ph" aria-hidden="true"><use href="#mach"/></svg><div class="tight"><h2 class="big">Espresso machine, refurbished</h2><p class="q">From Harbour Coffee. 12 months warranty. Delivery $18.00, or pick it up.</p></div></section>
+  <section class="hist" aria-labelledby="hh"><h3 class="ui-label" id="hh" style="margin:8px 0 4px">Bids</h3><ol class="log" id="log" style="list-style:none"></ol></section>
+  <section class="ui-card box" aria-label="Bid">
+    <div class="now"><div><span class="q" id="pl">Highest bid</span><b id="price"></b><span class="q" id="cnt"></span></div><div id="tw"><span class="q" id="tl">Ends in</span><b id="time" role="timer"></b><span class="q" id="when"></span></div></div>
+    <div class="st" id="st" role="status"></div>
+    <form id="f" class="stack" novalidate><div class="ui-field"><label class="ui-label" for="amt">The most you would pay</label><div class="bidrow"><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off" aria-describedby="ah ae"></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Bid</button></div><p class="ui-error" id="ae" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="ah">We bid for you in steps of $10, only as far as needed. Nobody sees your limit.</p></div></form>
+    <div class="other" id="other"><div><span>Only the next step</span><button class="ui-btn" id="next"></button></div><div id="bn"><span class="tight"><span>Do not want to wait?</span><span class="q">Possible until the bids pass $500</span></span><button class="ui-btn" id="buy">Buy now, $640</button></div></div>
+    <div id="end" hidden></div>
+    <p class="q" id="rule">A bid is binding: if you win, you buy it. A bid in the last 2 minutes adds 2 minutes for everybody.</p></section>
+</div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), D = ui.date, today = D.today(), R2 = (n) => Math.round(n * 100) / 100;
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (n) => { const d = D.addDays(today, n); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  const pic = (n) => '<svg class="pic" aria-hidden="true"><use href="#' + n + '"/></svg>';
+  /** Draws a part again and leaves the focus on the same control. */
+  const put = (el, html) => { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus(); };
+  const S = 10, $0 = (n) => '$' + n; let price, lead, limit, rival, log, end, over, first, timer, added, moved;
+  const left = () => Math.max(0, Math.ceil((end - performance.now()) / 1000));
+  const clock = (s) => s >= 3600 ? Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const need = () => lead === 'you' ? limit + S : price + S;
+  function tick() { const s = left(); $('#time').textContent = over ? 'Ended' : clock(s); $('#tw').classList.toggle('soon', !over && s <= 120); if (!over && s <= 0) finish(); }
+  function draw(msg) { $('#price').textContent = $0(price); $('#pl').textContent = over ? 'Sold for' : 'Highest bid'; $('#cnt').textContent = log.length + ' bids by ' + new Set(log.map((l) => l[0])).size + ' people'; $('#tl').textContent = over ? 'The auction' : 'Ends in'; $('#when').textContent = over ? 'Today, 6:22 pm' : added ? 'Longer by 2 minutes: a late bid came in' : left() < 3600 ? 'Today, 6:22 pm' : 'Today, 6:22 pm';
+    const t = $('#st'), me = log.some((l) => l[0] === 'You'); t.className = 'st' + (lead === 'you' ? ' st--good' : me ? ' st--bad' : ''); t.hidden = over || (!me && lead !== 'you'); t.innerHTML = lead === 'you' ? 'You have the highest bid<small>We go on bidding for you up to ' + $0(limit) + '.</small>' : 'Somebody bid more than you<small>' + (msg || 'Bid ' + $0(price + S) + ' or more to lead again.') + '</small>';
+    $('#next').textContent = lead === 'you' ? 'You already lead' : 'Bid ' + $0(price + S); $('#next').setAttribute('aria-disabled', lead === 'you'); $('#go').textContent = lead === 'you' ? 'Raise my limit' : 'Bid'; $('#bn').hidden = price > 500; $('#f').hidden = $('#other').hidden = $('#rule').hidden = over;
+    $('#log').innerHTML = log.slice(0, 5).map((l) => '<li class="' + (l[0] === 'You' ? 'me' : '') + '"><span>' + l[0] + '</span><span class="ui-num">' + $0(l[1]) + '</span><time>' + l[2] + '</time></li>').join('') + (log.length > 5 ? '<li><span class="ui-muted">and ' + (log.length - 5) + ' before</span></li>' : '');
+    $('#end').hidden = !over; if (over) $('#end').innerHTML = lead === 'you' ? '<div class="stack"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">It is yours for ' + $0(price) + '</p><p>' + (limit > price ? 'Your limit was ' + $0(limit) + '. You pay less.' : 'That was your limit.') + ' Pay by Wednesday 30 December.</p></div></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay">Pay ' + M(price + 18) + ' with delivery</button></div>' : '<div class="stack"><p class="h">' + (me ? 'Somebody else got it.' : 'This auction is over.') + '</p><p>' + (me ? 'Your last bid was ' + $0(Math.max(...log.filter((l) => l[0] === 'You').map((l) => l[1]))) + '. Nothing is charged.' : 'It sold for ' + $0(price) + '.') + '</p><button class="ui-btn ui-btn--primary" style="justify-self:start" id="like">Show similar machines</button></div>'; tick(); }
+  function finish() { over = true; draw(); }
+  const put1 = (who, n) => { log.unshift([who, n, 'just now']); };
+  function bid(m) { if (left() <= 120) { end += 120000; added = true; } clearTimeout(timer);
+    if (lead === 'you') { limit = m; draw(); ui.say('Your limit is now ' + $0(m)); return; }
+    if (m <= rival) { price = Math.min(rival, m + S); put1('You', m); if (price > m) put1('R•••a', price); draw('R•••a had a limit too, and theirs is higher. Bid ' + $0(price + S) + ' or more.'); return; }
+    price = Math.max(price + S, Math.min(m, rival + S)); lead = 'you'; limit = m; put1('You', price); draw();
+    if (!moved) { moved = true; timer = setTimeout(() => { if (over || lead !== 'you') return; const r = price + 20; if (r > limit) { rival = r; price = Math.min(r, limit + S); lead = 'them'; put1('J•••n', price); } else { put1('J•••n', r); price = Math.min(limit, r + S); put1('You', price); } if (left() <= 120) { end += 120000; added = true; } draw(); }, 6000); } }
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#amt').value.replace(/[$,\s]/g, ''), m = /^\d+$/.test(t) ? +t : NaN, bad = !t ? 'Write the most you would pay, at least ' + $0(need()) + '.' : Number.isNaN(m) ? 'Whole dollars only, such as 450.' : m < need() ? 'At least ' + $0(need()) + (lead === 'you' ? ', to raise your limit.' : ', one step above the highest bid.') : m > 2000 && first !== m ? (first = m, 'That is far more than the usual price. Press Bid again if ' + $0(m) + ' is right.') : ''; $('#ae').hidden = !bad; $('#ae span').textContent = bad; if (bad) return $('#amt').focus(); $('#amt').value = ''; bid(m); $('#st').scrollIntoView({ block: 'nearest' }); });
+  $('#amt').addEventListener('input', () => { $('#ae').hidden = true; });
+  $('#next').addEventListener('click', () => { if (lead !== 'you') bid(price + S); }); $('#buy').addEventListener('click', () => ui.toast('Next: checkout for $640')); $('#end').addEventListener('click', (e) => { if (e.target.closest('#pay')) ui.toast('Next: payment'); if (e.target.closest('#like')) ui.toast('Next: similar machines'); });
+  setInterval(() => { if (!hf.paused) tick(); }, 1000);
+  document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); over = added = moved = false; first = 0; price = 420; lead = 'them'; limit = 0; rival = 460; $('#amt').value = ''; $('#ae').hidden = true; end = performance.now() + (4 * 3600 + 12 * 60) * 1000;
+    log = [['R•••a', 420, '1:52 pm'], ['J•••n', 410, '1:51 pm'], ['R•••a', 400, '11:20 am'], ['M•••e', 380, '9:04 am'], ['J•••n', 350, 'Sunday'], ['R•••a', 330, 'Sunday'], ['M•••e', 310, 'Saturday'], ['J•••n', 300, 'Friday']];
+    if (s === 'you-lead') { price = 470; lead = 'you'; limit = 520; log.unshift(['You', 470, '2:10 pm']); moved = true; } if (s === 'outbid') { price = 470; rival = 520; log.unshift(['R•••a', 470, '2:10 pm'], ['You', 460, '2:10 pm']); } if (s === 'last-minutes') { end = performance.now() + 78000; }
+    if (s === 'won' || s === 'lost') { over = true; price = 490; lead = s === 'won' ? 'you' : 'them'; limit = 520; log.unshift(['You', s === 'won' ? 490 : 480, '6:20 pm']); if (s === 'lost') log.unshift(['R•••a', 490, '6:21 pm']); } draw(); });
+})();
+</script>
+</body>
+</html>

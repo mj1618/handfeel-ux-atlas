@@ -4,7 +4,7 @@
   "section": "inputs",
   "usefulness": 90,
   "job": "Find one record or person in a long list by typing a little, and pick it.",
-  "summary": "Type a little to find a record: plain, from a button, with create, by availability, in a table or register, or by code.",
+  "summary": "Type a little to find a record: plain, from a button, with create, by team, by availability, in a table, or by code.",
   "aka": [
     "combobox",
     "autocomplete",
@@ -23,7 +23,13 @@
     "company autofill",
     "select panel",
     "button combobox",
-    "popover combobox"
+    "popover combobox",
+    "team picker",
+    "group picker",
+    "department picker",
+    "team select",
+    "user and group picker",
+    "share with a team"
   ],
   "tags": [
     "search",
@@ -51,6 +57,11 @@
       "if": "The question is who can take the work",
       "use": "who-is-free",
       "because": "Names alone hide who is available, who is full and who is away."
+    },
+    {
+      "if": "The answer is a team, department or group instead of one person",
+      "use": "team-picker",
+      "because": "It shows how many people a team is and which teams are inside it, before you choose."
     },
     {
       "if": "People know a city, a postcode or a date but not the name",
@@ -133,6 +144,14 @@
         "Plain fields, typed by hand",
         "Town, number, active or closed",
         "Full-screen list, card in page"
+      ],
+      "team-picker": [
+        "Part of the team’s name",
+        "A full text field",
+        "Two, no typing for yours",
+        "A hint",
+        "Parent team in the row",
+        "Full-screen list"
       ]
     }
   },
@@ -158,7 +177,8 @@
     "A create row with no look at similar names, which fills the list with duplicates.",
     "Enter picking Danielle Carter for somebody who typed Daniel Carter.",
     "Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another.",
-    "A closed button that says only “Sarah Mitchell” when there are three of them."
+    "A closed button that says only “Sarah Mitchell” when there are three of them.",
+    "A team name with no number of people, so somebody tells 21 people what was meant for 3."
   ],
   "usedIn": [
     "form-layouts",
@@ -176,7 +196,9 @@
     "dialogs",
     "address-fields",
     "search-boxes",
-    "table-filters"
+    "table-filters",
+    "share-dialogs",
+    "team-members"
   ],
   "sources": [
     {
@@ -297,6 +319,30 @@
       "publisher": "Notion",
       "howUsed": "In a table, a press on the cell opens a menu; you search it for the related page and press its name.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Group Picker Component",
+      "url": "https://docs.appian.com/suite/help/25.4/Group_Picker_Component.html",
+      "publisher": "Appian",
+      "howUsed": "A field that suggests groups as you type, takes one or more, and can be limited to the groups inside one group. Basis for team-picker.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "User and Group Picker Component",
+      "url": "https://docs.appian.com/suite/help/25.4/User_and_Group_Picker_Component.html",
+      "publisher": "Appian",
+      "howUsed": "People and groups in the same field.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Requesting a pull request review",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review",
+      "publisher": "GitHub",
+      "howUsed": "Type a person’s or a team’s name in one field, and the warning that a large team notifies every member.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -804,6 +850,128 @@
         "team-schedulers/who-is-here",
         "triage-queues/spread-the-overdue",
         "event-editors/find-a-time-for-all"
+      ]
+    },
+    {
+      "id": "team-picker",
+      "name": "Team picker",
+      "usefulness": 58,
+      "idea": "Choose a whole team: yours first, with its size, and teams inside teams.",
+      "bestFor": "Assigning, sharing, approving and routing in a company with departments, where work belongs to a team before it belongs to a person.",
+      "avoidWhen": "There are fewer than about ten teams and none inside another: a plain select is enough. Or one person must be responsible.",
+      "tradeoffs": {
+        "gains": [
+          "Work reaches a team even when one person is away",
+          "The number of people is known before anybody is told",
+          "Large companies can be browsed when the name is not known"
+        ],
+        "costs": [
+          "Nobody in particular is responsible until somebody takes it",
+          "Teams have to be kept up to date somewhere",
+          "Two actions in one row: choose it, or look inside"
+        ]
+      },
+      "seenIn": [
+        "Appian (group picker, user and group picker)",
+        "GitHub (review by a team)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Field with the label Team, a people icon, the text and an arrow",
+          "List, nothing typed: Your teams, then All teams with only the top level",
+          "Row: square icon, name, and under it the size: 21 people · 3 teams inside, or 8 people · Customer care for a team that is inside another. At the end an arrow when there are teams inside",
+          "Inside a team: a way back on top, then Everybody in Operations, then the teams inside it",
+          "Under the field after choosing: 8 people · part of Customer care · led by James Chen, five faces and See who is in it",
+          "Second form, teams and people in one field: chosen ones as labels, teams before people in the list, and 6 people will see it under the field"
+        ],
+        "flow": [
+          "Press the field. Your own teams come first; press one and it is done",
+          "Press a row to choose that team. Press the arrow at its end to look inside instead",
+          "Or type: every team at every level is searched, and each result says which team it is part of",
+          "See who is in it opens the names in the page, the lead first",
+          "In the field for both: type, pick, go on typing. Backspace takes the last one off"
+        ],
+        "behaviour": [
+          "Choosing a team means everybody in it and in the teams inside it. The number counts each person once",
+          "The row Everybody in Operations says the same thing in words, for people who went inside first",
+          "Your teams: those you are in, at most five. Leave the heading out when there are none",
+          "Matches at the start of a name come first, then by name. Accents do not matter",
+          "Names that are only half typed stay in the field with Choose a team from the list. Nothing is chosen for you",
+          "With teams and people mixed, somebody who is also in a chosen team is counted once",
+          "A team that is closed later keeps its name on old records, and is no longer offered",
+          "Telling many people: repeat the number on the button, such as Send to 21 people"
+        ],
+        "states": [
+          "Default: the list is open, yours first",
+          "Inside: the teams in Operations",
+          "Typing: matches from every level",
+          "Chosen: Support, with the names shown",
+          "No match: Look for the department instead",
+          "Closed: the empty field"
+        ],
+        "keyboard": [
+          "Down or Up: open, then move",
+          "Right: look inside the team. Left: go back up",
+          "Enter or Tab: choose",
+          "Escape: close; a second time brings back the last choice",
+          "Letters: search, from wherever you are"
+        ],
+        "phone": "The field opens a full screen with its own text box and the same rows, 60 px high. The arrow at the end has a target of its own of 44 px. Looking inside replaces the list, with the way back on top.",
+        "a11y": [
+          "A combobox with a list; the focus stays in the text box",
+          "Going inside announces Inside Operations. 3 teams",
+          "The size is part of each row, so it is read with the name",
+          "The button for the names says whether they are shown"
+        ],
+        "copy": [
+          "8 people, not 8 members or (8)",
+          "Everybody in Operations",
+          "led by James Chen",
+          "6 people will see it",
+          "Choose a team from the list"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "comboboxes-on-phone",
+          "how": "Full screen with recent choices first; teams get the square icon and their size."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "comboboxes-on-tablet",
+          "how": "A panel beside the form with the levels as columns."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only your own two or three teams, as large rows."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Give it to Support. It answers with the number of people and waits for a yes."
+        }
+      ],
+      "alternatives": [
+        "comboboxes/who-is-free",
+        "avatars/assignee-picker",
+        "multi-selects",
+        "selects"
+      ],
+      "states": [
+        "default",
+        "inside",
+        "typing",
+        "chosen",
+        "no-match",
+        "closed"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any"
       ]
     },
     {

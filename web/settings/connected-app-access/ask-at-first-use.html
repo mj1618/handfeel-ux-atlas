@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission asked at first use</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { max-width: 940px; width: 100%; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; } .panel { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: var(--sp-4); display: grid; gap: var(--sp-3); } .panel h2, .panel p { margin: 0; } .panel h2 { font-size: var(--fs-16); display: flex; gap: var(--sp-2); align-items: center; }
+.fn { display: grid; gap: 4px; } .fn .ui-btn { justify-content: flex-start; } .fn p { font-size: var(--fs-13); color: var(--text-muted); }
+.ask { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: var(--sp-4); display: grid; gap: var(--sp-3); background: var(--surface-raised, var(--surface)); box-shadow: var(--shadow); } .ask h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .ask .ui-btn { width: 100%; } .ask__b { display: grid; gap: var(--sp-2); }
+.task h1 { margin: 0; } .set { border-top: 1px solid var(--line); padding-top: var(--sp-3); } .set li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; padding: 6px 0; font-size: var(--fs-13); } .set ul { list-style: none; margin: 0; padding: 0; } .set .ui-select { width: 132px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="two">
+  <article class="task ui-stack"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#p">Kitchen refit, Harbour Bakery</a></li><li aria-current="page">Task</li></ol></nav><h1>Measure the oven bay</h1><dl class="ui-dl ui-dl--start"><dt>Person</dt><dd>You</dd><dt>Due</dt><dd>Tomorrow, 29 December</dd><dt>Time</dt><dd class="ui-num" id="time">2 h 10 min</dd></dl><p>Width, depth and height, and where the gas pipe comes out of the wall. Take photos from both sides.</p></article>
+  <aside class="panel" aria-label="Hourglass Timer"><h2><i data-ui-icon="clock"></i>Hourglass Timer</h2><div id="fns" class="ui-stack ui-stack--sm"></div><section class="set" id="set" hidden><h3 class="ui-small ui-strong" style="margin:0">What you allowed</h3><ul id="sets"></ul></section></aside>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const F = [
+  { id: 'time', icon: 'play', name: 'Start timer', want: 'add time to your tasks', why: 'It writes the hours into this task when you stop.', where: 'Always in this project', short: 'Add time', no: 'Not allowed to add time.' },
+  { id: 'cal', icon: 'calendar', name: 'Suggest from my calendar', want: 'see your calendar', why: 'It looks for meetings about this task. It sees titles and times, not guests or notes.', where: 'Always', short: 'See calendar', no: 'Not allowed to see your calendar.' },
+  { id: 'mail', icon: 'mail', name: 'Email me a summary', want: 'send you email', why: 'One mail each Monday at 8 am.', where: 'Always', short: 'Send email', no: 'Not allowed to send email.' }];
+let st, asking, running;
+const f = (id) => F.find((x) => x.id === id);
+function draw() {
+  el('fns').innerHTML = F.map((x) => { const s = st[x.id]; return `<div class="fn" data-id="${x.id}"><button class="ui-btn" data-do${asking === x.id ? ' aria-expanded="true"' : ''}${s === 'no' ? ' disabled' : ''}>${ui.icon(x.id === 'time' && running ? 'stop' : x.icon)}${x.id === 'time' && running ? 'Stop timer' : x.name}</button>${asking === x.id ? `<div class="ask" role="group" aria-labelledby="a-t"><h3 id="a-t" tabindex="-1">Let Hourglass Timer ${x.want}?</h3><p>${x.why}</p><div class="ask__b"><button class="ui-btn" data-y="once">Only this time</button><button class="ui-btn" data-y="yes">${x.where}</button><button class="ui-btn" data-y="no">Do not allow</button></div></div>` : ''}${s === 'no' ? `<p>${x.no} <button class="ui-link" data-re>Ask me again</button></p>` : x.id === 'time' && running ? `<p role="status">Running since 10:42 am</p>` : x.said ? `<p role="status">${x.said}</p>` : ''}</div>`; }).join('');
+  const k = F.filter((x) => st[x.id]); el('set').hidden = !k.length;
+  el('sets').innerHTML = k.map((x) => `<li><label for="s-${x.id}">${x.short}</label><span class="ui-select ui-select--sm"><select id="s-${x.id}" data-id="${x.id}"><option value="">Ask first</option><option value="yes"${st[x.id] === 'yes' ? ' selected' : ''}>Always</option><option value="no"${st[x.id] === 'no' ? ' selected' : ''}>Never</option></select></span></li>`).join('');
+}
+function run(x) { if (x.id === 'time') running = !running; if (x.id === 'time' && !running) { el('time').textContent = '2 h 14 min'; x.said = '4 minutes added to this task'; } if (x.id === 'cal') x.said = 'Found “Oven bay with Harbour Bakery”, 18 Dec, 45 min'; if (x.id === 'mail') x.said = 'Next summary: Monday 4 January, 8 am'; }
+const focus = (id, s) => $(`[data-id="${id}"] ${s}`)?.focus({ preventScroll: true });
+el('fns').addEventListener('click', (e) => { const w = e.target.closest('.fn'), b = e.target.closest('button'); if (!b) return; const x = f(w.dataset.id);
+  if ('do' in b.dataset) { if (st[x.id] === 'yes' || (x.id === 'time' && running)) { run(x); draw(); return focus(x.id, '[data-do]'); } if (asking === x.id) return close(); asking = x.id; draw(); el('a-t').focus({ preventScroll: true }); $('.ask').scrollIntoView({ block: 'nearest' }); ui.settle($('.ask')); }
+  if (b.dataset.y) { asking = ''; if (b.dataset.y !== 'once') st[x.id] = b.dataset.y; if (b.dataset.y !== 'no') run(x); draw(); focus(x.id, b.dataset.y === 'no' ? '[data-re]' : '[data-do]'); }
+  if ('re' in b.dataset) { delete st[x.id]; asking = x.id; draw(); el('a-t').focus({ preventScroll: true }); } });
+function close() { const id = asking; asking = ''; draw(); focus(id, '[data-do]'); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && asking) close(); });
+el('sets').addEventListener('change', (e) => { const id = e.target.dataset.id, v = e.target.value; if (v) st[id] = v; else delete st[id]; if (v === 'no' && id === 'time') running = false; f(id).said = ''; draw(); (el(`s-${id}`) || $(`[data-id="${id}"] [data-do]`)).focus(); ui.toast(`${f(id).short}: ${v === 'yes' ? 'always' : v ? 'never' : 'asks first'}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; F.forEach((x) => { x.said = ''; }); running = s === 'allowed'; st = s === 'allowed' ? { time: 'yes' } : s === 'refused' ? { cal: 'no' } : {}; asking = s === 'asking' || (s === 'default' && hf.preview) ? 'time' : ''; draw(); });
+</script>
+</body>
+</html>

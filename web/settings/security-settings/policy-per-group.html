@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy per group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.grid th, .grid td { vertical-align: middle; } .grid thead th { vertical-align: bottom; } .grid thead small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); }
+.grid tbody th { text-align: left; font-weight: var(--fw-strong); white-space: normal; min-width: 150px; background: var(--surface); }
+.cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 36px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .cell .ui-icon { flex: none; color: var(--text-muted); }
+.cell:hover { border-color: var(--line-press); } .cell.is-same { color: var(--text-muted); } .cell.is-own { background: var(--wash-accent); font-weight: var(--fw-strong); } .grid td { padding: 6px 4px; }
+.check { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); } .check .ui-field { max-width: 360px; } .check dl { margin: 0; }
+.pick { width: 300px; max-width: 100%; } .pick .ui-choices { margin: 0; } .pick p { margin: 0 0 var(--sp-3); }
+.key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--wash-accent); border: 1px solid var(--accent); vertical-align: -1px; }
+.one { display: none; } @media (max-width: 760px) { .many { display: none; } .one { display: block; } .one .set { grid-template-columns: minmax(0, 1fr); gap: 4px; } .cell { min-height: 44px; border-color: var(--line-press); padding: 4px 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Security</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Sign-in rules per group</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-say="Choose people or a team, then set their rules"><i data-ui-icon="plus"></i>Add group</button></div>
+    <p class="ui-pagehead__lead">Every group follows the company rule until you give it its own. <span class="key" aria-hidden="true"></span>marks a group’s own rule.</p></header>
+  <div class="many"><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Rules per group"><table class="ui-table grid" id="grid"></table></div></div>
+  <div class="one"><div class="ui-field"><label class="ui-label" for="g1">Rules for</label><span class="ui-select"><select id="g1"></select></span></div><div class="rows" id="onelist"></div></div>
+  <section class="check" aria-labelledby="ch"><h2 class="h2" id="ch">What counts for one person</h2><div class="ui-field"><label class="ui-label" for="who">Person</label><span class="ui-select"><select id="who"></select></span></div><p class="ui-small ui-muted" id="inn" style="margin:0"></p><dl class="ui-dl ui-dl--rows" id="res"></dl></section>
+  <div class="ui-savebar" id="bar" hidden><p id="bart" role="status"></p><button class="ui-btn" id="dis">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pick" popover><div class="pick"><h3 class="h2" id="pt"></h3><p class="ui-small ui-muted" id="pp"></p><div class="ui-choices" role="radiogroup" id="po" aria-labelledby="pt"></div></div></div>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const G = [['co', 'Company', '48 people'], ['adm', 'Owners and admins', '4 people'], ['fin', 'Finance', '6 people'], ['ops', 'Operations', '29 people'], ['con', 'Contractors', '9 people']], N = { co: 48, adm: 4, fin: 6, ops: 29, con: 9 };
+/* Options stand from loose to strict: when somebody is in two groups the stricter one counts */
+const R = [['two', 'Second step', ['Not needed', 'On new devices', 'Every time']], ['way', 'Ways to sign in', ['Any way', 'Passkey or company account', 'Passkey only']], ['idle', 'Sign out when not used for', ['30 days', '7 days', '8 hours', '30 minutes']], ['len', 'Shortest password', ['8 characters', '12 characters', '14 characters']], ['net', 'From where', ['Anywhere', 'Office network or known devices']]];
+const START = { co: { two: 0, way: 0, idle: 0, len: 0, net: 0 }, adm: { two: 2, way: 1, idle: 2 }, fin: { idle: 2 }, ops: {}, con: { idle: 3, net: 1 } };
+const P = [['Priya Raghunathan', ['adm']], ['Marcus Bell', ['adm', 'ops']], ['Dana Whitlock', ['fin']], ['Hannah Park', ['ops']], ['Oluwaseun Adeyemi-Blackwood', ['con', 'fin']], ['Tomasz Zielinski', ['con']]];
+let saved = structuredClone(START), v = structuredClone(START), cur = 'adm', open = null;
+const ro = () => ui.state === 'view-only', gn = (g) => G.find((x) => x[0] === g)[1], val = (g, k) => v[g][k] ?? v.co[k];
+const cell = (g, k, o) => { const own = g === 'co' || v[g][k] !== undefined, t = o[val(g, k)]; return ro() ? `<span class="cell ${g === 'co' ? '' : own ? 'is-own' : 'is-same'}">${t}</span>` : `<button class="cell ${g === 'co' ? '' : own ? 'is-own' : 'is-same'}" data-g="${g}" data-r="${k}" aria-label="${esc(R.find((r) => r[0] === k)[1])}, ${gn(g)}: ${t}${own ? '' : ', as company'}">${t}<svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>`; };
+function draw() {
+  $('grid').innerHTML = `<thead><tr><th class="is-pin">Rule</th>${G.map((g) => `<th>${g[1]}<small>${g[2]}</small></th>`).join('')}</tr></thead><tbody>${R.map(([k, n, o]) => `<tr><th scope="row" class="is-pin">${n}</th>${G.map((g) => `<td>${cell(g[0], k, o)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('onelist').innerHTML = R.map(([k, n, o]) => `<div class="set"><h3>${n}</h3>${cell(cur, k, o)}<p>${cur === 'co' ? 'For everyone without a rule of their own' : v[cur][k] === undefined ? 'As company' : `Own rule. The company has “${o[v.co[k]]}”.`}</p></div>`).join('');
+  const ch = []; for (const g of G) for (const r of R) if (v[g[0]][r[0]] !== saved[g[0]][r[0]]) ch.push(g[0]);
+  const ppl = ch.includes('co') ? 48 : [...new Set(ch)].reduce((s, g) => s + N[g], 0);
+  $('bar').hidden = !ch.length; $('bart').textContent = `${ch.length} change${ch.length > 1 ? 's' : ''}, up to ${ppl} people notice`; person();
+}
+function person() { const [n, gs] = P[+$('who').value || 0]; $('inn').textContent = `${n} is in ${gs.map(gn).join(' and ')}.${gs.length > 1 ? ' Where the two differ, the stricter rule counts.' : ''}`;
+  $('res').innerHTML = R.map(([k, l, o]) => { const own = gs.filter((g) => v[g][k] !== undefined).sort((a, b) => v[b][k] - v[a][k])[0], x = own ? v[own][k] : v.co[k]; return `<div><dt>${l}</dt><dd><b>${o[x]}</b> <span class="ui-muted">from ${own ? gn(own) : 'Company'}</span></dd></div>`; }).join(''); }
+$('g1').innerHTML = G.map((g) => `<option value="${g[0]}">${g[1]}, ${g[2]}</option>`).join(''); $('g1').value = cur; $('g1').addEventListener('change', () => { cur = $('g1').value; draw(); });
+$('who').innerHTML = P.map((p, i) => `<option value="${i}">${p[0]}</option>`).join(''); $('who').value = '1'; $('who').addEventListener('change', person);
+document.addEventListener('click', (e) => { const b = e.target.closest('button.cell'); if (!b) return; open = [b.dataset.g, b.dataset.r, b]; const [g, k] = open, r = R.find((x) => x[0] === k), own = v[g][k];
+  $('pt').textContent = r[1]; $('pp').textContent = g === 'co' ? 'For everyone without a rule of their own' : `For ${gn(g)}, ${N[g]} people`;
+  $('po').innerHTML = (g === 'co' ? '' : `<label class="ui-choice"><input class="ui-radio" type="radio" name="o" value=""${own === undefined ? ' checked' : ''}><span class="ui-choice__text"><span>As company</span><span class="ui-small ui-muted">Now: ${r[2][v.co[k]]}</span></span></label>`) + r[2].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="${i}"${own === i ? ' checked' : ''}><span>${t}</span></label>`).join('');
+  ui.show($('pick'), b); $('po').querySelector('input:checked')?.focus(); });
+$('po').addEventListener('change', (e) => { const [g, k] = open; if (e.target.value === '') delete v[g][k]; else v[g][k] = +e.target.value; draw(); });
+/* The table is drawn again after a choice, so the focus goes to the new copy of the button */
+const shut = () => { const [g, k] = open; if ($('pick').matches(':popover-open')) ui.hide($('pick')); [...document.querySelectorAll(`button.cell[data-g="${g}"][data-r="${k}"]`)].find((b) => b.offsetParent)?.focus(); };
+$('pick').addEventListener('click', (e) => { if (e.detail && e.target.matches('input')) shut(); });
+$('pick').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); shut(); } });
+$('dis').addEventListener('click', () => { v = structuredClone(saved); draw(); $('who').focus(); });
+$('save').addEventListener('click', () => { const old = saved; saved = structuredClone(v); draw(); $('who').focus(); ui.toast('Rules saved. They count from the next sign-in.', { action: 'Undo', onAction() { saved = old; v = structuredClone(old); draw(); } }); });
+document.addEventListener('ui:state', () => { v = structuredClone(START); if (ui.state === 'changed') { v.fin.two = 2; v.con.way = 1; } draw(); });
+draw();
+</script>
+</body>
+</html>

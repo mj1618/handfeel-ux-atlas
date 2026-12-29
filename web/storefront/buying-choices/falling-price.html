@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falling price auction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 36px 24px 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+main.solo { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+main > *, .box > *, .cells > *, .stack > * { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; } .stack { display: grid; gap: 12px; } .tight { display: grid; gap: 4px; } .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.cells { display: grid; gap: 28px; } .cell { border-top: 1px solid var(--line); padding-top: 12px; } .cell:first-child { border: 0; padding: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty, .say:empty { display: none; }
+.it { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; } .it > * { min-width: 0; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it .n { text-align: right; } .it .w { grid-column: 2 / -1; } .it:has(.w) > .pic { grid-row: span 2; }
+.pic { display: block; width: 56px; height: 56px; border-radius: var(--r-md); background: oklch(.94 .008 80); }
+.lines > li { padding: 14px 0; border-top: 1px solid var(--line); } .lines > li:first-child { border-top: 0; padding-top: 0; } .lines > li:last-child { padding-bottom: 0; }
+.sum { display: grid; gap: 6px; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .all { padding-top: 10px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .acts > .grow { flex: 1 1 180px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.tile:hover { background: var(--wash-1); } .tile:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.say { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.is-5 > :last-child { grid-column: 1 / -1; min-height: 48px; } main { padding: 16px 16px 40px; } .box { padding: 16px; } }
+/* This option */
+main.solo { max-width: 960px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; } @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } } .dial { position: relative; width: min(100%, 400px); margin-inline: auto; } @media (max-width: 760px) { .dial { width: min(100%, 272px); } } .dial svg { display: block; width: 100%; } .dial .in { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; } .dial .in b { font-size: clamp(40px, 6vw, 60px); line-height: 1.15; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.track { fill: none; stroke: var(--surface-2); stroke-width: 14; } .arc { fill: none; stroke: var(--accent); stroke-width: 14; } .lim { stroke: var(--text); stroke-width: 3; } .dial text { fill: var(--text-muted); font-size: 11px; text-anchor: middle; }
+.who { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; } #take { min-height: 72px; font-size: var(--fs-20); } .set { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); } .setrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .sold li { display: flex; justify-content: space-between; gap: 16px; font-size: var(--fs-13); line-height: 24px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beans" viewBox="0 0 56 56"><path d="M17 14h22l3 32H14z" fill="oklch(.42 .05 50)"/><path d="M17 9h22v6H17z" fill="oklch(.34 .04 50)"/><path d="M20 24h16v14H20z" fill="oklch(.93 .03 80)"/><ellipse cx="28" cy="31" rx="3.4" ry="5" fill="oklch(.45 .07 50)"/></symbol>
+<symbol id="mach" viewBox="0 0 56 56"><path d="M10 12h36v11H10z" fill="oklch(.72 .01 240)"/><path d="M14 23h28v18H14z" fill="oklch(.36 .01 240)"/><path d="M8 41h40v5H8z" fill="oklch(.55 .01 240)"/><path d="M22 23h12v4H22z" fill="oklch(.85 .01 240)"/><path d="M20 26h16" stroke="oklch(.85 .01 240)" stroke-width="2"/><path d="M24 34h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" fill="oklch(.95 .01 90)"/><circle cx="16" cy="17.5" r="2.5" fill="oklch(.36 .01 240)"/><circle cx="40" cy="17.5" r="2.5" fill="oklch(.6 .14 30)"/><path d="M14 8h28v4H14z" fill="oklch(.6 .01 240)"/><path d="M42 24q6 2 4 12" fill="none" stroke="oklch(.72 .01 240)" stroke-width="2"/></symbol></svg>
+<main class="solo">
+<h1 class="ui-sr">Falling price auction</h1>
+<div class="ui-card box"><div class="two">
+  <div class="dial"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="track" cx="120" cy="120" r="100"/><path class="arc" id="arc"/><g id="marks"></g><path class="lim" id="lim" hidden/></svg><div class="in"><span class="q" id="cap"></span><b id="price"></b><span class="q" id="sub"></span></div></div>
+  <section class="box" style="padding:0" aria-label="Buy"><div class="who"><svg class="pic" aria-hidden="true"><use href="#mach"/></svg><div class="tight"><h2 class="h">Espresso machine, refurbished</h2><p class="q" id="stock"></p></div></div>
+    <div id="act" class="stack"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="take"></button><p class="q" id="note"></p></div>
+    <form class="set" id="f" novalidate><label class="ui-label" for="amt">Or buy it for me at</label><div class="setrow"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="numeric" autocomplete="off" aria-describedby="fh"></div><button class="ui-btn ui-btn--lg" id="setb">Set</button></div><p class="ui-help" id="fh"></p><p class="ui-error" id="fe" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></form>
+    <ul class="sold" id="sold"></ul></section>
+</div></div>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), D = ui.date, today = D.today(), R2 = (n) => Math.round(n * 100) / 100;
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (n) => { const d = D.addDays(today, n); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  const pic = (n) => '<svg class="pic" aria-hidden="true"><use href="#' + n + '"/></svg>';
+  /** Draws a part again and leaves the focus on the same control. */
+  const put = (el, html) => { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus(); };
+  const TOP = 640, LOW = 320, STEP = 10, GAP = 4; let price, st, stock, limit, wait, sold, got;
+  const pt = (v, r) => { const a = ((TOP - v) / (TOP - LOW) * 300 - 150) * Math.PI / 180; return (120 + r * Math.sin(a)).toFixed(1) + ' ' + (120 - r * Math.cos(a)).toFixed(1); };
+  $('#marks').innerHTML = [640, 560, 480, 400, 320].map((v) => { const [x, y] = pt(v, 72).split(' '); return '<text x="' + x + '" y="' + (+y + 4) + '">$' + v + '</text>'; }).join('');
+  function draw() { const live = st === 'run', p = $('#price'); p.textContent = '$' + (got || price); $('#cap').textContent = { before: 'Starts at', run: 'Price now', got: 'You pay', gone: 'Last one went for', end: 'Stopped at' }[st];
+    $('#sub').textContent = st === 'before' ? 'in ' + wait + ' seconds' : live ? (price > LOW ? 'next: $' + (price - STEP) + ' in ' + wait + ' s' : 'lowest price') : st === 'got' ? 'and $18 for delivery' : '';
+    $('#arc').setAttribute('d', price < TOP ? 'M' + pt(TOP, 100) + 'A100 100 0 ' + ((TOP - price) / (TOP - LOW) * 300 > 180 ? 1 : 0) + ' 1 ' + pt(price, 100) : 'M' + pt(TOP, 100) + 'L' + pt(TOP, 100)); const L = $('#lim'); L.toggleAttribute('hidden', !limit || !live && st !== 'before'); L.style.display = limit && (live || st === 'before') ? '' : 'none'; if (limit) L.setAttribute('d', 'M' + pt(limit, 88) + 'L' + pt(limit, 112));
+    $('#stock').textContent = stock ? stock + ' of 3 left' : 'All 3 are sold'; const b = $('#take'); b.textContent = { before: 'Not open yet', run: 'Buy at $' + price, got: 'Pay $' + (got + 18) + ' now', gone: 'Tell me about the next sale', end: 'Closed' }[st]; b.setAttribute('aria-disabled', st === 'before' || st === 'end');
+    $('#note').textContent = { before: 'The price starts high and falls $10 every ' + GAP + ' seconds. The first person to press buys.', run: 'One press buys it. The price you saw when you pressed is what you pay.', got: 'It is yours. Pay by tomorrow, 2:10 pm.', gone: 'You waited for a better price and others were faster. Nothing is charged.', end: 'The lowest price is reached.' }[st];
+    $('#f').hidden = !(live || st === 'before'); $('#setb').textContent = limit ? 'Remove' : 'Set'; $('#amt').readOnly = !!limit; $('#fh').textContent = limit ? 'If one is left at $' + limit + ', we buy it for you. You can close this page.' : 'Leave it to us: we press for you when the price gets there.';
+    $('#sold').innerHTML = sold.map((x) => '<li><span>' + x[0] + '</span><b class="ui-num">$' + x[1] + '</b></li>').join(''); }
+  const buy = (auto) => { got = price; stock--; st = 'got'; sold.unshift(['You' + (auto ? ', bought for you' : ''), price]); draw(); ui.settle($('#act')); $('#take').focus(); ui.say('You bought it for $' + got); };
+  function tick() { if (hf.paused || st !== 'run' && st !== 'before') return; if (--wait > 0) return draw(); wait = GAP; if (st === 'before') { st = 'run'; return draw(); } if (price <= LOW) { st = 'end'; return draw(); } price -= STEP;
+    if (limit && price <= limit) return buy(true); if ([540, 460, 410].includes(price) && stock) { stock--; sold.unshift(['Somebody bought one', price]); ui.say(stock + ' left'); if (!stock) st = 'gone'; } draw(); }
+  setInterval(tick, 1000);
+  $('#take').addEventListener('click', () => { if (st === 'run') buy(); else if (st === 'got') ui.toast('Next: payment'); else if (st === 'gone') ui.toast('We write to you before the next sale', { kind: 'good' }); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); if (limit) { limit = 0; draw(); return $('#amt').select(); } const v = Math.floor(+$('#amt').value.replace(/[$,\s]/g, '') / 10) * 10, bad = !v ? 'Write an amount, such as 480.' : v < LOW ? 'It does not go below $' + LOW + '.' : st === 'run' && v >= price ? 'It costs $' + price + ' now. Press the button above to buy.' : v > TOP ? 'It starts at $' + TOP + '.' : ''; $('#fe').hidden = !bad; $('#fe span').textContent = bad; if (bad) return $('#amt').focus(); limit = v; $('#amt').value = v; draw(); ui.say('Set to $' + v); });
+  $('#amt').addEventListener('input', () => { $('#fe').hidden = true; });
+  document.addEventListener('ui:state', () => { const s = ui.state; price = 560; st = 'run'; stock = 3; limit = 0; wait = GAP; sold = []; got = 0; $('#amt').value = ''; $('#fe').hidden = true; if (s === 'before-the-start') { st = 'before'; price = TOP; wait = 20; } if (s === 'limit-set') { limit = 480; $('#amt').value = 480; price = 520; stock = 2; sold = [['Somebody bought one', 540]]; } if (s === 'you-got-it') { st = 'got'; price = got = 500; stock = 1; sold = [['You', 500], ['Somebody bought one', 540]]; } if (s === 'all-gone') { st = 'gone'; price = 410; stock = 0; sold = [['Somebody bought one', 410], ['Somebody bought one', 460], ['Somebody bought one', 540]]; } draw(); });
+})();
+</script>
+</body>
+</html>

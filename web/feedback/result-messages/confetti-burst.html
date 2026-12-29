@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti burst</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .top p { margin: 0; color: var(--text-muted); }
+  .todo { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .todo li { border-bottom: 1px solid var(--line); } .todo label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 60px; cursor: pointer; } .todo small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .todo input:checked ~ span { color: var(--text-muted); }
+  .end { display: flex; align-items: center; gap: 12px; min-height: 72px; } .end p { margin: 0; font-size: var(--fs-16); } .end b { display: block; } .end .ui-icon { width: 28px; height: 28px; color: var(--good); flex: none; }
+  .set { margin-top: 8px; } .bits { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; } .bits i { position: absolute; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) calc(var(--w) / -2); background: var(--c); border-radius: 1.5px; animation: fly var(--t) cubic-bezier(.15, .7, .4, 1) both; }
+  @keyframes fly { 0% { transform: translate(0, 0) scale(.3); opacity: 1; } 55% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 1; } 100% { transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 90px)) rotate(calc(var(--r) * 1.8)); opacity: 0; } }
+  .bits.still i { animation: none; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  @media (prefers-reduced-motion: reduce) { .bits { display: none; } }
+  @media (max-width: 640px) { main { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div class="top"><h1>To do today</h1><p id="count"></p></div>
+  <ul class="todo" id="todo"></ul>
+  <div class="end" id="end" role="status"></div>
+  <label class="ui-choice set"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Celebrate when the list is done</span></label>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id), items = [['Send the December invoices', '24 invoices, $38,420.50'], ['Match the bank transactions', '18 lines, Business account'], ['Call Pellrowe about the deposit', 'Priya Raghunathan'], ['Approve the freight bill', 'Northline, $286.15']]; let done = [1, 1, 1, 0], cheered = false;
+  $('todo').innerHTML = items.map((r, i) => `<li><label><input class="ui-check" type="checkbox" data-i="${i}"><span>${r[0]}<small>${r[1]}</small></span></label></li>`).join('');
+  const boxes = [...document.querySelectorAll('[data-i]')];
+  function draw() { const n = done.filter(Boolean).length; $('count').textContent = `${n} of 4 done`; boxes.forEach((b, i) => b.checked = !!done[i]); $('end').innerHTML = n === 4 ? `${ui.icon('check-circle')}<p><b>All done for today</b><span class="ui-muted">Tomorrow starts with 2 things.</span></p>` : ''; }
+  function burst(from, still) {
+    if (!still && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelector('.bits')?.remove(); const r = from.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bits' + (still ? ' still' : ''); b.setAttribute('aria-hidden', 'true'); b.style.translate = `${r.left + r.width / 2 + scrollX}px ${r.top + r.height / 2 + scrollY}px`;
+    for (let i = 0; i < 34; i++) { const a = -Math.PI * (.02 + .62 * ((i * 7) % 34) / 34), d = Math.min(innerWidth * .62, 90 + (i * 53) % 230), p = document.createElement('i'), big = i % 3; p.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d * .8}px;--r:${(i * 97) % 360}deg;--w:${big ? 7 : 11}px;--h:${big ? 11 : 6}px;--t:${900 + (i * 41) % 400}ms;--c:var(--c${i % 6 + 1})`; b.append(p); }
+    document.body.append(b); if (!still) setTimeout(() => b.remove(), 1400);
+  }
+  $('todo').addEventListener('change', e => { const i = +e.target.dataset.i; done[i] = +e.target.checked; draw(); if (done.every(Boolean) && $('on').checked && !cheered) { cheered = true; burst(e.target); } });
+  document.addEventListener('ui:state', () => { const s = ui.state === 'one-left' ? 'default' : ui.state; if (s === 'done') done = [1, 1, 1, 1]; if (s === 'nothing-done') done = [0, 0, 0, 0]; if (s === 'switched-off') { $('on').checked = false; } if (window.hf.preview && s === 'default') done = [1, 1, 1, 1]; draw(); if (window.hf.preview && s === 'default') burst(boxes[3], true); });
+</script>
+</body>
+</html>

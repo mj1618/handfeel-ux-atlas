@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactivate a subscription</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 940px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; }
+.kept { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); } .kept li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); padding: 12px 0; border-bottom: 1px solid var(--line); } .kept small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .kept .ui-icon { margin-top: 1px; } .yes { color: var(--good); } .no { color: var(--text-muted); }
+.pay { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .pay h2 { font-size: var(--fs-16); }
+.ui-dl b { font-size: var(--fs-16); }
+.offer { padding: 10px 12px; border-radius: var(--r-md); background: var(--wash-accent); font-size: var(--fs-13); }
+.one { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); max-width: 640px; margin-inline: auto; } .one h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pay { order: -1; } .one, .pay { padding: var(--sp-4); } .one .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="one" id="one" hidden></section>
+  <div id="back" class="ui-stack ui-stack--lg" hidden>
+    <header class="ui-stack ui-stack--sm"><h1 id="t">Come back to Studio</h1><p class="ui-muted" id="lead"></p></header>
+    <div class="two"><section class="ui-stack"><h2 class="ui-title" id="kt" style="font-size:var(--fs-16)">What is still here</h2><ul class="kept" id="kept"></ul></section>
+      <form class="pay" id="pay"><h2>Start again today</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan" id="plans"></div><p class="offer" id="offer" hidden></p><dl class="ui-dl" id="sum"></dl><div id="cardbox" hidden class="ui-field"><label class="ui-label" for="card">Pay with</label><span class="ui-select"><select id="card"><option value="4471" disabled>Card ending 4471, expired 11/26</option><option value="0923">Card ending 0923</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted">Stop or pause in any month.</p></form></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const gone = S === 'data-deleted', offer = S === 'offer', expired = S === 'card-expired';
+const P = { Studio: { p: 48, d: 'What you had: up to 5 people, repeating invoices' }, Solo: { p: 19, d: '1 person, up to 20 invoices a month' } };
+let plan = 'Studio';
+$('#lead').textContent = gone ? 'Your plan ended on 14 August. We kept your work for 90 days, and wrote to you before it was deleted.' : 'Your plan ended on 14 December. Nothing was deleted: you go on where you stopped.';
+$('#plans').innerHTML = Object.keys(P).map(k => `<label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="${k}"${k === plan ? ' checked' : ''}><span class="ui-choice__text"><span>${k}, ${m(P[k].p)} a month</span><span class="ui-small ui-muted">${P[k].d}</span></span></label>`).join('');
+const li = (ok, t, d) => `<li><span class="${ok ? 'yes' : 'no'}">${ui.icon(ok ? 'check' : 'minus')}</span><span>${t}<small>${d}</small></span></li>`;
+function kept() { $('#kt').textContent = gone ? 'What is left, and what is not' : 'What is still here';
+  $('#kept').innerHTML = gone ? li(1, 'Your sign-in and company details', 'Name, address and tax number') + li(1, 'Invoices you sent, as PDFs', '148 files, kept for tax. Download them under Files') + li(0, 'Customers, quotes and templates', 'Deleted on 12 November') + li(0, 'Team members', 'Invite them again')
+    : li(1, '148 invoices and 23 quotes', 'With their numbers. The next one is INV-2047') + li(1, '62 customers', 'With notes and price lists') + li(1, 'Logo, templates and reminders', 'Reminders stay off until you switch them on') + (plan === 'Studio' ? li(1, 'Malik, Priya and Joanna', 'They can sign in again at once') : li(0, 'Malik, Priya and Joanna', 'Solo is for 1 person. Their work stays, they cannot sign in')) + li(0, 'Payments between 14 December and today', 'Not matched to invoices. Import them under Bank'); }
+function sum() { const half = offer && plan === 'Studio', p = P[plan].p, now = half ? p / 2 : p; $('#offer').hidden = !offer; if (offer) $('#offer').innerHTML = half ? '<b>3 months at half price.</b> For you until 10 January. From 28 March it is $48.00.' : 'The half price offer is for Studio only.';
+  $('#sum').innerHTML = `<dt>Today</dt><dd class="ui-num"><b>${m(now)}</b></dd><dt>Then every month</dt><dd class="ui-num">${m(now)}</dd>${half ? `<dt>From 28 March</dt><dd class="ui-num">${m(p)}</dd>` : ''}<dt>Next payment</dt><dd>${date(D.addMonths(today, 1))}</dd>${expired ? '' : '<dt>Card</dt><dd>ending 4471</dd>'}`; $('#go').textContent = `Pay ${m(now)} and start`; }
+if (expired) { $('#cardbox').hidden = false; $('#card').value = '0923'; }
+$('#plans').addEventListener('change', e => { plan = e.target.value; kept(); sum(); });
+$('#pay').addEventListener('submit', e => { e.preventDefault(); const paid = $('#go').textContent.match(/\$[\d.]+/)[0]; $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => one('done', paid), 600); });
+const one = (k, paid) => { $('#back').hidden = true; const b = $('#one'); b.hidden = false; const V = {
+  before: ['Studio ends on Thursday 14 January', 'You cancelled on 20 December. Until the 14th all works, and nothing more is charged.', '<div><button class="ui-btn ui-btn--primary" data-do="keep">Keep Studio</button></div><p class="ui-small ui-muted">Nothing to pay today. The next $48.00 is on 14 January, as if you had never cancelled.</p>'],
+  kept: ['Studio goes on', 'The next payment is $48.00 on Thursday 14 January, from the card ending 4471.', '<div><button class="ui-btn" data-do="cancel">Cancel after all</button></div>'],
+  done: [plan + ' is running again', `You paid ${paid}. ${gone ? 'Add your first customer to begin.' : plan === 'Studio' ? 'Malik, Priya and Joanna got an email that they can sign in.' : 'Your work is where you left it.'} Next payment ${date(D.addMonths(today, 1))}.`, `<div><button class="ui-btn ui-btn--primary" data-do="work">${gone ? 'Add a customer' : 'Go to invoices'}</button></div>`] }[k];
+  b.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${V[0]}</h1><p class="ui-muted">${V[1]}</p></div>${V[2]}`; if (paid !== null) ui.settle(b), b.querySelector('h1').focus(); };
+$('#one').addEventListener('click', e => { const a = e.target.closest('[data-do]')?.dataset.do; if (a === 'keep') one('kept'); if (a === 'cancel') one('before'); if (a === 'work') ui.toast('This opens ' + (gone ? 'a new customer' : 'your invoices')); });
+if (S === 'before-it-ends') one('before', null); else { $('#back').hidden = false; kept(); sum(); }
+</script>
+</body>
+</html>

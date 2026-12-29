@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units preference</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 860px; margin-inline: auto; }
+.sys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.units { list-style: none; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .units li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 10px var(--sp-5); min-height: 60px; } .units li + li { border-top: 1px solid var(--line); }
+.units h2 { font-size: var(--fs-14); } .units output { font-variant-numeric: tabular-nums; } .units small { color: var(--text-muted); font-size: var(--fs-13); }
+.ui-segment button { min-width: 74px; }
+@media (max-width: 640px) { .sys { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .units li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .units .v { grid-column: 1; } .units .ui-segment { grid-column: 2; grid-row: 1 / span 2; } .ui-segment button { min-width: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-stack ui-stack--sm"><h1>Units</h1><p class="ui-muted">How sizes, weights and distances are shown to you. Works at once, on every page.</p></header>
+  <div class="sys" id="sys" role="radiogroup" aria-label="Units"></div>
+  <ul class="units" id="units"></ul>
+  <p class="ui-small ui-muted" id="foot"></p>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const U = [
+  { id: 'dist', t: 'Distance', a: ['km', 75, 'km'], b: ['mi', 46.6, 'mi'], w: 'to a delivery in Geelong' },
+  { id: 'wt', t: 'Weight', a: ['kg', 12.5, 'kg'], b: ['lb', 27.6, 'lb'], w: 'for a packed carton' },
+  { id: 'size', t: 'Size', a: ['cm', '60 × 40 × 35', 'cm'], b: ['in', '23.6 × 15.7 × 13.8', 'in'], w: 'for the same carton' },
+  { id: 'vol', t: 'Volume', a: ['L', 20, 'L'], b: ['gal', 5.3, 'US gal'], w: 'in a drum of cleaner' },
+  { id: 'temp', t: 'Temperature', a: ['°C', 4, '°C'], b: ['°F', 39, '°F'], w: 'in the cold store' } ];
+const REG = { au: ['Australia', {}], us: ['United States', { dist: 1, wt: 1, size: 1, vol: 1, temp: 1 }], uk: ['United Kingdom', { dist: 1 }] };
+const reg = S === 'region-uk' ? 'uk' : 'au', pre = k => Object.fromEntries(U.map(u => [u.id, k === 'region' ? REG[reg][1][u.id] || 0 : k === 'us' ? 1 : 0]));
+const same = (a, b) => U.every(u => a[u.id] === b[u.id]), word = v => { const n = U.filter(u => v[u.id]).length; return n === 0 ? 'metric' : n === 5 ? 'imperial' : 'metric, with miles'; };
+let sys = S === 'imperial' ? 'us' : 'region', v = pre(sys); if (S === 'own-mix') { v = { ...pre('region'), wt: 1 }; sys = 'mix'; }
+const CARD = [['region', 'Same as my region', () => REG[reg][0] + ': ' + word(pre('region'))], ['metric', 'Metric', () => 'km, kg, cm, L, °C'], ['us', 'Imperial (US)', () => 'mi, lb, in, gal, °F']];
+$('#sys').innerHTML = CARD.map(c => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="sys" value="${c[0]}"><span class="ui-choice__text"><b>${c[1]}</b><span class="ui-small ui-muted">${c[2]()}</span></span></label>`).join('');
+$('#units').innerHTML = U.map(u => `<li id="${u.id}"><h2>${u.t}</h2><span class="v"><output></output> <small>${u.w}</small></span><span class="ui-segment" role="group" aria-label="${u.t}"><button type="button" data-value="0">${u.a[0]}</button><button type="button" data-value="1">${u.b[0]}</button></span></li>`).join('');
+function draw() { document.querySelectorAll('[name=sys]').forEach(r => r.checked = r.value === sys);
+  U.forEach(u => { const li = document.getElementById(u.id), x = v[u.id] ? u.b : u.a; li.querySelector('output').textContent = x[1] + ' ' + x[2]; li.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.value === v[u.id]))); });
+  $('#foot').innerHTML = (sys === 'mix' ? '<b>Your own mix.</b> It stays when your region changes. ' : sys === 'region' ? 'If you change your region, this follows. ' : '') + 'Numbers are converted for you to look at. What somebody typed stays as typed: a carton entered as 12.5 kg is still 12.5 kg for everybody else.'; }
+$('#sys').addEventListener('change', e => { const was = { sys, v: { ...v } }; sys = e.target.value; v = pre(sys); draw(); ui.toast('Everything is shown in ' + word(v), was.sys === 'mix' ? { action: 'Undo', onAction() { sys = was.sys; v = was.v; draw(); } } : {}); });
+$('#units').addEventListener('ui:change', e => { const id = e.target.closest('li')?.id; if (!id) return; v[id] = +e.detail.value; if (sys !== 'mix' || CARD.some(c => same(v, pre(c[0])))) { sys = same(v, pre('region')) ? 'region' : same(v, pre('metric')) ? 'metric' : same(v, pre('us')) ? 'us' : 'mix'; } draw(); });
+draw();
+</script>
+</body>
+</html>

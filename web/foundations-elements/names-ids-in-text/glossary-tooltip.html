@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary tooltip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .hero { padding: var(--sp-8) var(--sp-8) var(--sp-10); } .hero h2 { font-size: var(--fs-24); line-height: 32px; margin-bottom: var(--sp-3); }
+  .term { display: inline; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: help; text-decoration: underline dotted; text-decoration-thickness: 2px; text-decoration-color: var(--line-field); text-underline-offset: 5px; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .term:hover, .term.is-hover { text-decoration-color: var(--accent); } .term[aria-expanded="true"], .term.is-open { background: var(--wash-accent); text-decoration-color: var(--accent); } .term.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card { width: min(340px, 100vw - 32px); padding: var(--sp-4); font-size: var(--fs-14); line-height: 22px; } .card :is(h3, p) { margin: 0; } .card h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .card p + p { margin-top: var(--sp-2); }
+  .looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); font-size: 18px; line-height: 30px; } .looks small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: var(--sp-1); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .hero { padding: var(--sp-5) var(--sp-4); } .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pane .read { line-height: 34px; } .term { padding: 3px 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Glossary tooltip</h1>
+  <div class="forms">
+    <section class="wide"><h2 class="cap">Dotted underline: there is a meaning behind this word. Point at it or press it</h2><div class="ui-card hero"><h2>When a delivery is not complete</h2>
+      <p class="read big" id="text">Harbour Supplies paid INV-2046, but two shelves never arrived. Do not change the invoice. Send a <button class="term" data-t="credit note" aria-expanded="false">credit note</button> for the two shelves, so that <button class="term" data-t="accounts receivable" aria-expanded="false">accounts receivable</button> shows what they really owe. When the next <button class="term" data-t="remittance advice" aria-expanded="false">remittance advice</button> arrives, match the credit note as well as the payment.</p></div></section>
+    <section class="wide"><h2 class="cap">How the word looks</h2><div class="ui-card pane"><div class="looks"><div><small>Normal</small><span class="term">credit note</span></div><div><small>Pointer on it</small><span class="term is-hover">credit note</span></div><div><small>Keyboard focus</small><span class="term is-focus">credit note</span></div><div><small>Open</small><span class="term is-open">credit note</span></div></div></div></section>
+    <section><h2 class="cap">Abbreviation: the full words come first</h2><div class="ui-card pane"><p class="read">Lodge the <button class="term" data-t="BAS" aria-expanded="false">BAS</button> by 28 February.</p></div></section>
+    <section><h2 class="cap">Marked only the first time in each part</h2><div class="ui-card pane"><p class="read">A <button class="term" data-t="credit note" aria-expanded="false">credit note</button> has its own number. Later in the text, credit note is plain.</p></div></section>
+  </div>
+  <div class="ui-popover card" id="card" popover="manual" role="dialog" aria-labelledby="ct"><h3 id="ct"></h3><p id="cd"></p><p><a class="ui-link" id="ca" href="#glossary">Open in the glossary</a></p></div>
+</main>
+<script>
+const T = {
+  'credit note': ['Credit note', 'A document that takes money off an invoice you have already sent. The customer pays less, or gets money back.'],
+  'accounts receivable': ['Accounts receivable', 'All the money customers still owe you.'],
+  'remittance advice': ['Remittance advice', 'A note from the customer that lists which invoices a payment is for.'],
+  BAS: ['Business activity statement (BAS)', 'The form on which a business reports the GST it has collected and paid.'],
+};
+/* Above the word when there is room, so the text you read next stays free. Else below it. */
+const above = (box, b) => ui.show(box, b, { manual: true, at: { get x() { return b.getClientRects()[0].left; }, get y() { const r = b.getClientRects(), y = r[0].top - box.offsetHeight - 10; return y > 4 ? y : r[r.length - 1].bottom; } } });
+const card = document.getElementById('card'); let on = null, pinned = false, wait;
+const open = (b, pin) => { clearTimeout(wait); if (on && on !== b) on.setAttribute('aria-expanded', 'false'); on = b; pinned = pin; const [h, d] = T[b.dataset.t]; document.getElementById('ct').textContent = h; document.getElementById('cd').textContent = d; document.getElementById('ca').setAttribute('aria-label', `${h}, open in the glossary`); b.setAttribute('aria-expanded', 'true'); b.after(card); above(card, b); };
+const close = (back) => { clearTimeout(wait); if (!on) return; const b = on; on = null; pinned = false; b.setAttribute('aria-expanded', 'false'); ui.hide(card); if (back && card.contains(document.activeElement)) b.focus(); };
+document.querySelectorAll('button.term').forEach((b) => {
+  b.addEventListener('click', () => (on === b && pinned ? close() : (open(b, true), ui.say(T[b.dataset.t].join(': ')))));
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(wait); if (on !== b && !pinned) wait = setTimeout(() => open(b, false), 250); });
+  b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) { clearTimeout(wait); wait = setTimeout(() => close(), 250); } });
+});
+card.addEventListener('pointerenter', () => clearTimeout(wait));
+card.addEventListener('pointerleave', () => { if (!pinned) wait = setTimeout(() => close(), 250); });
+document.addEventListener('pointerdown', (e) => { if (on && !card.contains(e.target) && !e.target.closest('button.term')) close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) { if (card.contains(document.activeElement)) close(true); else close(); } });
+card.addEventListener('focusout', (e) => { if (on && e.relatedTarget && !card.contains(e.relatedTarget) && e.relatedTarget !== on) close(); });
+document.getElementById('ca').addEventListener('click', (e) => { e.preventDefault(); ui.toast('Opens the glossary at this word'); });
+document.addEventListener('ui:state', () => { if (ui.state === 'closed') close(); else setTimeout(() => open(document.querySelectorAll('button.term')[ui.state === 'abbreviation' ? 3 : 0], true), 60); });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document numbering table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+.num { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.hd, .kind { display: grid; grid-template-columns: 130px 112px 124px minmax(0, 1fr) minmax(0, 1.1fr); gap: 4px var(--sp-4); padding: 12px var(--sp-5); align-items: start; }
+.hd { font-size: var(--fs-13); color: var(--text-muted); } .kind { border-top: 1px solid var(--line); } .kind h2 { font-size: var(--fs-14); line-height: var(--h-lg); }
+.kind .ui-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kind .ui-error, .kind .skip { grid-column: 2 / -1; font-size: var(--fs-13); }
+.ex { min-height: var(--h-lg); display: flex; flex-direction: column; justify-content: center; min-width: 0; } .ex b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .ex small { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 820px) { .hd { display: none; } .kind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); padding: var(--sp-4); } .kind:first-of-type { border-top: 0; } .kind h2 { line-height: var(--lh-16); font-size: var(--fs-16); } .kind .ui-label { position: static; width: auto; height: auto; clip-path: none; } .kind .f3, .kind .ui-error, .kind .skip { grid-column: 1 / -1; } .kind h2 { order: -2; } .kind .ex { order: -1; min-height: 0; text-align: right; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <form id="f" class="ui-stack ui-stack--lg" data-ui-dirty="bar" novalidate>
+    <header class="ui-stack ui-stack--sm"><h1>Document numbers</h1><p class="ui-muted" id="lead">The next document gets the number on the right. Numbers already used never change.</p></header>
+    <div class="num" id="num"><div class="hd" aria-hidden="true"><span>Document</span><span>Starts with</span><span>Next number</span><span>Back to 1</span><span>The next one is</span></div></div>
+    <div class="ui-savebar" id="bar" hidden><p>Used from the next document on</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save numbers</button></div>
+  </form>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const fresh = S === 'new-company', K = [['inv', 'Invoice', 'INV-', 2047, 'never'], ['quo', 'Quote', 'Q-', 318, 'jan'], ['crn', 'Credit note', 'CN-', 41, 'never'], ['pur', 'Purchase order', 'PO-', 1204, 'never'], ['ord', 'Sales order', 'SO-', 980, 'jul']].map(([id, t, p, n, r]) => ({ id, t, p, n: fresh ? 1 : n, r: fresh ? 'never' : r }));
+const R = { never: 'Never, count on', jan: 'Every 1 January', jul: 'Every 1 July' };
+$('#num').insertAdjacentHTML('beforeend', K.map(k => `<section class="kind" id="${k.id}" aria-label="${k.t}"><h2>${k.t}</h2><div class="ui-field"><label class="ui-label" for="${k.id}-p">Starts with</label><input class="ui-input ui-mono" id="${k.id}-p" value="${k.p}" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="${k.id}-e"></div><div class="ui-field"><label class="ui-label" for="${k.id}-n">Next number</label><input class="ui-input ui-input--num" id="${k.id}-n" inputmode="numeric" value="${k.n}" maxlength="8" aria-describedby="${k.id}-e ${k.id}-k"></div><div class="ui-field f3"><label class="ui-label" for="${k.id}-r">Back to 1</label><span class="ui-select"><select id="${k.id}-r">${Object.keys(R).map(r => `<option value="${r}"${r === k.r ? ' selected' : ''}>${R[r]}</option>`).join('')}</select></span></div><div class="ex" id="${k.id}-x"></div><p class="ui-error" id="${k.id}-e" hidden></p><p class="skip ui-muted" id="${k.id}-k" hidden></p></section>`).join(''));
+const el = (k, x) => document.getElementById(k.id + '-' + x), val = k => ({ p: el(k, 'p').value.trim(), n: +el(k, 'n').value.replace(/\D/g, ''), r: el(k, 'r').value });
+const make = (v, n, y) => esc(v.p + (v.r === 'never' ? '' : y + '-') + String(n).padStart(4, '0'));
+function example(k) { const v = val(k), y = 2026; el(k, 'x').innerHTML = `<b>${v.n ? make(v, v.n, y) : '...'}</b>${v.r === 'never' ? '' : `<small>From 1 ${v.r === 'jan' ? 'January' : 'July'} 2027: <span style="white-space:nowrap">${make(v, 1, 2027)}</span></small>`}`;
+  const same = v.p === k.p && v.r === k.r, s = el(k, 'k'); s.hidden = !(same && v.n > k.n); if (!s.hidden) s.textContent = `Leaves out ${k.n}${v.n - 1 > k.n ? ' to ' + (v.n - 1) : ''}. A tax office may ask why, so keep a note.`; }
+function test(k) { const v = val(k), same = v.p === k.p && v.r === k.r, twin = K.find(o => o !== k && val(o).p.toUpperCase() === v.p.toUpperCase()); let t = '', on = 'n';
+  if (!v.n) t = 'Write a number from 1 up'; else if (same && v.n < k.n) t = `${make(v, k.n - 1, 2026)} is already used. Take ${k.n} or higher`; else if (twin) { on = 'p'; t = `${twin.t} starts with ${esc(v.p) || 'nothing'} too, so two documents could get the same number. Change one of them`; }
+  const e = el(k, 'e'); e.hidden = !t; e.innerHTML = t; for (const x of ['p', 'n']) t && x === on ? el(k, x).setAttribute('aria-invalid', 'true') : el(k, x).removeAttribute('aria-invalid'); return t ? el(k, on) : null; }
+const all = () => K.forEach(k => { example(k); test(k); }); all();
+const of = e => K.find(k => k.id === e.target.closest('.kind')?.id);
+$('#f').addEventListener('input', e => { const k = of(e); if (k) { example(k); K.forEach(o => { if (!el(o, 'e').hidden) test(o); }); } });
+$('#f').addEventListener('change', e => { if (of(e)) K.forEach(test); });
+$('#f').addEventListener('reset', () => { setTimeout(all); ui.toast('Numbers are as before'); });
+$('#f').addEventListener('submit', e => { const bad = K.map(test).find(Boolean); e.preventDefault(); if (bad) { e.stopImmediatePropagation(); return bad.focus(); }
+  K.forEach(k => { const v = val(k); k.p = v.p; k.n = v.n; k.r = v.r; el(k, 'p').defaultValue = v.p; el(k, 'n').defaultValue = v.n; el(k, 'r').querySelectorAll('option').forEach(o => o.defaultSelected = o.selected); }); all(); ui.toast('Saved. The next invoice is ' + $('#inv-x b').textContent); }, true);
+if (S === 'number-used') { el(K[0], 'n').value = '2012'; example(K[0]); test(K[0]); queueMicrotask(() => { $('#bar').hidden = false; }); }
+if (S === 'view-only') { document.querySelectorAll('.kind input, .kind select').forEach(i => i.disabled = true); $('#lead').textContent = 'Only Imogen Kaur can change these, because every invoice depends on them.'; }
+if (fresh) $('#lead').textContent = 'Coming from another tool? Put in the number after your last one there, so the count goes on.';
+</script>
+</body>
+</html>

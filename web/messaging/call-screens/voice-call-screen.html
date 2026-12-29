@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice call screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ctl { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 72px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl__i { display: grid; place-items: center; width: 52px; height: 48px; border: 1px solid var(--line-press); border-radius: 24px; background: var(--surface); } .ctl:hover .ctl__i { background: var(--wash-2); }
+  .ctl.is-off { color: var(--text); } .ctl.is-off .ctl__i { border-color: transparent; background: color-mix(in oklab, var(--bad) 14%, var(--surface)); color: var(--bad); }
+  .ctl.is-on .ctl__i { border-color: transparent; background: var(--strong); color: var(--on-strong); }
+  .ctl--leave .ctl__i { width: 68px; border-color: transparent; background: var(--bad); color: var(--surface); } .ctl--leave:hover .ctl__i { background: color-mix(in oklab, var(--bad) 88%, var(--text)); }
+  body { background: var(--bg); }
+  .call { display: flex; flex-direction: column; align-items: center; width: min(100%, 440px); min-height: 100dvh; margin: 0 auto; padding: 40px 24px 28px; background: var(--surface); text-align: center; }
+  .who { display: grid; justify-items: center; gap: 4px; width: 100%; } .who .ui-avatar { width: 112px; height: 112px; margin-bottom: 14px; font-size: 38px; } .who h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .who p { margin: 0; } .who__state { min-height: 24px; margin-top: 8px !important; font-size: var(--fs-16); } .who.is-small .ui-avatar { display: none; }
+  .legs { display: grid; gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; } .legs li { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); } .legs li.is-live { border-color: var(--accent); background: var(--wash-accent); } .legs .ui-person { flex: 1; min-width: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; width: 100%; max-width: 340px; margin: auto 0 28px; padding-top: 24px; } .grid .ctl { min-width: 0; font-size: var(--fs-13); } .grid .ctl__i { width: 68px; height: 68px; border-radius: 34px; } .grid .ctl .ui-icon { width: 24px; height: 24px; } .ctl[aria-disabled="true"] .ctl__i { border-style: dashed; color: var(--text-muted); } .ctl[aria-disabled="true"] { color: var(--text-muted); }
+  .pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 300px; margin: auto 0 20px; padding-top: 16px; } .pad button { display: grid; place-content: center; height: 60px; border: 1px solid var(--line-press); border-radius: 30px; background: var(--surface); color: var(--text); font: inherit; font-size: 22px; line-height: 24px; cursor: pointer; touch-action: manipulation; } .pad button:hover { background: var(--wash-1); } .pad button:active, .pad button.is-down { background: var(--wash-3); } .pad small { font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); } .pad output { grid-column: 1 / -1; min-height: 32px; font-size: var(--fs-24); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .hang { min-width: 72px; } .hang .ctl__i { width: 72px; height: 72px; border-radius: 36px; } .hang .ui-icon { width: 28px; height: 28px; } .foot { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
+  .done { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+  .find li { list-style: none; } .find { margin: 12px 0 0; padding: 0; } .find li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); } .find .ui-person { flex: 1 1 180px; min-width: 0; }
+  [hidden] { display: none !important; }
+  @media (max-height: 700px) { .call { padding-top: 20px; } .who .ui-avatar { width: 72px; height: 72px; font-size: 26px; margin-bottom: 6px; } .grid { gap: 12px 8px; margin-bottom: 16px; } }
+</style>
+</head>
+<body>
+<main class="call" id="call">
+  <div class="who" id="who"><span class="ui-avatar ui-avatar--4" aria-hidden="true">CM</span><h1>Colleen Marchetti</h1><p class="ui-muted">Bellbird Primary School</p><p class="ui-muted ui-num">0491 570 156</p><p class="who__state" id="state" role="status"></p></div>
+  <ul class="legs" id="legs" hidden></ul>
+  <div class="ui-alert ui-alert--warn" id="weak" style="margin-top:16px;text-align:left" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your connection is weak</p><p>Colleen may not hear every word. We keep trying.</p></div></div>
+  <div class="grid" id="grid">
+    <button class="ctl" id="mute" aria-pressed="false"><span class="ctl__i"></span><span class="ctl__t"></span></button>
+    <button class="ctl" id="keys" aria-expanded="false"><span class="ctl__i"><i data-ui-icon="apps"></i></span><span class="ctl__t">Keypad</span></button>
+    <button class="ctl" data-ui-menu="outs"><span class="ctl__i"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.500v-11L6 8zM13 7.500a3.500 3.500 0 0 1 0 5M15 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctl__t" id="outn">Headset</span></button>
+    <button class="ctl" id="add"><span class="ctl__i"><i data-ui-icon="user-plus"></i></span><span class="ctl__t">Add</span></button>
+    <button class="ctl" id="holdb" aria-pressed="false"><span class="ctl__i"></span><span class="ctl__t"></span></button>
+    <button class="ctl" id="trans"><span class="ctl__i"><i data-ui-icon="external"></i></span><span class="ctl__t">Transfer</span></button>
+  </div>
+  <div class="pad" id="pad" role="group" aria-label="Keypad" hidden></div>
+  <div class="foot" id="foot"><button class="ctl ctl--leave hang" id="hang"><span class="ctl__i"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 11.8c4.4-4.4 10.600-4.400 15 0l-1.700 2.200-3.300-1.200v-2.300a9.500 9.500 0 0 0-5 0v2.300l-3.300 1.200z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ctl__t">Hang up</span></button><button class="ctl hang" id="hidepad" hidden><span class="ctl__i"><i data-ui-icon="chevron-down"></i></span><span class="ctl__t">Hide keypad</span></button></div>
+  <div class="done" id="done" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="outs" popover aria-label="Hear the call on"><div class="ui-menu__label">Hear the call on</div><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Computer</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Headset</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>My phone</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="td"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tt">Transfer Colleen to</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="tq" type="search" aria-label="Name or number" placeholder="Name or number" autofocus></div><ul class="find" id="found"></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+const setCtl = (b, i, label, cls = '') => { b.classList.remove('is-off', 'is-on'); if (cls) b.classList.add(cls); $('.ctl__i', b).innerHTML = i; $('.ctl__t', b).textContent = label; };
+const S = { at: 'live', mute: false, hold: false, other: null, live: 'colleen', all: false }; let secs = 42, held = 0, timers = [];
+const TEAM = [['tom', 'Free'], ['malik', 'On another call'], ['priya', 'Free']], state = $('#state');
+const PAUSE = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.500v11M13 4.500v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+$('#pad').innerHTML = `<output id="typed" aria-label="Keys pressed"></output>` + [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']].map(([k, l]) => `<button data-k="${k}" aria-label="${k === '*' ? 'Star' : k === '#' ? 'Hash' : k}">${k}${l ? `<small>${l}</small>` : ''}</button>`).join('');
+function status() {
+  const s = S.at === 'calling' ? 'Calling' : S.at === 'ringing' ? 'Ringing' : S.at === 'noanswer' ? 'No answer' : S.at === 'ended' ? endText : S.hold && !S.other ? `On hold ${time(held)}` : time(secs);
+  if (state.textContent !== s) state.textContent = s; state.classList.toggle('ui-num', S.at === 'live'); state.setAttribute('aria-live', S.at === 'live' ? 'off' : 'polite');
+  $$('[data-leg]').forEach((n) => { n.textContent = n.dataset.leg === 'live' ? time(secs) : `On hold ${time(held)}`; });
+}
+let endText = '';
+function draw() {
+  const live = S.at === 'live', over = S.at === 'ended' || S.at === 'noanswer', pad = !$('#pad').hidden;
+  setCtl($('#mute'), S.mute ? slash('mic') : icon('mic'), S.mute ? 'Unmute' : 'Mute', S.mute ? 'is-off' : ''); $('#mute').setAttribute('aria-pressed', S.mute);
+  setCtl($('#holdb'), PAUSE, S.hold ? 'Resume' : 'Hold', S.hold ? 'is-on' : ''); $('#holdb').setAttribute('aria-pressed', S.hold);
+  for (const id of ['keys', 'add', 'holdb', 'trans']) $('#' + id).setAttribute('aria-disabled', !live);
+  $('#grid').hidden = over || pad; $('#foot').hidden = over; $('#hidepad').hidden = !pad; $('#done').hidden = !over; $('#who').classList.toggle('is-small', pad);
+  $('#legs').hidden = !S.other; $('#who').hidden = !!S.other; $('#holdb').hidden = $('#trans').hidden = $('#add').hidden = !!S.other;
+  if (S.other) $('#legs').innerHTML = ['colleen', S.other].map((p) => { const on = S.all || S.live === p; return `<li class="${on ? 'is-live' : ''}"><span class="ui-person">${avatar(p)}<span class="ui-two"><span>${PEOPLE[p].name}</span><small>${PEOPLE[p].role}</small></span></span><span class="ui-small ui-num" data-leg="${on ? 'live' : 'hold'}"></span></li>`; }).join('') + `<li style="border:0;padding:4px 0;flex-wrap:wrap">${S.all ? '<span class="ui-muted">All three of you hear each other.</span>' : `<button class="ui-btn ui-btn--primary" data-a="complete">Transfer now</button><button class="ui-btn" data-a="swap">Swap</button><button class="ui-btn" data-a="join">Talk together</button>`}</li>`;
+  status();
+}
+const after = (ms, f) => timers.push(setTimeout(f, ms));
+function call() { timers.forEach(clearTimeout); timers = []; Object.assign(S, { at: 'calling', mute: false, hold: false, other: null, all: false }); secs = 0; $('#weak').hidden = true; draw(); after(1200, () => { S.at = 'ringing'; draw(); }); after(4200, () => { S.at = 'live'; draw(); ui.say('Colleen answered'); }); }
+function end(text, no) { timers.forEach(clearTimeout); S.at = no ? 'noanswer' : 'ended'; endText = text; S.other = null; $('#pad').hidden = true; $('#weak').hidden = true; $('#done').innerHTML = no ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="again">${icon('phone')}Call again</button><button class="ui-btn ui-btn--lg" data-a="text">${icon('chat')}Send a text</button><button class="ui-btn ui-btn--lg" data-a="close">Close</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="note">${icon('edit')}Write a note</button><button class="ui-btn ui-btn--lg" data-a="again">${icon('phone')}Call again</button><button class="ui-btn ui-btn--lg" data-a="close">Close</button>`; draw(); ui.settle($('#done')); $('#done button').focus(); }
+$('#mute').onclick = () => { S.mute = !S.mute; draw(); ui.say(S.mute ? 'Microphone off' : 'Microphone on'); };
+$('#holdb').onclick = () => { if (S.at !== 'live') return; S.hold = !S.hold; held = 0; draw(); ui.say(S.hold ? 'On hold. Colleen hears music' : 'Talking again'); };
+const pad = (on) => { if (S.at !== 'live') return; $('#pad').hidden = !on; $('#keys').setAttribute('aria-expanded', on); draw(); (on ? $('#pad button') : $('#keys')).focus(); }; $('#keys').onclick = () => pad(true); $('#hidepad').onclick = () => pad(false);
+const press = (k) => { $('#typed').textContent += k; const b = $(`[data-k="${CSS.escape(k)}"]`); b?.classList.add('is-down'); setTimeout(() => b?.classList.remove('is-down'), 140); };
+$('#pad').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || $('.ui-menu:popover-open') || S.at === 'ended') return; if (!$('#pad').hidden && /^[0-9*#]$/.test(e.key)) return press(e.key); if (!$('#pad').hidden && e.key === 'Escape') return pad(false); const k = { m: '#mute', h: '#holdb', k: '#keys', t: '#trans' }[e.key.toLowerCase()]; if (k && !e.repeat && !$(k).hidden && !$('#grid').hidden) $(k).click(); });
+$('#outs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('#outs button').forEach((x) => x.setAttribute('aria-checked', x === b)); $('#outn').textContent = b.textContent.trim(); ui.say(`Sound on ${b.textContent.trim()}`); });
+let mode = 'transfer';
+function list() { const q = $('#tq').value.trim(), hit = TEAM.filter(([p]) => ui.matches(PEOPLE[p].name + ' ' + PEOPLE[p].role, q)), num = q.replace(/\s/g, ''), isNum = /^\+?\d{4,}$/.test(num);
+  const acts = (id, name) => mode === 'add' ? `<button class="ui-btn ui-btn--sm" data-go="add" data-p="${id}" aria-label="Add ${name}">Add</button>` : `<button class="ui-btn ui-btn--sm" data-go="ask" data-p="${id}" aria-label="Talk to ${name} first">Talk first</button><button class="ui-btn ui-btn--sm" data-go="now" data-p="${id}" aria-label="Transfer to ${name} now">Transfer</button>`;
+  $('#found').innerHTML = hit.map(([p, s]) => `<li><span class="ui-person">${avatar(p)}<span class="ui-two"><span>${PEOPLE[p].name}</span><small>${PEOPLE[p].role}, ${s.toLowerCase()}</small></span></span>${s === 'Free' ? acts(p, PEOPLE[p].name) : '<span class="ui-small ui-muted">Not free</span>'}</li>`).join('') + (isNum ? `<li><span class="ui-person"><span class="ui-avatar ui-avatar--none">${icon('phone', 'sm')}</span><span>${esc(q)}</span></span><button class="ui-btn ui-btn--sm" data-go="now" data-num="${esc(q)}">${mode === 'add' ? 'Add' : 'Transfer'}</button></li>` : '') || `<li class="ui-muted">Nobody called “${esc(q)}”. Type a full number to use it.</li>`; }
+const pick = (m) => { if (S.at !== 'live') return; mode = m; $('#tt').textContent = m === 'add' ? 'Add to this call' : 'Transfer Colleen to'; $('#tq').value = ''; list(); ui.open('td'); }; $('#trans').onclick = () => pick('transfer'); $('#add').onclick = () => pick('add'); $('#tq').oninput = list;
+$('#found').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; ui.close('td'); const p = b.dataset.p, n = p ? PEOPLE[p].name : b.dataset.num; if (b.dataset.go === 'now' && mode !== 'add') return end(`Transferred to ${n}`); if (!p) return ui.toast(`Calling ${n} to add them`); held = 0; S.hold = false; S.other = p; S.live = b.dataset.go === 'add' ? null : p; S.all = b.dataset.go === 'add'; draw(); setTimeout(() => $('#legs button')?.focus(), 60); ui.say(S.all ? `${n} is in the call` : `Colleen is on hold. You are talking to ${n}`); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const n = S.other && PEOPLE[S.other].name;
+  if (a === 'complete') end(`Transferred to ${n}`); if (a === 'swap') { S.live = S.live === 'colleen' ? S.other : 'colleen'; held = 0; draw(); $('[data-a="swap"]').focus(); ui.say(`Talking to ${PEOPLE[S.live].name}`); } if (a === 'join') { S.all = true; draw(); $('#mute').focus(); ui.say('All three of you are talking'); }
+  if (a === 'again') { call(); $('#hang').focus(); } if (a === 'text') ui.toast('A text to 0491 570 156 would open here'); if (a === 'note') ui.toast('A note for Colleen would open here'); if (a === 'close') ui.toast('This screen would close'); });
+$('#hang').onclick = () => S.at === 'live' ? end(`Call ended, ${time(secs)}`) : end('', false) || (endText = 'Call cancelled', status());
+if (ui.state === 'on-hold') { S.hold = true; held = 12; } if (ui.state === 'weak-connection') $('#weak').hidden = false; if (ui.state === 'two-calls') { S.other = 'tom'; S.live = 'tom'; held = 18; }
+draw(); if (ui.state === 'calling') call(); if (ui.state === 'keypad') pad(true); if (ui.state === 'no-answer') end('', true); if (ui.state === 'ended') end('Call ended, 4:12'); if (ui.state === 'transfer') queueMicrotask(() => setTimeout(() => pick('transfer'), 60));
+setInterval(() => { if (hf?.paused || S.at !== 'live') return; if (S.hold || S.other) held++; if (!S.hold) secs++; status(); }, 1000);
+</script>
+</body>
+</html>

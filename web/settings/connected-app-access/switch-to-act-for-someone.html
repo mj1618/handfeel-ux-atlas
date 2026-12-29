@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch to act for someone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.q .ui-icon { display: inline-block; vertical-align: -3px; }
+.act { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: center; padding: var(--sp-2) var(--sp-4); background: var(--strong); color: var(--on-strong); } .act b { font-weight: 600; } .act .ui-btn { background: transparent; color: inherit; border-color: currentColor; }
+.ppl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .ppl li { border-top: 1px solid var(--line); padding: var(--sp-4); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); align-items: center; } .ppl li:first-child { border-top: 0; } .ppl p, .ppl b { margin: 0; } .ppl b { font-weight: 600; } .q { color: var(--text-muted); font-size: var(--fs-13); } .acts { display: flex; gap: var(--sp-2); }
+.sec { display: grid; gap: var(--sp-2); } .sec h2 { margin: 0; font-size: var(--fs-16); } .sign { font-size: var(--fs-13); color: var(--text-muted); margin: 0; }
+@media (max-width: 640px) { .acts { grid-column: 1 / -1; } .acts .ui-btn { flex: 1; } .act { justify-content: space-between; } }
+</style>
+</head>
+<body>
+<div class="act" id="bar" hidden role="region" aria-label="Acting for"><span id="bar-t"></span><button class="ui-btn ui-btn--sm" id="back">Switch back to you</button></div>
+<main class="ui-page ui-page--narrow" id="m"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="req" aria-labelledby="req-t"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="req-t">Ask to act for someone</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-field"><label class="ui-label" for="who">Who do you want to help?</label><span class="ui-select"><select id="who"><option value="">Choose a colleague</option><option>Mei Lindqvist</option><option>Ruth Callaghan</option><option>Tom Okafor</option></select></span><p class="ui-error" id="who-e" hidden></p></div>
+  <fieldset class="ui-choices"><legend>With what?</legend><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Approving time and leave</span></label><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Answering comments</span></label></fieldset><p class="ui-small ui-muted">They get your request by email and decide. If they are away and cannot answer, their manager can.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send request</button></div></form></dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const ME = 'Imogen Pryce';
+const FOR = [{ n: 'Priya Nair', c: 4, can: 'Approve time and leave, change tasks, answer comments', end: 'Until Friday 15 January', wait: 2 }, { n: 'Daniel Haddad', c: 1, can: 'Answer comments', end: 'Until he stops it', wait: 0 }];
+const AP = [{ id: 'a', t: 'Jack Tauiliili asks for leave', d: 'Mon 11 to Wed 13 January, 3 days. Nobody else is away.', b: 'Approve leave' }, { id: 'b', t: 'Sofia Marchetti recorded 41.5 hours', d: 'Week of 21 December, 1.5 hours over plan.', b: 'Approve hours' }];
+let who, list, items, reqs, ended;
+const f1 = (n) => n.split(' ')[0], ini = (n) => n.split(' ').map((w) => w[0]).join('');
+function draw(focus) {
+  el('bar').hidden = !who; if (who) el('bar-t').innerHTML = `You are acting for <b>${who.n}</b>`; el('m').innerHTML = who ? acting() : home(); document.title = who ? `Acting for ${who.n}` : 'Switch to act for someone';
+  if (focus) { scrollTo(0, 0); el('h').focus({ preventScroll: true }); ui.settle(el('m')); }
+}
+const home = () => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">People you act for</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ask>Ask to act for someone</button></div><p class="ui-pagehead__lead">Switch to a person to work in their place. What you do is signed with both names.</p></header>
+  ${ended ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>Your access for Priya Nair ended at 5:00 pm, so you are back in your own account. What you approved before that counts.</p></div></div>` : ''}
+  ${list.length || reqs.length ? `<ul class="ppl">${list.map((p, i) => `<li><span class="ui-avatar ui-avatar--${p.c}">${ini(p.n)}</span><div><b>${p.n}</b><p>${p.can}</p><p class="q">${p.end}${p.wait ? `. ${p.wait > 1 ? `${p.wait} things wait` : '1 thing waits'} for a yes` : ''}</p></div><div class="acts"><button class="ui-btn ui-btn--sm" data-go="${i}">Switch to ${f1(p.n)}</button></div></li>`).join('')}${reqs.map((r, i) => `<li><span class="ui-avatar">${ini(r)}</span><div><b>${r}</b><p class="q">Asked just now. ${f1(r)} has not answered yet</p></div><div class="acts"><button class="ui-btn ui-btn--sm" data-un="${i}" aria-label="Withdraw request to ${r}">Withdraw</button></div></li>`).join('')}</ul>` : `<div class="ui-empty"><i data-ui-art="people"></i><h3>You act for nobody</h3><p>When a colleague lets you in, they are listed here. You can also ask first.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ask>Ask to act for someone</button></div></div>`}`;
+const may = () => who.n === 'Priya Nair';
+const acting = () => `<header class="ui-pagehead"><div class="ui-pagehead__title"><span class="ui-avatar ui-avatar--${who.c}">${ini(who.n)}</span><h1 id="h" tabindex="-1">${who.n}</h1></div><p class="ui-pagehead__lead">You may: ${who.can.toLowerCase()}. ${who.end}.</p></header>
+  ${may() ? `<section class="sec"><h2>Waits for a yes from Priya</h2><ul class="ppl">${items.map((a) => `<li data-id="${a.id}"><span>${ui.icon(a.id === 'a' ? 'calendar' : 'clock')}</span><div><b>${a.t}</b><p>${a.d}</p>${a.done ? `<p class="q">${ui.icon('check', 'sm')} Approved by ${ME} for ${who.n}, just now</p>` : ''}</div><div class="acts">${a.done ? '<button class="ui-btn ui-btn--sm" data-undo>Undo</button>' : `<button class="ui-btn ui-btn--sm" data-ok>${a.b}</button>`}</div></li>`).join('')}<li><span>${ui.icon('lock')}</span><div><b>Purchase of $1,840 from Fenwick Electrical</b><p class="q">Priya did not hand over purchases. Tom Okafor can approve it.</p></div></li></ul></section>` : ''}
+  <section class="sec"><h2>Answer a comment</h2><p style="margin:0"><b>Ruth Callaghan</b> on “Showroom move to Geelong”: Can we have the van on the 12th?</p><div class="ui-field"><label class="ui-label" for="c">Your answer</label><textarea class="ui-textarea" id="c" rows="2"></textarea></div><div class="ui-spread"><p class="sign">Shown as “${ME} for ${who.n}”</p><button class="ui-btn" data-send>Send answer</button></div><div id="sent"></div></section>`;
+el('m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { who = list[b.dataset.go]; ended = 0; draw(1); }
+  if ('ask' in b.dataset) { el('who').value = ''; el('who-e').hidden = true; ui.open('req'); } if (b.dataset.un) { const r = reqs.splice(b.dataset.un, 1)[0]; draw(1); ui.toast(`Request to ${r} withdrawn`); }
+  const li = b.closest('[data-id]'); if (li) { const a = items.find((x) => x.id === li.dataset.id); a.done = 'ok' in b.dataset; list[0].wait = items.filter((x) => !x.done).length; const c = el('c').value; draw(); el('c').value = c; $(`[data-id="${a.id}"] button`).focus({ preventScroll: true }); ui.settle($(`[data-id="${a.id}"]`)); ui.say(a.done ? `Approved for ${who.n}` : 'Taken back'); }
+  if ('send' in b.dataset) { const v = el('c').value.trim(); if (!v) return el('c').focus(); el('sent').innerHTML = `<p style="margin:0"><b>${ME} for ${who.n}</b>: ${esc(v)}</p>`; el('c').value = ''; ui.toast('Answer sent'); } });
+el('back').onclick = () => { who = null; draw(1); };
+el('f').addEventListener('submit', (e) => { e.preventDefault(); const v = el('who').value; if (!v || reqs.includes(v)) { el('who-e').hidden = false; el('who-e').innerHTML = `${ui.icon('alert', 'sm')}<span>${v ? `You asked ${v} already` : 'Choose who it is'}</span>`; return el('who').focus(); } reqs.push(v); ui.close('req'); draw(); ui.toast(`${f1(v)} gets your request by email`); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : FOR.map((p) => ({ ...p })); items = AP.map((a) => ({ ...a })); reqs = s === 'asked' ? ['Tom Okafor'] : []; ended = s === 'ended'; if (ended) list.shift(); who = s === 'acting' || (s === 'default' && hf.preview) ? list[0] : null; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; } [tabindex="-1"]:is(h1, h2, b):focus { outline: none; } .page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; min-height: 100dvh; } .page :is(h1, h2, h3, p) { margin: 0; }
+  .plan { min-width: 0; padding: var(--sp-5) var(--sp-6); } .side { border-left: 1px solid var(--line); padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .legend li { display: flex; align-items: center; gap: 6px; }
+  .picked { margin: 0; padding: 0; list-style: none; } .picked li { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; border-bottom: 1px solid var(--line); } .picked li > span:first-child { flex: 1; } .sum { display: flex; justify-content: space-between; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  @media (max-width: 859px) { .page { display: block; padding-bottom: 96px; } .plan { padding: var(--sp-4) var(--sp-3); } .side { border: 0; border-top: 1px solid var(--line); padding: var(--sp-4); } .foot { position: fixed; z-index: 8; inset: auto 0 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { flex: 1; } }
+  .seat { position: relative; display: grid; place-items: center; box-sizing: border-box; width: var(--s, 34px); height: var(--s, 34px); padding: 0; border: 1px solid var(--line-field); border-radius: calc(var(--s, 34px) * .22) calc(var(--s, 34px) * .22) calc(var(--s, 34px) * .4) calc(var(--s, 34px) * .4); background: var(--surface-float); color: var(--text); cursor: pointer; font: 500 var(--fs-13)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+  button.seat:hover { background: var(--wash-accent); border-color: var(--accent); } .seat.is-mine { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } button.seat.is-mine:hover { background: var(--primary); } .seat.is-taken { background: var(--surface-2); border-color: transparent; color: var(--text-muted); cursor: not-allowed; } button.seat.is-taken:hover { background: var(--surface-2); border-color: transparent; }
+  .seat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; } .seat .ui-icon { width: 60%; height: 60%; } span.seat { cursor: default; } .legend .seat { flex: none; --s: 22px; }
+  .hall { --s: 34px; width: max-content; margin: 0 auto; } .hall__stage { margin: 0 auto var(--sp-2); width: 62%; padding: 5px; border-radius: 4px 4px 50% 50% / 4px 4px 14px 14px; background: var(--surface-2); text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .hall__zone { margin: var(--sp-2) 0 3px; text-align: center; font-size: var(--fs-13); line-height: 18px; } .hall__zone b { font-weight: var(--fw-strong); } .hall__row { display: grid; grid-template-columns: calc(var(--s) * .7) repeat(4, var(--s)) calc(var(--s) * .5) repeat(8, var(--s)) calc(var(--s) * .5) repeat(4, var(--s)) calc(var(--s) * .7); gap: 4px; margin-bottom: 4px; align-items: center; } .hall__row > b { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: center; }
+  .scroll { overflow: auto; overscroll-behavior: contain; } .tools { display: flex; gap: var(--sp-2); align-items: center; } #zoom { display: none; } .plan .legend { margin-top: var(--sp-4); justify-content: center; }
+  .rows { display: grid; gap: 0; max-width: 760px; } .rows__one { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .rows__one p { padding-top: 7px; } .rows__seats { display: flex; flex-wrap: wrap; gap: 6px; } .rows__seats .seat { --s: 36px; } .rows__seats i { width: 14px; }
+  @media (max-width: 859px) { .hall { --s: calc((100vw - 90px) / 18.4); } .hall .seat { font-size: 0; } .hall__row { gap: 2px; margin-bottom: 2px; } .is-near .hall { --s: 40px; padding: 0 12px; } .is-near .hall .seat { font-size: var(--fs-14); } .is-near .hall__row { gap: 4px; margin-bottom: 4px; } .is-near .scroll { height: 52vh; border: 1px solid var(--line); border-radius: var(--r-md); } .is-near .hall__zone { position: sticky; left: 0; width: calc(100vw - 48px); } #zoom { display: inline-flex; } .rows__one { grid-template-columns: minmax(0, 1fr); gap: 6px; } .rows__one p { padding: 0; } .rows__seats .seat { --s: 44px; } .legend { gap: 4px var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="plan" id="plan" aria-label="Seats">
+    <div class="head"><div><h1>Choose your seats</h1><p class="ui-muted ui-small">New Year concert, Harbour Hall, Fri 8 Jan, 7:30 pm</p></div><div class="tools"><button class="ui-btn ui-btn--sm" id="zoom" type="button"><i data-ui-icon="plus sm"></i><span>Zoom in</span></button><span class="ui-segment" role="group" aria-label="Show seats as" id="view"><button type="button" data-value="map" aria-pressed="true">Map</button><button type="button" data-value="list" aria-pressed="false">List</button></span></div></div>
+    <div class="scroll" id="scroll"><div class="hall" id="hall" role="group" aria-label="Seat map. Arrow keys go from seat to seat."></div></div>
+    <div class="rows" id="rows" hidden></div>
+    <ul class="legend" id="legend"><li><span class="seat">5</span>Free</li><li><span class="seat is-mine">5</span>Yours</li><li><span class="seat is-taken"><i data-ui-icon="x"></i></span>Taken</li><li><span class="seat"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1.5"/><path d="M8.5 6.5v5h5l2 5M8.5 8.5h4M6.3 9.6a4.3 4.3 0 1 0 6 5.4"/></svg></span>Wheelchair space</li></ul>
+  </section>
+  <aside class="side" id="side" aria-label="Your seats"></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon, small = matchMedia('(max-width: 859px)'), money = (n) => `$${n.toLocaleString('en-AU')}`;
+/* ---------- The hall: ten rows of sixteen, two aisles. The same in every ticket option. ---------- */
+const ZONES = [['Front', 68, 'ABC'], ['Middle', 54, 'DEFG'], ['Back', 39, 'HIJ']], ROWS = 'ABCDEFGHIJ', TAKEN = 'A:5-12,15,16;B:1,2,7-12;C:3,4,8-9;D:5-8,13-16;E:1-4,7-12;F:9-12;G:5,6,14,15;H:7-10;I:1,2;J:11,12';
+const taken = new Set(TAKEN.split(';').flatMap((r) => { const [k, v] = r.split(':'); return v.split(',').flatMap((x) => { const [a, b = a] = x.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => k + (a + i)); }); }));
+const zoneOf = (id) => ZONES.find((z) => z[2].includes(id[0])), price = (id) => zoneOf(id)[1], num = (id) => +id.slice(1), block = (n) => (n < 5 ? 0 : n < 13 ? 1 : 2), chair = (id) => id === 'J1' || id === 'J16', free = (id) => !taken.has(id);
+const say = (id) => `Row ${id[0]}, seat ${num(id)}`, inOrder = (list) => [...list].sort((a, b) => a[0].localeCompare(b[0]) || num(a) - num(b));
+const hallHtml = (tag, attrs = () => '') => `<div class="hall__stage">Stage</div>${ZONES.map((z) => `<div class="hall__zone"><b>${z[0]}</b> ${money(z[1])} a seat</div>${[...z[2]].map((r) => `<div class="hall__row"><b aria-hidden="true">${r}</b>${Array.from({ length: 16 }, (_, i) => { const id = r + (i + 1); return `${i === 4 || i === 12 ? '<i></i>' : ''}<${tag} class="seat" data-id="${id}" ${attrs(id)}></${tag}>`; }).join('')}<b aria-hidden="true">${r}</b></div>`).join('')}`).join('')}`;
+
+/* ---------- This option: every seat is on the plan, press the ones you want ---------- */
+const WHEEL = $('#legend svg:last-of-type', $('#legend li:last-child')).outerHTML, MOST = 8; let mine = new Set(), held = false, note = null, list = ui.state === 'list', at = 'F6';
+$('#hall').innerHTML = hallHtml('button', () => 'type="button" tabindex="-1"');
+const describe = (id) => `${say(id)}, ${chair(id) ? 'wheelchair space, ' : ''}${money(price(id))}${free(id) ? '' : ', taken'}`;
+function draw() {
+  $$('.hall .seat').forEach((e) => { const id = e.dataset.id, no = !free(id), my = mine.has(id); e.className = `seat${my ? ' is-mine' : no ? ' is-taken' : ''}`; const inside = no ? 'x' : chair(id) && !my ? 'w' : 'n'; if (e.dataset.in !== inside) { e.dataset.in = inside; e.innerHTML = no ? ic('x') : inside === 'w' ? WHEEL : num(id); } e.tabIndex = id === at ? 0 : -1; e.setAttribute('aria-label', describe(id)); e.setAttribute('aria-pressed', my); if (no) e.setAttribute('aria-disabled', 'true'); });
+  $('#scroll').hidden = $('#legend').hidden = list; $('#zoom').hidden = list; $('#rows').hidden = !list; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'list') === list));
+  if (list) { const had = document.activeElement?.dataset?.id; $('#rows').innerHTML = [...ROWS].map((r) => { const ids = Array.from({ length: 16 }, (_, i) => r + (i + 1)).filter(free); return `<div class="rows__one"><p><b class="ui-strong">Row ${r}</b> ${zoneOf(r + 1)[0]}, ${money(price(r + 1))}<br><span class="ui-small ui-muted">${ids.length} free</span></p><div class="rows__seats" role="group" aria-label="Row ${r}">${ids.map((id, i) => `${i && block(num(ids[i - 1])) !== block(num(id)) ? '<i></i>' : ''}<button class="seat ${mine.has(id) ? 'is-mine' : ''}" type="button" data-id="${id}" aria-pressed="${mine.has(id)}" aria-label="${describe(id)}">${chair(id) && !mine.has(id) ? WHEEL : num(id)}</button>`).join('')}</div></div>`; }).join(''); if (had) $(`#rows [data-id="${had}"]`)?.focus(); }
+  side();
+}
+function lonely() { return [...mine].flatMap((id) => [-1, 1].map((d) => id[0] + (num(id) + d))).find((id) => { const n = num(id), open = (m) => m > 0 && m < 17 && block(m) === block(n) && free(id[0] + m) && !mine.has(id[0] + m); return n > 0 && n < 17 && open(n) && [...mine].some((m) => m[0] === id[0] && Math.abs(num(m) - n) === 1 && block(num(m)) === block(n)) && !open(n - 1) && !open(n + 1); }); }
+function side() {
+  const ids = inOrder(mine), n = ids.length, sum = ids.reduce((t, id) => t + price(id), 0), gap = !held && lonely(), had = document.activeElement?.closest?.('#side') && document.activeElement.dataset.off;
+  $('#side').innerHTML = (note ? `<div class="ui-alert ui-alert--warn" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${note.text}</p></div>${note.take ? `<button class="ui-btn ui-btn--sm" type="button" data-take="${note.take}">Take ${note.take}</button>` : ''}</div>` : '')
+    + (held ? `<div><h2 class="ui-title" tabindex="-1" id="kept">${n > 1 ? `${n} seats are` : 'The seat is'} yours until 2:52 pm</h2><p class="ui-muted">Pay before then, or ${n > 1 ? 'they go' : 'it goes'} back on sale.</p></div>` : '<h2 class="ui-title">Your seats</h2>')
+    + (n ? `<ul class="picked">${ids.map((id) => `<li><span class="ui-two"><span>${say(id)}</span><small>${chair(id) ? 'Wheelchair space' : zoneOf(id)[0]}</small></span><span class="ui-num">${money(price(id))}</span>${held ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-off="${id}" aria-label="Give up ${say(id)}">${ic('x')}</button>`}</li>`).join('')}</ul><p class="sum"><span>Total</span><span class="ui-num">${money(sum)}</span></p>` : '<p class="ui-muted">Press a free seat. You can take up to 8.</p>')
+    + (gap ? `<p class="ui-small ui-muted">${say(gap)} would be left empty between others. If you can, move along by one.</p>` : '')
+    + `<div class="foot">${small.matches && n ? `<span class="ui-two"><span>${n} seat${n > 1 ? 's' : ''}</span><small class="ui-num">${money(sum)}</small></span>` : ''}${held ? '<a class="ui-btn ui-btn--primary ui-btn--lg" href="#pay">Go to payment</a> <button class="ui-btn ui-btn--lg" type="button" data-change>Change seats</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go ${n ? '' : 'aria-disabled="true"'}>${n ? `Continue with ${n} seat${n > 1 ? 's' : ''}` : 'Choose a seat first'}</button>`}</div>`;
+  if (had) ($('[data-off]') || $('#side h2')).focus?.();
+}
+function near(id) { $('#plan').classList.add('is-near'); $('#zoom').innerHTML = `${ic('minus', 'sm')}<span>Whole hall</span>`; const e = $(`.hall [data-id="${id}"]`), b = $('#scroll'), r = e.getBoundingClientRect(), q = b.getBoundingClientRect(); b.scrollTo(b.scrollLeft + r.left - q.left - q.width / 2, b.scrollTop + r.top - q.top - q.height / 2); }
+function far() { $('#plan').classList.remove('is-near'); $('#zoom').innerHTML = `${ic('plus', 'sm')}<span>Zoom in</span>`; }
+function toggle(id) { note = null; held = false; if (!free(id)) return; if (mine.has(id)) mine.delete(id); else if (mine.size >= MOST) note = { text: `${MOST} seats is the most in one order. Give one up to take ${say(id)}.` }; else mine.add(id); at = id; draw(); ui.say(`${say(id)} ${mine.has(id) ? 'taken' : 'given up'}. ${mine.size} chosen`); }
+$('#hall').addEventListener('click', (e) => { const b = e.target.closest('.seat'); if (!b) return; if (small.matches && !$('#plan').classList.contains('is-near') && e.detail) { near(b.dataset.id); ui.say('Zoomed in. Press a seat'); return; } toggle(b.dataset.id); });
+$('#hall').addEventListener('keydown', (e) => { const r = ROWS.indexOf(at[0]), n = num(at), to = { ArrowLeft: [r, n - 1], ArrowRight: [r, n + 1], ArrowUp: [r - 1, n], ArrowDown: [r + 1, n], Home: [r, 1], End: [r, 16] }[e.key]; if (!to) return; e.preventDefault(); if (!ROWS[to[0]] || to[1] < 1 || to[1] > 16) return; $(`.hall [data-id="${at}"]`).tabIndex = -1; at = ROWS[to[0]] + to[1]; const b = $(`.hall [data-id="${at}"]`); b.tabIndex = 0; b.focus(); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('.seat'); if (b) toggle(b.dataset.id); }); $('#view').addEventListener('ui:change', (e) => { list = e.detail.value === 'list'; draw(); });
+$('#zoom').onclick = () => ($('#plan').classList.contains('is-near') ? far() : near([...mine][0] || 'F8'));
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return; if (b.dataset.off) { mine.delete(b.dataset.off); note = null; draw(); } else if (b.dataset.take) { mine.add(b.dataset.take); note = null; draw(); } else if ('go' in b.dataset) { held = true; note = null; draw(); $('#kept').focus(); } else if ('change' in b.dataset) { held = false; draw(); $(`.hall [data-id="${at}"]`)?.focus(); } });
+if (/^(default|just-taken|held|list)$/.test(ui.state)) mine = new Set(['F5', 'F6', 'F7']); if (ui.state === 'just-taken') { mine.delete('F7'); taken.add('F7'); taken.delete('F8'); note = { text: 'Somebody else has just bought F7. F4 is free, across the aisle from your seats.', take: 'F4' }; } if (ui.state === 'held') held = true; if (ui.state === 'most') { mine = new Set(['G7', 'G8', 'G9', 'G10', 'G11', 'G12', 'F7', 'F8']); note = { text: '8 seats is the most in one order. Give one up to take Row F, seat 6.' }; } draw();
+</script>
+</body>
+</html>

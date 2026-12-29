@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .demo { max-width: 1160px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; } .page.is-open { grid-template-columns: minmax(0, 1fr) 360px; }
+  .text { padding: var(--sp-8); } .text h2 { font-size: var(--fs-24); line-height: 32px; } .text h3 { margin-top: var(--sp-6); font-size: 20px; line-height: 28px; } .text .read { margin-top: var(--sp-3); } .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+  .term { display: inline; padding: 2px 0; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 2px; text-decoration-color: var(--line-field); text-underline-offset: 5px; } .term:hover { text-decoration-color: var(--accent); } .term.is-on { background: var(--wash-accent); text-decoration-color: var(--accent); }
+  .panel { display: flex; flex-direction: column; height: min(640px, 100dvh - 64px); position: sticky; top: var(--sp-4); border-left: 1px solid var(--line); min-width: 0; }
+  .panel[hidden] { display: none; } .panel header { display: grid; gap: var(--sp-2); padding: var(--sp-4); border-bottom: 1px solid var(--line); } .panel header > div { display: flex; align-items: center; justify-content: space-between; } .panel h2 { font-size: var(--fs-16); line-height: 24px; }
+  .list { margin: 0; padding: var(--sp-2) 0; overflow-y: auto; flex: 1; } .list > div { padding: var(--sp-3) var(--sp-4); scroll-margin: 40px; } .list > .is-on { background: var(--wash-accent); } .list dt { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .list dd { margin: 0; line-height: 22px; } .list .ui-link { display: inline-block; padding: 2px 0; font-size: var(--fs-13); }
+  .panel footer { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); } .none { padding: var(--sp-4); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .page.is-open { grid-template-columns: minmax(0, 1fr); padding-bottom: 46dvh; } .text { padding: var(--sp-5) var(--sp-4); } .read { line-height: 34px; } .term { padding: 3px 0; } .panel { position: fixed; inset: auto 0 0; top: auto; height: 46dvh; z-index: 20; border: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; background: var(--surface-float); box-shadow: var(--shadow); } .panel header { padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); } .panel header .ui-control { margin-right: var(--sp-2); } .list .ui-link { display: inline-block; padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Glossary side panel</h1>
+  <h2 class="cap">Press a word: the list beside the text opens at it and stays open while you read on</h2>
+  <div class="ui-card page is-open" id="page">
+    <article class="text"><div class="top"><h2>When a delivery is not complete</h2><button class="ui-btn" id="toggle" aria-expanded="true" aria-controls="panel"><i data-ui-icon="list"></i>Glossary</button></div>
+      <p class="read">Harbour Supplies paid INV-2046, but two shelves never arrived. Do not change the invoice. Send a <button class="term" data-t="0">credit note</button> for the two shelves, so that <button class="term" data-t="1">accounts receivable</button> shows what they really owe. When the next <button class="term" data-t="2">remittance advice</button> arrives, match the credit note as well as the payment.</p>
+      <h3>If the shelves turn up later</h3><p class="read">Send a new invoice for them. Do not delete the credit note: the <button class="term" data-t="3">audit trail</button> has to show both. The two amounts cancel each other in the <button class="term" data-t="4">general ledger</button>, and your <button class="term" data-t="5">BAS</button> for the quarter stays right.</p></article>
+    <aside class="panel" id="panel" aria-labelledby="ph"><header><div><h2 id="ph">Glossary</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close glossary"><i data-ui-icon="x"></i></button></div><label class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="q" placeholder="Find a word" aria-label="Find a word in the glossary"></label></header>
+      <dl class="list" id="list" tabindex="0" aria-label="Words and meanings"></dl><p class="none ui-muted" id="none" hidden></p><footer class="ui-muted" id="count" role="status"></footer></aside>
+  </div>
+</main>
+<script>
+const W = [['Credit note', 'Takes money off an invoice you have already sent.'], ['Accounts receivable', 'All the money customers still owe you.'], ['Remittance advice', 'The customer’s note of which invoices a payment is for.'], ['Audit trail', 'The record of every change: who, when and what it was before.'], ['General ledger', 'The full list of everything that has been booked, by account.'], ['Business activity statement (BAS)', 'The form on which a business reports its GST.'], ['Accrual', 'A cost that belongs to this month although the bill comes later.'], ['Purchase order', 'What you send to a supplier to order something at an agreed price.'], ['Write-off', 'Giving up on money that will not be paid.']].map((w, i) => ({ i, t: w[0], d: w[1], here: i < 6 })).sort((a, b) => a.t.localeCompare(b.t));
+const el = (id) => document.getElementById(id), list = el('list'), terms = [...document.querySelectorAll('.term')]; let on = -1;
+const draw = () => { const q = el('q').value.trim(), hit = W.filter((w) => (q ? ui.matches(`${w.t} ${w.d}`, q) : w.here)); list.innerHTML = hit.map((w) => `<div data-i="${w.i}" class="${w.i === on ? 'is-on' : ''}"><dt>${ui.mark(w.t, q)}</dt><dd>${ui.mark(w.d, q)}${w.here ? ` <button class="ui-link" data-find="${w.i}" aria-label="Show ${ui.escape(w.t)} in the text">Show in text</button>` : ' <span class="ui-small ui-muted">Not on this page</span>'}</dd></div>`).join(''); list.hidden = !hit.length; el('none').hidden = !!hit.length; el('none').textContent = `“${q}” is not in the glossary.`; el('count').textContent = q ? `${hit.length} of ${W.length} words` : `${hit.length} words on this page, ${W.length} in all`; };
+const mark = (i) => { on = i; terms.forEach((t) => t.classList.toggle('is-on', +t.dataset.t === i)); list.querySelectorAll('[data-i]').forEach((d) => d.classList.toggle('is-on', +d.dataset.i === i)); };
+const show = (open) => { el('panel').hidden = !open; el('page').classList.toggle('is-open', open); el('toggle').setAttribute('aria-expanded', open); if (!open) mark(-1); };
+const go = (i) => { show(true); if (el('q').value) { el('q').value = ''; draw(); } mark(i); const d = list.querySelector(`[data-i="${i}"]`); list.scrollTop = d.offsetTop - list.offsetTop - 40; ui.say(d.innerText); };
+/* On a phone the panel covers the lower half: bring the pressed word above it. */
+const above = (t) => { if (innerWidth <= 760 && t.getBoundingClientRect().bottom > innerHeight * 0.5) scrollBy({ top: t.getBoundingClientRect().top - innerHeight * 0.25 }); };
+terms.forEach((t) => t.addEventListener('click', () => { go(+t.dataset.t); above(t); }));
+list.addEventListener('click', (e) => { const b = e.target.closest('[data-find]'); if (!b) return; const i = +b.dataset.find, t = terms.find((x) => +x.dataset.t === i); mark(i); const r = t.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight * (innerWidth <= 760 ? 0.5 : 0.9)) t.scrollIntoView({ block: innerWidth <= 760 ? 'start' : 'center' }); t.focus({ preventScroll: true }); });
+el('q').addEventListener('input', draw); el('toggle').addEventListener('click', () => show(el('panel').hidden));
+el('shut').addEventListener('click', () => { show(false); el('toggle').focus(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el('panel').hidden && !e.defaultPrevented && !(e.target === el('q') && el('q').value)) { const t = terms.find((x) => +x.dataset.t === on), inside = el('panel').contains(document.activeElement); show(false); if (inside) (t || el('toggle')).focus(); } });
+document.addEventListener('ui:state', () => { el('q').value = ui.state === 'no-match' ? 'depreciation' : ''; draw(); show(ui.state !== 'closed'); if (ui.state === 'default') go(0); });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendee list inside an event</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 460px; } .ev { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .ev > * { padding: 16px 20px; } .ev > * + * { border-top: 1px solid var(--line); } .ev h1 { font: var(--fw-strong) 20px/28px var(--font-display); } .ev header p { color: var(--text-muted); } .mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .sumline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .ppl { margin: 8px -8px 0; padding: 0; list-style: none; } .ppl li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 32px; gap: 10px; align-items: center; min-height: 44px; padding: 4px 8px; border-radius: var(--r-md); } .ppl li:hover { background: var(--wash-1); } .face { position: relative; } .face svg { position: absolute; right: -5px; bottom: -3px; width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .ans { font-size: var(--fs-13); color: var(--text-muted); } .ppl .ui-btn--icon { justify-self: end; } #all { margin-left: -10px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; } #add-f { margin-top: 12px; }
+  @media (max-width: 480px) { .page { width: 100%; padding: 0; } .ev { border: 0; border-radius: 0; } .ev > * { padding-inline: 16px; } .ppl li { grid-template-columns: 32px minmax(0, 1fr) auto 44px; } }
+</style>
+</head>
+<body>
+<main class="page"><article class="ev" aria-label="Event">
+  <header><h1>Teachers’ meeting</h1><p>Wednesday 30 December, 2:00 to 3:00 pm<br>Eastside Studio, Room 2</p></header>
+  <div class="mine" id="mine"><span>Are you coming?</span><span class="ui-segment" role="group" aria-label="Your answer" id="me"><button type="button" data-value="yes" aria-pressed="true">Yes</button><button type="button" data-value="maybe" aria-pressed="false">Maybe</button><button type="button" data-value="no" aria-pressed="false">No</button></span></div>
+  <section><div class="sumline"><h2 id="n"></h2><span class="fine" id="tally" aria-live="polite"></span></div>
+    <div id="add-f"><div class="ui-combo" data-ui-combo id="add" data-ui-create="Invite {}"><div class="ui-control"><i data-ui-icon="user-plus"></i><input class="ui-input" id="add-in" placeholder="Add a name or email" aria-label="Add a guest"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div></div>
+    <ul class="ppl" id="ppl"></ul><button class="ui-btn ui-btn--ghost" type="button" id="all" aria-expanded="false"></button><p class="ui-muted" id="hid" hidden style="margin-top:8px">The organiser has hidden who else is invited.</p></section>
+  <div class="foot" id="foot"><button class="ui-btn" type="button" id="nudge"></button><button class="ui-btn" type="button" id="mail">Email everybody</button></div>
+</article></main>
+<div class="ui-menu ui-menu--sheet" id="m" popover><button class="ui-menu__item" data-do="opt"><i data-ui-icon="user"></i><span id="m-opt">Make optional</span></button><button class="ui-menu__item" data-do="resend"><i data-ui-icon="send"></i><span>Send the invitation again</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="cut"><i data-ui-icon="trash"></i><span>Remove from the event</span></button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const A = { yes: ['Coming', 'check'], maybe: ['Maybe', 'help'], no: ['Not coming', 'x'], wait: ['No answer', 'clock'] }, NAMES = ['Hannah Lim', 'Marco Silva', 'Tomas Novak', 'Priya Raman', 'Joel Fraser', 'Aisha Rahman', 'Ben Carter', 'Chloe Nguyen-Papadopoulos', 'Daniel Osei', 'Ella Brandt', 'Farid Haddad', 'Grace Tully', 'Ivan Petrov', 'Jess Moore', 'Kofi Mensah', 'Laura Quinn', 'Mei Tan', 'Noah Weber', 'Olive Grant', 'Pablo Ruiz', 'Ruth Adler', 'Sam Okoro'];
+const ANS = ['yes', 'yes', 'wait', 'maybe', 'yes', 'wait', 'no'], NOTE = { 'Priya Raman': 'May be 10 minutes late', 'Ben Carter': 'Away until 4 January' };
+let P = [{ n: 'Imogen Kerr', me: true, a: 'yes', host: true }, ...NAMES.slice(0, s === 'many' ? 22 : 7).map((n, i) => ({ n, a: ANS[i % 7], opt: i === 5 }))], open = false, cur = null; const ro = s === 'guest-list-hidden', max = 6; if (s === 'nobody-yet') P = P.slice(0, 1);
+const ORDER = ['yes', 'maybe', 'wait', 'no'], ini = (n) => n.split(/[ @]/).map((x) => x[0]).slice(0, 2).join('').toUpperCase(), col = (n) => 1 + [...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 6;
+function draw() {
+  const c = (a) => P.filter((p) => p.a === a).length, L = [...P].sort((x, y) => (y.host ? 1 : 0) - (x.host ? 1 : 0) || ORDER.indexOf(x.a) - ORDER.indexOf(y.a)), show = open || L.length <= max + 2 ? L : L.slice(0, max), w = c('wait');
+  $('#n').textContent = `${many(P.length, 'guest')}`; $('#tally').textContent = [['yes', 'yes'], ['maybe', 'maybe'], ['no', 'no'], ['wait', 'no answer']].filter(([k]) => c(k)).map(([k, t]) => `${c(k)} ${t}`).join(', ');
+  $('#ppl').innerHTML = show.map((p) => `<li data-n="${ui.escape(p.n)}"><span class="face"><span class="ui-avatar ui-avatar--sm ui-avatar--${col(p.n)}">${ui.escape(ini(p.n))}</span>${ui.icon(A[p.a][1])}</span><span class="ui-two"><span>${ui.escape(p.n)}</span>${p.host || p.opt || NOTE[p.n] ? `<small>${p.host ? 'Organiser, you' : [p.opt ? 'Optional' : '', NOTE[p.n] ?? ''].filter(Boolean).join('. ')}</small>` : ''}</span><span class="ans">${A[p.a][0]}</span>${p.host ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="m" data-ui-align="end" aria-label="More for ${ui.escape(p.n)}"><i data-ui-icon="more"></i></button>`}</li>`).join('');
+  const b = $('#all'); b.hidden = L.length <= max + 2; b.textContent = open ? 'Show fewer' : `Show all ${L.length}`; b.setAttribute('aria-expanded', open); $('#nudge').hidden = !w; $('#nudge').textContent = `Remind the ${w} without an answer`; $('#mail').hidden = P.length < 2;
+}
+const box = $('#add .ui-listbox'); box.innerHTML = [...NAMES, 'Studio reception'].filter((n) => !P.some((p) => p.n === n)).map((n) => `<div class="ui-option" role="option" data-value="${n}"><span class="ui-option__text">${n}</span></div>`).join('') || '';
+$('#add').addEventListener('ui:change', (e) => { const n = (e.detail.chosen?.[0]?.label ?? e.detail.value ?? '').trim(); if (!n) return; queueMicrotask(() => { $('#add').uiSet(''); $('#add-in').value = ''; }); if (P.some((p) => p.n.toLowerCase() === n.toLowerCase())) { ui.toast(`${n} is invited already`); return; } if (P.length <= max + 2) open = true; P.push({ n, a: 'wait' }); draw(); ui.toast(`Invitation sent to ${n}`, { action: 'Undo', onAction() { P = P.filter((p) => p.n !== n); draw(); } }); });
+$('#me').addEventListener('ui:change', (e) => { P[0].a = e.detail.value; draw(); });
+$('#all').onclick = () => { open = !open; draw(); };
+$('#ppl').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (b) { cur = P.find((p) => p.n === b.closest('li').dataset.n); $('#m-opt').textContent = cur.opt ? 'Make required' : 'Make optional'; } }, true);
+$('#m').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do, p = cur; if (!d) return; if (d === 'opt') { p.opt = !p.opt; draw(); } if (d === 'resend') ui.toast(`Sent again to ${p.n}`); if (d === 'cut') { const i = P.indexOf(p); P.splice(i, 1); draw(); $('#add-in').focus(); ui.toast(`${p.n} removed and told`, { action: 'Undo', onAction() { P.splice(i, 0, p); draw(); } }); } };
+$('#nudge').onclick = () => { const b = $('#nudge'); ui.toast(`Reminder sent to ${P.filter((p) => p.a === 'wait').map((p) => p.n.split(' ')[0]).slice(0, 3).join(', ')}${P.filter((p) => p.a === 'wait').length > 3 ? ' and others' : ''}`); b.textContent = 'Reminded just now'; b.setAttribute('aria-disabled', 'true'); }; $('#mail').onclick = () => ui.toast('The demo ends here');
+ready(() => { draw(); if (ro) { $('#ppl').hidden = $('#all').hidden = $('#add-f').hidden = $('#foot').hidden = true; $('#hid').hidden = false; $('#tally').textContent = ''; } if (s === 'many') { open = true; draw(); } });
+</script>
+</body>
+</html>

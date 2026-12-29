@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read aloud with word highlight</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .demo { max-width: 900px; } .tool { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .tool .grow { flex: 1; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .tool .ui-btn .ui-icon { flex: none; }
+  .box { position: relative; overflow: hidden; } .sc { height: 500px; overflow-y: auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); } .sc h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em; } .sc h3 { margin-top: var(--sp-6); font-size: 20px; line-height: 32px; } .sc .read { margin-top: var(--sp-2); font-size: 20px; line-height: 36px; max-width: none; }
+  .se { border-radius: 4px; padding: 4px 0; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .se:hover { background: var(--wash-1); } .se.is-on { background: var(--wash-accent); } .w.is-on { background: var(--primary); color: var(--on-primary); border-radius: 3px; box-shadow: 0 0 0 3px var(--primary); }
+  .to { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; box-shadow: var(--shadow); } .bad { padding: var(--sp-4); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .sc { padding: var(--sp-4) var(--sp-4) var(--sp-12); height: calc(100dvh - 190px); min-height: 360px; } .sc h2 { font-size: 24px; line-height: 32px; } .sc .read { font-size: 18px; line-height: 34px; } .tool .grow { flex-basis: 100%; text-align: left; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Read aloud with word highlight</h1>
+  <h2 class="cap">Press Play, or press any sentence to hear it from there. No sound in this demo: the words move at speaking pace</h2>
+  <div class="ui-card box"><div class="tool" role="toolbar" aria-label="Read aloud"><button class="ui-btn ui-btn--primary ui-btn--lg" id="play"></button><button class="ui-btn ui-btn--icon ui-btn--lg" id="prev" aria-label="Sentence before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" id="next" aria-label="Next sentence"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--lg" id="spb" data-ui-menu="speeds"></button><button class="ui-btn ui-btn--lg" data-ui-menu="voices" id="vo"><span data-ui-label>Olivia, Australian</span><i data-ui-icon="chevron-down sm"></i></button><span class="grow" id="st" role="status"></span></div>
+    <div class="bad" id="bad" hidden><div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This browser has no English voice</p><p>Add one in the settings of your computer, or open the page in another browser.</p></div></div></div>
+    <div class="sc" id="sc" tabindex="0" role="region" aria-label="Article"><h2>How to get invoices paid on time</h2><p class="read">Most late payments are not a refusal. The invoice lies in the wrong inbox, the order number is missing, or nobody knows who has to approve it. All three can be solved before you send it.</p><h3>Send it on the same day</h3><p class="read">An invoice that arrives with the goods is checked while somebody still remembers them. A week later it is one of forty. Companies that send it on the same day are paid eight days earlier on average.</p><h3>Ask who pays</h3><p class="read">Ask every new customer two questions: which address takes invoices, and what has to be in the subject. Keep both answers with the customer, not in your head. In large companies the person who ordered is hardly ever the person who pays.</p><h3>Remind them early</h3><p class="read">A short message three days before the due date finds the invoice that got lost while there is still time. Nobody finds it rude. After the due date the same message sounds like a complaint.</p></div>
+    <button class="ui-btn to" id="to" hidden><i data-ui-icon="arrow-down"></i>Back to the reading place</button></div>
+  <div class="ui-menu" id="speeds" popover></div><div class="ui-menu ui-menu--sheet" id="voices" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Olivia, Australian</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>James, British</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Ava, American</span></button></div>
+</main>
+<script>
+/* Each sentence and each word gets an element once. In a product the speech engine says which word it has reached (boundary event), here a clock does. */
+const el = (id) => document.getElementById(id), sc = el('sc'), S = [];
+sc.querySelectorAll('h2, h3, p').forEach((b) => { const parts = b.textContent.match(/[^.?!]+[.?!]*\s*/g); b.textContent = ''; parts.forEach((x) => { const s = document.createElement('span'); s.className = 'se'; s.dataset.i = S.length; x.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { s.append(w); return; } const e = document.createElement('span'); e.className = 'w'; e.textContent = w; s.append(e); }); b.append(s); S.push({ el: s, w: [...s.querySelectorAll('.w')] }); }); });
+let si = 0, wi = 0, on = false, speed = 1, follow = true, timer, auto = 0, done = false;
+const left = () => Math.ceil(S.slice(si).reduce((n, s) => n + s.w.length, -wi) / (165 * speed));
+const draw = () => {
+  sc.querySelectorAll('.is-on').forEach((x) => x.classList.remove('is-on')); const cur = S[si]; if (!done && (on || si || wi)) { cur.el.classList.add('is-on'); cur.w[wi]?.classList.add('is-on'); }
+  const lab = on ? 'Pause' : done ? 'Read again' : si || wi ? 'Go on' : 'Read aloud'; if (el('play').dataset.l !== lab) { el('play').dataset.l = lab; el('play').innerHTML = `${ui.icon(on ? 'pause' : 'play')}${lab}`; el('st').textContent = done ? 'Finished' : `About ${left()} min left`; }
+  el('prev').setAttribute('aria-disabled', si === 0 && wi === 0); el('next').setAttribute('aria-disabled', si >= S.length - 1);
+};
+const keep = (hard) => { const w = S[si].w[wi]; if (!w) return; const r = w.getBoundingClientRect(), b = sc.getBoundingClientRect(), out = r.top < b.top + 8 || r.bottom > b.top + b.height * .78; if (!out) { if (hard) { follow = true; el('to').hidden = true; } return; } if (!follow && !hard) { el('to').hidden = false; return; } follow = true; el('to').hidden = true; auto = performance.now() + 700; sc.scrollTo({ top: sc.scrollTop + r.top - b.top - b.height * .25, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+const step = () => { clearTimeout(timer); if (!on) return; const w = S[si].w[wi], ms = (120 + w.textContent.length * 42 + (/[.?!]$/.test(w.textContent) ? 420 : /[,:]$/.test(w.textContent) ? 180 : 0)) / speed; timer = setTimeout(() => { if (++wi >= S[si].w.length) { wi = 0; if (++si >= S.length) { si = 0; on = false; done = true; draw(); return; } el('st').textContent = `About ${left()} min left`; } draw(); keep(); step(); }, ms); };
+const play = (v) => { on = v; if (v) done = false; draw(); if (v) { keep(true); step(); } else clearTimeout(timer); };
+const go = (i, start) => { si = Math.max(0, Math.min(S.length - 1, i)); wi = 0; done = false; if (start) on = true; draw(); keep(true); if (on) step(); };
+el('play').addEventListener('click', () => play(!on));
+el('prev').addEventListener('click', () => go(wi > 2 ? si : si - 1)); el('next').addEventListener('click', () => si < S.length - 1 && go(si + 1));
+sc.addEventListener('click', (e) => { const s = e.target.closest('.se'); if (!s || String(getSelection()) || !el('bad').hidden) return; go(+s.dataset.i, true); });
+/* Scrolling by hand stops the following, until the button brings it back. */
+['wheel', 'touchmove'].forEach((n) => sc.addEventListener(n, () => { if (on) follow = false; }, { passive: true }));
+sc.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key) && on) follow = false; });
+sc.addEventListener('scroll', () => { if (performance.now() > auto && !follow) keep(); }, { passive: true });
+el('to').addEventListener('click', () => { keep(true); el('play').focus({ preventScroll: true }); });
+el('speeds').innerHTML = [0.8, 1, 1.25, 1.5, 2].map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === 1}" data-v="${s}">${ui.icon('check')}<span>${s}×${s === 1 ? ' normal' : ''}</span></button>`).join('');
+const pace = () => { el('spb').innerHTML = `${speed}×${ui.icon('chevron-down', 'sm')}`; el('spb').setAttribute('aria-label', `Speed ${speed} times`); el('st').textContent = `About ${left()} min left`; };
+el('speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { speed = +b.dataset.v; pace(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); on = false; done = s === 'finished'; [si, wi] = s === 'default' ? [2, 4] : [0, 0]; el('bad').hidden = s !== 'no-voice'; el('to').hidden = true; follow = true; pace(); draw(); ['play', 'prev', 'next', 'spb', 'vo'].forEach((b) => { el(b).disabled = s === 'no-voice'; }); if (done) el('st').textContent = 'Finished'; if (s === 'no-voice') el('st').textContent = 'Not available'; });
+</script>
+</body>
+</html>

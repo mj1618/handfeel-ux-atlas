@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick several separate days</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 440px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 24px; display: grid; gap: 16px; align-content: start; }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+
+  .wrap { --w: 640px; }
+  .both { grid-template-columns: max-content minmax(0, 1fr); gap: 20px 36px; padding: 24px 28px; } .both > .ui-title { grid-column: 1 / -1; font-size: var(--fs-16); line-height: 24px; }
+  .top { grid-column: 1 / -1; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top p { margin: 2px 0 0; }
+  .days th { padding: 0; } .days th button { width: 36px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; cursor: pointer; } .days th button:hover { background: var(--wash-1); color: var(--text); }
+  .days .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .days .ui-cal__day[aria-disabled]:hover { background: none; } .days .ui-cal__day.is-holiday { text-decoration: line-through; }
+  .note { margin: 8px 0 0; max-width: 252px; min-height: 40px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .got { min-width: 0; display: grid; gap: 12px; align-content: start; } .got > header { display: flex; align-items: center; justify-content: space-between; min-height: 32px; } .got h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .got ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; } .got ul p { margin: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); } .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .got .ui-token { font-variant-numeric: tabular-nums; } .got > .ui-btn { justify-self: start; }
+  @media (max-width: 640px) { .wrap { --w: 440px; } .both { grid-template-columns: minmax(0, 1fr); padding: 16px 8px; } .top, .got { padding: 0 8px; } .days { margin-inline: auto; } .days th button { width: 44px; height: 44px; } .note { max-width: none; min-height: 20px; padding: 0 8px; } .got .ui-token { height: 40px; } .got .ui-token > button { width: 40px; height: 40px; } .got > .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card both">
+    <div class="top"><h1 id="name">Training days</h1><p class="ui-help">Press each day you want. Press it again to take it off.</p></div>
+    <div><div class="ui-cal days" id="cal"></div><p class="note" id="note" role="status"></p></div>
+    <section class="got" aria-label="Chosen days" id="got"></section>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for three weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 21 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+
+  const MAX = 10, last = make(YEAR, 11, 31), OFF = { '2027-06-14': 'King’s Birthday, a public holiday' }, cal = $('#cal'), note = $('#note'), got = $('#got');
+  let days = new Set(), at = today, from0 = null, view = make(YEAR, today.getMonth(), 1);
+  const monthOf = (d) => d.getFullYear() * 12 + d.getMonth(), sorted = () => [...days].sort(), n = (k) => `${k} ${k === 1 ? 'day' : 'days'}`, wk = (d) => (d.getDay() + 6) % 7;
+  const no = (d) => (gap(today, d) < 0 ? `${short(d)} has passed.` : OFF[iso(d)] ? `${short(d)} is ${OFF[iso(d)]}.` : gap(d, last) < 0 ? `Up to ${short(last)}.` : '');
+
+  /* The grid is built once per month. A press only changes that day, so the focus and the scroll stay where they are. */
+  function month() {
+    const count = make(view.getFullYear(), view.getMonth() + 1, 0).getDate(), lead = wk(view), name = `${D.MONTHS[view.getMonth()]} ${view.getFullYear()}`; let body = '';
+    for (let i = -lead; i < count; i += 7) body += `<tr>${Array.from({ length: 7 }, (_, k) => { if (i + k < 0 || i + k >= count) return '<td></td>'; const d = D.addDays(view, i + k), r = no(d); return `<td role="gridcell"><button type="button" class="ui-cal__day${OFF[iso(d)] ? ' is-holiday' : ''}" data-day="${iso(d)}" tabindex="-1"${iso(d) === iso(today) ? ' aria-current="date"' : ''}${r ? ' aria-disabled="true"' : ''}>${d.getDate()}</button></td>`; }).join('')}</tr>`;
+    const go = (s, label, i, off) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${s}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
+    cal.innerHTML = `<div class="ui-cal__month"><div class="ui-cal__head">${go(-1, 'Month before', 'chevron-left', monthOf(view) <= monthOf(today))}<span class="ui-cal__title" aria-live="polite">${name}</span>${go(1, 'Next month', 'chevron-right', monthOf(view) >= monthOf(last))}</div><table role="grid" aria-label="${name}" aria-multiselectable="true"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col"><button type="button" data-col="${k}" aria-label="Every ${D.DAYS[k]} in ${D.MONTHS[view.getMonth()]}" data-ui-tip="Every ${D.DAYS[k]}">${D.DAYS[k].slice(0, 2)}</button></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+    if (monthOf(at) !== monthOf(view)) at = monthOf(view) === monthOf(today) ? today : view; paint();
+  }
+  function paint() {
+    for (const b of $$('[data-day]', cal)) { const on = days.has(b.dataset.day), d = from(b.dataset.day), r = no(d); b.classList.toggle('is-picked', on); b.tabIndex = b.dataset.day === iso(at) ? 0 : -1; b.closest('td').setAttribute('aria-selected', on); b.setAttribute('aria-label', long(d) + (r ? `, ${OFF[b.dataset.day] ?? 'not possible'}` : on ? ', chosen' : '')); }
+    const list = sorted().map(from), by = Map.groupBy ? Map.groupBy(list, monthOf) : list.reduce((m, d) => m.set(monthOf(d), [...(m.get(monthOf(d)) ?? []), d]), new Map()), held = document.activeElement?.dataset?.off;
+    got.innerHTML = `<header><h2>${days.size ? `${n(days.size)} chosen` : 'No days chosen'}</h2>${days.size > 1 ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-clear>Clear all</button>' : ''}</header>${days.size ? `<ul>${[...by].map(([, a]) => `<li><p>${D.MONTHS[a[0].getMonth()]}${year(a[0])}</p><div class="chips">${a.map((d) => `<span class="ui-token">${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}<button type="button" data-off="${iso(d)}" aria-label="Take off ${long(d)}">${icon('x', 'sm')}</button></span>`).join('')}</div></li>`).join('')}</ul><button type="button" class="ui-btn ui-btn--primary" data-use>Use ${n(days.size)}</button>` : `<p class="back">They are listed here in order. Up to ${MAX} days.</p>`}`;
+    if (held) ($$('[data-off]', got).find((b) => b.dataset.off > held) ?? $$('[data-off]', got).at(-1) ?? $('[data-day][tabindex="0"]', cal))?.focus();
+  }
+  const tell = (t) => { note.textContent = t || (days.size === MAX ? `That is all ${MAX}. Take one off to add another.` : ''); };
+  function toggle(d) {
+    const v = iso(d), r = no(d); at = d; if (r) { paint(); return tell(r); }
+    if (days.has(v)) days.delete(v); else if (days.size >= MAX) { paint(); return tell(`${MAX} days is the most. Take one off first.`); } else days.add(v);
+    from0 = d; paint(); tell(days.size === MAX ? '' : `${short(d)} ${days.has(v) ? 'added' : 'taken off'}`);
+  }
+  /* Several at once: add what is free, up to the limit, and say what was left out. If all are in already, take them off. */
+  function many(list, what) {
+    const free = list.filter((d) => !no(d)), fresh = free.filter((d) => !days.has(iso(d))), before = new Set(days); if (!free.length) return tell(`No ${what} left to choose.`);
+    if (!fresh.length) free.forEach((d) => days.delete(iso(d))); const add = fresh.slice(0, MAX - days.size); if (fresh.length) add.forEach((d) => days.add(iso(d)));
+    const left = list.filter((d) => OFF[iso(d)]).map(short), over = fresh.length - add.length; paint(); note.textContent = fresh.length ? `${n(add.length)} added${left.length ? `, without ${left} (public holiday)` : ''}${over ? `. ${n(over)} left out: ${MAX} is the most` : ''}.` : `${n(free.length)} taken off.`;
+    if (list.length > 1) ui.toast(note.textContent, { action: 'Undo', onAction() { days = before; paint(); note.textContent = ''; } });
+  }
+  cal.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'), b = e.target.closest('[data-day]'), c = e.target.closest('[data-col]');
+    if (g && !g.getAttribute('aria-disabled')) { const s = g.dataset.go; view = D.addMonths(view, +s); month(); tell(''); $(`[data-go="${s}"]`, cal).focus(); }
+    if (c) many($$('[data-day]', cal).map((x) => from(x.dataset.day)).filter((d) => d.getDay() === +c.dataset.col && gap(today, d) >= 0), `${D.DAYS[c.dataset.col]}s`);
+    if (b) { const d = from(b.dataset.day); if (e.shiftKey && from0 && iso(from0) !== iso(d)) { const [a, z] = [from0, d].sort((x, y) => x - y); at = d; many(Array.from({ length: gap(a, z) + 1 }, (_, i) => D.addDays(a, i)).filter((x) => x.getDay() % 6 && !days.has(iso(x))), 'days'); from0 = d; } else toggle(d); $(`[data-day="${iso(d)}"]`, cal).focus(); }
+  });
+  cal.addEventListener('keydown', (e) => {
+    if (!e.target.matches('[data-day]') || e.altKey || e.metaKey || e.ctrlKey) return; const a = from(e.target.dataset.day);
+    const d = { ArrowLeft: () => D.addDays(a, -1), ArrowRight: () => D.addDays(a, 1), ArrowUp: () => D.addDays(a, -7), ArrowDown: () => D.addDays(a, 7), PageUp: () => D.addMonths(a, -1), PageDown: () => D.addMonths(a, 1), Home: () => D.addDays(a, -wk(a)), End: () => D.addDays(a, 6 - wk(a)) }[e.key]?.();
+    if (!d) return; e.preventDefault(); if (monthOf(d) < monthOf(today) || monthOf(d) > monthOf(last)) return; at = d;
+    if (monthOf(d) !== monthOf(view)) { view = make(d.getFullYear(), d.getMonth(), 1); month(); } else for (const b of $$('[data-day]', cal)) b.tabIndex = b.dataset.day === iso(d) ? 0 : -1; $(`[data-day="${iso(d)}"]`, cal).focus(); if (no(d)) tell(no(d)); else if (note.textContent) tell('');
+  });
+  got.addEventListener('click', (e) => {
+    const x = e.target.closest('[data-off]'); if (x) { x.focus(); const d = from(x.dataset.off); days.delete(x.dataset.off); paint(); tell(`${short(d)} taken off`); }
+    if (e.target.closest('[data-clear]')) { const was = days; days = new Set(); paint(); tell(''); $('[data-day][tabindex="0"]', cal).focus(); ui.toast(`${n(was.size)} taken off`, { action: 'Undo', onAction() { days = was; paint(); } }); }
+    if (e.target.closest('[data-use]')) ui.toast(`${n(days.size)} saved: ${sorted().map((v) => short(from(v)).slice(4)).join(', ')}`, { kind: 'good' });
+  });
+  const S = new URLSearchParams(location.search).get('state') ?? 'some'; if (S !== 'none') days = new Set(['2027-05-13', '2027-05-19', '2027-05-25', '2027-06-08']);
+  if (S === 'every-tuesday') days = new Set(['2027-05-18', '2027-05-25', '2027-06-01', '2027-06-08', '2027-06-15', '2027-06-22', '2027-06-29']);
+  if (S === 'at-the-limit') days = new Set(['13', '14', '17', '19', '20', '24', '25', '26', '27', '31'].map((d) => `2027-05-${d}`)); if (S === 'holiday' || S === 'every-tuesday') view = make(YEAR, 5, 1);
+  month(); if (S === 'at-the-limit') tell(''); if (S === 'holiday') toggle(from('2027-06-14')); if (S === 'every-tuesday') note.textContent = '5 days added.';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book several classes with credits from a pack</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 720px; } .pack { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: end; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); } .pack b { font: var(--fw-strong) 24px/32px var(--font-display); } .pack .ui-btn { justify-self: start; } .pack p { color: var(--text-muted); } .dots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 10px; } .dots i { height: 10px; border-radius: 3px; background: var(--primary); } .dots .is-used { background: var(--line-press); } .dots .is-now { background: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .day { margin-top: 24px; } .day h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); } .cls { display: grid; grid-template-columns: 24px 76px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; min-height: 60px; padding: 8px 12px; margin-inline: -12px; border-radius: var(--r-md); cursor: pointer; } .cls:hover { background: var(--wash-1); } .cls:has(:checked) { background: var(--wash-accent); } .cls:has(:disabled) { cursor: default; background: none; color: var(--text-muted); } .cls b { font-weight: var(--fw-medium); } .cls small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .cls .is-warn { color: var(--warn); }
+  .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px -12px 0; padding: 14px 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .foot > div { flex: 1 1 280px; min-width: 0; } .foot b { display: block; font-size: var(--fs-16); line-height: 24px; } html { --bar-bottom: 96px; }
+  .top-up { flex: 1 1 100% !important; } .top-up[hidden] { display: none; } .top-up .ui-choices { margin-top: 8px; }
+  @media (max-width: 560px) { .cls { grid-template-columns: 24px minmax(0, 1fr) auto; } .cls time { grid-area: 1 / 2; } .cls > span:nth-of-type(1) { grid-area: 2 / 2; } .cls > span.ui-num { grid-area: 1 / 3 / 3; } .cls input { grid-row: 1 / 3; } .foot .ui-btn--xl { width: 100%; } .foot > div { flex-basis: 100%; } .pack { grid-template-columns: minmax(0, 1fr); } .top-up .ui-choice { padding-block: 4px; } }
+</style>
+</head>
+<body>
+<main class="page"><div id="pick">
+  <header class="top"><h1>Plan your classes</h1><p>Tick as many as you like, then book them together.</p></header>
+  <section class="pack" aria-label="Your pack"><div><b id="left"></b><p id="ends"></p></div><button class="ui-btn" type="button" id="buy">Buy a pack</button><div class="dots" id="dots" aria-hidden="true"></div></section>
+  <div id="days"></div>
+  <div class="foot"><div id="sum" aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go">Book</button><div class="top-up" id="more" hidden></div></div>
+</div><section class="done" id="done" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const LIST = [['Tomorrow, Tuesday 29 December', [['t1', '6:00 am', 'Morning yoga', 'Hannah Lim, 7 left', 1], ['t2', '5:30 pm', 'Strength and conditioning', 'Tomas Novak, 1 left', 1]]], ['Wednesday 30 December', [['w1', '9:00 am', 'Pilates for beginners', 'Marco Silva, 3 left', 1], ['w2', '9:30 am', 'Slow yoga', 'Hannah Lim, 6 left', 1]]], ['Saturday 2 January', [['s1', '6:00 am', 'Morning yoga', 'Hannah Lim, 3 left', 1], ['s2', '2:00 pm', 'Handstand workshop, 2 hours', 'Tomas Novak, 5 left', 2]]], ['Tuesday 5 January', [['l1', '6:00 am', 'Morning yoga', 'Hannah Lim, 12 left', 1]]]];
+const have = { 'no-credits': 0, 'pack-ends-soon': 4 }[s] ?? 4, soon = s === 'pack-ends-soon', on = new Set({ chosen: ['t1', 'w1'], 'not-enough': ['t1', 't2', 'w1', 's2'], booked: ['t1', 'w1'], 'pack-ends-soon': ['t1', 'l1'], 'no-credits': ['t1'] }[s] ?? []); let pay = 'one', got = 0;
+const ALL = LIST.flatMap(([d, L]) => L.map((x) => ({ id: x[0], d, t: x[1], n: x[2], who: x[3], c: x[4] }))), late = (x) => soon && x.id === 'l1', clash = (id) => id === 'w1' && on.has('w2') || id === 'w2' && on.has('w1');
+$('#days').innerHTML = LIST.map(([d, L]) => `<section class="day"><h2>${d}</h2>${L.map(([id, t, n, who, c]) => `<label class="cls"><input class="ui-check ui-check--lg" type="checkbox" value="${id}" ${on.has(id) ? 'checked' : ''}><time class="ui-num">${t}</time><span><b>${n}</b><small id="n-${id}">${who}</small></span><span class="ui-num ui-muted">${many(c, 'credit')}</span></label>`).join('')}</section>`).join('');
+const PACK = [[5, 100], [10, 180]];
+function draw() {
+  const sel = ALL.filter((x) => on.has(x.id)), c = sel.filter((x) => !late(x)).reduce((a, x) => a + x.c, 0), out = sel.filter(late), total = have + got, short = Math.max(0, c - total) + out.length, left = total - Math.min(c, total);
+  $('#left').textContent = total ? `${many(total, 'credit')} left` : 'No credits left'; $('#ends').textContent = total ? `${got ? '' : '10-class pack. '}Use them by ${soon ? 'Sunday 3 January' : 'Sunday 31 January'}` : 'Pay for each class, or buy a pack and save';
+  $('#dots').innerHTML = Array.from({ length: Math.max(10, total) }, (_, i) => `<i class="${i >= total ? 'is-used' : i >= left ? 'is-now' : ''}"></i>`).join('');
+  ALL.forEach((x) => { const el = $(`#n-${x.id}`), w = clash(x.id) && on.has(x.id) ? 'At the same time as your other class' : late(x) ? `${x.who}. After your pack ends, $24.00` : x.who; if (el.textContent !== w) el.textContent = w; el.classList.toggle('is-warn', w.startsWith('At')); });
+  const n = sel.length, fee = short * 24, both = clash('w1') && on.has('w1');
+  $('#sum').innerHTML = n ? `<b>${many(n, 'class', 'classes')}, ${short ? `${Math.min(c, total)} of your ${total} credits and ${pay === 'one' || out.length ? ui.money(fee) : ui.money(PACK.find((p) => p[0] == pay)[1])}` : many(c, 'credit')}</b><span class="ui-muted">${both ? 'Two of them are at the same time' : out.length ? `${many(out.length, 'class', 'classes')} after your pack ends, paid apart` : short ? `You need ${many(short, 'more credit', 'more credits')}` : `${many(left, 'credit')} left after this`}</span>` : '<span class="ui-muted">Nothing ticked yet</span>';
+  const g = $('#go'); g.setAttribute('aria-disabled', String(!n || !!both)); g.textContent = n ? `Book ${many(n, 'class', 'classes')}` : 'Book';
+  const m = $('#more'), show = short > 0 && !out.length && !both; if (show && m.hidden || show && m.dataset.n !== String(short)) { m.innerHTML = `<div class="ui-choices" role="radiogroup" aria-label="Pay for the rest"><label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="one"><span>Pay for ${short === 1 ? 'one' : many(short, 'credit')}: ${ui.money(fee)}</span></label>${PACK.filter((p) => p[0] >= short).map(([k, p]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${k}"><span>Buy ${k} credits for ${ui.money(p)}, ${ui.money(p / k)} each</span></label>`).join('')}</div>`; m.dataset.n = short; ($(`[value="${pay}"]`, m) ?? $('[value="one"]', m)).checked = true; } m.hidden = !show; if (!show) pay = 'one';
+}
+$('#days').onchange = (e) => { const i = e.target; i.checked ? on.add(i.value) : on.delete(i.value); draw(); };
+$('#more').onchange = (e) => { pay = e.target.value; draw(); };
+$('#buy').onclick = () => { got += 10; draw(); ui.toast('10 credits added for $180.00', { action: 'Undo', onAction() { got -= 10; draw(); } }); };
+function done() { const sel = ALL.filter((x) => on.has(x.id)), h = $('#done'); $('#pick').hidden = true; h.hidden = false; h.innerHTML = `<h2 tabindex="-1">${many(sel.length, 'class', 'classes')} booked</h2><p class="ui-muted">Cancel up to 12 hours before a class and its credit comes back.</p><ul class="pairs">${sel.map((x) => `<li><span>${x.d.replace('Tomorrow, ', '')}, ${x.t}</span><b>${x.n}</b></li>`).join('')}</ul><div class="done__do"><button class="ui-btn ui-btn--xl" type="button" id="again">Back to the classes</button></div>`; ui.settle(h); $('h2', h).focus(); scrollTo(0, 0); $('#again').onclick = () => { h.hidden = true; $('#pick').hidden = false; $('#go').focus(); }; }
+$('#go').onclick = () => { if (off($('#go'))) { $('.cls input').focus(); return; } $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); done(); }, 600); };
+ready(() => { draw(); if (s === 'booked') done(); });
+</script>
+</body>
+</html>

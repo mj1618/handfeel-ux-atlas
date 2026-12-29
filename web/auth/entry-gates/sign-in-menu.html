@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in menu with several services</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+.hero { background: var(--surface); padding: 72px 32px 88px; } .hero__in { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; } .hero h1 { font-size: 40px; line-height: 46px; max-width: 13em; } .hero p { margin: 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 32em; }
+  .three { max-width: 1144px; margin: 0 auto; padding: 28px 32px 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .three b { display: block; } .three p { margin: 4px 0 0; color: var(--text-muted); }
+  #to { width: 380px; max-width: calc(100vw - 32px); } .dest { gap: 12px; align-items: flex-start; padding-top: 9px; padding-bottom: 9px; height: auto; } .dest > .ui-icon { margin-top: 1px; } .dest .t { display: grid; flex: 1; min-width: 0; white-space: normal; text-align: left; } .dest .t b { font-weight: var(--fw-medium); } .dest .t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .card form { display: grid; gap: 16px; } .card .ui-btn--block { justify-content: center; } .name { display: flex; align-items: center; gap: 12px; } .name > .ui-icon { width: 28px; height: 28px; color: var(--accent); flex: none; }
+  .all { display: grid; gap: 8px; } .all a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { .hero { padding: 40px 16px 48px; } .hero h1 { font-size: 30px; line-height: 36px; } .three { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 40px; gap: 20px; } #to { width: 100%; max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+const DEST = [['tv', 'video', 'Pellmere TV', 'Films, series and live channels'], ['account', 'home', 'My Pellmere', 'Bills, broadband and mobile at home'], ['business', 'bank', 'Business portal', 'Lines, invoices and users of a company'], ['partner', 'store', 'Partner desk', 'For shops that sell our plans']];
+const of = (id) => DEST.find((d) => d[0] === id); let last = '';
+const item = ([id, i, n, s], note = '') => '<button type="button" class="ui-menu__item dest" data-to="' + id + '">' + ui.icon(i) + '<span class="t"><b>' + n + '</b><small>' + s + '</small></span>' + (note ? '<span class="ui-badge">' + note + '</span>' : '') + '</button>';
+const menu = () => '<div class="ui-menu ui-menu--sheet" id="to" popover aria-label="Sign in to"><div class="ui-menu__label">Sign in to</div>' + (last ? item(of(last), 'Last used') + '<div class="ui-menu__sep"></div>' : '') + DEST.filter((d) => d[0] !== last).map((d) => item(d)).join('') + '<div class="ui-menu__sep"></div><button type="button" class="ui-menu__item" data-all>' + ui.icon('help') + '<span>Not sure which one?</span></button></div>';
+const site = (focus) => { go('<header class="bar">' + BRAND + '<nav aria-label="Main"><a href="#broadband">Broadband</a><a href="#mobile">Mobile</a><a href="#tv">TV</a><a href="#business">Business</a></nav><div class="bar__end"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="in" data-ui-menu="to" data-ui-align="end">Sign in' + ui.icon('chevron-down', 'sm') + '</button></div></header><main><section class="hero"><div class="hero__in"><h1 tabindex="-1">Broadband, mobile and TV on one bill</h1><p>From $59 a month. Change or stop any part whenever you like.</p><div><button type="button" class="ui-btn ui-btn--lg">See plans</button></div></div></section><section class="three"><div><b>Set up in two days</b><p>We bring the box and connect it.</p></div><div><b>One bill</b><p>On the first of each month.</p></div><div><b>Help until midnight</b><p>By phone or chat, every day.</p></div></section></main>' + menu(), false); ui.enhance(app); if (focus) $('#in').focus(); };
+const signIn = (id) => { const [, i, n, s] = of(id); last = id; go('<div class="gate">' + BRAND + '<main class="card"><div class="name">' + ui.icon(i) + '<div><h1 tabindex="-1">Sign in to ' + n + '</h1></div></div><p class="ui-muted" style="margin-top: -12px">' + s + '</p><form novalidate><div class="ui-field"><label class="ui-label" for="m">' + (id === 'business' ? 'Work email' : 'Email') + '</label><input class="ui-input ui-input--xl" id="m" type="email" autocomplete="username"></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Continue</button></form><button type="button" class="ui-btn ui-btn--link" data-back>Sign in to something else</button></main></div>'); $('[data-back]', app).onclick = () => { site(true); later(() => $('#in').click(), 60); }; $('form', app).onsubmit = (e) => { e.preventDefault(); ui.toast('The password comes next. The demo ends here.'); }; };
+const help = () => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">Which one is mine?</h1><p>Type your email. We send you a list of what it opens, with a link to each.</p></div><form novalidate><div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input ui-input--xl" id="m" type="email" autocomplete="email" aria-describedby="me"><p class="ui-error" id="me" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Send the list</button></form><button type="button" class="ui-btn ui-btn--link" data-back>Back</button></main></div>'); $('[data-back]', app).onclick = () => site(true); $('form', app).onsubmit = (e) => { e.preventDefault(); const v = $('#m').value.trim(), er = $('#me'); if (!/^\S+@\S+\.\S+$/.test(v)) { er.hidden = false; er.innerHTML = ui.icon('alert', 'sm') + '<span>Enter your email, like priya@bellbird.example.</span>'; $('#m').setAttribute('aria-invalid', 'true'); return $('#m').focus(); } $('.card', app).innerHTML = '<div><h1 tabindex="-1">Look in your inbox</h1><p>If ' + ui.escape(v) + ' belongs to a Pellmere account, the list is there in a minute.</p></div><button type="button" class="ui-btn ui-btn--lg" data-back>Back to the site</button>'; $('h1', app).focus(); $('[data-back]', app).onclick = () => site(true); }; };
+app.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide($('#to')); return signIn(b.dataset.to); } if (e.target.closest('[data-all]')) { ui.hide($('#to')); help(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; last = s === 'used-before' ? 'business' : ''; if (s === 'not-sure') return help(); if (s === 'chosen') return signIn('business'); site(false); if (s !== 'closed') setTimeout(() => $('#in').click(), 80); });
+</script>
+</body>
+</html>

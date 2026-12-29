@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-state switch: on, off or default</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-10); max-width: 1120px; margin-inline: auto; padding: var(--sp-8) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  .side { display: grid; align-content: start; gap: var(--sp-8); min-width: 0; } figure { margin: 0; min-width: 0; } figcaption { margin-bottom: var(--sp-3); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; } figcaption b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 40px; margin-bottom: var(--sp-3); }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 14px var(--sp-5); border-bottom: 1px solid var(--line); } .set:last-child { border-bottom: 0; }
+  .set__text { display: grid; min-width: 0; } .set__name { font-weight: var(--fw-medium); } .set__now { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; } .set__now .ui-icon { flex: none; } .set__now .is-ok { color: var(--good); }
+  .set__bad { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); } .set__bad .ui-error { font-size: var(--fs-14); line-height: 20px; }
+  .set__fixed { display: flex; align-items: center; gap: 6px; min-height: 36px; color: var(--text-muted); font-size: var(--fs-14); }
+  /* Three positions in one track. Real radio buttons: one Tab stop, arrow keys, named by the row. */
+  .tri { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border: 0; border-radius: var(--r-md); background: var(--surface-2); }
+  .tri label { position: relative; display: grid; place-items: center; min-width: 68px; min-height: 36px; padding: 0 12px; border-radius: calc(var(--r-md) - 2px); color: var(--text-muted); font-size: var(--fs-14); line-height: 18px; font-weight: var(--fw-medium); text-align: center; cursor: pointer; }
+  .tri label:hover { color: var(--text); } .tri input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .tri label:has(:checked) { background: var(--surface-raised, var(--surface)); color: var(--text); box-shadow: 0 0 0 1px var(--line-press); }
+  .tri label:has(:checked).is-own { background: var(--primary); color: var(--on-primary); box-shadow: none; } /* set here, not taken over: you can see it from across the list */
+  .tri label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  .tri--def { grid-auto-columns: auto; grid-template-columns: 112px 64px 64px; } .tri--def label { min-width: 0; padding-inline: 6px; }
+  .tri--open { background: none; box-shadow: inset 0 0 0 1px var(--line-field); } /* nobody has answered yet: an empty box, not a "no" */
+  .stage .ui-switch { width: 44px; height: 26px; border-radius: 13px; } .stage .ui-switch::before { width: 18px; height: 18px; } .stage .ui-switch:checked::before { translate: 18px 0; } label.set { cursor: pointer; } label.set .set__text { min-height: 40px; align-content: center; }
+  .small .set { padding: 10px var(--sp-4); }
+  @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 640px); justify-content: center; } }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } .set { padding: 14px var(--sp-4); } .set:has(.tri) { grid-template-columns: minmax(0, 1fr); } .tri label { min-height: 44px; } .tri--def { grid-template-columns: 1.6fr 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">Three-state switch</h1>
+  <figure><figcaption><b>Follows the level above</b>Default takes the company’s setting. On and Off are for this shop only.</figcaption>
+    <div class="bar"><span class="ui-segment" role="group" aria-label="Settings of" id="level"><button type="button" data-value="shop" aria-pressed="true">Fitzroy shop</button><button type="button" data-value="company" aria-pressed="false">Company</button></span><button class="ui-btn ui-btn--link" type="button" id="reset" hidden></button></div>
+    <ul class="ui-list ui-card" id="rows"></ul></figure>
+  <div class="side">
+    <figure><figcaption><b>Yes, no, not answered</b><span id="done"></span></figcaption><ul class="ui-list ui-card small" id="ask"></ul></figure>
+    <figure><figcaption><b>Allow, ask, block</b>What staff at the counter may do</figcaption><ul class="ui-list ui-card small" id="may"></ul></figure>
+  </div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), state = ui.state, wait = (ms) => new Promise((r) => setTimeout(r, ms)), word = (on) => (on ? 'on' : 'off');
+  /* own: what this shop says. null = nothing, so the company decides. */
+  const ROWS = [
+    { id: 'orders', name: 'New orders', company: true, own: null }, { id: 'pay', name: 'Payments', company: true, own: false },
+    { id: 'refunds', name: 'Refunds', company: false, own: null }, { id: 'stock', name: 'Low stock', company: false, own: true },
+    { id: 'safe', name: 'Security alerts', company: true, own: null, fixed: true }];
+  if (state === 'all-default') ROWS.forEach((r) => { r.own = null; });
+  let level = state === 'company' ? 'company' : 'shop', broken = state === 'not-saved';
+  const tri = (name, label, list, now, cls = '') => `<div class="tri ${cls}" role="radiogroup" aria-labelledby="${label}">${list.map(([v, t, own]) => `<label${own ? ' class="is-own"' : ''}><input type="radio" name="${name}" value="${v}"${v === now ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  const val = (r) => (r.own === null ? 'default' : word(r.own)), OPT = (r) => [['default', `Default: ${word(r.company)}`], ['on', 'On', 1], ['off', 'Off', 1]];
+
+  function draw() {
+    $('rows').innerHTML = ROWS.map((r) => {
+      const name = `<span class="set__name" id="n-${r.id}">${r.name}</span>`;
+      if (level === 'company') return `<li><label class="set"><span class="set__text">${name}</span><input class="ui-switch" type="checkbox" role="switch" aria-labelledby="n-${r.id}" data-company="${r.id}"${r.company ? ' checked' : ''}></label></li>`;
+      if (r.fixed) return `<li class="set"><span class="set__text">${name}<span class="set__now">The company does not let shops change this</span></span><span class="set__fixed">${ui.icon('lock', 'sm')}Always on</span></li>`;
+      return `<li class="set" id="r-${r.id}"><span class="set__text">${name}<span class="set__now" id="s-${r.id}"></span></span>${tri(r.id, `n-${r.id}`, OPT(r), val(r), 'tri--def')}</li>`;
+    }).join(''); ROWS.forEach((r) => say(r)); bar();
+  }
+  /** What is true now, in words. A shop that says the same as the company still says it: it will not follow a later change. */
+  function say(r, what) {
+    const s = $(`s-${r.id}`); if (!s) return; clearTimeout(r.timer);
+    s.innerHTML = what === 'busy' ? '<span class="ui-spinner ui-spinner--sm"></span>Saving' : what === 'done' ? `${ui.icon('check', 'sm').replace('class="', 'class="is-ok ')}Saved` : r.own === null ? 'Same as the company' : r.own === r.company ? `Set here. The company is ${word(r.company)} too` : `Set here. The company is ${word(r.company)}`;
+    if (what === 'done') r.timer = setTimeout(() => say(r), 1500);
+  }
+  function bar() { const own = ROWS.filter((r) => r.own !== null); $('reset').hidden = level !== 'shop' || !own.length; $('reset').textContent = own.length === 1 ? 'Set 1 back to default' : `Set ${own.length} back to default`; }
+  async function save(r, v) {
+    const li = $(`r-${r.id}`), before = r.own, job = r.job = (r.job ?? 0) + 1; r.own = v === 'default' ? null : v === 'on'; li.querySelector('.set__bad')?.remove();
+    const slow = setTimeout(() => say(r, 'busy'), 250); await wait(450); clearTimeout(slow); if (job !== r.job) return;
+    if (broken) { r.own = before; li.querySelector(`[value="${val(r)}"]`).checked = true; say(r); failed(r, v); return; }
+    say(r, 'done'); bar(); hf.announce(`Saved. ${r.name}: ${r.own === null ? `default, ${word(r.company)}` : word(r.own)}.`);
+  }
+  function failed(r, v, quiet) {
+    const li = $(`r-${r.id}`), text = `Could not save. Still ${r.own === null ? 'default' : word(r.own)}.`;
+    li.insertAdjacentHTML('beforeend', `<div class="set__bad"><p class="ui-error">${ui.icon('alert', 'sm')}<span>${text}</span></p><button class="ui-btn" type="button">Try again</button></div>`);
+    li.querySelector('.set__bad button').onclick = () => { broken = false; const i = li.querySelector(`[value="${v}"]`); i.checked = true; i.focus(); save(r, v); }; if (!quiet) hf.announce(`${r.name}. ${text}`);
+  }
+  $('rows').addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.company) { ROWS.find((r) => r.id === t.dataset.company).company = t.checked; hf.announce(`Saved. Company: ${word(t.checked)}`); } else save(ROWS.find((r) => r.id === t.name), t.value); });
+  $('level').addEventListener('ui:change', (ev) => { level = ev.detail.value; draw(); });
+  $('reset').addEventListener('click', () => { const was = ROWS.map((r) => r.own); ROWS.forEach((r) => { r.own = null; }); draw(); $('rows').querySelector('input:checked').focus({ preventScroll: true }); ui.toast('All follow the company again', { action: 'Undo', onAction() { ROWS.forEach((r, i) => { r.own = was[i]; }); draw(); } }); });
+
+  /* ---- a question can be yes, no, or not answered. No is an answer; empty is not. ---- */
+  const ASK = [['Prices include tax', 'yes'], ['Ships overseas', 'no'], ['Has a shop counter', '']];
+  if (state === 'nothing-answered') ASK.forEach((a) => { a[1] = ''; });
+  const askRow = ([t, v], i) => `<li class="set"><span class="set__text"><span class="set__name" id="a-${i}">${t}</span>${v ? '' : '<span class="set__now">Not answered</span>'}</span>${tri(`a${i}`, `a-${i}`, [['yes', 'Yes', 1], ['no', 'No', 1]], v, v ? '' : 'tri--open')}</li>`;
+  const total = () => { const n = ASK.filter((a) => a[1]).length; $('done').textContent = n === ASK.length ? 'All answered' : `${n} of ${ASK.length} answered`; };
+  $('ask').innerHTML = ASK.map(askRow).join(''); total();
+  const paint = (i) => { const li = $('ask').children[i], v = ASK[i][1]; li.querySelector('.tri').classList.toggle('tri--open', !v); li.querySelector('.set__now')?.remove(); if (!v) li.querySelector('.set__text').insertAdjacentHTML('beforeend', '<span class="set__now">Not answered</span>'); total(); };
+  $('ask').addEventListener('change', (ev) => { const i = +ev.target.name.slice(1); ASK[i][1] = ev.target.value; paint(i); });
+  /* A second press on the answer takes it back; so does Delete. */
+  $('ask').addEventListener('pointerdown', (ev) => { const l = ev.target.closest('.tri label'); if (l) l.dataset.was = l.querySelector('input').checked ? 1 : ''; });
+  $('ask').addEventListener('click', (ev) => { const x = ev.target; if (!x.matches('input')) return; const l = x.closest('label'); if (l.dataset.was && ev.detail) { x.checked = false; const i = +x.name.slice(1); ASK[i][1] = ''; paint(i); hf.announce('Not answered'); } l.dataset.was = ''; });
+  $('ask').addEventListener('keydown', (ev) => { if (!/^(Delete|Backspace)$/.test(ev.key) || !ev.target.checked) return; ev.preventDefault(); ev.target.checked = false; const i = +ev.target.name.slice(1); ASK[i][1] = ''; paint(i); hf.announce('Not answered'); });
+
+  $('may').innerHTML = [['Give a refund', 'ask'], ['Change a price', 'allow'], ['Delete an order', 'block']].map(([t, v], i) => `<li class="set"><span class="set__name" id="m-${i}">${t}</span>${tri(`m${i}`, `m-${i}`, [['allow', 'Allow'], ['ask', 'Ask'], ['block', 'Block']], v)}</li>`).join('');
+
+  draw(); if (level === 'company') $('level').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'company'));
+  if (broken) failed(ROWS[0], 'off', true);
+}
+</script>
+</body>
+</html>

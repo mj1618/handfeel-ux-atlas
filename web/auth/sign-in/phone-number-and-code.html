@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone number and code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The form is the page: one card in the middle */
+  .door { --h-lg: 44px; min-height: 100dvh; display: grid; justify-items: center; align-content: start; padding: 56px 20px 24px; }
+  .door__side { width: 100%; max-width: 432px; display: flex; flex-direction: column; }
+  body { background: var(--bg); }
+  .box { padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .step { display: grid; gap: 20px; margin-top: 24px; }
+  .step :is(.ui-input, .ui-control):not(.ui-input--code) { font-size: var(--fs-16); } .step .ui-btn--lg { font-size: 15px; }
+  .step h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .step h1 + p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .step form { display: grid; gap: 16px; }
+  .step p { margin: 0; text-wrap: pretty; }
+  .step .ui-error, .slot { min-height: 18px; }
+  .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slot--warn { color: var(--warn); }
+  .step .ui-field:has(> .slot:empty) { margin-bottom: -4px; } /* the empty message line is not extra air */
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  form > .between { margin-top: -4px; }
+  .foot { color: var(--text-muted); }
+  .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  @media (max-width: 640px) { .textbtn::before { inset: -12px -4px; } }
+  .long { overflow-wrap: anywhere; }
+  .ui-btn[aria-busy="true"] { color: transparent; }
+  .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .you > .ui-icon { color: var(--text-muted); }
+  .you > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .try { padding-top: 12px; display: flex; justify-content: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .try .ui-btn { color: var(--text-muted); }
+  #tries { max-width: min(340px, calc(100vw - 32px)); }
+  @media (max-width: 480px) { .door { padding: 0; background: var(--surface); } .door__side { min-height: 100dvh; } .box { padding: 24px 20px; border: 0; border-radius: 0; } .try { margin-top: auto; padding-bottom: 12px; } }
+
+  /* Inside: the page that was asked for */
+  .in { min-height: 100dvh; background: var(--surface); }
+  .in .ui-navbar { display: flex; }
+  .in main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; }
+  .in h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); outline: 0; }
+  .in h1 + p { margin: 4px 0 0; color: var(--text-muted); }
+  .in__ok { display: flex; gap: 8px; margin: 0; } .in__ok .ui-icon { color: var(--good); }
+  .in__table { overflow-x: auto; }
+  @media (max-width: 640px) { .in .ui-navbar { padding: 0 16px; } .in .ui-navbar__links { display: none; } .in main { padding: 24px 16px 40px; gap: 24px; } .in h1 { font-size: var(--fs-24); line-height: 32px; } }
+
+  .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bill > div { flex: 1 1 260px; min-width: 0; }
+  .in .ui-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .in tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .in tfoot th { text-align: left; }
+  @media (max-width: 480px) { .in .ui-table :is(th, td):nth-child(2) { display: none; } }
+
+  .wait { display: flex; align-items: center; gap: 10px; min-height: 20px; }
+  .wait i { width: 8px; height: 8px; margin: 0 6px; flex: none; border-radius: 50%; background: var(--accent); animation: wait 1.8s ease-in-out infinite; } @keyframes wait { 50% { opacity: .25; } }
+  .bigcode, .code .ui-input--code { max-width: none; }
+
+  /* Country and number in one box. The real select lies over the short code, so the list has full names */
+  .cc { position: relative; display: flex; align-items: center; gap: 4px; flex: none; align-self: stretch; padding: 0 8px 0 12px; border-right: 1px solid var(--line); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .cc select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+  .cc:hover { background: var(--wash-1); } .cc:has(:focus-visible) { background: var(--wash-accent); }
+  .cc .ui-icon { color: var(--text-muted); }
+
+  /* The phone that gets the text, so the whole way can be tried */
+  .sms { position: fixed; z-index: 6; top: 16px; right: 16px; width: min(344px, calc(100vw - 16px)); display: grid; gap: 8px; padding: 12px 14px 14px; border-radius: calc(var(--r-lg) + 6px); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 19px; animation: ui-rise var(--dur-2) var(--ease-out); }
+  .sms p { margin: 0; overflow-wrap: anywhere; } .sms__top { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-12); } .sms__top > :last-child { margin-left: auto; } .sms .ui-btn { justify-self: start; }
+  @media (max-width: 640px) { .sms { top: 8px; right: 8px; } body:has(#code) .door { padding-top: 152px; background: var(--bg); } body:has(#code) .door__side { min-height: calc(100dvh - 152px); background: var(--surface); } }
+  .person { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="door" id="door">
+  <div class="door__side">
+    <div class="box"><div class="brand"><span id="mark" style="display: contents"></span>Plainbook</div><main class="step" id="step"></main></div>
+    <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+  </div>
+</div>
+<div class="in" id="inside" hidden></div>
+<div class="away" id="away" hidden></div>
+<div id="extra"></div>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, I = ui.icon;
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const known = { 'anna@keller.example': { name: 'Anna Keller', password: 'quarterly-report' }, 'ben@postbox.example': { name: 'Ben Okafor' }, 'anna@northfield.example': { name: 'Anna Keller' } };
+  const nameOf = (email) => known[email]?.name ?? email.split('@')[0].split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const letters = (name) => name.split(' ').map((w) => w[0].toUpperCase()).slice(0, 2).join('');
+  const now = { email: '', wrong: 0 }; // what this visit remembers
+  const views = {}, acts = {};
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const t = setInterval(() => fn(() => clearInterval(t)), ms); timers.push(t); };
+  const calm = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; $('#extra').replaceChildren(); };
+
+  /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
+  function show(name, data = {}) {
+    calm(); deeper(name); Object.assign(now, data); now.view = name;
+    $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
+    $('#step').innerHTML = views[name](); land($('#step'));
+  }
+  let first = true, deep = false;
+  /** Back in the browser goes to the first step, instead of off the page halfway. */
+  function deeper(name) { if (first || deep || name === START || name === 'one') return; deep = true; history.pushState({ step: 1 }, ''); }
+  window.addEventListener('popstate', () => { deep = false; if (!$('#inside').hidden) return; if (typeof stepBack === 'function') stepBack(); else if (typeof leaving === 'function') leaving(); else show(START); });
+  function land(at) {
+    window.scrollTo(0, 0);
+    if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
+    first = false; const to = $('[data-focus]', at) ?? $('h1', at); if (!to) return;
+    if (to.matches('h1')) to.tabIndex = -1; to.focus({ preventScroll: true });
+    if (to.matches('input') && to.value) to.select(); // a remembered address is replaced by typing
+  }
+  const title = (h, p) => `<header><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+  const PLACE = 'To see invoice INV-1042';
+
+  const emailField = ({ label = 'Email', focus = false, auto = 'username' } = {}) => `<div class="ui-field"><label class="ui-label" for="email">${label}</label><input class="ui-input" id="email" name="email" type="email" autocomplete="${auto}" autocapitalize="none" spellcheck="false" value="${esc(now.email)}"${focus ? ' data-focus' : ''}></div>`;
+  const passwordField = ({ label = 'Password', focus = false, auto = 'current-password', hint = '' } = {}) => `<div class="ui-field"><label class="ui-label" for="password">${label}</label><div class="ui-control"><input class="ui-input" id="password" name="password" type="password" autocomplete="${auto}" aria-describedby="slot"${focus ? ' data-focus' : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-reveal="password" aria-label="Show password">${I('eye')}</button></div><p class="slot" id="slot" data-hint="${esc(hint)}">${hint}</p></div>`;
+  const you = (icon = 'mail') => `<div class="you">${I(icon)}<span>${esc(now.email)}</span><button type="button" class="textbtn ui-link" data-do="change">Change<span class="ui-sr"> the address</span></button></div>`;
+
+  /** One message per field, under it, in a line that is always there so the button below does not jump. */
+  function complain(input, text) {
+    const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); const slot = $('.slot', f); if (slot) slot.hidden = true;
+    f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-error">${I('alert', 'sm')}<span>${text}</span></p>`);
+    input.setAttribute('aria-invalid', true); input.setAttribute('aria-describedby', `${input.id}-error`); input.focus(); window.hf?.announce(text);
+  }
+  function clear(input) {
+    if (!input.hasAttribute('aria-invalid')) return; const f = input.closest('.ui-field'); $('.ui-error', f)?.remove();
+    const slot = $('.slot', f); if (slot) slot.hidden = false; input.removeAttribute('aria-invalid'); if (slot) input.setAttribute('aria-describedby', 'slot'); else input.removeAttribute('aria-describedby');
+  }
+  function readEmail(input) {
+    const v = input.value.trim(); input.value = v;
+    if (!v) { complain(input, 'Enter your email address.'); return null; }
+    if (v.split('@').length > 2) { complain(input, 'There are two addresses here. Keep one.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { complain(input, 'This needs an @ and an ending, like name@postbox.example.'); return null; }
+    return (now.email = v.toLowerCase());
+  }
+  /** The button turns while we wait, and nothing can be sent twice. */
+  function work(button, then, ms = 900) {
+    button.setAttribute('aria-busy', true); button.closest('form')?.querySelectorAll('input').forEach((i) => { i.readOnly = true; });
+    window.hf?.announce('One moment'); if (then) later(then, ms);
+  }
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[type=submit]', e.target); if (b.getAttribute('aria-busy') === 'true' || b.getAttribute('aria-disabled') === 'true') return; acts[e.target.dataset.do](e.target, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-do], a[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; e.preventDefault(); acts[b.dataset.do](b, b); });
+  document.addEventListener('input', (e) => e.target.matches('.step input') && clear(e.target));
+  document.addEventListener('keyup', (e) => {
+    const s = $('#slot'); if (e.target.id !== 'password' || !s || !e.getModifierState) return; const on = e.getModifierState('CapsLock');
+    s.textContent = on ? 'Caps Lock is on.' : s.dataset.hint; s.classList.toggle('slot--warn', on);
+  });
+  acts.joinpage = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' });
+
+  /** Signed in: straight to the page that was asked for. */
+  function arrive(o = {}) {
+    calm(); $('#door').hidden = true; $('#away').hidden = true; const at = $('#inside'); at.hidden = false;
+    const p = { email: now.email || 'anna@keller.example', note: '', ...o }; p.name ??= nameOf(p.email); 
+    at.innerHTML = `<header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><div class="ui-navbar__end"><button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="me"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.colour ?? 1}">${letters(p.name)}</span><span class="ui-truncate" style="max-width: min(150px, 32vw)">${esc(p.name)}</span>${I('chevron-down', 'sm')}</button></div></header>
+      <div class="ui-menu" id="me" popover><div class="ui-menu__label long">${esc(p.email)}</div><button class="ui-menu__item" data-do="leave">${I('logout')}<span>Sign out</span></button></div>
+      <main><p class="in__ok">${I('check-circle')}<span>Signed in as ${esc(p.name)}.${p.note ? ` ${p.note}` : ''}</span></p>${invoice()}</main>`;
+    window.hf?.announce(`Signed in as ${p.name}`); land(at);
+  }
+  acts.leave = () => { $('#inside').replaceChildren(); window.hf?.announce('Signed out'); if (typeof leaving === 'function') leaving(); else { now.wrong = 0; show(START); } };
+
+  /** "Things to try" under the form: fills in what a person would have typed. */
+  function tries(list) {
+    $('#tries').innerHTML = list.map(([label, hint], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${label}</span><small>${hint}</small></span></button>`).join('');
+    $('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTimeout(list[b.dataset.try][2], 60); });
+  }
+  const fill = (id, v) => { const i = $(`#${id}`); if (i) { i.value = v; clear(i); } };
+
+  let paid = false;
+  const mark = () => (paid ? '<span class="ui-badge ui-badge--good">Paid today</span>' : '<span class="ui-badge ui-badge--warn">Due in 4 days</span>');
+  const invoice = () => `<div class="bill"><div><h1>Invoice INV-1042</h1><p>Bright Dental Studio, due 1 January 2027 <span id="state">${mark()}</span></p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="paid">${paid ? 'Undo' : 'Mark as paid'}</button></div>
+      <div class="in__table"><table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>1</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>12</td><td>$360.00</td></tr><tr><td>Support, hours</td><td>5</td><td>$475.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td>$3,235.00</td></tr></tfoot></table></div>`;
+  acts.paid = (b) => { paid = !paid; b.textContent = paid ? 'Undo' : 'Mark as paid'; $('#state').innerHTML = mark(); window.hf?.announce(paid ? 'Marked as paid' : 'Not paid'); };
+
+  const START = 'ask', CODES = ['481 207', '935 016', '260 748'], WAIT = 30;
+  /* code, name, shortest and longest number without the leading zero */
+  const LANDS = [['AU', '61', 'Australia', 9, 9], ['NZ', '64', 'New Zealand', 8, 10], ['CA', '1', 'Canada', 10, 10], ['FR', '33', 'France', 9, 9], ['DE', '49', 'Germany', 8, 11], ['IN', '91', 'India', 10, 10], ['IE', '353', 'Ireland', 9, 9], ['JP', '81', 'Japan', 9, 10], ['NL', '31', 'Netherlands', 9, 9], ['SG', '65', 'Singapore', 8, 8], ['ZA', '27', 'South Africa', 9, 9], ['GB', '44', 'United Kingdom', 9, 10], ['US', '1', 'United States', 10, 10]];
+  const land_ = (c) => LANDS.find((l) => l[0] === c);
+  const people = { '+61491570156': { name: 'Anna Keller', email: 'anna@keller.example' }, '+61491570157': { name: 'Ben Okafor', email: 'ben@postbox.example', quiet: true } };
+  Object.assign(now, { country: 'AU', typed: '', number: '', sent: 0, badCodes: 0, call: false });
+  const digits = (s) => s.replace(/\D/g, ''), code = () => CODES[(now.sent - 1 + CODES.length) % CODES.length];
+  const clock = (plus = 0) => { const t = new Date(Date.now() + plus * 60000), h = t.getHours(); return `${h % 12 || 12}:${String(t.getMinutes()).padStart(2, '0')}\u00a0${h < 12 ? 'am' : 'pm'}`; };
+  /** 491570156 is easier to check as 491 570 156. */
+  const groups = (n) => n.replace(/(\d{3})(?=\d{3})/g, '$1 ');
+  const nice = () => `+${land_(now.country)[1]} ${groups(now.number)}`, whole = () => `+${land_(now.country)[1]}${now.number}`;
+
+  views.ask = () => `${title('Sign in with your mobile number', `${PLACE}. You do not need a password.`)}
+    <form novalidate data-do="ask"><div class="ui-field"><label class="ui-label" for="phone">Mobile number</label>
+      <div class="ui-control"><span class="cc"><span id="cc" aria-hidden="true">+${land_(now.country)[1]}</span>${I('chevron-down', 'sm')}<select id="country" aria-label="Country code" autocomplete="tel-country-code">${LANDS.map(([c, n, t]) => `<option value="${c}"${c === now.country ? ' selected' : ''}>${t} (+${n})</option>`).join('')}</select></span><input class="ui-input" id="phone" type="tel" autocomplete="tel-national" value="${esc(now.typed)}" aria-describedby="slot" data-focus></div>
+      <p class="slot" id="slot">With or without the 0 in front.</p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">${I('chat')}Text me a code</button></form>
+    <p class="foot">New to Plainbook? The same code creates your account.</p>
+    <div><button type="button" class="textbtn ui-link" data-do="lost">I have a new number</button></div>`;
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'country') { now.country = e.target.value; $('#cc').textContent = `+${land_(now.country)[1]}`; $('#phone').focus(); }
+    if (e.target.id === 'phone') tidy(e.target);
+  });
+  /** A number with + or 00 in front brings its own country. */
+  function tidy(i) {
+    let v = i.value.trim().replace(/^00/, '+');
+    if (v.startsWith('+')) {
+      const d = digits(v), hit = LANDS.filter((l) => d.startsWith(l[1])).sort((a, b) => b[1].length - a[1].length || (b[0] === 'US') - (a[0] === 'US'))[0];
+      if (hit) { if (land_(now.country)[1] !== hit[1]) now.country = hit[0]; $('#country').value = now.country; $('#cc').textContent = `+${hit[1]}`; i.value = groups(digits(d.slice(hit[1].length))); }
+    }
+    now.typed = i.value;
+  }
+  acts.ask = (form, b) => {
+    const i = $('#phone'); tidy(i); const n = digits(i.value).replace(/^0/, ''), [c, , name, min, max] = land_(now.country);
+    if (!n) return complain(i, 'Enter your mobile number.');
+    if (n.length < min || n.length > max) return complain(i, `This number has ${n.length} digit${n.length === 1 ? '' : 's'}. In ${name} it needs ${min === max ? min : `${min} to ${max}`}${c === 'AU' ? ', not counting the 0' : ''}.`);
+    if (now.number !== n) { now.number = n; now.sent = 0; } now.call = c === 'AU' && !n.startsWith('4');
+    work(b, now.call ? () => show('landline') : send, 700);
+  };
+  views.landline = () => `${title('This looks like a landline', `<b>${nice()}</b> cannot get a text. We can call it and read the code to you.`)}<div class="ui-stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="again" data-focus>${I('phone')}Call me with the code</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="change">Use a mobile number</button></div>`;
+
+  function send() { now.sent += 1; now.badCodes = 0; now.at = clock(); show('sent'); tick(); arriveText(); }
+  function arriveText() {
+    later(() => { $('#extra').innerHTML = `<div class="sms" role="status"><span class="sms__top">${I(now.call ? 'phone' : 'chat', 'sm')}<span>${now.call ? 'Call from Plainbook' : 'Plainbook'}</span><span>now, on your phone</span></span><p>${now.call ? `“Your code is <b>${code().split('').join(' ')}</b>. I will say it again.”` : `<b>${code()}</b> is your code to sign in to plainbook.example. Do not give it to anybody, not even us.`}</p>${now.call ? '' : '<button type="button" class="ui-btn ui-btn--sm" data-do="fillin">Fill in the code</button>'}</div>`; }, 1100);
+  }
+  views.sent = () => `${title(now.call ? 'Answer your phone' : 'Enter the code', `${now.call ? 'We are calling' : 'We sent a text to'} <b style="white-space: nowrap">${nice()}</b>. <button type="button" class="textbtn ui-link" data-do="change">Change<span class="ui-sr"> the number</span></button>`)}
+    <form class="code" novalidate data-do="code"><div class="ui-field"><label class="ui-label" for="code">Six-digit code</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-describedby="slot" data-focus><p class="slot" id="slot">${now.call ? 'The code works for 10 minutes.' : now.sent > 1 ? `Sent again at ${now.at}. The one before still works.` : 'You are signed in as soon as all six are there.'}</p></div><button type="submit" hidden>Sign in</button></form>
+    <div class="ui-stack foot"><div class="between"><span>Nothing came?</span><button type="button" class="ui-btn ui-btn--sm ui-num" id="again" data-do="again" aria-disabled="true">Send again in ${WAIT} s</button></div>${now.sent > 1 && !now.call ? `<div class="between"><span>Texts do not get through?</span><button type="button" class="ui-btn ui-btn--sm" data-do="call">Call me instead</button></div>` : ''}</div>`;
+  /** Asking again rests for half a minute. After three it stops: more texts will not help. */
+  function tick() {
+    let s = WAIT; const what = now.call ? 'Call again' : 'Send again';
+    if (now.sent >= 3) { const b = $('#again'); b.outerHTML = '<button type="button" class="ui-btn ui-btn--sm" data-do="lost">Sign in another way</button>'; return; }
+    const draw = () => { $('#again').textContent = s > 0 ? `${what} in ${s} s` : what; }; draw();
+    every((stop) => { s -= 1; draw(); if (s <= 0) { stop(); $('#again').removeAttribute('aria-disabled'); } }, 1000);
+  }
+  acts.again = (b) => { if (b.getAttribute('aria-disabled') !== 'true') work(b, send, 600); };
+  acts.call = (b) => { now.call = true; work(b, send, 600); };
+  acts.change = () => { now.call = false; show('ask'); };
+  acts.fillin = (b) => { b.closest('.sms').remove(); const i = $('#code'); if (!i) return; clear(i); i.value = code(); i.focus(); acts.code(); };
+  document.addEventListener('input', (e) => { if (e.target.id === 'code' && digits(e.target.value).length === 6 && !e.target.readOnly) acts.code(); });
+  acts.code = () => {
+    const i = $('#code'), d = digits(i.value); if (i.readOnly) return;
+    if (d.length !== 6) return complain(i, d.length ? `The code has six digits, this has ${d.length}.` : 'Enter the six digits.');
+    i.readOnly = true; window.hf?.announce('Checking the code'); later(() => {
+      i.readOnly = false; if (CODES.slice(0, now.sent).some((c) => digits(c) === d)) return inside();
+      now.badCodes += 1; if (now.badCodes >= 5) return show('used-up');
+      i.select(); complain(i, 'That is not the code we sent. Compare it with the text.');
+    }, 500);
+  };
+  views['used-up'] = () => `${title('That code no longer works', 'Five codes did not match, so we stopped it. A new one takes a moment.')}<div class="ui-stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="again" data-focus>Text me a new code</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="lost">Sign in another way</button></div>`;
+  function inside() { const p = people[whole()]; if (!p) return show('new-here'); if (p.quiet) return show('is-it-you'); enter(p); }
+  const enter = (p, note = '') => { now.sent = 0; arrive({ ...p, note }); };
+
+  /* Numbers get a new owner. After a long quiet time the code alone does not open the old account. */
+  views['is-it-you'] = () => `${title('Is this your account?', `Nobody has used <b style="white-space: nowrap">${nice()}</b> here since March 2025. Phone companies give old numbers to new people.`)}
+    <div class="person"><span class="ui-avatar">B</span><span class="ui-two"><span class="ui-strong">Ben O.</span><small>b•••@postbox.example</small></span></div>
+    <div class="ui-stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="mine" data-focus>Yes, email me to confirm</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="notmine">No, start my own account</button></div>
+    <p class="ui-small foot">With No, Ben’s account stays as it is and loses this number.</p>`;
+  acts.mine = (b) => work(b, () => show('mailed', { to: 'b•••@postbox.example' }), 600);
+  acts.notmine = () => { delete people[whole()]; show('new-here'); };
+  views['new-here'] = () => `${title('What is your name?', `${nice()} is confirmed. This creates your account.`)}<form novalidate data-do="join"><div class="ui-field"><label class="ui-label" for="full">Full name</label><input class="ui-input" id="full" autocomplete="name" data-focus></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Create account</button></form><p class="foot">Already have an account? It has another number. <button type="button" class="textbtn ui-link" data-do="lost">Find it by email</button></p>`;
+  acts.join = (form, b) => { const v = $('#full').value.trim(); if (!v) return complain($('#full'), 'Enter your name.'); people[whole()] = { name: v, email: nice() }; work(b, () => enter(people[whole()], 'Your new account is ready.'), 600); };
+  views.lost = () => `${title('Sign in by email instead', 'We send a link to the address on your account. Then you can give us your new number.')}<form novalidate data-do="mail">${emailField({ focus: true, auto: 'email' })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">${I('mail')}Email me a link</button></form><div><button type="button" class="textbtn ui-link" data-do="change">Back to the mobile number</button></div>`;
+  acts.lost = () => show('lost');
+  acts.mail = (form, b) => { if (readEmail($('#email'))) work(b, () => show('mailed', { to: now.email }), 600); };
+  views.mailed = () => `${title('Check your email', `If <b class="long">${esc(now.to)}</b> has an account, a link is on its way. It works once, for 15 minutes.`)}<button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="change">Back to the mobile number</button>`;
+
+  const anna = { country: 'AU', number: '491570156', typed: '0491 570 156', call: false }, set = (o, then) => () => { Object.assign(now, o, { sent: 0 }); then(); };
+  tries([
+    ['A number we know', '0491 570 156, then use the text', set(anna, () => show('ask'))],
+    ['A number with +44 in front', 'The country changes by itself', () => { Object.assign(now, { country: 'AU', typed: '' }); show('ask'); fill('phone', '+44 7700 900 142'); tidy($('#phone')); }],
+    ['A landline', '02 5550 1234 gets a call', set({ country: 'AU', typed: '02 5550 1234', call: false }, () => show('ask'))],
+    ['A number that changed hands', '0491 570 157', set({ ...anna, number: '491570157', typed: '0491 570 157' }, () => show('ask'))]]);
+  const starts = {
+    ask: () => show('ask'), sent: set(anna, send), 'wrong-code': set(anna, () => { send(); $('#code').value = '481 270'; complain($('#code'), 'That is not the code we sent. Compare it with the text.'); }),
+    'call-me': () => { Object.assign(now, anna, { sent: 1, call: true }); send(); }, 'is-it-you': set({ ...anna, number: '491570157' }, () => show('is-it-you')), 'new-here': set({ ...anna, number: '491570158' }, () => show('new-here')), lost: () => show('lost') };
+
+  $('#mark').innerHTML = LOGO;
+  const begin = ui.state === 'default' ? Object.keys(starts)[0] : ui.state;
+  (starts[begin] ?? Object.values(starts)[0])();
+</script>
+</body>
+</html>

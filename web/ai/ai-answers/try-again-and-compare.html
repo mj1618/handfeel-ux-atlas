@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regenerate and compare answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- question, answer and question box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .said { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; font-size: var(--fs-16); line-height: 26px; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; }
+  .reply ul:not([class]) { display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; font-size: var(--fs-14); line-height: 20px; } .acts > .ui-btn { color: var(--text-muted); }
+  .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  #scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
+  /* ---- this option ---- */
+  .stage { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-6); max-width: 1000px; min-height: 100vh; margin: 0 auto; padding: 32px 32px 24px; } .stage > *, .thread > * { min-width: 0; }
+  .thread { display: grid; gap: var(--sp-5); align-content: start; }
+  .one { display: grid; gap: var(--sp-3); max-width: 680px; }
+  .asked { display: grid; justify-items: end; gap: 2px; justify-self: end; max-width: 88%; min-width: 0; } .asked .said { max-width: 100%; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .row .ui-btn--ghost { color: var(--text-muted); }
+  .pager { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .edit { display: grid; gap: var(--sp-2); width: 100%; } .edit .ui-row { justify-content: flex-end; } .asked:has(.edit) { width: min(100%, 560px); max-width: 100%; }
+  .cmp { display: grid; gap: var(--sp-4); } .cmp__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .cmp__top > p { margin: 0; flex: 1 1 260px; color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .side { display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-4); padding: 16px 20px; min-width: 0; } .side + .side { border-left: 1px solid var(--line); }
+  .side__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; } .side__head h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .side__head small { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .side .reply { align-content: start; } .side__foot { display: flex; align-items: center; min-height: 36px; font-size: var(--fs-14); } .side__foot p { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .only { background: var(--wash-accent); border-radius: 3px; box-shadow: 0 0 0 3px var(--wash-accent); } .key { background: var(--wash-accent); border-radius: 3px; padding: 1px 4px; color: var(--text); }
+  .flip { display: none; } .from { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-14); line-height: 20px; } .from p { margin: 0; flex: 1 1 240px; }
+  .foot { position: sticky; bottom: 0; padding-bottom: 24px; margin-bottom: -24px; background: var(--surface); }
+  @media (max-width: 720px) { .flip { display: flex; } .flip button { flex: 1; } .pair { grid-template-columns: minmax(0, 1fr); } .side + .side { border-left: 0; } .pair[data-show="0"] .side:last-child, .pair[data-show="1"] .side:first-child { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 16px 16px 16px; } .foot { padding-bottom: 16px; margin-bottom: -16px; } .side { padding: 14px; } .side__foot .ui-btn { width: 100%; } .cmp__top .ui-segment, .cmp__top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><div class="thread" id="thread" role="region" aria-label="Questions and answers"></div><div class="foot" id="ask" data-ui-foot></div></main>
+<div class="ui-menu ui-menu--sheet" id="again" popover aria-label="Try again">
+  <button class="ui-menu__item" data-how="same"><i data-ui-icon="refresh"></i><span>The same way</span></button>
+  <button class="ui-menu__item" data-how="short"><i data-ui-icon="minus"></i><span>Shorter</span></button>
+  <button class="ui-menu__item" data-how="long"><i data-ui-icon="list"></i><span>With more detail</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-how="deep"><i data-ui-icon="layers"></i><span>With the Thorough model</span><span class="ui-menu__end">about 15 sec</span></button>
+</div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const QUESTION = 'Why are customers sending things back this month?';
+const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
+function write(el, { done, from = 0, hold = false } = {}) {
+  const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, timer, at = 0;
+  while ((n = walk.nextNode())) if (n.data.trim()) nodes.push([n, n.data, n.data.split(/(?<=\s)/)]);
+  const total = nodes.reduce((s, x) => s + x[2].length, 0), blocks = $$('p, li, tr, ul, table, .acts', el);
+  const draw = () => { let left = at; for (const [t, all, words] of nodes) { t.data = left >= words.length ? all : words.slice(0, Math.max(0, left)).join(''); left -= words.length; } blocks.forEach((b) => { b.hidden = !b.textContent.trim(); }); };
+  const step = () => { at = Math.min(total, at + (calm.matches ? 14 : 2)); draw(); if (at < total) timer = setTimeout(step, calm.matches ? 350 : 55); else done?.(); };
+  at = Math.round(from * total); draw(); if (!hold) step();
+  return { stop() { clearTimeout(timer); }, go: step, get share() { return at / total; } };
+}
+/* The question box: grows with the text, Enter sends, and Send turns into Stop while an answer is on its way. */
+function askBox(host, { label = 'Ask a question', placeholder, send, stop }) {
+  host.innerHTML = `<form class="ask" novalidate><textarea rows="1" aria-label="${esc(label)}" placeholder="${esc(placeholder)}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon"></button></form>`;
+  const form = $('form', host), input = $('textarea', host), btn = $('button', host); let busy = false, since = 0;
+  const draw = () => { input.style.height = '24px'; input.style.height = `${Math.min(144, input.scrollHeight)}px`; btn.classList.toggle('ui-btn--primary', !busy); btn.setAttribute('aria-label', busy ? 'Stop' : 'Send'); btn.innerHTML = icon(busy ? 'stop' : 'arrow-up'); };
+  form.onsubmit = (e) => { e.preventDefault(); if (busy) { if (Date.now() - since > 600) stop?.(); return; } const q = input.value.trim(); if (!q) return input.focus(); input.value = ''; draw(); send(q); }; // a double press on Send must not land on Stop
+  form.onclick = (e) => { if (e.target === form) input.focus(); };
+  input.oninput = draw; input.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!busy) form.requestSubmit(); } if (e.key === 'Escape' && busy) stop?.(); };
+  draw(); return { input, busy(on) { busy = on; since = Date.now(); draw(); }, fill(text) { input.value = text; draw(); input.focus(); } };
+}
+/* ---- this option ---- */
+/* Every answer is a list of statements, so that two answers can be compared statement by statement. */
+const TALK = {
+  why: {
+    same: ['<b>Mostly because things arrive broken.</b>', 'That was the reason for 31 of the 96 returns since 1 December, and 19 of them were the glass carafe.', 'Wrong size comes second with 22.', '12 customers gave no reason.'],
+    short: ['<b>Mostly because things arrive broken.</b>', 'That was the reason for 31 of the 96 returns since 1 December, and 19 of them were the glass carafe.'],
+    long: ['<b>Mostly because things arrive broken.</b>', 'That was the reason for 31 of the 96 returns since 1 December, and 19 of them were the glass carafe.', 'Wrong size comes second with 22.', 'Then changed their mind (14), arrived too late (9) and does not work (8).', '12 customers gave no reason.'],
+    deep: ['<b>Mostly because things arrive broken.</b>', 'That was the reason for 31 of the 96 returns since 1 December, and 19 of them were the glass carafe.', 'It began on 10 December, when the carafe moved to a smaller box: 1 came back broken before that day, 18 after it.', 'Wrong size comes second with 22.', 'Going back to the old box for a week would show whether the box is the cause.'] },
+  carafe: {
+    same: ['<b>Its box, most likely.</b>', 'The carafe moved to a smaller box without padding on 10 December.', 'Before that, 1 came back broken. Since then it is 18.'],
+    short: ['<b>Its box, most likely.</b>', 'Before that, 1 came back broken. Since then it is 18.'],
+    long: ['<b>Its box, most likely.</b>', 'The carafe moved to a smaller box without padding on 10 December.', 'Before that, 1 came back broken. Since then it is 18.', 'Customers write “smashed on arrival” and “the box had nothing inside to protect it”.'],
+    deep: ['<b>Its box, most likely.</b>', 'The carafe moved to a smaller box without padding on 10 December.', 'Before that, 1 came back broken. Since then it is 18.', 'The other glass, the tumblers, kept its box and did not break more often.'] },
+  size: {
+    same: ['<b>The linen apron.</b>', '15 of the 22 wrong sizes are aprons, and most say it is too long.'],
+    short: ['<b>The linen apron.</b>'],
+    long: ['<b>The linen apron.</b>', '15 of the 22 wrong sizes are aprons, and most say it is too long.', 'The product page shows no length in centimetres.'],
+    deep: ['<b>The linen apron.</b>', '15 of the 22 wrong sizes are aprons, and most say it is too long.', 'Customers who took M asked for L because of the straps, not the length.'] },
+  unknown: { same: ['<b>I do not know that.</b>', 'I can only see your orders and returns, and the answer is not in there.'] } };
+const topic = (q) => /carafe|broken|break|box/i.test(q) ? 'carafe' : /size|apron|fit/i.test(q) ? 'size' : /why|return|back|reason/i.test(q) ? 'why' : 'unknown';
+const HOW = { same: 'Quick model', short: 'Quick model, shorter', long: 'Quick model, more detail', deep: 'Thorough model' }, SECS = { same: 4, short: 2, long: 6, deep: 15 };
+const answer = (q, how = 'same') => ({ how, said: TALK[topic(q)][how] ?? TALK.unknown.same, next: null });
+/* A question has versions, each version has answers, and each answer keeps the chat that followed it. */
+const newTurn = (q, hows = ['same']) => ({ v: 0, vs: [{ q, at: hows.length - 1, as: hows.map((h) => answer(q, h)), view: 'one', pair: null }] });
+const thread = $('#thread'), menu = $('#again'), narrow = matchMedia('(max-width: 720px)'); let root, first, box, work = null, editing = null, forTurn, failNext = false;
+const cur = (t) => t.vs[t.v], path = () => { const l = []; for (let t = root; t; t = cur(t).as[cur(t).at].next) l.push(t); return l; };
+const pager = (kind, at, of, name) => of < 2 ? '' : `<span class="pager" role="group" aria-label="${name}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-${kind}="-1" aria-label="${name} before" ${at ? '' : 'disabled'}>${icon('chevron-left', 'sm')}</button><span>${at + 1} of ${of}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-${kind}="1" aria-label="Next ${name.toLowerCase()}" ${at < of - 1 ? '' : 'disabled'}>${icon('chevron-right', 'sm')}</button></span>`;
+const body = (a, other) => `<div class="reply" data-body>${a.said.map((s) => `<p>${other && !other.said.includes(s) ? `<span class="only">${s}</span><span class="ui-sr"> (only in this answer)</span>` : s}</p>`).join('')}</div>`;
+const againBtn = (label) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-again aria-haspopup="menu">${icon('refresh', 'sm')}${label}${icon('chevron-down', 'sm')}</button>`;
+const seg = (view) => `<span class="ui-segment" role="group" aria-label="Show answers"><button aria-pressed="${view === 'one'}" data-view="one">One at a time</button><button aria-pressed="${view === 'two'}" data-view="two">Side by side</button></span>`;
+function turnHtml(t, i) {
+  const c = cur(t), a = c.as[c.at], busy = work?.t === t, n = c.as.length;
+  const q = editing === t ? `<form class="edit"><textarea class="ui-textarea" rows="2" aria-label="Change your question">${esc(c.q)}</textarea><div class="ui-row"><button type="button" class="ui-btn ui-btn--sm" data-cancel>Cancel</button><button class="ui-btn ui-btn--sm ui-btn--primary">Ask this instead</button></div></form>`
+    : `<div class="said">${esc(c.q)}</div><div class="row">${pager('q', t.v, t.vs.length, 'Question')}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-edit data-ui-tip="Change the question" data-ui-tip-side="bottom" ${work ? 'disabled' : ''}>${icon('edit', 'sm')}</button></div>`;
+  let out;
+  if (c.view === 'two' && n > 1) {
+    const [l, r] = c.pair, side = (k, s) => { const x = c.as[k], o = c.as[s ? l : r], w = busy && k === c.at, on = k === c.at; return `<section class="side" aria-label="Answer ${k + 1}"><div class="side__head"><h3>${n > 2 ? `<button class="ui-btn ui-btn--sm" data-pick="${s}" aria-haspopup="menu">Answer ${k + 1}${icon('chevron-down', 'sm')}</button>` : `Answer ${k + 1}`}</h3><small>${HOW[x.how]}, ${SECS[x.how]} sec</small></div>${body(x, w || (busy && c.at === (s ? l : r)) || x.stop || o.stop ? null : o)}<div class="side__foot">${w ? '<p class="ui-muted">Writing</p>' : on ? `<p>${icon('check', 'sm')}The chat goes on from this answer</p>` : `<button class="ui-btn" data-take="${k}" ${work ? 'disabled' : ''}>Go on from this answer</button>`}</div></section>`; };
+    out = `<div class="cmp"><div class="cmp__top">${seg('two')}<p>${busy ? 'The new answer is on its way.' : '<span class="key">Marked</span> is what only one of them says.'}</p>${busy ? '' : againBtn('Try again')}</div><span class="ui-segment flip" role="group" aria-label="Which answer"><button data-flip="0" aria-pressed="${!c.flip}">Answer ${l + 1}</button><button data-flip="1" aria-pressed="${!!c.flip}">Answer ${r + 1}</button></span><div class="pair" data-show="${c.flip ? 1 : 0}">${side(l, 0)}${side(r, 1)}</div></div>`;
+  } else out = `<div class="one">${body(a)}${a.stop && !busy ? '<p class="row">You stopped it here.</p>' : ''}${busy ? '' : `<div class="row" style="margin-left:-8px"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-copy aria-label="Copy the answer">${icon('copy')}</button>${againBtn('Try again')}${pager('a', c.at, n, 'Answer')}${n > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-view="two">${icon('columns', 'sm')}Compare</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-fork>${icon('chat', 'sm')}New chat from here</button></div>`}</div>`;
+  return `<div class="asked" data-t="${i}">${q}</div><div data-t="${i}">${out}${c.failed ? `<div class="ui-alert ui-alert--bad" style="margin-top:12px" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">No new answer came back</p><p>The connection dropped. Answer ${n} is still here, and nothing was changed.</p></div><button class="ui-btn ui-btn--sm" data-retry>Try again</button></div>` : ''}</div>`;
+}
+function draw(focus) {
+  const kept = first ? `<div class="from">${icon('chat')}<p>New chat, copied up to answer ${first.n}. The first chat is unchanged.</p><button class="ui-btn ui-btn--sm" data-home>Back to the first chat</button></div>` : '';
+  thread.innerHTML = kept + path().map(turnHtml).join('');
+  const list = path(), last = list.at(-1), c = cur(last); box.input.placeholder = c.as.length > 1 ? `Go on from answer ${c.at + 1}` : 'Ask about your returns';
+  path().forEach((t, i) => { const c = cur(t), a = c.as[c.at]; if (a.stop && work?.t !== t && c.view === 'one') write($(`div[data-t="${i}"]:not(.asked) [data-body]`), { from: a.stop, hold: true }); });
+  if (focus) $(focus, thread)?.focus({ preventScroll: true });
+}
+const elOf = (t) => $(`div[data-t="${path().indexOf(t)}"]:not(.asked)`, thread);
+/* Writes the newest answer of a question. The older ones stay as they are. */
+function begin(t, { hold = false, from = 0, focus } = {}) {
+  const c = cur(t); work = { t }; draw(); box.busy(true); ui.say('The answer is on its way');
+  const host = elOf(t), k = c.view === 'two' ? c.pair.indexOf(c.at) : 0, el = $$('[data-body]', host)[k];
+  if (narrow.matches && c.view === 'two') { c.flip = k; $('.pair', host).dataset.show = k; $$('[data-flip]', host).forEach((b, i) => b.setAttribute('aria-pressed', i === k)); }
+  work.w = write(el, { hold, from, done() { work = null; box.busy(false); draw(); ui.say(`Answer ${c.at + 1} is ready`); if (focus) $('[data-again]', elOf(t))?.focus({ preventScroll: true }); } });
+  if (!hold) elOf(t).scrollIntoView({ block: 'nearest' });
+}
+function stop() { if (!work?.w) return; const { t, w } = work; w.stop(); const c = cur(t); c.as[c.at].stop = Math.max(.05, w.share); work = null; box.busy(false); if (c.view === 'two') c.view = 'one'; draw('[data-again]'); ui.say('Stopped. What was written is kept.'); }
+function again(t, how) {
+  const c = cur(t); c.failed = false; if (failNext) { failNext = false; c.failed = how; draw('[data-retry]'); return; }
+  const before = c.at; c.as.push(answer(c.q, how)); c.at = c.as.length - 1; if (c.view === 'two') c.pair = [before, c.at]; begin(t, { focus: true });
+}
+const compare = (c, a = c.at ? c.at - 1 : 0, b = c.at || 1) => { c.view = 'two'; c.pair = [a, b]; c.flip = c.at === b ? 1 : 0; };
+const pickMenu = document.createElement('div'); pickMenu.className = 'ui-menu'; pickMenu.id = 'pick'; pickMenu.popover = 'auto'; pickMenu.setAttribute('aria-label', 'Which answer'); document.body.append(pickMenu);
+thread.onclick = (e) => {
+  const b = e.target.closest('button'), i = +b?.closest('[data-t]')?.dataset.t, t = path()[i], d = b?.dataset; if (!b) return;
+  if ('home' in d) { root = first.root; first = null; draw('[data-again]'); return; } if (!t) return; const c = cur(t);
+  if ('again' in d) { forTurn = t; ui.show(menu, b); $('button', menu).focus({ preventScroll: true }); }
+  if ('retry' in d) again(t, c.failed);
+  if (work && !('flip' in d)) return;
+  if (d.a) { c.at += +d.a; draw(); ($(`[data-a="${d.a}"]:not(:disabled)`, elOf(t)) ?? $('[data-a]:not(:disabled)', elOf(t))).focus({ preventScroll: true }); ui.say(`Answer ${c.at + 1} of ${c.as.length}`); }
+  if (d.q) { t.v += +d.q; editing = null; draw(); const h = $(`.asked[data-t="${i}"]`); ($(`[data-q="${d.q}"]:not(:disabled)`, h) ?? $('[data-q]:not(:disabled)', h)).focus({ preventScroll: true }); ui.say(`Question ${t.v + 1} of ${t.vs.length}`); }
+  if (d.view === 'two') { compare(c); draw(); $('[data-view="two"]', elOf(t)).focus({ preventScroll: true }); elOf(t).scrollIntoView({ block: 'nearest' }); } if (d.view === 'one') { c.view = 'one'; draw(); $('[data-view="two"]', elOf(t)).focus({ preventScroll: true }); }
+  if (d.take) { c.at = +d.take; draw(); ui.say(`The chat goes on from answer ${c.at + 1}`); box.input.focus({ preventScroll: true }); }
+  if (d.flip) { c.flip = +d.flip; $('.pair', elOf(t)).dataset.show = d.flip; $$('[data-flip]', elOf(t)).forEach((x) => x.setAttribute('aria-pressed', x === b)); }
+  if (d.pick) { const s = +d.pick; pickMenu.innerHTML = c.as.map((x, k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${c.pair[s] === k}" ${c.pair[1 - s] === k ? 'disabled' : ''} data-k="${k}">${icon('check')}<span>Answer ${k + 1}</span><span class="ui-menu__end">${HOW[x.how]}</span></button>`).join(''); pickMenu.onclick = (ev) => { const k = ev.target.closest('[data-k]')?.dataset.k; if (k == null) return; ui.hide(pickMenu); c.pair[s] = +k; draw(); $(`[data-pick="${s}"]`, elOf(t)).focus({ preventScroll: true }); }; ui.show(pickMenu, b); $('[aria-checked="true"]', pickMenu)?.focus({ preventScroll: true }); }
+  if ('copy' in d) { navigator.clipboard?.writeText($('[data-body]', elOf(t)).innerText.trim()).catch(() => {}); b.innerHTML = icon('check'); ui.say('Copied'); setTimeout(() => { b.innerHTML = icon('copy'); }, 1600); }
+  if ('edit' in d) { editing = t; draw(); const f = $('.edit textarea'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+  if ('cancel' in d) { editing = null; draw(); $(`.asked[data-t="${i}"] [data-edit]`).focus(); }
+  if ('fork' in d) { const keep = path().slice(0, i + 1), copy = keep.map((x) => ({ v: 0, vs: [{ q: cur(x).q, at: 0, view: 'one', pair: null, as: [{ ...cur(x).as[cur(x).at], next: null }] }] })); copy.forEach((x, k) => { if (k) copy[k - 1].vs[0].as[0].next = x; }); first = { root: first?.root ?? root, n: c.at + 1 }; root = copy[0]; draw(); ui.say('New chat. The first chat is unchanged.'); box.input.focus({ preventScroll: true }); }
+};
+thread.onsubmit = (e) => { e.preventDefault(); const q = $('textarea', e.target).value.trim(), t = editing; if (!q) return $('textarea', e.target).focus(); editing = null; if (q === cur(t).q) return draw('[data-edit]'); t.vs.push({ q, at: 0, as: [answer(q)], view: 'one', pair: null }); t.v = t.vs.length - 1; begin(t, { focus: true }); };
+thread.onkeydown = (e) => { if (!e.target.matches('.edit textarea')) return; if (e.key === 'Escape') { e.preventDefault(); $('[data-cancel]').click(); } if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !touch.matches) { e.preventDefault(); e.target.form.requestSubmit(); } };
+menu.onclick = (e) => { const how = e.target.closest('[data-how]')?.dataset.how; if (how) { ui.hide(menu); again(forTurn, how); } };
+box = askBox($('#ask'), { placeholder: 'Ask about your returns', send(q) { const last = path().at(-1), t = newTurn(q); cur(last).as[cur(last).at].next = t; begin(t); }, stop });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; work?.w?.stop(); work = null; editing = null; first = null; failNext = false; box.busy(false);
+  root = newTurn(QUESTION, s === 'one-answer' || s === 'failed' ? ['same'] : ['same', 'short', 'deep']); const c = cur(root);
+  if (s === 'default') compare(c, 0, 2);
+  if (s === 'writing') { c.as.splice(1, 1); c.at = 1; compare(c, 0, 1); return begin(root, { hold: true, from: .55 }); }
+  if (s === 'question-changed') { c.as[2].next = newTurn('What is wrong with the carafe?'); root.vs.push({ q: 'Which product comes back in the wrong size?', at: 0, as: [answer('size')], view: 'one', pair: null }); root.v = 1; }
+  if (s === 'new-chat') { first = { root, n: 3 }; root = newTurn(QUESTION, ['deep']); }
+  if (s === 'failed') c.failed = 'deep';
+  draw();
+});
+</script>
+</body>
+</html>

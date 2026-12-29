@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recently viewed products</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: page, pictures ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1184px; margin-inline: auto; padding: 32px; }
+.pic { display: block; flex: none; border-radius: var(--r-md); background: var(--tile); overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; }
+.name { color: var(--text); font-weight: var(--fw-strong); text-decoration: none; overflow-wrap: anywhere; } a.name { display: inline-block; padding-block: 2px; margin-block: -2px; } a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); }
+.textbtn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; min-height: 24px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 28px; } .textbtn { min-height: 44px; } }
+/* Flat drawings, coloured from the theme. --ink stays dark and --paper light in every theme. */
+:root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, var(--c6) 7%, var(--surface-2)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 92%, var(--bg)); --tile: color-mix(in oklab, var(--ink) 34%, var(--paper)); }
+:root { --leaf: color-mix(in oklab, var(--c6) 74%, var(--ink)); --steel: color-mix(in oklab, var(--ink) 30%, var(--paper)); --coal: color-mix(in oklab, var(--ink) 84%, var(--paper)); --wood: color-mix(in oklab, var(--c4) 50%, color-mix(in oklab, var(--c2) 40%, var(--paper))); }
+.pic .l { fill: var(--leaf); } .pic .ll { fill: color-mix(in oklab, var(--c6) 62%, var(--paper)); } .pic .ld { fill: color-mix(in oklab, var(--leaf) 74%, var(--ink)); }
+.pic .c { fill: var(--coal); } .pic .cl { fill: color-mix(in oklab, var(--ink) 66%, var(--paper)); } .pic .s { fill: var(--steel); } .pic .sd { fill: color-mix(in oklab, var(--ink) 46%, var(--paper)); } .pic .w { fill: var(--paper); } .pic .o { fill: var(--wood); } .pic .y { fill: color-mix(in oklab, var(--c4) 72%, var(--paper)); } .pic .r { fill: color-mix(in oklab, var(--c2) 70%, var(--paper)); } .pic .b { fill: color-mix(in oklab, var(--c1) 40%, var(--paper)); }
+.pic .n { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic .n-c { stroke: var(--coal); } .pic .n-l { stroke: var(--leaf); } .pic .n-s { stroke: var(--steel); } .pic .n-sd { stroke: color-mix(in oklab, var(--ink) 46%, var(--paper)); } .pic .n-o { stroke: var(--wood); } .pic .n-w { stroke: var(--paper); }
+
+/* ==== This option ==== */
+.wrap { padding-bottom: 72px; }
+.rec__head { display: flex; align-items: flex-end; gap: 12px 16px; margin-bottom: 16px; } .rec__head > div:first-child { flex: 1; min-width: 0; } .rec h2 { font-size: var(--fs-20); line-height: var(--lh-20); letter-spacing: -.01em; }
+.rec__go { display: flex; align-items: center; gap: 8px; flex: none; }
+.strip { --n: 5; --gap: 20px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px; margin: -4px; scroll-padding-left: 4px; } .strip::-webkit-scrollbar { display: none; }
+.strip > li { position: relative; flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); min-width: 0; scroll-snap-align: start; display: grid; align-content: start; gap: 2px; }
+.strip .pic { aspect-ratio: 4 / 3; margin-bottom: 8px; } .strip .name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .strip .name:focus-visible { outline: none; } .strip .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.when { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.price { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .price s { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+.new { color: var(--good); font-size: var(--fs-13); line-height: var(--lh-13); } .out { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.gone { position: absolute; z-index: 1; top: 6px; right: 6px; } .gone.ui-btn { background: var(--surface); }
+/* the page you left */
+.go-on { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--line); } .go-on .pic { aspect-ratio: 4 / 3; } .go-on__text { display: grid; gap: 14px; } .go-on h2 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; }
+/* all of them */
+.day { padding: 18px 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .day:first-child { padding-top: 0; }
+.all li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .all .pic { width: 64px; height: 48px; } .all .facts { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+.keep { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; width: 100%; } .foot { display: grid; gap: 14px; width: 100%; }
+@media (max-width: 960px) { .strip { --n: 3.4; } }
+@media (max-width: 640px) { .rec__go .arrows { display: none; } .rec__go .ui-num { display: none; } .strip { --n: 2.3; --gap: 12px; margin-inline: -16px; padding-inline: 16px; scroll-padding-left: 16px; } .go-on { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 32px; padding-bottom: 28px; } .go-on .ui-btn { flex: 1; } .rec__head { align-items: center; } }
+.arrows { display: flex; gap: 8px; } .arrows[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Products you looked at in this shop</h1>
+  <section class="go-on" id="goon" aria-labelledby="go-h" hidden></section>
+  <section class="rec" id="rec" aria-labelledby="rec-h">
+    <div class="rec__head"><div><h2 id="rec-h">Recently viewed</h2></div>
+      <div class="rec__go"><span class="ui-small ui-muted ui-num" id="count"></span><button class="ui-btn" id="see" aria-haspopup="dialog"></button><span class="arrows"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Show the ones you saw later"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Show the ones you saw earlier"><i data-ui-icon="chevron-right"></i></button></span></div></div>
+    <ul class="strip" id="strip"></ul>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="all" aria-labelledby="all-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="all-h">Recently viewed</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="all-body"></div>
+  <div class="ui-dialog__foot"><div class="foot"><label class="keep"><span>Remember what I look at<br><span class="ui-small ui-muted">On this device, for 30 days</span></span><input class="ui-switch" type="checkbox" role="switch" id="keep" checked></label><button class="ui-btn ui-btn--block" id="clear">Clear the list</button></div></div></dialog>
+<script>
+/* ==== Shared by all options of this type: the products and their pictures ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* The pictures need to know whether the theme is dark: their ink stays dark. */
+const tone = () => document.documentElement.toggleAttribute('data-dark', getComputedStyle(document.documentElement).colorScheme.includes('dark')); tone(); window.hf?.on?.('theme', () => requestAnimationFrame(tone));
+const svg = (s) => `<svg viewBox="0 0 120 90" aria-hidden="true">${s}</svg>`;
+/* A bar with teeth on both sides, from x, len long. */
+const blade = (x, y, len) => { let t = ''; for (let i = 3; i < len - 3; i += 6) t += `<path class="sd" d="M${x + i} ${y - 2.6}l1-3.6h2l1 3.6zM${x + i + 2} ${y + 2.6}l1 3.6h2l1-3.6z"/>`; return `${t}<rect class="s" x="${x}" y="${y - 3}" width="${len}" height="6" rx="2"/><rect class="sd" x="${x}" y="${y - .5}" width="${len - 4}" height="1"/>`; };
+const pack = (x, y, s = 1, words = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path class="cl" d="M4 0h20v5H4z"/><rect class="c" y="4" width="28" height="17" rx="3"/><rect class="l" y="9" width="28" height="7"/>${words ? `<rect class="w" x="4" y="11.5" width="9" height="2" rx="1"/><circle class="w" cx="19" cy="12.5" r="1"/><circle class="w" cx="22.5" cy="12.5" r="1"/>` : ''}</g>`;
+const trimmer = (len, { cable, turn = -14, body = 'l', petrol, needs, packed } = {}) => svg(`<g transform="rotate(${turn} 60 45)">${blade(47, 50, len)}<path class="n n-c" stroke-width="4.5" d="M36 44V29q0-4 4-4h5q4 0 4 4v15"/><path class="c" d="M44 36h4q2 0 2 2v22q0 2-2 2h-4z"/><path class="n n-c" stroke-width="5" d="M22 45H11q-4 0-4 4v5q0 4 4 4h11"/><path class="${body}" d="M18 41q0-3 3-3h22q3 0 3 3v17q0 3-3 3H21q-3 0-3-3z"/><path class="ld" d="M23 55h18v1.8H23zM23 51.5h18v1.8H23z"/><rect class="w" x="23" y="42.5" width="11" height="3" rx="1.5"/>${cable ? '<path class="n n-c" stroke-width="2" d="M7 52C-2 54 2 70 12 70s16 4 24 6"/>' : petrol ? '<rect class="c" x="20" y="29" width="13" height="10" rx="2"/><rect class="r" x="20" y="60" width="19" height="9" rx="3"/>' : packed ? pack(19, 59, .72) : needs ? '<rect class="cl" x="20" y="60" width="18" height="3"/><rect class="n n-c" x="18.5" y="65" width="21" height="14" rx="2.5" stroke-width="1.2" stroke-dasharray="2.6 2.6"/>' : '<rect class="cl" x="20" y="60" width="18" height="4" rx="1"/>'}</g>`);
+const ART = {
+  trimmer: trimmer(58), needs: trimmer(58, { needs: 1 }), ready: trimmer(58, { packed: 1 }), short: trimmer(40), long: trimmer(70), corded: trimmer(64, { cable: 1 }), quiet: trimmer(56, { body: 'll' }), petrol: trimmer(64, { petrol: 1 }),
+  pole: svg(`<g transform="rotate(-34 60 45)"><path class="n n-sd" stroke-width="3.5" d="M8 47h74"/><rect class="l" x="0" y="41" width="22" height="12" rx="3"/><rect class="cl" x="-4" y="42" width="5" height="10" rx="1"/><rect class="c" x="40" y="43.5" width="14" height="7" rx="3"/><rect class="l" x="78" y="41" width="13" height="12" rx="3"/>${blade(90, 47, 26)}</g>`),
+  mini: svg(`<g transform="rotate(-14 60 45)">${blade(58, 48, 34)}<path class="l" d="M22 40q0-4 4-4h28q5 0 5 5v10q0 5-5 5H40l-4 14q-1 3-4 3h-7q-3 0-2-3z"/><rect class="w" x="42" y="41" width="10" height="3" rx="1.5"/></g>`),
+  shears: svg('<g transform="rotate(-20 60 45)"><path class="s" d="M54 41l50-8q4 0 2 3L56 50z"/><path class="sd" d="M54 49l50 8q4 0 2-3L56 40z"/><path class="n n-o" stroke-width="6" d="M46 41L14 28M46 49L14 62"/><path class="n n-c" stroke-width="4" d="M44 40.5l10 4M44 49.5l10-4"/><circle class="c" cx="56" cy="45" r="4"/><circle class="s" cx="56" cy="45" r="1.5"/></g>'),
+  set: svg(`<path class="n n-c" stroke-width="2" d="M88 68c12 0 14-6 14-14"/><rect class="c" x="26" y="54" width="62" height="20" rx="4"/><rect class="cl" x="30" y="50" width="46" height="6" rx="2"/><circle class="ll" cx="80" cy="64" r="2"/><rect class="w" x="32" y="63" width="14" height="2.5" rx="1"/>${pack(29, 17, 1.650, 1)}`),
+  gloves: svg('<g transform="rotate(12 78 46)"><path class="ld" d="M62 66V38q0-3 3-3t3 3V24q0-3.5 3.2-3.5T74.5 24v-3q0-3.5 3.3-3.5T81 21v3q0-3 3-3t3.2 3v6q0-2.5 2.8-2.5T93 30v36z"/><rect class="c" x="61" y="64" width="33" height="11" rx="3"/></g><g transform="rotate(-10 42 46)"><path class="l" d="M56 66V42q0-3-3-3t-3 3V25q0-3.5-3.2-3.5T43.5 25v-3q0-3.5-3.3-3.5T37 22v3q0-3-3-3t-3.2 3v6q0-2.5-2.8-2.5T25 31v35z"/><path class="ld" d="M37 26h.8v16H37zM43.2 26h.8v16h-.8zM30.6 32h.8v11h-.8z"/><rect class="c" x="24" y="64" width="33" height="11" rx="3"/><rect class="w" x="28" y="68" width="11" height="3" rx="1.5"/></g>'),
+  oil: svg('<path class="c" d="M57 8h6l1.5 12h-9z"/><rect class="cl" x="50" y="20" width="20" height="8" rx="2"/><path class="y" d="M46 32q0-4 4-4h20q4 0 4 4v44q0 5-5 5H51q-5 0-5-5z"/><rect class="w" x="46" y="42" width="28" height="26"/><path class="l" d="M60 45.5c4 5.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5.5 6-11z"/>'),
+  cover: svg('<g transform="rotate(-14 60 45)"><rect class="c" x="22" y="37" width="82" height="17" rx="5"/><path class="cl" d="M28 41h70v2H28zM28 48h70v2H28z"/><rect class="l" x="14" y="35" width="14" height="21" rx="4"/><circle class="w" cx="98" cy="45.5" r="2.5"/></g>'),
+  glasses: svg('<path class="n n-c" stroke-width="4" d="M20 42l-6-10M100 42l6-10M54 42q6-5 12 0"/><path class="b" d="M18 38h38v10q0 15-17 15T18 50zM102 38H64v10q0 15 17 15t21-13z"/><path class="n n-c" stroke-width="3" d="M18 38h38v10q0 15-17 15T18 50zM102 38H64v10q0 15 17 15t21-13z"/><path class="n n-w" stroke-width="2.5" d="M26 45l6-1M72 45l6-1"/>'),
+  bag: svg('<path class="ll" d="M36 18q3-5 6-2t6-1 6 2 6-2 7 2 6-1 6 3v10H35z"/><path class="l" d="M30 26h60l-6 50q-.5 5-6 5H42q-5.5 0-6-5z"/><path class="n n-c" stroke-width="3" d="M44 34q0 14 16 14t16-14"/><rect class="w" x="48" y="58" width="24" height="9" rx="2"/><rect class="l" x="52" y="61.5" width="16" height="2" rx="1"/>'),
+};
+const pic = (id) => `<span class="pic">${ART[id]}</span>`;
+
+/* ==== This option ==== */
+/* Newest first. ago: days since it was opened. saw: the price on that day, when it was another. */
+let SEEN = [
+  { art: 'long', name: 'Cordless hedge trimmer, 65 cm', price: 239, saw: 259, ago: 0, at: '9:42 am' },
+  { art: 'pole', name: 'Long-reach hedge trimmer, 45 cm', price: 259, ago: 0, at: '9:31 am' },
+  { art: 'gloves', name: 'Work gloves', price: 18, ago: 1, at: '6:15 pm' },
+  { art: 'petrol', name: 'Petrol hedge trimmer, 60 cm', price: 399, ago: 1, at: '6:02 pm', out: 'Sold out, back 14 January' },
+  { art: 'short', name: 'Cordless hedge trimmer, 45 cm', price: 149, ago: 3, at: '8:20 pm' },
+  { art: 'shears', name: 'Hand shears with ash handles', price: 39, ago: 3, at: '8:12 pm' },
+  { art: 'bag', name: 'Garden waste bag, 270 l', price: 22, ago: 6, at: '11:05 am' },
+  { art: 'corded', name: 'Corded hedge trimmer, 60 cm', price: 129, saw: 119, ago: 6, at: '10:58 am' },
+  { art: 'mini', name: 'Cordless shrub shears, 20 cm', price: 89, ago: 12, at: '7:40 pm' },
+  { art: 'oil', name: 'Blade oil, 250 ml', price: 12, ago: 12, at: '7:33 pm' },
+  { art: 'quiet', name: 'Quiet cordless hedge trimmer, 50 cm', price: 219, ago: 19, at: '1:26 pm' },
+  { art: 'glasses', name: 'Safety glasses', price: 16, ago: 19, at: '1:20 pm' },
+].map((p, i) => ({ ...p, id: String(i) }));
+const MAX = 10, st = ui.state, strip = $('#strip'), [back, on] = $$('[data-go]');
+if (st === 'few') SEEN = SEEN.slice(0, 2);
+if (st === 'empty') SEEN = [];
+if (st === 'coming-back') SEEN = SEEN.map((p) => ({ ...p, ago: p.ago + 2 })); /* the last visit was on Saturday */
+const date = (n) => ui.date.addDays(ui.date.today(), -n), dayName = (n) => n === 0 ? 'Today' : n === 1 ? 'Yesterday' : n < 7 ? ui.date.DAYS[date(n).getDay()] : `${date(n).getDate()} ${ui.date.MONTHS[date(n).getMonth()]}`;
+/* Only news is told: cheaper, dearer or gone since the day you looked. */
+const news = (p) => p.out ? `<span class="out">${p.out}</span>` : p.saw > p.price ? `<span class="new">${ui.money(p.saw - p.price)} less than when you looked</span>` : p.saw ? `<span class="out">Was ${ui.money(p.saw)} when you looked</span>` : '';
+const cross = (p) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm gone" data-drop="${p.id}" aria-label="Take ${p.name} off the list">${ui.icon('x', 'sm')}</button>`;
+function draw() {
+  const x = strip.scrollLeft, row = SEEN.slice(0, MAX);
+  strip.innerHTML = row.map((p) => `<li>${pic(p.art)}<a class="name" href="#product">${p.name}</a><span class="price">${ui.money(p.price)}</span>${news(p)}<span class="when">${dayName(p.ago)}</span>${cross(p)}</li>`).join('');
+  strip.scrollLeft = x; $('#rec').hidden = !SEEN.length; $('#see').textContent = `See all ${SEEN.length}`; $('#see').hidden = SEEN.length < 5; arrows();
+  let last = ''; $('#all-body').innerHTML = SEEN.length ? SEEN.map((p, i) => { const d = dayName(p.ago), head = d === last ? '' : `${i ? '</ul>' : ''}<h3 class="day">${d}</h3><ul class="all">`; last = d; return `${head}<li>${pic(p.art)}<div><a class="name" href="#product">${p.name}</a><span class="facts"><span class="price">${ui.money(p.price)}</span>${news(p)}<span class="when">${p.at}</span></span></div>${cross(p).replace(' gone', '')}</li>`; }).join('') + '</ul>' : '<div class="ui-empty"><h3>Nothing here yet</h3><p>Every product you open is kept here, so you can find it again.</p></div>';
+  $('#clear').hidden = !SEEN.length;
+}
+const step = () => strip.children.length > 1 ? strip.children[1].offsetLeft - strip.children[0].offsetLeft : 1;
+const fits = () => Math.max(1, Math.floor((strip.clientWidth - 8 + parseFloat(getComputedStyle(strip).columnGap)) / step() + .1));
+function arrows() {
+  const n = strip.children.length, fit = fits(), end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4, from = end ? Math.max(1, n - fit + 1) : Math.round(strip.scrollLeft / step()) + 1;
+  $('.arrows').hidden = n <= fit; $('#count').textContent = n <= fit ? '' : `${from} to ${Math.min(n, from + fit - 1)}`; back.setAttribute('aria-disabled', strip.scrollLeft < 4); on.setAttribute('aria-disabled', end);
+}
+for (const b of [back, on]) b.onclick = () => { if (b.getAttribute('aria-disabled') !== 'true') strip.scrollBy({ left: b.dataset.go * fits() * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+strip.addEventListener('scroll', arrows, { passive: true }); new ResizeObserver(arrows).observe(strip);
+$('#see').onclick = () => ui.open('all', $('#see'));
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href="#product"]'); if (a) { e.preventDefault(); ui.toast(`Opens the page of: ${a.textContent}`); return; }
+  const b = e.target.closest('[data-drop]'); if (!b) return;
+  const i = SEEN.findIndex((p) => p.id === b.dataset.drop), p = SEEN[i], box = b.closest('dialog, .strip'); SEEN.splice(i, 1); draw();
+  const next = $$('[data-drop]', box)[Math.min(i, $$('[data-drop]', box).length - 1)]; (next || $('[data-ui-close]', $('#all')))?.focus({ preventScroll: true });
+  ui.toast(`${p.name} taken off the list`, { action: 'Undo', onAction() { SEEN.splice(i, 0, p); draw(); } });
+});
+$('#clear').onclick = () => { const old = SEEN; SEEN = []; draw(); $('#all [data-ui-close]').focus(); ui.toast('List cleared', { action: 'Undo', onAction() { SEEN = old; draw(); } }); };
+$('#keep').onchange = (e) => ui.toast(e.target.checked ? 'What you open is kept from now on' : 'What you open from now on is not kept');
+/* Coming back after a day or more: the page you left stands first, on the home page. */
+if (st === 'coming-back') {
+  const g = $('#goon'); g.hidden = false; $('#rec-h').textContent = 'You also looked at';
+  g.innerHTML = `${pic('needs')}<div class="go-on__text"><div><p class="when">Pick up where you left off on Saturday</p><h2 id="go-h">Cordless hedge trimmer, 55 cm</h2></div><p><span class="price">$189.00</span> with the battery and charger still to choose. You had compared it with the 45 cm and the 65 cm.</p><p class="say say--good">${ui.icon('check', 'sm')}<span>In stock. Same price as on Saturday.</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="goon-yes">Continue</button><button class="ui-btn ui-btn--lg" id="goon-no">Not now</button></div></div>`;
+  $('#goon-yes').onclick = () => ui.toast('Opens the trimmer, at the choice of battery');
+  $('#goon-no').onclick = () => { g.hidden = true; $('#rec-h').textContent = 'Recently viewed'; $('#strip a').focus(); };
+}
+draw();
+if (st === 'all-open' || st === 'empty') queueMicrotask(() => ui.open('all'));
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI error message with retry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 48px; align-items: start; } .grid.is-one { grid-template-columns: minmax(0, 600px); justify-content: center; } .grid.is-one > :not(.is-shown) { display: none; }
+  .grid > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .grid { gap: 32px; } .card { padding: var(--sp-4); } }
+  /* ---- this option ---- */
+  .card > .said { justify-self: end; } .err { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .err > .ui-icon { color: var(--bad); } .err.is-slow > .ui-icon, .err.is-note > .ui-icon { color: var(--text-muted); } .err .btns { margin-top: 10px; } .err small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .cut::after { content: ""; display: inline-block; width: 28px; margin-left: 6px; border-bottom: 2px dotted var(--text-muted); vertical-align: middle; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><div class="grid" id="grid">
+  <section data-k="none"><h2 class="cap"><b>No answer came:</b> the question is kept, one press asks again</h2><div class="card" role="log" aria-label="No answer came"></div></section>
+  <section data-k="cut"><h2 class="cap"><b>It stopped half-way:</b> what is there stays, and it goes on from there</h2><div class="card" role="log" aria-label="It stopped half-way"></div></section>
+  <section data-k="slow"><h2 class="cap"><b>It is slow:</b> says so, and what you can do meanwhile</h2><div class="card" role="log" aria-label="It is slow"></div></section>
+  <section data-k="long"><h2 class="cap"><b>The question is the problem:</b> trying again will not help, a change will</h2><div class="card" role="log" aria-label="The question is the problem"></div></section>
+</div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const Q = { none: 'Which customers have not ordered since June?', cut: 'Write a reply to Kestrel Print Studio about the late delivery.', slow: 'Compare all orders of this year with last year.', long: 'What does this contract say about returns?' };
+const HALF = 'Hello Paul, thank you for your patience. Your 40 boxes of paper left our warehouse this morning and', REST = ' should be with you on Wednesday 30 December. If they are not there by 3:00 pm, please call me and I will find out where they are.';
+let st, tries, timers = {};
+const card = (k) => $(`[data-k="${k}"] .card`), err = (i, t, s, b, c = '') => `<div class="err ${c}" tabindex="-1">${icon(i)}<div>${t}${s ? `<small>${s}</small>` : ''}<div class="btns">${b.map(([a, n]) => `<button class="ui-btn ui-btn--sm" type="button" data-a="${a}">${n}</button>`).join('')}</div></div></div>`;
+const busy = (t) => `<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>${t}</p>`, ok = (t) => `<p class="reply" tabindex="-1">${t}</p>`;
+const VIEW = {
+  none: { bad: () => tries.none > 1 ? err('x-circle', 'Still no answer after two tries.', 'The AI service has a fault since 9:40 am. We ask again by ourselves every minute.', [['go', 'Try again'], ['status', 'Tell me when it works']]) : err('x-circle', 'No answer came.', 'The AI service did not react. Your question is not lost.', [['go', 'Try again'], ['edit', 'Change the question']]), busy: () => busy('Asking again'), told: () => err('bell', 'You get a message when it works again.', '', [['go', 'Try now']], 'is-note'), ok: () => ok('7 customers have not ordered since June. The largest is Ashgrove Primary School with $6,420.00 last year.') },
+  cut: { bad: () => `<p class="reply cut">${HALF}</p>${err('offline', 'It stopped here: the connection was lost.', '', [['go', 'Go on from here'], ['anew', 'Start again']])}`, busy: () => `<p class="reply">${HALF}</p>${busy('Going on')}`, ok: () => ok(HALF + REST) },
+  slow: { bad: () => err('clock', 'This takes longer than usual: 40 seconds so far.', 'Usually it takes 10. You can leave this page, the answer will be here.', [['bell', 'Tell me when it is ready'], ['stop', 'Stop']], 'is-slow'), told: () => err('bell', 'You get a message when the answer is here.', '', [['stop', 'Stop']], 'is-note'), stopped: () => err('minus', 'Stopped.', 'Nothing was counted from your monthly answers.', [['go', 'Ask again'], ['less', 'Compare only December']], 'is-note'), busy: () => busy('Reading 2,318 orders'), ok: () => ok('This year you have 2,318 orders, 11% more than last year. The average order is $4.20 smaller.') },
+  long: { bad: () => err('file', 'The contract is too long: 240 pages. I can read 100 at once.', '', [['go', 'Read only the part about returns'], ['less', 'Read pages 1 to 100']]), busy: () => busy('Reading pages 88 to 94'), ok: () => ok('Page 91: goods may be sent back within 14 days. The buyer pays the freight. (I read only pages 88 to 94.)') } };
+function draw(k, focus) { card(k).innerHTML = `<p class="said" id="q-${k}">${esc(Q[k])}</p>${VIEW[k][st[k]]()}`; if (focus) $('.err, .reply[tabindex]', card(k))?.focus({ preventScroll: true }); }
+function run(k, then = 'ok', ms = 1100) { st[k] = 'busy'; draw(k); clearTimeout(timers[k]); timers[k] = setTimeout(() => { st[k] = then; draw(k, 1); }, ms); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const k = b.closest('[data-k]').dataset.k, a = b.dataset.a;
+  if (a === 'edit') { const p = $(`#q-${k}`); p.outerHTML = `<form id="ef" class="ui-stack ui-stack--sm"><textarea class="ui-textarea" aria-label="Your question">${esc(Q[k])}</textarea><div class="btns"><button class="ui-btn ui-btn--sm">Ask</button><button class="ui-btn ui-btn--sm" type="button" data-a="back">Cancel</button></div></form>`; const f = $('#ef textarea'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); return; }
+  if (a === 'back') return draw(k, 1); if (a === 'stop') { st[k] = 'stopped'; return draw(k, 1); } if (a === 'bell' || a === 'status') { st[k] = 'told'; return draw(k, 1); }
+  if (k === 'none' && a === 'go') { tries.none++; return run(k, tries.none === 2 ? 'bad' : 'ok'); } run(k); });
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ef textarea').value.trim(); if (!v) return; Q.none = v; tries.none++; run('none'); });
+document.addEventListener('ui:state', () => { const s = ui.state, one = { 'failed-twice': 'none', 'half-an-answer': 'cut', 'too-slow': 'slow', stopped: 'slow', 'too-long': 'long', recovered: 'cut' }[s]; Object.values(timers).forEach(clearTimeout); st = { none: 'bad', cut: 'bad', slow: 'bad', long: 'bad' }; tries = { none: s === 'failed-twice' ? 2 : 1 }; if (s === 'stopped') st.slow = 'stopped'; if (s === 'recovered') st.cut = 'ok'; Object.keys(st).forEach((k) => draw(k)); $('#grid').classList.toggle('is-one', !!one); $$('#grid > section').forEach((x) => x.classList.toggle('is-shown', x.dataset.k === one)); });
+</script>
+</body>
+</html>

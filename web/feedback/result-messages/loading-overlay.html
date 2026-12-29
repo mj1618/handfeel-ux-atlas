@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading overlay on one part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .part { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .part > form, .plain { display: grid; gap: 16px; padding: 24px; } .part h2, .plain h2 { margin: 0; font-size: var(--fs-16); outline: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .veil { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; background: color-mix(in oklab, var(--surface) 78%, transparent); text-align: center; animation: in var(--dur-2) both; } .veil[hidden] { display: none; }
+  @keyframes in { from { opacity: 0; } }
+  .veil div { display: grid; justify-items: center; gap: 12px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); outline: 0; } .veil .ui-spinner { width: 32px; height: 32px; border-width: 3px; } .veil p { margin: 0; font-weight: var(--fw-medium); }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 40px; } .end p { margin: 0; display: flex; gap: 6px; align-items: center; } .end .good .ui-icon { color: var(--good); } .end .bad { color: var(--bad); }
+  .plain { padding: 0 0 24px; } .plain .ui-list__row { min-height: 52px; } .plain + .plain { border-top: 1px solid var(--line); padding-top: 24px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } .part > form { padding: 16px; } } @media (max-width: 420px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="part" id="part" aria-labelledby="t">
+    <form id="form"><h2 id="t">Billing details</h2>
+      <div class="ui-field"><label class="ui-label" for="co">Company</label><input class="ui-input" id="co" value="Pellrowe Interiors"></div>
+      <div class="ui-field"><label class="ui-label" for="em">Invoices go to</label><input class="ui-input" id="em" type="email" value="priya@pellrowe.example"></div>
+      <div class="two"><div class="ui-field"><label class="ui-label" for="po">Order reference</label><input class="ui-input" id="po" value="PI-2027"></div>
+      <div class="ui-field"><label class="ui-label" for="te">Payment terms</label><span class="ui-select"><select id="te"><option>30 days</option><option>14 days</option><option>On receipt</option></select></span></div></div>
+      <div class="end"><button class="ui-btn ui-btn--primary" id="save">Save details</button><p id="res" class="ui-small"></p></div></form>
+    <div class="veil" id="veil" hidden><div tabindex="-1" id="stat"><span class="ui-spinner" aria-hidden="true"></span><p id="vt">Saving billing details</p></div></div>
+  </section>
+  <div>
+    <section class="plain"><h2>Note</h2><div class="ui-field"><label class="ui-label" for="note">Only your team sees this</label><textarea class="ui-textarea" id="note" rows="3">Prefers a call before anything over $5,000.</textarea></div></section>
+    <section class="plain"><h2>To do for this customer</h2><ul class="ui-choices" style="list-style:none;padding:0;margin:0"><li><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Confirm delivery on Thursday</span></label></li><li><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Send INV-2046</span></label></li></ul></section>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = id => document.getElementById(id), form = $('form'), veil = $('veil'); let timers = [], tries = 0, last = 0;
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  function block(text) { form.inert = true; $('part').setAttribute('aria-busy', 'true'); $('vt').textContent = text; veil.hidden = false; ui.say(text); }
+  function free() { form.inert = false; $('part').removeAttribute('aria-busy'); veil.hidden = true; $('save').removeAttribute('aria-busy'); }
+  function result(kind, back) { const hadFocus = back && (document.activeElement === $('stat') || document.activeElement === document.body); free();
+    $('res').className = 'ui-small ' + kind; $('res').innerHTML = kind === 'good' ? `${ui.icon('check', 'sm')}Saved 2:41 pm` : `${ui.icon('alert', 'sm')}<span>Not saved. The server did not answer. Your changes are still here.</span>`;
+    ui.say($('res').textContent); $('save').textContent = kind === 'good' ? 'Save details' : 'Save again'; if (hadFocus) $('save').focus(); }
+  function save(ms, grab) {
+    timers.forEach(clearTimeout); timers = []; $('res').textContent = ''; $('save').setAttribute('aria-busy', 'true'); form.inert = true;
+    later(() => { block('Saving billing details'); if (grab) $('stat').focus({ preventScroll: true }); }, 300); later(() => result('good', grab), ms);
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); if (!form.inert) save(3200, true); });
+  form.addEventListener('input', () => { $('res').textContent = ''; });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state === 'saving' ? 'default' : ui.state;
+    if (s === 'default') { block('Saving billing details'); if (!window.hf.preview) later(() => result('good'), 6000); }
+    if (s === 'saved') result('good'); if (s === 'failed') result('bad');
+  });
+</script>
+</body>
+</html>

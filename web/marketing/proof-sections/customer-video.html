@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video testimonial</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 64px; }
+  .head { max-width: 680px; } .head h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-3); font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); }
+  .main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: center; }
+  .main > div { min-width: 0; } .quote { font-size: 26px; line-height: 36px; letter-spacing: -.018em; } .by { margin-top: 20px; } .by b { display: block; font-weight: var(--fw-strong); } .main .ui-btn { margin-top: 20px; }
+  .vid { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--night); color: var(--day); isolation: isolate; } .vid--tall { aspect-ratio: 3 / 4; } .vid .film { position: absolute; inset: 0; width: 100%; height: 100%; } .vid:fullscreen { border-radius: 0; }
+  .vid button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .vid button:focus-visible, .vid input:focus-visible { outline: 3px solid var(--day); outline-offset: -5px; }
+  .v-start { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; padding: 16px; text-align: start; }
+  .v-start .big { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border-radius: 99px; background: var(--night); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .v-start:hover .big { background: color-mix(in oklab, var(--night) 82%, var(--day)); } .v-start .big .ui-icon { fill: currentColor; }
+  .v-hit { position: absolute; inset: 0 0 52px; width: 100%; }
+  .v-cap { position: absolute; inset: auto 12px 62px; text-align: center; pointer-events: none; font-size: 18px; line-height: 27px; } .v-cap span { padding: 3px 8px; border-radius: 4px; background: var(--night); -webkit-box-decoration-break: clone; box-decoration-break: clone; } .vid--tall .v-cap { font-size: var(--fs-16); line-height: 25px; }
+  .v-bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; min-height: 52px; padding: 4px 6px; background: var(--night); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .v-bar > button { flex: none; display: grid; place-items: center; width: 40px; height: 44px; border-radius: var(--r-md); } .v-bar > button:hover { background: color-mix(in oklab, var(--night) 80%, var(--day)); } .v-bar .cc span { padding: 1px 4px; border: 1.5px solid; border-radius: 3px; font-size: 12px; line-height: 14px; font-weight: 700; } .v-bar .cc[aria-pressed="true"] span { background: var(--day); color: var(--night); border-color: var(--day); }
+  .v-bar input { flex: 1 1 0; min-width: 40px; height: 44px; margin: 0 6px; appearance: none; background: none; cursor: pointer; } .v-bar input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--day) var(--at, 0%), color-mix(in oklab, var(--night) 55%, var(--day)) var(--at, 0%)); } .v-bar input::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--night) 55%, var(--day)); } .v-bar input::-moz-range-progress { height: 4px; background: var(--day); } .v-bar input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--day); } .v-bar input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--day); } .v-bar time { flex: none; padding-inline: 4px; } .vid--tall .v-bar time { display: none; }
+  .v-over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 20px; background: color-mix(in oklab, var(--night) 88%, transparent); text-align: center; } .v-over .ui-btn { background: var(--day); color: var(--night); border: 0; } 
+  .parts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; } .parts > li { min-width: 0; } .part { display: block; width: 100%; height: 100%; min-height: 44px; padding: 10px 8px 8px 0; border: 0; border-top: 3px solid var(--line); background: none; color: inherit; font: inherit; line-height: 20px; text-align: start; cursor: pointer; } .part:hover { border-top-color: var(--line-field); } .part[aria-current="true"] { border-top-color: var(--text); } .part b { display: block; font-weight: var(--fw-medium); } .part span { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .part:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .words { max-width: 720px; margin-top: 24px; } .words:focus { outline: 0; } .words p { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; padding: 6px 0; line-height: 24px; font-size: var(--fs-16); } .words p.is-on { font-weight: var(--fw-medium); } .words .ui-btn { min-height: 0; justify-self: start; padding: 0; margin: 0; }
+  .clips { margin-top: 56px; } .clips h3 { font-size: 20px; line-height: 28px; } .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 16px; } .row > li { min-width: 0; } .row .line { margin-top: 12px; line-height: 22px; } .row .fine b { font-weight: var(--fw-medium); color: var(--text); }
+  .how { margin-top: 32px; max-width: 76ch; }
+  .is-only { margin-top: 0; } .is-only h3 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; } .is-only .row { margin-top: 28px; }
+  @media (max-width: 860px) { .vid:not(.vid--tall) { aspect-ratio: 1 / 1; } .main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .quote { font-size: 20px; line-height: 29px; } .by { margin-top: 12px; } .v-cap { font-size: var(--fs-16); line-height: 24px; } .parts { grid-template-columns: minmax(0, 1fr); gap: 0; } .part { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .part[aria-current="true"] b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .clips { margin-top: 40px; } .row { display: flex; gap: 12px; margin-inline: -16px; padding: 4px 16px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; } .row > li { flex: 0 0 72%; max-width: 300px; scroll-snap-align: start; } .is-only h3 { font-size: 26px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="big-film" id="one" aria-labelledby="who">
+    <div class="main"><div><div class="vid" id="v0"></div></div>
+      <div><blockquote class="quote">“It is three a week now, and the empty places fill again.”</blockquote><p class="by"><b id="who">Priya Nair</b><span class="fine">Practice manager, Norrlane Physio, Brunswick. 6 staff, a customer since March 2022.</span></p>
+        <button class="ui-btn ui-btn--fold" type="button" id="read" aria-expanded="false" aria-controls="words">Read what she says</button></div></div>
+    <ol class="parts" id="parts" aria-label="Parts of the film"></ol>
+    <div class="words" id="words" tabindex="-1" aria-label="What Priya says" hidden></div>
+  </section>
+  <section class="clips" id="clips" aria-labelledby="c"><h3 id="c">Four more, about 20 seconds each</h3><ul class="row" id="row"></ul></section>
+  <p class="how fine">Filmed at their work in October 2026. Nobody was paid or given words to say. <span id="cut">Priya’s film is cut from 11 minutes, in the order she said it.</span></p>
+</main>
+<script>
+/* ---- People, drawn from a few numbers. In a product these are real photos and films of real customers. ---- */
+const c = (h, s, l, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
+const PEOPLE = {
+  priya: { skin: [25, 46, 56], hair: c(18, 24, 15), top: c(176, 38, 32), wall: c(168, 26, 84), style: 'long', set: 'clinic' },
+  marco: { skin: [25, 58, 74], hair: c(20, 26, 20), top: c(222, 26, 28), wall: c(22, 52, 84), style: 'short', beard: true, set: 'salon' },
+  jess: { skin: [22, 66, 80], hair: c(20, 58, 40), top: c(208, 44, 40), wall: c(206, 30, 80), style: 'bun', set: 'van' },
+  thomas: { skin: [24, 60, 80], hair: c(40, 46, 58), top: c(8, 46, 46), wall: c(48, 46, 82), style: 'short', set: 'shelf' },
+  lin: { skin: [30, 52, 76], hair: c(230, 16, 14), top: c(210, 20, 92), wall: c(200, 34, 82), style: 'bob', set: 'clinic' },
+  amara: { skin: [22, 42, 36], hair: c(16, 26, 11), top: c(44, 72, 58), wall: c(268, 22, 84), style: 'curls', set: 'shelf' },
+};
+/* 200 by 220, the face at (100, 92). talk 0 to 1 opens the mouth, blink closes the eyes. */
+function bust(who, talk = 0, blink = 0) {
+  const p = PEOPLE[who], [a, b, l] = p.skin, skin = c(a, b, l), shade = c(a, b, l - 9), ink = c(18, 28, 14), H = p.hair;
+  const back = { long: `<path d="M56 92C52 40 148 40 144 92c2 30 6 54 12 76-34 10-78 10-112 0 6-22 10-46 12-76Z" fill="${H}"/>`, bob: `<path d="M56 90C54 36 146 36 144 90v38c-10 8-78 8-88 0Z" fill="${H}"/>`, bun: `<circle cx="100" cy="32" r="17" fill="${H}"/>`, curls: [[62, 72], [58, 96], [142, 96], [138, 72], [74, 50], [100, 40], [126, 50], [64, 116], [136, 116]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${H}"/>`).join(''), short: '' }[p.style];
+  const front = { long: `<path d="M63 92C60 60 78 50 104 50c20 0 36 12 33 42-6-14-16-24-32-28-14 10-34 12-42 28Z" fill="${H}"/>`, bob: `<path d="M63 88C60 58 76 48 100 48s40 10 37 40l-2-12c-20 4-50 4-70 0Z" fill="${H}"/>`, bun: `<path d="M63 86C60 58 78 46 100 46s40 12 37 40c-4-14-16-22-37-22s-33 8-37 22Z" fill="${H}"/>`, curls: `<path d="M64 80C64 58 80 50 100 50s36 8 36 30c-8-10-20-14-36-14s-28 4-36 14Z" fill="${H}"/>`, short: `<path d="M62 86C56 54 76 42 104 44c24 0 38 14 34 42-3-8-6-14-9-17-18 2-40 1-58-3-4 5-7 11-9 20Z" fill="${H}"/>` }[p.style];
+  const eye = (x) => `<ellipse cx="${x}" cy="90" rx="3.6" ry="${4.4 * (1 - blink) + .7}" fill="${ink}"/><path d="M${x - 8} 78q8-5 16 0" fill="none" stroke="${H}" stroke-width="3" stroke-linecap="round"/>`;
+  const beard = p.beard ? `<path d="M64 96c0 34 16 46 36 46s36-12 36-46c-4 12-10 16-18 16-6-4-30-4-36 0-8 0-14-4-18-16Z" fill="${H}"/>` : '';
+  const mouth = talk > .06 ? `<ellipse cx="100" cy="117" rx="${11 - 2 * talk}" ry="${1.5 + 6.5 * talk}" fill="${c(4, 44, 26)}"/><path d="M${92 + talk} ${115.6 - 4 * talk}h${16 - 2 * talk}" stroke="${c(0, 0, 97)}" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M88 114q12 10 24 0" fill="none" stroke="${p.beard ? c(12, 50, 72) : c(6, 42, l < 45 ? 22 : 40)}" stroke-width="3.4" stroke-linecap="round"/>`;
+  return back + `<path d="M8 262v-40c2-46 34-58 70-64h44c36 6 68 18 70 64v40Z" fill="${p.top}"/><path d="M82 122h36v36c-6 14-30 14-36 0Z" fill="${shade}"/><path d="M74 158c6 22 46 22 52 0" fill="none" stroke="${c(0, 0, 0, .16)}" stroke-width="5"/>`
+    + `<circle cx="63" cy="94" r="7" fill="${shade}"/><circle cx="137" cy="94" r="7" fill="${shade}"/><path d="M63 84c0-26 16-36 37-36s37 10 37 36c0 34-14 54-37 54S63 118 63 84Z" fill="${skin}"/>` + beard + eye(84) + eye(116) + `<path d="M100 92l-4 11h7" fill="none" stroke="${shade}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + mouth + front;
+}
+const faceSvg = (who) => `<svg viewBox="36 14 128 128" aria-hidden="true"><path fill="${PEOPLE[who].wall}" d="M0 0h200v220H0z"/>${bust(who)}</svg>`;
+const $ = (id) => document.getElementById(id), t = ui.escape;
+/* words: [second, line]. The captions, the written version and the parts all come from this one list. */
+const FILMS = {
+  priya: { len: 48, name: 'Priya Nair', words: [[0, 'I’m Priya. I run the front desk at Norrlane Physio.'], [5, 'We had about eleven missed appointments a week.'], [10, 'That is two mornings where somebody sits and waits.'], [15, 'I was afraid that reminders would annoy people.'], [20, 'So we tried it in the evening clinic first, for a month.'], [25, 'Nobody complained. They answer yes or no, and that is it.'], [30, 'It is three a week now, and the empty places fill again.'], [36, 'What I still miss? A proper app for my tablet.'], [41, 'Would I go back to the old way? No.'], [44, 'I have my mornings back.']], parts: [[0, 'Who she is'], [5, 'What went wrong'], [15, 'What worried her'], [25, 'What changed'], [36, 'What she still misses']] },
+  marco: { len: 19, name: 'Marco Bellini', firm: 'Fern & Finch Hair, Hobart', line: 'Bookings at ten at night', words: [[0, 'People book at ten at night.'], [5, 'I used to ring them back the next day.'], [10, 'Half of them had gone somewhere else by then.'], [15, 'Now I just wake up to a full Saturday.']] },
+  jess: { len: 21, name: 'Jess Cooper', firm: 'Coopers Creek Plumbing, Geelong', line: 'Paid before the van leaves', words: [[0, 'The boys hated paperwork, so it never got done.'], [6, 'The invoice is sent before the van leaves the street.'], [12, 'Most of them are paid the same evening.'], [17, 'I have my Sundays again.']] },
+  amara: { len: 18, name: 'Amara Obi', firm: 'Stillwater Yoga, Cairns', line: 'Empty places fill themselves', words: [[0, 'When somebody cancels, the next in line gets the place.'], [6, 'I don’t do anything. I’m teaching.'], [11, 'It took me a week to trust it, to be honest.']] },
+  lin: { len: 23, name: 'Dr Lin Zhao', firm: 'Harbour Lane Dental, Newcastle', line: 'Three clinics, moved one by one', words: [[0, 'We have three clinics, and I was nervous.'], [6, 'We moved one at a time. The first took two weeks.'], [13, 'The third one took a single weekend.'], [18, 'I would start with the smallest again.']] },
+};
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/* ---- The film, drawn from the second it is at. In a product this is a video file. ---- */
+const SETS = {
+  clinic: `<rect x="40" y="40" width="150" height="110" rx="4" fill="${c(200, 50, 92)}"/><path d="M115 40v110M40 95h150" stroke="${c(0, 0, 100)}" stroke-width="6"/><rect x="450" y="60" width="130" height="8" fill="${c(28, 32, 56)}"/><g fill="${c(168, 28, 58)}"><rect x="462" y="26" width="16" height="34"/><rect x="482" y="32" width="12" height="28"/></g><rect x="498" y="22" width="18" height="38" fill="${c(20, 50, 62)}"/><circle cx="555" cy="44" r="16" fill="${c(140, 28, 42)}"/><path d="M546 48h18l-3 12h-12Z" fill="${c(20, 46, 52)}"/><path d="M0 300h640v60H0Z" fill="${c(28, 34, 62)}"/>`,
+  salon: `<rect x="50" y="30" width="150" height="220" rx="75" fill="${c(200, 30, 90)}" stroke="${c(36, 48, 48)}" stroke-width="8"/><rect x="440" y="110" width="160" height="8" fill="${c(20, 30, 40)}"/><g fill="${c(350, 34, 54)}"><rect x="456" y="68" width="18" height="42" rx="4"/><rect x="482" y="76" width="18" height="34" rx="4"/></g><g fill="${c(184, 34, 42)}"><rect x="516" y="62" width="18" height="48" rx="4"/><rect x="546" y="72" width="22" height="38" rx="4"/></g>`,
+  van: `<path d="M20 90h210a24 24 0 0 1 24 24v170H20Z" fill="${c(0, 0, 97)}"/><path d="M150 112h70a14 14 0 0 1 14 14v54h-84Z" fill="${c(206, 34, 56)}"/><path d="M20 210h234v10H20Z" fill="${c(208, 60, 44)}"/><path d="M0 284h640v76H0Z" fill="${c(210, 10, 62)}"/><path d="M430 284V120l90-60 90 60v164Z" fill="${c(24, 40, 66)}"/><rect x="495" y="190" width="52" height="94" fill="${c(24, 30, 42)}"/>`,
+  shelf: `<path d="M430 70h170M430 160h170" stroke="${c(26, 34, 50)}" stroke-width="9"/><g><rect x="446" y="24" width="18" height="42" fill="${c(8, 48, 52)}"/><rect x="468" y="32" width="14" height="34" fill="${c(210, 34, 44)}"/><rect x="486" y="20" width="20" height="46" fill="${c(44, 56, 56)}"/><rect x="452" y="126" width="70" height="30" rx="15" fill="${c(190, 32, 48)}"/><rect x="530" y="126" width="56" height="30" rx="15" fill="${c(330, 28, 58)}"/></g><circle cx="118" cy="110" r="62" fill="${c(44, 70, 90)}"/><path d="M0 306h640v54H0Z" fill="${c(28, 34, 58)}"/>`,
+};
+function film(who, s, tall) {
+  const f = FILMS[who], i = f.words.findLastIndex(([a]) => s >= a), from = f.words[i][0], line = f.words[i][1], said = line.length * .062, at = s - from;
+  const talk = at < said ? Math.abs(Math.sin(s * 8.5) * Math.sin(s * 3.1 + 1)) : 0, blink = s % 3.7 > 3.58 ? 1 : 0;
+  const close = who === 'priya' && (s >= 15 && s < 25 || s >= 36), k = tall ? 1.42 : close ? 1.72 : 1.42, x = (tall ? 320 : 320 + 10 * Math.sin(s / 5)) - 100 * k, y = 360 - (tall ? 246 : 230) * k + 2.5 * Math.sin(s * 1.3);
+  return `<rect width="640" height="360" fill="${PEOPLE[who].wall}"/><g transform="translate(${close ? -60 : 0} 0) scale(${close ? 1.18 : 1})">${SETS[PEOPLE[who].set]}</g><g transform="translate(${x.toFixed(1)} ${(y + 4).toFixed(1)}) scale(${k})"><g>${bust(who, talk, blink)}</g></g>`;
+}
+/* A soft murmur in place of a voice, so that the sound button has something to switch. */
+let ctx; function murmur(s) { if (!navigator.userActivation?.hasBeenActive) return; try { ctx ??= new AudioContext(); const o = ctx.createOscillator(), v = ctx.createGain(), now = ctx.currentTime; o.type = 'triangle'; o.frequency.value = 170 + 40 * Math.sin(s * 5) + 20 * Math.sin(s * 11); v.gain.setValueAtTime(0, now); v.gain.linearRampToValueAtTime(.035, now + .03); v.gain.linearRampToValueAtTime(0, now + .15); o.connect(v).connect(ctx.destination); o.start(); o.stop(now + .2); } catch { /* no sound on this device */ } }
+
+/* ---- The player: one film at a time; captions are on from the start, and one choice holds for all films ---- */
+const all = []; let cc = true, sound = true;
+function player(box, who, tall) {
+  const f = FILMS[who], p = { s: 0, on: false, begun: false, ended: false, bad: false }; let last = 0, beat = 0;
+  if (tall) box.classList.add('vid--tall'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Film: ' + f.name);
+  box.innerHTML = `<svg class="film" viewBox="${tall ? '185 0 270 360' : '0 0 640 360'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="v-hit" type="button" tabindex="-1" aria-label="Play or pause"></button><p class="v-cap"><span></span></p><div class="v-bar"><button type="button" class="play"></button><input type="range" min="0" max="${f.len}" step="1" aria-label="Place in the film"><time></time><button type="button" class="cc" aria-label="Captions"><span>CC</span></button><button type="button" class="snd"></button>${tall ? '' : `<button type="button" class="full" aria-label="Full screen">${ui.icon('maximize')}</button>`}</div><button class="v-start" type="button" aria-label="Play the film: ${t(f.name)}, ${f.len} seconds"><span class="big">${ui.icon('play')}${clock(f.len)}</span></button><div class="v-over end" hidden><button class="ui-btn" type="button">${ui.icon('refresh')}Watch again</button></div><div class="v-over bad" hidden><p>The film did not load.${tall ? '' : ' The text below says the same.'}</p><button class="ui-btn" type="button">Try again</button></div>`;
+  const q = (x) => box.querySelector(x), range = q('input');
+  p.draw = () => {
+    q('.film').innerHTML = film(who, p.begun ? p.s : 3.4, tall);
+    q('.v-cap span').textContent = f.words.findLast(([a]) => p.s >= a)[1]; q('.v-cap').hidden = !p.begun || !cc || p.ended;
+    range.value = Math.round(p.s); range.style.setProperty('--at', p.s / f.len * 100 + '%'); range.setAttribute('aria-valuetext', `${clock(p.s)} of ${clock(f.len)}`); q('time').textContent = `${clock(p.s)} / ${clock(f.len)}`; p.moved?.();
+  };
+  p.look = () => {
+    q('.v-start').hidden = p.begun || p.bad; q('.v-bar').hidden = q('.v-hit').hidden = !p.begun || p.bad; q('.end').hidden = !p.ended; q('.bad').hidden = !p.bad;
+    q('.play').innerHTML = p.on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" stroke-width="3"/></svg>' : ui.icon('play'); q('.play').setAttribute('aria-label', p.on ? 'Pause' : 'Play');
+    q('.cc').setAttribute('aria-pressed', cc); q('.snd').innerHTML = `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/>${sound ? '<path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a7 7 0 0 1 0 9.6"/>' : '<path d="m13.5 8 4 4m0-4-4 4"/>'}</svg>`; q('.snd').setAttribute('aria-label', sound ? 'Sound off' : 'Sound on'); p.draw();
+  };
+  const step = (now) => { if (!p.on) return; if (!hf.paused) { p.s = Math.min(f.len, p.s + Math.max(0, Math.min(.25, (now - last) / 1000))); const b = Math.floor(p.s * 6); if (b !== beat && sound) { beat = b; const w = f.words.findLast(([a]) => p.s >= a); if (p.s - w[0] < w[1].length * .062) murmur(p.s); } p.draw(); } last = now;
+    if (p.s >= f.len) { const had = box.contains(document.activeElement); p.on = false; p.ended = true; if (document.fullscreenElement === box) document.exitFullscreen(); p.look(); if (had) q('.end button').focus({ preventScroll: true }); return; } requestAnimationFrame(step); };
+  p.play = () => { if (p.on) return; all.forEach((x) => x !== p && x.pause()); if (p.ended) { p.s = 0; p.ended = false; } p.bad = false; p.begun = p.on = true; last = performance.now(); p.look(); requestAnimationFrame(step); };
+  p.pause = () => { if (p.on) { p.on = false; p.look(); } };
+  p.seek = (s) => { p.s = Math.max(0, Math.min(f.len, s)); p.begun = true; p.ended = p.bad = false; p.look(); };
+  p.flip = () => p.on ? p.pause() : p.play();
+  p.fail = () => { p.bad = true; p.look(); };
+  const start = () => { p.play(); q('.play').focus({ preventScroll: true }); };
+  q('.v-start').onclick = q('.end button').onclick = q('.bad button').onclick = start; q('.v-hit').onclick = q('.play').onclick = p.flip; range.oninput = () => p.seek(+range.value);
+  q('.cc').onclick = () => { cc = !cc; all.forEach((x) => x.look()); }; q('.snd').onclick = () => { sound = !sound; all.forEach((x) => x.look()); };
+  if (!tall) q('.full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen?.().catch(() => ui.toast('Full screen is not possible here', { replace: true }));
+  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (by) { e.preventDefault(); p.seek(p.s + by); } else if (e.key === ' ') { e.preventDefault(); p.flip(); } });
+  all.push(p); p.look(); return p;
+}
+const main = player($('v0'), 'priya'), P = FILMS.priya;
+$('parts').innerHTML = P.parts.map(([s, n]) => `<li><button class="part" type="button" data-s="${s}" aria-label="${n}, from ${clock(s)}"><b>${n}</b><span>${clock(s)}</span></button></li>`).join('');
+$('words').innerHTML = P.words.map(([s, w]) => `<p><button class="ui-btn ui-btn--link" type="button" data-s="${s}" aria-label="Play from ${clock(s)}">${clock(s)}</button><span>${t(w)}</span></p>`).join('');
+$('row').innerHTML = ['marco', 'jess', 'amara', 'lin'].map((k) => { const f = FILMS[k]; return `<li><div class="vid" data-who="${k}"></div><p class="line">${t(f.line)}</p><p class="fine"><b>${t(f.name)}</b><br>${t(f.firm)}</p></li>`; }).join('');
+document.querySelectorAll('.vid[data-who]').forEach((b) => player(b, b.dataset.who, true));
+const parts = [...document.querySelectorAll('.part')], lines = [...document.querySelectorAll('.words p')]; let now = '';
+main.moved = () => { const a = main.begun ? P.parts.findLastIndex(([s]) => main.s >= s) : -1, b = main.begun ? P.words.findLastIndex(([s]) => main.s >= s) : -1; if (now === a + '-' + b) return; now = a + '-' + b; parts.forEach((x, i) => i === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); lines.forEach((x, i) => x.classList.toggle('is-on', i === b)); };
+document.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { main.seek(+b.dataset.s); main.play(); $('v0').scrollIntoView({ block: 'nearest' }); }));
+function words(open) { $('words').hidden = !open; $('read').setAttribute('aria-expanded', open); $('read').textContent = open ? 'Hide the text' : 'Read what she says'; }
+$('read').onclick = () => { words($('words').hidden); if (!$('words').hidden) $('words').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state, only = s === 'tall-clips'; $('one').hidden = only; $('clips').classList.toggle('is-only', only); $('c').textContent = only ? 'Four customers, about 20 seconds each' : 'Four more, about 20 seconds each';
+  $('cut').hidden = only;
+  words(s === 'read-instead' || s === 'not-loading');
+  if (s === 'playing') { main.seek(31); main.play(); }
+  if (s === 'read-instead') main.seek(16);
+  if (s === 'not-loading') main.fail();
+});
+</script>
+</body>
+</html>

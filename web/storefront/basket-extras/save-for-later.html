@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save for later in the cart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 36px 24px 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+main.solo { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+main > *, .box > *, .cells > *, .stack > * { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; } .stack { display: grid; gap: 12px; } .tight { display: grid; gap: 4px; } .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.cells { display: grid; gap: 28px; } .cell { border-top: 1px solid var(--line); padding-top: 12px; } .cell:first-child { border: 0; padding: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty, .say:empty { display: none; }
+.it { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; } .it > * { min-width: 0; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it .n { text-align: right; } .it .w { grid-column: 2 / -1; } .it:has(.w) > .pic { grid-row: span 2; }
+.pic { display: block; width: 56px; height: 56px; border-radius: var(--r-md); background: oklch(.94 .008 80); }
+.lines > li { padding: 14px 0; border-top: 1px solid var(--line); } .lines > li:first-child { border-top: 0; padding-top: 0; } .lines > li:last-child { padding-bottom: 0; }
+.sum { display: grid; gap: 6px; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .all { padding-top: 10px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .acts > .grow { flex: 1 1 180px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.tile:hover { background: var(--wash-1); } .tile:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.say { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.is-5 > :last-child { grid-column: 1 / -1; min-height: 48px; } main { padding: 16px 16px 40px; } .box { padding: 16px; } }
+/* This option */
+main.solo { max-width: 760px; } .wrap { overflow: hidden; } .lines > li { position: relative; } .slide { position: relative; background: var(--surface); touch-action: pan-y; } .under { position: absolute; inset: 0; display: none; justify-content: flex-end; align-items: center; gap: 8px; padding-right: 16px; background: var(--wash-accent); border-radius: var(--r-md); font-weight: var(--fw-strong); } .is-moving .under { display: flex; } .is-moving .slide { user-select: none; cursor: grabbing; }
+.it .acts { gap: 0 16px; } .chg { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .down { color: var(--good); } .later { padding-top: 24px; border-top: 1px solid var(--line-press); } .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .hd .ui-num { font-weight: var(--fw-strong); } .moved { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-top: 16px; border-top: 1px solid var(--line); } .foot .ui-btn { flex: 0 1 240px; } @media (max-width: 640px) { .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beans" viewBox="0 0 56 56"><path d="M17 14h22l3 32H14z" fill="oklch(.42 .05 50)"/><path d="M17 9h22v6H17z" fill="oklch(.34 .04 50)"/><path d="M20 24h16v14H20z" fill="oklch(.93 .03 80)"/><ellipse cx="28" cy="31" rx="3.4" ry="5" fill="oklch(.45 .07 50)"/><path d="M28.6 26.5q-2.4 4.5 0 9" fill="none" stroke="oklch(.93 .03 80)"/></symbol>
+<symbol id="mugs" viewBox="0 0 56 56"><path d="M12 24h18v14a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="oklch(.55 .08 230)"/><path d="M30 28h4a5 5 0 0 1 0 10h-4" fill="none" stroke="oklch(.55 .08 230)" stroke-width="3"/><path d="M24 11h18v13H30v-1h-6z" fill="oklch(.7 .1 50)"/><path d="M42 14h3a4 4 0 0 1 0 8h-3" fill="none" stroke="oklch(.7 .1 50)" stroke-width="3"/></symbol>
+<symbol id="choc" viewBox="0 0 56 56"><rect x="10" y="16" width="36" height="26" rx="3" fill="oklch(.38 .06 30)"/><path d="M26 16h4v26h-4zM10 27h36v4H10z" fill="oklch(.78 .1 80)"/><path d="M28 16q-10-10-8 0h16q2-10-8 0" fill="none" stroke="oklch(.78 .1 80)" stroke-width="2.5"/></symbol>
+<symbol id="milk" viewBox="0 0 56 56"><path d="M20 19l4-8h12l3 8v27H20z" fill="oklch(.985 .005 90)" stroke="oklch(.74 .03 90)"/><path d="M20 28h19v11H20z" fill="oklch(.62 .09 150)"/><path d="M24 11h12v-3H24z" fill="oklch(.62 .09 150)"/><path d="M20 19h19" stroke="oklch(.8 .02 90)"/></symbol></svg>
+<main class="solo">
+<h1 class="ui-sr">Save for later in the cart</h1>
+<div class="ui-card box">
+  <section class="stack" aria-labelledby="h1"><div class="hd"><h2 class="big" id="h1">Cart</h2><span class="q" id="cnt"></span></div><div class="wrap"><ul class="lines" id="cart"></ul></div>
+    <div class="foot"><p class="tight"><span>Total for <span id="tn"></span></span><b class="big ui-num" id="tot"></b></p><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Check out</button></div></section>
+  <section class="stack later" aria-labelledby="h2"><div class="hd"><h2 class="h" id="h2">Saved for later</h2><span class="q" id="scnt"></span></div><ul class="lines" id="saved"></ul></section>
+</div>
+<p class="q">On a touch screen you can also swipe a line in the cart to the left.</p>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), D = ui.date, today = D.today(), R2 = (n) => Math.round(n * 100) / 100;
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (n) => { const d = D.addDays(today, n); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  const pic = (n) => '<svg class="pic" aria-hidden="true"><use href="#' + n + '"/></svg>';
+  /** Draws a part again and leaves the focus on the same control. */
+  const put = (el, html) => { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus(); };
+  const P = { beans: ['Coffee beans, 1 kg', 38], mugs: ['Ceramic mugs, set of 4', 48], choc: ['Dark chocolate gift box', 24.5], milk: ['Oat milk, 6-pack', 21] };
+  let cart, saved, moved, alertOn;
+  const row = (k, place) => { const [n, p] = P[k], s = saved.find((x) => x.k === k), c = cart.find((x) => x.k === k);
+    const acts = place === 'cart' ? '<button class="ui-btn ui-btn--link" id="s-' + k + '" data-save="' + k + '" aria-label="Save ' + n + ' for later">Save for later</button>' : s.out ? '<button class="ui-btn ui-btn--link" id="t-' + k + '" data-tell aria-pressed="' + alertOn + '">' + (alertOn ? 'We will email you. Stop' : 'Email me when it is back') + '</button>' : '<button class="ui-btn ui-btn--link" id="c-' + k + '" data-cart="' + k + '" aria-label="Move ' + n + ' to cart">Move to cart</button>';
+    const note = place === 'saved' ? (s.out ? '<p class="chg">Sold out. Back around 12 January.</p>' : s.was > p ? '<p class="chg down">' + M(s.was - p) + ' cheaper than when you saved it</p>' : s.was < p ? '<p class="chg">' + M(p - s.was) + ' dearer than when you saved it</p>' : '') + '<p class="q">Saved ' + s.when + '</p>' : c.n > 1 ? '<p class="q">' + c.n + ' × ' + M(p) + '</p>' : '';
+    return '<li data-row="' + k + '"><div class="under"><i data-ui-icon="bookmark sm"></i>Save for later</div><div class="slide"><div class="it">' + pic(k) + '<div><b>' + n + '</b>' + note + '</div><span class="n ui-num">' + M(place === 'cart' ? p * c.n : p) + '</span><div class="acts w">' + acts + '<button class="ui-btn ui-btn--link" id="r-' + k + '" data-rm="' + k + '" data-from="' + place + '" aria-label="Remove ' + n + '">Remove</button></div></div></div></li>'; };
+  const note = (place) => moved && moved.from === place ? '<li><div class="moved say" role="status"><span>' + moved.text + '</span><button class="ui-btn ui-btn--link" id="undo">Undo</button></div></li>' : '';
+  function draw() { const list = (place, a) => { const h = a.map((x) => row(x.k, place)); if (moved && moved.from === place) h.splice(moved.at, 0, note(place)); return h.join(''); };
+    $('#cart').innerHTML = list('cart', cart) || '<li><p>Nothing in your cart.</p><p class="q">' + (saved.some((s) => !s.out) ? 'Move something up from the list below.' : 'What you save for later stays below.') + '</p></li>'; $('#saved').innerHTML = list('saved', saved) || '<li><p class="q">Not buying something today? Press Save for later on it. It waits here and is not in your total.</p></li>';
+    const n = cart.reduce((s, x) => s + x.n, 0), w = (c) => c + (c === 1 ? ' item' : ' items'); $('#cnt').textContent = w(n); $('#tn').textContent = w(n); $('#scnt').textContent = saved.length ? w(saved.length) + ', not in the total' : ''; $('#tot').textContent = M(cart.reduce((s, x) => s + x.n * P[x.k][1], 0)); $('#go').setAttribute('aria-disabled', !n); }
+  const keep = () => { const c = cart.map((x) => ({ ...x })), s = saved.map((x) => ({ ...x })); return () => { cart = c; saved = s; }; };
+  function act(kind, k, from) { const back = keep(), n = P[k][0].split(',')[0], a = from === 'saved' ? saved : cart, at = a.findIndex((x) => x.k === k), x = a.splice(at, 1)[0];
+    if (kind === 'save') saved.unshift({ k, n: x.n, was: P[k][1], when: 'today' }); if (kind === 'cart') cart.push({ k, n: x.n || 1 });
+    moved = { from, at, back, text: n + { save: ' is saved for later.', cart: ' is in your cart.', rm: ' is removed.' }[kind] }; draw(); $('#undo').focus({ preventScroll: true }); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.save) act('save', d.save, 'cart'); else if (d.cart) act('cart', d.cart, 'saved'); else if (d.rm) act('rm', d.rm, d.from); else if (b.id === 'undo') { moved.back(); moved = null; draw(); $('#h1').tabIndex = -1; $('#h1').focus({ preventScroll: true }); ui.say('Back where it was.'); } else if ('tell' in d) { alertOn = !alertOn; draw(); $('[data-tell]').focus(); } else if (b.id === 'go') { if (b.getAttribute('aria-disabled') === 'true') ui.toast('Your cart is empty'); else ui.toast('Next: delivery. Saved things stay here.'); } });
+  // Swipe a cart line to the left: past 96 px it is saved. Sideways only, so the page still scrolls.
+  let g = null; $('#cart').addEventListener('pointerdown', (e) => { const li = e.target.closest('[data-row]'); if (li && !e.target.closest('button')) g = { li, x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!g) return; const dx = e.clientX - g.x; if (!g.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - g.y)) { g.on = true; g.li.classList.add('is-moving'); try { g.li.setPointerCapture(g.id); } catch {} } if (g.on) { g.dx = Math.min(0, dx); $('.slide', g.li).style.transform = 'translateX(' + g.dx + 'px)'; } });
+  const end = (ok) => { if (!g) return; const { li, dx, on } = g; g = null; if (!on) return; li.classList.remove('is-moving'); $('.slide', li).style.transform = ''; if (ok && dx < -96) act('save', li.dataset.row, 'cart'); }; addEventListener('pointerup', () => end(true)); addEventListener('pointercancel', () => end(false));
+  document.addEventListener('ui:state', () => { const s = ui.state; moved = null; alertOn = false; cart = [{ k: 'beans', n: 1 }, { k: 'milk', n: 2 }]; saved = [{ k: 'mugs', n: 1, was: 54, when: '3 December' }, { k: 'choc', n: 1, was: 24.5, when: '19 December', out: true }];
+    if (s === 'nothing-saved') { cart = [{ k: 'beans', n: 1 }, { k: 'mugs', n: 1 }, { k: 'milk', n: 2 }]; saved = []; } if (s === 'empty-cart') cart = []; draw(); if (s === 'just-saved') act('save', 'milk', 'cart'); });
+})();
+</script>
+</body>
+</html>

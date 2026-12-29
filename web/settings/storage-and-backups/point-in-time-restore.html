@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point-in-time restore</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.pick { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-4); } .pick .ui-field { min-width: 0; } .pick .t { width: 150px; } .pick > .is-now { margin-left: auto; }
+.tl { margin: var(--sp-5) 0 0; } .bars { display: flex; align-items: flex-end; gap: 1px; height: 120px; border-bottom: 1px solid var(--line-press); position: relative; } .bars i { flex: 1; min-width: 0; background: var(--text-muted); border-radius: 1px 1px 0 0; } .bars i.is-after { background: color-mix(in oklab, var(--warn) 60%, var(--surface)); } .bars u { position: absolute; top: 0; bottom: -4px; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.tl .ui-range { width: 100%; margin: 6px 0 0; } .ax { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); }
+.ev { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .ev li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .ev time { color: var(--text-muted); } .ev .is-big { font-weight: var(--fw-strong); } .ev li.cut { min-height: 0; padding: 8px 0; grid-template-columns: minmax(0, 1fr); color: var(--accent); font-weight: var(--fw-strong); border-bottom: 2px solid var(--accent); } .ev li.is-after span:not(.is-big) { color: var(--text-muted); }
+.res { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-3); } .res p { margin: 0; } .res h2 { margin: 0; } .res ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.two { width: 100%; border-collapse: collapse; } .two th, .two td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .two th:first-child { text-align: left; font-weight: var(--fw-regular); color: var(--text-muted); } .two thead th { vertical-align: bottom; } .two td.is-d { font-weight: var(--fw-strong); }
+@media (max-width: 860px) { #pickv:not([hidden]) { display: flex; flex-direction: column; gap: 0; } #pickv > div { display: contents; } #pickv > .ui-aside { order: 1; margin-top: var(--sp-5); } #pickv h2.h2, .ev { order: 2; } .res { position: static; } }
+@media (max-width: 640px) { .pick .ui-field { flex: 1 1 40%; } .pick .t { width: auto; } .ev li { grid-template-columns: minmax(0, 1fr) auto; } .ev time { grid-column: 1 / -1; } .ev li .ui-btn { align-self: start; } .res { position: static; padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Backups</a></li><li aria-current="page">Go back in time</li></ol></nav><div class="ui-pagehead__title"><h1 id="ti">Go back to a moment</h1></div><p class="ui-pagehead__lead" id="le">Every change of the last 7 days is kept. Choose the moment just before it went wrong.</p></header>
+  <div class="ui-with-aside" id="pickv"><div>
+    <div class="pick"><div class="ui-field"><label class="ui-label" for="dy">Day</label><span class="ui-select"><select id="dy"></select></span></div><div class="ui-field t"><label class="ui-label" for="tm">Time</label><div class="ui-combo" data-ui-time="15" id="tc"><div class="ui-control"><input class="ui-input" id="tm" data-value="2:05 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div>
+    <figure class="tl"><figcaption class="ui-small ui-muted" style="margin-bottom:var(--sp-2)">Changes per 10 minutes. Amber is what would be undone.</figcaption><div class="bars" id="bars" aria-hidden="true"></div><input class="ui-range" type="range" id="r" min="0" step="1" aria-label="Moment"><div class="ax" id="ax" aria-hidden="true"></div></figure>
+    <h2 class="h2" style="margin-top:var(--sp-6)">What happened</h2><ol class="ev" id="ev"></ol></div>
+    <aside class="ui-aside"><section class="res" id="res" aria-live="polite"></section></aside></div>
+  <div id="sidev" hidden tabindex="-1"></div>
+</main>
+<dialog class="ui-dialog" id="sw"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="swt"></h2></div><div class="ui-dialog__body"><p style="margin-top:0">Everyone is signed out for about a minute. Then all 48 people work in the earlier state.</p><p style="margin-bottom:0"><b id="swl"></b> The state of now is kept for 7 days, so you can switch back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Switch everyone</button></div></dialog>
+<script>
+/* The same workspace in every option of this type: Marlow Supply, 48 people, orders and files, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const NOW = 880; /* 2:40 pm in minutes */
+/* [minute, text, who, changes, big, what is undone] */
+const EV = { 0: [[180, 'Nightly stock count', 'System', 40], [512, 'First orders of the day', '14 people', 160], [655, 'Freight prices for zone 3 changed', 'Dana Whitlock', 12], [846, 'Price list imported: 1,284 prices changed', 'Tomasz Zielinski', 1284, 1], [861, 'Order 20418 sent with a wrong price', 'Hannah Park', 1]], 1: [[180, 'Nightly stock count', 'System', 38], [1062, 'Two weekend orders', 'Online shop', 9]], 3: [[180, 'Nightly stock count', 'System', 40]], 6: [[180, 'Nightly stock count', 'System', 41], [992, '214 duplicate customers merged', 'Dana Whitlock', 214, 1]] };
+let d = 0, m = 845, side = false, sw = false;
+const fmt = (x) => `${(Math.floor(x / 60) + 11) % 12 + 1}:${String(x % 60).padStart(2, '0')} ${x < 720 ? 'am' : 'pm'}`, end = () => d ? 1439 : NOW, evs = () => EV[d] || [], dn = () => d === 0 ? 'today' : d === 1 ? 'yesterday' : wday(at(-d));
+const bin = (i) => { const work = i >= 48 && i < 108 && (d ? at(-d).getDay() % 6 : 1); let n = work ? 6 + (i * 7919 + d * 31) % 19 : (i * 31 + d) % 3; for (const e of evs()) if (Math.floor(e[0] / 10) === i) n += e[3]; return n; };
+const lost = () => { let o = Math.round((end() - m) / 60 * 1.6) + d * 21, c = Math.round(o / 7); if (d === 0 && m === 845) { o = 2; c = 1; } return [o, c]; }, pl = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+function draw(from) { const E = end(), n = Math.ceil((E + 1) / 10), a = [...Array(n)].map((_, i) => bin(i)); m = Math.min(m, E);
+  $('bars').innerHTML = a.map((v, i) => `<i class="${i * 10 >= m ? 'is-after' : ''}" style="height:${Math.max(2, Math.min(100, Math.sqrt(v) * 3))}%"></i>`).join('') + `<u style="left:${m / (E + 1) * 100}%"></u>`;
+  $('r').max = E; if (from !== 'r') $('r').value = m; $('r').setAttribute('aria-valuetext', `${dn()} at ${fmt(m)}`); if (from !== 't') $('tc').uiSet?.(fmt(m)); $('ax').innerHTML = [0, .25, .5, .75, 1].map((q) => `<span>${fmt(Math.round(E * q / 60) * 60 > E ? E : q === 1 ? E : Math.round(E * q / 60) * 60)}</span>`).join('');
+  const list = evs(), cut = `<li class="cut"><span>You go back to here: ${fmt(m)}</span></li>`; let done = false; $('ev').innerHTML = list.map((e) => { const c = !done && e[0] > m ? (done = true, cut) : ''; return `${c}<li class="${e[0] > m ? 'is-after' : ''}"><time>${fmt(e[0])}</time><span class="ui-two ui-two--wrap"><span class="${e[4] ? 'is-big' : ''}">${e[1]}</span><small>${e[2]}</small></span>${e[0] - 1 === m ? '' : `<button class="ui-btn ui-btn--sm" data-b="${e[0]}" aria-label="Go to just before: ${e[1]}">Just before</button>`}</li>`; }).join('') + (done ? '' : cut) || cut;
+  const [o, c] = lost(), big = list.filter((e) => e[0] > m), un = big.map((e) => e[4] ? e[1].replace(/^(Price list imported: )?(.*)$/, (_, p, q) => p ? '1,284 prices go back to the old ones' : q.replace('merged', 'are apart again')) : null).filter(Boolean);
+  $('res').innerHTML = `<h2 class="ui-title" style="margin:0">${dn()[0].toUpperCase() + dn().slice(1)} at ${fmt(m)}</h2>${E - m < 1 ? '<p class="ui-muted">That is now. Choose an earlier moment.</p>' : `${un.length ? `<p><b>Comes back</b></p><ul>${un.map((u) => `<li>${u}</li>`).join('')}</ul>` : ''}<p><b>Gets lost</b></p><ul><li>${pl(o, 'order')} and ${pl(c, 'new customer')}</li>${big.some((e) => e[1].startsWith('Freight')) ? '<li>12 new freight prices</li>' : ''}</ul>`}<button class="ui-btn ui-btn--primary ui-btn--block" id="op"${E - m < 1 ? ' disabled' : ''}>Open this moment to check</button><p class="ui-small ui-muted">It opens beside the live one. Nothing changes for anybody yet.</p>`; }
+function sideView() { const [o, c] = lost(), px = m < 846 || d; $('ti').textContent = side ? sw ? 'Everyone works in the earlier state' : 'Is this the state you want?' : 'Go back to a moment'; $('le').textContent = side ? sw ? `Since 2:41 pm. You can switch back until ${day(at(7))}.` : 'Look at both. The live one goes on as before.' : 'Every change of the last 7 days is kept. Choose the moment just before it went wrong.'; $('pickv').hidden = side; $('sidev').hidden = !side; if (!side) return;
+  const R = [['Orders', '12,444', (12444 - o).toLocaleString('en-AU')], ['Customers', '1,908', (1908 - c).toLocaleString('en-AU')], ['Pallet jack 2.5 t', '$186.00', px ? '$1,860.00' : '$186.00'], ['Steel shelf, 5 levels', '$24.90', px ? '$249.00' : '$24.90'], ['Packing tape, box of 36', '$8.64', px ? '$86.40' : '$8.64']];
+  $('sidev').innerHTML = `<div style="max-width:760px"><table class="two"><thead><tr><th><span class="ui-sr">What</span></th><th scope="col">${sw ? 'Before the switch' : 'Live now'}</th><th scope="col">${dn()[0].toUpperCase() + dn().slice(1)}, ${fmt(m)}</th></tr></thead><tbody>${R.map(([l, a, b]) => `<tr><th scope="row">${l}</th><td>${a}</td><td class="${a !== b ? 'is-d' : ''}">${b}</td></tr>`).join('')}</tbody></table><div class="acts" style="margin-top:var(--sp-5)">${sw ? '<button class="ui-btn" id="bk">Switch back to 2:40 pm</button>' : `<button class="ui-btn ui-btn--primary" data-ui-dialog="sw">Switch everyone to this</button>${px && !d ? '<button class="ui-btn" id="only">Take only the 1,284 prices</button>' : ''}<button class="ui-btn" data-say="The earlier state opens in a new window, read only">Look around in it</button><button class="ui-btn ui-btn--ghost" id="no">Choose another moment</button>`}</div>${sw ? '' : `<p class="ui-small ui-muted" style="margin:var(--sp-4) 0 0">If you do nothing, this copy goes by itself on ${day(at(7))}.</p>`}</div>`; }
+$('dy').innerHTML = [...Array(7)].map((_, i) => `<option value="${i}">${i ? i === 1 ? 'Yesterday' : wday(at(-i)) : 'Today'}</option>`).join('');
+$('dy').addEventListener('change', () => { d = +$('dy').value; const b = evs().find((e) => e[4]); m = b ? b[0] - 1 : 720; draw(); });
+$('r').addEventListener('input', () => { m = +$('r').value; draw('r'); });
+document.addEventListener('ui:change', (e) => { if (e.target.id !== 'tc' || e.detail.bad) return; const x = /(\d+):(\d+)\s*(am|pm)?/i.exec(String(e.detail.value)); if (!x) return; let h = +x[1]; if (x[3]) h = h % 12 + (/pm/i.test(x[3]) ? 12 : 0); const v = h * 60 + +x[2]; if (v > end()) { ui.toast('That is later than now', { kind: 'warn' }); return draw(); } m = v; draw('t'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.b) { m = b.dataset.b - 1; draw(); $('r').focus(); } else if (b.id === 'op') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { side = true; sw = false; sideView(); $('sidev').focus(); scrollTo(0, 0); ui.settle($('sidev')); }, 900); } else if (b.id === 'no') { side = false; sideView(); draw(); $('r').focus(); } else if (b.id === 'bk') { side = sw = false; sideView(); draw(); ui.toast('Back to the state of 2:40 pm'); } else if (b.id === 'only') { side = false; sideView(); draw(); ui.toast('1,284 prices are back in the live one. All orders stayed.', { ms: 10000, action: 'Undo', onAction() { ui.toast('The imported prices are live again'); } }); } });
+$('sw').addEventListener('ui:open', () => { const [o, c] = lost(); $('swt').textContent = `Switch everyone to ${fmt(m)}?`; $('swl').textContent = `${pl(o, 'order')} and ${pl(c, 'customer')} will be missing.`; });
+$('sw').addEventListener('close', () => { if ($('sw').returnValue === 'yes') { sw = true; sideView(); $('sidev').focus(); ui.settle($('sidev')); } });
+document.addEventListener('ui:state', () => { const s = ui.state; d = s === 'quiet-day' ? 3 : 0; m = d ? 720 : 845; $('dy').value = d; side = s === 'open-beside' || s === 'switched'; sw = s === 'switched'; sideView(); draw(); queueMicrotask(() => draw()); });
+draw();
+</script>
+</body>
+</html>

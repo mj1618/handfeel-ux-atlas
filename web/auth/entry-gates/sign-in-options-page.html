@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All sign-in options on one page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+body { background: var(--surface); } .page { max-width: 1040px; margin: 0 auto; padding: 36px 32px 64px; display: grid; gap: 24px; } .page > div > p { margin: 6px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; } .tools .ui-control { flex: 0 1 280px; min-width: 0; } .tools .ui-segment { max-width: 100%; }
+  .group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 32px; padding-top: 20px; border-top: 1px solid var(--line-press); } .group h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .group > div > p { margin: 2px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .list { margin: 0; padding: 0; list-style: none; } .list li + li { border-top: 1px solid var(--line); } .list li:first-child .svc { margin-top: -10px; }
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; padding: 12px; margin: 0 -12px; border-radius: var(--r-md); color: inherit; text-decoration: none; } .svc:hover { background: var(--wash-1); } .svc b { font-weight: var(--fw-medium); } .svc:not(.is-off) b { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .svc p { margin: 2px 0 0; color: var(--text-muted); } .svc .go { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); } .svc .warn { color: var(--warn); }
+  .again { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-lg); background: var(--bg); } .again > .ui-icon { color: var(--text-muted); flex: none; } .again > div { flex: 1 1 220px; min-width: 0; } .again p { margin: 0; } .again small { color: var(--text-muted); font-size: var(--fs-13); } .none { margin: 0; } .page mark { color: inherit; }
+  .card .ui-btn { justify-content: center; }
+  @media (max-width: 760px) { .page { padding: 24px 16px 48px; gap: 20px; } .group { grid-template-columns: minmax(0, 1fr); } .list li:first-child .svc { margin-top: 0; } .tools .ui-control { flex: 1 1 100%; } .svc .go span { display: none; } .svc .go .warn { display: inline; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+const GROUPS = [
+  ['home', 'At home', 'For people and families', [['My Pellmere', 'Pay bills, change your plan, see your data.', 'broadband mobile invoice internet'], ['Pellmere TV', 'Watch films, series and live channels.', 'films streaming video'], ['Webmail', 'Read your pellmere.example email.', 'mail inbox'], ['Rewards', 'Use your points and vouchers.', 'points']]],
+  ['business', 'Business', 'For companies and their staff', [['Business portal', 'Lines, invoices, users and orders of your company.', 'bills company invoice'], ['Phone system', 'Call forwarding, opening hours and voicemail.', 'switchboard calls'], ['Fleet mobile', 'Order SIM cards and set limits for each phone.', 'sim']]],
+  ['partner', 'Partners', 'For shops and installers', [['Partner desk', 'Sell plans and see what you earned.', 'shop commission'], ['Installer jobs', 'Today’s visits, routes and sign-off.', 'technician appointments']]]];
+let who = 'all', q = '', last = '', down = '';
+const page = (focus) => { go('<header class="bar">' + BRAND + '<nav aria-label="Main"><a href="#broadband">Broadband</a><a href="#mobile">Mobile</a><a href="#tv">TV</a><a href="#business">Business</a></nav></header><main class="page"><div><h1 tabindex="-1">Sign in to</h1><p>Each service has its own sign-in.</p></div>' + (last ? '<div class="again">' + ui.icon('history') + '<div><p><b>' + last + '</b></p><small>You used it last on this computer</small></div><button type="button" class="ui-btn ui-btn--primary" data-svc="' + last + '">Sign in again</button></div>' : '') + '<div class="tools"><span class="ui-segment" role="group" aria-label="Show"><button type="button" data-value="all" aria-pressed="' + (who === 'all') + '">All</button>' + GROUPS.map(([k, n]) => '<button type="button" data-value="' + k + '" aria-pressed="' + (who === k) + '">' + n + '</button>').join('') + '</span><div class="ui-control">' + ui.icon('search') + '<input class="ui-input" type="search" id="q" placeholder="Bills, films, SIM cards" aria-label="Find a service" value="' + ui.escape(q) + '"></div></div><div id="groups" style="display: grid; gap: 28px"></div></main>', focus); draw();
+  $('.ui-segment', app).addEventListener('ui:change', (e) => { who = e.detail.value; draw(); }); $('#q').addEventListener('input', (e) => { q = e.target.value; draw(); }); };
+const draw = () => { const found = GROUPS.filter(([k]) => who === 'all' || who === k).map(([k, n, s, l]) => [k, n, s, l.filter(([a, b, c]) => !q.trim() || ui.matches(a + ' ' + b + ' ' + c, q))]).filter((g) => g[3].length);
+  $('#groups').innerHTML = found.map(([k, n, s, l]) => '<section class="group" aria-labelledby="g-' + k + '"><div><h2 id="g-' + k + '">' + n + '</h2><p>' + s + '</p></div><ul class="list">' + l.map(([a, b]) => { const off = a === down; return '<li><a class="svc' + (off ? ' is-off' : '') + '" href="#' + a.toLowerCase().replace(/\W+/g, '-') + '" data-svc="' + a + '"><div><b>' + ui.mark(a, q) + '</b><p>' + ui.mark(b, q) + '</p></div><span class="go">' + (off ? '<span class="warn">Down until 3 pm</span>' : '<span>Sign in</span>') + ui.icon('arrow-right', 'sm') + '</span></a></li>'; }).join('') + '</ul></section>').join('') || '<p class="none">No service matches “' + ui.escape(q.trim()) + '”' + (who === 'all' ? '' : ' here') + '. <button type="button" class="ui-link" data-clear>Show all services</button></p>'; };
+const there = (n) => { last = n; const off = n === down; go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">' + (off ? n + ' is being repaired' : 'Sign in to ' + n) + '</h1><p>' + (off ? 'It should be back at 3 pm. Nothing you saved is lost.' : 'This is where the sign-in form of ' + n + ' opens.') + '</p></div><button type="button" class="ui-btn ui-btn--lg" data-back>All sign-in options</button></main></div>'); $('[data-back]', app).onclick = () => page(true); };
+app.addEventListener('click', (e) => { const s = e.target.closest('[data-svc]'); if (s) { e.preventDefault(); return there(s.dataset.svc); } if (e.target.closest('[data-clear]')) { q = ''; who = 'all'; page(false); $('#q').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'business-only' ? 'business' : 'all'; q = s === 'no-match' ? 'printer' : ''; last = s === 'used-before' ? 'Business portal' : ''; down = s === 'one-is-down' ? 'Webmail' : ''; page(false); });
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in and security policy page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.ready { grid-column: 1 / -1; display: grid; gap: var(--sp-2); margin-top: var(--sp-1); } .ready .ui-progress { width: 100%; }
+.q { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); } .q:first-child { margin-top: 0; }
+.set .ui-select { min-width: 148px; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li><li aria-current="page">Security</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Sign-in and security</h1></div><p class="ui-pagehead__lead">These rules count for all 48 people at Marlow Supply.</p></header>
+  <div class="ui-alert ui-alert--info" id="ro" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Only owners can change these rules</p><p>Ask Priya Raghunathan or Tom Okafor.</p></div></div>
+  <section aria-labelledby="h2"><h2 class="h2" id="h2">Second step</h2><div class="rows">
+    <div class="set is-stack" id="two"></div>
+    <div class="set"><div><h3 id="n-sms">Allow codes by text message</h3><p id="e-sms"></p></div><input class="ui-switch" type="checkbox" role="switch" data-k="sms" aria-labelledby="n-sms" aria-describedby="e-sms"></div></div></section>
+  <section aria-labelledby="h1"><h2 class="h2" id="h1">Ways to sign in</h2><div class="rows" id="ways"></div></section>
+  <section aria-labelledby="h3"><h2 class="h2" id="h3">Passwords</h2><div class="rows">
+    <div class="set"><div><h3><label for="len">Shortest password</label></h3><p id="e-len"></p></div><span class="ui-select"><select id="len" data-k="len" aria-describedby="e-len"><option value="8">8 characters</option><option value="12">12 characters</option><option value="14">14 characters</option></select></span></div>
+    <div class="set"><div><h3 id="n-leak">Refuse passwords found in leaks</h3><p id="e-leak"></p></div><input class="ui-switch" type="checkbox" role="switch" data-k="leak" aria-labelledby="n-leak" aria-describedby="e-leak"></div></div></section>
+  <section aria-labelledby="h4"><h2 class="h2" id="h4">Staying signed in</h2><div class="rows">
+    <div class="set"><div><h3><label for="idle">Sign out when not used for</label></h3><p id="e-idle"></p></div><span class="ui-select"><select id="idle" data-k="idle" aria-describedby="e-idle"><option value="30">30 minutes</option><option value="480">8 hours</option><option value="10080">7 days</option><option value="43200">30 days</option></select></span></div>
+    <div class="set"><div><h3 id="n-mail">Email people about a new device</h3><p id="e-mail"></p></div><input class="ui-switch" type="checkbox" role="switch" data-k="mail" aria-labelledby="n-mail" aria-describedby="e-mail"></div></div></section>
+  <p class="ui-small ui-muted" id="last" role="status" style="margin:0">Last changed 14 November by Tom Okafor. <a class="ui-link" href="#log" data-say="The list of changes opens here">All changes</a></p>
+</main>
+<dialog class="ui-dialog" id="req"><form method="dialog" id="reqf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Require a second step</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <p class="q" id="q1">For whom</p><div class="ui-choices" role="radiogroup" aria-labelledby="q1"><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="all" checked><span class="ui-choice__text"><span>Everyone</span><span class="ui-small ui-muted">7 of 48 still have to set it up</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="admins"><span class="ui-choice__text"><span>Owners and admins only</span><span class="ui-small ui-muted">1 of 4 still has to set it up</span></span></label></div>
+    <p class="q" id="q2">From when</p><div class="ui-choices" role="radiogroup" aria-labelledby="q2"><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="21" checked><span class="ui-choice__text"><span id="d21"></span><span class="ui-small ui-muted">Reminders now, a week before and the day before</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="7"><span class="ui-choice__text"><span id="d7"></span><span class="ui-small ui-muted">Reminders now and the day before</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="0"><span class="ui-choice__text"><span>Now</span><span class="ui-small ui-muted">Asked at their next sign-in, before they can work</span></span></label></div>
+    <p class="q">Not ready yet</p><ul class="names" id="nr" tabindex="0" aria-label="People without a second step"></ul>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="reqb"></button></div></form></dialog>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p style="margin-top:0" id="askp"></p><ul class="names" id="askn" tabindex="0" aria-label="People affected"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Leave it as it is</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="asky"></button></div></dialog>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const NOT = [['Marcus Bell', 'Admin'], ['Dana Whitlock', 'Finance'], ['Grace Ferreira', 'Operations'], ['Hannah Park', 'Operations'], ['Leilani Kahananui', 'Operations'], ['Oluwaseun Adeyemi-Blackwood', 'Contractor'], ['Tomasz Zielinski', 'Contractor']];
+const SMS = [['Ailsa McKinnon', 'Finance'], ['Ben Aldous', 'Operations'], ['Cho Min-seo', 'Operations'], ['Ruth Vandermeer', 'Operations'], ['Yusuf Demir', 'Contractor']];
+const WAYS = [['passkey', 'Passkey', 19, 'people use it'], ['sso', 'Company account', 12, 'people use it, all with a marlow.example address'], ['pass', 'Email and password', 26, 'people use it'], ['link', 'Link by email', 0, 'Nobody uses it']];
+let v = { sms: true, passkey: true, sso: true, pass: true, link: false, len: '8', leak: true, idle: '43200', mail: true }, two = null, ro = false;
+const list = (a) => a.map(([n, g]) => `<li><span>${esc(n)}</span><span>${g}</span></li>`).join('');
+$('ways').innerHTML = WAYS.map(([k, n, c, t]) => `<div class="set"><div><h3 id="n-${k}">${n}</h3><p id="e-${k}">${c ? `${c} ${t}` : t}</p></div><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" aria-labelledby="n-${k}" aria-describedby="e-${k}"></div>`).join('');
+const EFF = {
+  sms: () => v.sms ? '5 people get their codes this way. An app or a passkey is safer.' : 'Off. Codes come from an app, or people use a passkey.',
+  len: () => ({ 8: 'Everyone’s password is long enough.', 12: '11 people change theirs at their next sign-in.', 14: '17 people change theirs at their next sign-in.' })[v.len],
+  leak: () => v.leak ? 'Checked when somebody sets or uses a password.' : 'Off. A password that is known elsewhere still works here.',
+  idle: () => ({ 30: 'On average each person signs in 6 times a day.', 480: 'On average each person signs in once a day.', 10080: 'On average each person signs in once a week or less.', 43200: 'A lost laptop stays signed in for up to 30 days.' })[v.idle],
+  mail: () => v.mail ? 'With the place, the device and a button “This was not me”.' : 'Off. Only admins see new devices, in the sign-in log.' };
+function draw() {
+  for (const el of document.querySelectorAll('[data-k]')) { const k = el.dataset.k; if (el.type === 'checkbox') el.checked = v[k]; else el.value = v[k]; el.disabled = ro; }
+  for (const k in EFF) $('e-' + k).textContent = EFF[k]();
+  const dis = ro ? ' hidden' : '', who = two && two.who === 'admins' ? 'owners and admins' : 'everyone', left = two && two.who === 'admins' ? 1 : 7, all = two && two.who === 'admins' ? 4 : 48;
+  $('two').innerHTML = !two ? `<div><h3>Require a second step</h3><p>Off. 41 of 48 people use one by choice.</p></div><button class="ui-btn ui-btn--primary" id="b-req" data-ui-dialog="req"${dis}>Require it</button>`
+    : two.days ? `<div><h3>Required for ${who} from ${day(at(two.days))}</h3><p>${left === 1 ? 'Marcus Bell still has' : `${left} people still have`} to set it up. After that day they do it before they can sign in.</p></div><div class="acts"${dis}><button class="ui-btn" id="b-rem"${two.told ? ' disabled' : ''}>${two.told ? 'Reminded today' : `Remind ${left}`}</button><button class="ui-btn" id="b-req" data-ui-dialog="req">Change</button></div><div class="ready"><progress class="ui-progress" max="${all}" value="${all - left}" aria-label="People who are ready"></progress><span class="ui-small ui-muted">${all - left} of ${all} ready</span></div>`
+    : `<div><h3>Required for ${who}</h3><p>${left === 1 ? 'Marcus Bell sets it up' : `${left} people set it up`} at the next sign-in, before anything else.</p></div><button class="ui-btn" id="b-req" data-ui-dialog="req"${dis}>Change</button>`;
+  $('ro').hidden = !ro;
+}
+const saved = (text, back) => { $('last').firstChild.textContent = 'Last changed today by you. '; ui.toast(text, { action: 'Undo', onAction() { back(); draw(); } }); };
+/* A change that nobody notices counts at once. One that somebody notices first says who. */
+const ASK = {
+  sms: (n) => !n && ['Stop codes by text message?', '5 people use only this. At their next sign-in they choose an app or a passkey.', SMS, 'Stop text messages'],
+  pass: (n) => !n && ['Stop signing in with a password?', '26 people use a password. They get a link by email today to make a passkey. These 4 have no email address that we can check:', [['Cho Min-seo', 'Operations'], ['Ruth Vandermeer', 'Operations'], ['Tomasz Zielinski', 'Contractor'], ['Yusuf Demir', 'Contractor']], 'Stop passwords'],
+  passkey: (n) => !n && ['Stop signing in with a passkey?', '19 people go back to a password, which is easier to steal.', [['Priya Raghunathan', 'You'], ['Tom Okafor', 'Owner'], ['Imogen Castellanos', 'Admin'], ['and 16 more', '']], 'Stop passkeys'],
+  sso: (n) => !n && ['Stop the company account?', '12 people have no other way to sign in. They get a link by email to choose one.', [['Ailsa McKinnon', 'Finance'], ['Ben Aldous', 'Operations'], ['and 10 more', '']], 'Stop company account'],
+  len: (n, o) => +n > +o && [`Ask for ${n} characters?`, `${n === '12' ? 11 : 17} people have a shorter password. They keep working today and choose a new one at their next sign-in.`, [['Dana Whitlock', 'Finance'], ['Hannah Park', 'Operations'], [`and ${n === '12' ? 9 : 15} more`, '']], `Ask for ${n}`],
+  idle: (n, o) => +n < +o && [`Sign people out after ${n === '30' ? '30 minutes' : n === '480' ? '8 hours' : '7 days'}?`, `${n === '30' ? 43 : n === '480' ? 31 : 6} people are signed out now, because they were away for longer. Unsaved work is kept as a draft.`, [['Marcus Bell', 'Away 9 hours'], ['Ailsa McKinnon', 'Away 13 days'], [`and ${n === '30' ? 41 : n === '480' ? 29 : 4} more`, '']], 'Sign out sooner'] };
+let wait = null;
+document.addEventListener('change', (e) => { const el = e.target.closest('[data-k]'); if (!el) return; const k = el.dataset.k, old = v[k], now = el.type === 'checkbox' ? el.checked : el.value;
+  if (WAYS.some((w) => w[0] === k) && !now && WAYS.filter((w) => v[w[0]]).length === 1) { el.checked = true; return ui.toast('Leave at least one way to sign in', { kind: 'warn' }); }
+  const q = ASK[k] && ASK[k](now, old), set = () => { v[k] = now; draw(); saved(k === 'len' ? `Shortest password: ${now} characters` : k === 'idle' ? 'People are signed out sooner or later, as you chose' : `${$('n-' + k).textContent}: ${now ? 'on' : 'off'}`, () => { v[k] = old; }); };
+  if (!q) return set(); draw(); wait = set; $('askt').textContent = q[0]; $('askp').textContent = q[1]; $('askn').innerHTML = list(q[2]); $('asky').textContent = q[3]; ui.open('ask', el); });
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes' && wait) wait(); wait = null; });
+const rq = () => { const f = $('reqf'), a = f.who.value === 'admins', d = +f.when.value; $('nr').innerHTML = list(a ? NOT.slice(0, 1) : NOT); $('reqb').textContent = d ? `Require from ${day(at(d))}` : 'Require it now'; };
+$('d21').textContent = `${wday(at(21))}, in 3 weeks`; $('d7').textContent = `${wday(at(7))}, in 1 week`;
+$('reqf').addEventListener('change', rq); $('req').addEventListener('ui:open', rq);
+$('reqf').addEventListener('submit', (e) => { e.preventDefault(); const old = two, f = $('reqf'); two = { who: f.who.value, days: +f.when.value, told: +f.when.value > 0 }; ui.close('req'); draw(); saved(two.days ? `Starts ${day(at(two.days))}. Reminder sent to ${two.who === 'admins' ? 1 : 7}.` : 'Required from now on', () => { two = old; }); });
+$('two').addEventListener('click', (e) => { if (e.target.closest('#b-rem')) { two.told = true; draw(); $('b-req').focus(); ui.toast('Reminder sent'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; ro = s === 'view-only'; two = s === 'starts-soon' ? { who: 'all', days: 21 } : s === 'required' || ro ? { who: 'all', days: 0 } : null; draw(); });
+draw();
+</script>
+</body>
+</html>

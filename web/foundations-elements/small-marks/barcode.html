@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .bar { margin: 0; padding: 14px 10px 10px; width: 100%; max-width: none; box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-md); text-align: center; } .bar svg { display: block; width: 100%; height: 96px; } .bar p { margin: 6px 0 0; font-family: var(--font-mono); font-size: var(--fs-16); line-height: 22px; letter-spacing: .08em; overflow-wrap: anywhere; } .bar .none { padding: 30px 10px; letter-spacing: 0; font-family: inherit; }
+  .side { display: grid; gap: 18px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .find { display: flex; gap: 8px; } .find .ui-control { flex: 1; min-width: 0; } .found { margin: 8px 0 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; }
+  .sm .bar, .bar.sm { padding: 10px 6px 6px; } .bar.sm svg { height: 56px; } .bar.sm p { font-size: var(--fs-13); line-height: 18px; } .label .top { text-align: left; } .label b { display: block; font-size: var(--fs-13); line-height: 18px; } .label .top { display: flex; justify-content: space-between; gap: 8px; padding: 0 6px 6px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+  @media (max-width: 640px) { .c3:has(.bar) { grid-column: 1 / -1; } }
+  @media print { @page { size: 60mm 40mm; margin: 2mm; } body * { visibility: hidden; } #code, #code * { visibility: visible; } #code { position: absolute; inset: 0; border: 0; } }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Barcode</h1>
+<section class="cell c12"><h2>With the number below, to scan or to type</h2><div class="hero"><div class="ui-paper bar" id="code"></div>
+  <div class="side"><div class="ui-field"><label class="ui-label" for="sku">Stock code</label><input class="ui-input ui-input--lg" id="sku" autocomplete="off" spellcheck="false" aria-describedby="help"><p class="ui-help" id="help"></p></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print label</button><button class="ui-btn" id="copy">Copy number</button></div>
+  <form class="ui-field" id="look" novalidate><label class="ui-label" for="scan">Find a product: scan or type</label><div class="find"><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="scan" autocomplete="off" spellcheck="false" placeholder="HS-BRKT-040"></div><button class="ui-btn ui-btn--lg">Find</button></div><p class="found" id="found" role="status"></p></form></div></div></section>
+<section class="cell c3"><h2>Any letters: Code 128</h2><div class="ui-paper bar sm" data-128="BR-040"></div></section>
+<section class="cell c3"><h2>Sold in shops: EAN-13</h2><div class="ui-paper bar sm" data-ean="9300000004208"></div></section>
+<section class="cell c3"><h2>On a shelf label</h2><div class="ui-paper bar sm label"><div class="top"><b>Wall bracket</b><b class="ui-num">$25.00</b></div><div data-128="BR-040"></div></div></section>
+<section class="cell c3"><h2>Long text: a QR code is smaller</h2><div class="ui-paper bar sm" style="width:132px;padding:0" id="square"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+const W = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232';
+const bad = (t) => (!t ? 'empty' : /[^ -~]/.test(t) ? 'letters' : t.length > 24 ? 'long' : '');
+/* Code 128, set B: start, one pattern per character, a check sum, stop */
+function code128(t) { const v = [104, ...[...t].map((c) => c.charCodeAt(0) - 32)]; v.push(v.reduce((s, x, i) => s + x * (i || 1), 0) % 103); return `${v.map((x) => W.slice(x * 6, x * 6 + 6)).join('')}2331112`; }
+const bars = (w, name, tall = 60) => { let x = 10, d = ''; [...w].forEach((n, i) => { if (i % 2 === 0) d += `M${x} 0h${n}v${tall}h-${n}z`; x += +n; }); return `<svg viewBox="0 0 ${x + 10} ${tall}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode ${esc(name)}"><path d="${d}" fill="currentColor"/></svg>`; };
+const L = [[3, 2, 1, 1], [2, 2, 2, 1], [2, 1, 2, 2], [1, 4, 1, 1], [1, 1, 3, 2], [1, 2, 3, 1], [1, 1, 1, 4], [1, 3, 1, 2], [1, 2, 1, 3], [3, 1, 1, 2]], ODD = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+/* EAN-13: the last digit is a check on the other twelve */
+const checkDigit = (s) => (10 - [...s.slice(0, 12)].reduce((a, c, i) => a + c * (i % 2 ? 3 : 1), 0) % 10) % 10;
+const ean = (s) => `111${[...s.slice(1, 7)].map((c, i) => (ODD[s[0]][i] === 'L' ? L[c] : [...L[c]].reverse()).join('')).join('')}11111${[...s.slice(7)].map((c) => L[c].join('')).join('')}111`;
+const STOCK = { 'HS-BRKT-040': ['Wall bracket, 40 cm', 118], 'HS-SHLF-120': ['Oak shelf, 120 cm', 14], 9300000004208: ['Screw set, 50 pieces', 240] };
+const sku = $('sku');
+function show() {
+  const t = sku.value.trim(), b = bad(t), e = /^\d{13}$/.test(t), off = e && checkDigit(t) !== +t[12];
+  $('code').innerHTML = b || off ? `<p class="none">${{ empty: 'Write a code and the bars appear here.', letters: 'No bars for this.', long: 'Too long for bars.' }[b] || 'This number has a mistake in it.'}</p>` : `${bars(e ? ean(t) : code128(t), t)}<p>${e ? `${t[0]} ${t.slice(1, 7)} ${t.slice(7)}` : esc(t)}</p>`;
+  $('help').textContent = { empty: 'Letters, digits, space and signs.', letters: 'Only plain letters, digits and signs. Take out accents and symbols.', long: `${t.length} characters. Up to 24 fit on a label; use a QR code for more.` }[b] || (off ? `The last digit should be ${checkDigit(t)}. Check the number on the packet.` : e ? 'A shop number, drawn as EAN-13.' : `Print it at least ${Math.max(3, Math.ceil((t.length * 11 + 55) * 0.025))} cm wide.`);
+  sku.setAttribute('aria-invalid', !!(b === 'letters' || b === 'long' || off)); ['print', 'copy'].forEach((k) => $(k).setAttribute('aria-disabled', !!(b || off)));
+}
+const ok = () => { if (!$('code').querySelector('svg')) { sku.focus(); ui.say($('help').textContent); return false; } return true; };
+sku.oninput = show;
+$('print').onclick = () => { if (ok()) window.print(); };
+$('copy').onclick = async () => { if (!ok()) return; try { await navigator.clipboard.writeText(sku.value.trim()); ui.toast('Number copied', { kind: 'good' }); } catch { getSelection().selectAllChildren($('code').querySelector('p')); ui.toast('Copying is blocked here. The number is selected'); } };
+/* a hand scanner is a keyboard that types fast and presses Enter; the text is marked, so the next scan replaces it */
+$('look').onsubmit = (e) => { e.preventDefault(); const t = $('scan').value.trim().toUpperCase(), p = STOCK[t]; $('found').textContent = !t ? 'Scan a label, or type the number under the bars.' : p ? `${p[0]}: ${p[1]} in stock` : `No product has the code ${t}`; $('scan').select(); };
+document.querySelectorAll('[data-128]').forEach((el) => { el.innerHTML = `${bars(code128(el.dataset['128']), el.dataset['128'])}<p>${el.dataset['128']}</p>`; });
+document.querySelectorAll('[data-ean]').forEach((el) => { const s = el.dataset.ean; el.innerHTML = `${bars(ean(s), s)}<p>${s[0]} ${s.slice(1, 7)} ${s.slice(7)}</p>`; });
+{ const m = qr('HS-BRKT-040 batch 2026-11 supplier Lindgren Supplies'), n = m.length; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); $('square').innerHTML = `<svg style="height:auto" viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" role="img" aria-label="QR code with code, batch and supplier"><path d="${d}" fill="currentColor"/></svg>`; }
+document.addEventListener('ui:state', () => { sku.value = { 'shop-number': '9300000004208', 'wrong-digit': '9300000004207', 'not-allowed': 'HS-BÜGEL-40', empty: '' }[ui.state] ?? 'HS-BRKT-040'; show(); if (ui.state === 'not-found') { $('scan').value = 'HS-BRKT-400'; $('found').textContent = 'No product has the code HS-BRKT-400'; } });
+</script>
+</body>
+</html>

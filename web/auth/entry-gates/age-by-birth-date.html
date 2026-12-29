@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age check by date of birth</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 8px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar nav { display: flex; gap: 20px; flex: 1; } .bar nav a { color: var(--text-muted); text-decoration: none; padding: 6px 4px; } .bar nav a:hover { color: var(--text); } .bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; } .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .gate { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 20px; } .gate[hidden] { display: none; }
+  .card { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); display: grid; gap: 20px; } .card > * { min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } h1 + p { margin: 6px 0 0; } p { text-wrap: pretty; } .card p { margin: 0; } .card h1 + p { margin-top: 6px; color: var(--text-muted); }
+  h1:focus-visible { outline: none; }
+  .stack { display: grid; gap: 10px; } .stack .ui-btn { justify-content: center; }
+  @media (max-width: 860px) { .bar nav { display: none; } } @media (max-width: 640px) { .bar { padding: 8px 16px; } .gate { padding: 20px 16px; align-content: start; } .card { padding: 24px 20px; } }
+.mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--bad); color: var(--text); font-size: 14px; font-weight: 700; flex: none; } .mark--lg { width: 72px; height: 72px; border-width: 5px; font-size: 28px; }
+  .poster { display: block; width: 100%; } .n1 { fill: color-mix(in oklab, var(--accent) 34%, var(--strong)); } .n2 { fill: color-mix(in oklab, var(--accent) 12%, var(--strong)); } .n3 { fill: var(--strong); } .n4 { fill: color-mix(in oklab, var(--c2) 55%, var(--surface)); }
+  .film { background: var(--surface); min-height: calc(100dvh - 60px); } .film .poster { height: 300px; } .film__text { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 14px; } .film__text p { margin: 0; } .film__facts { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+  .what { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .what b { display: block; font-weight: var(--fw-strong); } .what small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .what .poster { width: 72px; height: 72px; border-radius: var(--r-md); flex: none; }
+  .no { width: 44px; height: 44px; color: var(--text-muted); }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .dob { display: grid; grid-template-columns: 72px 72px 96px; gap: 12px; } .dob .ui-label { font-weight: var(--fw-regular); } .dob input { font-variant-numeric: tabular-nums; }
+  .card form { display: grid; gap: 20px; } .card .ui-btn--block { justify-content: center; } .card .err { min-height: 20px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const BRAND = '<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21c4-10 12-10 16 0M12 21c2-5 6-5 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pellmere</span>';
+let timers = []; const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+/* One step at a time. The focus goes to its title, and a double press does not choose on the next step. */
+const go = (html, focus = true) => { timers.forEach(clearTimeout); timers = []; app.innerHTML = html; scrollTo(0, 0); if (focus) { $('h1', app)?.focus(); ui.settle(app); } };
+
+const POSTER = '<svg class="poster" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="n1" d="M0 0h640v300H0z"/><circle class="n4" cx="508" cy="74" r="34"/><path class="n2" d="M0 190h54v-60h62v84h40v-120h70v96h38v-52h66v76h46v-140h58v110h44v-44h72v70h90v90H0z"/><path class="n4" d="M178 112h8v12h-8zm18 0h8v12h-8zm-18 26h8v12h-8zm196-46h8v12h-8zm18 26h8v12h-8zM76 150h8v12h-8zm196 6h8v12h-8zm232 26h8v12h-8z"/><path class="n3" d="M0 246c120-18 220 14 330 0s210-12 310 4v50H0z"/></svg>';
+const FILM = { name: 'The Long Night Shift', facts: 'Thriller, 2026, 1 h 52 min', why: 'Strong violence and strong language' };
+const watch = (how) => { go('<header class="bar">' + BRAND + '<div class="bar__end"><button type="button" class="ui-btn ui-btn--ghost" data-reset>Start the demo again</button></div></header><main class="film">' + POSTER + '<div class="film__text"><h1 tabindex="-1">' + FILM.name + '</h1><p class="film__facts"><span class="mark">18</span>' + FILM.facts + '</p><p>A nurse finds a stranger’s phone at two in the morning. It keeps ringing.</p><div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg">' + ui.icon('play') + 'Play</button></div><p class="ui-small ui-muted">' + how + '</p></div></main>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const others = () => '<div class="stack"><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-go="other">Films for everyone</button><button type="button" class="ui-btn ui-btn--lg" data-go="home">Go to the start page</button></div>';
+const elsewhere = (name) => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">' + name + '</h1><p>The product goes on here.</p></div><button type="button" class="ui-btn ui-btn--lg" data-reset>Start the demo again</button></main></div>'); $('[data-reset]', app).onclick = () => { forget(); begin(); }; };
+const forget = () => { try { sessionStorage.removeItem('hf-age'); } catch { /* private window */ } };
+
+
+const NEED = 18, today = ui.date.today(), M = ui.date.MONTHS; let lastAge = null;
+const parts = [['d', 'Day', 2, 'bday-day'], ['m', 'Month', 2, 'bday-month'], ['y', 'Year', 4, 'bday-year']];
+const month = (s) => (/^\d+$/.test(s) ? +s : /^[a-z]{3,}$/i.test(s) ? M.findIndex((x) => x.toLowerCase().startsWith(s.toLowerCase())) + 1 : 0);
+/* What is wrong, and in which box. Says nothing about how old one has to be. */
+const fault = (d, m, y) => { if (!d && !m && !y) return ['Enter your date of birth.', 'd']; if (!d) return ['Enter the day.', 'd']; if (!m) return ['Enter the month.', 'm']; if (!y) return ['Enter the year.', 'y'];
+  const mo = month(m); if (mo < 1 || mo > 12) return ['The month is a number from 1 to 12.', 'm']; if (!/^\d{4}$/.test(y)) return ['Write the year with 4 digits, like 1991.', 'y']; if (+y < today.getFullYear() - 120) return ['Check the year.', 'y'];
+  const last = new Date(+y, mo, 0).getDate(); if (!/^\d+$/.test(d) || +d < 1 || +d > last) return [M[mo - 1] + ' ' + y + ' has ' + last + ' days.', 'd']; if (new Date(+y, mo - 1, +d) > today) return ['That day is still to come. Check the year.', 'y']; return null; };
+const age = (d, m, y) => today.getFullYear() - y - (today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d) ? 1 : 0);
+const ask = (focus) => { go('<div class="gate">' + BRAND + '<main class="card"><div class="what">' + POSTER + '<div><b>' + FILM.name + '</b><small>' + FILM.facts + '</small></div></div><form novalidate><fieldset aria-describedby="hint err"><legend class="ui-sr">Date of birth</legend><div><h1 tabindex="-1">When were you born?</h1><p id="hint">Some films have an age limit. We do not keep your date of birth.</p></div><div class="dob" style="margin-top: 20px">' + parts.map(([id, l, n, a]) => '<div class="ui-field"><label class="ui-label" for="' + id + '">' + l + '</label><input class="ui-input ui-input--xl" id="' + id + '" autocomplete="' + a + '" ' + (id === 'm' ? '' : 'inputmode="numeric" ') + 'maxlength="' + (id === 'm' ? 9 : n) + '"></div>').join('') + '</div><p class="ui-error err" id="err"></p></fieldset><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Continue</button></form></main></div>', focus);
+  const f = $('form', app), v = () => parts.map(([id]) => $('#' + id).value.trim()), clear = () => { $('#err').innerHTML = ''; $$('input', f).forEach((i) => i.removeAttribute('aria-invalid')); };
+  f.addEventListener('input', clear);
+  f.onsubmit = (e) => { e.preventDefault(); clear(); const [d, m, y] = v(), bad = fault(d, m, y); if (bad) { $('#err').innerHTML = ui.icon('alert', 'sm') + '<span>' + bad[0] + '</span>'; $('#' + bad[1]).setAttribute('aria-invalid', 'true'); ui.say(bad[0]); return $('#' + bad[1]).focus(); } lastAge = age(+d, month(m), +y); lastAge >= NEED ? watch('Your age is remembered on this device until you sign out.') : refused(true); }; };
+const refused = (focus) => { go('<div class="gate">' + BRAND + '<main class="card"><div><h1 tabindex="-1">You cannot watch this film</h1><p>It has an age limit. Here is what is open to you.</p></div>' + others() + '<p class="ui-small ui-muted">Wrong date? <button type="button" class="ui-link" data-help>Prove your age</button> with an ID.</p></main></div>', focus); $$('[data-go]', app).forEach((b) => { b.onclick = () => elsewhere(b.textContent); }); $('[data-help]', app).onclick = () => elsewhere('Prove your age'); };
+const begin = () => ask(true);
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'refused') return refused(false); ask(false); if (s === 'error') { ['31', '2', '1998'].forEach((x, i) => { $('#' + parts[i][0]).value = x; }); $('form', app).requestSubmit(); } });
+</script>
+</body>
+</html>

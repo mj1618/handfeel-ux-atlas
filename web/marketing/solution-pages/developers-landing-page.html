@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planwick for developers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+html { scroll-padding-top: 24px; } body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: 48px; line-height: 54px; letter-spacing: -.03em; } h2 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } h3 { font-size: 17px; line-height: 24px; letter-spacing: -.005em; }
+[tabindex="-1"]:focus { outline: 0; }
+.wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .part { padding-block: 64px; } .part + .part { border-top: 1px solid var(--line); } .part > * + * { margin-top: 24px; } .hero { padding-block: 56px 64px; }
+.lead { max-width: 56ch; font-size: 18px; line-height: 28px; color: var(--text-muted); } .hero .lead { margin-top: 16px; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 4px 24px; min-height: 64px; } .site b { font-size: 17px; letter-spacing: -.015em; margin-inline-end: 8px; } .site a:not(.ui-btn) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); text-decoration: none; } .site a:not(.ui-btn):hover { text-decoration: underline; text-underline-offset: 4px; } .site .end { margin-inline-start: auto; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.ticks { display: grid; gap: 10px; } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 3px; color: var(--text-muted); }
+.box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); } .tint { background: var(--surface-2); } .tap { display: inline-flex; align-items: center; min-height: 32px; }
+.end-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; } .end-call > * { margin: 0 !important; }
+.form { display: grid; gap: 18px; } .done { display: grid; gap: 12px; justify-items: start; } .mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .hero { padding-block: 28px 40px; } .part { padding-block: 40px; } h1 { font-size: 34px; line-height: 40px; } h2 { font-size: 24px; line-height: 30px; } .lead { font-size: 17px; line-height: 26px; } .site .wide { display: none !important; } .site .wrap { min-height: 56px; } .acts > .ui-btn { flex: 1 1 100%; } }
+/* This option */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; } .top > * { min-width: 0; }
+.cmd { max-width: 460px; margin-top: 28px; } .cmd .line { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-top: 8px; padding: 6px 6px 6px 16px; border: 1px solid var(--line-field); border-radius: 10px; font-family: var(--font-mono); } .cmd code { flex: 1; padding: 0; border: 0; background: none; min-width: 0; overflow-wrap: anywhere; } .cmd code::before { content: "$ "; color: var(--text-muted); }
+.top .acts { margin-top: 20px; } .ui-code { min-width: 0; } .ui-code pre { font-size: 13px; line-height: 21px; } .ui-code .str { color: var(--good); } .ui-code .com { color: var(--text-muted); } .codehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.try { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 32px; align-items: start; } .try .ui-code pre { min-height: 330px; max-height: 420px; overflow: auto; } .reqline { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; } .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; min-height: 28px; margin-bottom: 8px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } .cards a { display: grid; gap: 4px; align-content: start; padding-top: 16px; border-top: 2px solid var(--line-press); color: var(--text); text-decoration: none; } .cards a:hover { border-color: var(--accent); } .cards a:hover h3 { text-decoration: underline; text-underline-offset: 4px; } .cards p { color: var(--text-muted); }
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; } .limits div { display: flex; justify-content: space-between; gap: 24px; padding-block: 12px; border-top: 1px solid var(--line); } .limits dt { color: var(--text-muted); } .limits dd { text-align: end; font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .top, .try, .limits { grid-template-columns: minmax(0, 1fr); gap: 32px; } .limits { gap: 0; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .try .ui-code pre { min-height: 200px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Planwick</b><a class="wide" href="#x" data-to="The product page opens here">Product</a><a class="wide" href="#x" data-to="The list of solutions opens here">Solutions</a><a class="wide" href="#x" data-to="The price page opens here">Prices</a><a class="end" href="#x" data-to="The sign-in page opens here">Sign in</a></div></header>
+<main>
+<section class="wrap hero top"><div><h1>Jobs, customers and invoices in one API</h1><p class="lead">Put a job on the plan from your own shop, form or phone system. A test account with 40 jobs is ready, no sign-up.</p>
+  <div class="cmd"><span class="ui-segment" role="group" aria-label="Install with" id="pm"><button aria-pressed="true" data-value="npm">npm</button><button aria-pressed="false" data-value="pip">pip</button><button aria-pressed="false" data-value="curl">curl</button></span><div class="line"><code id="cmd"></code><button class="ui-btn ui-btn--primary" type="button" id="copy" data-ui-copy="#cmd">Copy</button></div></div>
+  <div class="acts"><a class="ui-link tap" href="#x" data-to="The quick start opens here">Quick start, 5 minutes</a><a class="ui-link tap" href="#x" data-to="The API reference opens here">API reference</a></div></div>
+  <div><div class="codehead"><span class="ui-segment" role="group" aria-label="Language" id="lang"><button aria-pressed="true" data-value="js">Node</button><button aria-pressed="false" data-value="py">Python</button><button aria-pressed="false" data-value="sh">HTTP</button></span></div><div class="ui-code"><div class="ui-code__head">Put a job on the plan<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#code">Copy</button></div><pre id="code" tabindex="0"></pre></div></div></section>
+<section class="wrap part"><h2>Send a request now</h2><div class="try"><form class="form" id="req"><div class="ui-field"><label class="ui-label" for="ep">Request</label><span class="ui-select"><select id="ep"><option value="jobs">List jobs</option><option value="free">Find free people</option><option value="invoices">List invoices</option></select></span></div><div class="ui-field"><label class="ui-label" for="st" id="stl"></label><span class="ui-select"><select id="st"></select></span></div><div class="ui-field"><label class="ui-label" for="key">Test key</label><input class="ui-input ui-mono" id="key" value="pw_test_open_demo" spellcheck="false" autocomplete="off" aria-describedby="kh"><p class="ui-help" id="kh">Works for everybody. Change it to see an error.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg">Send request</button></form>
+  <div><div class="meta"><span class="reqline" id="line"></span><span id="status" role="status"></span></div><div class="ui-code"><div class="ui-code__head">Response<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#out">Copy</button></div><pre id="out" tabindex="0"></pre></div></div></div></section>
+<section class="wrap part"><h2>What people build first</h2><div class="cards"><a href="#x" data-to="The guide “Bookings from a website” opens here"><h3>Bookings from a website</h3><p>Free times out, job in. 60 lines.</p></a><a href="#x" data-to="The guide “Invoices to accounting” opens here"><h3>Invoices to accounting</h3><p>One webhook when a job is finished.</p></a><a href="#x" data-to="The guide “Phone system” opens here"><h3>Phone system</h3><p>Show who is calling, with their last jobs.</p></a><a href="#x" data-to="The guide “AI agents” opens here"><h3>AI agents</h3><p>An MCP server with 14 tools, read only to begin with.</p></a></div></section>
+<section class="wrap part"><h2>Before you decide</h2><dl class="limits"><div><dt>Requests</dt><dd>100 a second for each account</dd></div><div><dt>Price</dt><dd>In every plan, no extra cost</dd></div><div><dt>Old versions</dt><dd>Work for at least 24 months</dd></div><div><dt>Up in the last 90 days</dt><dd><a class="ui-link" href="#x" data-to="The status page opens here">99.99%</a></dd></div><div><dt>Webhooks</dt><dd>Signed, tried again for 3 days</dd></div><div><dt>Libraries</dt><dd>Node, Python, PHP, .NET, open source</dd></div></dl></section>
+<section class="wrap part"><div class="end-call"><div><h2>Build it in a test account</h2><p class="ui-muted" style="margin-top:8px">Free for as long as you build. Questions go to the engineers, who answer in the forum.</p></div><a class="ui-btn ui-btn--xl" href="#x" data-to="Sign-up for a test account opens here">Get your own key</a></div></section>
+</main>
+<script>
+/* Shared by all options of this type */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* Links that lead out of this one page say where they go */
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-to]'); if (a) { e.preventDefault(); ui.toast(a.dataset.to, { replace: true }); } });
+/* An error stands under its field, says the fix, and goes as soon as the field is right */
+function wrong(i, text) { const id = i.id + '-e'; document.getElementById(id)?.remove(); if (!text) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); return false; } i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', id); i.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}">${ui.icon('alert', 'sm')}<span>${esc(text)}</span></p>`); return true; }
+function guard(form, rules, done) { form.noValidate = true; const at = (k) => document.getElementById(k);
+  for (const k in rules) { at(k).addEventListener('input', () => { if (at(k).getAttribute('aria-invalid') && !rules[k](at(k).value)) wrong(at(k)); }); at(k).addEventListener('change', () => { if (at(k).value.trim()) wrong(at(k), rules[k](at(k).value)); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((k) => wrong(at(k), rules[k](at(k).value))); if (bad.length) { at(bad[0]).focus(); return; } const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 500); }); }
+const need = (t) => (v) => v.trim() ? '' : t, mail = (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write an email address such as name@company.example';
+/* This option */
+const CMD = { npm: 'npm install @planwick/api', pip: 'pip install planwick', curl: 'curl https://api.planwick.example/v2/jobs -H "Key: pw_test_open_demo"' };
+const s = (t) => `<span class="str">${t}</span>`, c = (t) => `<span class="com">${t}</span>`;
+const CODE = { js: `import { Planwick } from ${s("'@planwick/api'")}
+
+const planwick = new Planwick(${s("'pw_test_open_demo'")})
+
+${c('// Who is free tomorrow morning, close to the customer?')}
+const [first] = await planwick.free.list({
+  near: ${s("'12 Harrow Street, Geelong'")},
+  from: ${s("'2026-12-29T08:00'")},
+  minutes: 60,
+})
+
+const job = await planwick.jobs.create({
+  title: ${s("'Tap leaks in the kitchen'")},
+  person: first.person,
+  start: first.start,
+})
+
+console.log(job.id) ${c('// job_5521')}`, py: `from planwick import Planwick
+
+planwick = Planwick(${s('"pw_test_open_demo"')})
+
+${c('# Who is free tomorrow morning, close to the customer?')}
+first = planwick.free.list(
+    near=${s('"12 Harrow Street, Geelong"')},
+    start=${s('"2026-12-29T08:00"')},
+    minutes=60,
+)[0]
+
+job = planwick.jobs.create(
+    title=${s('"Tap leaks in the kitchen"')},
+    person=first.person,
+    start=first.start,
+)
+
+print(job.id)  ${c('# job_5521')}`, sh: `POST /v2/jobs HTTP/1.1
+Host: api.planwick.example
+Key: pw_test_open_demo
+Content-Type: application/json
+
+{
+  ${s('"title"')}: ${s('"Tap leaks in the kitchen"')},
+  ${s('"person"')}: ${s('"per_lena"')},
+  ${s('"start"')}: ${s('"2026-12-29T08:30"')},
+  ${s('"minutes"')}: 60
+}
+
+${c('HTTP/1.1 201 Created')}
+{ ${s('"id"')}: ${s('"job_5521"')}, ${s('"state"')}: ${s('"planned"')} }` };
+/* The test account: the answers are worked out from this data */
+const JOBS = [['job_5518', 'Burst pipe, laundry', 'finished', '2026-12-28T08:05', 'per_lena', 210.43], ['job_5519', 'Hot water service', 'planned', '2026-12-28T13:30', 'per_malik', null], ['job_5520', 'Blocked drain', 'planned', '2026-12-29T09:00', 'per_lena', null], ['job_5517', 'Toilet replaced', 'finished', '2026-12-24T10:15', 'per_malik', 640]];
+const OPT = { jobs: ['State', [['', 'All'], ['planned', 'planned'], ['finished', 'finished']]], free: ['Minutes needed', [['60', '60'], ['120', '120'], ['600', '600']]], invoices: ['Paid', [['', 'All'], ['true', 'true'], ['false', 'false']]] };
+const PATH = { jobs: ['/v2/jobs', 'state'], free: ['/v2/free', 'minutes'], invoices: ['/v2/invoices', 'paid'] };
+const ep = $('#ep'), st = $('#st'), key = $('#key'), out = $('#out'), status = $('#status');
+const url = () => PATH[ep.value][0] + (st.value ? `?${PATH[ep.value][1]}=${st.value}` : '');
+function opts() { const [l, o] = OPT[ep.value]; $('#stl').textContent = l; st.innerHTML = o.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); line(); }
+const line = () => { $('#line').textContent = 'GET ' + url(); };
+const paint = (o) => { out.innerHTML = esc(JSON.stringify(o, null, 2)).replace(/(&quot;[^&\n]*?&quot;)(?!:)/g, '<span class="str">$1</span>'); };
+function answer() { if (key.value.trim() !== 'pw_test_open_demo') return [401, { error: { code: 'key_unknown', message: 'This key does not exist. Copy it again from Settings, API keys.', docs: 'https://planwick.example/docs/errors#key_unknown' } }];
+  if (ep.value === 'jobs') { const d = JOBS.filter((j) => !st.value || j[2] === st.value).map(([id, title, state, start, person]) => ({ id, title, state, start, person })); return [200, { data: d, more: false }]; }
+  if (ep.value === 'free') return [200, { data: +st.value > 480 ? [] : [{ person: 'per_lena', start: '2026-12-29T' + (st.value === '60' ? '08:00' : '11:00'), minutes_away: 12 }, { person: 'per_malik', start: '2026-12-29T10:30', minutes_away: 25 }], more: false }];
+  return [200, { data: [{ id: 'PW-1184', job: 'job_5518', total: '210.43', currency: 'AUD', paid: false, due: '2027-01-11' }, { id: 'PW-1179', job: 'job_5517', total: '640.00', currency: 'AUD', paid: true, due: '2027-01-07' }].filter((i) => !st.value || String(i.paid) === st.value), more: false }]; }
+function reply() { const [n, o] = answer(); status.innerHTML = n === 200 ? `<span class="ui-badge ui-badge--good">200 OK</span> <span class="fine">${38 + url().length} ms, ${o.data.length} ${o.data.length === 1 ? 'result' : 'results'}</span>` : '<span class="ui-badge ui-badge--bad">401 Not allowed</span>'; paint(o); }
+function send() { const b = $('#req .ui-btn--primary'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); reply(); }, 350); }
+ep.addEventListener('change', opts); st.addEventListener('change', line); $('#req').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+$('#pm').addEventListener('ui:change', (e) => { $('#cmd').textContent = CMD[e.detail.value]; }); $('#lang').addEventListener('ui:change', (e) => { $('#code').innerHTML = `<code>${CODE[e.detail.value]}</code>`; });
+const start = () => { $('#cmd').textContent = CMD.npm; $('#code').innerHTML = `<code>${CODE.js}</code>`; key.value = ui.state === 'wrong-key' ? 'pw_live_1234' : 'pw_test_open_demo'; ep.value = ui.state === 'no-results' ? 'free' : 'jobs'; opts(); if (ui.state === 'no-results') { st.value = '600'; line(); } reply(); if (['wrong-key', 'no-results'].includes(ui.state)) $('.try').scrollIntoView({ block: 'center' }); }; document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

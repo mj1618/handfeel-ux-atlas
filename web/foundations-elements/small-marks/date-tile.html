@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date tile</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 928px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 28px; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .date { --_w: 56px; width: var(--_w); flex: none; display: grid; justify-items: center; align-content: center; min-height: calc(var(--_w) * 1.08); padding: 4px 2px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font-variant-numeric: tabular-nums; text-align: center; }
+  .date b { color: var(--text); font-size: 24px; line-height: 26px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .date span { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-medium); }
+  .date.is-lg { --_w: 88px; } .date.is-lg b { font-size: 40px; line-height: 44px; } .date.is-lg span { font-size: var(--fs-14); line-height: 20px; } .date.is-wide { width: auto; min-width: 88px; padding-inline: 10px; }
+  .date.is-now { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .date.is-now :is(b, span) { color: inherit; }
+  .date.is-past { background: var(--surface-2); border-color: transparent; } .date.is-past b { color: var(--text-muted); font-weight: var(--fw-regular); } .date.is-off b { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .leaf { padding-top: 0; overflow: hidden; align-content: start; } .leaf [aria-hidden] > span:first-child { width: calc(100% + 4px); background: var(--text); color: var(--surface); padding: 1px 0; margin-bottom: 4px; }
+  .list .date { width: 78px; min-width: 0; padding-inline: 2px; }
+  .list { margin: 0; padding: 0; list-style: none; } .list li + li { border-top: 1px solid var(--line); } .list a { display: flex; align-items: center; gap: 14px; padding: 10px 14px; color: inherit; text-decoration: none; } .list a:hover { background: var(--wash-1); } .list .ui-two { flex: 1; min-width: 0; }
+  .big { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; } .big figure { margin: 0; display: grid; gap: 8px; justify-items: center; } figcaption { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; }
+  .stack { display: grid; gap: 28px; align-content: start; }
+  @media (max-width: 860px) { .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; } .c3 { grid-column: span 6; } }
+  @media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 24px 16px; } .cell > h2 { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Date tile</h1>
+<section class="cell c6"><h2>In front of each row</h2><div class="ui-card"><ul class="list" id="list"></ul></div></section>
+<div class="c6 stack"><section class="cell"><h2>The usual forms</h2><div class="big" id="big"></div></section>
+<section class="cell"><h2>Try another date</h2><div class="ui-field"><label class="ui-label" for="when">Date</label><div class="ui-control" data-ui-date id="pick"><input class="ui-input" id="when" data-value="2027-01-14" data-min="2026-12-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></section></div>
+<section class="cell c3"><h2>Today</h2><div data-t="2026-12-28" data-k="weekday"></div></section>
+<section class="cell c3"><h2>Past</h2><div data-t="2026-12-19" data-k="weekday"></div></section>
+<section class="cell c3"><h2>Cancelled</h2><div class="ui-row"><span data-t="2027-01-21" data-k="weekday" data-c="is-off"></span><span class="ui-badge ui-badge--bad">Cancelled</span></div></section>
+<section class="cell c3"><h2>Another year</h2><div data-t="2028-02-03" data-k="weekday"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const D = ui.date, MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = (d) => d.toLocaleDateString('en-AU', { weekday: 'short' }), full = (d) => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+/* The tile is one <time>: a screen reader hears the whole date once, not three loose bits */
+function tile(a, { kind = 'month', to, size = '', extra = '' } = {}) {
+  const now = D.today(), iso = D.iso(a), end = to || a, isNow = D.iso(now) >= iso && D.iso(now) <= D.iso(end), past = D.iso(end) < D.iso(now), year = a.getFullYear() !== now.getFullYear() && Math.abs(a - now) > 180 * 864e5;
+  const cls = `date ${size} ${kind === 'leaf' ? 'leaf' : ''} ${to ? 'is-wide' : ''} ${isNow ? 'is-now' : past ? 'is-past' : ''} ${extra}`, same = !to || to.getMonth() === a.getMonth();
+  const top = isNow ? 'Today' : kind === 'weekday' && !to ? DAY(a) : '', month = same ? MON[a.getMonth()] : `${MON[a.getMonth()]} - ${MON[to.getMonth()]}`, days = to ? `${a.getDate()} - ${to.getDate()}` : a.getDate();
+  const bits = kind === 'leaf' ? `<span>${month}</span><b>${days}</b>` : `${top ? `<span>${top}</span>` : ''}<b>${days}</b><span>${month}${year ? ` ${a.getFullYear()}` : ''}</span>`;
+  return `<time class="${cls}" datetime="${iso}"><span class="ui-sr">${isNow && !to ? 'Today, ' : ''}${full(a)}${to ? ` to ${full(to)}` : ''}</span><span aria-hidden="true" style="display:contents">${bits}</span></time>`;
+}
+const EV = [['2026-12-28', null, 'Team meeting', '3:00 pm, meeting room'], ['2027-01-04', '2027-01-06', 'Stocktake', 'Warehouse, all day'], ['2027-01-14', null, 'Quarterly review with Fitzgerald-Nakamura Holdings', '10:00 am, video call'], ['2027-01-30', '2027-02-02', 'Trade fair', 'Exhibition centre, hall 2'], ['2027-09-09', null, 'Lease renewal', 'Office, 14 Quay Street']];
+const at = (s) => (s ? D.fromIso(s) : undefined);
+const list = (rows) => { $('list').innerHTML = rows.length ? rows.map((e) => `<li><a href="#x">${tile(at(e[0]), { to: at(e[1]), kind: 'month' })}<span class="ui-two ui-two--wrap"><span>${esc(e[2])}</span><small>${esc(e[3])}</small></span></a></li>`).join('') : '<li style="padding:20px 16px" class="ui-muted">Nothing planned.</li>'; };
+const big = (d) => { const f = (t, c) => `<figure>${t}<figcaption>${c}</figcaption></figure>`; $('big').innerHTML = f(tile(d, { size: 'is-lg' }), 'Day over month') + f(tile(d, { size: 'is-lg', kind: 'weekday' }), 'With weekday') + f(tile(d, { size: 'is-lg', to: D.addDays(d, 2) }), 'Range of days') + f(tile(d, { size: 'is-lg', kind: 'leaf' }), 'Calendar leaf'); };
+document.querySelectorAll('[data-t]').forEach((el) => { el.outerHTML = `<div>${tile(at(el.dataset.t), { kind: el.dataset.k, extra: el.dataset.c || '' })}</div>`; });
+$('pick').addEventListener('ui:change', (e) => { if (e.detail.value && !e.detail.bad) big(at(e.detail.value)); });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) { e.preventDefault(); ui.toast(`Opens ${e.target.closest('a').querySelector('.ui-two span').textContent}`); } });
+document.addEventListener('ui:state', () => { const s = ui.state, d = { today: '2026-12-28', 'two-months': '2027-01-30' }[s] || '2027-01-14'; list(s === 'empty' ? [] : EV); big(at(d)); queueMicrotask(() => $('pick').uiSet?.(d)); });
+</script>
+</body>
+</html>

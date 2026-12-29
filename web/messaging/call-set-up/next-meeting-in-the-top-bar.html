@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next meeting in the top bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .top { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .top b { margin-right: auto; font-size: var(--fs-16); }
+  .nx { max-width: 340px; } .nx .ui-num { font-weight: var(--fw-strong); } .nx.is-now { background: var(--primary); color: var(--on-primary); border-color: transparent; } .page { max-width: 1120px; padding: 24px 32px; }
+  .day { width: min(400px, calc(100vw - 24px)); padding: 0; } .day__n { display: grid; gap: 12px; padding: 18px; border-bottom: 1px solid var(--line); } .day__n h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; } .day__n p { margin: 0; } .day__n .ui-row { flex-wrap: wrap; } .day h3 { margin: 0; padding: 14px 18px 4px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); } .day ul { margin: 0; padding: 0 0 8px; list-style: none; } .day li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; min-height: 48px; padding: 6px 18px; } .day li.is-gap { min-height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .day li.is-over { color: var(--text-muted); } .day__f { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  [hidden] { display: none !important; } @media (max-width: 640px) { .top { padding: 0 12px; } .full { display: none; } .page { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Harrow Street</b><button class="ui-btn ui-btn--ghost ui-btn--icon full" aria-label="Search" onclick="ui.toast('Search would open here')"><i data-ui-icon="search"></i></button><button class="ui-btn nx" id="nx" data-ui-popover="day" data-ui-align="end"></button><span class="ui-avatar ui-avatar--1" role="img" aria-label="Imogen Keane" style="margin-left:8px">IK</span></header>
+<main class="page"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<div class="ui-popover ui-popover--flush day" id="day" popover aria-label="Your meetings today"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', role: 'Office', tone: 1 }, colleen: { name: 'Colleen Marchetti', role: 'Bellbird Primary School', tone: 4 }, tom: { name: 'Tom Halvorsen', role: 'Warehouse', tone: 3 }, priya: { name: 'Priya Raghunathan', role: 'Sales', tone: 5 }, malik: { name: 'Malik Osei', role: 'Accounts', tone: 2 } };
+const avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[p].tone}" aria-hidden="true">${PEOPLE[p].name.split(' ').map((w) => w[0]).join('')}</span>`;
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const slash = (n) => `<span style="position:relative;display:grid">${icon(n)}<svg viewBox="0 0 20 20" class="ui-icon" style="position:absolute;inset:0" aria-hidden="true"><path d="M3 3l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+$('#rows').innerHTML = [['4182', 'Bellbird Primary School', 'To pack', '4,290.00'], ['4181', 'Okafor and Daughters', 'To pack', '412.50'], ['4180', 'Ailsa McKinnon', 'Sent', '318.40'], ['4179', 'Harbour Physiotherapy', 'Sent', '1,204.00'], ['4178', 'Priory Lane Cafe', 'Sent', '86.90'], ['4177', 'Westgate Community Hall', 'Sent', '2,310.00'], ['4176', 'Bellbird Primary School', 'Sent', '640.00']].map((r) => `<tr><td data-m="meta">${r[0]}</td><td data-m="title">${r[1]}</td><td data-m="status"><span class="ui-status${r[2] === 'Sent' ? ' ui-status--done' : ''}">${r[2]}</span></td><td class="is-num" data-m="end">$${r[3]}</td></tr>`).join('');
+/* minutes after midnight */
+let now = 588; const D = [{ s: 510, e: 525, n: 'Stand-up', who: 'Whole team', link: 1 }, { s: 600, e: 630, n: 'Weekly order review', short: 'Order review', who: 'Priya, Tom and Colleen', link: 1 }, { s: 690, e: 720, n: 'Fire safety walk', who: 'Meeting room 2', link: 0 }, { s: 840, e: 885, n: 'Year end with the accountant', short: 'Year end', who: 'Malik', link: 1 }]; let joined = false;
+if (ui.state === 'starts-now') now = 600; if (ui.state === 'nothing-more-today') now = 900; if (ui.state === 'in-a-room') now = 680; if (ui.state === 'in-the-call') { now = 606; joined = true; }
+const at = (m) => { const h = Math.floor(m / 60); return `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, len = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`, next = () => D.find((x) => x.e > now), left = (x) => x.s > now ? `in ${len(x.s - now)}` : x.s === now ? 'now' : `since ${len(now - x.s)}`;
+function draw() { const x = next(), b = $('#nx'), live = x && x.s - now <= 1 && !joined; b.classList.toggle('is-now', !!live); b.innerHTML = joined ? `${icon('video')}<span>In the call</span>` : x ? `${icon('calendar')}<span class="ui-truncate">${x.short || x.n}</span><span class="ui-num">${left(x)}</span>` : `${icon('calendar')}<span>No more meetings</span>`; b.setAttribute('aria-label', b.textContent + '. Open your day');
+  const rest = D.filter((y) => y !== x && y.s > now), past = D.filter((y) => y.e <= now);
+  $('#day').innerHTML = `<div class="day__n">${x ? `<div><h2>${x.n}</h2><p>${x.s > now ? `Starts in ${len(x.s - now)}` : x.s === now ? 'Starts now' : `Started ${len(now - x.s)} ago`}, ${at(x.s)} to ${at(x.e)}</p><p class="ui-muted">${x.who}</p></div><div class="ui-row">${joined ? '<button class="ui-btn" data-a="leave">Leave the call</button>' : x.link ? `<button class="ui-btn ui-btn--primary" data-a="join">${icon('video')}Join${x.s > now ? ' now' : ''}</button><button class="ui-btn" data-a="copy">Copy link</button>` : `<button class="ui-btn" data-a="way">${icon('map-pin')}Show the way</button>`}</div>` : `<div><h2>No more meetings today</h2><p class="ui-muted">Tomorrow starts with Stand-up at 8:30 am.</p></div>`}</div>
+  ${rest.length ? `<h3>Later today</h3><ul>${rest.map((y, i) => { const p = i ? rest[i - 1] : x, gap = y.s - p.e; return `${gap >= 30 ? `<li class="is-gap"><span></span><span>${len(gap)} free</span></li>` : ''}<li><span class="ui-num">${at(y.s)}</span><span class="ui-two"><span>${y.n}</span><small>${y.who}</small></span></li>`; }).join('')}</ul>` : ''}${!x && past.length ? `<h3>Over</h3><ul>${past.map((y) => `<li class="is-over"><span class="ui-num">${at(y.s)}</span><span>${y.n}</span></li>`).join('')}</ul>` : ''}<div class="day__f"><span class="ui-muted">Mon 28 Dec, ${at(now)}</span><button class="ui-btn ui-btn--link" data-a="cal">Open calendar</button></div>`; }
+$('#day').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'join') { joined = true; now = Math.max(now, next().s); ui.hide($('#day')); draw(); $('#nx').focus(); ui.toast('You joined with your microphone off', { kind: 'good' }); } if (a === 'leave') { joined = false; draw(); $('#day button').focus(); } if (a === 'copy') ui.toast('Link copied'); if (a === 'way') ui.toast('Meeting room 2: up the stairs, second door on the left'); if (a === 'cal') ui.toast('Your calendar would open here'); });
+addEventListener('keydown', (e) => { if (e.altKey && e.code === 'KeyJ' && !joined && next()?.link) { e.preventDefault(); if (!$('#day').matches(':popover-open')) draw(); $('[data-a="join"]').click(); } });
+draw(); if (ui.state !== 'closed') setTimeout(() => { ui.show($('#day'), $('#nx'), { align: 'end' }); }, 80);
+setInterval(() => { if (hf?.paused || $('#day').contains(document.activeElement)) return; now++; draw(); }, 60000);
+</script>
+</body>
+</html>

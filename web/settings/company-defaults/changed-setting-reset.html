@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changed setting with reset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 780px; margin-inline: auto; }
+.set { list-style: none; padding: 0; } .set li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px var(--sp-6); padding: var(--sp-4) 0 var(--sp-4) 18px; border-top: 1px solid var(--line); align-items: center; }
+.set li.is-changed::before { content: ""; position: absolute; left: 0; top: calc(var(--sp-4) + 14px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.set .ui-label { font-size: var(--fs-14); } .was { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); align-items: center; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); min-height: 32px; } .was[hidden] { display: none; }
+.legend { display: inline-flex; gap: 8px; align-items: center; } .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 640px) { .set li { grid-template-columns: minmax(0, 1fr); } .was { grid-column: 1; } .set li.is-switch { grid-template-columns: minmax(0, 1fr) auto; } .set li.is-switch .was { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-stack ui-stack--lg">
+  <header class="ui-spread"><div class="ui-stack ui-stack--sm"><h1 id="t">Invoice defaults</h1><p class="ui-muted legend" id="lead"></p></div><span class="ui-segment" role="group" aria-label="Show"><button data-value="all" aria-pressed="true">All settings</button><button data-value="changed" aria-pressed="false" id="fc"></button></span></header>
+  <ul class="set" id="set"></ul>
+  <div class="ui-empty" id="none" hidden><h3>Nothing is changed</h3><p>All settings are as they came. Change one and it shows up here.</p></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, m = ui.money, D = ui.date, today = D.today(), esc = ui.escape;
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const date = (d, y) => d.getDate() + ' ' + MON[d.getMonth()] + (y ? ' ' + d.getFullYear() : ''), wday = (d, y) => DAY[d.getDay()] + ' ' + date(d, y);
+const DEF = { terms: '30 days', late: 'No late fee', remind: '7 days after the due date', copy: 'Off', round: 'To the cent', foot: '' };
+const NOW = { terms: '14 days', late: '2% after 14 days', remind: '7 days after the due date', copy: 'On', round: 'To the cent', foot: 'Thank you for your business. Bank details are on page 2.' };
+const SET = [['terms', 'Payment terms', ['On receipt', '7 days', '14 days', '30 days', '60 days']], ['late', 'Late fee', ['No late fee', '1% after 30 days', '2% after 14 days', '$25.00 after 14 days']], ['remind', 'First reminder', ['Never', '3 days after the due date', '7 days after the due date', '14 days after the due date']], ['copy', 'Send me a copy of every invoice', 'switch'], ['round', 'Round the total', ['To the cent', 'To 5 cents', 'To the dollar']], ['foot', 'Text at the bottom', 'text']];
+const words = (id, x) => id === 'foot' ? (x ? '“' + x + '”' : 'No text') : x;
+const branch = S === 'branch', v = S === 'none-changed' ? { ...DEF } : { ...NOW }, src = branch ? { ...DEF, terms: '14 days', copy: 'On' } : DEF; let only = S === 'changed-only';
+if (branch) { v.foot = 'Fitzroy workshop, open Monday to Saturday.'; v.late = 'No late fee'; $('#t').textContent = 'Invoice defaults, Fitzroy branch'; }
+$('#set').innerHTML = SET.map(([id, t, o]) => `<li id="s-${id}"${o === 'switch' ? ' class="is-switch"' : ''}><label class="ui-label" for="${id}">${t}<span class="ui-sr" data-sr></span></label>${o === 'switch' ? `<span><input class="ui-switch" type="checkbox" role="switch" id="${id}" aria-describedby="${id}-w"></span>` : o === 'text' ? `<input class="ui-input" id="${id}" aria-describedby="${id}-w">` : `<span class="ui-select"><select id="${id}" aria-describedby="${id}-w">${o.map(x => `<option>${x}</option>`).join('')}</select></span>`}<p class="was" id="${id}-w"><span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-r="${id}">${ui.icon('undo', 'sm')}${branch ? 'Use company setting' : 'Reset'}</button></p></li>`).join('');
+const inp = id => document.getElementById(id), put = (id, x) => { const i = inp(id); if (i.type === 'checkbox') i.checked = x === 'On'; else i.value = x; }, changed = id => v[id] !== src[id], keep = new Set();
+function mark(id) { const c = changed(id), li = document.getElementById('s-' + id), w = document.getElementById(id + '-w'); li.classList.toggle('is-changed', c); w.hidden = !c; w.firstElementChild.textContent = (branch ? 'Company: ' : 'Default: ') + words(id, src[id]); w.lastElementChild.setAttribute('aria-label', (branch ? 'Use the company setting for ' : 'Reset ') + SET.find(s => s[0] === id)[1] + ' to ' + words(id, src[id])); li.querySelector('[data-sr]').textContent = c ? ', changed' : ''; li.hidden = only && !c && !keep.has(id);
+  const n = SET.filter(s => changed(s[0])).length; $('#fc').textContent = 'Changed ' + n; $('#lead').innerHTML = n ? `<i></i>${n} of ${SET.length} ${branch ? 'differ from Harrow and Finch' : 'changed from the default'}` : branch ? 'Same as Harrow and Finch' : 'As they came'; $('#none').hidden = !(only && !SET.some(s => changed(s[0]) || keep.has(s[0]))); }
+const all = () => SET.forEach(s => mark(s[0])); SET.forEach(s => put(s[0], v[s[0]])); all();
+if (only) { document.querySelectorAll('.ui-segment button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === 'changed'))); }
+$('#set').addEventListener('input', e => { const i = e.target, id = i.id; if (only) keep.add(id); v[id] = i.type === 'checkbox' ? (i.checked ? 'On' : 'Off') : i.value; mark(id); });
+$('#set').addEventListener('change', e => { ui.toast('Saved', { replace: 'saved' }); });
+$('#set').addEventListener('click', e => { const id = e.target.closest('[data-r]')?.dataset.r; if (!id) return; const was = v[id], t = SET.find(s => s[0] === id)[1]; if (only) keep.add(id); v[id] = src[id]; put(id, v[id]); mark(id); inp(id).focus({ focusVisible: true }); ui.toast(`${t}: ${words(id, v[id])}`, { action: 'Undo', onAction() { v[id] = was; put(id, was); mark(id); inp(id).focus(); } }); });
+document.querySelector('.ui-segment').addEventListener('ui:change', e => { only = e.detail.value === 'changed'; keep.clear(); all(); });
+</script>
+</body>
+</html>

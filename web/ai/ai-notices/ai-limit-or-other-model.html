@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI limit: wait or use another model</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 48px; align-items: start; } .grid.is-one { grid-template-columns: minmax(0, 600px); justify-content: center; } .grid.is-one > :not(.is-shown) { display: none; }
+  .grid > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } .grid { gap: 32px; } .card { padding: var(--sp-4); } }
+  /* ---- this option ---- */
+  main { max-width: 760px; margin: 0 auto; padding: 32px 32px 0; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-6); } .talk { align-self: start; } .talk > * { scroll-margin-bottom: 240px; } .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; display: grid; gap: 8px; }
+  .lim { display: grid; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: 12px; } .lim h2 { line-height: 22px; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .foot b { font-weight: var(--fw-strong); color: var(--text); }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; } .dock { padding-bottom: 12px; } .lim .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+  <div class="dock"><div id="lim" hidden></div><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Message the assistant"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form><p class="fine foot"><span id="model"></span><span id="left"></span></p></div></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const talk = $('#talk'), lim = $('#lim'); let st, held, timer, used;
+const add = (h) => { talk.insertAdjacentHTML('beforeend', h); const el = talk.lastElementChild; if (talk.dataset.used) el.scrollIntoView({ block: 'nearest' }); return el; };
+const said = (t) => add(`<p class="said">${esc(t)}</p>`), note = (t, b = '') => add(`<div class="was"><i></i><div><small style="margin:0">${t}${b}</small></div></div>`).firstElementChild.outerHTML = icon('refresh', 'sm');
+const FAST = 'In short: the new contract is $85.00 a month cheaper, but it runs for 24 months instead of 12.', DEEP = 'The new contract saves $85.00 a month, $1,020.00 a year. Three points speak against it: it runs for 24 months, prices may rise by 4% each January, and you pay $300.00 to leave early.';
+const BACK = '3:00\u00a0pm';
+function draw(focus) {
+  $('#model').innerHTML = `Model: <b>${st === 'fast' ? 'Fast' : 'Thorough'}</b>`; $('#left').textContent = st === 'fast' ? `Thorough is back at ${BACK}` : st === 'limit' || st === 'wait' ? '' : st === 'almost' ? `${used} of 40 Thorough answers left until ${BACK}` : '';
+  lim.hidden = st !== 'limit' && st !== 'wait' && st !== 'busy';
+  lim.innerHTML = lim.hidden ? '' : `<section class="lim" aria-labelledby="lh"><div><h2 id="lh" tabindex="-1">${st === 'limit' ? `Thorough is back at ${BACK}, in 1 hour 20 minutes` : st === 'wait' ? `Your question goes out at ${BACK}` : 'Thorough has too many users right now'}</h2><p class="ui-muted">${st === 'limit' ? 'You have used the 40 answers for this morning. Fast has no limit.' : st === 'wait' ? 'You get a message when the answer is here. You can close this page.' : 'It often takes 2 or 3 minutes. We cannot say exactly.'}</p></div><div class="btns">${st === 'wait' ? '<button class="ui-btn" data-a="fast">Answer now with Fast</button><button class="ui-btn ui-btn--ghost" data-a="cancel">Do not send it</button>' : `<button class="ui-btn ui-btn--primary" data-a="fast">Answer now with Fast</button><button class="ui-btn" data-a="wait">${st === 'limit' ? `Send it at ${BACK}` : 'Keep trying'}</button>`}</div></section>`;
+  if (focus) $('#lh')?.focus({ preventScroll: true });
+}
+const work = (t, f) => { clearTimeout(timer); const w = add(`<p class="doing"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>${t}</p>`); timer = setTimeout(() => { w.remove(); f(); }, 1000); };
+const byFast = () => { add(`<div class="reply"><p>${FAST}</p><p class="fine">Answered by Fast. It read the summary, not all 38 pages. <button class="words" data-a="again">Ask Thorough at ${BACK}</button></p></div>`); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; talk.dataset.used = 1;
+  if (a === 'fast') { st = 'fast'; draw(); $('#say').focus({ preventScroll: true }); work('Fast is answering', byFast); } if (a === 'wait') { if (st === 'busy') { st = 'ok'; draw(); $('#say').focus({ preventScroll: true }); work('Waiting for Thorough', () => add(`<p class="reply">${DEEP}</p>`)); } else { st = 'wait'; draw(1); } }
+  if (a === 'cancel') { st = 'fast'; draw(); $('.said:last-of-type')?.remove(); $('#say').value = held; $('#say').focus(); ui.say('Not sent. Your question is back in the box.'); } if (a === 'again') { e.target.replaceWith(`Thorough answers at ${BACK}.`); $('#say').focus({ preventScroll: true }); ui.toast(`Asked again at ${BACK}`); } });
+$('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); if (st === 'limit' || st === 'wait' || st === 'busy') { ui.say('Choose first how the waiting question is answered.'); return $('#lh').focus(); } f.value = ''; talk.dataset.used = 1; held = t; said(t);
+  if (st === 'fast') return work('Fast is answering', () => add('<div class="reply"><p>Yes. You can end the old contract until 31 January.</p><p class="fine">Answered by Fast</p></div>')); if (st === 'almost' && used === 0) { st = 'limit'; return draw(1); } if (st === 'almost') { used--; draw(); } work('Thorough is reading', () => add('<p class="reply">You can end the old contract until 31 January. Send the letter by post, email does not count.</p>')); });
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); talk.innerHTML = ''; delete talk.dataset.used; $('#say').value = ''; held = 'Compare the old phone contract with the new one.'; st = { default: 'limit', 'other-model': 'fast', waiting: 'wait', 'too-busy': 'busy', 'almost-used-up': 'almost' }[s]; used = 1;
+  said('How long does our phone contract still run?'); add('<p class="reply">Until 28 February. It goes on for another year if you do not end it by 31 January.</p>'); if (st !== 'almost') said(held); if (st === 'fast') byFast(); draw(); });
+</script>
+</body>
+</html>

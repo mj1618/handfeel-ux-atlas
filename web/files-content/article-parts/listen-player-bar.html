@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio player for an article</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  :where(.demo) :where(p, h2, h3, dl, ol) { margin: 0; }
+  .demo .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .forms > * { min-width: 0; } .wide { grid-column: 1 / -1; }
+  .pane { padding: var(--sp-5); overflow-wrap: anywhere; }
+  .read { font-size: 18px; line-height: 30px; max-width: 34em; } .read.big { font-size: 22px; line-height: 40px; max-width: 40em; }
+  .t { font-size: 36px; line-height: 44px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .col { max-width: 760px; margin: 0 auto; } .col .read { max-width: none; margin-top: var(--sp-4); } .col h3.s { margin-top: var(--sp-6); font-size: 20px; line-height: 28px; } .meta { margin-top: var(--sp-2); color: var(--text-muted); }
+  .player { margin: var(--sp-5) 0 var(--sp-6); padding: var(--sp-5); display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .pp { width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; } .pp .ui-icon { width: 28px; height: 28px; } .pp:hover { filter: brightness(1.08); } .pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .pp[aria-busy="true"] .ui-icon { animation: turn 1s linear infinite; } @keyframes turn { to { rotate: 360deg; } }
+  .player strong { display: block; font-size: 18px; line-height: 26px; } .player .who { color: var(--text-muted); line-height: 20px; } .track { grid-column: 1 / -1; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: var(--sp-3); align-items: center; } .track span { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: var(--fs-13); } .track span:last-child { text-align: right; } .track .ui-range { width: 100%; }
+  .ctl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); } .ctl > div { display: flex; gap: var(--sp-2); }
+  .bar { position: fixed; z-index: 30; left: 50%; translate: -50% 0; bottom: 16px; width: min(560px, 100vw - 32px); display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; } .bar[hidden] { display: none; } .bar .pp { width: 44px; height: 44px; } .bar .pp .ui-icon { width: 20px; height: 20px; } .bar .ui-progress { position: absolute; inset: auto 0 0; border-radius: 0; height: 3px; }
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-6); } .kinds .pane { padding: var(--sp-4); display: flex; align-items: center; gap: var(--sp-3); } .kinds .pane .ui-icon { flex: none; } .kinds small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pane { padding: var(--sp-4); } .read.big { font-size: 18px; line-height: 36px; } }
+  @media (max-width: 760px) { .t { font-size: 28px; line-height: 34px; } .player { padding: var(--sp-4); grid-template-columns: 56px minmax(0, 1fr); } .player > .pp { width: 56px; height: 56px; } .kinds { grid-template-columns: minmax(0, 1fr); } .bar { bottom: 8px; width: calc(100vw - 16px); } html { --bar-bottom: 72px; } .demo { padding-bottom: 96px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Audio player for an article</h1>
+  <article class="col"><h2 class="t">How to get invoices paid on time</h2><p class="meta">Priya Raghunathan, 28 December 2026, 5 min read</p>
+    <section class="ui-card player" id="player" aria-label="Listen to this article"><button class="pp" data-pp></button><div><strong id="ttl">Listen to this article</strong><span class="who" id="who">7 minutes, read by Priya Raghunathan</span></div>
+      <div class="track" id="track"><span id="cur"></span><input class="ui-range" type="range" id="seek" min="0" max="412" aria-label="Position"><span id="rest"></span></div>
+      <div class="ctl" id="ctl"><div><button class="ui-btn" id="back" aria-label="Back 15 seconds"><i data-ui-icon="undo"></i>15 s</button><button class="ui-btn" id="fwd" aria-label="Forward 15 seconds"><i data-ui-icon="redo"></i>15 s</button></div><div><button class="ui-btn" data-ui-menu="parts" data-ui-align="end">Parts<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" data-ui-menu="speeds" data-ui-align="end" id="spb"></button></div></div>
+      <p class="ui-small ui-muted" style="grid-column:1/-1" id="msg">No sound in this demo. The clock runs.</p></section>
+    <p class="read">Most late payments are not a refusal. The invoice lies in the wrong inbox, the order number is missing, or nobody knows who has to approve it. All three can be solved before you send it.</p><h3 class="s">Send it on the same day</h3><p class="read">An invoice that arrives with the goods is checked while somebody still remembers them. A week later it is one of forty. Companies that send it on the same day are paid eight days earlier on average.</p><h3 class="s">Ask who pays</h3><p class="read">Ask every new customer two questions: which address takes invoices, and what has to be in the subject. Keep both answers with the customer, not in your head. In large companies the person who ordered is hardly ever the person who pays.</p><h3 class="s">Remind them early</h3><p class="read">A short message three days before the due date finds the invoice that got lost while there is still time. Nobody finds it rude. After the due date the same message sounds like a complaint.</p><h3 class="s">What to write</h3><p class="read">Keep it to three lines: the number, the amount and the day. “INV-2046 for $1,240.00 is due on Thursday. If anything is missing, tell me today and I will send it again.” No apology, no threat, and the invoice attached once more.</p><h3 class="s">When it is late anyway</h3><p class="read">Call on the first day after the due date, not after two weeks. Ask when it will be paid and write down the day they say. Most people keep a day they have named themselves.</p>
+    <div class="kinds"><section><h2 class="cap">Recorded: say who reads</h2><div class="ui-card pane"><i data-ui-icon="mic"></i><span>Read by Priya Raghunathan<small>7 min</small></span></div></section><section><h2 class="cap">Computer voice: say so</h2><div class="ui-card pane"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4h2.500L10 15V5L6.500 8zM13 7.500a3.500 3.500 0 0 1 0 5M15 5.500a6.500 6.500 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Read by a computer voice<small>7 min, names may sound wrong</small></span></div></section></div></article>
+  <aside class="bar" id="bar" aria-label="Player" hidden><button class="pp" data-pp></button><span class="ui-two"><span id="bpart"></span><small id="brest" class="ui-num"></small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="totop" aria-label="Back to the player"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="stop" aria-label="Stop and close"><i data-ui-icon="x"></i></button><progress class="ui-progress" id="bp" max="412" aria-hidden="true"></progress></aside>
+  <div class="ui-menu" id="parts" popover></div><div class="ui-menu" id="speeds" popover></div>
+</main>
+<script>
+const el = (id) => document.getElementById(id), LEN = 412, PARTS = [[0, 'Start'], [58, 'Send it on the same day'], [171, 'Ask who pays'], [232, 'Remind them early'], [286, 'What to write'], [352, 'When it is late anyway']], SP = [0.8, 1, 1.25, 1.5, 2];
+let t = 0, on = false, started = false, busy = false, speed = 1, away = false, timer;
+const mm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, part = () => PARTS.filter((p) => p[0] <= t).pop();
+const playIcon = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.500 4.200v11.600L16 10z" fill="currentColor"/></svg>', pauseIcon = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.500 4h3v12h-3zM11.500 4h3v12h-3z" fill="currentColor"/></svg>';
+let shown = '';
+const draw = () => {
+  const k = busy ? 'busy' : on ? 'on' : 'off'; if (k !== shown) { shown = k; document.querySelectorAll('[data-pp]').forEach((b) => { b.innerHTML = busy ? ui.icon('refresh') : on ? pauseIcon : playIcon; b.setAttribute('aria-label', busy ? 'Loading' : on ? 'Pause' : 'Play'); b.setAttribute('aria-busy', busy); }); }
+  el('cur').textContent = mm(t); el('rest').textContent = `-${mm(LEN - t)}`; if (+el('seek').value !== Math.round(t)) el('seek').value = Math.round(t); el('seek').setAttribute('aria-valuetext', `${mm(t)} of ${mm(LEN)}`);
+  el('ttl').textContent = started ? part()[1] === 'Start' ? 'How to get invoices paid on time' : part()[1] : 'Listen to this article';
+  el('who').textContent = busy ? 'Loading the sound' : t >= LEN ? 'Finished. Thank you for listening' : started ? `${Math.max(1, Math.ceil((LEN - t) / speed / 60))} min left${speed !== 1 ? ` at ${speed}×` : ''}` : '7 minutes, read by Priya Raghunathan';
+  el('bpart').textContent = part()[1] === 'Start' ? 'How to get invoices paid on time' : part()[1]; el('brest').textContent = `${mm(t)} of ${mm(LEN)}`; el('bp').value = t; el('bar').hidden = !(started && away);
+};
+const run = (v) => { on = v; clearInterval(timer); if (on) { started = true; if (t >= LEN) t = 0; let was = performance.now(); timer = setInterval(() => { const n = performance.now(); t = Math.min(LEN, t + (n - was) / 1000 * speed); was = n; if (t >= LEN) run(false); draw(); }, 250); } draw(); };
+const to = (s) => { t = Math.max(0, Math.min(LEN, s)); draw(); };
+document.querySelectorAll('[data-pp]').forEach((b) => b.addEventListener('click', () => { if (busy) return; if (!started) { busy = started = true; draw(); setTimeout(() => { if (!busy) return; busy = false; run(true); }, 500); } else run(!on); }));
+el('seek').addEventListener('input', () => to(+el('seek').value)); el('back').addEventListener('click', () => to(t - 15)); el('fwd').addEventListener('click', () => to(t + 15));
+el('stop').addEventListener('click', () => { run(false); started = false; draw(); document.querySelector('#player [data-pp]').focus({ preventScroll: true }); }); el('totop').addEventListener('click', () => { el('player').scrollIntoView({ block: 'center' }); document.querySelector('#player [data-pp]').focus({ preventScroll: true }); });
+el('parts').innerHTML = PARTS.map(([s, n]) => `<button class="ui-menu__item" data-s="${s}"><span>${n}</span><span class="ui-menu__end">${mm(s)}</span></button>`).join(''); el('parts').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) to(+b.dataset.s); });
+el('speeds').innerHTML = SP.map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === 1}" data-v="${s}">${ui.icon('check')}<span>${s}×${s === 1 ? ' normal' : ''}</span></button>`).join('');
+const pace = () => { el('spb').innerHTML = `${speed}×${ui.icon('chevron-down', 'sm')}`; el('spb').setAttribute('aria-label', `Speed ${speed} times`); }; pace();
+el('speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; speed = +b.dataset.v; pace(); draw(); });
+new IntersectionObserver(([x]) => { away = !x.isIntersecting; draw(); }).observe(el('player'));
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); on = busy = false; started = s !== 'default'; t = { paused: 204, 'mini-bar': 204, finished: LEN }[s] || 0; if (s === 'loading') busy = true; draw(); if (s === 'mini-bar') setTimeout(() => { scrollTo(0, 420); run(true); }, 60); });
+</script>
+</body>
+</html>

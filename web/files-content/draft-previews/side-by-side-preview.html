@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live preview beside the editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The readers' page. It measures its own box, not the window, so it can be shown at any width. In a product this is an iframe. */
+  .site { container: site / inline-size; background: var(--surface); color: var(--text); font-size: 16px; line-height: 1.6; text-align: left; }
+  .site a { color: inherit; } .site__bar { display: flex; align-items: center; gap: 24px; padding: 16px 40px; border-bottom: 1px solid var(--line); } .site__bar b { font-size: 17px; margin-right: auto; } .site__bar span { font-size: 15px; } .site__bar .ui-icon { display: none; }
+  .site__in { max-width: 1080px; margin: 0 auto; padding: 48px 40px 56px; } .site__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .site h1 { margin: 0 0 16px; font-size: 48px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; } .site h2 { margin: 36px 0 8px; font-size: 24px; line-height: 1.3; } .site p { margin: 0 0 14px; } .site .lead { font-size: 19px; line-height: 1.5; } .site .by { color: var(--text-muted); font-size: 14px; }
+  .site svg.room { display: block; width: 100%; height: auto; border-radius: 10px; } .site__text { max-width: 680px; margin: 0 auto; }
+  .site table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; } .site :is(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; } .site th { font-weight: 600; } .site .tw { overflow: hidden; margin: 16px 0; }
+  .site .buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0; padding: 20px; border-radius: 10px; background: var(--surface-2); } .site .buy span { display: block; } .site .cta { padding: 10px 18px; border-radius: 8px; background: var(--text); color: var(--surface); font-weight: 600; font-size: 15px; }
+  @container site (max-width: 860px) { .site__top { grid-template-columns: minmax(0, 1fr); gap: 24px; } .site__in { padding: 28px 32px 40px; } .site h1 { font-size: 40px; } }
+  @container site (max-width: 560px) { .site__bar { padding: 14px 20px; } .site__bar span { display: none; } .site__bar .ui-icon { display: block; } .site__in { padding: 20px 20px 32px; } .site__top svg { order: -1; } .site h1 { font-size: 34px; } .site .lead { font-size: 17px; } .site .buy .cta { width: 100%; text-align: center; }
+    .site .stack table { min-width: 0; } .site .stack thead { display: none; } .site .stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; border-bottom: 1px solid var(--line); } .site .stack td { padding: 0; border: 0; } .site .stack td:nth-child(even) { text-align: right; } .site .stack td:first-child { font-weight: 600; } .site .stack td:nth-child(2)::before { content: 'Width '; } .site .stack td:nth-child(3)::before { content: 'Depth '; } .site .stack td:nth-child(4)::before { content: 'Folds away: '; } }
+  body { background: var(--surface); } html, body { height: 100%; }
+  .app { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(320px, 2fr) minmax(0, 3fr); } .app.solo { grid-template-columns: minmax(0, 1fr) 0; } .app.solo .look { display: none; } .app.solo .edit { max-width: 720px; width: 100%; margin: 0 auto; border: 0; }
+  .head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .head h1 { margin: 0; font-size: var(--fs-16); } .head .end { margin-left: auto; display: flex; gap: 8px; align-items: center; } .tabs { display: none; }
+  .edit { overflow: auto; padding: 24px; display: grid; gap: 20px; align-content: start; border-right: 1px solid var(--line); } .look { position: relative; overflow: hidden; background: var(--surface-2); padding: 20px; display: grid; grid-template-rows: minmax(0, 1fr); } .look__page { overflow: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+  .site [data-part] { border-radius: 6px; cursor: pointer; outline: 2px solid transparent; outline-offset: 6px; transition: outline-color var(--dur-1); } .site [data-part]:hover { outline-color: var(--line-press); } .site [data-part].on { outline-color: var(--accent); } .site [data-part=table] { cursor: default; outline: 0; }
+  .late { position: absolute; left: 50%; bottom: 32px; translate: -50%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; width: max-content; max-width: calc(100% - 48px); padding: 10px 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .late[hidden] { display: none; } .late p { margin: 0; }
+  @media (max-width: 860px) { .app, .app.solo { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .tabs { display: flex; width: 100%; } .tabs button { flex: 1; } #hide { display: none; } .edit { padding: 16px; border: 0; } .look { padding: 0; } .look__page { border: 0; border-radius: 0; } .app[data-tab=edit] .look, .app[data-tab=look] .edit { display: none; } .app.solo[data-tab=look] .look { display: grid; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="app" id="app" data-tab="edit">
+  <header class="head"><h1>Edit article</h1><span class="ui-small ui-muted" id="saved" role="status">Saved 2:41 pm</span><div class="end"><button class="ui-btn" type="button" id="hide" aria-pressed="true"><i data-ui-icon="sidebar"></i>Preview</button><button class="ui-btn ui-btn--primary" type="button" id="pub">Publish</button></div>
+    <span class="ui-segment tabs" role="group" aria-label="Show"><button type="button" aria-pressed="true" value="edit">Edit</button><button type="button" aria-pressed="false" value="look">Preview</button></span></header>
+  <form class="edit" id="edit">
+    <div class="ui-field"><label class="ui-label" for="title">Title</label><textarea class="ui-textarea" id="title" rows="2" data-f></textarea></div>
+    <div class="ui-field"><label class="ui-label" for="lead">Introduction</label><textarea class="ui-textarea" id="lead" rows="4" data-f></textarea></div>
+    <div class="ui-field"><label class="ui-label" for="button">Words on the button</label><input class="ui-input" id="button" data-f></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="stack"><span>Stack the table on phones</span></label>
+    <p class="ui-small ui-muted" style="margin:0">Press any of these texts in the preview to come to its field.</p>
+  </form>
+  <section class="look" aria-label="Preview"><div class="look__page" id="page" tabindex="0" role="region" aria-label="Page as readers see it"></div><div class="late" id="late" role="status" hidden></div></section>
+</div>
+<!-- handfeel:component:end -->
+<script>
+  const room = '<svg class="room" viewBox="0 0 480 320" role="img" aria-label="A small desk beside a window, with a lamp, a screen and a plant"><rect width="480" height="320" fill="color-mix(in oklab, var(--accent) 16%, var(--surface))"/><rect y="252" width="480" height="68" fill="color-mix(in oklab, var(--accent-2) 24%, var(--surface))"/><rect x="56" y="44" width="120" height="136" rx="4" fill="var(--surface)"/><path d="M116 44v136M56 112h120" stroke="color-mix(in oklab, var(--accent) 45%, var(--surface))" stroke-width="5"/><rect x="190" y="182" width="230" height="10" rx="3" fill="var(--accent-2)"/><path d="M204 192v88M406 192v88" stroke="var(--accent-2)" stroke-width="8"/><rect x="252" y="112" width="96" height="58" rx="5" fill="var(--text)"/><rect x="258" y="118" width="84" height="46" rx="2" fill="color-mix(in oklab, var(--accent) 40%, var(--surface))"/><path d="M300 170v12M282 182h36" stroke="var(--text)" stroke-width="6"/><path d="M392 182v-52l-26-22" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><path d="M348 108l28-16 8 26z" fill="var(--accent)"/><path d="M214 182v-22M214 160c-16-4-20-18-18-30 14 4 20 16 18 30zM214 166c12-4 18-14 16-26-12 4-18 14-16 26z" fill="var(--good)" stroke="var(--good)" stroke-width="3"/><rect x="204" y="166" width="20" height="16" rx="3" fill="var(--surface)"/><path d="M270 232h70l8 48M280 280l6-48M300 232v-14c0-6 4-10 10-10h8c6 0 10 4 10 10v14" fill="none" stroke="var(--text)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const art = { title: 'How to set up a home office in a small room', lead: 'You need less space than you think: a wall of 90 cm, a window beside you and one good lamp.', button: 'See the fold-down desk' };
+  function site(o = {}) {
+    const a = { ...art, ...o }, t = (k, v) => `<span data-k="${k}">${ui.escape(v)}</span>`, table = `<div class="tw ${a.stack ? 'stack' : ''}" data-part="table"><table><thead><tr><th>Desk</th><th>Width</th><th>Depth</th><th>Folds away</th><th>Price</th></tr></thead><tbody>${[['Fold-down', '90 cm', '45 cm', 'Yes', '$389'], ['Corner', '110 cm', '60 cm', 'No', '$449'], ['Standing', '120 cm', '60 cm', 'No', '$720']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="site"><div class="site__bar"><b>Harrow Street Office</b><span>Desks</span><span>Chairs</span><span>Guides</span>${ui.icon('menu')}</div><div class="site__in"><div class="site__top"><div><h1 data-part="title">${t('title', a.title)}</h1><p class="lead" data-part="lead">${t('lead', a.lead)}</p><p class="by">Malik Osei, 28 December 2026, 4 minutes</p></div>${room}</div>
+      <div class="site__text"><h2>Measure the wall first</h2><p>Stand where the chair will go and pull it back as if you were getting up. You need 75 cm behind the desk.</p>${table}${a.member ? '<h2>Member price</h2><p>As a member you pay $349 for the fold-down desk until 31 January.</p>' : ''}${a.extra ?? ''}<h2>Put the window at your side</h2><p>With light from the side there is no glare on the screen and no shadow on the paper.</p><div class="buy" data-part="button"><div><b>Fold-down desk</b><span>90 cm, oak, $389</span></div><span class="cta">${t('button', a.button)}</span></div></div></div></div>`;
+  }
+  const $ = id => document.getElementById(id), app = $('app'), f = [...document.querySelectorAll('[data-f]')]; let broken = false, t1, t2;
+  f.forEach(i => i.value = art[i.id]); $('page').innerHTML = site();
+  const parts = k => $('page').querySelector(`[data-part=${k}]`);
+  function mark(k, scroll) { $('page').querySelectorAll('.on').forEach(p => p.classList.remove('on')); if (!k) return; const p = parts(k); p.classList.add('on'); if (scroll) { const box = $('page').getBoundingClientRect(), r = p.getBoundingClientRect(); if (r.top < box.top || r.bottom > box.bottom) $('page').scrollBy({ top: r.top - box.top - 80 }); } }
+  // Only the words that changed are replaced, so the preview never jumps.
+  f.forEach(i => { i.addEventListener('focus', () => mark(i.id, true)); i.addEventListener('blur', () => mark());
+    i.addEventListener('input', () => { if (!broken) parts(i.id).querySelector('[data-k]').textContent = i.value; $('saved').textContent = 'Saving'; clearTimeout(t1); t1 = setTimeout(() => $('saved').textContent = 'Saved 2:42 pm', 900); }); });
+  $('stack').addEventListener('change', e => parts('table').classList.toggle('stack', e.target.checked));
+  function tab(v) { app.dataset.tab = v; app.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.value === v))); }
+  app.querySelector('.tabs').addEventListener('ui:change', e => tab(e.detail.value));
+  $('page').addEventListener('click', e => { const p = e.target.closest('[data-part]'); if (!p || p.dataset.part === 'table') return; if (matchMedia('(max-width: 860px)').matches) tab('edit'); $(p.dataset.part).focus(); });
+  $('hide').addEventListener('click', e => { const on = app.classList.toggle('solo'); e.currentTarget.setAttribute('aria-pressed', String(!on)); });
+  $('pub').addEventListener('click', () => ui.toast('Published', { kind: 'good', action: 'Undo', onAction() {} }));
+  function fail() { broken = true; $('late').hidden = false; $('late').innerHTML = '<p><b>The preview stopped.</b> Your text is saved.</p><button class="ui-btn ui-btn--sm" type="button" id="again">Load it again</button>';
+    $('again').addEventListener('click', () => { broken = false; f.forEach(i => parts(i.id).querySelector('[data-k]').textContent = i.value); $('late').hidden = true; $('page').focus(); }); }
+  document.addEventListener('ui:state', () => { const s = ui.state === 'both' ? 'default' : ui.state; if (s === 'preview-hidden') { app.classList.add('solo'); $('hide').setAttribute('aria-pressed', 'false'); } if (s === 'preview-failed') { fail(); tab('look'); } if (s === 'default' ) mark('title'); });
+</script>
+</body>
+</html>

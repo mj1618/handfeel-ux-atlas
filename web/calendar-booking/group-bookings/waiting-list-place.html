@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting list that moves up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 600px; }
+  .top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum .ui-btn--xl { margin-top: 16px; } .sum .fine { margin-top: 10px; }
+  .pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .pairs li > :last-child { flex: none; } .pairs .is-sum { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .done { max-width: 560px; margin: 24px auto; } .done > h2 { font-size: 24px; line-height: 32px; } .done .pairs { margin: 16px 0; } .done .pairs li { padding: 10px 0; border-top: 1px solid var(--line); } .done__do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .sum.is-bar { top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum.is-bar .not-phone { display: none; } .sum.is-bar .ui-btn--xl { margin-top: 8px; } .sum.is-bar .is-sum { margin: 0; padding: 0; border: 0; }
+    html:has(.sum.is-bar) { --bar-bottom: 120px; }
+  }
+  .page { max-width: 600px; } .line { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; } .line li { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; color: var(--text-muted); font-variant-numeric: tabular-nums; } .line .is-me { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); font-size: var(--fs-13); }
+  .now h2 { font-size: 22px; line-height: 30px; } .now > p { color: var(--text-muted); margin-top: 2px; } .now { min-height: 150px; } .part { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); } .part h2 { margin-bottom: 10px; } .do { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 16px; } .count { margin-top: 12px; }
+  .try { margin-top: 32px; padding: 14px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1>Morning yoga</h1><p>Thursday 31 December, 6:00 to 6:45 am with Hannah Lim, Room 1</p></header>
+  <section class="now" id="now" aria-live="polite"></section>
+  <section class="part" id="how"><h2>When a place opens</h2><div class="ui-choices" role="radiogroup" aria-label="When a place opens" id="mode"><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="auto" checked><span class="ui-choice__text"><span>Book me in</span><span class="ui-small ui-muted">Until Wednesday 6 pm, the last moment to cancel for free. After that we ask you first</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="ask"><span class="ui-choice__text"><span>Ask me first</span><span class="ui-small ui-muted">You get a text and have 30 minutes to say yes. Then it goes to the next person</span></span></label></div></section>
+  <div class="try"><span class="ui-muted">To try it: somebody in the class cancels</span><button class="ui-btn ui-btn--sm" type="button" id="next">Open a place</button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, off = (b) => b.getAttribute('aria-disabled') === 'true';
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true });
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+/* at: 0 not on the list, 1.. the place in line */
+let st = { full: 'full', 'next-in-line': 'wait', offered: 'offer', 'got-a-place': 'in', missed: 'missed' }[s] ?? 'wait', at = s === 'next-in-line' ? 1 : 2, len = 5, mode = s === 'offered' ? 'ask' : 'auto', late = false;
+const nth = (n) => ['', '1st', '2nd', '3rd'][n] ?? n + 'th', line = () => `<ol class="line" aria-label="Waiting list, ${len} people">${Array.from({ length: len }, (_, i) => i + 1 === at ? '<li class="is-me">You</li>' : `<li>${i + 1}</li>`).join('')}</ol>`, btn = (d, t, k = '') => `<button class="ui-btn ui-btn--xl ${k}" type="button" data-do="${d}">${t}</button>`;
+const VIEW = {
+  full: () => `<h2 tabindex="-1">This class is full</h2><p>16 of 16 places are taken and 4 people are waiting. No credit is used while you wait.</p><div class="do">${btn('join', 'Join the waiting list', 'ui-btn--primary')}</div>`,
+  wait: () => `<h2 tabindex="-1">You are ${at === 1 ? 'next' : nth(at) + ' in line'}</h2><p>${at === 1 ? 'The next place that opens is yours.' : `${many(at - 1, 'person', 'people')} before you. Last week 3 places opened in this class.`} No credit is used while you wait.</p>${line()}<div class="do">${btn('leave', 'Leave the waiting list')}</div>`,
+  offer: () => `<h2 tabindex="-1">A place is free. Do you want it?</h2><p>Say yes by <b>10:10 am today</b>, or it goes to the next person. It uses 1 credit.</p><p class="count"><progress class="ui-progress" max="30" value="30" aria-label="30 minutes left"></progress></p><div class="do">${btn('yes', 'Yes, book me in', 'ui-btn--primary')}${btn('no', 'No, pass it on')}</div>`,
+  in: () => `<h2 tabindex="-1">You have a place</h2><p>${mode === 'auto' ? 'Somebody cancelled and you moved up.' : 'You said yes in time.'} 1 credit was used. If you cannot come, cancel for free until Wednesday 6 pm.</p><div class="do">${btn('give', 'I cannot come')}</div>`,
+  missed: () => `<h2 tabindex="-1">The place went to the next person</h2><p>We asked you at 9:40 am and had no answer by 10:10. You are still first in line for the next one.</p><div class="do">${btn('stay', 'Keep waiting', 'ui-btn--primary')}${btn('leave', 'Leave the waiting list')}</div>` };
+function draw(focus) { $('#now').innerHTML = VIEW[st](); $('#how').hidden = !['wait', 'missed'].includes(st); $('.try').hidden = !['wait'].includes(st); $(`#mode [value="${mode}"]`).checked = true; if (focus) { ui.settle($('#now')); $('#now h2').focus(); } }
+$('#mode').onchange = (e) => { mode = e.target.value; };
+$('#now').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'join') { st = 'wait'; at = len = 5; } if (d === 'yes') st = 'in'; if (d === 'stay') { st = 'wait'; at = 1; }
+  if (d === 'no') { st = 'wait'; at = 2; ui.toast('Passed on. You keep a place near the front.'); }
+  if (d === 'leave') { const was = [st, at]; st = 'full'; len = 5; ui.toast('You are off the waiting list', { action: 'Undo', onAction() { [st, at] = was; draw(true); } }); }
+  if (d === 'give') { st = 'full'; ui.toast('Cancelled. Your credit is back, and the next person moved up.', { action: 'Undo', onAction() { st = 'in'; draw(true); } }); }
+  draw(true); };
+$('#next').onclick = () => { if (at > 1) { at--; len--; draw(); ui.say(`You moved up. ${at === 1 ? 'You are next' : `You are ${nth(at)} in line`}`); } else { st = mode === 'auto' ? 'in' : 'offer'; draw(true); } };
+ready(() => draw());
+</script>
+</body>
+</html>

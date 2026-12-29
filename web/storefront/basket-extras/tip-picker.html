@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1160px; margin-inline: auto; padding: 36px 24px 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+main.solo { max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+main > *, .box > *, .cells > *, .stack > * { min-width: 0; } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.cap { margin-bottom: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+.box { display: grid; gap: 20px; padding: 24px; } .stack { display: grid; gap: 12px; } .tight { display: grid; gap: 4px; } .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+.cells { display: grid; gap: 28px; } .cell { border-top: 1px solid var(--line); padding-top: 12px; } .cell:first-child { border: 0; padding: 0; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty, .say:empty { display: none; }
+.it { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; } .it > * { min-width: 0; } .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it .n { text-align: right; } .it .w { grid-column: 2 / -1; } .it:has(.w) > .pic { grid-row: span 2; }
+.pic { display: block; width: 56px; height: 56px; border-radius: var(--r-md); background: oklch(.94 .008 80); }
+.lines > li { padding: 14px 0; border-top: 1px solid var(--line); } .lines > li:first-child { border-top: 0; padding-top: 0; } .lines > li:last-child { padding-bottom: 0; }
+.sum { display: grid; gap: 6px; } .sum > div { display: flex; justify-content: space-between; gap: 16px; } .sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .all { padding-top: 10px; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .acts > .grow { flex: 1 1 180px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 60px; padding: 8px 6px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tile b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; } .tile small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+.tile:hover { background: var(--wash-1); } .tile:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.say { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.is-5 > :last-child { grid-column: 1 / -1; min-height: 48px; } main { padding: 16px 16px 40px; } .box { padding: 16px; } }
+/* This option */
+#own { margin-top: 12px; } .who { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="beans" viewBox="0 0 56 56"><path d="M17 14h22l3 32H14z" fill="oklch(.42 .05 50)"/><path d="M17 9h22v6H17z" fill="oklch(.34 .04 50)"/><path d="M20 24h16v14H20z" fill="oklch(.93 .03 80)"/><ellipse cx="28" cy="31" rx="3.4" ry="5" fill="oklch(.45 .07 50)"/><path d="M28.6 26.5q-2.4 4.5 0 9" fill="none" stroke="oklch(.93 .03 80)"/></symbol>
+<symbol id="mugs" viewBox="0 0 56 56"><path d="M12 24h18v14a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="oklch(.55 .08 230)"/><path d="M30 28h4a5 5 0 0 1 0 10h-4" fill="none" stroke="oklch(.55 .08 230)" stroke-width="3"/><path d="M24 11h18v13H30v-1h-6z" fill="oklch(.7 .1 50)"/><path d="M42 14h3a4 4 0 0 1 0 8h-3" fill="none" stroke="oklch(.7 .1 50)" stroke-width="3"/></symbol>
+<symbol id="choc" viewBox="0 0 56 56"><rect x="10" y="16" width="36" height="26" rx="3" fill="oklch(.38 .06 30)"/><path d="M26 16h4v26h-4zM10 27h36v4H10z" fill="oklch(.78 .1 80)"/><path d="M28 16q-10-10-8 0h16q2-10-8 0" fill="none" stroke="oklch(.78 .1 80)" stroke-width="2.5"/></symbol>
+<symbol id="milk" viewBox="0 0 56 56"><path d="M20 19l4-8h12l3 8v27H20z" fill="oklch(.985 .005 90)" stroke="oklch(.74 .03 90)"/><path d="M20 28h19v11H20z" fill="oklch(.62 .09 150)"/><path d="M24 11h12v-3H24z" fill="oklch(.62 .09 150)"/><path d="M20 19h19" stroke="oklch(.8 .02 90)"/></symbol></svg>
+<main>
+<h1 class="ui-sr">Tip picker</h1>
+<section aria-label="Tip at the checkout"><h2 class="cap">At the checkout: percent, with what it comes to</h2>
+<form class="ui-card box" id="f" novalidate>
+  <fieldset><legend class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--3" aria-hidden="true">JW</span><span class="tight"><span class="big">Add a tip for Jonas</span><span class="q">He brings your order. All of it goes to him.</span></span></legend>
+    <div class="tiles is-5" id="tiles" style="margin-top:16px"></div>
+    <div class="ui-field" id="own" hidden><label class="ui-label" for="amt">Your tip</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-h amt-e"></div><p class="ui-help" id="amt-h">Any amount, in dollars.</p><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>
+  <dl class="sum" aria-live="polite"><div><dt>Items</dt><dd id="s1"></dd></div><div><dt>Delivery</dt><dd id="s2"></dd></div><div><dt>Tip</dt><dd id="s3"></dd></div><div class="all"><dt>Total</dt><dd id="s4"></dd></div></dl>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"></button>
+</form></section>
+<section class="cells" aria-label="Other forms">
+  <div class="cell"><h2 class="cap">Round up to a whole amount</h2><label class="ui-choice"><input class="ui-check" type="checkbox" id="round"><span class="ui-choice__text"><span>Round up to <b class="ui-num">$145.00</b></span><span class="ui-small ui-muted" id="rt">Adds a tip of $5.50</span></span></label></div>
+  <div class="cell"><h2 class="cap">Small orders: amounts, not percents</h2><div class="tiles" role="radiogroup" aria-label="Tip on an order of $6.50"><label class="tile"><input type="radio" name="sm" checked><b>No tip</b></label><label class="tile"><input type="radio" name="sm"><b>$1</b></label><label class="tile"><input type="radio" name="sm"><b>$2</b></label><label class="tile"><input type="radio" name="sm"><b>$3</b></label></div></div>
+  <div class="cell"><h2 class="cap">Where tips are unusual: closed until asked for</h2><details class="ask"><summary class="ui-btn">Add a tip</summary><div class="tiles" style="margin-top:12px" role="radiogroup" aria-label="Tip"><label class="tile"><input type="radio" name="hid"><b>$2</b></label><label class="tile"><input type="radio" name="hid"><b>$5</b></label><label class="tile"><input type="radio" name="hid"><b>$10</b></label></div></details></div>
+  <div class="cell"><h2 class="cap">Added: one line with a way to change it</h2><div class="ui-spread"><span>Tip for Jonas <b class="ui-num" id="one">$19.73</b></span><button class="ui-btn ui-btn--sm" id="change">Change</button></div></div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n), D = ui.date, today = D.today(), R2 = (n) => Math.round(n * 100) / 100;
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (n) => { const d = D.addDays(today, n); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  const pic = (n) => '<svg class="pic" aria-hidden="true"><use href="#' + n + '"/></svg>';
+  /** Draws a part again and leaves the focus on the same control. */
+  const put = (el, html) => { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus(); };
+  let sub = 131.5, ship = 8, tip = 0, pick = '0';
+  const small = () => ui.state === 'small-order';
+  function tiles() { const o = small() ? [['0', 'No tip', '$0.00'], ['1', '$1'], ['2', '$2'], ['3', '$3']] : [['0', 'No tip', '$0.00'], ['10', '10%', M(R2(sub * .1))], ['15', '15%', M(R2(sub * .15 + 1e-9))], ['20', '20%', M(R2(sub * .2))]];
+    $('#tiles').innerHTML = [...o, ['own', 'Other', 'Any amount']].map(([v, a, b]) => '<label class="tile"><input type="radio" name="tip" value="' + v + '"' + (v === pick ? ' checked' : '') + '><b>' + a + '</b>' + (b ? '<small>' + b + '</small>' : '') + '</label>').join(''); }
+  const read = () => { const t = $('#amt').value.trim().replace(/[$,\s]/g, ''); return t === '' ? 0 : /^\d*\.?\d{0,2}$/.test(t) && t !== '.' ? +t : NaN; };
+  function sum() { tip = pick === 'own' ? read() : pick === '0' ? 0 : small() ? +pick : R2(sub * pick / 100 + 1e-9); const t = tip > sub ? 0 : tip || 0, all = sub + ship + t; $('#own').hidden = pick !== 'own';
+    $('#s1').textContent = M(sub); $('#s2').textContent = M(ship); $('#s3').textContent = M(t); $('#s4').textContent = M(all); $('#pay').textContent = 'Pay ' + M(all); }
+  function check() { const bad = Number.isNaN(tip) ? 'Write an amount like 5 or 7.50.' : tip > sub ? 'That is more than the order. Check the amount.' : ''; $('#amt-e').hidden = !bad; $('#amt-e span').textContent = bad; $('#amt').setAttribute('aria-invalid', !!bad); return !bad; }
+  $('#tiles').addEventListener('change', (e) => { pick = e.target.value; sum(); if (pick === 'own') $('#amt').focus(); });
+  $('#amt').addEventListener('input', () => { $('#amt-e').hidden = true; $('#amt').removeAttribute('aria-invalid'); sum(); }); $('#amt').addEventListener('change', () => { if (check() && tip) ui.write($('#amt'), tip.toFixed(2)); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); sum(); if (pick === 'own' && !check()) return $('#amt').focus(); ui.toast('Paid ' + M(sub + ship + tip) + (tip ? ', ' + M(tip) + ' of it for Jonas' : ''), { kind: 'good' }); });
+  $('#round').addEventListener('change', (e) => { $('#rt').textContent = e.target.checked ? 'Your tip is $5.50. You pay $145.00.' : 'Adds a tip of $5.50'; });
+  $('#change').addEventListener('click', () => { const r = $('#tiles input:checked'); r.scrollIntoView({ block: 'center' }); r.focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; [sub, ship] = small() ? [6.5, 0] : [131.5, 8]; pick = { chosen: '15', 'other-amount': 'own', 'wrong-amount': 'own' }[s] || '0'; $('#amt').value = { 'other-amount': '7.50', 'wrong-amount': '750' }[s] || ''; tiles(); sum(); $('#amt-e').hidden = true; if (s === 'wrong-amount') check(); });
+})();
+</script>
+</body>
+</html>

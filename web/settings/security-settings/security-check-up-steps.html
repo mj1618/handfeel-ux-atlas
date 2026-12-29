@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security check-up step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h2, h3, p { text-wrap: pretty; } .ui-page > section { min-width: 0; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.rows { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.set h3, .set b.t { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); }
+.set p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.names { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 232px; overflow: auto; border-block: 1px solid var(--line); }
+.names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; } .names li + li { border-top: 1px solid var(--line); } .names span:first-child { min-width: 0; overflow-wrap: anywhere; } .names span + span { color: var(--text-muted); text-align: right; }
+.set .ui-select { max-width: 100%; }
+/* Focus lands here after a step changes. It is not a control, so it shows no ring. */
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .ui-table--reflow td[data-m=meta] .ui-two { display: grid; } .set.is-stack { grid-template-columns: minmax(0, 1fr); } }
+.box { width: 100%; max-width: 620px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) var(--sp-12); display: grid; gap: var(--sp-6); } .box h1 { margin: 0 0 6px; font-size: var(--fs-24); line-height: var(--lh-24); } .box > div > p { margin: 0; color: var(--text-muted); }
+.st { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; } .st .ui-progress { grid-column: 1 / -1; width: 100%; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .foot .is-back { margin-right: auto; }
+.rows { margin: 0; } .set.is-gone h3 { text-decoration: line-through; color: var(--text-muted); } .r { grid-template-columns: 20px minmax(0, 1fr) auto; } .r > .ui-icon.is-good { color: var(--good); } .r > .ui-icon.is-warn { color: var(--warn); }
+@media (max-width: 640px) { .box { padding-top: var(--sp-5); } .foot { position: sticky; bottom: 0; padding: var(--sp-3) 0; background: var(--surface); } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="box"><div class="st" id="st"></div><div id="hd" tabindex="-1"></div><div id="bd"></div><div class="foot" id="ft"></div></main>
+<script>
+/* The same company in every option of this type: Marlow Supply, 48 people, on a Monday afternoon */
+const $ = (id) => document.getElementById(id), esc = ui.escape, today = ui.date.today(), at = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`;
+const wday = (d) => `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${day(d)}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const S = ['Devices', 'Ways back in', 'Second step', 'Connected apps'];
+const DEV = [['a', 'Laptop, browser', 'Melbourne, now', 1], ['b', 'Phone, app', 'Melbourne, yesterday'], ['c', 'Windows computer, browser', 'Rotterdam, Netherlands, today at 3:12 am. Never seen before today', 2], ['d', 'Tablet, browser', 'Melbourne, 17 December']], APP = [['x', 'Calendar sync', 'Reads your bookings. Used today'], ['y', 'Label printer', 'Reads orders. Used yesterday'], ['z', 'Old report tool', 'Reads and changes everything. Not used for 14 months', 2]];
+let i = 0, gone = new Set(), mail = 'marcus@bell-family.example', phone = '0491 570 006', two = false, seen = 0, edit = null;
+const fixes = () => [gone.size && [...gone].some((g) => 'abcd'.includes(g)), 0, two, gone.has('z')];
+const row = ([k, n, t, f]) => `<div class="set ${gone.has(k) ? 'is-gone' : ''}"><div><h3>${n} ${f === 1 ? '<span class="ui-badge">This device</span>' : f === 2 && !gone.has(k) ? '<span class="ui-badge ui-badge--warn">Look at this one</span>' : ''}</h3><p>${gone.has(k) ? ('abcd'.includes(k) ? 'Signed out' : 'Access removed') : t}</p></div>${f === 1 ? '' : gone.has(k) ? `<button class="ui-btn ui-btn--sm" data-back="${k}">Undo</button>` : `<button class="ui-btn ui-btn--sm" data-rm="${k}" aria-label="${'abcd'.includes(k) ? 'Sign out' : 'Remove'} ${n}">${'abcd'.includes(k) ? 'Sign out' : 'Remove'}</button>`}</div>`;
+const fld = (k, l, v, w) => edit === k ? `<form class="set" data-f="${k}"><div class="ui-field"><label class="ui-label" for="f-${k}">${l}</label><input class="ui-input" id="f-${k}" value="${esc(v)}" type="${k === 'mail' ? 'email' : 'tel'}"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn">Save</button></form>` : `<div class="set"><div><h3>${esc(v)}</h3><p>${w}</p></div><button class="ui-btn ui-btn--sm" data-ed="${k}" aria-label="Change ${l.toLowerCase()}">Change</button></div>`;
+const V = [
+  { h: 'Are these your devices?', p: 'All are signed in to your account now. Sign out any you do not know or no longer have.', b: () => `<div class="rows">${DEV.map(row).join('')}</div>`, n: () => gone.has('c') ? 'The rest are mine' : 'All of these are mine' },
+  { h: 'Can we still reach you here?', p: 'We send a code to these when you cannot get in.', b: () => `<div class="rows">${fld('mail', 'Backup email', mail, 'Backup email. Last checked 2 years ago')}${fld('phone', 'Backup phone', phone, 'Backup phone. Last checked 2 years ago')}</div>`, n: () => 'Yes, both are right' },
+  { h: 'Add a second step?', p: 'You are an admin, and a password is all that protects this account.', b: () => two ? '<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Second step is on</p><p>From the next sign-in you approve it in an app on your phone.</p></div></div>' : '<div class="rows"><div class="set"><div><h3>Approve on your phone</h3><p>One press in an app. Takes about 2 minutes to set up.</p></div><button class="ui-btn ui-btn--primary" id="on2">Set it up</button></div></div>', n: () => two ? 'Continue' : 'Not now', soft: () => !two },
+  { h: 'Do these apps still need access?', p: 'Each can see your data without asking you again.', b: () => `<div class="rows">${APP.map(row).join('')}</div>`, n: () => 'Finish' }];
+function draw(f) {
+  if (i > 3) { const open = [!gone.has('c') && 'A computer in Rotterdam is still signed in', !two && 'No second step yet', !gone.has('z') && 'An unused app can still change everything']; const left = open.filter(Boolean).length;
+    $('st').hidden = true; $('hd').innerHTML = `<h1>${left ? `Checked. ${left} thing${left > 1 ? 's' : ''} left open` : 'Checked. Nothing left open'}</h1><p>${left ? 'You can come back to each one now or later.' : `We look again on ${day(at(180))}, or sooner if something changes.`}</p>`;
+    const L = [['Devices', open[0], `${DEV.length - [...gone].filter((g) => 'abcd'.includes(g)).length} signed in, all yours`], ['Ways back in', 0, 'Email and phone confirmed today'], ['Second step', open[1], 'On'], ['Connected apps', open[2], `${APP.length - [...gone].filter((g) => 'xyz'.includes(g)).length} with access`]];
+    $('bd').innerHTML = `<div class="rows">${L.map(([n, o, ok], k) => `<div class="set r"><svg class="ui-icon ${o ? 'is-warn' : 'is-good'}" role="img" aria-label="${o ? 'Open' : 'In order'}"><use href="#i-${o ? 'alert' : 'check-circle'}"/></svg><div><h3>${n}</h3><p>${o || ok}</p></div><button class="ui-btn ui-btn--sm" data-go="${k}" aria-label="${o ? 'Fix' : 'Look at'} ${n.toLowerCase()}">${o ? 'Fix' : 'Look'}</button></div>`).join('')}</div>`; $('ft').innerHTML = '<button class="ui-btn ui-btn--primary" data-say="Back to your account">Done</button>'; }
+  else { const s = V[i]; $('st').hidden = false; $('st').innerHTML = `<span class="ui-small"><b>${S[i]}</b></span><span class="ui-small ui-muted">Step ${i + 1} of 4</span><progress class="ui-progress" max="4" value="${i + 1}" aria-label="Step ${i + 1} of 4"></progress>`; $('hd').innerHTML = `<h1>${s.h}</h1><p>${s.p}</p>`; $('bd').innerHTML = s.b(); $('ft').innerHTML = `${i ? '<button class="ui-btn is-back" id="prev">Back</button>' : ''}<button class="ui-btn ${s.soft && s.soft() ? '' : 'ui-btn--primary'}" id="next"${edit ? ' disabled' : ''}>${seen > 3 ? 'Back to the overview' : s.n()}</button>`; }
+  if (f === 'top') { $('hd').focus(); scrollTo(0, 0); ui.settle($('ft')); } else if (f) (document.querySelector(f) || $('next') || $('hd')).focus();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.rm) { gone.add(d.rm); draw(`[data-back="${d.rm}"]`); ui.say(d.rm < 'e' ? 'Signed out' : 'Access removed'); if (d.rm === 'c') ui.toast('Signed out. Change your password too, it was used there.', { kind: 'warn', action: 'Change it', onAction() { ui.toast('Password page opens here'); }, ms: 10000 }); }
+  else if (d.back) { gone.delete(d.back); draw(`[data-rm="${d.back}"]`); } else if (d.ed) { edit = d.ed; draw('#f-' + d.ed); $('f-' + d.ed).select(); }
+  else if (b.id === 'on2') { two = true; draw('#next'); } else if (b.id === 'next') { i = seen > 3 ? 4 : i + 1; seen = Math.max(seen, i); draw('top'); } else if (b.id === 'prev') { edit = null; i--; draw('top'); } else if (d.go) { i = +d.go; draw('top'); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const k = e.target.dataset.f, el = $('f-' + k), v = el.value.trim(), bad = k === 'mail' ? !/^\S+@\S+\.\S+$/.test(v) : v.replace(/\D/g, '').length < 8; if (bad) { $('fe').hidden = false; $('fe').lastElementChild.textContent = k === 'mail' ? 'Write the whole address, such as name@mail.example' : 'Write the whole number, 8 digits or more'; el.setAttribute('aria-invalid', 'true'); return el.focus(); } if (k === 'mail') mail = v; else phone = v; edit = null; draw(`[data-ed="${k}"]`); });
+document.addEventListener('ui:state', () => { const s = ui.state; gone = new Set(s === 'all-fine' ? ['c', 'z'] : []); two = s === 'all-fine'; i = { 'second-step': 2, 'left-open': 4, 'all-fine': 4 }[s] || 0; seen = i > 3 ? 4 : i; edit = null; draw(); });
+draw();
+</script>
+</body>
+</html>
