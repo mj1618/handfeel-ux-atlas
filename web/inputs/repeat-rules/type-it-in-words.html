@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat typed in words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 600px; }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .got { margin-top: var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); min-height: 124px; }
+  .got b { display: block; font-size: var(--fs-20); line-height: 28px; } .got ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: var(--sp-2) 0 0; padding: 0; font-variant-numeric: tabular-nums; }
+  .two { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); } .two button { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .two button:hover { background: var(--wash-1); } .two button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .two button b { font-size: var(--fs-16); line-height: 24px; }
+  .try { margin-top: var(--sp-6); } .try div { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .left { margin-top: var(--sp-2) !important; }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Repeat</h1>
+  <div class="ui-field"><label class="ui-label" for="q">Repeats</label><div class="ui-control ui-control--xl"><i data-ui-icon="refresh"></i><input class="ui-input ui-input--xl" id="q" autocomplete="off" spellcheck="false" placeholder="Such as every last Friday" aria-describedby="got"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="got" id="got" aria-live="polite"></div>
+  <div class="try"><p class="muted">Write it like this</p><div id="try"></div></div>
+</main>
+<script>
+// A rule: { f: day|week|month|year, n: every n, days: [1, 4], by: date|nth|last|lastday, until: '2027-06-30', times: 10 }. Weeks start on Monday
+const D = ui.date, WEEK = [1, 2, 3, 4, 5, 6, 0], NTH = ['first', 'second', 'third', 'fourth', 'last'];
+const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'), and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const lastOf = (d) => D.addDays(D.addMonths(new Date(d.getFullYear(), d.getMonth(), 1, 12), 1), -1).getDate(), monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7));
+const nthDay = (y, m, wd, nth) => { const a = new Date(y, m, 1, 12), n = lastOf(a), one = 1 + (wd - a.getDay() + 7) % 7, days = []; for (let x = one; x <= n; x += 7) days.push(x); return D.fromIso(D.iso(new Date(y, m, nth === 5 ? days.at(-1) : days[nth - 1], 12))); };
+function dates(r, start, max = 5) {
+  const out = [], end = r.until ? D.fromIso(r.until) : null, first = new Date(start.getFullYear(), start.getMonth(), 1, 12);
+  const add = (d) => { if (d < start || out.length >= max) return out.length < max; if ((end && d > end) || (r.times && out.length >= r.times)) return false; out.push(d); return true; };
+  for (let k = 0; k < 2000 && out.length < max; k++) {
+    let ok = true; const i = k * r.n;
+    if (r.f === 'day') ok = add(D.addDays(start, i));
+    if (r.f === 'week') for (const w of WEEK) if (r.days.includes(w)) ok = ok && add(D.addDays(monday(start), i * 7 + (w + 6) % 7));
+    if (r.f === 'month') { const m = D.addMonths(first, i), y = m.getFullYear(), mo = m.getMonth(), n = lastOf(m); ok = add(r.by === 'nth' || r.by === 'last' ? nthDay(y, mo, r.wd ?? start.getDay(), r.by === 'last' ? 5 : r.nth ?? Math.ceil(start.getDate() / 7)) : D.addDays(m, (r.by === 'lastday' ? n : Math.min(n, r.md ?? start.getDate())) - 1)); }
+    if (r.f === 'year') ok = add(D.addMonths(start, i * 12));
+    if (!ok) break;
+  }
+  return out;
+}
+const dayList = (days) => { const s = WEEK.filter((d) => days.includes(d)); return s.length === 7 ? 'every day' : and(s.map((d) => D.DAYS[d])); };
+function words(r, start) {
+  const n = r.n, every = `Every ${n > 1 ? `${n} ${r.f}s` : r.f}`, wd = D.DAYS[r.wd ?? start.getDay()], s = r.f === 'week' ? [...r.days].sort().join('') : '';
+  const main = r.f === 'day' ? every : r.f === 'week' ? (s === '12345' && n === 1 ? 'Every weekday' : s === '06' && n === 1 ? 'Every weekend' : s === '0123456' && n === 1 ? 'Every day' : `${every} on ${dayList(r.days)}`)
+    : r.f === 'month' ? `${every} on the ${r.by === 'lastday' ? 'last day' : r.by === 'last' ? `last ${wd}` : r.by === 'nth' ? `${NTH[(r.nth ?? Math.ceil(start.getDate() / 7)) - 1]} ${wd}` : ord(r.md ?? start.getDate())}` : `${every} on ${start.getDate()} ${D.MONTHS[start.getMonth()]}`;
+  return main + (r.until ? `, until ${D.text(D.fromIso(r.until))}` : r.times ? `, ${r.times} ${r.times === 1 ? 'time' : 'times'}` : '');
+}
+// "Tue 5 Jan 2027, Tue 12 Jan": the year only where it changes
+const dayText = (d, was) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, !was || was.getFullYear() !== d.getFullYear())}`;
+const nextText = (r, start, n = 3) => { const a = dates(r, start, n + 1); return a.length ? `${a.slice(0, n).map((d, i) => dayText(d, i ? a[i - 1] : D.today())).join(', ')}${a.length > n ? ' and so on' : ', then it stops'}` : 'No dates'; };
+const $ = (id) => document.getElementById(id), start = D.addDays(D.today(), 1); let forced = null;
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, other: 2, second: 2, third: 3, fourth: 4 }, WD = '(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?';
+const wday = (t) => D.DAYS.findIndex((d) => d.toLowerCase().startsWith(t.slice(0, 3))), month = (t) => D.MONTHS.findIndex((m) => m.toLowerCase().startsWith(t.slice(0, 3)));
+// Returns { r, from } | { ask: [r, r], from } | { left: 'word not understood' }. Every reading takes its words out; what stays was not understood
+function read(text) {
+  let s = ` ${text.toLowerCase().replace(/[.,;]/g, ' ').replace(/\s+/g, ' ')} `, m, from = start; const r = { n: 1 }; const take = (re) => { m = re.exec(s); if (m) s = s.replace(m[0], ' ').replace(/ +/g, ' '); return m; };
+  if (take(/ (?:at )?(\d{1,2})(?::(\d\d))? ?(am|pm)(?= )/)) r.at = `${m[1]}:${m[2] ?? '00'} ${m[3]}`;
+  if (take(/ (?:until|till|to) ((?:the )?(?:end of )?[a-z0-9/ ]+?)(?= (?:start|from)| $)/)) { const t = m[1].replace(/^the /, ''), e = /^end of ([a-z]+)/.exec(t), only = month(t) >= 0 && /^[a-z]+$/.test(t) ? t : e && month(e[1]) >= 0 ? e[1] : '', d = only ? (() => { const y = start.getFullYear() + (month(only) < start.getMonth() ? 1 : 0); return D.addDays(D.addMonths(new Date(y, month(only), 1, 12), 1), -1); })() : D.parse(t, D.iso(start)); if (!d) return { left: m[0].trim() }; r.until = D.iso(d); }
+  if (take(/ (?:start(?:ing|s)?|from)(?: on)? ([a-z0-9/ ]+?)(?= for \d| $)/)) { from = D.parse(m[1], D.iso(start)); if (!from) return { left: m[0].trim() }; }
+  if (take(/ (?:for )?(\d+|two|three|four|five|six|ten|twelve) times(?= )/)) r.times = +m[1] || NUM[m[1]];
+  if (take(/ for (\d+|two|three|four|six) (week|month|year)s?(?= )/)) { const k = +m[1] || NUM[m[1]]; r.until = D.iso(D.addDays(m[2] === 'week' ? D.addDays(from, k * 7) : D.addMonths(from, k * (m[2] === 'year' ? 12 : 1)), -1)); }
+  s = s.replace(/ (?:repeats?|please|at|the|of|a|once|in|and|&|\+)(?= )/g, '');
+  const all = [...s.matchAll(new RegExp(` (${WD})(?= )`, 'g'))].map((x) => wday(x[1])), noDays = () => { s = s.replace(new RegExp(` ${WD}(?= )`, 'g'), ''); };
+  const pos = / (?:every |each )?(1st|first|2nd|second|3rd|third|4th|fourth|last) (?=(?:mon|tue|wed|thu|fri|sat|sun))/.exec(s), monthly = / (?:every |each )?month(?:ly)?(?= )/.test(s), step = / (?:every|each) (?:(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|other|second|third|fourth)(?:nd|rd|th|st)? )?(workday|weekday|day|week|fortnight|month|quarter|year)s?(?= )/;
+  if (/ (?:bi-?weekly|bi-?monthly)(?= )/.test(s)) { const w = /week/.test(s); s = s.replace(/ bi-?(?:week|month)ly(?= )/, ''); const d = all.length ? all : [from.getDay()]; noDays(); if (s.replace(/ (?:on|every)(?= )/g, '').trim()) return { left: s.trim() }; return { from, ask: w ? [{ ...r, f: 'week', n: 2, days: d }, { ...r, f: 'week', n: 1, days: [...new Set([d[0], (d[0] + 3) % 7])] }] : [{ ...r, f: 'month', n: 2, by: 'date' }, { ...r, f: 'week', n: 2, days: d }] }; }
+  if (pos && all.length === 1) {
+    const w = pos[1], k = { '1st': 1, first: 1, '2nd': 2, second: 2, '3rd': 3, third: 3, '4th': 4, fourth: 4, last: 0 }[w], rule = { ...r, f: 'month', by: k ? 'nth' : 'last', wd: all[0], ...(k ? { nth: k } : {}) }; s = s.replace(pos[0], ' '); noDays(); if (take(step)) rule.n = m[1] ? +m[1] || NUM[m[1]] : 1; s = s.replace(/ (?:every|each|monthly|month|on)(?= )/g, '');
+    if (s.trim()) return { left: s.trim() }; if (k > 1 && !monthly && /every|each/.test(pos[0])) return { from, ask: [{ ...r, f: 'week', n: k, days: all }, rule] }; return { from, r: rule }; }
+  if (take(/ (?:(?:every|each) )?(?:on )?last day(?: (?:every |each )?month)?(?= )/)) Object.assign(r, { f: 'month', by: 'lastday' });
+  else if (take(/ (?:every|each)? ?(?:on )?(\d{1,2})(?:st|nd|rd|th)(?: (?:every |each )?month)?(?= )/) || take(/ (?:monthly|every month) (?:on )?(\d{1,2})(?= )/)) { const d = +m[1]; if (d < 1 || d > 31) return { left: m[0].trim() }; Object.assign(r, { f: 'month', by: 'date', md: d }); s = s.replace(/ (?:every |each )?month(?:ly)?(?= )/, ''); }
+  else if (take(/ (?:every|each) (?:(\d{1,2}) ([a-z]{3,9})|([a-z]{3,9}) (\d{1,2}))(?= $)/) && month(m[2] ?? m[3]) >= 0 && !/^(day|week|month|year)/.test(m[2] ?? '')) { from = D.parse(`${m[1] ?? m[4]} ${m[2] ?? m[3]}`, D.iso(start)); if (!from) return { left: m[0].trim() }; r.f = 'year'; }
+  else {
+    if (m) s = ` ${text.toLowerCase().replace(/\s+/g, ' ')} `; const p = take(step);
+    if (p) { const k = p[1] ? +p[1] || NUM[p[1]] : 1, u = p[2]; if (!(k >= 1 && k <= 99)) return { left: p[0].trim() }; r.n = k * ({ fortnight: 2, quarter: 3 }[u] ?? 1); r.f = { workday: 'week', weekday: 'week', fortnight: 'week', quarter: 'month' }[u] ?? u; if (/work|weekday/.test(u)) { if (k > 1) return { left: p[0].trim() }; r.days = [1, 2, 3, 4, 5]; } }
+    else if (take(/ (daily|weekdays|weekends?|weekly|fortnightly|monthly|quarterly|yearly|annually)(?= )/)) { const u = m[1]; r.f = u === 'daily' ? 'day' : /month|quarter/.test(u) ? 'month' : /year|annual/.test(u) ? 'year' : 'week'; r.n = u === 'fortnightly' ? 2 : u === 'quarterly' ? 3 : 1; if (/weekend/.test(u)) r.days = [6, 0]; if (u === 'weekdays') r.days = [1, 2, 3, 4, 5]; }
+    else if (all.length) r.f = 'week';
+    if (all.length) { if (r.f && r.f !== 'week') return { left: s.replace(/ (?:on|every|each)(?= )/g, '').trim() }; r.days = [...new Set(all)]; noDays(); }
+    if (!r.f) return { left: s.trim() }; if (r.f === 'week') { r.days ??= [from.getDay()]; if (from === start) from = dates({ f: 'week', n: 1, days: r.days }, start, 1)[0]; } if (r.f === 'month') r.by = 'date'; }
+  s = s.replace(/ (?:every|each|on)(?= )/g, '').trim(); return s ? { left: s } : { r, from };
+}
+let was = '';
+function show() {
+  const t = $('q').value.trim(), g = $('got'), y = t ? read(t) : null, pair = y?.ask?.map((r) => words({ ...r, until: '', times: 0 }, y.from)).join(), x = pair && forced?.pair === pair ? { r: y.ask[forced.i], from: y.from, other: y.ask[1 - forced.i] } : y, line = (r, from) => dates(r, from, 5).map((d, i, a) => `<li>${dayText(d, i ? a[i - 1] : D.today())}</li>`).join(''); let h;
+  if (!x) h = '<b>How often?</b><p class="muted">Write it as you would say it. What we understand shows here.</p>';
+  else if (x.ask) h = `<b>Which one do you mean?</b><div class="two">${x.ask.map((r, i) => `<button type="button" data-i="${i}"><b>${words(r, x.from)}</b><span class="muted">${nextText(r, x.from)}</span></button>`).join('')}</div>`;
+  else if (x.r) { const a = dates(x.r, x.from, 6); h = a.length ? `<b>${words(x.r, x.from)}${x.r.at ? `, at ${x.r.at}` : ''}</b><ol>${line(x.r, x.from)}</ol><p class="muted left">${a.length > 5 ? 'And so on.' : 'Then it stops.'}${x.r.by === 'date' && (x.r.md ?? x.from.getDate()) > 28 ? ' In shorter months it is the last day.' : ''}${x.other ? ` <button class="ui-link" type="button" data-i="${1 - forced.i}">I mean ${words({ ...x.other, until: '', times: 0 }, x.from).toLowerCase().replace(/[a-z]+day/g, (d) => d === 'weekday' ? d : d[0].toUpperCase() + d.slice(1))}</button>` : ''}</p>` : '<b>It stops before it starts</b><p class="muted">Choose a later last day.</p>'; }
+  else h = `<b>We do not understand this yet</b><p class="muted">${x.left && x.left !== t.toLowerCase() ? `We got the rest, but not “${ui.escape(x.left)}”.` : 'Say how often, such as “every 2 weeks”.'} Nothing is saved until we do.</p>`;
+  if (h !== was) { was = h; g.innerHTML = h; } document.querySelectorAll('#try button').forEach((b) => { b.hidden = b.textContent === t; });
+  g.onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; forced = { pair, i: +b.dataset.i }; $('q').focus(); show(); };
+}
+$('try').innerHTML = ['every last friday', 'mon and thu', 'every 2 weeks until june', 'every second tuesday', 'the 15th', 'every weekday for 6 weeks', 'quarterly from 1 feb'].map((t) => `<button class="ui-btn ui-btn--sm" type="button">${t}</button>`).join('');
+$('try').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ui.write($('q'), b.textContent); show(); $('q').focus(); } }); $('q').addEventListener('input', show);
+document.addEventListener('ui:state', () => { $('q').value = { empty: '', 'two-meanings': 'every second tuesday', 'not-understood': 'every tuesday when it rains', 'with-an-end': 'mon and thu for 2 weeks' }[ui.state] ?? 'every last friday'; forced = null; show(); });
+</script>
+</body>
+</html>

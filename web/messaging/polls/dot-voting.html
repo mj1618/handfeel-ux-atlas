@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot voting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 680px; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .purse { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-press); background: var(--surface); font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .dots { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-field); }
+  .dot.is-on { border-color: var(--primary); background: var(--primary); } .dot.is-them { border-color: var(--text-muted); background: var(--text-muted); }
+  .purse .dot { width: 18px; height: 18px; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-4); min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rows .t { font-size: var(--fs-16); line-height: 22px; }
+  .rows .dots { min-height: 14px; align-items: center; }
+  .rows .step { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--sp-1); } .step b { min-width: 24px; text-align: center; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .rows .n { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: var(--fs-13); color: var(--text-muted); } .rows .n b { display: block; color: var(--text); font-size: var(--fs-16); }
+  .rows .is-vote { grid-template-columns: minmax(0, 1fr) 50px auto; } .is-vote .step { grid-column: 3; grid-row: 1; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-5); }
+  .rows .is-top .t { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Dot voting</h1><h2 id="q" tabindex="-1">What should we build next?</h2><p class="muted" id="sub"></p>
+  <div class="purse" id="purse"><span class="dots" id="left" aria-hidden="true"></span><span id="say" role="status"></span></div>
+  <ul class="rows" id="rows"></ul>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button">Send my votes</button><button class="ui-btn" id="edit" type="button" hidden>Change my votes</button><span class="muted" id="hint"></span></div>
+</main>
+<script>
+// t: title, v: dots by others, p: how many people they came from
+const C = [{ t: 'Automatic payment reminders', v: 9, p: 5 }, { t: 'Customer portal', v: 12, p: 6 }, { t: 'Faster search', v: 7, p: 7 }, { t: 'Export to Excel', v: 3, p: 1 }, { t: 'Approve supplier bills by email', v: 6, p: 3 }, { t: 'Dark colours for the evening', v: 1, p: 1 }, { t: 'Two-step sign-in for the whole team', v: 8, p: 6 }, { t: 'Sort and filter saved for each person', v: 4, p: 3 }];
+const ALL = 5, MAX = 3, $ = (id) => document.getElementById(id); let my, closed;
+const dots = (n, them = 0, of = 0) => `<i class="dot is-on"></i>`.repeat(n) + `<i class="dot is-them"></i>`.repeat(them) + `<i class="dot"></i>`.repeat(Math.max(0, of - n)), used = () => my.reduce((a, b) => a + b, 0);
+function vote() {
+  $('sub').textContent = `You have ${ALL} votes. Spread them, or put up to ${MAX} on one. Closes Wednesday 6 pm.`; $('purse').hidden = false; $('send').hidden = false; $('edit').hidden = true;
+  $('rows').innerHTML = C.map((c, i) => `<li class="is-vote" data-i="${i}"><span class="t">${c.t}</span><span class="dots" aria-hidden="true"></span><span class="step" role="group" aria-label="${c.t}"><button class="ui-btn ui-btn--icon" type="button" data-d="-1" aria-label="Take a vote from ${c.t}">${ui.icon('minus', 'sm')}</button><b></b><button class="ui-btn ui-btn--icon" type="button" data-d="1" aria-label="Give a vote to ${c.t}">${ui.icon('plus', 'sm')}</button></span></li>`).join(''); paint();
+}
+function paint() {
+  const left = ALL - used(); $('left').innerHTML = dots(left, 0, ALL); $('say').textContent = left ? `${left} ${left === 1 ? 'vote' : 'votes'} left` : 'No votes left';
+  [...$('rows').children].forEach((li, i) => { li.querySelector('.dots').innerHTML = dots(my[i]); li.querySelector('b').textContent = my[i]; const [a, b] = li.querySelectorAll('button'); a.setAttribute('aria-disabled', !my[i]); b.setAttribute('aria-disabled', !left || my[i] >= MAX); });
+  $('send').disabled = !used(); $('hint').textContent = !used() ? 'Give at least one vote.' : left ? 'You may keep votes back.' : '';
+}
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.closest('li').dataset.i, left = ALL - used();
+  if (b.getAttribute('aria-disabled') === 'true') { $('hint').textContent = b.dataset.d < 0 ? 'You gave it no votes.' : left ? `${MAX} votes on one is the most.` : 'Take one back first.'; ui.say($('hint').textContent); return; }
+  my[i] += +b.dataset.d; paint(); });
+function result(focus) {
+  const r = C.map((c, i) => ({ ...c, my: my[i], n: c.v + my[i], people: c.p + (my[i] ? 1 : 0) })).sort((a, b) => b.n - a.n || b.people - a.people);
+  $('purse').hidden = true; $('send').hidden = true; $('edit').hidden = closed; $('hint').textContent = ''; $('sub').textContent = closed ? `Closed Wednesday 23 December. ${r[0].t} got the most: ${r[0].n} votes from ${r[0].people} people.` : `11 of 12 people voted. Your votes are the coloured dots.`;
+  $('rows').innerHTML = r.map((c) => `<li class="${c.n === r[0].n ? 'is-top' : ''}"><span class="t">${c.t}</span><span class="dots" role="img" aria-label="${c.my ? `${c.my} of them yours` : 'none of them yours'}">${dots(c.my, c.v)}</span><span class="n"><b>${c.n}</b>from ${c.people} ${c.people === 1 ? 'person' : 'people'}</span></li>`).join('');
+  if (focus) $('q').focus();
+}
+$('send').addEventListener('click', () => result(true)); $('edit').addEventListener('click', () => { vote(); document.querySelector('[data-d="1"]').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; closed = s === 'closed'; my = { default: [0, 2, 0, 0, 0, 0, 1, 0], 'none-left': [0, 3, 0, 0, 0, 0, 2, 0], result: [0, 3, 0, 0, 0, 0, 2, 0] }[s] ?? C.map(() => 0); s === 'result' || closed ? result() : vote(); });
+</script>
+</body>
+</html>

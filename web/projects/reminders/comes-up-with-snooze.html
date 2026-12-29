@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder with snooze</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  body { align-items: start; padding-top: clamp(24px, 9vh, 88px); }
+  .note { width: min(480px, 100%); margin: 0 auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .notes { display: grid; gap: var(--sp-3); } main { width: min(560px, 100%); }
+  .note__in { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 var(--sp-3); padding: var(--sp-4); } .ring { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--wash-accent); color: var(--accent); } .note h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .note p { margin: 2px 0 0; color: var(--text-muted); }
+  .note .late { color: var(--warn); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0 var(--sp-4) var(--sp-4) 68px; }
+  .slept { display: flex; align-items: center; gap: var(--sp-3); padding: 12px var(--sp-4); } .slept p { flex: 1; margin: 0; color: var(--text); }
+  .list { margin-top: var(--sp-8); } .items { margin: 0; padding: 0; list-style: none; } .items li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-3); padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); } .items li:last-child { border: 0; } .items b { flex: 1 1 200px; min-width: 0; font-weight: var(--fw-regular); overflow-wrap: anywhere; } .items span { color: var(--text-muted); font-size: var(--fs-13); } .items li.is-due span { color: var(--text); font-weight: var(--fw-medium); } .empty { padding: var(--sp-5) var(--sp-4); margin: 0; color: var(--text-muted); }
+  @media (max-width: 480px) { .acts { padding-left: var(--sp-4); } .acts > .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Reminders</h1>
+  <div class="notes" id="notes" role="region" aria-label="Due now"></div>
+  <section class="stage list" style="width:100%"><header class="top"><h2>Reminders</h2><span class="ui-small ui-muted" id="clock"></span></header><ul class="items" id="items"></ul></section>
+  <div class="try"><button class="ui-btn ui-btn--sm" id="skip">Skip ahead</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Remind me again"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="thing"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="td"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="later">Keep the reminder</button><button class="ui-btn ui-btn--primary" data-ui-close="done">Mark as done</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+let now = NOW, cur = null, asleep = null;
+const R = [
+  { id: 1, x: 'Call Priya Raman about her invoice', s: 'INV-2046, $318.40, due 14 December', at: NOW, d: [['Invoice', 'INV-2046'], ['Open', '$318.40'], ['Phone', '0491 570 156']] },
+  { id: 2, x: 'Send Mason Plumbing the new price list', s: 'Asked for by email this morning', at: 17 * 60, d: [['Customer', 'Mason Plumbing'], ['Email', 'office@masonplumbing.example']] },
+  { id: 3, x: 'Order more treatment towels', s: 'Two packs left', at: DAY + 540, d: [['Item', 'Treatment towels'], ['Left', '2 packs']] }];
+const of = (id) => R.find((r) => r.id === +id), due = () => R.filter((r) => r.at <= now).sort((a, b) => a.at - b.at), low = (m) => (now >= DAY ? (Math.floor(m / DAY) === Math.floor(now / DAY) ? `today, ${clock(m)}` : `${shortDay(m)}, ${clock(m)}`) : when(m).replace(/^T/, 't'));
+const ago = (r) => { const m = now - r.at; return m < 5 ? 'Due now' : m < 60 ? `Due ${m} minutes ago` : `Due ${low(r.at)}`; };
+const card = (r) => `<article class="note" data-id="${r.id}" aria-label="Reminder: ${esc(r.x)}"><div class="note__in"><span class="ring">${ui.icon('bell')}</span><div><h2 tabindex="-1">${esc(r.x)}</h2><p>${esc(r.s)}</p>${now - r.at >= 5 ? `<p class="late">${ago(r)}</p>` : ''}</div></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="open">Open</button><button class="ui-btn" data-do="done">Done</button><span class="ui-btn-group" id="g${r.id}"><button class="ui-btn" data-do="hour">In 1 hour</button><button class="ui-btn ui-btn--icon" data-do="more" data-ui-menu="later" data-ui-anchor="g${r.id}" data-ui-align="end" aria-label="Other times for this reminder"><i data-ui-icon="chevron-down sm"></i></button></span></div></article>`;
+function draw() {
+  const d = due(); $('#notes').innerHTML = (asleep ? `<div class="note slept" role="status">${ui.icon(asleep.icon)}<p>${esc(asleep.text)}</p><button class="ui-btn ui-btn--sm" data-undo>Undo</button></div>` : '') + d.map(card).join('');
+  $('#clock').textContent = `${now < DAY ? 'Today' : longDay(now)}, ${clock(now)}`; const all = [...R].sort((a, b) => a.at - b.at);
+  $('#items').innerHTML = all.map((r) => `<li class="${r.at <= now ? 'is-due' : ''}"><b>${esc(r.x)}</b><span>${r.at <= now ? ago(r) : low(r.at).replace(/^t/, 'T')}</span></li>`).join('') || '<li class="empty">No reminders. Set one from any task, message or invoice.</li>';
+  const n = R.filter((r) => r.at > now).sort((a, b) => a.at - b.at)[0]; $('#skip').disabled = !n; $('#skip').textContent = n ? `Skip ahead to ${low(n.at)}` : 'Nothing left to come'; if (d.length || asleep) ui.settle($('#notes'), 400);
+}
+const focusNext = () => ($('[data-undo]') ?? $('.note h2'))?.focus({ preventScroll: true });
+function sleep(r, m) { const was = r.at; r.at = m; asleep = { icon: 'clock', text: `Comes back ${low(m)}`, back() { r.at = was; } }; draw(); focusNext(); }
+function done(r) { const i = R.indexOf(r); R.splice(i, 1); asleep = { icon: 'check', text: `Done: ${r.x}`, back() { R.splice(i, 0, r); } }; draw(); focusNext(); }
+const start = () => Math.floor(now / DAY) * DAY, times = () => [['In 10 minutes', now + 10], ['In 1 hour', now + 60], ...(now - start() < 960 ? [['Later today', start() + 1020]] : []), ['Tomorrow', start() + DAY + 540], ['Next week', 7 * DAY + 540]];
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do=more]'); if (b) { cur = of(b.closest('.note').dataset.id); $('#later').innerHTML = '<div class="ui-menu__label">Remind me again</div>' + times().map(([w, m]) => `<button class="ui-menu__item" data-m="${m}"><span>${w}</span><span class="ui-menu__end">${m < start() + DAY ? clock(m) : `${shortDay(m)}, ${clock(m)}`}</span></button>`).join(''); } }, true);
+$('#later').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { ui.hide($('#later')); sleep(cur, +b.dataset.m); } };
+$('#notes').onclick = (e) => { if (e.target.closest('[data-undo]')) { asleep.back(); asleep = null; draw(); return focusNext(); } const b = e.target.closest('[data-do]'); if (!b) return; const r = of(b.closest('.note').dataset.id), d = b.dataset.do; if (d === 'done') done(r); if (d === 'hour') sleep(r, now + 60); if (d === 'open') { cur = r; $('#tt').textContent = r.x; $('#td').innerHTML = r.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''); ui.open('thing', b); } };
+$('#thing').addEventListener('close', () => { if ($('#thing').returnValue === 'done') done(cur); $('#thing').returnValue = ''; });
+$('#skip').onclick = () => { now = Math.min(...R.filter((r) => r.at > now).map((r) => r.at)); asleep = null; draw(); const r = due().at(-1); ui.say(`Reminder: ${r.x}`); };
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'several') now = 17 * 60; if (ui.state === 'missed') now = NOW + 45; if (ui.state === 'empty') R.length = 0; if (ui.state === 'snoozed') sleep(of(1), now + 60); else draw(); if (ui.state === 'times') $('[data-do=more]').click(); }));
+</script>
+</body>
+</html>

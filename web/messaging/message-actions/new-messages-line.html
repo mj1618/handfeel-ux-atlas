@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New messages line and jump button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(720px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .feed { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .msg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg__who { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .msg__who b { font-weight: var(--fw-strong); } .msg__who time, .msg__who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .msg__text { margin: 0; overflow-wrap: anywhere; }
+  .write { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; }
+  .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .cap + p { min-height: 40px; margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .box { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .wide { width: min(1160px, 100%); }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); } .cap + p { min-height: 0; } .wide { width: min(480px, 100%); } }
+  .view { position: relative; } .scroll { height: min(460px, 64dvh); overflow: auto; overscroll-behavior: contain; }
+  .new { display: flex; align-items: center; gap: 10px; margin: 6px var(--sp-4); color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-strong); } .new::before, .new::after { content: ''; flex: 1; height: 1px; background: currentColor; } .new::before { flex: 0 1 32px; }
+  .pill { position: absolute; z-index: 3; box-shadow: var(--shadow); } .up { top: 10px; left: 50%; translate: -50%; display: flex; border-radius: 18px; background: var(--strong); color: var(--on-strong); } .up button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 6px 0 14px; border: 0; border-radius: 18px; background: none; color: inherit; font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; } .up button + button { padding: 0 10px 0 6px; } .up [hidden], .pill[hidden] { display: none; }
+  .down { right: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; min-width: 38px; height: 38px; justify-content: center; padding: 0 12px; border: 1px solid var(--line-press); border-radius: 19px; background: var(--surface-float); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; } .down:hover { background: var(--surface-2); } .down.is-new { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+  @media (max-width: 640px) { .up button, .down { min-height: 44px; border-radius: 22px; } }
+</style>
+</head>
+<body>
+<main style="width:min(720px,100%)">
+  <div class="stage">
+    <header class="top"><h1>Order 4182, Bellwether Cafe</h1><button class="ui-btn ui-btn--sm" id="read" data-ui-tip-key="escape">Mark as read</button></header>
+    <div class="view"><div class="up pill" id="up" hidden><button id="tonew"><i data-ui-icon="arrow-up sm"></i><span></span></button><button id="upx" aria-label="Mark as read"><i data-ui-icon="x sm"></i></button></div>
+      <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Messages"><ul class="feed" id="feed"></ul></div>
+      <button class="down pill" id="down" hidden></button></div>
+    <form class="write" id="write"><input class="ui-input" id="text" aria-label="Write a message" placeholder="Write a message" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form>
+  </div>
+  <div class="try"><button class="ui-btn ui-btn--sm" id="arrive">Let a new message arrive</button></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], priya: ['Priya Raman', 'PR', 5], tom: ['Tom Whitaker', 'TW', 4] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const T = [['me', 'Good morning. Order 4182 goes out this week, 12 boxes.'], ['malik', 'The van is booked for Wednesday.'], ['priya', 'City Print asked for a copy of invoice 2046. Done.'], ['malik', 'I am out until 10. Call me if it is urgent.'], ['me', 'Thanks. Back after the stocktake.'],
+  ['rosa', 'Bellwether Cafe want their delivery moved to Thursday. Can we do that?'], ['malik', 'Thursday morning is full. Any time after 1 pm works.'], ['rosa', 'They said yes to between 1 and 3 pm.'], ['priya', 'Riverside Vets want to know when their chairs arrive.'], ['rosa', 'This changes the invoice date too, so please wait with sending it.'], ['malik', 'Moved in the plan. I need somebody at the side door to help carry.'], ['rosa', 'Two people will be there.'], ['priya', 'I have told the front desk.'], ['malik', 'Then we are done here.']];
+const MORE = [['rosa', 'One more thing: they want the old boxes taken back.'], ['malik', 'No problem, there is room.'], ['priya', 'Added to the order.']];
+let M, line, since, n = 0; const feed = $('#feed'), scroll = $('#scroll'), clock = (i) => { const t = 8 * 60 + 40 + i * 3; return `${(t / 60) | 0}:${String(t % 60).padStart(2, '0')} am`; };
+const count = (k) => `${k > 99 ? '99+' : k} new message${k === 1 ? '' : 's'}`, news = () => (line == null ? 0 : M.slice(line).filter((m) => m[0] !== 'me').length);
+function add(m, i) {
+  if (i === line) { const l = document.createElement('li'); l.className = 'new'; l.id = 'line'; l.tabIndex = -1; feed.append(l); }
+  const x = document.createElement('li'); x.className = 'msg'; x.dataset.i = i; x.innerHTML = `${face(m[0])}<div><div class="msg__who"><b>${P[m[0]][0]}</b><time>${clock(i)}</time></div><p class="msg__text">${esc(m[1])}</p></div>`; feed.append(x);
+}
+const word = () => { const l = $('#line'); if (l) l.textContent = count(news()); };
+const atEnd = () => scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 24;
+function marks() {
+  const l = $('#line'), top = scroll.getBoundingClientRect().top, bottom = top + scroll.clientHeight, above = l && l.getBoundingClientRect().bottom < top;
+  $('#up').hidden = !above; if (above) $('#tonew span').textContent = `${count(news())} since ${clock(line)}`;
+  const below = $$('.msg').filter((x) => x.getBoundingClientRect().top > bottom - 20 && line != null && +x.dataset.i >= line && M[+x.dataset.i][0] !== 'me').length, d = $('#down'); d.hidden = atEnd(); d.classList.toggle('is-new', below > 0);
+  const html = below ? `${below > 99 ? '99+' : below} below ${ui.icon('arrow-down', 'sm')}` : ui.icon('arrow-down', 'sm'); if (d.dataset.k !== String(below)) { d.dataset.k = below; d.innerHTML = html; d.setAttribute('aria-label', below ? `${count(below)} below. Go to the newest` : 'Go to the newest message'); }
+  $('#read').hidden = line == null;
+}
+const toLine = () => { const l = $('#line'); scroll.scrollTop = l.offsetTop - scroll.offsetTop - scroll.clientHeight / 4; marks(); };
+const toEnd = () => { scroll.scrollTop = scroll.scrollHeight; marks(); };
+function read() { if (line == null) return; const was = line, y = scroll.scrollTop; line = null; $('#line')?.remove(); marks(); scroll.focus({ preventScroll: true }); ui.toast('Marked as read', { action: 'Undo', onAction() { line = was; paint(); scroll.scrollTop = y; marks(); } }); }
+function paint() { feed.innerHTML = ''; M.forEach(add); word(); }
+function arrive() { const end = atEnd(), m = MORE[n++ % 3]; if (line == null) line = M.length; M.push(m); add(m, M.length - 1); word(); if (end) toEnd(); else marks(); ui.say(`New message from ${P[m[0]][0]}`); }
+scroll.addEventListener('scroll', marks, { passive: true }); addEventListener('resize', marks);
+$('#down').onclick = () => { toEnd(); scroll.focus({ preventScroll: true }); }; $('#tonew').onclick = () => { toLine(); $('#line').focus({ preventScroll: true }); }; $('#upx').onclick = $('#read').onclick = read; $('#arrive').onclick = arrive;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) read(); });
+$('#write').onsubmit = (e) => { e.preventDefault(); const v = $('#text').value.trim(); if (!v) return; line = null; $('#line')?.remove(); M.push(['me', v]); add(M.at(-1), M.length - 1); $('#text').value = ''; toEnd(); };
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  M = T.map((m) => [...m]); line = 5; if (ui.state === 'many') { const base = M.slice(5); for (let i = 0; i < 4; i++) M.push(...base.map((m) => [...m])); } if (ui.state === 'read') line = null;
+  paint(); if (line == null || ui.state === 'at-the-end' || ui.state === 'many') toEnd(); else toLine(); if (ui.state === 'arriving') { toEnd(); scroll.scrollTop -= 160; marks(); arrive(); }
+}));
+</script>
+</body>
+</html>

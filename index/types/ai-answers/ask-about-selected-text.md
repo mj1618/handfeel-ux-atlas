@@ -105,6 +105,7 @@ A sheet over the lower half, at most 56% of the height. The page behind it is no
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md): Under the answer stand up to three next questions. Press one to ask it, or change it first.
+- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
 
 ## Tested by agents, not by people
 

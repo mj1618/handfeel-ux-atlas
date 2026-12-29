@@ -84,6 +84,7 @@ The badge sits at the right of the row, 44 px high. The menu comes up from the b
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
 - [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
+- Alternative to [Priority picker](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-picker.md) in Task cards, due dates and priority: Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
 - Alternative to [Pipeline stages and statuses editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/stages-in-order.md) in Categories, tags and statuses: Drag the steps into order under Open, Active and Done, and give each a colour.
 
 ## Tested by agents, not by people

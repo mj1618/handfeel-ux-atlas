@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question CAPTCHA</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 24px 24px; display: grid; gap: 28px; }
+  .kinds { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 32px; }
+  .kinds > li { display: grid; align-content: start; gap: 14px; min-width: 0; } .cap { padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); }
+  .q { display: grid; gap: 10px; } .q .ui-label { display: grid; gap: 0; align-content: end; min-height: 92px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .q .ui-label small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .q .ui-help, .q .ui-error { min-height: 40px; align-items: flex-start; } .q .acts { align-items: center; } .q.is-right .ui-input { border-color: var(--good); } .q.is-right .ui-help { color: var(--good); display: flex; gap: 6px; }
+  @media (max-width: 640px) { main { padding: 16px; } .q .ui-label { min-height: 0; } .q .ui-help, .q .ui-error { min-height: 20px; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">Question bot check</h1><ul class="kinds" id="kinds"></ul><div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Empty</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="wrong" aria-pressed="false">Wrong</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="wrong-twice" aria-pressed="false">Wrong twice</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="right" aria-pressed="false">Right</button></div></main>
+<script>
+  const st = () => ui.state === 'empty' ? 'default' : ui.state;
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  let timers = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; }, halt = () => { timers.forEach(clearTimeout); timers = []; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); });
+  const mark = (name) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+  /* ---- three kinds of question; each has others to swap to ---- */
+  const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
+  const KINDS = [
+    { name: 'A small sum', hint: 'In figures or in words.', number: true, qs: [['What is 7 plus 4?', '11'], ['What is 3 plus 5?', '8'], ['What is 9 minus 2?', '7']] },
+    { name: 'A word', hint: 'One word. Capitals do not matter.', qs: [['Which of these is a colour: chair, green, Monday?', 'green'], ['Which of these is a day: spoon, Friday, blue?', 'friday'], ['Which of these is an animal: horse, table, seven?', 'horse']] },
+    { name: 'Something your visitors know', hint: 'It is at the top of our home page.', qs: [['Which city is Fernbank Studio in?', 'geelong'], ['What do we make: websites or furniture?', 'websites']] }
+  ];
+  const clean = (k, t) => { let v = t.trim().toLowerCase().replace(/[.!?,]/g, ''); if (k.number && NUM.includes(v)) v = String(NUM.indexOf(v)); return v; };
+  id('kinds').innerHTML = KINDS.map((k, i) => `<li><h2 class="cap">${k.name}</h2><form class="q" novalidate data-k="${i}"><label class="ui-label" for="a${i}"><small>To keep robots out:</small><span></span></label><input class="ui-input ui-input--xl" id="a${i}" autocomplete="off" autocapitalize="none" ${k.number ? 'inputmode="text"' : ''} aria-describedby="m${i}"><p id="m${i}"></p><div class="acts"><button class="ui-btn">Check</button><button class="ui-btn ui-btn--ghost" type="button" data-swap>Another question</button></div></form></li>`).join('');
+  const my = KINDS.map(() => ({ q: 0, bad: 0 }));
+  document.querySelectorAll('.q').forEach((f) => {
+    const i = +f.dataset.k, k = KINDS[i], input = $('input', f), p = id('m' + i);
+    f.say = (text, kind) => { f.classList.toggle('is-right', kind === 'good'); p.className = kind === 'bad' ? 'ui-error' : 'ui-help'; p.innerHTML = (kind ? ui.icon(kind === 'bad' ? 'alert' : 'check', 'sm') : '') + `<span>${text}</span>`; kind === 'bad' ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); if (kind) ui.say(text); };
+    f.ask = (n) => { my[i].q = n % k.qs.length; $('label > span', f).textContent = k.qs[my[i].q][0]; f.say(k.hint); };
+    f.miss = () => { my[i].bad++; f.say(my[i].bad > 1 ? 'Still not it. Try another question, or write to hello@fernbank.example.' : k.number ? 'That is not the answer. Add it up once more.' : 'That is not the answer we have. Check the spelling.', 'bad'); };
+    f.onsubmit = (e) => { e.preventDefault(); const v = clean(k, input.value); if (!v) { f.say('Answer the question first.', 'bad'); input.focus(); return; } if (v === k.qs[my[i].q][1]) { my[i].bad = 0; f.say('Right. You can send the form.', 'good'); } else { f.miss(); input.focus(); } };
+    input.addEventListener('input', () => { if (p.className === 'ui-error' || f.classList.contains('is-right')) f.say(k.hint); });
+    $('[data-swap]', f).onclick = () => { f.ask(my[i].q + 1); input.value = ''; input.focus(); ui.say($('label > span', f).textContent); };
+  });
+  document.addEventListener('ui:state', () => { const s = st(); mark(s); document.querySelectorAll('.q').forEach((f, i) => { my[i] = { q: 0, bad: 0 }; f.ask(0); const input = $('input', f); input.value = s === 'right' ? ['eleven', 'Green', 'Geelong'][i] : s === 'default' ? '' : ['12', 'chair', 'Melbourne'][i]; if (s.startsWith('wrong')) { my[i].bad = s === 'wrong' ? 0 : 1; f.miss(); } if (s === 'right') f.say('Right. You can send the form.', 'good'); }); });
+</script>
+</body>
+</html>

@@ -93,9 +93,9 @@ The panel comes up from the bottom over a dimmed page, with days 48 px high. The
 - [Watch status with review date](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
 - [All caught up state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md) in Empty states: Says that everything is done, and asks for nothing.
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+- Alternative to [Remind me menu](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
 - Alternative to [Collections call list](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/collections-call-list.md) in Payments in and reminders: Whom to call today and why. Note what they said, and they come back on the promised day.
 - Alternative to [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md): Press No thanks, then choose how far it goes: this time, until October, or always.
-- Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 
 ## Tested by agents, not by people
 

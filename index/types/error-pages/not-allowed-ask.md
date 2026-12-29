@@ -97,7 +97,7 @@ One column. The account row keeps its button on a second line if the email is lo
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 - Alternative to [Login wall (message in place of the content)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/message-in-place-of-content.md) in Sign in to continue and guest access: The page says what is behind it and why, with sign in and join beside it.
-- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
 
 ## Tested by agents, not by people
 

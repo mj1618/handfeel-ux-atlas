@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date poll</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 1080px; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); } .top > div { flex: 1 1 280px; }
+  .set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-5); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .set > div { flex: 1 1 260px; } .set b { font-size: var(--fs-16); line-height: 24px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); }
+  thead th { padding: 6px 2px; border-bottom-color: var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); vertical-align: bottom; } thead th:first-child { text-align: left; }
+  thead .ui-avatar { margin: 0 auto; }
+  tbody th { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; text-align: left; vertical-align: middle; }
+  tbody th b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .t { font-variant-numeric: tabular-nums; }
+  .busy { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .me { width: 226px; padding: 0 var(--sp-3) 0 0; }
+  .p { width: 48px; text-align: center; }
+  .m { display: grid; place-items: center; width: 40px; height: 36px; margin: 0 auto; border-radius: var(--r-md); }
+  .m[data-a=y] { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .m[data-a=m] { background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-strong); font-size: var(--fs-16); } .m[data-a=n] { color: var(--text-muted); } .m[data-a=w] { color: var(--text-muted); font-size: var(--fs-13); }
+  .sum { width: 150px; padding-left: var(--sp-4); } .sum b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .sum > div { display: flex; align-items: center; gap: var(--sp-3); } .is-boss .sum { width: 220px; } .sum span { white-space: nowrap; }
+  .is-best .sum b { color: var(--accent); }
+  .names { display: none; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-4); } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-3); }
+  #few { margin-bottom: var(--sp-3); font-weight: var(--fw-medium); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; } .key span { display: inline-flex; align-items: center; gap: 6px; } .key .m { width: 28px; height: 24px; }
+  @media (max-width: 860px) {
+    table, tbody, tr, tbody th, td { display: block; width: auto; } thead, .p { display: none; } th, td { border: 0; }
+    tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line-press); } tbody th { padding: 0; }
+    .sum, .is-boss .sum { grid-column: 2; grid-row: 1; width: auto; padding: 0; text-align: right; } .sum > div { flex-direction: column; align-items: flex-end; gap: 6px; } .me { grid-column: 1 / -1; width: auto; padding: var(--sp-3) 0 var(--sp-2); } .me .ui-segment { display: flex; } .me .ui-segment > button { flex: 1; height: 40px; }
+    .names { display: block; grid-column: 1 / -1; } .key { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Date poll</h1>
+  <div class="set" id="set" hidden role="status"><div><b id="setb" tabindex="-1"></b><p id="sets"></p></div><button class="ui-btn" id="undo" type="button">Choose another time</button></div>
+  <div class="top"><div><h2>Planning meeting: when can you come?</h2><p class="muted" id="sub"></p></div><button class="ui-btn" id="nil" type="button">None of these suit me</button></div>
+  <div id="few" role="status" hidden><p></p></div>
+  <table id="tab"><thead id="head"></thead><tbody id="body"></tbody></table>
+  <div class="under"><button class="ui-btn" id="more" type="button" data-ui-dialog="add"><i data-ui-icon="plus"></i>Suggest another time</button>
+  <p class="key muted"><span><i class="m" data-a="y"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-check"/></svg></i>Yes</span><span><i class="m" data-a="m">~</i>If needed</span><span><i class="m" data-a="n"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></i>No</span><span><i class="m" data-a="w">?</i>Not answered</span></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="add"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Suggest another time</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="pair"><div class="ui-field"><label class="ui-label" for="nd">Day</label><div class="ui-control" data-ui-date id="ndb"><input class="ui-input" id="nd" data-value="2027-01-18" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="nt">Starts</label><span class="ui-select"><select id="nt"></select></span></div></div><p class="muted">It lasts 1 hour, as the others do. Everybody is asked about it.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" id="addit" type="button">Add this time</button></div></dialog>
+<script>
+const TEAM = ['Priya Raghunathan', 'Marcus Oyelaran', 'Hannah Lindqvist', 'Tom Achterberg', 'Sofia Marchetti', 'Dev Kapoor', 'Ellen Fairweather', 'Jonas Brandt'];
+const first = (n) => n.split(' ')[0], initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (n, size = 'sm') => `<span class="ui-avatar ui-avatar--${size}${n === 'You' ? '' : ` ui-avatar--${TEAM.indexOf(n) % 6 + 1}`}" aria-hidden="true">${n === 'You' ? 'You' : initials(n)}</span>`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const $ = (id) => document.getElementById(id), WORD = { y: 'Yes', m: 'If needed', n: 'No', w: 'Not answered' };
+let T, my, boss, chosen, base;
+const make = (d, h, a, busy) => ({ d: ui.date.fromIso(d), h, a, busy }), BASE = () => [
+  make('2027-01-12', ['10:00', '11:00'], 'yynymyyw'), make('2027-01-13', ['10:00', '11:00'], 'yyymyynw', 'Call with Bellbird Primary School'),
+  make('2027-01-13', ['14:00', '15:00'], 'yynyyyyw'), make('2027-01-14', ['9:30', '10:30'], 'nmnyynyw'), make('2027-01-15', ['13:00', '14:00'], 'yynmnnyw')];
+const day = (d) => `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`, short = (t) => `${day(t.d)}, ${t.h[0]}`;
+const all = (i) => [my[i], ...T[i].a], tally = (i) => { const a = all(i), y = a.filter((x) => x === 'y').length, m = a.filter((x) => x === 'm').length; return { y, m, can: y + m }; };
+// Most people who can come first, then most plain yes, then the earliest
+const best = () => { const r = T.map((_, i) => i).sort((a, b) => tally(b).can - tally(a).can || tally(b).y - tally(a).y || a - b)[0]; return tally(r).can ? r : -1; };
+function draw() {
+  $('head').innerHTML = `<tr><th scope="col">Time</th><th scope="col" style="text-align:left">Can you come?</th>${TEAM.map((n) => `<th class="p" scope="col" title="${n}">${face(n)}<span aria-hidden="true">${first(n)}</span><span class="ui-sr">${n}</span></th>`).join('')}<th></th></tr>`;
+  $('body').innerHTML = T.map((t, i) => `<tr data-i="${i}"><th scope="row"><b>${day(t.d)}</b><span class="t">${t.h[0]} to ${t.h[1]}</span>${t.busy ? `<span class="busy">${ui.icon('calendar', 'sm')}You have: ${t.busy}</span>` : ''}</th>
+    <td class="me"><span class="ui-segment" role="group" aria-label="${short(t)}">${['y', 'm', 'n'].map((k) => `<button type="button" aria-pressed="false" data-value="${k}">${WORD[k]}</button>`).join('')}</span></td>
+    ${t.a.split('').map((k, j) => `<td class="p"><span class="m" data-a="${k}">${k === 'y' ? ui.icon('check', 'sm') : k === 'n' ? ui.icon('x', 'sm') : k === 'm' ? '<span aria-hidden="true">~</span>' : '<span aria-hidden="true">?</span>'}<span class="ui-sr">${first(TEAM[j])}: ${WORD[k]}</span></span></td>`).join('')}
+    <td class="sum"></td><td class="names muted"></td></tr>`).join('');
+  count();
+}
+function count() {
+  const b = best(), left = my.filter((x) => x === 'w').length, waiting = TEAM.filter((_, j) => T.every((t) => t.a[j] === 'w')), end = chosen !== null;
+  [...$('body').rows].forEach((r, i) => {
+    const c = tally(i), who = (k) => list([my[i] === k ? 'you' : '', ...TEAM.filter((_, j) => T[i].a[j] === k).map(first)].filter(Boolean)); r.classList.toggle('is-best', i === b && !end);
+    r.querySelectorAll('.ui-segment button').forEach((x) => { x.setAttribute('aria-pressed', x.dataset.value === my[i]); x.disabled = end; });
+    r.querySelector('.sum').innerHTML = `<div><div><b>${c.can} of ${TEAM.length + 1}</b>${end ? (i === chosen ? '<span class="ui-badge ui-badge--accent">Chosen</span>' : '') : i === b ? '<span class="ui-badge ui-badge--accent">Best so far</span>' : c.m ? `<span class="muted">${c.m} if needed</span>` : ''}</div>${boss && !end ? `<button class="ui-btn ui-btn--sm" type="button" data-pick aria-label="Choose ${short(T[i])}">Choose this</button>` : ''}</div>`;
+    r.querySelector('.names').textContent = [who('m') && `If needed: ${who('m')}.`, who('n') ? `Cannot: ${who('n')}.` : 'Nobody has said no.'].filter(Boolean).join(' ');
+  });
+  $('sub').textContent = end ? 'Voting is closed. Times are in Melbourne time.' : `${left === T.length ? 'Answer for each time.' : left ? `${left} ${left === 1 ? 'time' : 'times'} left to answer.` : 'All answered and saved. You can change it until a time is chosen.'} ${waiting.length ? `Waiting for ${list(waiting.map(first))}. ` : ''}Times are in Melbourne time.`;
+  $('tab').classList.toggle('is-boss', boss && !end); $('few').hidden = end || b < 0 || tally(b).can > (TEAM.length + 1) / 2; $('few').firstElementChild.textContent = b < 0 ? '' : `No time suits more than ${tally(b).can} of ${TEAM.length + 1} people. Suggest others below.`; $('more').hidden = end;
+  $('nil').hidden = end; $('set').hidden = !end;
+  if (end) { const t = T[chosen], no = [...(my[chosen] === 'n' ? ['You'] : []), ...TEAM.filter((_, j) => T[chosen].a[j] === 'n').map(first)]; $('setb').textContent = `Planning meeting: ${day(t.d)}, ${t.h[0]} to ${t.h[1]}`; $('sets').textContent = `Everybody gets an invitation.${no.length ? ` ${list(no)} cannot come.` : ''}`; $('undo').hidden = !boss; }
+}
+$('body').addEventListener('ui:change', (e) => { const i = +e.target.closest('tr').dataset.i; my[i] = e.detail.value; count(); });
+$('body').addEventListener('click', (e) => { if (!e.target.closest('[data-pick]')) return; chosen = +e.target.closest('tr').dataset.i; count(); $('setb').focus(); $('setb').scrollIntoView({ block: 'nearest' }); });
+$('undo').addEventListener('click', () => { const i = chosen; chosen = null; count(); $('body').rows[i].querySelector('[data-pick]').focus(); });
+$('nil').addEventListener('click', () => { const was = [...my]; my = my.map(() => 'n'); count(); ui.toast('Answered No to every time', { action: 'Undo', onAction() { my = was; count(); } }); });
+$('nt').innerHTML = Array.from({ length: 17 }, (_, i) => `<option${i === 4 ? ' selected' : ''}>${8 + (i >> 1)}:${i % 2 ? '30' : '00'}</option>`).join('');
+$('addit').addEventListener('click', () => { const v = $('ndb').uiValue, h = $('nt').value, [a, b] = h.split(':'); if (!v || $('nd').getAttribute('aria-invalid') === 'true') { $('nd').focus(); return; }
+  let i = T.findIndex((t) => ui.date.iso(t.d) === v && t.h[0] === h); if (i < 0) { const t = { d: ui.date.fromIso(v), h: [h, `${+a + 1}:${b}`], a: 'wwwwwwww' }, when = (x) => ui.date.iso(x.d) + x.h[0].padStart(5, '0'); i = T.findIndex((x) => when(x) > when(t)); if (i < 0) i = T.length; T.splice(i, 0, t); my.splice(i, 0, 'y'); draw(); ui.toast(`${short(t)} added, with your Yes`); } else ui.toast(`${short(T[i])} is already in the list`);
+  ui.close('add'); setTimeout(() => $('body').rows[i].querySelector('.ui-segment button').focus()); });
+document.addEventListener('ui:state', () => { const s = ui.state; T = BASE(); chosen = null; boss = s === 'organiser' || s === 'chosen'; my = s === 'answered' || boss ? ['y', 'n', 'y', 'm', 'n'] : ['w', 'w', 'w', 'w', 'w'];
+  if (s === 'no-time-suits') { T.forEach((t, i) => { t.a = ['nymnnyny', 'mnnynnyn', 'nnynmnnn', 'ynnnnnnm', 'nnnynnnn'][i]; }); my = ['n', 'n', 'n', 'y', 'n']; }
+  if (boss) T.forEach((t, i) => { t.a = t.a.slice(0, 7) + 'ynyyn'[i]; }); if (s === 'default') my[0] = 'y'; if (s === 'chosen') chosen = 2; draw(); });
+</script>
+</body>
+</html>

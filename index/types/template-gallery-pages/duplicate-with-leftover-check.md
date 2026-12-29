@@ -100,6 +100,7 @@ The project takes the full width. A bar at the bottom shows one leftover at a ti
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md) in Product and variant editors: Copy a similar product, then see what must differ and what still fits the old one.
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- Alternative to [Make a copy page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/make-a-copy-page.md) in Shared link and password pages: Read the original, then put your own copy in your account and change that.
 
 ## Tested by agents, not by people
 

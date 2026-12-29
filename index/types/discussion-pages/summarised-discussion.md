@@ -94,6 +94,7 @@ The summary runs from edge to edge. The numbers are 28 px high with a 44 px targ
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
+- Alternative to [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md) in AI summaries: Three lines stand above a long record, each with a button to the sentence it came from.
 - Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md): Each suggestion once, with how many tried it and how many it worked for.
 
 ## Tested by agents, not by people

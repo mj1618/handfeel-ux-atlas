@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring meter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .hero { max-width: 720px; } .big { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 40px; } .big > div:last-child { display: grid; gap: 4px; min-width: 0; } .big .sum { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .ring { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--d); height: var(--d); } .ring > svg:not(.ui-icon) { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke: var(--wash-3); stroke-width: var(--sw); }
+  .ring .fill { stroke: var(--tone, var(--accent)); stroke-dasharray: var(--p) 200; stroke-linecap: round; transition: stroke-dasharray var(--dur-3) var(--ease-out); } .ring .fill.is-none { stroke: none; } .ring .lap { stroke: var(--surface); stroke-width: calc(var(--sw) + 3); stroke-dasharray: var(--p) 200; stroke-linecap: round; } .ring .lap2 { stroke: color-mix(in oklab, var(--tone, var(--accent)) 60%, var(--text)); stroke-dasharray: var(--p) 200; stroke-linecap: round; }
+  .ring.is-warn { --tone: var(--warn); } .ring.is-bad { --tone: var(--bad); } .ring.is-good { --tone: var(--good); } .ring.is-unknown circle { stroke-dasharray: 2 3; }
+  .ring b { position: relative; font-size: calc(var(--d) * .23); line-height: 1; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .ring .ui-icon { position: relative; color: var(--good); } .ring b.is-quiet { color: var(--text-muted); font-size: var(--fs-13); letter-spacing: 0; }
+  .side { display: flex; align-items: center; gap: 16px; min-width: 0; } .side > div:last-child { min-width: 0; } .side p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .people { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 12px; } .people li > :last-child { margin-left: auto; }
+  @media (prefers-reduced-motion: reduce) { .ring .fill { transition: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="hero" aria-label="December goal">
+    <div class="big"><div id="ring"></div><div><h2>December sales goal</h2><p class="sum num" id="sum"></p><p class="ui-muted" id="togo"></p></div></div>
+    <label class="try"><span>Try another value</span><input class="ui-range" id="try" type="range" min="0" max="60000" step="100"></label>
+  </section>
+  <section class="forms" id="forms" aria-label="All states"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const n = (v, d = 1) => v.toLocaleString('en-AU', { maximumFractionDigits: d }), cash = (v) => '$' + n(v, 0);
+const word = (tone, text) => `<span class="word is-${tone}">${tone === 'plain' ? '' : icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+const slide = (el, fn) => { const set = () => { el.style.setProperty('--v', (el.value - el.min) / (el.max - el.min) * 100 + '%'); fn(+el.value); }; el.addEventListener('input', set); set(); return (v) => { el.value = v; set(); }; };
+/* The circle has a length of 100, so the share is the length of the stroke. Past 100% a second lap lies on top. */
+function ring(name, value, goal, { d = 72, tone = '', text } = {}) {
+  const s = value === null || !goal ? null : value / goal, pct = s === null ? null : s < 1 ? Math.min(99, Math.floor(s * 100)) : Math.round(s * 100), sw = d > 100 ? 3.6 : d > 40 ? 4 : 5.5, r = 18 - sw / 2, len = 2 * Math.PI * r, cap = sw / len * 100;
+  const c = (cls, p) => `<circle class="${cls}" cx="18" cy="18" r="${r}" pathLength="100" ${p === undefined ? '' : `style="--p:${p}"`}/>`, dash = (p) => Math.max(0.01, p - (p < 100 ? cap : 0));
+  const inner = d <= 40 ? (s >= 1 ? icon('check', 'sm') : '') : s === null ? `<b class="is-quiet">${text}</b>` : `<b>${pct}%</b>`;
+  return `<span class="ring ${tone && 'is-' + tone}${s === null ? ' is-unknown' : ''}" style="--d:${d}px;--sw:${sw}" ${s === null ? `role="img" aria-label="${esc(name)}: ${text}"` : `role="meter" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, pct)}" aria-valuetext="${pct}%"`}><svg viewBox="0 0 36 36" aria-hidden="true">${c('')}${s === null ? '' : c('fill' + (s ? '' : ' is-none'), s >= 1 ? 100 : dash(s * 100))}${s > 1.005 && d > 40 ? c('lap', Math.max(2, dash(Math.min(100, s * 100 - 100))) + 1.5) + c('lap2', Math.max(2, dash(Math.min(100, s * 100 - 100)))) : ''}</svg>${inner}</span>`;
+}
+const GOAL = 45000, left = (v, g) => v > g ? `${cash(v - g)} more than the goal` : v === g ? 'Goal reached' : `${cash(g - v)} to go`;
+const set = slide($('#try'), (v) => { $('#ring').innerHTML = ring('December sales goal', v, GOAL, { d: 176 }); $('#sum').textContent = `${cash(v)} of ${cash(GOAL)}`; $('#togo').textContent = v ? left(v, GOAL) : 'No sales yet'; });
+document.addEventListener('ui:state', () => set({ reached: 45000, passed: 53100, 'nothing-yet': 0 }[ui.state] ?? 36900));
+const side = (r, h, p) => `<div class="side">${r}<div><h3>${h}</h3><p>${p}</p></div></div>`;
+$('#forms').innerHTML = [
+  ['Part of a goal', side(ring('Sales goal', 36900, GOAL), 'Sales goal', '$36,900 of $45,000')], ['Reached', side(ring('Sales goal', 45000, GOAL), 'Sales goal', '$45,000. Goal reached')], ['More than the goal: a second lap', side(ring('Sales goal', 53100, GOAL), 'Sales goal', '$53,100. $8,100 more')],
+  ['Nothing yet', side(ring('Sales goal', 0, GOAL), 'Sales goal', '$0 of $45,000')], ['Nearly there never says 100%', side(ring('Sales goal', 44930, GOAL), 'Sales goal', '$44,930 of $45,000')], ['No goal set', side(ring('Sales goal', 36900, null, { text: 'No goal' }), 'Sales goal', '$36,900 so far. <a class="ui-link" href="#goal">Set a goal</a>')],
+  ['A limit, near: here more is worse', side(ring('Storage', 45.5, 50, { tone: 'warn' }), 'Storage', word('warn', 'Only 4.5 GB left'))],
+  ['Small, in rows, with the figure beside it', `<ul class="people">${[['Ailsa McKinnon', 12400, 12000], ['Malik Osei', 8900, 12000], ['Priya Raghunathan', 3100, 12000]].map(([p, v, g]) => `<li>${ring(p, v, g, { d: 32 })}<span>${p}</span><span class="num">${Math.floor(v / g * 100)}%</span></li>`).join('')}</ul>`],
+].map(([c, h]) => `<div class="form"><p class="cap">${c}</p>${h}</div>`).join('');
+$('#forms').addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); set(36900); ui.toast('A goal is set in Settings, Goals'); } });
+</script>
+</body>
+</html>

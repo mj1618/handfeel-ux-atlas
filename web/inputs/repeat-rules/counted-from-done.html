@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeating task, counted from done</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 720px; }
+  .stage h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-bottom: var(--sp-3); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tasks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); }
+  .task { border-bottom: 1px solid var(--line-press); }
+  .task__top { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: var(--sp-3) 0; }
+  .task__top .ui-check { width: 22px; height: 22px; } .task__name { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); }
+  .task__rep { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 24px; } @media (max-width: 640px) { .task__rep { min-height: 44px; } .task__top { padding: var(--sp-2) 0 0; } } .task__due { text-align: right; font-variant-numeric: tabular-nums; } .task__due b { display: block; font-weight: var(--fw-strong); } .is-late b { color: var(--bad); }
+  .task__rep .ui-icon { flex: none; margin-right: 4px; }
+  .done { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); margin: 0 0 var(--sp-3) 36px; padding: 6px 12px; min-height: 44px; border-radius: var(--r-md); background: var(--wash-accent); } .done span { flex: 1 1 220px; }
+  .set { margin: 0 0 var(--sp-5) 36px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); } @media (max-width: 640px) { .set, .done { margin-left: 0; } }
+  .every { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-4); } .every .ui-input { width: 68px; } .every .ui-select { width: 120px; }
+  .way { display: grid; gap: var(--sp-2); }
+  .way label b { font-weight: var(--fw-medium); }
+  .line { position: relative; height: 84px; margin: var(--sp-5) 8px 0; } .line::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; border-top: 2px solid var(--line-press); }
+  .pt { position: absolute; top: 34px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); } .pt.is-done { background: var(--text-muted); border-color: var(--text-muted); } .pt.is-next { background: var(--primary); border-color: var(--primary); } .pt.is-now { width: 2px; height: 16px; top: 35px; margin-left: -1px; border: 0; border-radius: 0; background: var(--text); }
+  .lb { position: absolute; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; color: var(--text-muted); } .lb.is-up { top: 0; } .lb.is-low { top: 54px; } .lb b { display: block; color: var(--text); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="stage"><h2>Repeating tasks</h2><ul class="tasks" id="tasks"></ul><p class="muted" id="foot" style="margin-top:12px"></p></main>
+<div class="ui-popover" id="when" popover><div class="ui-field"><label class="ui-label" for="wd">Done on</label><div class="ui-control" data-ui-date id="wdb"><input class="ui-input" id="wd" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--block" id="wok" type="button" style="margin-top:12px">Count from this day</button></div>
+<script>
+const D = ui.date, $ = (id) => document.getElementById(id), now = D.today(), iso = D.fromIso, gap = (a, b) => Math.round((b - a) / 864e5); let T, open, whenFor;
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, d.getFullYear() !== now.getFullYear())}`, step = (d, t, k = 1) => t.u === 'day' ? D.addDays(d, t.n * k) : t.u === 'week' ? D.addDays(d, 7 * t.n * k) : D.addMonths(d, t.n * k), unit = (t) => t.n === 1 ? t.u : `${t.n} ${t.u}s`;
+// From done: next = the day it was done + the time between. Fixed: the next date of the row that lies after today; missed ones are left out
+const next = (t, done) => { if (t.way === 'done') return { d: step(done, t), missed: 0 }; let k = 1; while (step(t.due, t, k) <= now) k++; return { d: step(t.due, t, k), missed: k - 1 }; };
+const START = () => [{ id: 'call', name: 'Call Bellbird Primary School', n: 30, u: 'day', way: 'done', last: '2026-11-14', due: '2026-12-14' }, { id: 'report', name: 'Send the weekly sales report', n: 1, u: 'week', way: 'fixed', last: '2026-12-21', due: '2026-12-28' }, { id: 'pass', name: 'Change the password of the shared mailbox', n: 3, u: 'month', way: 'done', last: '2026-10-09', due: '2027-01-09' }, { id: 'stock', name: 'Count the stock', n: 1, u: 'month', way: 'fixed', last: '2026-12-15', due: '2027-01-15' }].map((t) => ({ ...t, last: iso(t.last), due: iso(t.due) }));
+const dueText = (d) => { const g = gap(now, d); return g === 0 ? 'Today' : g === 1 ? 'Tomorrow' : g < 0 ? `${-g} ${g === -1 ? 'day' : 'days'} late` : `In ${g} days`; };
+const rep = (t) => t.stopped ? 'Does not repeat any more' : t.way === 'done' ? `${t.n === 1 ? `1 ${t.u}` : unit(t)} after it is done` : `Every ${unit(t)}, on fixed dates`;
+function task(t) {
+  const el = document.createElement('li'); el.className = 'task'; el.dataset.id = t.id;
+  el.innerHTML = `<div class="task__top"><input class="ui-check" type="checkbox" aria-label="Done: ${t.name}"><span class="task__name" id="n-${t.id}">${t.name}</span><span class="task__due"></span><button class="ui-link ui-link--quiet task__rep muted" type="button" data-do="set" aria-expanded="false"></button></div><div class="done" hidden role="status"><span></span><button class="ui-btn ui-btn--link" type="button" data-do="when" data-ui-popover="when">Done earlier?</button><button class="ui-btn ui-btn--link" type="button" data-do="undo">Undo</button></div>
+    <div class="set" hidden><div class="every"><label for="e-${t.id}">Every</label><input class="ui-input ui-input--num" id="e-${t.id}" type="number" min="1" max="99" value="${t.n}"><span class="ui-select"><select aria-label="Unit">${['day', 'week', 'month'].map((u) => `<option value="${u}"${u === t.u ? ' selected' : ''}></option>`).join('')}</select></span></div>
+      <div class="way" role="radiogroup" aria-label="Counted from"><label class="ui-choice"><input class="ui-radio" type="radio" name="w-${t.id}" value="done"><span class="ui-choice__text"><b>From the day it is done</b><span class="muted">Done late? Then the next one is later too.</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w-${t.id}" value="fixed"><span class="ui-choice__text"><b>On fixed dates</b><span class="muted">The next one keeps its date, however late this one was.</span></span></label></div><div class="line" role="img"></div>
+      <button class="ui-btn ui-btn--sm" type="button" data-do="skip" style="margin-top:12px">Skip this one</button></div>`;
+  const q = (s) => el.querySelector(s); t.el = el; q(`[value=${t.way}]`).checked = true;
+  q('.ui-check').addEventListener('change', (e) => { if (e.target.checked) finish(t, now); else undo(t); });
+  q('.set').addEventListener('input', () => { const n = +q('.every input').value, ok = Number.isInteger(n) && n >= 1 && n <= 99; q('.every input').setAttribute('aria-invalid', !ok); if (ok) t.n = n; t.u = q('select').value; t.way = q('[type=radio]:checked').value; if (t.was) { const x = next({ ...t, due: t.was.due }, t.doneOn); t.due = x.d; t.missed = x.missed; } fill(t); });
+  el.addEventListener('click', (e) => { const a = e.target.closest('[data-do]')?.dataset.do; if (a === 'set') { open = open === t.id ? '' : t.id; T.forEach(fill); } if (a === 'undo') { undo(t); q('.ui-check').focus(); } if (a === 'when') { whenFor = t; $('wdb').uiSet(D.iso(t.doneOn)); }
+    if (a === 'skip') { const old = t.due; t.due = t.way === 'done' ? step(old < now ? now : old, t) : next(t, now).d; if (t.due <= old) t.due = step(old, t); fill(t); ui.toast(`Skipped. Next: ${day(t.due)}`, { action: 'Undo', onAction() { t.due = old; fill(t); } }); } });
+  fill(t); return el;
+}
+function finish(t, on) { const was = t.was ?? { due: t.due, last: t.last }; const x = next({ ...t, due: was.due }, on); t.was = was; t.doneOn = on; t.last = on; t.due = x.d; t.missed = x.missed; fill(t); }
+function undo(t) { Object.assign(t, t.was); t.was = null; t.el.querySelector('.ui-check').checked = false; fill(t); }
+function fill(t) {
+  const q = (s) => t.el.querySelector(s), late = gap(now, t.due) < 0; q('.ui-check').checked = !!t.was;
+  q('.task__due').className = `task__due${late ? ' is-late' : ''}`; q('.task__due').innerHTML = `<b>${dueText(t.due)}</b><span class="muted">${day(t.due)}</span>`; q('.task__rep').innerHTML = `${ui.icon('refresh', 'sm')}${rep(t)}`; q('.task__rep').setAttribute('aria-expanded', open === t.id);
+  [...q('select').options].forEach((o) => { o.textContent = o.value + (t.n === 1 ? '' : 's'); }); q('.done').hidden = !t.was; q('.set').hidden = open !== t.id;
+  if (t.was) q('.done span').innerHTML = `Done ${gap(t.doneOn, now) ? day(t.doneOn) : 'today'}. <b>Next: ${day(t.due)}</b>${t.missed ? `. ${t.missed} missed ${t.missed === 1 ? 'date is' : 'dates are'} left out` : ''}`;
+  if (open === t.id) line(t);
+}
+// The line shows the last time, the due day, today and the next date, at their true distance
+function line(t) {
+  const due = t.was ? t.was.due : t.due, last = t.was ? t.was.last : t.last, done = t.was ? t.doneOn : now > due ? now : due, nx = t.was ? t.due : next(t, done).d, end = nx, span = gap(last, end) || 1, x = (d) => gap(last, d) / span * 100;
+  const L = (d, a, b, up) => { const p = x(d); return `<span class="lb ${up ? 'is-up' : 'is-low'}" style="${p > 80 ? `right:${100 - p}%;text-align:right` : p < 12 ? `left:${p}%` : `left:${p}%;transform:translateX(-50%);text-align:center`}"><b>${a}</b>${b}</span>`; };
+  const el = t.el.querySelector('.line'), same = Math.abs(x(due) - x(now)) < 1; el.innerHTML = `<i class="pt is-done" style="left:0"></i><i class="pt" style="left:${x(due)}%"></i>${gap(last, now) > 0 && gap(now, end) > 0 ? `<i class="pt is-now" style="left:${x(now)}%"></i>` : ''}<i class="pt is-next" style="left:100%"></i>${L(last, 'Last done', day(last), false)}${L(due, same ? 'Due today' : 'Due', day(due), x(due) > 55 && Math.abs(x(due) - x(now)) > 20)}${!same && gap(last, now) > 0 && gap(now, end) > 0 ? L(now, t.was && t.doneOn === now ? 'Done today' : 'Today', day(now), true) : ''}${L(nx, t.was ? 'Next' : done > now ? 'Next, if done on time' : 'Next, if done today', day(nx), false)}`;
+  el.setAttribute('aria-label', `Last done ${day(last)}, due ${day(due)}, next ${day(nx)}`);
+}
+$('wok').addEventListener('click', () => { const v = $('wdb').uiValue; if (!v) { $('wd').focus(); return; } ui.hide($('when')); finish(whenFor, iso(v)); });
+document.addEventListener('ui:state', () => { const s = ui.state; T = START(); open = s === 'fixed-dates' ? 'report' : s === 'list' ? '' : 'call'; if (s === 'fixed-dates') { T[1].last = iso('2026-12-07'); T[1].due = iso('2026-12-14'); T.unshift(T.splice(1, 1)[0]); }
+  if (s === 'none') { $('tasks').innerHTML = `<li class="ui-empty"><h3>No repeating tasks</h3><p>Choose Repeat on any task. Finishing it then sets the next date.</p></li>`; $('foot').textContent = ''; return; } $('foot').textContent = 'A task stays once in the list, however often it was missed.';
+  $('tasks').replaceChildren(...T.map(task)); if (s === 'done') finish(T[0], now); if (s === 'fixed-dates') finish(T[0], now); });
+</script>
+</body>
+</html>

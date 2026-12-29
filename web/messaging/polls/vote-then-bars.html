@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poll with result bars</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 1040px; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--sp-8) var(--sp-8); align-items: start; }
+  .sheet.is-one { max-width: 520px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .cap { margin-bottom: var(--sp-2) !important; color: var(--text-muted); font-size: var(--fs-13); }
+  .poll { padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .poll h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .poll__sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .poll__list { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); }
+  .ans { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; overflow: hidden; cursor: pointer; }
+  .ans > * { position: relative; }
+  .ans::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--share, 0) * 1%); background: var(--surface-2); transition: width var(--dur-3) var(--ease-out); }
+  .ans.is-mine { border-color: var(--accent); }
+  .ans.is-mine::before { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  @media (hover: hover) { button.ans:hover { background: var(--wash-1); } }
+  .ans:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ans__mark { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); color: transparent; }
+  .is-multi .ans__mark { border-radius: 5px; }
+  .is-mine .ans__mark { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .ans__mark .ui-icon { width: 14px; height: 14px; }
+  .ans__num { min-width: 76px; text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .ans__num b { color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .is-top .ans__text { font-weight: var(--fw-strong); }
+  div.ans { cursor: default; border-color: var(--line); grid-template-columns: minmax(0, 1fr) auto; } div.ans .ans__mark { display: none; } div.is-top.ans::before { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .poll__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); }
+  .poll__foot > span { flex: 1 1 160px; min-width: 0; }
+  .poll .ui-error { margin-bottom: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Poll</h1><div class="sheet" id="sheet"></div></main>
+<script>
+const CHOICES = ['Automatic payment reminders', 'Customer portal', 'Faster search', 'Export to Excel'];
+let made = 0;
+// others: votes per answer without yours. mine: the answers you chose. One press votes; several answers wait for Vote.
+function poll({ cap, q = 'What should we build next?', votes, team = 12, mine = [], multi = false, closed = '', secret = '', ends = 'Closes Wednesday 6 pm', others = votes.reduce((a, b) => a + b, 0), fail = false }) {
+  const id = `p${++made}`, box = document.createElement('section'); let shown = false, busy = false; mine = new Set(mine); let saved = new Set(mine);
+  const tag = closed ? 'div' : 'button type="button"';
+  box.innerHTML = `${cap ? `<p class="cap">${cap}</p>` : ''}<div class="poll${multi ? ' is-multi' : ''}" role="group" aria-labelledby="${id}"><h2 id="${id}">${q}</h2>
+    <p class="poll__sub">${multi ? 'Choose as many as you like' : 'Choose one'} · ${closed ? closed : ends}</p>
+    <div class="poll__list">${CHOICES.map((c, i) => `<${tag} class="ans" data-i="${i}"><span class="ans__mark">${ui.icon('check', 'sm')}</span><span class="ans__text">${c}</span><span class="ans__num"></span></${closed ? 'div' : 'button'}>`).join('')}</div>
+    <p class="ui-error" role="alert" hidden>${ui.icon('alert', 'sm')}<span>Your vote was not saved. You seem to be offline. <button class="ui-link" type="button" data-do="again">Try again</button></span></p>
+    <div class="poll__foot"><span role="status"></span><button class="ui-btn ui-btn--link" type="button" data-do="back" hidden>Take back my vote</button><button class="ui-btn ui-btn--link" type="button" data-do="peek" hidden>Show result</button><button class="ui-btn" type="button" data-do="send" hidden>Vote</button></div></div>`;
+  const $ = (s) => box.querySelector(s), rows = [...box.querySelectorAll('.ans')], say = $('[role=status]');
+  function paint() {
+    const voted = saved.size > 0, open = !secret && (voted || shown || closed), people = others + (voted ? 1 : 0), n = votes.map((v, i) => v + (saved.has(i) ? 1 : 0)), top = Math.max(...n), tops = n.filter((v) => v === top).length;
+    rows.forEach((r, i) => {
+      const share = people ? Math.round(n[i] / people * 100) : 0;
+      r.classList.toggle('is-mine', mine.has(i)); r.classList.toggle('is-top', !!(open && top && n[i] === top));
+      if (!closed) r.setAttribute('aria-pressed', mine.has(i));
+      r.style.setProperty('--share', open ? share : 0);
+      r.querySelector('.ans__num').innerHTML = !open ? '' : people < 5 ? `<b>${n[i]}</b> ${n[i] === 1 ? 'vote' : 'votes'}` : `<b>${share}%</b> · ${n[i]}`;
+    });
+    const win = CHOICES[n.indexOf(top)];
+    say.textContent = closed ? (tops > 1 ? `A tie at ${top} votes each. ${people} of ${team} people voted.` : `${win} won with ${top} of ${people} votes.`)
+      : secret && voted ? `Your vote is in. ${secret}` : secret ? secret : `${people} of ${team} people voted${multi && open ? '. Shares pass 100%, as people chose several' : ''}`;
+    $('[data-do=back]').hidden = !!closed || !voted || busy; $('[data-do=peek]').hidden = !!closed || voted || shown || !!secret;
+    const send = $('[data-do=send]'), same = mine.size === saved.size && [...mine].every((x) => saved.has(x)); send.hidden = !multi || !!closed || same; if (multi && !same) $('[data-do=back]').hidden = true; send.textContent = voted ? 'Change my vote' : 'Vote';
+  }
+  function save() {
+    if (fail) { busy = true; setTimeout(() => { busy = false; mine = new Set(saved); $('.ui-error').hidden = false; paint(); }, 500); paint(); return; }
+    saved = new Set(mine); paint(); ui.say(`Vote saved: ${[...saved].map((i) => CHOICES[i]).join(', ')}`);
+  }
+  let last;
+  box.addEventListener('click', (e) => {
+    const r = e.target.closest('button.ans'), b = e.target.closest('[data-do]')?.dataset.do;
+    if (r) { const i = +r.dataset.i; $('.ui-error').hidden = true; if (multi) { mine.has(i) ? mine.delete(i) : mine.add(i); paint(); } else { if (mine.has(i)) return; mine = new Set([i]); last = i; save(); } }
+    if (b === 'send') { mine.size ? save() : take(); (rows.find((x) => x.classList.contains('is-mine')) ?? rows[0]).focus(); }
+    if (b === 'back') { take(); rows[0].focus(); }
+    if (b === 'peek') { shown = true; paint(); rows[0].focus(); }
+    if (b === 'again') { fail = false; $('.ui-error').hidden = true; mine = new Set([last]); save(); rows[last].focus(); }
+  });
+  function take() { mine.clear(); saved.clear(); paint(); ui.say('Vote taken back'); }
+  paint(); return box;
+}
+const V = [2, 4, 3, 1], one = {
+  'few-votes': { votes: [0, 2, 1, 0], mine: [1], team: 12 },
+  'result-later': { votes: V, mine: [2], secret: 'The result shows when the poll closes on Wednesday at 6 pm.' },
+  tie: { votes: [2, 4, 4, 1], closed: 'Closed Wednesday 23 December' },
+  error: { votes: V, fail: true } };
+const sheet = document.getElementById('sheet');
+document.addEventListener('ui:state', () => {
+  sheet.classList.toggle('is-one', !!one[ui.state]);
+  sheet.replaceChildren(...(one[ui.state] ? [poll(one[ui.state])] : [
+    poll({ cap: 'Before you vote: no result, so nobody follows the crowd', votes: V }),
+    poll({ cap: 'After your vote: press another answer to change it', votes: V, mine: [1] }),
+    poll({ cap: 'Several answers: tick, then vote', q: 'Which of these would you use?', votes: [6, 5, 7, 2], others: 9, mine: [], multi: true }),
+    poll({ cap: 'Closed: the winner in words', votes: [2, 5, 3, 1], mine: [], closed: 'Closed Wednesday 23 December' })]));
+  if (ui.state === 'error') sheet.querySelector('.ans[data-i="1"]').click();
+});
+</script>
+</body>
+</html>

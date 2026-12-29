@@ -95,6 +95,7 @@ The panel stands at the bottom edge, clear of the phone's own copy and paste men
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md) in AI assistant pages: The text it writes opens beside the chat, and you can edit it there yourself.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - Alternative to [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
+- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
 
 ## Tested by agents, not by people
 

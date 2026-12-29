@@ -136,7 +136,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Menu bar `menu-bar` | component | 44 | reviewed | `toolbars` | 1 of 3 | All commands by name in menus such as File, Edit and View |
 | Fade at the edge of a scroll area `scroll-fade` | element | 44 | built | `scroll-areas` | 5 of 7 | Shows that a list, row or table goes on beyond the edge |
 | Rearrange the menu `customise-navigation` | component | 43 | reviewed | `sidebars` | 2 of 3 | Choose, order and hide the places in your menu |
-| Jump to newest `jump-to-newest` | component | 43 | built | `scroll-areas` | 2 of 5 | Takes you to the latest item in a feed, chat or log |
+| Jump to newest `jump-to-newest` | component | 43 | built | `scroll-areas` `message-actions` | 3 of 5 | Takes you to the latest item in a feed, chat or log |
 | Zoom control `zoom-control` | element | 43 | built | `display-density` | 1 of 8 | Zoom in, out or fit to the space |
 | Panel below the list `bottom-details-panel` | layout | 42 | reviewed | `drawers` | 1 of 3 | Details of the chosen row under the table, at full width |
 | Docked windows `docked-windows` | component | 42 | reviewed | `list-and-detail` | 1 of 3 | Small windows at the bottom edge that stay while you change pages |

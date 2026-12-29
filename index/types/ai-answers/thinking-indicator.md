@@ -91,3 +91,4 @@ The same line at full width. Long words wrap and the light passes over both line
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md) in Loading states: A small turning circle where the content or the result will appear.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
+- Alternative to [Typing indicator](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/typing-indicator.md) in Message actions, replies and read receipts: Three dots in a bubble, or the name in words, show that somebody is writing.

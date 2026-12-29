@@ -88,6 +88,7 @@ One column. The reply button sits under its line, the message opens as a full sc
 - [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - Alternative to [Daily digest](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
+- Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/one-line-in-the-list.md) in AI summaries: Each row shows what the conversation wants, instead of its first words.
 - Alternative to [Chat with open questions on top](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/open-questions.md) in Conversations and threads: Questions to you stay on top of the chat until you answer them.
 
 ## Tested by agents, not by people

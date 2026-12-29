@@ -94,6 +94,7 @@ A bar along the bottom edge with title, bar and time. A tap anywhere on it opens
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 - Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md): Drag files anywhere over the page; a frame and one line say where they will go.
+- Alternative to [Download page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
 - Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md) in Progress and long jobs: Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people

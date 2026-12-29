@@ -100,6 +100,7 @@ A sheet from the bottom. Each row has two lines: name, switch and arrow, then op
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Share menu](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Email and code before opening](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/email-code-page.md) in Shared link and password pages: Type the address that got the link, then six digits from your inbox. No account.
 
 ## Tested by agents, not by people
 

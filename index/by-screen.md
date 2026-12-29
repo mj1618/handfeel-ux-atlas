@@ -12,7 +12,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
+- bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
 - sign-in-messages (Check your email, link expired and account locked; magic link sent): extra-checks, transactional-emails
+- app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks
 
 ## Pages of any product
 
@@ -25,6 +27,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, footers
 - public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings
+- shared-item-pages (Shared link and password; public share): file-viewers, extra-checks, share-dialogs
 - side-panels (inspector; property panel): toolbars, accordions, tabs, colour-pickers, number-fields, segmented-controls, trees-reordering
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - listing-detail-pages (Property and rental listing; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, share-dialogs

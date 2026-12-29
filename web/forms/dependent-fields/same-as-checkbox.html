@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same as above checkbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 36px 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 560px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; }
+  .ui-help .ui-link { white-space: normal; text-align: start; padding-block: 4px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; max-width: 920px; margin: 0 auto; }
+  .two h2 { margin: 0 0 16px; font-size: var(--fs-16); line-height: 24px; }
+  .two .ui-fields { gap: 16px 12px; }
+  .same { margin-bottom: 16px; }
+  .sum { margin: 0 0 0 28px; padding: 0; line-height: 22px; overflow-wrap: anywhere; } .sum span { display: block; }
+  .sum .none { color: var(--text-muted); }
+  .foot { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--line); }
+  .way { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Same as above checkbox</h1>
+<form class="two" id="f" novalidate>
+  <div class="way"><span class="ui-segment" role="group" aria-label="How the order gets there" id="way"><button type="button" aria-pressed="true" data-value="send">Deliver</button><button type="button" aria-pressed="false" data-value="pick">Pick up at the store</button></span></div>
+  <section id="del" aria-labelledby="hd"><h2 id="hd">Delivery address</h2><div class="ui-fields" id="d"></div></section>
+  <section aria-labelledby="hb"><h2 id="hb">Billing address</h2>
+    <label class="ui-choice same" id="tick"><input class="ui-check" type="checkbox" id="same" checked><span>Same as delivery address</span></label>
+    <p class="sum" id="sum"></p>
+    <div class="ui-fields" id="b" hidden></div></section>
+  <div class="foot"><button class="ui-btn ui-btn--primary">Continue to payment</button></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const PARTS = [['name', 'Name or company', ''], ['street', 'Street and number', ''], ['suburb', 'Suburb', 'is-half'], ['code', 'Postcode', 'is-half is-keep']];
+const make = (k) => { $(k).innerHTML = PARTS.map(([p, label, cls]) => `<div class="ui-field ${cls}"><label class="ui-label" for="${k}-${p}">${label}</label><input class="ui-input" id="${k}-${p}" autocomplete="${k === 'd' ? 'shipping' : 'billing'} ${{ name: 'name', street: 'street-address', suburb: 'address-level2', code: 'postal-code' }[p]}"${p === 'code' ? ' inputmode="numeric" maxlength="4"' : ''}></div>`).join(''); };
+make('d'); make('b');
+const get = (k) => Object.fromEntries(PARTS.map(([p]) => [p, $(`${k}-${p}`).value.trim()])), put = (k, v) => PARTS.forEach(([p]) => { $(`${k}-${p}`).value = v[p] || ''; });
+const pick = () => $('way').querySelector('[aria-pressed="true"]').dataset.value === 'pick';
+/* Ticked, the address is shown as text and follows every change on the left */
+function draw() {
+  const v = get('d'), same = !pick() && $('same').checked, lines = [v.name, v.street, [v.suburb, v.code].filter(Boolean).join(' ')].filter(Boolean);
+  $('del').hidden = $('tick').hidden = pick(); $('sum').hidden = !same; $('b').hidden = same;
+  $('sum').innerHTML = lines.length ? lines.map((l) => `<span>${ui.escape(l)}</span>`).join('') : '<span class="none">Fills in as you write the delivery address</span>';
+}
+$('d').addEventListener('input', draw);
+$('same').addEventListener('change', () => { draw(); if (!$('same').checked) { $('b-name').focus(); ui.say('Enter the billing address'); } else ui.say('Billing address is the delivery address'); });
+$('way').addEventListener('ui:change', () => { draw(); ui.say(pick() ? 'No delivery address needed. Enter the billing address.' : 'Enter the delivery address'); });
+const bad = (i, text) => { const f = i.parentElement; let e = f.querySelector('.ui-error'); if (!text) { e?.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); return; } if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = i.id + '-e'; f.append(e); } e.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id); };
+document.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) bad(e.target); });
+const ASK = { name: 'Enter a name or company', street: 'Enter a street and number', suburb: 'Enter a suburb', code: 'Enter 4 digits' };
+const check = () => { const sets = [pick() ? '' : 'd', $('b').hidden ? '' : 'b'].filter(Boolean); let first; for (const k of sets) for (const [p] of PARTS) { const i = $(`${k}-${p}`), ok = p === 'code' ? /^\d{4}$/.test(i.value.trim()) : i.value.trim(); bad(i, ok ? '' : ASK[p]); if (!ok) first ||= i; } first?.focus(); return !first; };
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return; const v = get($('b').hidden ? 'd' : 'b'); ui.toast(`The invoice goes to ${v.name}, ${v.suburb}`, { kind: 'good' }); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state, D = { name: 'Priya Raghunathan', street: 'Unit 4, 18 Albert Street', suburb: 'Brunswick', code: '3056' };
+  put('d', s === 'delivery-incomplete' ? { name: 'Priya Raghunathan', street: 'Unit 4, 18 Albert Street' } : D);
+  if (s === 'different-address' || s === 'pick-up') put('b', { name: 'Bellbird Trading, Accounts', street: 'PO Box 118', suburb: 'Carlton', code: '3053' });
+  if (s === 'different-address') $('same').checked = false;
+  if (s === 'pick-up') $('way').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'pick'));
+  draw(); if (s === 'delivery-incomplete') check();
+});
+</script>
+</body>
+</html>

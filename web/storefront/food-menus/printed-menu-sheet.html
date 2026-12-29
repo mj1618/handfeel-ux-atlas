@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page printed menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 1120px; margin: 0 auto; padding: 24px 32px 120px; }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.name { font-weight: var(--fw-strong); } .desc { color: var(--text-muted); } .price { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plain { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.gone .name, .gone .price { color: var(--text-muted); font-weight: var(--fw-regular); } .gone .price { text-decoration: line-through; } .gone .pic { filter: grayscale(1); }
+/* one dish, opened */
+.dish { display: grid; gap: 16px; } .dish .pic { border-radius: var(--r-lg); } .dish__facts { display: grid; gap: 4px; } .dish__facts b { font-weight: var(--fw-medium); }
+.sum { display: flex; justify-content: space-between; gap: 16px; width: 100%; } .ui-dialog__foot .ui-stepper { flex: none; } .ui-dialog__foot .grow { flex: 1; min-width: 0; }
+/* the order */
+.orderbar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .orderbar[hidden] { display: none; } .orderbar .ui-btn { width: min(480px, 100%); justify-content: space-between; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .ui-num { align-self: start; } .lines .acts { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.sent { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 24px 0; } .sent .ui-icon { width: 32px; height: 32px; color: var(--good); }
+@media (max-width: 640px) { .shell { padding: 16px 16px 112px; } .top h1 { font-size: 22px; line-height: 28px; } }
+/* ---- This option ---- */
+body { background: var(--bg); } .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 1080px; margin: 0 auto; padding: 16px 24px 0; } .tools p { color: var(--text-muted); }
+.paper { max-width: 1080px; margin: 12px auto 48px; padding: 36px 48px 32px; background: var(--surface); border: 1px solid var(--line); font-size: var(--size, 14px); line-height: 1.45; } .paper header { text-align: center; padding-bottom: 20px; border-bottom: 2px solid var(--text); } .paper h1 { font-size: 2.3em; line-height: 1.2; font-weight: var(--fw-strong); letter-spacing: -.01em; } .paper header p { margin-top: 4px; }
+.cols { columns: 3 260px; column-gap: 40px; margin-top: 24px; } .part { break-inside: avoid; padding-bottom: 22px; } .part h2 { font-size: 1.2em; line-height: 1.4; font-weight: var(--fw-strong); padding-bottom: 4px; margin-bottom: 6px; border-bottom: 1px solid var(--text); } .part > p { color: var(--text-muted); margin-bottom: 4px; }
+.it { padding: 5px 0; break-inside: avoid; } .it .l { display: flex; align-items: baseline; gap: 8px; } .it .l::before { content: ""; order: 1; flex: 1; min-width: 12px; border-bottom: 1px dotted var(--line-field); } .it .name { min-width: 0; } .it .price { order: 2; } .it.gone .name { text-decoration: line-through; } .it .desc { padding-right: 32px; } .it .code { font-size: .93em; white-space: nowrap; } .it.hit { margin-inline: -8px; padding-inline: 8px; background: var(--wash-accent); border-radius: var(--r-sm); } .hit mark { padding: 0 3px; }
+.key { border-top: 2px solid var(--text); padding-top: 14px; display: grid; gap: 8px; } .key ul { display: flex; flex-wrap: wrap; gap: 6px; } .key button { min-height: 32px; } .key b { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .tools { padding: 12px 16px 0; } .tools p { display: none; } .paper { margin: 12px 0 0; padding: 24px 16px; border-width: 1px 0; } .key button { min-height: 44px; } }
+@media print { @page { size: A4; margin: 12mm; } .tools, .key .ui-btn { display: none; } .paper { max-width: none; margin: 0; padding: 0; border: 0; font-size: 8.6pt; } .cols { columns: 3; column-gap: 8mm; } .printkey { display: block !important; } .it.hit { background: none; } }
+</style>
+</head>
+<body>
+<div class="tools"><p>Press a letter at the bottom to mark every dish that has it</p><div class="ui-row"><span class="ui-segment" role="group" aria-label="Size of the text" id="size"><button aria-pressed="true" data-value="n">Normal text</button><button aria-pressed="false" data-value="l">Large text</button></span><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div></div>
+<main class="paper"><header><h1>Marlow Street Kitchen</h1><p id="sub">Lunch and dinner, noon to 10 pm. Order at the counter or with our staff</p></header><div class="cols" id="cols"></div><footer class="key" id="key"></footer></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cash = (n) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`), many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+const and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+/* Allergens: key, word, letter on paper */
+const ALG = { g: ['gluten', 'G'], m: ['milk', 'M'], e: ['egg', 'E'], n: ['tree nuts', 'N'], p: ['peanuts', 'P'], s: ['sesame', 'Se'], y: ['soy', 'So'], f: ['fish', 'F'], h: ['shellfish', 'Sh'] };
+const words = (keys) => and([...keys].map((k) => ALG[k][0]));
+const SECTIONS = [['small', 'Small plates', 'Good for sharing'], ['mains', 'Mains', ''], ['bowls', 'Bowls and salads', ''], ['pizza', 'Pizza', '30 cm, on our own dough'], ['sides', 'Sides', ''], ['sweet', 'Desserts', ''], ['drinks', 'Drinks', ''], ['early', 'Breakfast', 'Served 7 to 11:30 am']];
+/* id, section, name, price, what it is, contains, may contain, diet (v vegetarian, x vegan), what can be changed for whom, how to say it */
+const DISHES = [
+  ['hummus', 'small', 'Hummus with flatbread', 13, 'Chickpeas, tahini, olive oil and warm flatbread', 'gs', 'n', 'x', { g: 'with cucumber instead of flatbread' }, 'HOO-mus'],
+  ['squid', 'small', 'Crispy squid', 17, 'Fried in a light chilli flour, with lime mayonnaise', 'geh', 'f', '', { e: 'without mayonnaise' }],
+  ['gyoza', 'small', 'Pork gyoza', 15, 'Six pan-fried dumplings with soy and ginger', 'gys', 'h', '', {}, 'gee-OH-za'],
+  ['burrata', 'small', 'Burrata with tomato', 19, 'Soft, creamy cheese with ripe tomato, basil and pistachio', 'mn', '', 'v', { n: 'without pistachio' }, 'boo-RAH-ta'],
+  ['burger', 'mains', 'Cheeseburger', 24, 'Beef, cheddar, pickles, onion and house sauce, with a side', 'gmes', '', '', { m: 'without cheddar', e: 'without house sauce', g: 'on a gluten-free bun', s: 'on a gluten-free bun' }],
+  ['fish', 'mains', 'Grilled barramundi', 32, 'With lemon butter, potatoes and greens', 'fm', 'h', '', { m: 'with olive oil instead of butter' }, 'barra-MUN-dee'],
+  ['schnitzel', 'mains', 'Chicken schnitzel', 26, 'Crumbed chicken breast with slaw, lemon and chips', 'ge', 'm', ''],
+  ['steak', 'mains', 'Steak and chips', 36, '250 g sirloin with herb butter', 'm', 'g', '', { m: 'without herb butter' }],
+  ['risotto', 'mains', 'Mushroom risotto', 25, 'Slow-cooked rice with three kinds of mushroom and parmesan', 'm', '', 'v'],
+  ['bibimbap', 'bowls', 'Bibimbap', 24, 'Warm rice with beef, vegetables, a fried egg and chilli paste', 'esy', 'g', '', { e: 'without the egg', s: 'without sesame' }, 'BEE-bim-bap'],
+  ['caesar', 'bowls', 'Chicken Caesar salad', 22, 'Cos lettuce, bacon, croutons, parmesan and anchovy dressing', 'gemf', '', ''],
+  ['falafel', 'bowls', 'Falafel bowl', 21, 'Herb and chickpea fritters, grains, pickles and tahini', 's', 'gn', 'x', { s: 'with lemon instead of tahini' }, 'fa-LAH-fel'],
+  ['laksa', 'bowls', 'Prawn laksa', 25, 'Rice noodles in a spicy coconut broth, with tofu', 'hyf', 'p', '', {}, 'LUCK-sa'],
+  ['margherita', 'pizza', 'Margherita', 21, 'Tomato, mozzarella and basil', 'gm', '', 'v', { g: 'on a gluten-free base, $4 more' }],
+  ['pepperoni', 'pizza', 'Pepperoni', 24, 'Tomato, mozzarella and spicy sausage', 'gm', '', '', { g: 'on a gluten-free base, $4 more' }],
+  ['potato', 'pizza', 'Potato and rosemary', 22, 'Thin potato, onion, rosemary and sea salt', 'g', 'm', 'x', { g: 'on a gluten-free base, $4 more' }],
+  ['chips', 'sides', 'Chips', 9, 'With aioli', 'e', 'g', 'v', { e: 'without aioli' }],
+  ['beans', 'sides', 'Green beans', 11, 'With toasted almonds and lemon', 'n', '', 'x', { n: 'without almonds' }],
+  ['salad', 'sides', 'Garden salad', 9, 'Leaves, cucumber and tomato', '', '', 'x'],
+  ['garlic', 'sides', 'Garlic bread', 10, 'Half a loaf with parsley butter', 'gm', 's', 'v'],
+  ['pudding', 'sweet', 'Sticky date pudding', 14, 'Warm, with butterscotch and vanilla ice cream', 'gme', 'n', 'v'],
+  ['pavlova', 'sweet', 'Pavlova', 15, 'Meringue, cream and summer berries', 'em', '', 'v', { m: 'without cream' }, 'pav-LOH-va'],
+  ['affogato', 'sweet', 'Affogato', 10, 'Vanilla ice cream with a shot of hot espresso', 'm', 'n', 'v', {}, 'affo-GAH-toh'],
+  ['sorbet', 'sweet', 'Lemon sorbet', 9, 'Two scoops', '', 'mn', 'x'],
+  ['lemonade', 'drinks', 'House lemonade', 7, 'Pressed every morning', '', '', 'x'],
+  ['water', 'drinks', 'Sparkling water', 6, '750 ml to share', '', '', 'x'],
+  ['flat', 'drinks', 'Flat white', 5.5, 'Two shots', 'm', '', 'v', { m: 'as a long black' }],
+  ['ale', 'drinks', 'Pale ale', 11, 'On tap, 425 ml', 'g', '', 'x'],
+  ['shiraz', 'drinks', 'Shiraz', 13, 'Heathcote, 150 ml', '', '', 'x'],
+  ['shakshuka', 'early', 'Shakshuka', 20, 'Eggs baked in tomato and peppers, with feta and flatbread', 'emg', '', 'v', {}, 'shak-SHOO-ka'],
+  ['pancakes', 'early', 'Buttermilk pancakes', 19, 'With maple syrup and berries', 'gem', 'n', 'v'],
+  ['avocado', 'early', 'Smashed avocado on toast', 18, 'Sourdough, lemon, chilli and seeds', 'g', 's', 'x'],
+].map(([id, sec, name, price, desc, has, may, diet, fix = {}, say = '']) => ({ id, sec, name, price, desc, has, may, diet, fix, say, out: id === 'fish' ? 'Sold out today' : sec === 'early' ? 'Back tomorrow at 7 am' : '' }));
+const dish = (id) => DISHES.find((d) => d.id === id), inSec = (s) => DISHES.filter((d) => d.sec === s);
+const dietWord = (d) => ({ v: 'Vegetarian', x: 'Vegan' })[d.diet] ?? '';
+const contains = (d) => (d.has ? `Contains ${words(d.has)}` : 'None of the nine main allergens');
+const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => fn(ui.state)); };
+/* ---- This option ---- */
+/* Only to read and print: no order here */
+let on = '';
+const codes = (d) => { const l = [...d.has].map((k) => (k === on ? `<mark>${ALG[k][1]}</mark>` : ALG[k][1])); return [...l, ...(d.diet ? [on === d.diet || (on === 'v' && d.diet === 'x') ? `<mark>${d.diet === 'x' ? 'VG' : 'V'}</mark>` : d.diet === 'x' ? 'VG' : 'V'] : [])].join(' '); };
+const hit = (d) => on && (d.has.includes(on) || d.diet === on || (on === 'v' && d.diet === 'x'));
+const spoken = (d) => [d.has && contains(d), dietWord(d)].filter(Boolean).join(', ');
+function draw() {
+  $('#cols').innerHTML = SECTIONS.map(([id, t, note]) => `<section class="part"><h2>${t}</h2>${note ? `<p>${note}</p>` : ''}<ul>${inSec(id).map((d) => { const out = d.id === 'fish'; return `<li class="it${out ? ' gone' : ''}${hit(d) ? ' hit' : ''}"><div class="l"><span class="name">${d.name}</span><span class="price">${out ? 'sold out' : Number.isInteger(d.price) ? d.price : d.price.toFixed(2)}</span></div><p class="desc">${d.desc} <span class="code" aria-hidden="true">${codes(d)}</span><span class="ui-sr">. ${spoken(d)}</span></p></li>`; }).join('')}</ul></section>`).join('');
+}
+$('#key').innerHTML = `<ul role="group" aria-label="Mark dishes">${[...Object.entries(ALG).map(([k, [w, l]]) => [k, l, w]), ['v', 'V', 'vegetarian'], ['x', 'VG', 'vegan']].map(([k, l, w]) => `<li><button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" aria-pressed="false" data-k="${k}"><b>${l}</b>${w}</button></li>`).join('')}</ul><p class="printkey" hidden>${Object.values(ALG).map(([w, l]) => `${l} ${w}`).join(', ')}, V vegetarian, VG vegan</p><p>Prices in dollars, tax included. 10% more on Sundays, 15% on public holidays. Our kitchen handles all of these foods. Tell us about an allergy before you order.</p>`;
+const pick = (k) => { on = k; $$('[data-k]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === on)); draw(); };
+$('#key').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; pick(on === b.dataset.k ? '' : b.dataset.k); if (!on) return ui.say('Marks removed'); const n = DISHES.filter(hit).length; ui.toast(`${many(n, 'dish', 'dishes')} marked: ${on === 'v' ? 'vegetarian or vegan' : on === 'x' ? 'vegan' : ALG[on][0]}`, { action: 'Show', replace: true, onAction() { $('.hit')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }); };
+const size = (l) => { $('.paper').style.setProperty('--size', l ? '18px' : '14px'); $$('#size button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'l') === l)); };
+$('#size').addEventListener('ui:change', (e) => size(e.detail.value === 'l'));
+$('#print').onclick = () => print();
+start((s) => { size(s === 'large-text'); pick(s === 'one-letter-marked' ? 'm' : ''); $('#sub').textContent = s === 'public-holiday' ? 'Public holiday today: 15% is added to the prices below' : 'Lunch and dinner, noon to 10 pm. Order at the counter or with our staff'; });
+});
+</script>
+</body>
+</html>

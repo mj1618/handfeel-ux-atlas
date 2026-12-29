@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the conversation and the source buttons: the same in every option of this type ---- */
+  body { background: var(--surface); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .talk { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; } .talk li { scroll-margin: 90px; border-radius: var(--r-md); } .talk li:focus { outline: 0; } .talk li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; } .talk .ui-comment__body { max-width: 68ch; }
+  .s.is-found { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 26%, var(--surface)); border-radius: 2px; }
+  .src { display: inline; padding: 1px 7px; margin: 0 1px; border: 0; border-radius: 9px; background: var(--wash-2); color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 18px; white-space: nowrap; cursor: pointer; position: relative; } .src:hover { background: var(--wash-3); color: var(--text); } .src[aria-current="true"] { background: var(--wash-accent); color: var(--accent); } .src::after { content: ""; position: absolute; inset: -4px 0; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .by > .end { margin-left: auto; display: flex; gap: 4px; } .ai { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; margin: 0; } .ai .ui-icon { color: var(--text-muted); }
+  .back { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); } .word { display: flex; gap: 8px; align-items: flex-start; } .word .ui-icon { flex: none; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); }
+  @media (max-width: 640px) { .src { padding-block: 4px; line-height: 26px; } .src::after { inset: -8px 0; } }
+  /* ---- this option ---- */
+  .room { display: grid; gap: 24px; max-width: 800px; margin: 0 auto; padding: 32px 32px 64px; } .card { display: grid; gap: 12px; padding: 16px 20px 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); scroll-margin: 16px; } .card ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-16); line-height: 26px; } .card .by { border-top: 1px solid var(--line); padding-top: 8px; } .load { display: grid; gap: 14px; padding: 8px 0; } .room h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+  @media (max-width: 640px) { .room { padding: 16px 16px 72px; gap: 20px; } .card { padding: 14px 14px 8px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><header class="top"><h1>40 oak chairs and 10 meeting tables</h1><p>Order SO-2218, Bellbird Interiors</p></header><section class="card" id="card" aria-label="AI summary"></section><section class="ui-stack"><div class="head"><h2 id="count"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="show" hidden><i data-ui-icon="sparkle sm"></i>Show summary</button></div><ol class="talk" id="talk"></ol></section></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* One order, 17 messages in three weeks. Each sentence stands alone, so that a summary can point at the exact one. You are Malik. */
+const WHO = { A: ['Ailsa McKinnon', 'AM', 1, 'Bellbird Interiors'], M: ['You', 'MO', 2, 'Sales'], P: ['Priya Raghunathan', 'PR', 3, 'Warehouse'], I: ['Imogen Kerr', 'IK', 4, 'Accounts'] };
+const TALK = [
+  ['A', '7 Dec', '9:14 am', ['We would like to go ahead with 40 oak chairs and 10 meeting tables for our new office at Harbour Street.', 'Everything has to be there by Friday 18 December, because we open on Tuesday 5 January.']],
+  ['M', '7 Dec', '10:02 am', ['Thank you, that is booked.', 'We deliver on Thursday 17 December between 8 and 10 am.', 'Please keep the lift free for those two hours.']],
+  ['A', '9 Dec', '2:20 pm', ['The lift is 2.1 metres high and the tables are 2.2 metres long.', 'Can the legs come off, or do we need the stairs?']],
+  ['P', '9 Dec', '3:05 pm', ['The legs come off, and the tops fit if they lean.', 'Two of us will come, and we put the tables together in the room.']],
+  ['P', '14 Dec', '8:47 am', ['We have a problem with the chairs: only 28 of the 40 are in stock.', 'The truck with the other 12 is held up, and they now arrive on 6 January.']],
+  ['M', '14 Dec', '11:30 am', ['Ailsa, I am sorry about this.', 'We can bring everything on 6 January, or 28 chairs and the tables on 17 December and the last 12 later.', 'The second trip would cost you nothing.']],
+  ['A', '15 Dec', '9:10 am', ['Then please split it.', 'But we need 40 seats for the opening on 5 January.', 'Can you lend us 12 chairs until ours arrive?']],
+  ['M', '15 Dec', '9:42 am', ['Yes. You get 12 black chairs from our showroom, free of charge, until yours are there.']],
+  ['A', '17 Dec', '10:55 am', ['Everything arrived this morning, and your two people were very good.', 'One tabletop has a scratch of about 30 centimetres, photo attached.']],
+  ['M', '17 Dec', '1:15 pm', ['I am sorry about the scratch.', 'We can send a new top, or take 20% off that table.', 'Which would you like?']],
+  ['A', '18 Dec', '4:31 pm', ['A new top, please, before the opening if you can.', 'And the invoice should go to our new address, 14 Mill Lane, with cost centre 4410 on it.']],
+  ['I', '21 Dec', '9:20 am', ['Invoice INV-2046 for $18,640 is on its way to 14 Mill Lane.', 'For the cost centre I need a purchase order number from you, Ailsa.']],
+  ['P', '23 Dec', '11:20 am', ['The new tabletop is ready, but the courier has nothing free before 7 January.', 'I can bring it myself on Monday 4 January if somebody lets me in.']],
+  ['A', '24 Dec', '8:58 am', ['4 January is perfect, the caretaker is there from 7 to 11 am.', 'The purchase order number is 88120.']],
+  ['I', '24 Dec', '9:36 am', ['Thank you. INV-2046 now shows cost centre 4410 and order 88120.', 'I moved the due date from 20 to 22 January.']],
+  ['P', '28 Dec', '8:32 am', ['Good news: the last 12 chairs reach us on Saturday 2 January.', 'I will bring them on 4 January together with the tabletop.']],
+  ['A', '28 Dec', '9:05 am', ['Wonderful, then we do not need the loan chairs.', 'One more thing: could we have 4 more of the oak chairs for the small meeting room, at the same price?']],
+];
+const first = (i) => WHO[TALK[i - 1][0]][0].split(' ')[0];
+const src = (...refs) => refs.map((r) => { const i = +r.split('.')[0]; return `<button type="button" class="src" data-ref="${r}" aria-label="Show source: ${first(i)}, ${TALK[i - 1][1]}">${first(i)}, ${TALK[i - 1][1]}</button>`; }).join(' ');
+const msg = (i, extra = '') => { const [w, d, t, text] = TALK[i - 1], [name, ab, c, org] = WHO[w]; return `<li class="ui-comment" id="m${i}" tabindex="-1">${extra}<span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${ab}</span><div class="ui-comment__head"><b>${name}</b><time class="ui-num">${d}, ${t}</time></div><p class="ui-comment__body">${text.map((s, k) => `<span class="s" data-s="${i}.${k}">${esc(s)}</span>`).join(' ')}</p></li>`; };
+const talk = (from = 1, to = TALK.length) => Array.from({ length: to - from + 1 }, (_, k) => msg(from + k)).join('');
+/* A source button goes to its sentence and marks it. A button at the bottom goes back to where you were reading. */
+let cameFrom = null;
+function unmark() { $$('.s.is-found').forEach((x) => x.classList.remove('is-found')); $$('.src[aria-current]').forEach((x) => x.removeAttribute('aria-current')); $('.back')?.remove(); }
+function jump(btn, { back = 'Back to the summary', before } = {}) {
+  const ref = btn.dataset.ref, y = scrollY; before?.(); unmark(); const s = $(`[data-s="${ref}"]`); if (!s) return; cameFrom = [btn, y]; btn.setAttribute('aria-current', 'true'); s.classList.add('is-found');
+  const li = s.closest('li'); li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); ui.say(`Source marked: ${s.textContent}`);
+  if (back) { const b = document.createElement('button'); b.className = 'ui-btn ui-btn--primary back'; b.innerHTML = icon('arrow-up') + back; b.onclick = goBack; document.body.append(b); }
+}
+function goBack() { const [btn, y] = cameFrom || []; const at = btn?.isConnected ? btn : null; unmark(); if (at) { at.focus({ preventScroll: true }); scrollTo({ top: y, behavior: calm.matches ? 'auto' : 'smooth' }); } }
+/* Lines arrive one after the other, each only when it is complete. */
+function arrive(items, done) { const wait = calm.matches ? 120 : 420; items.forEach((el) => { el.hidden = true; }); let i = 0, timer = setTimeout(function next() { if (i < items.length) { items[i++].hidden = false; timer = setTimeout(next, wait); } else done?.(); }, wait * 2); return () => clearTimeout(timer); }
+const NOW = () => ['<b>Monday 4 January:</b> Priya brings the last 12 chairs and the new tabletop, one day before the opening. ' + src('16.1', '14.0'), '<b>Waiting for you:</b> Ailsa wants 4 more oak chairs at the same price. ' + src('17.1'), '<b>Invoice:</b> INV-2046 for $18,640 is due on 22 January. ' + src('12.0', '15.1')];
+const OLD = () => ['<b>Monday 4 January:</b> Priya brings the new tabletop, one day before the opening. ' + src('13.1', '14.0'), '<b>6 January:</b> The last 12 chairs arrive. Until then Bellbird has 12 on loan. ' + src('5.1', '8.0'), '<b>Invoice:</b> INV-2046 for $18,640 is due on 22 January. ' + src('12.0', '15.1')];
+let mode, fails = 0, stop, before;
+function draw(m) {
+  mode = m; stop?.(); const card = $('#card'), many = m === 'short-conversation' ? 3 : 17; $('#talk').innerHTML = talk(1, many); $('#count').textContent = many + ' messages'; $('#show').hidden = m !== 'hidden'; card.hidden = m === 'hidden' || m === 'short-conversation'; unmark(); if (card.hidden) return;
+  const list = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`, head = `<h2 class="ai">${icon('sparkle', 'sm')}AI summary</h2>`, hide = '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="hide">Hide</button>';
+  if (m === 'updating') { card.innerHTML = head + `<div class="load" role="status" aria-label="Reading 17 messages">${`<span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:78%"></span><span class="ui-skel" style="width:85%"></span>`}</div><div class="by"><span>Reading 17 messages</span><span class="end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="stop">Stop</button></span></div>`; return; }
+  if (m === 'failed') { card.innerHTML = head + list(OLD()) + `<div class="by"><span class="word is-bad">${icon('alert', 'sm')}<span>Could not be updated. This is the one from 24 December, without 2 newer messages.</span></span><span class="end"><button class="ui-btn ui-btn--sm" data-do="update">Try again</button></span></div>`; return; }
+  const old = m === 'out-of-date'; card.innerHTML = head + list(old ? OLD() : NOW()) + `<div class="by">${old ? `<span class="word is-warn">${icon('clock', 'sm')}<span>From 24 December. <button class="ui-link" data-do="new">2 newer messages</button> are not in it.</span></span>` : '<span>All 17 messages, written today at 9:06 am</span>'}<span class="end"><button class="ui-btn ui-btn--sm" data-do="update">Update</button>${hide}</span></div>`;
+}
+$('#card').onclick = (e) => {
+  const s = e.target.closest('.src'); if (s) return jump(s); const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'update') { before = mode === 'failed' ? 'out-of-date' : mode; draw('updating'); $('[data-do="stop"]').focus(); const t = setTimeout(() => { draw('default'); $('[data-do="update"]').focus(); ui.say('Summary updated'); stop = arrive($$('#card li')); }, 1600); stop = () => clearTimeout(t); }
+  if (d === 'stop') { draw(before || 'out-of-date'); $('[data-do="update"]').focus(); } if (d === 'hide') { before = mode; draw('hidden'); $('#show').focus(); }
+  if (d === 'new') { const li = $('#m16'); li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }
+};
+$('#show').onclick = () => { draw(before || 'default'); $('[data-do="hide"]').focus(); };
+document.addEventListener('ui:state', () => draw(ui.state));
+</script>
+</body>
+</html>

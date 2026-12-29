@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture CAPTCHA</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 20px 16px; display: grid; gap: 16px; }
+  .cc { display: grid; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .cc__head { display: grid; gap: 2px; padding: 16px 18px; background: var(--primary); color: var(--on-primary); } .cc__head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .cc__head p { font-size: var(--fs-13); line-height: 20px; }
+  .cc__body { padding: 12px; display: grid; gap: 12px; } .cc__foot { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--line); } .cc__foot > :last-child { margin-left: auto; }
+  .cc__msg { padding: 0 6px; min-height: 20px; } .cc__msg.is-bad { color: var(--bad); }
+  .way { padding: 20px 18px; display: grid; gap: 16px; } .way h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .good { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 18px; } .good .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { main { padding: 16px 12px; } }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .tile { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+  .tile svg.pic { display: block; width: 100%; height: 100%; transition: scale var(--dur-1) var(--ease-out); } .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  .tile[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .tile[aria-pressed="true"] svg.pic { scale: .8; }
+  .tile__on { position: absolute; left: 6px; top: 6px; display: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); } .tile[aria-pressed="true"] .tile__on { display: grid; }
+</style>
+</head>
+<body>
+<main>
+  <div class="cc">
+    <form id="puzzle" novalidate><div class="cc__head"><p>Pick every picture with</p><h1 id="what"></h1></div>
+      <div class="cc__body"><div class="tiles" id="tiles" role="group" aria-labelledby="what"></div><p class="fine cc__msg" id="msg" role="status"></p></div>
+      <div class="cc__foot"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="new" data-ui-tip="New picture"><i data-ui-icon="refresh"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-way="by-sound" data-ui-tip="Listen instead"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v-1.500a6 6 0 0 1 12 0V12"/><rect x="3" y="11.500" width="3.500" height="5" rx="1.500"/><rect x="13.500" y="11.500" width="3.500" height="5" rx="1.500"/></svg></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-way="by-email" data-ui-tip="Email me a link instead"><i data-ui-icon="mail"></i></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="check"><span>Check</span></button></div></form>
+    <form class="way" id="sound" hidden novalidate><div><h1 tabindex="-1">Type the 5 numbers you hear</h1><p class="ui-muted">Play it as often as you like.</p></div>
+      <button class="ui-btn ui-btn--xl ui-btn--block" type="button" id="play"><i data-ui-icon="play"></i><span>Play the numbers</span></button>
+      <div class="ui-field"><label class="ui-label" for="heard">Numbers</label><input class="ui-input ui-input--xl ui-input--code" id="heard" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="heard-m"><p class="ui-help" id="heard-m"></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary">Check</button><button class="ui-btn" type="button" data-go="default">Back to the picture</button></div></form>
+    <div class="way" id="letter" hidden><div><h1 tabindex="-1">Check your email</h1><p class="ui-muted">We sent a link to dana@fernbank.example. Open it within 30 minutes and this page goes on by itself. No puzzle needed.</p></div>
+      <div class="acts"><button class="ui-btn" type="button" id="opened">Open the link (demo)</button><button class="ui-btn ui-btn--ghost" type="button" data-go="default">Back to the picture</button></div></div>
+    <div class="good" id="passed" hidden><i data-ui-icon="check-circle"></i><div><b tabindex="-1" id="ok" style="outline:0">Checked. You can go on</b><p class="fine">Counts for 2 minutes.</p></div><button class="ui-btn" type="button" data-go="default">Start again</button></div>
+  </div>
+  <div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Pictures</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="one-missed" aria-pressed="false">One missed</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="second-miss" aria-pressed="false">Missed twice</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="by-sound" aria-pressed="false">Sound</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="by-email" aria-pressed="false">Email</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="passed" aria-pressed="false">Passed</button></div>
+</main>
+<script>
+  const st = () => ui.state === 'pictures' ? 'default' : ui.state;
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  let timers = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; }, halt = () => { timers.forEach(clearTimeout); timers = []; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); });
+  const mark = (name) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+  /* ---- the ways round the picture: numbers read aloud, or a link by email ---- */
+  const NUMBERS = '47193';
+  function part(name) { for (const p of ['puzzle', 'sound', 'letter', 'passed']) id(p).hidden = p !== name; }
+  id('play').onclick = () => {
+    const s = window.speechSynthesis; id('heard').focus();
+    if (!s) { heard('This browser cannot read aloud. Use the link by email.', true); return; }
+    s.cancel(); const u = new SpeechSynthesisUtterance([...NUMBERS].join('. ')); u.rate = .7; u.lang = 'en-AU'; s.speak(u); heard('Playing. Press Play again to repeat.');
+    later(() => { if (!s.getVoices().length) heard('This device has no voice to read with. Use the link by email.', true); }, 1200);
+  };
+  function heard(text, bad) { const p = id('heard-m'); p.textContent = text; p.className = bad ? 'ui-error' : 'ui-help'; bad ? id('heard').setAttribute('aria-invalid', 'true') : id('heard').removeAttribute('aria-invalid'); if (bad) ui.say(text); }
+  id('sound').onsubmit = (e) => { e.preventDefault(); const v = id('heard').value.replace(/\D/g, ''); if (v === NUMBERS) return ui.setState('passed'); heard(v ? 'Those are not the numbers. Play them again. What you typed is still here.' : 'Press Play, then type the 5 numbers.', true); id('heard').focus(); };
+  id('opened').onclick = () => ui.setState('passed');
+  document.querySelectorAll('[data-way]').forEach((b) => { b.onclick = () => ui.setState(b.dataset.way); });
+  function ways(s) { if (s === 'by-sound') { part('sound'); id('heard').value = ''; heard('The numbers are 4 7 1 9 3 in this demo.'); $('#sound h1').focus(); } else if (s === 'by-email') { part('letter'); $('#letter h1').focus(); ui.settle(id('letter')); } else if (s === 'passed') { part('passed'); id('ok').focus(); ui.settle(id('passed')); } else return false; return true; }
+
+  /* ---- the pictures, drawn here ---- */
+  const S = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const DRAW = {
+    bicycle: (c) => `<g ${S} style="stroke:var(--text)" stroke-width="4"><circle cx="27" cy="66" r="16"/><circle cx="73" cy="66" r="16"/></g><g ${S} style="stroke:${c}" stroke-width="4.500"><path d="M27 66l12-26h26l8 26M39 40l12 26H27M51 66l14-26M36 33h8M65 40l-3-10h10"/></g>`,
+    truck: (c) => `<g><rect x="12" y="34" width="46" height="34" rx="2" style="fill:${c}"/><path d="M60 44h15l12 13v11H60z" style="fill:var(--surface);stroke:var(--text)" stroke-width="2.500"/><path d="M66 49h7l7 8H66z" style="fill:var(--c1)"/><g style="fill:var(--text)"><circle cx="28" cy="70" r="8"/><circle cx="74" cy="70" r="8"/></g><g style="fill:var(--surface)"><circle cx="28" cy="70" r="3"/><circle cx="74" cy="70" r="3"/></g></g>`,
+    umbrella: (c) => `<path d="M50 20v56a7 7 0 0 0 14 0" ${S} style="stroke:var(--text)" stroke-width="4"/><path d="M14 52a36 32 0 0 1 72 0q-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0z" style="fill:${c}"/><path d="M50 21q-12 12-12 30M50 21q12 12 12 30" ${S} style="stroke:var(--surface)" stroke-width="1.500"/>`,
+    cup: (c) => `<ellipse cx="48" cy="77" rx="32" ry="5" style="fill:var(--surface);stroke:var(--text)" stroke-width="2"/><path d="M68 46h6a9 9 0 0 1 0 18h-8" ${S} style="stroke:${c}" stroke-width="5"/><path d="M26 40h44v18a16 16 0 0 1-16 16H42a16 16 0 0 1-16-16z" style="fill:${c}"/><path d="M38 32q-4-5 0-10M50 32q-4-5 0-10M62 32q-4-5 0-10" ${S} style="stroke:var(--text-muted)" stroke-width="2.500"/>`,
+    tree: () => `<rect x="45" y="56" width="10" height="28" rx="2" style="fill:var(--c4)"/><g style="fill:var(--c6)"><circle cx="50" cy="32" r="18"/><circle cx="34" cy="48" r="16"/><circle cx="66" cy="48" r="16"/><circle cx="50" cy="50" r="16"/></g>`,
+    house: (c) => `<rect x="24" y="44" width="52" height="38" style="fill:var(--surface);stroke:var(--text)" stroke-width="2.500"/><path d="M16 46l34-26 34 26z" style="fill:${c}"/><rect x="32" y="58" width="13" height="24" style="fill:${c}"/><rect x="54" y="54" width="14" height="13" style="fill:var(--c1)"/>`,
+    lamp: (c) => `<path d="M36 22h28l10 28H26z" style="fill:${c}"/><path d="M50 50v30M34 82h32" ${S} style="stroke:var(--text)" stroke-width="4.500"/>`,
+    chair: (c) => `<g ${S} style="stroke:${c}" stroke-width="6"><path d="M34 18v64M34 52h32M66 52v30M34 20h4v24h-4"/></g>`,
+    clock: (c) => `<circle cx="50" cy="50" r="30" style="fill:var(--surface);stroke:${c}" stroke-width="6"/><path d="M50 32v18l12 8" ${S} style="stroke:var(--text)" stroke-width="4"/>`,
+    suitcase: (c) => `<path d="M40 34v-8h20v8" ${S} style="stroke:var(--text)" stroke-width="4"/><rect x="18" y="34" width="64" height="44" rx="6" style="fill:${c}"/><path d="M34 34v44M66 34v44" style="stroke:var(--surface)" stroke-width="3"/>`
+  };
+  const ROUNDS = [
+    ['a bicycle', 'bicycle', ['tree', 'bicycle', 'cup', 'truck', 'house', 'bicycle', 'bicycle', 'lamp', 'suitcase']],
+    ['a truck', 'truck', ['truck', 'chair', 'umbrella', 'clock', 'truck', 'bicycle', 'house', 'tree', 'truck']],
+    ['an umbrella', 'umbrella', ['lamp', 'cup', 'umbrella', 'umbrella', 'tree', 'clock', 'truck', 'suitcase', 'umbrella']],
+    ['a cup', 'cup', ['house', 'cup', 'clock', 'bicycle', 'cup', 'chair', 'cup', 'umbrella', 'truck']]
+  ];
+  const PAL = [['--c1', '--c4'], ['--c3', '--c1'], ['--c5', '--c2'], ['--c2', '--c5'], ['--c4', '--c3'], ['--c6', '--c1'], ['--c1', '--c5'], ['--c3', '--c4'], ['--c2', '--c1']];
+  const pic = (what, i) => { const [bg, fg] = PAL[i], b = (n) => `color-mix(in oklab, var(${bg}) ${n}%, var(--surface))`, k = [.9, 1, .82, .95, .88, 1.02, .84, .96, .9][i], t = [-4, 3, 0, 5, -3, 0, 4, -5, 2][i];
+    return `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" style="fill:${b(26)}"/><path d="M0 ${66 + i % 3 * 5}h100v40H0z" style="fill:${b(44)}"/><g transform="translate(50 52) rotate(${t}) scale(${i % 2 ? -k : k} ${k}) translate(-50 -50)">${DRAW[what](`var(${fg})`)}</g></svg>`; };
+
+  let round = 0, misses = 0;
+  const tiles = () => [...id('tiles').children];
+  function draw(r) { round = r % ROUNDS.length; const [name, , list] = ROUNDS[round]; id('what').textContent = name; id('tiles').innerHTML = list.map((w, i) => `<button class="tile" type="button" aria-pressed="false" aria-label="Picture ${i + 1} of 9" tabindex="${i ? -1 : 0}">${pic(w, i)}<span class="tile__on">${ui.icon('check', 'sm')}</span></button>`).join(''); }
+  function msg(text, bad) { const p = id('msg'); p.innerHTML = text || '&nbsp;'; p.classList.toggle('is-bad', !!bad); }
+  const count = () => { const n = tiles().filter((t) => t.getAttribute('aria-pressed') === 'true').length; msg(n ? `${n} picked` : 'Pick them all, then press Check.'); };
+  id('tiles').addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) return; t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); at(t, false); count(); });
+  function at(t, focus = true) { tiles().forEach((x) => { x.tabIndex = x === t ? 0 : -1; }); if (focus) t.focus(); }
+  id('tiles').addEventListener('keydown', (e) => { const l = tiles(), i = l.indexOf(document.activeElement), n = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 3, ArrowUp: i - 3, Home: 0, End: 8 }[e.key]; if (n == null || i < 0) return; e.preventDefault(); if (l[n]) at(l[n]); });
+  id('new').onclick = () => { draw(round + 1); count(); ui.say('New pictures: ' + id('what').textContent); };
+  function miss() { misses++; draw(round + 1); msg(misses > 1 ? 'Not all of them again. You can <button class="ui-link" type="button" data-go="by-email" style="border:0;background:none;padding:0;font:inherit;cursor:pointer">get a link by email</button> instead.' : 'Not quite. Here is a new set.', true); at(tiles()[0]); }
+  id('puzzle').onsubmit = (e) => {
+    e.preventDefault(); if (id('check').getAttribute('aria-busy') === 'true') return; const [, want, list] = ROUNDS[round], on = tiles().map((t) => t.getAttribute('aria-pressed') === 'true');
+    if (!on.some(Boolean)) { msg(`Pick every picture with ${ROUNDS[round][0]} first.`, true); tiles()[0].focus(); return; }
+    id('check').setAttribute('aria-busy', 'true'); later(() => { id('check').removeAttribute('aria-busy'); list.every((w, i) => (w === want) === on[i]) ? ui.setState('passed') : miss(); }, 600);
+  };
+  document.addEventListener('ui:state', () => { halt(); const s = st(); mark(s); id('check').removeAttribute('aria-busy'); if (ways(s)) return; part('puzzle'); misses = 0; draw(0); count(); if (s === 'one-missed') miss(); if (s === 'second-miss') { misses = 1; round = 1; miss(); } });
+</script>
+</body>
+</html>

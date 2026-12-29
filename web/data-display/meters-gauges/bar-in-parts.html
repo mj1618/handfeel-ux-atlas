@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .stage { max-width: 760px; } .hero { max-width: none; gap: 14px; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; font-size: var(--fs-16); line-height: 24px; } .top b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  .parts { position: relative; display: flex; gap: 2px; height: 28px; border-radius: 6px; background: var(--surface); } .parts > button { flex: var(--v) 1 0; min-width: 4px; padding: 0; border: 0; background: var(--_s); cursor: pointer; transition: flex-grow var(--dur-3) var(--ease-out), opacity var(--dur-1); } .parts > .free { flex: var(--v) 1 0; min-width: 0; background: var(--wash-3); transition: flex-grow var(--dur-3) var(--ease-out); } .parts > :first-child { border-radius: 6px 0 0 6px; } .parts > :last-child { border-radius: 0 6px 6px 0; } .parts.has-pick > button:not([aria-pressed="true"]) { background: color-mix(in oklab, var(--_s) 28%, var(--surface)); } .parts > button:focus-visible { outline-offset: 2px; z-index: 1; }
+  .parts > .limit { position: absolute; left: var(--at); top: -5px; bottom: -5px; width: 2px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); } .row { flex: 1; min-width: 0; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 48px; gap: 12px; align-items: center; min-height: 44px; padding: 6px 8px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } div.row { cursor: default; } button.row:hover, .row.is-hot { background: var(--wash-1); } .row[aria-pressed="true"] { background: var(--wash-accent); } .row > i { width: 12px; height: 12px; border-radius: 3px; background: var(--_s); } .row .pct { text-align: right; color: var(--text-muted); } .free-row > i { background: var(--wash-3); box-shadow: inset 0 0 0 1px var(--line-field); }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 40px; } .detail { flex: 1 1 260px; min-width: 0; font-size: var(--fs-14); color: var(--text-muted); } .detail b { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .parts { height: 32px; } .row { grid-template-columns: 12px minmax(0, 1fr) auto; } .row .pct { display: none; } .under { min-height: 84px; align-content: center; } } @media (prefers-reduced-motion: reduce) { .parts > * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><section class="hero" aria-label="Storage by kind">
+  <div class="top"><h2>Storage</h2><span class="num"><b id="fig"></b> of 50 GB</span></div>
+  <div class="parts" id="parts" role="group" aria-label="What fills the storage"></div>
+  <div class="under"><p class="detail" id="detail" aria-live="polite"></p><button class="ui-btn ui-btn--sm" id="empty"></button></div>
+  <ul class="list" id="list"></ul>
+</section></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const n = (v, d = 1) => v.toLocaleString('en-AU', { maximumFractionDigits: d }), cash = (v) => '$' + n(v, 0);
+const word = (tone, text) => `<span class="word is-${tone}">${tone === 'plain' ? '' : icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+const slide = (el, fn) => { const set = () => { el.style.setProperty('--v', (el.value - el.min) / (el.max - el.min) * 100 + '%'); fn(+el.value); }; el.addEventListener('input', set); set(); return (v) => { el.value = v; set(); }; };
+/* Largest first, the bin last. Everything under 2% of the limit goes into "Other", which opens. */
+const LIMIT = 50, KINDS = { default: [['Product photos', 18.4, '4,210 photos'], ['Videos', 9.6, '38 videos'], ['Documents', 6.1, '1,904 documents'], ['Email attachments', 4.3, '812 attachments']], few: [['Documents', 1.2, '140 documents']], 'over-the-limit': [['Product photos', 26.1, '5,870 photos'], ['Videos', 13.2, '51 videos'], ['Documents', 6.1, '1,904 documents'], ['Email attachments', 4.3, '812 attachments']], 'many-kinds': [['Product photos', 18.4, '4,210 photos'], ['Videos', 9.6, '38 videos'], ['Documents', 6.1, '1,904 documents'], ['Email attachments', 2.7, '812 attachments'], ['Fonts and logos', 0.7, '64 files'], ['Labels', 0.5, '2,300 labels'], ['Exports', 0.4, '19 exports']] };
+let kinds, bin, pick, open;
+const detail = () => { const p = parts().find((x) => x.id === pick), sum = used(); $('#detail').innerHTML = p ? `<span><b>${esc(p.name)}</b> ${n(p.v)} GB, ${pct(p.v)} of your space${p.note ? ', ' + p.note : ''}</span>` : sum > LIMIT ? word('bad', `<span style="color:var(--text)">${n(sum - LIMIT)} GB over. New uploads are paused</span>`) : `${n(LIMIT - sum)} GB free`; };
+const used = () => Math.round((kinds.reduce((t, k) => t + k[1], 0) + bin) * 10) / 10, pct = (v) => { const p = v / LIMIT * 100; return p < 1 ? 'under 1%' : Math.round(p) + '%'; };
+function parts() { const big = kinds.filter((k) => k[1] / LIMIT >= 0.02), small = kinds.filter((k) => k[1] / LIMIT < 0.02); const out = big.map((k, i) => ({ id: k[0], name: k[0], v: k[1], note: k[2], s: i + 1 })); if (small.length) out.push({ id: 'Other', name: `Other, ${small.length} kinds`, v: Math.round(small.reduce((t, k) => t + k[1], 0) * 10) / 10, small, s: 5 }); if (bin) out.push({ id: 'Bin', name: 'Bin', v: bin, note: 'deleted for good after 30 days', s: 0, bin: true }); return out; }
+function draw() {
+  const list = parts(), sum = used(), free = Math.max(0, LIMIT - sum); $('#fig').textContent = n(sum);
+  const host = $('#parts'); host.classList.toggle('has-pick', !!pick);
+  host.innerHTML = list.map((p) => `<button type="button" class="ui-s${p.s}" data-id="${esc(p.id)}" aria-pressed="${p.id === pick}" style="--v:${p.v}" tabindex="-1" aria-label="${esc(p.name)}, ${n(p.v)} GB"></button>`).join('') + (free ? `<span class="free" style="--v:${free}" title="Free, ${n(free)} GB"></span>` : sum > LIMIT ? `<span class="limit" style="--at:${LIMIT / sum * 100}%"></span>` : '');
+  $('#list').innerHTML = list.map((p) => `<li><button type="button" class="row ui-s${p.s}" data-id="${esc(p.id)}" aria-pressed="${p.id === pick}"><i></i><span>${esc(p.name)}</span><span class="num">${n(p.v)} GB</span><span class="pct num">${pct(p.v)}</span></button></li>` + (p.small && pick === 'Other' ? p.small.map((k) => `<li><div class="row"><i style="background:none"></i><span class="ui-muted">${k[0]}</span><span class="num ui-muted">${n(k[1])} GB</span><span class="pct num">${pct(k[1])}</span></div></li>`).join('') : '')).join('') + `<li><div class="row free-row"><i></i><span>Free</span><span class="num">${n(free)} GB</span><span class="pct num">${Math.round(free / LIMIT * 100)}%</span></div></li>`;
+  $('#empty').hidden = !bin; $('#empty').textContent = `Empty bin, frees ${n(bin)} GB`; detail();
+}
+function choose(id, focus) { pick = pick === id ? null : id; draw(); if (focus) $$('#list button.row').find((b) => b.dataset.id === id)?.focus({ preventScroll: true }); }
+$('#empty').onclick = () => { const was = bin; bin = 0; if (pick === 'Bin') pick = null; draw(); $('#list button.row').focus(); ui.toast(`Bin emptied. ${n(was)} GB more space`, { action: 'Undo', onAction() { bin = was; draw(); } }); };
+$('#list').onclick = (e) => { const b = e.target.closest('button.row'); if (b) choose(b.dataset.id, true); };
+$('#parts').onclick = (e) => { const b = e.target.closest('button'); if (b) choose(b.dataset.id, true); };
+for (const [a, b] of [['#parts', '#list'], ['#list', '#parts']]) $(a).addEventListener('pointerover', (e) => { const id = e.target.closest('[data-id]')?.dataset.id; $$('#list .row').forEach((r) => r.classList.toggle('is-hot', !!id && r.dataset.id === id)); });
+$('#parts').addEventListener('pointerleave', () => $$('.is-hot').forEach((r) => r.classList.remove('is-hot')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pick) choose(pick, true); });
+document.addEventListener('ui:state', () => { kinds = KINDS[ui.state] || KINDS.default; bin = ui.state === 'few' ? 0 : 2.8; pick = ui.state === 'one-chosen' ? 'Videos' : null; draw(); });
+</script>
+</body>
+</html>

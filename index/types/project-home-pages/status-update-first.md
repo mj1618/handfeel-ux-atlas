@@ -92,9 +92,9 @@ The update comes first and reads like a message. Replies and earlier updates fol
 - [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Project card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.
 - Alternative to [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - Alternative to [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
-- Alternative to [Client status report](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
 
 ## Tested by agents, not by people
 

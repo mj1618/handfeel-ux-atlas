@@ -84,6 +84,7 @@ The same at full width. Free names wrap, each 36 px high with a 44 px target. No
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - Alternative to [Username field](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/username-field.md) in Name, email, username and web address fields: It suggests a username from your name, checks it and offers free ones.
+- Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/copies-until-changed.md) in Fields that depend on other fields: Writes itself from another field as you type there, and stops as soon as you edit it.
 - Alternative to [Short address made from the title](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields/short-address-field.md) in Name, email, username and web address fields: The address writes itself from the title until you change it (also called a slug).
 
 ## Tested by agents, not by people

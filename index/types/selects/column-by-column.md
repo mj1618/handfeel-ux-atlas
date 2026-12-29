@@ -101,6 +101,7 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
+- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
 
 ## Tested by agents, not by people
 

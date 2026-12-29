@@ -86,6 +86,7 @@ Rows are at least 64 px high and the whole row ticks, except the small button. N
 - [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 
 ## Tested by agents, not by people

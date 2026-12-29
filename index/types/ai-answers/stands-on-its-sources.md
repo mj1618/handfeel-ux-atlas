@@ -93,7 +93,7 @@ One column. A pill opens a sheet from the bottom with the statement, the marked 
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - Alternative to [Feedback on an answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/rate-the-answer.md): Thumb up or down under the answer. Thumb down asks what was wrong, in one short form.
 - Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md): A small label says what AI made. Press it for what it used, when, and who checked it.
-- Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
+- Alternative to [Summarize button with side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-on-request.md) in AI summaries: Press Summarize and it opens in a panel beside the text, short or detailed.
 
 ## Tested by agents, not by people
 

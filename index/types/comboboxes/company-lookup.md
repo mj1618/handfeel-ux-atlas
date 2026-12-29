@@ -103,6 +103,8 @@ The search opens as a full screen: back arrow, text box, both groups, then “En
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+- Alternative to [Autofill from a chosen record](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
+- Alternative to [Picture found from email or website](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/picture-from-email-or-website.md) in Profile picture and photo fields: Type an email or web address and the photo or logo appears by itself, ready to keep or remove.
 
 ## Tested by agents, not by people
 

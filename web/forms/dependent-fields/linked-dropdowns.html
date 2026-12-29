@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked dropdowns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 36px 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 560px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; }
+  .ui-help .ui-link { white-space: normal; text-align: start; padding-block: 4px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } }
+  .set { display: grid; gap: 16px; }
+  .wait { display: inline-flex; align-items: center; gap: 8px; }
+  .told { display: flex; gap: 6px; } .told .ui-icon { flex: none; margin-top: 1px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Linked dropdowns</h1>
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Nothing chosen: the second waits</h2><div class="set" data-set='{}'></div></section>
+  <section><h2 class="cap">First chosen: only what fits</h2><div class="set" data-set='{"a":"Australia"}'></div></section>
+  <section><h2 class="cap">Both chosen</h2><div class="set" data-set='{"a":"Australia","b":"Victoria"}'></div></section>
+  <section><h2 class="cap">First changed: the second is emptied</h2><div class="set" data-set='{"a":"Australia","b":"Victoria","then":"Canada"}'></div></section>
+  <section><h2 class="cap">Only one fits: chosen for you</h2><div class="set" data-set='{"a":"Monaco"}'></div></section>
+  <section><h2 class="cap">Nothing to choose: the field goes</h2><div class="set" data-set='{"a":"Singapore"}'></div></section>
+</div>
+<form class="one ui-stack ui-stack--lg" id="one" data-ui-when="three-levels first-changed loading failed" hidden novalidate>
+  <div class="set" id="big"></div>
+  <div><button class="ui-btn ui-btn--primary">Save delivery area</button></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* What the second list is called, and what is in it. The third level is the depot that serves the place. */
+const PLACES = {
+  Australia: { what: 'State or territory', list: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'] },
+  Canada: { what: 'Province or territory', list: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'] },
+  Monaco: { what: 'Municipality', list: ['Monaco'] },
+  'New Zealand': { what: 'Region', list: ['Auckland', 'Bay of Plenty', 'Canterbury', 'Gisborne', 'Hawke’s Bay', 'Manawatū-Whanganui', 'Marlborough', 'Nelson', 'Northland', 'Otago', 'Southland', 'Taranaki', 'Tasman', 'Waikato', 'Wellington', 'West Coast'] },
+  Singapore: { what: '', list: [] },
+};
+const DEPOTS = { Victoria: ['Dandenong', 'Geelong', 'Laverton North'], 'New South Wales': ['Newcastle', 'Wetherill Park'], Queensland: ['Rocklea', 'Townsville'], Ontario: ['Mississauga', 'Ottawa'], Quebec: ['Laval'], Auckland: ['East Tāmaki', 'Penrose'], Canterbury: ['Hornby'] };
+const depots = (b) => DEPOTS[b] || ['Central depot'];
+const an = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w.toLowerCase();
+let n = 0;
+
+/* One set of linked fields. The elements are made once; only the options and the lines of text change. */
+function linked(root, o = {}) {
+  const id = 's' + ++n, delay = o.delay ?? 0, seen = {};
+  const field = (k, label) => `<div class="ui-field" data-f="${k}"><label class="ui-label" for="${id}${k}">${label}</label><span class="ui-select"><select id="${id}${k}" aria-describedby="${id}${k}h"></select></span><p class="ui-help" id="${id}${k}h" hidden></p></div>`;
+  root.innerHTML = field('a', 'Country') + field('b', 'State') + (o.levels === 3 ? field('c', 'Depot') : '');
+  const F = {}; for (const f of root.children) F[f.dataset.f] = { box: f, label: f.querySelector('label'), sel: f.querySelector('select'), help: f.querySelector('p') };
+  const { a, b, c } = F; let timer;
+  const tell = (f, html, kind) => { f.help.hidden = !html; f.help.innerHTML = html || ''; f.help.className = kind === 'bad' ? 'ui-error' : 'ui-help'; if (kind === 'bad') f.sel.setAttribute('aria-invalid', 'true'); else f.sel.removeAttribute('aria-invalid'); };
+  const told = (t, i = 'info') => `<span class="told">${ui.icon(i, 'sm')}<span>${t}</span></span>`;
+  const fill = (f, first, list, value = '') => { f.sel.innerHTML = (first ? `<option value="">${first}</option>` : '') + list.map((x) => `<option>${ui.escape(x)}</option>`).join(''); f.sel.value = value; };
+
+  function second(place, had) {
+    const p = PLACES[place], back = seen[place] || '';
+    b.box.hidden = !p.list.length; if (!p.list.length) b.sel.innerHTML = ''; b.label.textContent = p.what; b.sel.disabled = false;
+    if (!p.list.length) { tell(b); tell(a, `Orders to ${place} need no state or region.`); third(place); return; }
+    if (p.list.length === 1) { fill(b, '', p.list, p.list[0]); tell(b, `The only one in ${place}`); third(p.list[0]); return; }
+    fill(b, `Choose ${an(p.what)}`, p.list, back);
+    if (back) tell(b, had && had !== back ? told(`${back} is back, as you had it before.`) : '');
+    else tell(b, had && !p.list.includes(had) ? told(`${had} is not in ${place}. Choose again.`) : `${p.list.length} in ${place}`);
+    third(b.sel.value);
+  }
+  function third(value) {
+    if (!c) return; const had = c.sel.value;
+    if (!value) { fill(c, a.sel.value ? `Choose ${an(PLACES[a.sel.value].what)} first` : 'Choose a country first', []); c.sel.disabled = true; tell(c); return; }
+    const list = depots(value); c.sel.disabled = false;
+    if (list.length === 1) { fill(c, '', list, list[0]); tell(c, `The only depot for ${value}`); return; }
+    fill(c, 'Choose a depot', list, list.includes(had) ? had : ''); tell(c, had && !list.includes(had) ? told(`${had} does not serve ${value}. Choose again.`) : '');
+  }
+  function first(place, had) {
+    clearTimeout(timer); tell(a);
+    if (!place) { b.box.hidden = false; b.label.textContent = 'State'; fill(b, 'Choose a country first', []); b.sel.disabled = true; tell(b); third(''); return; }
+    if (!delay) return second(place, had);
+    b.box.hidden = false; b.label.textContent = PLACES[place].what || 'State'; fill(b, `Loading the list for ${place}`, []); b.sel.disabled = true; if (c) third('');
+    tell(b, '<span class="wait"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>One moment</span>');
+    timer = setTimeout(() => {
+      if (o.fail) { o.fail = false; fill(b, 'List not loaded', []); tell(b, `${ui.icon('alert', 'sm')}<span>The list for ${place} did not load. <button type="button" class="ui-link" data-again>Try again</button></span>`, 'bad'); b.sel.removeAttribute('aria-invalid'); b.help.querySelector('[data-again]').onclick = () => { first(place, had); ui.say('Loading'); }; return; }
+      second(place, had);
+    }, delay);
+  }
+  fill(a, 'Choose a country', Object.keys(PLACES), o.a || ''); let was = o.a || '';
+  if (o.a) { if (o.b) seen[o.a] = o.b; const d = delay; if (o.b) second(o.a); else first(o.a); } else first('');
+  if (o.c) c.sel.value = o.c;
+  const change = () => {
+    const had = b.sel.value; if (was && had) seen[was] = had; was = a.sel.value; first(was, had);
+    clearTimeout(root._say); root._say = setTimeout(() => { const t = b.box.hidden ? a.help.textContent : b.help.textContent; if (t) ui.say(t); }, 500);
+  };
+  a.sel.addEventListener('change', change);
+  b.sel.addEventListener('change', () => { seen[a.sel.value] = b.sel.value; tell(b, b.sel.value ? '' : `${PLACES[a.sel.value].list.length} in ${a.sel.value}`); third(b.sel.value); });
+  c?.sel.addEventListener('change', () => tell(c));
+  if (o.then) { a.sel.value = o.then; change(); }
+  /* Saving: the first empty field gets the message and the focus */
+  root.check = () => {
+    for (const [f, text] of [[a, 'Choose a country'], [b, a.sel.value && PLACES[a.sel.value].what ? `Choose ${an(PLACES[a.sel.value].what)} in ${a.sel.value}` : ''], [c, 'Choose a depot']]) {
+      if (!f || f.box.hidden || f.sel.disabled || f.sel.value) continue;
+      tell(f, `${ui.icon('alert', 'sm')}<span>${text}</span>`, 'bad'); f.sel.focus(); return '';
+    }
+    if (b.sel.disabled && !b.box.hidden) { b.help.querySelector('button')?.focus(); return ''; }
+    return [c?.sel.value, b.box.hidden ? '' : b.sel.value, a.sel.value].filter(Boolean).join(', ');
+  };
+}
+document.querySelectorAll('[data-set]').forEach((r) => linked(r, JSON.parse(r.dataset.set)));
+document.addEventListener('ui:state', () => {
+  const o = { 'three-levels': { a: 'Australia', b: 'Victoria', c: 'Laverton North' }, 'first-changed': { a: 'Australia', b: 'Victoria', c: 'Geelong', then: 'Canada' }, loading: { a: 'Canada', delay: 6000 }, failed: { a: 'Canada', delay: 900, fail: true } }[ui.state];
+  if (o) linked(document.getElementById('big'), { levels: 3, ...o });
+});
+document.getElementById('one').addEventListener('submit', (e) => { e.preventDefault(); const t = document.getElementById('big').check(); if (t) ui.toast(`Saved: ${t}`, { kind: 'good' }); });
+</script>
+</body>
+</html>

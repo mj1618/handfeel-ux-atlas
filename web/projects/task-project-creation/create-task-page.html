@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create task on a full page with a template</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+/* the page */
+  body { background: var(--surface); }
+  .pg { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; } .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; } .pg p { margin: 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px 48px; align-items: start; margin-top: 20px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .main { display: grid; gap: 20px; min-width: 0; } .side { display: grid; gap: 16px; padding-left: 24px; border-left: 1px solid var(--line); }
+  .like { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .like ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 4px; } .facts { margin-top: 24px; }
+  #made .ui-dl { max-width: 640px; } #made dd { overflow-wrap: anywhere; white-space: pre-line; text-align: left; }
+  .file { display: flex; align-items: center; gap: 8px; margin-top: 8px !important; font-size: var(--fs-13); overflow-wrap: anywhere; }
+  @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 639px) { .pg { padding: 20px 16px 32px; } .kinds { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <form id="f" novalidate>
+    <h1>New task</h1>
+    <div class="split">
+      <div class="main">
+        <div class="kinds" role="radiogroup" aria-label="Template">
+          <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="bug" checked><span class="ui-choice__text"><b>Bug report</b><span class="ui-small ui-muted">Something does not work</span></span></label>
+          <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="text"><span class="ui-choice__text"><b>Change request</b><span class="ui-small ui-muted">New text or picture</span></span></label>
+          <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="blank"><span class="ui-choice__text"><b>Blank</b><span class="ui-small ui-muted">Title and description</span></span></label></div>
+        <div class="ui-field"><label class="ui-label" for="t">Title</label><input class="ui-input" id="t" autocomplete="off"><p class="ui-error" id="t-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what this is about</span></p></div>
+        <div class="like" id="like" hidden></div>
+        <div data-for="bug text" class="ui-field"><label class="ui-label" for="page">Which page? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="page" placeholder="bellbird.example/contact" autocomplete="off"></div>
+        <div data-for="bug" class="ui-field"><label class="ui-label" for="what">What happened?</label><textarea class="ui-textarea" id="what" rows="3" aria-describedby="what-h"></textarea><p class="ui-help" id="what-h">What you did, and what you saw.</p><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Write what you did and what you saw</span></p></div>
+        <div data-for="bug" class="ui-field"><label class="ui-label" for="want">What should have happened? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="want" rows="2"></textarea></div>
+        <div data-for="text" class="ui-field" hidden><label class="ui-label" for="now">Text now <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="now" rows="2"></textarea></div>
+        <div data-for="text" class="ui-field" hidden><label class="ui-label" for="then">New text</label><textarea class="ui-textarea" id="then" rows="3"></textarea><p class="ui-error" id="then-e" hidden><i data-ui-icon="alert sm"></i><span>Paste or write the new text</span></p></div>
+        <div data-for="blank" class="ui-field" hidden><label class="ui-label" for="desc">Description <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="desc" rows="6"></textarea></div>
+        <div data-for="bug text"><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Add a screenshot</b><span>or drop it here</span><input type="file" accept="image/*" multiple aria-label="Add a screenshot"></label><div id="files"></div></div>
+      </div>
+      <div class="side">
+        <div class="ui-field"><label class="ui-label" for="proj">Project</label><span class="ui-select"><select id="proj"><option>Bellbird Primary School website</option><option>Online shop for Harbour Bakery</option><option>Brand refresh for Okafor and Daughters</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="who">Person</label><span class="ui-select"><select id="who"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date id="duebox"><input class="ui-input" id="due" data-min="2026-12-28" placeholder="No date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="p">Priority</label><span class="ui-select"><select id="p"><option>No priority</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select></span></div>
+      </div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="go">Create task</button><button type="button" class="ui-btn" id="cancel">Cancel</button><span class="ui-small ui-muted" id="saved" aria-live="polite"></span></div>
+    </div>
+  </form>
+  <section id="made" hidden></section>
+</main>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const OLD = ['Fix the contact form on the Bellbird site', 'Contact page shows the old phone number', 'Design the new home page', 'Move the site to the new server', 'Write the text for the pricing page'];
+const NEED = { bug: ['t', 'what'], text: ['t', 'then'], blank: ['t'] }, START = { bug: { who: '', p: 'High' }, text: { who: 'priya', p: 'No priority' }, blank: { who: '', p: 'No priority' } };
+const f = $('#f'), made = $('#made'), kind = () => new FormData(f).get('k'); let touched = new Set(), files = [], timer = 0;
+$('#who').innerHTML = `<option value="">Nobody yet</option>${Object.entries(TEAM).map(([k, m]) => `<option value="${k}">${m[0]}</option>`).join('')}`;
+/* another template changes the questions; what was typed stays, and so does a person or priority chosen by hand */
+function setKind() { const k = kind(); $$('[data-for]').forEach((el) => { el.hidden = !el.dataset.for.split(' ').includes(k); }); for (const id of ['who', 'p']) if (!touched.has(id)) $(`#${id}`).value = START[k][id]; }
+$$('input[name="k"]').forEach((r) => r.addEventListener('change', setKind));
+for (const id of ['who', 'p']) $(`#${id}`).addEventListener('change', () => touched.add(id));
+const wrong = (id, on) => { const el = $(`#${id}`); $(`#${id}-e`).hidden = !on; el.setAttribute('aria-invalid', on); on ? el.setAttribute('aria-describedby', `${id}-e`) : el.removeAttribute('aria-describedby'); };
+['t', 'what', 'then'].forEach((id) => $(`#${id}`).addEventListener('input', (e) => { if (e.target.value.trim()) wrong(id, false); }));
+$('#t').addEventListener('input', () => {
+  const words = $('#t').value.toLowerCase().split(/\W+/).filter((w) => w.length > 3), hit = words.length ? OLD.filter((o) => words.filter((w) => o.toLowerCase().includes(w)).length >= Math.min(2, words.length)).slice(0, 3) : [];
+  $('#like').hidden = !hit.length; $('#like').innerHTML = hit.length ? `<b>${hit.length === 1 ? 'One open task looks' : `${hit.length} open tasks look`} like this</b><ul>${hit.map((h) => `<li><button type="button" class="ui-link" data-old>${ui.escape(h)}</button></li>`).join('')}</ul>` : '';
+});
+$('#like').addEventListener('click', (e) => { const b = e.target.closest('[data-old]'); if (b) ui.toast(`Opens “${b.textContent}” in a new tab. Your text stays here.`); });
+f.addEventListener('input', () => { clearTimeout(timer); $('#saved').textContent = ''; timer = setTimeout(() => { $('#saved').textContent = 'Draft saved'; }, 900); });
+$('#drop').addEventListener('ui:files', (e) => { files.push(...e.detail.files.map((x) => x.name)); $('#files').innerHTML = files.map((n) => `<p class="file">${ui.icon('image', 'sm')}${ui.escape(n)}</p>`).join(''); });
+function check() { const bad = NEED[kind()].filter((id) => !$(`#${id}`).value.trim()); NEED[kind()].forEach((id) => wrong(id, bad.includes(id))); if (bad[0]) $(`#${bad[0]}`).focus(); return !bad.length; }
+function show() {
+  const v = (id) => $(`#${id}`).value.trim(), k = kind(), d = $('#duebox').uiValue, parts = { bug: [['Page', 'page'], ['What happened', 'what'], ['What should have happened', 'want']], text: [['Page', 'page'], ['Text now', 'now'], ['New text', 'then']], blank: [['Description', 'desc']] }[k].filter(([, id]) => v(id));
+  f.hidden = true; made.hidden = false; clearTimeout(timer);
+  made.innerHTML = `<p class="ui-small ui-muted">Task 148, created just now</p><h1 tabindex="-1">${ui.escape(v('t'))}</h1><div class="facts"><dl class="ui-dl ui-dl--start">${parts.map(([n, id]) => `<dt>${n}</dt><dd>${ui.escape(v(id))}</dd>`).join('')}${files.length ? `<dt>Files</dt><dd>${files.map(ui.escape).join(', ')}</dd>` : ''}<dt>Project</dt><dd>${v('proj')}</dd><dt>Person</dt><dd>${v('who') ? TEAM[v('who')][0] : 'Nobody yet'}</dd><dt>Due</dt><dd>${d ? long(d) : 'No date'}</dd><dt>Priority</dt><dd>${v('p')}</dd></dl></div><div class="acts facts"><button type="button" class="ui-btn" id="again">New task</button><button type="button" class="ui-btn ui-btn--ghost" data-ui-copy="bellbird.example/tasks/148">Copy link</button></div>`;
+  $('h1', made).focus(); $('#again').addEventListener('click', () => { reset(); $('#t').focus(); });
+}
+function reset() { f.reset(); touched = new Set(); files = []; $('#files').innerHTML = ''; $('#duebox').uiSet?.(''); f.hidden = false; made.hidden = true; $('#like').hidden = true; ['t', 'what', 'then'].forEach((id) => wrong(id, false)); $('#saved').textContent = ''; setKind(); }
+f.addEventListener('submit', (e) => { e.preventDefault(); if (!check()) return; $('#go').setAttribute('aria-busy', true); setTimeout(() => { $('#go').removeAttribute('aria-busy'); show(); }, 400); });
+$('#cancel').addEventListener('click', () => { const all = $$('input:not([type="file"]), textarea, select', f), was = all.map((x) => x.type === 'radio' ? x.checked : x.value), had = $('#t').value.trim(), by = touched; reset(); $('#t').focus();
+  if (had) ui.toast('Kept as a draft for 7 days', { action: 'Open it', onAction() { all.forEach((x, i) => { if (x.type === 'radio') x.checked = was[i]; else x.value = was[i]; }); touched = by; setKind(); all.forEach((x, i) => { if (x.matches('select')) x.value = was[i]; }); $('#t').focus(); } }); });
+function start() { reset(); if (ui.state === 'default') return; if (ui.state === 'missing') { $('#t').value = 'Contact form shows an error'; return void check(); } $('#t').value = 'Contact form shows an error after Send'; $('#page').value = 'bellbird.example/contact'; $('#what').value = 'I filled in the form and pressed Send. A white page came up.'; $('#want').value = 'A short thank-you, and a message in the office inbox.'; $('#who').value = 'malik'; $('#duebox').uiSet?.(day(1)); show(); }
+setKind(); addEventListener('load', () => { start(); document.addEventListener('ui:state', start); });
+</script>
+</body>
+</html>

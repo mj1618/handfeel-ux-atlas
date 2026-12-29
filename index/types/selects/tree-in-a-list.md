@@ -103,6 +103,7 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 - [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md): Each option shows a second line, a price, or why it is unavailable.
+- Alternative to [Linked dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/linked-dropdowns.md) in Fields that depend on other fields: The second list waits for the first, then shows only what fits.
 - Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md) in Trees and reordering: Choose the new folder in a dialog, with recent ones first and the full path shown.
 
 ## Tested by agents, not by people

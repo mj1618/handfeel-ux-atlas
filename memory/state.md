@@ -28,7 +28,9 @@ Met while building wave 2 (2026-12-29), each by two or more builders:
 - **`ui-tabs`** has a negative side margin: sideways scroll in an edge-to-edge panel. Every `role=tablist` with `aria-controls` hides its other panels.
 - **A width on `ui-menu--sheet` or `ui-popover--sheet`** also applies to the phone sheet. Put it in a media query.
 - **`mark`** is bold and underlined without a ground; there is no highlighter colour.
-- **Missing icons and parts:** play, plain pause, speaker, filled star, heart and bookmark, fingerprint, locate, palette; a count on the corner of an icon; a colour swatch; caution text under a field; field joined to a button.
+- **`ui.show()` from a button:** pressing the button again closes and reopens the popover; during a long press it closes when the finger lifts.
+- **`<i data-ui-icon>` becomes an `<svg>` after the page script ran**, so its id, style and `hidden` are lost.
+- **Missing icons and parts:** camera, play, plain pause, speaker, filled star, heart and bookmark, fingerprint, locate, palette; a count on the corner of an icon; a colour swatch; caution text under a field; field joined to a button.
 
 ## Faults in the test tools
 

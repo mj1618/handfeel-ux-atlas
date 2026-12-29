@@ -95,8 +95,8 @@ The answer with its groups is the first screen. A group opens its messages as a 
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-by-question.md) in AI summaries: Answers three fixed questions beside the original; press an answer to see its place.
 - Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
-- Alternative to [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 
 ## Tested by agents, not by people
 

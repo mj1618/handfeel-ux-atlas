@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due date chip and menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+.pick { width: 288px; } .pick__list { display: grid; padding: 6px; } .pick__list .ui-menu__item { width: 100%; }
+  .pick__list .ui-menu__item > span:first-of-type { flex: 1; } .pick__list hr { margin: 6px 0; }
+  .pick .ui-cal { padding: 4px 12px 12px; } .pick .ui-menu__item[aria-pressed="true"] { background: var(--wash-accent); }
+  @media (max-width: 639px) { .pick { width: 100%; } }
+/* the due date */
+  .looks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 24px; margin: 0; }
+  .looks > div { display: grid; gap: 6px; justify-items: start; align-content: start; min-width: 0; } .looks .cap { margin: 0; }
+  .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 20px 8px; }
+  .t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; min-height: 52px; padding: 8px 0; } .t + .t { border-top: 1px solid var(--line); }
+  .t > span { overflow-wrap: anywhere; }
+  .type { padding: 10px 10px 4px; } .pick__late { padding: 10px 14px 0; font-size: var(--fs-13); color: var(--bad); }
+  .stage { max-width: 960px; }
+  @media (max-width: 899px) { .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } .sheet { margin: 0 -16px; border-width: 1px 0; border-radius: 0; padding: 8px 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">The words change as the day comes near</h2><div class="looks" id="looks"></div></section>
+  <section><h2 class="cap">In a list</h2><div class="sheet" id="tasks"></div></section>
+</main>
+<div class="ui-popover ui-popover--sheet ui-popover--flush pick" id="duepick" popover aria-label="Due date">
+  <p class="pick__late" id="late" hidden></p>
+  <div class="type"><input class="ui-input" id="typed" aria-label="Type a due date" placeholder="Type a date: fri, 14 jan, +10" autocomplete="off"></div>
+  <div class="pick__list" id="duelist"></div>
+  <div class="ui-cal" data-ui-calendar id="duecal" hidden></div>
+</div>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const LOOKS = [
+  ['Nothing set', { due: '' }], ['More than a week away', { due: day(17) }], ['Within a week', { due: day(4) }], ['Tomorrow', { due: day(1) }], ['Today', { due: day(0) }],
+  ['Late', { due: day(-5) }], ['Done: no colour', { due: day(-5), done: true }], ['With a time', { due: day(0), at: '3:00 pm' }], ['From and to', { from: day(8), due: day(11) }], ['Repeats', { due: day(7), every: 'every Monday' }]
+];
+const TASKS = [['Fix the contact form on the Bellbird site', { due: day(-5) }], ['Send the proposal to Okafor and Daughters', { due: day(0) }], ['Design the new home page', { due: day(4) }], ['Collect logos and photos from the client', { due: '' }], ['Check that every old page address still leads somewhere sensible after the move', { due: day(17) }]];
+function chip(x) {
+  const d = due(x.due, x.done), text = x.from ? `${short(x.from).split(' ')[0]} to ${short(x.due)}` : d.text + (x.at ? `, ${x.at}` : ''), icon = ui.icon(x.done ? 'check' : x.every ? 'refresh' : 'calendar');
+  if (ui.state === 'view-only') return `<span class="chip chip--${d.kind} chip--read" title="${d.full}">${icon}${text}</span>`;
+  return `<button type="button" class="chip chip--${d.kind}" aria-haspopup="dialog" title="${d.full}${x.every ? `, ${x.every}` : ''}" aria-label="Due ${d.full}${x.at ? ` at ${x.at}` : ''}${d.kind === 'bad' ? `, ${d.text}` : ''}${x.every ? `, ${x.every}` : ''}. Change">${icon}${text}</button>`;
+}
+function draw() {
+  $('#looks').innerHTML = LOOKS.map(([c, x], i) => `<div data-l="${i}">${chip(x)}<span class="cap">${c}</span></div>`).join('');
+  $('#tasks').innerHTML = TASKS.map(([t, x], i) => `<div class="t" data-t="${i}"><span>${ui.escape(t)}</span>${chip(x)}</div>`).join('');
+}
+/* one menu for every due date: likely days first, the calendar one press away */
+let dueNow = null;
+const duepick = document.getElementById('duepick'), duelist = document.getElementById('duelist'), duecal = document.getElementById('duecal');
+function drawDue(value) {
+  const monday = day(((8 - today.getDay()) % 7) || 7), rows = [['Today', day(0)], ['Tomorrow', day(1)], ['This Friday', day((5 - today.getDay() + 7) % 7)], ['Next week', monday], ['In two weeks', D.iso(D.addDays(D.fromIso(monday), 7))]];
+  duelist.innerHTML = rows.map(([t, v]) => `<button type="button" class="ui-menu__item" data-day="${v}" aria-pressed="${v === value}"><span>${t}</span><span class="ui-menu__end">${long(v)}</span></button>`).join('')
+    + `<hr class="ui-divider"><button type="button" class="ui-menu__item" data-cal aria-expanded="false"><i data-ui-icon="calendar"></i><span>Pick a date</span></button>`
+    + (value ? `<button type="button" class="ui-menu__item" data-day=""><i data-ui-icon="x"></i><span>No date</span></button>` : '');
+  duecal.hidden = true; duelist.hidden = false;
+}
+let dueShut = [null, 0]; duepick.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') dueShut = [dueNow?.button, performance.now()]; });
+function openDue(button, value, set) {
+  if (dueShut[0] === button && performance.now() - dueShut[1] < 250) return; // the second press on the button closes it
+  dueNow = { button, value, set }; drawDue(value); ui.show(duepick, button, { align: 'start' }); queueMicrotask(() => { ui.enhance(duelist); ($('[aria-pressed="true"]', duelist) || $('button', duelist)).focus(); }); }
+function setDue(v) { ui.hide(duepick); dueNow?.set(v); }
+duelist.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.day !== undefined) return setDue(b.dataset.day);
+  duelist.hidden = true; duecal.hidden = false; duecal.uiSet?.(dueNow.value || day(0)); $('.ui-cal__day[tabindex="0"]', duecal)?.focus();
+});
+duelist.addEventListener('keydown', (e) => {
+  const all = $$('button', duelist), i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+});
+duecal.addEventListener('ui:change', (e) => setDue(e.detail.value));
+const typed = $('#typed'), late = $('#late');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.chip'); if (!b) return;
+  const at = b.closest('[data-l], [data-t]'), key = at.dataset.t ? `[data-t="${at.dataset.t}"]` : `[data-l="${at.dataset.l}"]`, x = at.dataset.t ? TASKS[at.dataset.t][1] : LOOKS[at.dataset.l][1];
+  const d = due(x.due, x.done); typed.value = ''; late.hidden = d.kind !== 'bad'; late.textContent = `Was due ${d.full}: ${d.text.toLowerCase()}`; typed.parentElement.hidden = false;
+  openDue(b, x.due, (v) => { const was = { ...x }, put = () => { $(key).querySelector('.chip').outerHTML = chip(x); $(`${key} .chip`).focus({ preventScroll: true }); };
+    if (v === was.due) return b.focus(); x.due = v; delete x.from; if (!v) { delete x.at; delete x.every; } put(); ui.toast(v ? `Due ${long(v)}` : 'Date removed', { action: 'Undo', onAction() { Object.assign(x, was); put(); } }); });
+});
+/* typing shows what was understood as the only row; Enter takes it */
+typed.addEventListener('input', () => {
+  const q = typed.value.trim(); if (!q) return drawDue(dueNow.value);
+  let d = D.parse(q, today); if (d && d < today && !/\d{4}|\d\D+\d+\D+\d|yes|last|-/.test(q)) d = D.addMonths(d, 12); // “14 jan” without a year is the next one
+  const v = d && D.iso(d); duecal.hidden = true; duelist.hidden = false;
+  duelist.innerHTML = v ? `<button type="button" class="ui-menu__item" data-day="${v}" aria-pressed="true"><span>${DAY[d.getDay()]} ${short(v)}</span><span class="ui-menu__end">${away(v) < 0 ? 'In the past' : away(v) === 0 ? 'Today' : away(v) === 1 ? 'Tomorrow' : `In ${away(v)} days`}</span></button>` : `<p class="ui-menu__none">Try a day like fri, 14 jan or +10</p>`;
+  if (v) ui.say(`${long(v)}`);
+});
+typed.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('button', duelist)?.focus(); } if (e.key === 'Enter') { e.preventDefault(); const b = typed.value.trim() && $('[data-day]', duelist); if (b) b.click(); } });
+document.addEventListener('ui:state', draw); draw();
+const show = () => $('[data-t="1"] .chip').click();
+if (window.hf?.preview || ui.state === 'menu-open') addEventListener('load', () => setTimeout(show, 60));
+document.addEventListener('ui:state', () => { if (ui.state === 'menu-open' && document.readyState === 'complete') show(); });
+</script>
+</body>
+</html>

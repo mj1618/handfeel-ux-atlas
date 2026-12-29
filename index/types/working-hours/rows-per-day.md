@@ -92,6 +92,7 @@ The day, the plus and the copy button share a line, with the time fields under i
 - [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
 - Alternative to [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
+- Alternative to [Weekday picker](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/weekday-picker.md) in Repeat and weekday pickers: Seven buttons, one per day. Press the days you want.
 
 ## Tested by agents, not by people
 

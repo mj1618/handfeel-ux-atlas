@@ -79,3 +79,4 @@ The page fills the screen, the facts stand one below the other, and the saved li
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 - [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
+- Alternative to [Create project, name first](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-name-first.md) in Create task and create project forms: One field for the name; people, dates and tasks are added inside the new, empty project.

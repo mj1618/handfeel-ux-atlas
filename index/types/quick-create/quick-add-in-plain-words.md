@@ -84,3 +84,4 @@ A sheet right above the keyboard. The line wraps, the marks stand below it, and 
 - [Multi-step command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
 - [Add row in the list](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.

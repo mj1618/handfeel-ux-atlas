@@ -49,7 +49,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Video section `video-section` | section | 61 | built | `videos-in-pages` | 5 of 5 | A film about the product or place inside a page |
 | Opening hours `opening-hours` | component | 60 | reviewed | `local-business-pages` `footers` | 2 of 8 | Open now or not, times per day and exceptions |
 | Single service page `service-detail-page` | page | 60 | built | `services-pages` | 1 of 3 | One service in full: for whom, steps, time, cost, who does it |
-| Shared link page `shared-item-page` | page | 60 | mapped |  | 0 of 5 | What a stranger sees when they open a link |
+| Shared link page `shared-item-page` | page | 60 | built | `shared-item-pages` | 5 of 5 | What a stranger sees when they open a link |
 | Shop admin order screens `shop-orders-screen` | screen | 60 | reviewed | `shop-orders-screen` | 5 of 5 | Orders to pack, send and solve, as whole screens |
 | Social links `social-links` | component | 60 | built | `text-links` | 2 of 4 | Links to a firm's or person's accounts |
 | App download page `app-landing-page` | page | 59 | built | `app-download-designs` | 5 of 5 | Sells a phone app and leads to the stores |
@@ -127,7 +127,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | One-job tool page `tool-pages` | page | 47 | mapped |  | 0 of 4 | Put something in, get the result, no account |
 | Agency website `agency-website` | page | 46 | reviewed | `portfolio-pages` | 1 of 3 | Whole site: work, services, clients and a brief |
 | AI product website `ai-product-website` | page | 46 | mapped |  | 1 of 3 | Whole site: what the AI does, a try, limits and prices |
-| Download page `download-page` | page | 46 | mapped |  | 0 of 6 | The right file for this device, others below |
+| Download page `download-page` | page | 46 | mapped |  | 1 of 6 | The right file for this device, others below |
 | HR screens `hr-screen` | screen | 46 | built | `hr-screen` | 6 of 6 | Whole screens for staff, managers and HR |
 | Country and language suggestion `language-region-redirect` | component | 46 | reviewed | `language-region-pickers` | 1 of 3 | Offers the right country site to a visitor from elsewhere |
 | Link in bio page `link-in-bio-page` | page | 46 | reviewed | `public-profile-pages` | 1 of 6 | One small page with all links of a person or shop |

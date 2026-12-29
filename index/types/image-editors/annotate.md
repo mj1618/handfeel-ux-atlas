@@ -81,4 +81,5 @@ Tools wrap to two rows above the photo, the list of marks stands below it. Ends 
 
 - [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
+- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.
 - Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.

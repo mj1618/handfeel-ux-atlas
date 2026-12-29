@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking your browser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  .bc { width: 100%; display: grid; gap: 10px; }
+  .bc__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 16px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 22px; text-align: start; cursor: pointer; transition: border-color var(--dur-1), background-color var(--dur-1); }
+  .bc__box:hover { background: var(--wash-1); } .bc__box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bc__tick { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--line-field); border-radius: 7px; background: var(--surface); }
+  .bc__mark { display: grid; justify-items: center; gap: 2px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+  .bc[data-state="checking"] .bc__box, .bc[data-state="passed"] .bc__box { cursor: default; background: var(--surface); }
+  .bc[data-state="checking"] .bc__tick { border-color: transparent; }
+  .bc[data-state="passed"] .bc__tick { border-color: var(--good); background: var(--good); color: var(--surface); }
+  .bc:is([data-state="failed"], [data-state="missed"], [data-state="offline"]) .bc__box { border-color: var(--bad); }
+  .bc:is([data-state="failed"], [data-state="offline"]) .bc__tick { border-color: transparent; background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); }
+  .bc[data-state="mail"] .bc__tick { border-color: transparent; background: var(--surface-2); }
+  .bc .fine b { color: var(--text); font-weight: var(--fw-medium); } .bc[data-state="missed"] .fine { color: var(--bad); }
+  body { background: var(--bg); } .page { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; padding: 24px 24px 16px; }
+  .mid { align-self: center; justify-self: center; width: 100%; max-width: 480px; display: grid; gap: 20px; padding: 24px 0 56px; }
+  .site { display: flex; align-items: center; gap: 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .site .m { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px; background: var(--primary); color: var(--on-primary); }
+  .mid h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .try { list-style: none; padding: 0; border-top: 1px solid var(--line); } .try li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .try .ui-icon { color: var(--text-muted); }
+  .dest { max-width: 720px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 20px; } .dest h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); }
+  .demo { padding: 12px 0; }
+  @media (max-width: 640px) { .page { padding: 16px; } .mid h1 { font-size: 24px; line-height: 32px; } .mid { align-self: start; padding-top: 32px; } .dest { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<div id="door"><main class="page">
+  <div class="mid">
+    <p class="site"><span class="m"><i data-ui-icon="layers"></i></span>portal.fernbank.example</p>
+    <div><h1 id="t" tabindex="-1"></h1><p class="lead" id="p"></p></div>
+    <progress class="ui-progress ui-progress--thick" id="bar" max="100" value="0" aria-label="Checking"></progress>
+    <div id="box" hidden></div>
+    <ul class="try" id="try" hidden></ul>
+    <div class="acts" id="acts" hidden><button class="ui-btn ui-btn--primary" type="button" id="again">Check again</button><button class="ui-btn" type="button" id="mail">Email me a link</button></div>
+  </div>
+  <div class="foot fine"><span>You were on the way to <b style="color:var(--text);font-weight:500">Your invoices</b></span><span>Check number <span class="ui-num">7F3A-9120</span> <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-copy="7F3A-9120" aria-label="Copy the check number"><i data-ui-icon="copy sm"></i></button></span></div>
+</main></div>
+<div id="site" hidden><main class="dest"><h1 tabindex="-1" id="dt">Your invoices</h1><p class="fine" id="kept"></p><div class="ui-card"><ul class="ui-list"><li class="ui-list__row"><span class="ui-two"><span>INV-2046</span><small>Due 14 January</small></span><span class="ui-list__end ui-num">$1,204.00</span></li><li class="ui-list__row"><span class="ui-two"><span>INV-2031</span><small>Paid 12 December</small></span><span class="ui-list__end ui-num">$318.40</span></li><li class="ui-list__row"><span class="ui-two"><span>INV-2019</span><small>Paid 20 November</small></span><span class="ui-list__end ui-num">$860.00</span></li></ul></div></main></div>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Checking</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="asks" aria-pressed="false">Not sure</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="failed" aria-pressed="false">Failed</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="cookies-off" aria-pressed="false">Cookies off</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="through" aria-pressed="false">Through</button></div>
+<script>
+  const st = () => ui.state === 'checking' ? 'default' : ui.state;
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  let timers = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; }, halt = () => { timers.forEach(clearTimeout); timers = []; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); });
+  const mark = (name) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+  /* ---- the tick box: one button with the role of a checkbox, so the focus never leaves while it checks ---- */
+  const SAY = {
+    ready: ['I am not a robot', ''],
+    checking: ['Checking', ''],
+    passed: ['Checked', ''],
+    missed: ['I am not a robot', 'Tick this box, then create your account.'],
+    expired: ['I am not a robot', 'The check ran out after 2 minutes. Tick the box again. What you typed is still here.'],
+    failed: ['We could not tell', 'This happens with private windows, VPNs and shared networks. Nothing you typed is lost.'],
+    offline: ['The check did not load', 'Something blocks it, or you are offline. Nothing you typed is lost.'],
+    mail: ['Check your email', 'We sent a link to <b>dana@fernbank.example</b>. Open it within 30 minutes and this page goes on by itself.']
+  };
+  let made = 0;
+  function botBox(host, { state = 'ready', next = () => 'passed', changed } = {}) {
+    const n = 'bc' + ++made, my = { state, fails: 0 }; let t = 0;
+    host.className = 'bc';
+    host.innerHTML = `<button class="bc__box" type="button" role="checkbox" aria-checked="false" aria-describedby="${n}"><span class="bc__tick"></span><span class="bc__say"></span><span class="bc__mark">${ui.icon('shield')}<span>Bot check</span></span></button><p class="fine" id="${n}"></p><div class="acts"><button class="ui-btn" type="button" data-try>Try again</button><button class="ui-btn" type="button" data-mail>Email me a link instead</button><button class="ui-btn" type="button" data-opened>Open the link (demo)</button></div>`;
+    const box = $('.bc__box', host), tick = $('.bc__tick', host), say = $('.bc__say', host), note = $('p', host);
+    my.set = (s, quiet) => {
+      clearTimeout(t); my.state = s; host.dataset.state = s;
+      const bad = s === 'failed' || s === 'offline';
+      say.textContent = SAY[s][0]; note.innerHTML = SAY[s][1]; note.hidden = !SAY[s][1];
+      tick.innerHTML = s === 'checking' ? '<span class="ui-spinner"></span>' : s === 'passed' ? ui.icon('check') : bad ? ui.icon('alert') : s === 'mail' ? ui.icon('mail') : '';
+      box.setAttribute('aria-checked', s === 'passed'); box.setAttribute('aria-busy', s === 'checking');
+      s === 'missed' ? box.setAttribute('aria-invalid', 'true') : box.removeAttribute('aria-invalid');
+      $('[data-try]', host).hidden = !bad; $('[data-mail]', host).hidden = !bad; $('[data-opened]', host).hidden = s !== 'mail'; $('.acts', host).hidden = !bad && s !== 'mail';
+      if (s === 'passed') t = setTimeout(() => my.set('expired'), 120000);
+      if (!quiet) ui.say(SAY[s][0] + '. ' + note.textContent);
+      changed?.(s);
+    };
+    my.start = () => { if (['checking', 'passed', 'mail'].includes(my.state)) return; my.set('checking'); t = setTimeout(() => { const r = next(my); if (r !== 'passed') my.fails++; my.set(r); ui.settle($('.acts', host)); }, 1100); };
+    my.focus = () => box.focus();
+    box.onclick = my.start;
+    $('[data-try]', host).onclick = () => { my.start(); box.focus(); };
+    $('[data-mail]', host).onclick = () => { my.set('mail'); $('[data-opened]', host).focus({ preventScroll: true }); ui.settle($('.acts', host)); };
+    $('[data-opened]', host).onclick = () => { my.set('passed'); box.focus(); };
+    my.set(state, true); return my;
+  }
+
+  const box = botBox(id('box'), { changed: (s) => { if (s === 'passed' && !id('box').hidden) later(() => ui.setState('through'), 700); } });
+  let tick = 0;
+  const TEXT = {
+    checking: ['Checking that you are a person', 'This takes about 3 seconds. Then the page opens by itself. There is nothing to press.'],
+    asks: ['One press and you are in', 'We could not tell from the background check. Tick the box to go on to your invoices.'],
+    failed: ['We could not check this browser', 'We block robots on this site, and sometimes we stop a person by mistake.'],
+    'cookies-off': ['Turn on cookies for this site', 'We remember the check in one cookie. Without it you would be asked again on every page.'],
+    mailed: ['Check your email', 'If dana@fernbank.example has an account here, a link is on its way. It opens your invoices without this check and works for 30 minutes.']
+  };
+  const WAYS = {
+    failed: [['refresh', 'Turn off your VPN or private window, then check again.'], ['mail', 'Have an account? Get a link by email and skip the check.'], ['phone', 'Or call 1800 555 014 and read out the check number below.']],
+    'cookies-off': [['settings', 'Open the site settings beside the address and allow cookies.'], ['refresh', 'Then check again. You do not have to start over.']]
+  };
+  function show(name) {
+    clearInterval(tick); id('door').hidden = false; id('site').hidden = true; box.set('ready', true);
+    [id('t').textContent, id('p').textContent] = TEXT[name];
+    id('bar').hidden = name !== 'checking'; id('box').hidden = name !== 'asks';
+    const w = WAYS[name]; id('try').hidden = !w; id('acts').hidden = !w; id('try').innerHTML = (w || []).map(([i, t]) => `<li>${ui.icon(i)}<span>${t}</span></li>`).join(''); id('mail').hidden = name !== 'failed';
+    if (name !== 'checking') { id('t').focus(); ui.settle(id('acts')); }
+  }
+  function run(then) { show('checking'); const from = Date.now(); id('bar').value = 4; tick = setInterval(() => { const v = Math.min(100, (Date.now() - from) / 30); id('bar').value = Math.max(4, v); if (v >= 100) { clearInterval(tick); then(); } }, 60); }
+  id('again').onclick = () => { ui.say('Checking again'); run(() => ui.setState('asks')); };
+  id('mail').onclick = () => { show('mailed'); };
+  document.addEventListener('ui:state', () => {
+    halt(); const s = st(); mark(s);
+    if (s === 'through') { clearInterval(tick); id('door').hidden = true; id('site').hidden = false; id('kept').textContent = 'You will not be checked again on this device for 24 hours.'; id('dt').focus(); }
+    else if (s === 'default') { show('checking'); if (new URLSearchParams(location.search).get('preview')) id('bar').value = 60; else run(() => ui.setState('through')); }
+    else show(s);
+  });
+</script>
+</body>
+</html>

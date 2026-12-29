@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .m { display: grid; gap: 8px; min-width: 0; } .m__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; } .m__foot { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .m__foot .word { color: var(--text); }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: var(--wash-3); overflow: hidden; } .bar > i { position: absolute; inset: 0 auto 0 0; width: var(--w); min-width: var(--min, 0); border-radius: 4px; background: var(--tone, var(--accent)); transition: width var(--dur-3) var(--ease-out); } .bar.is-warn { --tone: var(--warn); } .bar.is-bad { --tone: var(--bad); }
+  .bar.is-over { overflow: visible; background: var(--bad); } .bar.is-over > i { border-radius: 4px 0 0 4px; background: color-mix(in oklab, var(--bad) 45%, var(--surface)); } .bar.is-over::after { content: ""; position: absolute; left: var(--w); top: -4px; bottom: -4px; width: 2px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+  .bar.is-unknown { background: repeating-linear-gradient(115deg, var(--wash-3) 0 4px, transparent 4px 8px); }
+  .hero .bar { height: 14px; border-radius: 7px; } .hero .bar > i { border-radius: 7px; } .hero .bar.is-over > i { border-radius: 7px 0 0 7px; } .hero .m { gap: 10px; } .hero .m__top { font-size: var(--fs-16); line-height: 24px; } .hero .m__top b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .hero .m__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; min-height: 32px; font-size: var(--fs-14); }
+  .rows { display: grid; grid-template-columns: minmax(0, auto) minmax(64px, 1fr) auto; gap: 14px 12px; align-items: center; } .rows .bar { height: 6px; }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="hero" aria-label="Storage">
+    <div class="m" id="main"></div>
+    <label class="try"><span>Try another value</span><input class="ui-range" id="try" type="range" min="0" max="60" step="0.1"></label>
+  </section>
+  <section class="forms" id="forms" aria-label="All states"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const n = (v, d = 1) => v.toLocaleString('en-AU', { maximumFractionDigits: d }), cash = (v) => '$' + n(v, 0);
+const word = (tone, text) => `<span class="word is-${tone}">${tone === 'plain' ? '' : icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+const slide = (el, fn) => { const set = () => { el.style.setProperty('--v', (el.value - el.min) / (el.max - el.min) * 100 + '%'); fn(+el.value); }; el.addEventListener('input', set); set(); return (v) => { el.value = v; set(); }; };
+/* One function for every bar. warnAt is a share of the limit; limit null means there is none. */
+function bar(name, value, limit, { warnAt = 0.8, only = false } = {}) {
+  const none = value === null, share = none || !limit ? 0 : value / limit, tone = share >= 1 ? 'bad' : share >= warnAt ? 'warn' : 'plain', over = share > 1;
+  const text = none ? 'Not known' : limit ? `${n(value)} GB of ${n(limit)} GB` : `${n(value)} GB, no limit`;
+  return `<div class="bar is-${tone}${over ? ' is-over' : ''}${none ? ' is-unknown' : ''}" ${none || !limit ? `role="img" aria-label="${esc(name)}: ${text}"` : `role="meter" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="${limit}" aria-valuenow="${Math.min(value, limit)}" aria-valuetext="${text}"`} style="--w:${over ? 100 / share : share * 100}%;--min:${value > 0 && !over ? '4px' : 0}"><i></i></div>`;
+}
+function note(value, limit) {
+  if (value > limit) return word('bad', `${n(value - limit)} GB over. New uploads are paused`);
+  if (value === limit) return word('bad', 'Full. New uploads are paused');
+  if (value / limit >= 0.8) return word('warn', `Only ${n(limit - value)} GB left`);
+  return value ? `${n(limit - value)} GB left` : `Nothing used yet. ${n(limit)} GB free`;
+}
+const meter = (name, value, limit, foot) => `<div class="m"><div class="m__top"><h3>${name}</h3><span class="num">${value === null ? 'Not known' : limit ? `${n(value)} of ${n(limit)} GB` : n(value) + ' GB'}</span></div>${limit || value === null ? bar(name, value, limit) : ''}<p class="m__foot">${foot ?? note(value, limit)}</p></div>`;
+const main = $('#main'); main.innerHTML = `<div class="m__top"><h2>Storage</h2><span class="num"><b id="fig"></b> of 50 GB</span></div><div id="barhost"></div><div class="m__foot"><span id="note"></span><a class="ui-btn ui-btn--sm" id="act" href="#plan">Free up space</a></div>`;
+const set = slide($('#try'), (v) => {
+  const old = $('#barhost > .bar'), t = document.createElement('div'); t.innerHTML = bar('Storage', v, 50); const now = t.firstChild;
+  if (old) { for (const a of [...now.attributes]) old.setAttribute(a.name, a.value); } else $('#barhost').append(now); // the same element stays, so its length can move
+  $('#fig').textContent = n(v); $('#note').innerHTML = note(v, 50); $('#act').style.visibility = v >= 40 ? '' : 'hidden';
+});
+$('#act').onclick = (e) => { e.preventDefault(); const was = +$('#try').value; set(Math.max(0, was - 12)); $('#try').focus(); ui.toast('Deleted 12 GB of old exports', { action: 'Undo', onAction() { set(was); } }); };
+document.addEventListener('ui:state', () => set({ near: 41.2, full: 50, over: 54.6, empty: 0 }[ui.state] ?? 18.5));
+$('#forms').innerHTML = [
+  ['Well below the limit', meter('Storage', 18.5, 50)], ['Near the limit, from 80%', meter('Storage', 41.2, 50)], ['Over the limit: the line is where it was', meter('Storage', 54.6, 50)],
+  ['Full', meter('Storage', 50, 50)], ['Nothing used', meter('Storage', 0, 50)], ['Not known', meter('Storage', null, 50, 'Could not be read. Last: 41.2 GB, yesterday')],
+  ['No limit: no bar', meter('Storage', 212.4, null, 'Your plan has no storage limit')],
+  ['Small, in rows', `<div class="rows">${[['Sales team', 6.2, 10], ['Design', 9.1, 10], ['Warehouse', 0.4, 10]].map(([a, v, l]) => `<span>${a}</span>${bar(a, v, l)}<span class="num">${n(v)} of ${l} GB</span>`).join('')}</div>`],
+].map(([c, h]) => `<div class="form"><p class="cap">${c}</p>${h}</div>`).join('');
+</script>
+</body>
+</html>

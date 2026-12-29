@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminder schedule before an appointment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  main { width: min(1080px, 100%); } body { align-items: start; padding-top: clamp(24px, 6vh, 64px); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rem { display: grid; grid-template-columns: 88px minmax(110px, 1fr) minmax(110px, 1fr) 36px; align-items: center; gap: var(--sp-2); padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); } .rem > .lab { font-weight: var(--fw-medium); } .rem .ui-select, .rem select { width: 100%; min-width: 0; }
+  .rem .ui-error { grid-column: 1 / -1; margin: 0; }
+  .add { padding: 10px var(--sp-4); border-bottom: 1px solid var(--line); } .opts { padding: 14px var(--sp-4); } .foot { display: flex; align-items: center; gap: var(--sp-3); padding: 12px var(--sp-4); border-top: 1px solid var(--line); } .foot p { flex: 1; margin: 0; }
+  .prev { padding: var(--sp-4); } .prev .ui-field { margin-bottom: var(--sp-5); } .line { position: relative; margin: 0; padding: 0; list-style: none; } .line li { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; padding-bottom: var(--sp-5); } .line li:last-child { padding: 0; } .line li:not(:last-child)::before { content: ''; position: absolute; left: 9px; top: 22px; bottom: -2px; width: 2px; background: var(--line); } .line .ui-icon { color: var(--text-muted); margin-top: 1px; } .line b { font-weight: var(--fw-medium); } .line p { margin: 0; } .line .moved { color: var(--text); font-size: var(--fs-13); } .line .is-skip b { color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; }
+  .line .is-end .ui-icon, .line .is-end b { color: var(--text); font-weight: var(--fw-strong); }
+  .words { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .rem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rem > .ui-btn { grid-area: 1 / 2; justify-self: end; margin-right: -10px; } .rem > .lab { grid-area: 1 / 1; } }
+</style>
+</head>
+<body>
+<main class="pair">
+  <section><h1 class="cap">Appointment reminders</h1><form class="stage" id="form"><ul class="rows" id="rows"></ul><div class="add"><button type="button" class="ui-btn ui-btn--ghost" style="margin-left:-10px" id="add"><i data-ui-icon="plus"></i>Add a reminder</button> <span class="ui-small ui-muted" id="full" hidden>Four is the most. More than that annoys people.</span></div>
+    <div class="opts"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="quiet" checked><span class="ui-choice__text"><span>Nothing between 8 pm and 8 am</span><span class="ui-small ui-muted">A text or push that falls in the night goes out the evening before, at 7 pm</span></span></label></div>
+    <div class="foot"><p class="ui-small ui-muted" id="said" role="status">Saved</p><button class="ui-btn ui-btn--primary" id="save" disabled>Save reminders</button></div></form></section>
+  <section><h2 class="cap">What a patient gets</h2><div class="stage prev"><div class="ui-field"><label class="ui-label" for="who">Appointment</label><span class="ui-select"><select id="who"></select></span></div><ol class="line" id="line"></ol></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const BEFORE = [[15, '15 minutes'], [60, '1 hour'], [120, '2 hours'], [DAY, '1 day'], [2 * DAY, '2 days'], [3 * DAY, '3 days'], [7 * DAY, '1 week'], [14 * DAY, '2 weeks']], VIA = { email: ['Email', 'mail'], text: ['Text message', 'chat'], push: ['In the app', 'bell'] };
+const A = [{ n: 'Priya Raman', at: 9 * DAY + 615 }, { n: 'Malik Osei', at: 10 * DAY + 450 }, { n: 'Rosa Lind', at: 2 * DAY + 840 }];
+let R = [{ b: 7 * DAY, v: 'email' }, { b: DAY, v: 'text' }, { b: 60, v: 'push' }], saved = JSON.stringify([R, true]); const name = (b) => BEFORE.find((x) => x[0] === b)[1];
+$('#who').innerHTML = A.map((a, i) => `<option value="${i}">${a.n}, ${shortDay(a.at)}, ${clock(a.at)}</option>`).join('');
+const twin = (r) => R.some((x) => x !== r && x.b === r.b && x.v === r.v);
+function rows() {
+  $('#rows').innerHTML = R.map((r, i) => `<li class="rem" data-i="${i}"><span class="lab">Reminder ${i + 1}</span><span class="ui-select"><select data-k="b" aria-label="Reminder ${i + 1}, when">${BEFORE.map(([b, w]) => `<option value="${b}" ${b === r.b ? 'selected' : ''}>${w} before</option>`).join('')}</select></span><span class="ui-select"><select data-k="v" aria-label="Reminder ${i + 1}, sent by">${Object.entries(VIA).map(([k, [w]]) => `<option value="${k}" ${k === r.v ? 'selected' : ''}>${w}</option>`).join('')}</select></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-off aria-label="Remove reminder ${i + 1}"><i data-ui-icon="x"></i></button>${twin(r) ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>The same reminder twice. Change or remove one</span></p>` : ''}</li>`).join('') || '<li class="rem" style="display:block"><p class="ui-muted" style="margin:0">No reminders. Patients only get the confirmation when they book.</p></li>';
+  $('#add').hidden = !($('#full').hidden = R.length < 4); line(); const same = saved === JSON.stringify([R, $('#quiet').checked]), bad = R.some(twin); $('#save').disabled = same || bad; $('#said').textContent = bad ? '' : same ? 'Saved' : 'Not saved yet';
+}
+function sendAt(r, a) { let m = a.at - r.b, moved = false; const t = ((m % DAY) + DAY) % DAY; if ($('#quiet').checked && r.v !== 'email' && (t < 480 || t >= 1200)) { m = Math.floor(m / DAY) * DAY + (t < 480 ? -300 : 1140); moved = true; } return [m, moved]; }
+function words(r, a, m) { const d = Math.floor(a.at / DAY) - Math.floor(m / DAY), day = d === 0 ? 'today' : d === 1 ? 'tomorrow' : `on ${longDay(a.at)}`; return r.v === 'push' ? `Your appointment is ${day} at ${clock(a.at)}. 12 Quay Street, level 2.` : `Harbour Physio: ${a.n.split(' ')[0]}, your appointment is ${day} at ${clock(a.at)}, 12 Quay Street. Confirm, move or cancel: harbourphysio.example/a7k2`; }
+function line() {
+  const a = A[+$('#who').value], s = R.map((r) => ({ r, m: sendAt(r, a) })).sort((x, y) => x.m[0] - y.m[0]);
+  $('#line').innerHTML = s.map(({ r, m: [m, moved] }) => { const past = m <= NOW; return `<li class="${past ? 'is-skip' : ''}">${ui.icon(VIA[r.v][1])}<div><p><b>${longDay(m)}, ${clock(m)}</b></p><p class="ui-small ui-muted">${VIA[r.v][0]}, ${name(r.b)} before</p>${past ? '<p class="moved">Not sent: that time has passed</p>' : `${moved ? '<p class="moved">Sent earlier, so that it does not arrive at night</p>' : ''}<p class="words">${esc(words(r, a, m))}</p>`}</div></li>`; }).join('') + `<li class="is-end">${ui.icon('calendar')}<div><p><b>${longDay(a.at)}, ${clock(a.at)}</b></p><p class="ui-small ui-muted">The appointment</p></div></li>`;
+}
+$('#rows').addEventListener('change', (e) => { const i = +e.target.closest('.rem').dataset.i, k = e.target.dataset.k; R[i][k] = k === 'b' ? +e.target.value : e.target.value; rows(); $(`[data-i="${i}"] [data-k="${k}"]`).focus(); });
+$('#rows').addEventListener('click', (e) => { if (!e.target.closest('[data-off]')) return; const i = +e.target.closest('.rem').dataset.i, [r] = R.splice(i, 1); rows(); ($(`[data-i="${Math.min(i, R.length - 1)}"] [data-off]`) ?? $('#add')).focus(); ui.toast(`Reminder ${name(r.b)} before removed`, { action: 'Undo', onAction() { R.splice(i, 0, r); rows(); } }); });
+$('#add').onclick = () => { const free = [[2 * DAY, 'text'], [120, 'text'], [3 * DAY, 'email'], [DAY, 'text'], [60, 'push']].find(([b]) => !R.some((r) => r.b === b)); R.push({ b: free[0], v: free[1] }); rows(); $(`[data-i="${R.length - 1}"] select`).focus(); };
+$('#who').onchange = line; $('#quiet').onchange = rows; $('#form').onsubmit = (e) => { e.preventDefault(); if (R.some(twin)) return; R.sort((a, b) => b.b - a.b); saved = JSON.stringify([R, $('#quiet').checked]); rows(); $('#said').textContent = 'Saved. Applies to 38 appointments that are already booked'; };
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'early-morning') $('#who').value = 1; if (ui.state === 'booked-late') $('#who').value = 2; if (ui.state === 'none') { R = []; saved = JSON.stringify([R, true]); } if (ui.state === 'twice') R.push({ b: DAY, v: 'text' }); rows(); }));
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+.pick { width: 288px; } .pick__list { display: grid; padding: 6px; } .pick__list .ui-menu__item { width: 100%; }
+  .pick__list .ui-menu__item > span:first-of-type { flex: 1; } .pick__list hr { margin: 6px 0; }
+  .pick .ui-cal { padding: 4px 12px 12px; } .pick .ui-menu__item[aria-pressed="true"] { background: var(--wash-accent); }
+  @media (max-width: 639px) { .pick { width: 100%; } }
+/* the task card */
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .col { display: grid; gap: 12px; align-content: start; min-width: 0; } .col .cap { margin: 0; } .col .cap + .cap { margin-top: -10px; }
+  .tc { position: relative; display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .tc:hover { border-color: var(--line-press); }
+  .tc:has(.tc__open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .tc__open:focus-visible { outline: 0; }
+  .tc[aria-current="true"] { border-color: var(--accent); background: var(--wash-accent); }
+  .tc__top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: start; margin-left: -4px; }
+  .tc__open { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); line-height: 20px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .tc__open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .tc--small .tc__open > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tc .tick, .tc .chip, .tc .who { position: relative; z-index: 1; }
+  .tc__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .tc__foot > .who { margin-left: auto; }
+  .tc__p { display: grid; place-items: center; height: 28px; }
+  .who { display: grid; padding: 2px; border: 0; border-radius: 50%; background: none; cursor: pointer; } .who:hover { background: var(--wash-3); }
+  span.who { cursor: default; background: none; }
+  .tc.is-done .tc__open { color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; }
+  .tc__pic { display: block; width: calc(100% + 24px); height: auto; margin: -12px -12px 2px; border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; border-bottom: 1px solid var(--line); }
+  .tc__tags { display: flex; flex-wrap: wrap; gap: 6px; } .tc__text { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .tc__n { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tc__n .ui-icon { width: 16px; height: 16px; }
+  .tc__sub { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .tc__wait { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tc__wait .ui-icon { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .tc--skel { gap: 14px; }
+  #more .ui-dialog__title { overflow-wrap: anywhere; }
+  @media (max-width: 899px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .tc { padding: 14px; } .tc__pic { width: calc(100% + 28px); margin: -14px -14px 2px; } .tc__p, .tc .tc__open { min-height: 36px; } .tc .tc__open { padding: 8px 0; } .who { padding: 4px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="cols">
+    <section class="col"><h2 class="cap">Small</h2><p class="cap">Title, date, person, priority</p><div class="col" data-slot="site proposal photos"></div></section>
+    <section class="col"><h2 class="cap">Full</h2><p class="cap">With a picture, labels, subtasks and counts</p><div class="col" data-slot="home!"></div></section>
+    <section class="col"><h2 class="cap">Other states</h2><p class="cap">Done, waiting, open now, long title</p><div class="col" data-slot="domain launch pricing redirects"></div></section>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet ui-popover--flush pick" id="duepick" popover aria-label="Due date">
+  <div class="pick__list" id="duelist"></div>
+  <div class="ui-cal" data-ui-calendar id="duecal" hidden></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="pickmenu" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="more" aria-labelledby="more-t"></dialog>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const PRIO = { 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low', 0: 'No priority' };
+/* bars that fill up; Urgent is another shape altogether, so it needs no colour to stand out */
+const bars = (p) => p === 1
+  ? `<svg class="mark mark--1" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="1" width="14" height="14" rx="3.5"/><path d="M8 4.2v4.6M8 11.4v.4" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>`
+  : p ? `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="10" width="3.6" height="5" rx="1"/><rect class="${p < 4 ? 'on' : 'off'}" x="6.2" y="6" width="3.6" height="9" rx="1"/><rect class="${p < 3 ? 'on' : 'off'}" x="11.4" y="1.5" width="3.6" height="13.5" rx="1"/></svg>`
+  : `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h2.4M6.8 8h2.4M11.6 8H14" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const T = {
+  site: { t: 'Fix the contact form on the Bellbird site', due: day(-5), who: 'malik', p: 1, text: 'Messages from the form have not arrived since Monday.' },
+  proposal: { t: 'Send the proposal to Okafor and Daughters', due: day(0), who: 'dana', p: 2, text: 'Three packages, prices as agreed on the phone.' },
+  photos: { t: 'Collect logos and photos from the client', due: '', who: '', p: 0, text: '' },
+  home: { t: 'Design the new home page', due: day(4), who: 'priya', p: 3, tags: ['Design', 'Website'], text: 'One clear message at the top, then dates for the open days.', sub: [3, 5], talk: 4, files: 2, pic: true },
+  domain: { t: 'Renew the domain for Harbour Bakery', due: day(-6), who: 'tom', p: 4, done: true, text: '' },
+  launch: { t: 'Move the site to the new server', due: day(9), who: 'malik', p: 2, wait: 'Design the new home page', text: '' },
+  pricing: { t: 'Write the text for the pricing page', due: day(1), who: 'priya', p: 3, now: true, text: 'Two plans, monthly and yearly.' },
+  redirects: { t: 'Check that every old page address still leads somewhere sensible after the move to the new server', due: day(17), who: 'tom', p: 0, text: '' }
+};
+const view = () => ui.state === 'view-only';
+const picture = `<svg class="tc__pic" viewBox="0 0 320 132" role="img" aria-label="Draft of the home page"><rect width="320" height="132" fill="var(--surface-2)"/><g transform="translate(44 18)"><rect width="232" height="130" rx="6" fill="var(--surface)" stroke="var(--line-press)"/><circle cx="18" cy="15" r="5" fill="var(--c1)"/><rect x="140" y="12" width="22" height="5" rx="2.5" fill="var(--line-press)"/><rect x="168" y="12" width="22" height="5" rx="2.5" fill="var(--line-press)"/><rect x="196" y="12" width="22" height="5" rx="2.5" fill="var(--line-press)"/><rect x="14" y="40" width="92" height="9" rx="4.5" fill="var(--text)"/><rect x="14" y="54" width="70" height="9" rx="4.5" fill="var(--text)"/><rect x="14" y="74" width="84" height="5" rx="2.5" fill="var(--line-press)"/><rect x="14" y="90" width="40" height="13" rx="4" fill="var(--c1)"/><rect x="124" y="34" width="94" height="72" rx="5" fill="color-mix(in oklab, var(--c1) 18%, var(--surface))"/><path d="M124 96l28-30 20 20 14-12 32 28v-1a5 5 0 0 1-5 5h-84a5 5 0 0 1-5-5z" fill="color-mix(in oklab, var(--c1) 48%, var(--surface))"/><circle cx="196" cy="52" r="7" fill="color-mix(in oklab, var(--c1) 48%, var(--surface))"/></g></svg>`;
+function card(id, full) {
+  const x = T[id], d = due(x.due, x.done), v = view(), who = x.who ? TEAM[x.who][0] : 'Nobody yet';
+  const chip = v ? `<span class="chip chip--${d.kind} chip--read">${ui.icon('calendar')}${d.text}</span>` : `<button type="button" class="chip chip--${d.kind}" data-do="due" aria-haspopup="dialog" aria-label="Due ${d.full}${d.kind === 'bad' ? `, ${d.text}` : ''}. Change">${ui.icon('calendar')}${d.text}</button>`;
+  const stop = v || x.wait;
+  return `<article class="tc ${full ? '' : 'tc--small'} ${x.done ? 'is-done' : ''}" data-id="${id}" data-full="${full ? 1 : ''}" ${x.now ? 'aria-current="true"' : ''}>${full && x.pic ? picture : ''}
+    <div class="tc__top"><button type="button" class="tick" role="checkbox" aria-checked="${!!x.done}" data-do="tick" ${stop ? 'aria-disabled="true"' : ''} aria-label="Done: ${ui.escape(x.t)}"><b>${ui.icon('check')}</b></button>
+      <button type="button" class="tc__open" data-do="open"><span>${ui.escape(x.t)}</span></button><span class="tc__p" ${x.p ? `role="img" aria-label="${PRIO[x.p]}" title="${PRIO[x.p]}"` : ''}>${x.p ? bars(x.p) : ''}</span></div>
+    ${full && x.text ? `<p class="tc__text">${ui.escape(x.text)}</p>` : ''}
+    ${full && x.tags ? `<div class="tc__tags">${x.tags.map((t) => `<span class="ui-badge">${t}</span>`).join('')}</div>` : ''}
+    ${full && x.sub ? `<div class="tc__sub"><progress class="ui-progress" max="${x.sub[1]}" value="${x.sub[0]}" aria-label="Subtasks done"></progress><span class="ui-num">${x.sub[0]} of ${x.sub[1]}</span></div>` : ''}
+    ${x.wait ? `<p class="tc__wait">${ui.icon('lock')}<span>Waits for “${ui.escape(x.wait)}”</span></p>` : ''}
+    <div class="tc__foot">${chip}${full && x.talk ? `<span class="tc__n" title="Comments">${ui.icon('chat')}<span class="ui-sr">Comments</span>${x.talk}</span>` : ''}${full && x.files ? `<span class="tc__n" title="Files">${ui.icon('paperclip')}<span class="ui-sr">Files</span>${x.files}</span>` : ''}
+      ${v ? `<span class="who" role="img" aria-label="${who}">${face(x.who)}</span>` : `<button type="button" class="who" data-do="who" aria-haspopup="menu" aria-label="${who}. Change person" title="${who}">${face(x.who)}</button>`}</div></article>`;
+}
+const skeleton = (full) => `<div class="tc tc--skel" aria-hidden="true">${full ? '<span class="ui-skel" style="height:120px"></span>' : ''}<span class="ui-skel" style="width:85%"></span><span class="ui-skel" style="width:45%"></span></div>`;
+function drawAll() {
+  $$('[data-slot]').forEach((s) => { const ids = s.dataset.slot.split(' '); s.innerHTML = ids.map((i) => ui.state === 'loading' ? skeleton(i.endsWith('!')) : card(i.replace('!', ''), i.endsWith('!'))).join(''); s.setAttribute('aria-busy', ui.state === 'loading'); });
+}
+/* one card is drawn again after a change, and the focus stays on the part that was pressed */
+function redraw(id, part) { const el = $(`.tc[data-id="${id}"]`); el.outerHTML = card(id, !!el.dataset.full); if (part) $(`.tc[data-id="${id}"] [data-do="${part}"]`)?.focus({ preventScroll: true }); if ($('#more').open) details(id); }
+const change = (id, key, value, part, words) => { const was = T[id][key]; T[id][key] = value; redraw(id, part); ui.toast(words, { action: 'Undo', onAction() { T[id][key] = was; redraw(id, part); } }); };
+function details(id) {
+  const x = T[id], d = due(x.due, x.done);
+  $('#more').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-t">${ui.escape(x.t)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--start"><dt>Due</dt><dd>${d.full}${d.kind === 'bad' ? ` <span class="ui-badge ui-badge--bad">${d.text}</span>` : ''}</dd><dt>Person</dt><dd>${x.who ? TEAM[x.who][0] : 'Nobody yet'}</dd><dt>Priority</dt><dd>${PRIO[x.p]}</dd></dl><p>${ui.escape(x.text) || '<span class="ui-muted">No description yet</span>'}</p></div>
+    ${view() || x.wait ? '' : `<div class="ui-dialog__foot"><button type="button" class="ui-btn ${x.done ? '' : 'ui-btn--primary'}" data-finish="${id}">${x.done ? 'Open again' : 'Mark complete'}</button></div>`}`;
+}
+const tick = (id, part) => change(id, 'done', !T[id].done, part, T[id].done ? 'Open again' : 'Done');
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-finish]'); if (f) { ui.close('more'); return tick(f.dataset.finish, 'open'); }
+  const b = e.target.closest('.tc [data-do]'); if (!b) return;
+  const id = b.closest('.tc').dataset.id, x = T[id];
+  if (b.dataset.do === 'open') { details(id); ui.open('more', b); }
+  if (b.dataset.do === 'tick') { if (view()) return ui.toast('You can look at this project, not change it'); if (x.wait) return ui.toast(`Finish “${x.wait}” first`); tick(id, 'tick'); }
+  if (b.dataset.do === 'due') openDue(b, x.due, (v) => change(id, 'due', v, 'due', v ? `Due ${long(v)}` : 'Date removed'));
+  if (b.dataset.do === 'who') openPick(b, 'Who does it', [...Object.entries(TEAM).map(([k, m]) => [k, `${face(k)}<span>${m[0]}</span>`]), ['', `${face('')}<span>Nobody yet</span>`]], x.who || null, (v) => change(id, 'who', v, 'who', v ? `Given to ${TEAM[v][0]}` : 'Nobody yet'));
+});
+/* one menu for every due date: likely days first, the calendar one press away */
+let dueNow = null;
+const duepick = document.getElementById('duepick'), duelist = document.getElementById('duelist'), duecal = document.getElementById('duecal');
+function drawDue(value) {
+  const monday = day(((8 - today.getDay()) % 7) || 7), rows = [['Today', day(0)], ['Tomorrow', day(1)], ['This Friday', day((5 - today.getDay() + 7) % 7)], ['Next week', monday], ['In two weeks', D.iso(D.addDays(D.fromIso(monday), 7))]];
+  duelist.innerHTML = rows.map(([t, v]) => `<button type="button" class="ui-menu__item" data-day="${v}" aria-pressed="${v === value}"><span>${t}</span><span class="ui-menu__end">${long(v)}</span></button>`).join('')
+    + `<hr class="ui-divider"><button type="button" class="ui-menu__item" data-cal aria-expanded="false"><i data-ui-icon="calendar"></i><span>Pick a date</span></button>`
+    + (value ? `<button type="button" class="ui-menu__item" data-day=""><i data-ui-icon="x"></i><span>No date</span></button>` : '');
+  duecal.hidden = true; duelist.hidden = false;
+}
+let dueShut = [null, 0]; duepick.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') dueShut = [dueNow?.button, performance.now()]; });
+function openDue(button, value, set) {
+  if (dueShut[0] === button && performance.now() - dueShut[1] < 250) return; // the second press on the button closes it
+  dueNow = { button, value, set }; drawDue(value); ui.show(duepick, button, { align: 'start' }); queueMicrotask(() => { ui.enhance(duelist); ($('[aria-pressed="true"]', duelist) || $('button', duelist)).focus(); }); }
+function setDue(v) { ui.hide(duepick); dueNow?.set(v); }
+duelist.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.day !== undefined) return setDue(b.dataset.day);
+  duelist.hidden = true; duecal.hidden = false; duecal.uiSet?.(dueNow.value || day(0)); $('.ui-cal__day[tabindex="0"]', duecal)?.focus();
+});
+duelist.addEventListener('keydown', (e) => {
+  const all = $$('button', duelist), i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+});
+duecal.addEventListener('ui:change', (e) => setDue(e.detail.value));
+/* one menu for people and priority: drawn for the button that was pressed */
+const pickmenu = document.getElementById('pickmenu'); let pickSet = null, pickBy = null, pickShut = 0; pickmenu.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') pickShut = performance.now(); });
+function openPick(button, label, rows, value, set) {
+  if (pickBy === button && performance.now() - pickShut < 250) return; // the second press on the button closes it
+  pickBy = button; pickSet = set; pickmenu.setAttribute('aria-label', label);
+  pickmenu.innerHTML = `<div class="ui-menu__label">${label}</div>` + rows.map(([v, html, end, n]) => `<button type="button" class="ui-menu__item" role="menuitemradio" data-v="${v}" aria-checked="${String(v) === String(value)}">${html}${n ? `<span class="ui-menu__end">${n}</span>` : ''}${end ? `<kbd>${end}</kbd>` : ''}</button>`).join('');
+  ui.show(pickmenu, button, { align: 'start' }); queueMicrotask(() => ($('[aria-checked="true"]', pickmenu) || $('button', pickmenu)).focus());
+}
+pickmenu.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { ui.hide(pickmenu); pickSet?.(b.dataset.v); } });
+document.addEventListener('ui:state', drawAll); drawAll();
+</script>
+</body>
+</html>

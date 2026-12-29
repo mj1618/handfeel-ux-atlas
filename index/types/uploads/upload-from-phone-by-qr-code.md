@@ -98,6 +98,7 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 - desktop: The same panel in the app window. Some systems offer the phone’s camera in their own menu.
 - kiosk: The code on the screen is the only way in: people have their files on the phone, and nothing stays behind.
 - tv: A larger code and short link. The photo shows up on the big screen.
+- Equivalent to [Take a photo with the camera](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/take-a-photo.md) in Profile picture and photo fields: Opens the camera inside the field, with a frame to aim, then Retake or Use this photo.
 - Equivalent to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
 
 ## Also consider
@@ -107,7 +108,7 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 - [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
-- Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
+- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
 
 ## Tested by agents, not by people
 

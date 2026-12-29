@@ -94,7 +94,7 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 - [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
 - Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md) in Dates and times as text: The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
-- Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/month-or-quarter.md): Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 
 ## Tested by agents, not by people
 

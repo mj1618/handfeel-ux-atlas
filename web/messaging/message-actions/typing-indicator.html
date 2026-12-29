@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing indicator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(720px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .feed { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .msg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg__who { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .msg__who b { font-weight: var(--fw-strong); } .msg__who time, .msg__who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .msg__text { margin: 0; overflow-wrap: anywhere; }
+  .write { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; }
+  .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .cap + p { min-height: 40px; margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .box { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .wide { width: min(1160px, 100%); }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); } .cap + p { min-height: 0; } .wide { width: min(480px, 100%); } }
+  .talk { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; height: 268px; overflow: hidden; padding: var(--sp-3); } .talk > * { flex: none; }
+  .ui-bubble { max-width: 88%; margin-top: 8px; }
+  .place { min-height: 48px; } .dots { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 14px; border-radius: 16px 16px 16px 4px; background: var(--surface-2); margin-top: 8px; } .dots i, .mini i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); animation: dot 1.2s infinite ease-in-out; } .dots i:nth-child(2), .mini i:nth-child(2) { animation-delay: .16s; } .dots i:nth-child(3), .mini i:nth-child(3) { animation-delay: .32s; }
+  @keyframes dot { 0%, 60%, 100% { translate: 0; } 30% { translate: 0 -4px; } } @media (prefers-reduced-motion: reduce) { .dots i, .mini i { animation: none; } }
+  .mini { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: 1px; } .mini i { width: 5px; height: 5px; }
+  .line { height: 24px; margin: 0; padding: 0 var(--sp-3); overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; text-overflow: ellipsis; white-space: nowrap; }
+  .group .msg { padding: 6px 0; } .box .write { padding: 8px var(--sp-3) var(--sp-3); } .group .write { border-top: 0; padding-top: 2px; }
+  .ui-list__row { min-height: 72px; } .ui-two small.is-typing { color: var(--accent); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .talk { height: 190px; } }
+</style>
+</head>
+<body>
+<h1 class="ui-sr">Typing indicator, three ways</h1>
+<main>
+  <div class="three">
+    <section><h2 class="cap">Dots in a bubble</h2><p>Where the message will appear. For chats with one person.</p><div class="box"><div class="talk" id="one"></div><form class="write" data-to="one"><input class="ui-input" aria-label="Write to Rosa Lind" placeholder="Write to Rosa" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div></section>
+    <section class="group"><h2 class="cap">Names in words</h2><p>One line above the field that is always kept free. For groups.</p><div class="box"><ul class="talk" id="many" style="margin:0;list-style:none"></ul><p class="line" id="line"></p><form class="write" data-to="many"><input class="ui-input" aria-label="Write to the group" placeholder="Write to the group" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div></section>
+    <section><h2 class="cap">In the list of chats</h2><p>Takes the place of the last message until it arrives.</p><div class="box"><ul class="ui-list" id="list"></ul></div></section>
+  </div>
+  <div class="try"><span id="tl">Who is typing</span><span class="ui-segment" role="group" aria-labelledby="tl" id="seg"><button data-value="0" aria-pressed="false">Nobody</button><button data-value="1" aria-pressed="true">One</button><button data-value="2" aria-pressed="false">Two</button><button data-value="4" aria-pressed="false">Four</button></span><button class="ui-btn ui-btn--sm" id="arrive">Their message arrives</button></div>
+</main>
+<p class="ui-sr" role="status" id="live"></p>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], priya: ['Priya Raman', 'PR', 5], tom: ['Tom Whitaker', 'TW', 4] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const ORDER = ['rosa', 'malik', 'priya', 'tom'], SAY = ['Thursday after 1 pm works for them.', 'I can load the van at noon.', 'I will tell the front desk.', 'Invoice is ready too.'];
+const A = [['me', 'Did the cafe say which day?'], ['rosa', 'I am calling them now.'], ['me', 'Thanks. I need to tell Malik before 10.']], B = [['malik', '9:05 am', 'Thursday morning is full.'], ['me', '9:11 am', 'Would the afternoon work?']];
+let who = 1, k = 0, timers = [];
+const first = (p) => P[p][0].split(' ')[0], dots = '<i></i><i></i><i></i>', words = (n) => n === 0 ? '' : n === 1 ? `${P[ORDER[0]][0]} is typing` : n === 2 ? `${first(ORDER[0])} and ${first(ORDER[1])} are typing` : `${n} people are typing`;
+function draw() {
+  $('#one').innerHTML = A.map(([p, x]) => `<div class="ui-bubble ${p === 'me' ? 'ui-bubble--me' : ''}">${esc(x)}</div>`).join('') + `<div class="place">${who ? `<span class="dots" role="img" aria-label="Rosa is typing">${dots}</span>` : ''}</div>`;
+  $('#many').innerHTML = B.map(([p, t, x]) => `<li class="msg">${face(p)}<div><div class="msg__who"><b>${P[p][0]}</b><time>${t}</time></div><p class="msg__text">${esc(x)}</p></div></li>`).join('');
+  $('#line').innerHTML = who ? `<span class="mini" aria-hidden="true">${dots}</span>${words(who)}` : '';
+  const row = (av, n, on, last, t) => `<li><a class="ui-list__row" href="#chat">${av}<span class="ui-two"><span>${n}</span><small class="${on ? 'is-typing' : ''}">${on || esc(last)}</small></span><span class="ui-list__end ui-small ui-muted">${t}</span></a></li>`;
+  const [p, , x] = B.at(-1), [q, y] = A.at(-1);
+  $('#list').innerHTML = row(face('rosa'), 'Rosa Lind', who && 'Typing', (q === 'me' ? 'You: ' : '') + y, '9:18 am') + row('<span class="ui-avatar ui-avatar--square" aria-hidden="true">OR</span>', 'Order 4182, Bellwether Cafe', who && (who > 2 ? `${who} people are typing` : who === 2 ? words(2) : 'Rosa is typing'), `${p === 'me' ? 'You' : first(p)}: ${x}`, '9:11 am') + row(face('tom'), 'Tom Whitaker', '', 'You: See you at the stocktake', 'Fri') + row(face('priya'), 'Priya Raman', '', 'Riverside Vets are happy with the chairs', 'Fri');
+}
+const set = (n) => { who = n; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === n)); draw(); };
+function arrive() { const x = SAY[k % 4]; A.push(['rosa', x]); B.push([ORDER[0], '9:20 am', x]); k++; if (A.length > 7) A.shift(); if (B.length > 5) B.shift(); set(0); $('#live').textContent = `Rosa Lind: ${x}`; }
+$('#seg').addEventListener('ui:change', (e) => { timers.forEach(clearTimeout); set(+e.detail.value); }); $('#arrive').onclick = () => { timers.forEach(clearTimeout); arrive(); };
+$$('.write').forEach((f) => f.onsubmit = (e) => { e.preventDefault(); const i = $('input', f), v = i.value.trim(); if (!v) return; f.dataset.to === 'one' ? A.push(['me', v]) : B.push(['me', '9:20 am', v]); if (A.length > 7) A.shift(); if (B.length > 5) B.shift(); i.value = ''; timers.forEach(clearTimeout); set(0); timers = [setTimeout(() => set(1), 1000), setTimeout(arrive, 3800)]; });
+$('#list').addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { set({ two: 2, several: 4, nobody: 0 }[ui.state] ?? 1); if (ui.state === 'arrived') arrive(); }));
+</script>
+</body>
+</html>

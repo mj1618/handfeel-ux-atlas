@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copies another field until you edit it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 36px 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 560px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; }
+  .ui-help .ui-link { white-space: normal; text-align: start; padding-block: 4px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 40px; }
+  .set { display: grid; gap: 16px; }
+  .src { display: flex; gap: 6px; } .src .ui-icon { flex: none; margin-top: 1px; }
+  .ui-control__addon { flex: none; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Copies another field until you edit it</h1>
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Follows: type a name and the address writes itself</h2><div class="set" data-set='{"from":"Oak standing desk"}'></div></section>
+  <section><h2 class="cap">Edited: from now on it stays as you wrote it</h2><div class="set" data-set='{"from":"Oak standing desk, 140 cm","own":"oak-desk"}'></div></section>
+  <section><h2 class="cap">An exact copy, such as the name on invoices</h2><div class="set" data-set='{"kind":"name","from":"Bellbird Trading"}'></div></section>
+  <section><h2 class="cap">Already public: it no longer follows</h2><div class="set" data-set='{"from":"Oak standing desk, 2027 model","own":"oak-standing-desk","live":true}'></div></section>
+</div>
+<form class="one ui-stack ui-stack--lg" id="one" data-ui-when="new-product already-taken edited" hidden novalidate>
+  <div class="set" id="big"></div><div><button class="ui-btn ui-btn--primary">Add product</button></div></form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '');
+const KINDS = {
+  address: { from: 'Product name', to: 'Web address', make: slug, before: 'shop.example/', help: 'Follows the product name', again: 'Follow the name again' },
+  name: { from: 'Company name', to: 'Name on invoices', make: (t) => t.trim(), help: 'Follows the company name', again: 'Follow the company name again' },
+};
+const TAKEN = ['task-chair', 'task-chair-2']; let n = 0;
+function pair(root, o) {
+  const k = KINDS[o.kind || 'address'], id = 'c' + ++n;
+  root.innerHTML = `<div class="ui-field"><label class="ui-label" for="${id}a">${k.from}</label><input class="ui-input" id="${id}a" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="${id}b">${k.to}</label><div class="ui-control">${k.before ? `<span class="ui-control__addon">${k.before}</span>` : ''}<input class="ui-input" id="${id}b" autocomplete="off" spellcheck="false" aria-describedby="${id}h"></div>
+    <p class="ui-help src" id="${id}h"><span class="ic"></span><span class="tx"></span></p></div>`;
+  const a = root.querySelector(`#${id}a`), b = root.querySelector(`#${id}b`), ic = root.querySelector('.ic'), tx = root.querySelector('.tx');
+  let follows = o.own === undefined, live = o.live, told;
+  const free = (s) => { if (k.make !== slug || !TAKEN.includes(s)) return s; let i = 2; while (TAKEN.includes(`${s}-${i}`)) i++; return `${s}-${i}`; };
+  const act = (text, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'ui-link'; x.textContent = text; x.onclick = fn; return x; };
+  function tell() {
+    const key = [follows, live, follows && b.value !== k.make(a.value), live && k.make(a.value), live && b.value].join(); if (key === told) return; told = key;
+    ic.innerHTML = ui.icon(follows ? 'link' : live ? 'globe' : 'edit', 'sm'); tx.textContent = '';
+    if (live) { const next = free(k.make(a.value)), same = next === b.value;
+      tx.append(same ? 'Public since 3 Nov. It stays when you change the name.' : 'Public since 3 Nov, so links to it keep working. '); if (!same) tx.append(act(`Change to ${next}`, () => { const old = b.value; b.value = next; tell(); b.focus(); ui.toast('Address changed. The old one leads here.', { action: 'Undo', onAction() { b.value = old; tell(); } }); })); }
+    else if (follows) tx.textContent = a.value.trim() && b.value !== k.make(a.value) ? `${k.help}. ${k.make(a.value)} is taken, so a number was added.` : k.help;
+    else tx.append('You wrote this. ', act(k.again, () => { follows = true; copy(); b.focus(); ui.say(k.help); }));
+  }
+  function copy() { if (follows) b.value = free(k.make(a.value)); tell(); }
+  a.addEventListener('input', copy);
+  /* The first edit here ends the following. Emptying it is a way of saying: do it for me again. */
+  b.addEventListener('input', () => { if (live) { live = false; } follows = false; tell(); });
+  b.addEventListener('blur', () => { if (!b.value.trim()) { follows = true; copy(); } else if (!follows) { const c = k.make(b.value); if (c !== b.value) ui.write(b, c); } });
+  a.value = o.from || ''; if (follows) copy(); else { b.value = o.own; tell(); }
+  root.value = () => [a, b];
+}
+document.querySelectorAll('[data-set]').forEach((r) => pair(r, JSON.parse(r.dataset.set)));
+const big = document.getElementById('big');
+document.addEventListener('ui:state', () => { const o = { 'new-product': {}, 'already-taken': { from: 'Task chair' }, edited: { from: 'Task chair with armrests and adjustable lumbar support', own: 'task-chair-lumbar' } }[ui.state]; if (o) pair(big, o); });
+document.getElementById('one').addEventListener('submit', (e) => { e.preventDefault(); const [a, b] = big.value(); if (!a.value.trim()) { a.focus(); a.setAttribute('aria-invalid', 'true'); a.addEventListener('input', () => { a.removeAttribute('aria-invalid'); a.parentElement.querySelector('.ui-error')?.remove(); }, { once: true }); if (!a.parentElement.querySelector('.ui-error')) a.insertAdjacentHTML('afterend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Enter a name for the product</span></p>`); return; } ui.toast(`Added at shop.example/${b.value}`, { kind: 'good' }); });
+</script>
+</body>
+</html>

@@ -18,7 +18,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Stop or redirect a running answer `stop-or-steer-answer` | element | 57 | reviewed | `prompt-boxes` | 2 of 2 | End or change an answer without losing what is there |
 | Write with AI button `write-with-ai-button` | element | 56 | reviewed | `writing-help` | 1 of 2 | Fill a field with a draft to use, change or throw away |
 | AI rewrite menu for selected text `ai-rewrite-menu` | component | 55 | reviewed | `writing-help` `versions-suggestions` | 2 of 2 | Make marked words shorter, clearer or friendlier |
-| AI summary `ai-summary` | component | 55 | mapped |  | 3 of 6 | Get the point of something long, and check it against the original |
+| AI summary `ai-summary` | component | 55 | built | `ai-summaries` | 6 of 6 | Get the point of something long, and check it against the original |
 | AI assistant builder `assistant-setup` | screen | 55 | built | `assistant-setup` `ai-screen` | 4 of 4 | Set up an assistant: its job, sources, tools and rules |
 | AI thinking indicator `thinking-indicator` | component | 55 | built | `ai-answers` | 2 of 3 | Show that the AI is at work before the first word comes |
 | AI answer in search `ai-search-answer` | component | 54 | reviewed | `search-results-pages` | 2 of 3 | A written answer over the results, with the results still there |

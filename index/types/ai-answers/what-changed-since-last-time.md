@@ -92,6 +92,7 @@ The same table with narrow number columns; the line about what is behind a chang
 - [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md): The answer is one sentence and a live table you can filter, sort and act on.
 - [Analytics report pages](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages.md): See what changed in the numbers and find the reason without asking an analyst.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
 
 ## Tested by agents, not by people
 

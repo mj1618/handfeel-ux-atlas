@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+/* the mark by itself */
+  .stage { max-width: 1040px; }
+  .kinds { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); border-spacing: 0; border-collapse: separate; }
+  .kinds th, .kinds td { padding: 0 16px; height: 48px; text-align: left; font-weight: var(--fw-regular); border-top: 1px solid var(--line); } .kinds thead th { border-top: 0; height: 44px; font-weight: var(--fw-strong); }
+  .kinds tbody th { font-weight: var(--fw-medium); white-space: nowrap; } .kinds .mark { width: 20px; height: 20px; display: block; }
+  .kinds :is(th, td).is-on { background: var(--wash-accent); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 10px; } .top .cap { margin: 0; }
+  .code { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-sm); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .code--1 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .code--2 { border-color: var(--text); }
+  .flag { display: block; width: 20px; height: 20px; } .flag--1 { color: var(--bad); } 
+  .t > span:first-child { display: grid; justify-items: start; } .sheet:not([data-kind="word"]) .t { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .none { color: var(--text-muted); }
+  .t { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 44px; padding: 6px 16px; } .t + .t { border-top: 1px solid var(--line); } .t > span:nth-child(2) { overflow-wrap: anywhere; } .t small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .no-colour :is(.kinds, .sheet) { filter: grayscale(1); }
+  @media (max-width: 639px) { .kinds th, .kinds td { padding: 0 6px; } .kinds :is(th, td):first-child { padding-left: 12px; } .kinds thead th { font-size: var(--fs-13); } .kinds tbody th { white-space: normal; line-height: 18px; } .sheet, .kinds { margin: 0 -8px; width: calc(100% + 16px); } .t { grid-template-columns: 60px minmax(0, 1fr) !important; } .sheet:not([data-kind="word"]) .t { grid-template-columns: 28px minmax(0, 1fr) !important; } .t small { display: none; } .t { padding: 8px 12px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <section><div class="top"><h2 class="cap">Four levels, four kinds of mark</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="grey"><span>See it without colour</span></label></div>
+    <table class="kinds"><thead><tr><th>Level</th><th data-k="bars">Bars</th><th data-k="flag">Flag</th><th data-k="word">Word</th><th data-k="code">Code</th></tr></thead><tbody id="kinds"></tbody></table></section>
+  <section><div class="top"><h2 class="cap">The same tasks with it</h2><span class="ui-segment" role="group" aria-label="Kind of mark" id="seg"><button data-value="bars" aria-pressed="true">Bars</button><button data-value="flag" aria-pressed="false">Flag</button><button data-value="word" aria-pressed="false">Word</button><button data-value="code" aria-pressed="false">Code</button></span></div>
+    <div class="sheet" id="list"></div></section>
+</main>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const PRIO = { 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low', 0: 'No priority' };
+/* bars that fill up; Urgent is another shape altogether, so it needs no colour to stand out */
+const bars = (p) => p === 1
+  ? `<svg class="mark mark--1" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="1" width="14" height="14" rx="3.5"/><path d="M8 4.2v4.6M8 11.4v.4" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>`
+  : p ? `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="10" width="3.6" height="5" rx="1"/><rect class="${p < 4 ? 'on' : 'off'}" x="6.2" y="6" width="3.6" height="9" rx="1"/><rect class="${p < 3 ? 'on' : 'off'}" x="11.4" y="1.5" width="3.6" height="13.5" rx="1"/></svg>`
+  : `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h2.4M6.8 8h2.4M11.6 8H14" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const flag = (p) => `<svg class="flag flag--${p}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 18V3"/><path d="M5 3.5h10.5L13 7.5l2.5 4H5z" ${p < 3 ? 'fill="currentColor"' : ''}/>${p === 3 ? '<path d="M5 3.5h4.5v8H5z" fill="currentColor" stroke="none"/>' : ''}${p === 1 ? '<path d="M9 5.4v2.4M9 9.7v.1" stroke="var(--surface)" stroke-width="1.7"/>' : ''}</svg>`;
+const word = (p) => p === 1 ? '<span class="ui-badge ui-badge--bad">Urgent</span>' : p === 2 ? '<b>High</b>' : p ? `<span class="${p === 4 ? 'none' : ''}">${PRIO[p]}</span>` : '<span class="none">None</span>';
+const KIND = { bars, flag: (p) => p ? flag(p) : '<span class="none">None</span>', word, code: (p) => p ? `<span class="code code--${p}">P${p}</span>` : '<span class="none">None</span>' };
+const T = [['Fix the contact form on the Bellbird site', 1, -5], ['Send the proposal to Okafor and Daughters', 2, 0], ['Design the new home page', 3, 4], ['Check that every old page address still leads somewhere sensible after the move', 4, 17], ['Collect logos and photos from the client', 0, null]];
+let kind = 'bars';
+/* a mark that stands alone has its level as a name and as a tooltip; the empty level stays empty in a list */
+const named = (p) => kind === 'word' || !p ? (p ? KIND[kind](p) : '<span class="ui-sr">No priority</span>') : `<span role="img" aria-label="${PRIO[p]}" title="${PRIO[p]}">${KIND[kind](p)}</span>`;
+function draw() {
+  $('#kinds').innerHTML = [1, 2, 3, 4, 0].map((p) => `<tr><th scope="row">${PRIO[p]}</th>${Object.keys(KIND).map((k) => `<td class="${k === kind ? 'is-on' : ''}">${KIND[k](p)}</td>`).join('')}</tr>`).join('');
+  $$('[data-k]').forEach((th) => th.classList.toggle('is-on', th.dataset.k === kind));
+  $('#list').dataset.kind = kind;
+  $('#list').innerHTML = T.map(([t, p, n]) => `<div class="t"><span>${named(p)}</span><span>${ui.escape(t)}</span><small>${n === null ? 'No date' : due(day(n)).text}</small></div>`).join('');
+}
+$('#seg').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+const grey = (on) => { $('#stage').classList.toggle('no-colour', on); $('#grey').checked = on; };
+$('#grey').addEventListener('change', (e) => grey(e.target.checked));
+document.addEventListener('ui:state', () => { grey(ui.state === 'without-colour'); draw(); });
+grey(ui.state === 'without-colour'); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dish options in a sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+:root { --f-table: #dccbb2; --f-table2: #cfd6d2; --f-plate: #fbf8f1; --f-rim: #e6dfd0; --f-bowl: #37474f; --f-bun: #cf8a3d; --f-bunl: #e5ab63; --f-meat: #6d3b26; --f-meatl: #8f5236; --f-cheese: #f3b63b; --f-red: #cc3b27; --f-redd: #a52b1c; --f-green: #6b9c42; --f-greend: #3f6e2d; --f-white: #fffaf0; --f-yolk: #f5a71c; --f-rice: #f4ecd9; --f-broth: #e0893a; --f-gold: #dda24a; --f-goldd: #b8792b; --f-cream: #f3e3c3; --f-fish: #d9c39a; --f-brown: #5a3318; --f-orange: #e97f2f; --f-ink: #2a2320; --f-lemon: #f2d64e; --f-pink: #eaa79b; --f-shade: rgb(40 30 20 / .16); }
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+.shell { max-width: 1120px; margin: 0 auto; padding: 24px 32px 120px; }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.name { font-weight: var(--fw-strong); } .desc { color: var(--text-muted); } .price { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plain { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.gone .name, .gone .price { color: var(--text-muted); font-weight: var(--fw-regular); } .gone .price { text-decoration: line-through; } .gone .pic { filter: grayscale(1); }
+/* one dish, opened */
+.dish { display: grid; gap: 16px; } .dish .pic { border-radius: var(--r-lg); } .dish__facts { display: grid; gap: 4px; } .dish__facts b { font-weight: var(--fw-medium); }
+.sum { display: flex; justify-content: space-between; gap: 16px; width: 100%; } .ui-dialog__foot .ui-stepper { flex: none; } .ui-dialog__foot .grow { flex: 1; min-width: 0; }
+/* the order */
+.orderbar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .orderbar[hidden] { display: none; } .orderbar .ui-btn { width: min(480px, 100%); justify-content: space-between; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .ui-num { align-self: start; } .lines .acts { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; } .lines small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.sent { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 24px 0; } .sent .ui-icon { width: 32px; height: 32px; color: var(--good); }
+@media (max-width: 640px) { .shell { padding: 16px 16px 112px; } .top h1 { font-size: 22px; line-height: 28px; } }
+/* ---- This option ---- */
+.sec { padding-top: 24px; } .sec h2 { font-size: var(--fs-20); line-height: 28px; } .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } .rows .plain { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 16px; width: 100%; height: 100%; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; } .rows .plain:hover .name { text-decoration: underline; text-underline-offset: 3px; } .rows .txt { display: grid; gap: 2px; }
+#opts { width: min(920px, calc(100vw - 32px)); } .cfg { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; } .cfg__l { position: sticky; top: 0; display: grid; gap: 12px; } .groups { display: grid; gap: 28px; }
+.g { border: 0; margin: 0; padding: 0; min-width: 0; scroll-margin: 72px; } .g legend { display: contents; } .g__h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; } .g__h b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .g__h small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); }
+.g .ui-choice { align-items: center; padding: 11px 12px; } .g .ui-choice > input { margin-top: 0; } .g .ui-choice .more { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); } .g .ui-choice:has(:disabled) { color: var(--text-muted); } .g.bad .ui-choices--list { border-color: var(--bad); }
+@media (max-width: 860px) { .rows { grid-template-columns: minmax(0, 1fr); } .cfg { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cfg__l { position: static; } }
+@media (max-width: 640px) { #opts { width: 100vw; } .cfg__l .pic { aspect-ratio: 2 / 1; height: auto; } }
+</style>
+</head>
+<body>
+<main class="shell"><header class="top"><div><h1>Marlow Street Kitchen</h1><p>Table 12. Press a dish to choose size, side and extras</p></div></header><div id="menu"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="opts" aria-labelledby="opts-t"></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cash = (n) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`), many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+const and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+/* Allergens: key, word, letter on paper */
+const ALG = { g: ['gluten', 'G'], m: ['milk', 'M'], e: ['egg', 'E'], n: ['tree nuts', 'N'], p: ['peanuts', 'P'], s: ['sesame', 'Se'], y: ['soy', 'So'], f: ['fish', 'F'], h: ['shellfish', 'Sh'] };
+const words = (keys) => and([...keys].map((k) => ALG[k][0]));
+const SECTIONS = [['small', 'Small plates', 'Good for sharing'], ['mains', 'Mains', ''], ['bowls', 'Bowls and salads', ''], ['pizza', 'Pizza', '30 cm, on our own dough'], ['sides', 'Sides', ''], ['sweet', 'Desserts', ''], ['drinks', 'Drinks', ''], ['early', 'Breakfast', 'Served 7 to 11:30 am']];
+/* id, section, name, price, what it is, contains, may contain, diet (v vegetarian, x vegan), what can be changed for whom, how to say it */
+const DISHES = [
+  ['hummus', 'small', 'Hummus with flatbread', 13, 'Chickpeas, tahini, olive oil and warm flatbread', 'gs', 'n', 'x', { g: 'with cucumber instead of flatbread' }, 'HOO-mus'],
+  ['squid', 'small', 'Crispy squid', 17, 'Fried in a light chilli flour, with lime mayonnaise', 'geh', 'f', '', { e: 'without mayonnaise' }],
+  ['gyoza', 'small', 'Pork gyoza', 15, 'Six pan-fried dumplings with soy and ginger', 'gys', 'h', '', {}, 'gee-OH-za'],
+  ['burrata', 'small', 'Burrata with tomato', 19, 'Soft, creamy cheese with ripe tomato, basil and pistachio', 'mn', '', 'v', { n: 'without pistachio' }, 'boo-RAH-ta'],
+  ['burger', 'mains', 'Cheeseburger', 24, 'Beef, cheddar, pickles, onion and house sauce, with a side', 'gmes', '', '', { m: 'without cheddar', e: 'without house sauce', g: 'on a gluten-free bun', s: 'on a gluten-free bun' }],
+  ['fish', 'mains', 'Grilled barramundi', 32, 'With lemon butter, potatoes and greens', 'fm', 'h', '', { m: 'with olive oil instead of butter' }, 'barra-MUN-dee'],
+  ['schnitzel', 'mains', 'Chicken schnitzel', 26, 'Crumbed chicken breast with slaw, lemon and chips', 'ge', 'm', ''],
+  ['steak', 'mains', 'Steak and chips', 36, '250 g sirloin with herb butter', 'm', 'g', '', { m: 'without herb butter' }],
+  ['risotto', 'mains', 'Mushroom risotto', 25, 'Slow-cooked rice with three kinds of mushroom and parmesan', 'm', '', 'v'],
+  ['bibimbap', 'bowls', 'Bibimbap', 24, 'Warm rice with beef, vegetables, a fried egg and chilli paste', 'esy', 'g', '', { e: 'without the egg', s: 'without sesame' }, 'BEE-bim-bap'],
+  ['caesar', 'bowls', 'Chicken Caesar salad', 22, 'Cos lettuce, bacon, croutons, parmesan and anchovy dressing', 'gemf', '', ''],
+  ['falafel', 'bowls', 'Falafel bowl', 21, 'Herb and chickpea fritters, grains, pickles and tahini', 's', 'gn', 'x', { s: 'with lemon instead of tahini' }, 'fa-LAH-fel'],
+  ['laksa', 'bowls', 'Prawn laksa', 25, 'Rice noodles in a spicy coconut broth, with tofu', 'hyf', 'p', '', {}, 'LUCK-sa'],
+  ['margherita', 'pizza', 'Margherita', 21, 'Tomato, mozzarella and basil', 'gm', '', 'v', { g: 'on a gluten-free base, $4 more' }],
+  ['pepperoni', 'pizza', 'Pepperoni', 24, 'Tomato, mozzarella and spicy sausage', 'gm', '', '', { g: 'on a gluten-free base, $4 more' }],
+  ['potato', 'pizza', 'Potato and rosemary', 22, 'Thin potato, onion, rosemary and sea salt', 'g', 'm', 'x', { g: 'on a gluten-free base, $4 more' }],
+  ['chips', 'sides', 'Chips', 9, 'With aioli', 'e', 'g', 'v', { e: 'without aioli' }],
+  ['beans', 'sides', 'Green beans', 11, 'With toasted almonds and lemon', 'n', '', 'x', { n: 'without almonds' }],
+  ['salad', 'sides', 'Garden salad', 9, 'Leaves, cucumber and tomato', '', '', 'x'],
+  ['garlic', 'sides', 'Garlic bread', 10, 'Half a loaf with parsley butter', 'gm', 's', 'v'],
+  ['pudding', 'sweet', 'Sticky date pudding', 14, 'Warm, with butterscotch and vanilla ice cream', 'gme', 'n', 'v'],
+  ['pavlova', 'sweet', 'Pavlova', 15, 'Meringue, cream and summer berries', 'em', '', 'v', { m: 'without cream' }, 'pav-LOH-va'],
+  ['affogato', 'sweet', 'Affogato', 10, 'Vanilla ice cream with a shot of hot espresso', 'm', 'n', 'v', {}, 'affo-GAH-toh'],
+  ['sorbet', 'sweet', 'Lemon sorbet', 9, 'Two scoops', '', 'mn', 'x'],
+  ['lemonade', 'drinks', 'House lemonade', 7, 'Pressed every morning', '', '', 'x'],
+  ['water', 'drinks', 'Sparkling water', 6, '750 ml to share', '', '', 'x'],
+  ['flat', 'drinks', 'Flat white', 5.5, 'Two shots', 'm', '', 'v', { m: 'as a long black' }],
+  ['ale', 'drinks', 'Pale ale', 11, 'On tap, 425 ml', 'g', '', 'x'],
+  ['shiraz', 'drinks', 'Shiraz', 13, 'Heathcote, 150 ml', '', '', 'x'],
+  ['shakshuka', 'early', 'Shakshuka', 20, 'Eggs baked in tomato and peppers, with feta and flatbread', 'emg', '', 'v', {}, 'shak-SHOO-ka'],
+  ['pancakes', 'early', 'Buttermilk pancakes', 19, 'With maple syrup and berries', 'gem', 'n', 'v'],
+  ['avocado', 'early', 'Smashed avocado on toast', 18, 'Sourdough, lemon, chilli and seeds', 'g', 's', 'x'],
+].map(([id, sec, name, price, desc, has, may, diet, fix = {}, say = '']) => ({ id, sec, name, price, desc, has, may, diet, fix, say, out: id === 'fish' ? 'Sold out today' : sec === 'early' ? 'Back tomorrow at 7 am' : '' }));
+const dish = (id) => DISHES.find((d) => d.id === id), inSec = (s) => DISHES.filter((d) => d.sec === s);
+const dietWord = (d) => ({ v: 'Vegetarian', x: 'Vegan' })[d.diet] ?? '';
+const contains = (d) => (d.has ? `Contains ${words(d.has)}` : 'None of the nine main allergens');
+
+/* ---- The food, drawn from above ---- */
+const v = (f) => `fill="var(--f-${f})"`;
+const c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" ${v(f)}/>`, el = (x, y, a, b, t, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})" ${v(f)}/>`;
+const pa = (d, f) => `<path d="${d}" ${v(f)}/>`, li = (d, f, w) => `<path d="${d}" fill="none" stroke="var(--f-${f})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const box = (x, y, w, h, t, f, r = 1) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${r}" transform="rotate(${t} ${x} ${y})" ${v(f)}/>`;
+const spread = (n, R, fn, x0 = 60, y0 = 45, turn = 0) => Array.from({ length: n }, (_, i) => { const r = R * Math.sqrt((i + .5) / n), a = i * 2.4 + turn; return fn(+(x0 + r * Math.cos(a)).toFixed(1), +(y0 + r * Math.sin(a)).toFixed(1), i); }).join('');
+const ring = (n, R, fn, x0 = 60, y0 = 45, turn = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283 + turn; return fn(+(x0 + R * Math.cos(a)).toFixed(1), +(y0 + R * Math.sin(a)).toFixed(1), Math.round(a * 57.3)); }).join('');
+const plate = (r = 38, x = 60) => el(x + 1, 47.5, r, r, 0, 'shade') + c(x, 45, r, 'rim') + c(x, 45, r - 1.2, 'plate') + `<circle cx="${x}" cy="45" r="${r * .74}" fill="none" stroke="var(--f-rim)" stroke-width="1"/>`;
+const bowl = (f, r = 36) => el(61, 48, r, r, 0, 'shade') + c(60, 45, r, 'bowl') + c(60, 45, r - 3.5, f);
+const leaf = (x, y, t, s = 1, f = 'green') => `<g transform="translate(${x} ${y}) rotate(${t}) scale(${s})">${pa('M-6 0 Q0 -5 6 0 Q0 5 -6 0Z', f)}${li('M-5 0 L5 0', 'greend', .5)}</g>`;
+const egg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${pa('M-9 1 Q-10 -8 -1 -8 Q9 -9 9 0 Q10 8 1 8 Q-8 9 -9 1Z', 'white')}${c(0, 0, 3.8, 'yolk')}${el(-1.2, -1.3, 1.1, .7, -30, 'white')}</g>`;
+const fries = (x, y, n = 14, R = 9) => spread(n, R, (a, b, i) => box(a, b, 12, 2.2, i * 47, i % 3 ? 'gold' : 'cheese', .6), x, y);
+const lemon = (x, y, t = 0) => `<g transform="translate(${x} ${y}) rotate(${t})">${pa('M-6 0 A6 6 0 0 1 6 0Z', 'lemon')}${pa('M-4.6 -.8 A4.4 4.4 0 0 1 4.6 -.8Z', 'white')}${li('M0 -.8 L0 -5 M0 -.8 L-3 -4 M0 -.8 L3 -4', 'lemon', .7)}</g>`;
+const crust = (top) => el(61, 48, 38, 38, 0, 'shade') + c(60, 45, 38, 'goldd') + c(60, 45, 36.5, 'gold') + c(60, 45, 32, top);
+const cuts = li('M60 8 L60 82 M28 26.5 L92 63.5 M28 63.5 L92 26.5', 'goldd', .7);
+const ART = {
+  hummus: () => plate() + c(55, 45, 21, 'cream') + li('M55 45 q6 -8 12 0 q-2 12 -13 11 q-13 -4 -11 -16 q5 -11 18 -9', 'gold', 2.4) + spread(7, 9, (x, y) => c(x, y, 1.9, 'gold'), 55, 45) + leaf(50, 36, 30, .6) + pa('M78 24 L95 38 L82 48Z', 'bunl') + pa('M80 46 L96 50 L82 64Z', 'bun') + spread(5, 6, (x, y) => c(x, y, .9, 'goldd'), 86, 40),
+  squid: () => plate() + spread(13, 21, (x, y, i) => `<ellipse cx="${x}" cy="${y}" rx="5.2" ry="3.9" transform="rotate(${i * 50} ${x} ${y})" fill="var(--f-white)" stroke="var(--f-gold)" stroke-width="2.6"/>`, 56, 47) + c(84, 30, 7.5, 'rim') + c(84, 30, 6, 'white') + lemon(80, 62, 40) + spread(9, 20, (x, y) => el(x, y, 1.3, .6, x * 9, 'red'), 56, 47) + leaf(44, 30, 60, .6),
+  gyoza: () => plate() + [0, 1, 2, 3, 4, 5].map((i) => `<g transform="translate(${36 + i * 7.6} ${54 - i * 3}) rotate(66)">${pa('M-13 3 Q0 -11 13 3 Q0 7 -13 3Z', 'cream')}${pa('M-11 3.2 Q0 -1 11 3.2 Q0 6.6 -11 3.2Z', 'goldd')}${li('M-6 -1.8 l1 2 M-2 -3.6 l.6 2.2 M2.4 -3.6 l-.4 2.2 M6.4 -1.8 l-1 2', 'gold', .8)}</g>`).join('') + c(84, 60, 8, 'rim') + c(84, 60, 6.4, 'ink') + spread(8, 24, (x, y) => c(x, y, 1, 'green'), 54, 44),
+  burrata: () => plate() + ring(7, 19, (x, y, t) => c(x, y, 7.5, 'red') + c(x, y, 5.6, 'redd') + ring(5, 3, (a, b) => el(a, b, 1, .7, 0, 'lemon'), x, y)) + c(60, 45, 13.5, 'rim') + c(60, 45, 13, 'white') + el(56, 40, 5, 2.6, -30, 'plate') + leaf(60, 45, 20, 1) + leaf(67, 40, -50, .8) + leaf(42, 60, 40, .8) + spread(13, 25, (x, y, i) => box(x, y, 2, 1.4, i * 60, 'green')),
+  burger: () => el(50, 74, 34, 5, 0, 'shade') + box(60, 73, 96, 6, 0, 'goldd', 3) + fries(92, 60, 18, 11) + pa('M23 38 Q23 14 50 14 Q77 14 77 38 Z', 'bun') + pa('M27 32 Q30 18 48 17 Q36 22 32 34Z', 'bunl') + spread(11, 17, (x, y, i) => el(x, y * .55, 1.7, 1, i * 30, 'cream'), 50, 44) + pa('M21 41 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 v-4 h-56Z', 'green') + box(50, 44.5, 54, 4, 0, 'red', 2) + pa('M22 47 H78 L70 53 L60 48.5 L46 55 L36 49Z', 'cheese') + box(50, 54, 56, 9, 0, 'meat', 4) + pa('M22 49 H78 L71 54 L62 49.8 L46 56 L36 50Z', 'cheese') + pa('M24 60 H76 Q77 70 68 70 H32 Q23 70 24 60Z', 'bun'),
+  fish: () => plate() + spread(6, 9, (x, y) => el(x, y, 5, 4, x * 7, 'gold'), 42, 58) + leaf(44, 32, 40, 1.4) + leaf(50, 27, 20, 1.3, 'greend') + leaf(39, 38, 70, 1.2) + pa('M44 48 Q60 28 86 38 Q88 50 68 57 Q50 62 44 48Z', 'fish') + pa('M44 48 Q60 28 86 38 Q88 50 68 57 Q50 62 44 48Z', 'cream') + li('M54 42 L62 57 M62 37 L71 54 M71 35 L79 50', 'goldd', 1.6) + lemon(82, 60, 20) + spread(6, 12, (x, y) => c(x, y, .9, 'greend'), 66, 47),
+  schnitzel: () => plate() + fries(40, 60, 13, 10) + pa('M40 34 Q50 16 70 24 Q92 28 88 46 Q84 64 62 58 Q38 54 40 34Z', 'goldd') + pa('M42 34 Q52 19 70 26 Q89 30 86 45 Q82 61 63 56 Q41 52 42 34Z', 'gold') + spread(24, 20, (x, y, i) => el(x, y, 1.8, 1, i * 40, i % 2 ? 'goldd' : 'bunl'), 64, 41) + lemon(66, 40, 10) + spread(10, 8, (x, y, i) => li(`M${x - 4} ${y} q4 ${i % 2 ? 4 : -4} 8 0`, i % 3 ? 'green' : 'orange', 1.2), 42, 30),
+  steak: () => plate() + fries(42, 61, 16, 12) + pa('M46 30 Q58 16 80 26 Q94 34 84 50 Q70 62 54 52 Q40 46 46 30Z', 'ink') + pa('M48 31 Q59 19 79 28 Q91 35 82 48 Q69 59 55 50 Q43 45 48 31Z', 'meat') + li('M54 28 L62 52 M63 24 L72 52 M73 25 L81 46', 'ink', 1.7) + c(66, 38, 5, 'cheese') + spread(6, 3.6, (x, y) => c(x, y, .7, 'greend'), 66, 38) + leaf(34, 36, 60, 1.2) + leaf(38, 30, 30, 1.2, 'greend'),
+  risotto: () => plate() + c(60, 45, 25, 'cream') + spread(46, 23, (x, y, i) => el(x, y, 2, .9, i * 37, 'white')) + spread(9, 18, (x, y, i) => `<g transform="translate(${x} ${y}) rotate(${i * 44})">${pa('M-5 1 Q-5 -5 0 -5 Q5 -5 5 1Z', 'meatl')}${box(0, 2.6, 2.6, 4.4, 0, 'cream')}</g>`) + spread(12, 21, (x, y) => c(x, y, 1, 'greend')),
+  bibimbap: () => bowl('rice') + [['green', 0], ['orange', 52], ['cream', 104], ['meat', 156], ['greend', 208], ['red', 260], ['goldd', 310]].map(([f, t]) => `<g transform="rotate(${t} 60 45)">${pa('M60 45 L60 13.5 A31.5 31.5 0 0 1 84.5 25.4Z', f)}${li('M64 38 L68 18 M68 40 L77 23 M63 30 L64 19', f === 'cream' ? 'white' : 'shade', 1.4)}</g>`).join('') + egg(60, 45, 1.35) + spread(16, 26, (x, y, i) => el(x, y, 1.1, .6, i * 40, 'cream')),
+  caesar: () => bowl('green') + spread(20, 28, (x, y, i) => leaf(x, y, i * 63, 1.5, i % 3 ? 'green' : 'greend')) + spread(6, 20, (x, y, i) => box(x, y, 7, 6, i * 25, 'gold', 1.2) + box(x, y, 4.6, 3.6, i * 25, 'bunl')) + [0, 1, 2, 3].map((i) => el(50 + i * 7, 45 + i * 1.5, 4, 9, 14, 'goldd') + el(50 + i * 7, 45 + i * 1.5, 2.8, 7.6, 14, 'cream')).join('') + spread(9, 26, (x, y, i) => box(x, y, 7, 2, i * 70, 'white'), 60, 45, 1),
+  falafel: () => bowl('rice') + pa('M60 45 L60 12.5 A32.5 32.5 0 0 1 92.5 45Z', 'greend') + spread(6, 9, (x, y, i) => leaf(x, y, i * 60, .9), 73, 32) + pa('M60 45 L92.5 45 A32.5 32.5 0 0 1 60 77.5Z', 'pink') + spread(8, 9, (x, y, i) => li(`M${x - 3} ${y} q3 3 6 0`, 'redd', 1.1), 72, 58) + ring(5, 13, (x, y) => c(x, y, 7, 'brown') + c(x - .6, y - .8, 5.8, 'goldd') + spread(5, 4, (a, b) => c(a, b, .7, 'greend'), x, y), 48, 44) + li('M34 38 q8 6 14 0 q8 -4 14 4 q8 6 14 0', 'cream', 2),
+  laksa: () => bowl('broth') + [0, 1, 2, 3, 4].map((i) => li(`M${38 + i * 3} ${50 + i * 3} q12 -${16 - i} 24 -2 q9 9 17 -4`, i % 2 ? 'white' : 'rice', 2.2)).join('') + [[47, 32, 10], [66, 28, 60], [78, 42, 110]].map(([x, y, t]) => `<g transform="translate(${x} ${y}) rotate(${t})">${li('M-6 3 Q-5 -6 3 -4 Q8 -2 5 4', 'orange', 4.6)}${li('M-5 1 l2 1 M-2 -4 l1 2.4 M3 -5 l0 2.6', 'white', .9)}</g>`).join('') + [[42, 60], [76, 60]].map(([x, y]) => box(x, y, 9, 9, 20, 'gold', 1.5) + box(x, y, 6.6, 6.6, 20, 'cream')).join('') + spread(8, 26, (x, y, i) => (i % 2 ? c(x, y, 1.2, 'red') : leaf(x, y, i * 50, .6))),
+  margherita: () => crust('red') + spread(8, 24, (x, y) => pa(`M${x - 6} ${y} q1 -7 7 -5 q7 1 5 6 q-3 6 -8 4 q-5 0 -4 -5Z`, 'white')) + spread(7, 21, (x, y, i) => leaf(x, y, i * 70, 1), 60, 45, 1.2) + cuts,
+  pepperoni: () => crust('red') + spread(26, 30, (x, y) => c(x, y, 4.4, 'cheese')) + spread(11, 26, (x, y) => c(x, y, 4.9, 'redd') + c(x, y, 4, 'red') + c(x + 1, y - 1, .9, 'pink')) + cuts,
+  potato: () => crust('cream') + spread(17, 28, (x, y) => c(x, y, 6, 'gold') + c(x, y, 5, 'lemon')) + spread(12, 26, (x, y, i) => li(`M${x - 3} ${y} l6 ${i % 2 ? 2 : -2}`, 'greend', 1.1)) + cuts,
+  pudding: () => plate() + pa('M34 40 q-6 18 10 25 q20 6 36 -4 q12 -12 2 -24Z', 'goldd') + box(54, 45, 26, 24, 8, 'brown', 4) + box(53, 42, 25, 20, 8, 'meatl', 4) + pa('M42 36 q12 -7 24 0 l-2 9 q-4 4 -7 -1 q-5 7 -10 0 q-3 3 -5 -8Z', 'gold') + c(78, 47, 9, 'cream') + el(75, 43, 3, 2, -30, 'white'),
+  pavlova: () => plate() + ring(9, 16, (x, y) => c(x, y, 8, 'rim') + c(x, y, 7.4, 'white')) + c(60, 45, 16, 'cream') + spread(5, 9, (x, y, i) => pa(`M${x - 4} ${y - 3} q4 -3 8 0 q0 6 -4 8 q-4 -2 -4 -8Z`, 'red') + c(x - 1, y, .6, 'lemon') + c(x + 1.4, y + 1.5, .6, 'lemon')) + spread(6, 14, (x, y) => c(x, y, 2.4, 'bowl'), 60, 45, 1) + leaf(66, 36, 40, .7),
+  affogato: () => plate(26) + c(60, 45, 17, 'rim') + c(60, 45, 15, 'brown') + c(60, 44, 10, 'cream') + el(57, 40, 3.4, 2, -30, 'white') + li('M51 50 q5 5 13 2', 'meatl', 2.2) + li('M88 26 L100 62', 'rim', 2.4) + el(87, 23, 3, 4.6, -18, 'rim'),
+  sorbet: () => plate(27) + c(60, 45, 18, 'bowl') + c(60, 45, 16, 'rim') + c(54, 47, 9.4, 'lemon') + c(66, 42, 9.4, 'lemon') + el(51, 43, 3, 1.8, -30, 'white') + el(63, 38, 3, 1.8, -30, 'white') + leaf(62, 53, 20, .9) + lemon(94, 62, 30),
+  shakshuka: () => el(61, 48, 34, 34, 0, 'shade') + box(97, 45, 26, 7, 0, 'ink', 3) + c(60, 45, 34, 'ink') + c(60, 45, 30, 'red') + spread(14, 26, (x, y, i) => el(x, y, 4, 2, i * 50, i % 2 ? 'redd' : 'orange')) + egg(48, 38, 1) + egg(71, 41, 1) + egg(58, 59, 1) + spread(14, 26, (x, y, i) => box(x, y, 2.4, 2.4, i * 30, 'white'), 60, 45, .7) + spread(6, 24, (x, y, i) => leaf(x, y, i * 70, .5), 60, 45, 2),
+  pancakes: () => plate() + pa('M36 38 q-6 20 14 28 q26 4 34 -12Z', 'goldd') + c(61, 47, 22, 'goldd') + c(60, 45, 22, 'bunl') + c(60, 44, 19, 'bun') + box(59, 43, 9, 9, 15, 'cheese', 1.5) + li('M50 50 q6 8 14 5', 'brown', 2.4) + spread(5, 7, (x, y, i) => c(x, y, 3, i % 2 ? 'bowl' : 'red'), 78, 58) + leaf(80, 50, 30, .6),
+  avocado: () => plate() + [[46, 40, -14], [72, 50, -14]].map(([x, y, t]) => `<g transform="rotate(${t} ${x} ${y})">${box(x, y, 26, 34, 0, 'goldd', 7)}${box(x, y, 23, 31, 0, 'bunl', 6)}${box(x, y, 21, 28, 0, 'green', 9)}</g>` + spread(10, 11, (a, b, i) => c(a, b, 1, i % 3 ? 'cream' : 'red'), x, y)).join('') + lemon(86, 26, 30),
+};
+/* Decorative: the words beside it say what it is */
+const pic = (d, i = 0) => (ART[d.id] ? `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" ${v(i % 2 ? 'table2' : 'table')}/>${ART[d.id]()}</svg>` : '');
+
+/* ---- The order: a bar at the bottom, a sheet with the lines, sent to the kitchen ---- */
+const stepper = (id, n, max = 20, min = 1) => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="${min}" max="${max}" value="${n}" aria-label="How many"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${icon('plus', 'sm')}</button></div>`;
+document.body.insertAdjacentHTML('beforeend', `<div class="orderbar" id="obar" hidden><button class="ui-btn ui-btn--primary ui-btn--xl" data-ui-dialog="order"></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="order" aria-labelledby="order-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="order-t">Your order</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="order-b"></div><div class="ui-dialog__foot" id="order-f"></div></dialog>`);
+const order = { lines: [], note: () => '', edit: null, count() { return this.lines.reduce((n, l) => n + l.qty, 0); }, total() { return this.lines.reduce((n, l) => n + l.qty * l.each, 0); },
+  add(line) { const same = this.lines.find((l) => l.id === line.id && l.how.join() === line.how.join() && l.note === line.note); same ? same.qty += line.qty : this.lines.push(line); this.draw(); },
+  draw() { const n = this.count(), b = $('#obar'); b.hidden = !n; document.documentElement.style.setProperty('--bar-bottom', n ? '76px' : '0px'); $('button', b).innerHTML = `<span>See order, ${many(n, 'dish', 'dishes')}</span><span class="ui-num">${ui.money(this.total())}</span>`; },
+  sheet() {
+    if (!this.lines.length) { $('#order-b').innerHTML = '<p class="ui-muted">Nothing in your order. Choose a dish to start.</p>'; $('#order-f').innerHTML = '<button class="ui-btn ui-btn--primary" data-ui-close>Back to the menu</button>'; return; }
+    $('#order-b').innerHTML = `<ul class="lines">${this.lines.map((l, i) => `<li><span><span class="name">${esc(dish(l.id).name)}</span>${l.how.map((h) => `<small>${esc(h)}</small>`).join('')}${l.note ? `<small>Note: ${esc(l.note)}</small>` : ''}</span><span class="ui-num" data-sum="${i}">${ui.money(l.qty * l.each)}</span><span class="acts" data-line="${i}">${stepper(`q${i}`, l.qty)}${this.edit ? '<button class="ui-btn ui-btn--ghost" data-edit>Change</button>' : ''}<button class="ui-btn ui-btn--ghost" data-remove aria-label="Remove ${esc(dish(l.id).name)}">Remove</button></span></li>`).join('')}</ul>${this.note()}<dl class="ui-totals" style="margin-top:16px"><div class="ui-totals__sum"><dt>Total</dt><dd id="order-sum">${ui.money(this.total())}</dd></div></dl>`;
+    $('#order-f').innerHTML = '<button class="ui-btn" data-ui-close>Add more</button><button class="ui-btn ui-btn--primary" id="send">Send to the kitchen</button>'; } };
+$('#order').addEventListener('ui:open', () => order.sheet());
+/* With an empty order the bar is gone, so the focus needs another place */
+$('#order').addEventListener('close', () => setTimeout(() => { if (!$('#obar').hidden || document.activeElement?.offsetParent) return; const h = $$('h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }));
+const recount = (e) => { const at = e.target.closest('[data-line]'); if (!at || !e.target.matches('input')) return; const l = order.lines[+at.dataset.line], n = parseInt(e.target.value); if (!(n > 0)) return; l.qty = Math.min(20, n); $(`[data-sum="${at.dataset.line}"]`).textContent = ui.money(l.qty * l.each); $('#order-sum').textContent = ui.money(order.total()); order.draw(); };
+$('#order').addEventListener('input', recount); $('#order').addEventListener('change', recount);
+$('#order').addEventListener('click', (e) => {
+  const i = e.target.closest('[data-line]')?.dataset.line;
+  if (e.target.closest('[data-remove]')) { const l = order.lines.splice(+i, 1)[0]; order.draw(); order.sheet(); ($('#order-b .acts .ui-btn[data-remove]') ?? $('#order-f .ui-btn')).focus(); ui.toast(`${dish(l.id).name} removed`, { action: 'Undo', onAction() { order.lines.splice(+i, 0, l); order.draw(); if ($('#order').open) order.sheet(); } }); }
+  if (e.target.closest('[data-edit]')) { ui.close('order'); order.edit(+i); }
+  if (e.target.closest('#send')) { const b = e.target.closest('#send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { const n = order.count(), t = order.total(); order.lines = []; order.draw(); ui.toast.clear(); $('#order-b').innerHTML = `<div class="sent" role="status">${icon('check-circle')}<h3 class="ui-title">Sent to the kitchen</h3><p>${many(n, 'dish', 'dishes')} for table 12, ${ui.money(t)}. Food takes about 20 minutes. Pay at the end, here or at the counter.</p></div>`; $('#order-f').innerHTML = '<button class="ui-btn ui-btn--primary" data-ui-close>Back to the menu</button>'; $('#order-f .ui-btn').focus(); }, 700); }
+});
+/* A dish, opened: what is in it, how many, add */
+function openDish(id, more = {}) {
+  let w = $('#dish'); if (!w) { document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="dish" aria-labelledby="dish-t"></dialog>'); w = $('#dish'); }
+  const d = dish(id), off = d.out || more.closed;
+  w.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dish-t">${d.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+  <div class="ui-dialog__body dish">${pic(d)}<p>${d.desc}. <span class="price">${cash(d.price)}</span></p><div class="dish__facts"><p>${d.has ? `<b>Contains</b> ${words(d.has)}` : contains(d)}</p>${d.may ? `<p class="ui-muted"><b>May contain traces of</b> ${words(d.may)}</p>` : ''}${dietWord(d) ? `<p>${dietWord(d)}</p>` : ''}</div>${more.html ?? ''}</div>
+  <div class="ui-dialog__foot">${off ? `<p class="grow ui-muted">${more.closed || d.out}</p><button class="ui-btn" data-ui-close>Close</button>` : `${stepper('dq', 1)}<button class="ui-btn ui-btn--primary ui-btn--lg grow" id="dadd"><span class="sum"><span>Add to order</span><span class="ui-num" id="dsum">${ui.money(d.price)}</span></span></button>`}</div>`;
+  const q = $('#dq', w); if (q) { const each = d.price + (more.extra ?? 0), n = () => Math.min(20, Math.max(1, parseInt(q.value) || 1)); $('#dsum').textContent = ui.money(each); q.oninput = q.onchange = () => { $('#dsum').textContent = ui.money(n() * each); }; $('#dadd').onclick = () => { order.add({ id, qty: n(), each, how: more.how?.() ?? [], note: '' }); ui.close('dish'); ui.say(`${d.name} added`); }; }
+  ui.open('dish');
+}
+const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => { $$('dialog[open]').forEach((x) => x.close()); order.lines = []; order.draw(); fn(ui.state); }); };
+/* ---- This option ---- */
+/* A group: key, title, min, max, choices [name, extra price, out]. min 1 = must be chosen */
+const base = ['base', 'Base', 1, 1, [['Our own dough', 0], ['Gluten-free base', 4]]], top = ['top', 'Extra toppings', 0, 3, [['Mushrooms', 3], ['Olives', 2], ['Pepperoni', 4], ['Extra mozzarella', 3]]];
+const GROUPS = {
+  burger: [['size', 'Size', 1, 1, [['Single', 0], ['Double', 6]]], ['side', 'Side, included in the price', 1, 1, [['Chips', 0], ['Garden salad', 0], ['Sweet potato chips', 2], ['Green beans with almonds', 0, 'Sold out']]], ['sauce', 'Sauces', 0, 2, [['Aioli', 0], ['Tomato sauce', 0], ['Chilli mayonnaise', 0], ['Barbecue sauce', 0]]], ['extra', 'Extras', 0, 3, [['Bacon', 4], ['Extra cheddar', 2], ['Avocado', 4], ['Fried egg', 3], ['Jalapeños', 1.5]]]],
+  steak: [['cook', 'How should we cook it?', 1, 1, [['Rare', 0], ['Medium rare', 0], ['Medium', 0], ['Well done', 0]]], ['sauce', 'Sauce', 1, 1, [['Herb butter', 0], ['Pepper sauce', 3], ['No sauce', 0]]]],
+  margherita: [base, top], pepperoni: [base, top], potato: [base, top],
+  bibimbap: [['with', 'With', 1, 1, [['Beef', 0], ['Chicken', 0], ['Tofu', 0], ['Prawns', 5]]], ['heat', 'How hot?', 1, 1, [['Mild', 0], ['Medium', 0], ['Hot', 0]]], ['extra', 'Extras', 0, 2, [['Second egg', 3], ['Kimchi', 3], ['More rice', 2]]]] };
+/* What most people take is chosen already only where a wrong guess does no harm */
+const PRE = { burger: { size: ['Single'] }, margherita: { base: ['Our own dough'] }, pepperoni: { base: ['Our own dough'] }, potato: { base: ['Our own dough'] } };
+let cur = null;
+$('#menu').innerHTML = SECTIONS.filter(([id]) => ['mains', 'bowls', 'pizza'].includes(id)).map(([id, t]) => `<section class="sec"><h2>${t}</h2><ul class="rows">${inSec(id).map((d) => `<li><button type="button" class="plain${d.out ? ' gone' : ''}" data-d="${d.id}"><span class="txt"><span class="name">${d.name}</span><span class="desc">${d.desc}</span><span class="price">${cash(d.price)}</span>${d.out ? `<b>${d.out}</b>` : ''}</span>${pic(d)}</button></li>`).join('')}</ul></section>`).join('');
+const rule = ([, , min, max]) => (min ? 'Choose 1' : `Choose up to ${max}, or none`);
+const pickOf = (g, name) => g[4].find((o) => o[0] === name), groups = () => GROUPS[cur.id] ?? [];
+const each = () => dish(cur.id).price + groups().reduce((n, g) => n + (cur.on[g[0]] ?? []).reduce((m, x) => m + pickOf(g, x)[1], 0), 0), missing = () => groups().find((g) => (cur.on[g[0]] ?? []).length < g[2]);
+function openOpts(id, line = null) {
+  const d = dish(id), l = line === null ? null : order.lines[line]; cur = { id, line, qty: l?.qty ?? 1, note: l?.note ?? '', on: structuredClone(l?.on ?? PRE[id] ?? {}) };
+  $('#opts').innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="opts-t">${d.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+  <div class="ui-dialog__body cfg"><div class="cfg__l">${pic(d)}<p>${d.desc}. <span class="price">${cash(d.price)}</span></p><p class="ui-small ui-muted">${contains(d)}</p></div><div class="groups">${groups().map((g) => `<fieldset class="g" data-g="${g[0]}"><legend><span class="ui-sr">${g[1]}, ${rule(g)}</span></legend><div class="g__h" aria-hidden="true"><span><b>${g[1]}</b><small>${rule(g)}</small></span><span data-badge></span></div><div class="ui-choices ui-choices--list">${g[4].map(([n, p, out]) => `<label class="ui-choice"><input class="${g[3] === 1 ? 'ui-radio' : 'ui-check'}" type="${g[3] === 1 ? 'radio' : 'checkbox'}" name="g-${g[0]}" value="${esc(n)}"${out ? ' disabled' : ''}${(cur.on[g[0]] ?? []).includes(n) ? ' checked' : ''}><span>${n}</span><span class="more">${out ?? (p ? `+${cash(p)}` : '')}</span></label>`).join('')}</div><p class="ui-error" hidden style="margin-top:8px">${icon('alert', 'sm')}<span>Choose one to go on</span></p></fieldset>`).join('')}
+  <div class="ui-field"><label class="ui-label" for="note">Note for the kitchen <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" maxlength="100" value="${esc(cur.note)}" placeholder="Such as: cut in half" aria-describedby="note-h"><p class="ui-help" id="note-h">For an allergy, please speak to our staff.</p></div></div></div>
+  <div class="ui-dialog__foot">${d.out ? `<p class="grow ui-muted">${d.out}</p>` : `${stepper('oq', cur.qty)}<button class="ui-btn ui-btn--primary ui-btn--lg grow" id="oadd"><span class="sum"><span id="oword"></span><span class="ui-num" id="osum"></span></span></button>`}</div>`;
+  paint(); ui.open('opts');
+}
+/* Only words, badges and what is switched off change: the fields themselves are never drawn again */
+function paint() {
+  for (const g of groups()) {
+    const f = $(`[data-g="${g[0]}"]`), n = (cur.on[g[0]] ?? []).length, full = g[3] > 1 && n >= g[3];
+    $('[data-badge]', f).innerHTML = g[2] ? (n ? `<span class="ui-badge ui-badge--good">Chosen</span>` : '<span class="ui-badge">Required</span>') : n ? `<span class="ui-muted ui-small">${n} of ${g[3]}</span>` : '';
+    if (g[3] > 1) $$('input', f).forEach((i) => { const o = pickOf(g, i.value); i.disabled = !!o[2] || (full && !i.checked); });
+    if (n) { f.classList.remove('bad'); $('.ui-error', f).hidden = true; }
+  }
+  const m = missing(); if ($('#oword')) { $('#oword').textContent = m ? `Choose ${{ side: 'a side', cook: 'how it is cooked', sauce: 'a sauce', with: 'what goes in', heat: 'how hot' }[m[0]] ?? m[1].toLowerCase()}` : cur.line === null ? 'Add to order' : 'Save changes'; $('#osum').textContent = ui.money(each() * cur.qty); }
+}
+const box1 = $('#opts');
+box1.addEventListener('change', (e) => { const f = e.target.closest('[data-g]'); if (!f) return; cur.on[f.dataset.g] = $$('input:checked', f).map((i) => i.value); const g = groups().find((x) => x[0] === f.dataset.g); paint(); if (g[3] > 1 && cur.on[g[0]].length === g[3]) ui.say(`${g[3]} of ${g[3]} chosen. Untick one to choose another`); });
+const typed = (e) => { if (e.target.id === 'oq') { const n = parseInt(e.target.value); if (n > 0) { cur.qty = Math.min(20, n); paint(); } } if (e.target.id === 'note') cur.note = e.target.value; };
+box1.addEventListener('input', typed); box1.addEventListener('change', typed);
+box1.addEventListener('click', (e) => {
+  if (!e.target.closest('#oadd')) return; const m = missing();
+  if (m) { const f = $(`[data-g="${m[0]}"]`); f.classList.add('bad'); $('.ui-error', f).hidden = false; f.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('input:not(:disabled)', f).focus({ preventScroll: true }); return ui.say(`${m[1]}: choose one to go on`); }
+  const how = groups().flatMap((g) => (cur.on[g[0]] ?? []).map((x) => { const p = pickOf(g, x)[1]; return `${x}${p ? ` +${cash(p)}` : ''}`; })), line = { id: cur.id, qty: cur.qty, each: each(), how, on: cur.on, note: cur.note.trim() }, back = cur.line;
+  if (back === null) order.add(line); else { order.lines[back] = line; order.draw(); }
+  ui.close('opts'); ui.say(back === null ? `${dish(cur.id).name} added` : 'Changes saved'); if (back !== null) ui.open('order');
+});
+$('#menu').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) openOpts(b.dataset.d); };
+order.edit = (i) => openOpts(order.lines[i].id, i);
+start((s) => {
+  if (s === 'menu') return; if (s === 'changing-a-line') { order.add({ id: 'burger', qty: 2, each: 32, how: ['Double +$6', 'Sweet potato chips +$2', 'Aioli'], on: { size: ['Double'], side: ['Sweet potato chips'], sauce: ['Aioli'] }, note: 'Cut in half' }); return openOpts('burger', 0); }
+  openOpts(s === 'no-options' ? 'caesar' : 'burger');
+  if (s === 'something-missing') $('#oadd').click();
+  if (s === 'all-chosen') { for (const n of ['Chips', 'Aioli', 'Bacon', 'Avocado', 'Fried egg']) $(`#opts input[value="${n}"]`).click(); $('#opts').scrollTop = 0; }
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-way linked fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 36px 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 560px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; }
+  .ui-help .ui-link { white-space: normal; text-align: start; padding-block: 4px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } }
+  .grid { gap: 40px; }
+  .set { display: grid; gap: 16px; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 0 6px; align-items: start; }
+  .duo > .mid { display: grid; place-items: center; width: 36px; height: var(--h-lg); margin-top: 26px; color: var(--text-muted); }
+  span.mid .ui-icon { rotate: 90deg; }
+  .duo > .ui-btn.mid { color: var(--text); }
+  .duo .ui-label { white-space: nowrap; }
+  .kept { font-weight: var(--fw-medium); color: var(--text); }
+  .end { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Two-way linked fields</h1>
+<div class="grid">
+  <section><h2 class="cap">Price and margin: type either one</h2><div class="set" id="m">
+    <div class="ui-field"><label class="ui-label" for="cost">Cost</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" value="120.00"></div></div>
+    <div class="duo"><div class="ui-field"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" value="200.00" aria-describedby="price-h"></div><p class="ui-help" id="price-h"></p></div>
+      <span class="mid"><i data-ui-icon="up-down"></i></span>
+      <div class="ui-field"><label class="ui-label" for="marg">Margin</label><div class="ui-control"><input class="ui-input ui-input--num" id="marg" inputmode="decimal" value="40" aria-describedby="marg-h"><span class="ui-control__affix">%</span></div><p class="ui-help" id="marg-h"></p></div></div>
+    <p class="ui-error" id="m-e" hidden></p>
+    <div class="end"><span>Profit on each</span><output id="profit" for="cost price marg" aria-live="off"></output></div></div></section>
+  <section><h2 class="cap">Width and height: a lock keeps the shape</h2><div class="set" id="s">
+    <div class="duo"><div class="ui-field"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="numeric" value="1200"><span class="ui-control__affix">px</span></div></div>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon mid" type="button" id="lock" aria-pressed="true" aria-label="Keep the shape" data-ui-tip="Keep the shape"></button>
+      <div class="ui-field"><label class="ui-label" for="h">Height</label><div class="ui-control"><input class="ui-input ui-input--num" id="h" inputmode="numeric" value="800"><span class="ui-control__affix">px</span></div></div></div>
+    <p class="ui-help" id="s-h" role="status"></p></div></section>
+  <section><h2 class="cap">Start, end and number of days</h2><div class="set" id="d">
+    <div class="ui-field"><label class="ui-label" for="from">Start</label><div class="ui-control" data-ui-date id="from-b"><input class="ui-input" id="from" data-value="2027-01-11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="to">End</label><div class="ui-control" data-ui-date id="to-b"><input class="ui-input" id="to" data-value="2027-01-20"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="to-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="days">Length</label><div class="ui-control"><input class="ui-input ui-input--num" id="days" inputmode="numeric" value="10" aria-describedby="days-h"><span class="ui-control__affix">days</span></div><p class="ui-help" id="days-h"></p></div>
+    <p class="ui-error" id="d-e" hidden></p></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id), r2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
+const num = (t) => { const s = t.trim().replace(/[$%,\s]/g, ''); return s && /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN; };
+let t; const say = (x) => { clearTimeout(t); t = setTimeout(() => ui.say(x), 800); };
+const wrong = (id, text, on) => { const e = $(id); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; for (const i of on.all) i.removeAttribute('aria-invalid'); if (text && on.at) on.at.setAttribute('aria-invalid', 'true'); };
+const line = (h, kept, text) => { h.textContent = text; h.classList.toggle('kept', kept); };
+
+/* 1. The one you typed last is kept. The other follows, also when the cost changes. */
+let kept = 'marg';
+function money(by) {
+  const c = num($('cost').value), p = num($('price').value), m = num($('marg').value), all = [$('cost'), $('price'), $('marg')];
+  if (by && by !== 'cost') kept = by;
+  const bad = (text, at) => { wrong('m-e', text, { all, at }); $('profit').textContent = '–'; $(kept === 'marg' ? 'price' : 'marg').value = ''; notes(); if (by) say(text); };
+  if (Number.isNaN(c)) return bad('Enter the cost', $('cost'));
+  if (kept === 'marg') { if (Number.isNaN(m)) return bad('Enter a margin or a price', $('marg')); if (m >= 100) return bad('A margin stays under 100%. For double the cost, enter 50.', $('marg')); $('price').value = ui.money(r2(c / (1 - m / 100)), ''); }
+  else { if (Number.isNaN(p) || p <= 0) return bad('Enter a price above 0', $('price')); $('marg').value = String(Math.round((1 - c / p) * 1000) / 10); }
+  wrong('m-e', '', { all }); const pr = r2(num($('price').value) - c); $('profit').textContent = ui.money(pr); notes(pr < 0);
+  if (by) say(`${kept === 'marg' ? `Price ${$('price').value}` : `Margin ${$('marg').value} percent`}, profit ${ui.money(pr)}`);
+}
+function notes(loss) { line($('price-h'), kept === 'price', kept === 'price' ? 'You set this' : 'Follows'); line($('marg-h'), kept === 'marg', kept === 'marg' ? 'You set this' : loss ? 'Follows. Below cost' : 'Follows'); }
+['cost', 'price', 'marg'].forEach((id) => { $(id).addEventListener('input', () => money(id)); if (id !== 'marg') $(id).addEventListener('change', () => { const v = num($(id).value); if (!Number.isNaN(v)) ui.write($(id), ui.money(v, '')); }); });
+
+/* 2. The lock */
+let shape = 1200 / 800, locked = true, words = '';
+const div = (a, b) => (b ? div(b, a % b) : a), clean = (n) => Math.round(n * 100) / 100;
+function lock() { $('lock').setAttribute('aria-pressed', locked); $('lock').innerHTML = locked ? ui.icon('lock') : '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6a3 3 0 0 1 5.8-1"/></svg>'; }
+function sizes() { const w = num($('w').value), h = num($('h').value), g = div(w, h) || 1; words = w / g < 40 && h / g < 40 ? `${w / g} to ${h / g}` : `${clean(shape)} to 1`; tell(); }
+function tell() { $('s-h').textContent = locked ? `Locked at ${words}. The other side follows.` : 'Each side on its own'; }
+$('w').addEventListener('input', () => side('w', 'h', (v) => v / shape)); $('h').addEventListener('input', () => side('h', 'w', (v) => v * shape));
+function side(me, other, fn) { const v = num($(me).value); $(me).removeAttribute('aria-invalid'); if (Number.isNaN(v) || v < 1) { $(me).setAttribute('aria-invalid', 'true'); $('s-h').textContent = 'Enter 1 or more'; if (locked) $(other).value = ''; return; } $(other).removeAttribute('aria-invalid'); if (locked) $(other).value = Math.max(1, Math.round(fn(v))); tell(); }
+$('lock').onclick = () => { const w = num($('w').value), h = num($('h').value); if (!(w > 0 && h > 0)) return; locked = !locked; if (locked) shape = w / h; lock(); sizes(); };
+
+/* 3. Moving the start keeps the length. End and length write each other. Both days count. */
+const D = ui.date, day = (id) => { const v = $(id + '-b').uiValue; return v ? D.fromIso(v) : null; }, between = (a, b) => Math.round((b - a) / 864e5) + 1;
+let last = 'days';
+function dates(by) {
+  const a = day('from'), b = day('to'), n = num($('days').value), all = [$('days')]; if (by && by !== 'from') last = by;
+  if (!a) return;
+  if (by === 'to') { if (!b) return; const k = between(a, b); if (k < 1) { wrong('d-e', 'The end is before the start', { all, at: null }); $('days').value = ''; days(); return; } $('days').value = k; }
+  else { if (!(Number.isInteger(n) && n >= 1)) { wrong('d-e', 'Enter 1 day or more', { all, at: $('days') }); return; } $('to-b').uiSet(D.iso(D.addDays(a, n - 1))); }
+  wrong('d-e', '', { all }); days(); if (by) say(`Ends ${$('to').value}, ${$('days').value} days`);
+}
+function days() { line($('to-h'), last === 'to', last === 'to' ? 'You set this' : 'Follows'); line($('days-h'), last === 'days', last === 'days' ? 'You set this. It stays when the start moves.' : 'Follows. It stays when the start moves.'); }
+$('from-b').addEventListener('ui:change', (e) => { if (e.detail.value) dates('from'); }); $('to-b').addEventListener('ui:change', (e) => { if (e.detail.value) dates('to'); }); $('days').addEventListener('input', () => dates('days'));
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'price-kept') { $('price').value = '200.00'; $('cost').value = '150.00'; kept = 'price'; }
+  if (s === 'not-possible') { $('marg').value = '100'; } if (s === 'below-cost') { $('price').value = '99.00'; kept = 'price'; } if (s === 'unlocked') { locked = false; $('h').value = '1080'; }
+  money(); lock(); sizes(); days();
+});
+</script>
+</body>
+</html>

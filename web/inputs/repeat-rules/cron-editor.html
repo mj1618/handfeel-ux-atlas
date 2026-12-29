@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron schedule editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 760px; }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); } .top h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+  .five label { display: grid; gap: 6px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); } .five input { height: 60px; padding: 0 4px; font-family: var(--font-mono); font-size: 24px; text-align: center; } @media (max-width: 640px) { .five input { font-size: 18px; } .five label { font-size: var(--fs-12); } } .five label:focus-within { color: var(--text); }
+  .hint { min-height: 20px; margin-top: var(--sp-2) !important; }
+  .said { margin-top: var(--sp-5); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .said b { display: block; font-size: var(--fs-20); line-height: 28px; } .said.is-bad { background: color-mix(in oklab, var(--bad) 8%, var(--surface)); }
+  table { width: 100%; margin-top: var(--sp-5); border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } th, td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); } td:last-child { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Cron schedule</h1>
+  <div class="top"><h2>Back up the database</h2><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="common">Common schedules<i data-ui-icon="chevron-down sm"></i></button><div class="ui-menu ui-menu--sheet" id="common" popover></div></div>
+  <div class="five" id="five" role="group" aria-label="Cron schedule, five parts"></div><p class="muted hint" id="hint"></p>
+  <div class="said" id="said" aria-live="polite"><b></b><p></p></div>
+  <table id="runs"><thead><tr><th scope="col">Next runs, Melbourne time</th><th scope="col">UTC</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+const D = ui.date, $ = (id) => document.getElementById(id), P = [['Minute', 0, 59, '0 to 59'], ['Hour', 0, 23, '0 to 23'], ['Day', 1, 31, '1 to 31, day of the month'], ['Month', 1, 12, '1 to 12, or jan to dec'], ['Weekday', 0, 7, '0 to 7, or sun to sat. 0 and 7 are Sunday']];
+const COMMON = [['Every 15 minutes', '*/15 * * * *'], ['Every hour', '0 * * * *'], ['Every day at 2:00', '0 2 * * *'], ['Every weekday at 9:00', '0 9 * * 1-5'], ['Every Monday at 6:30', '30 6 * * 1'], ['On the 1st of the month at 0:00', '0 0 1 * *']];
+$('five').innerHTML = P.map(([n], i) => `<label>${n}<input class="ui-input" data-i="${i}" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="hint"></label>`).join(''); $('common').innerHTML = COMMON.map(([n, c]) => `<button class="ui-menu__item" type="button" data-c="${c}"><span>${n}</span><span class="ui-menu__end ui-mono">${c}</span></button>`).join('');
+const F = [...$('five').querySelectorAll('input')], and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+// One part: *  5  1-5  */15  1,15  2-20/3  mon-fri. Gives the numbers, or an error in words
+function part(text, i) {
+  const [name, lo, hi, says] = P[i], names = i === 3 ? D.MONTHS : i === 4 ? D.DAYS : null, out = new Set(); if (!text.trim()) return { err: `${name} is empty. Write * for every ${name.toLowerCase()}.` };
+  const num = (t) => { const k = names?.findIndex((n) => t.length === 3 && n.toLowerCase().startsWith(t.toLowerCase())) ?? -1; return k >= 0 ? k + (i === 3 ? 1 : 0) : /^\d+$/.test(t) ? +t : NaN; };
+  for (const bit of text.trim().split(',')) { const m = /^(\*|[a-z0-9]+)(?:-([a-z0-9]+))?(?:\/(\d+))?$/i.exec(bit); if (!m) return { err: `${name} “${text}” cannot be read. Use ${says}, or *.` }; const a = m[1] === '*' ? lo : num(m[1]), b = m[1] === '*' ? (i === 4 ? 6 : hi) : m[2] ? num(m[2]) : m[3] ? hi : a, s = m[3] ? +m[3] : 1; if (![a, b].every((x) => x >= lo && x <= hi) || !s) return { err: `${name} “${bit}” is out of range. Use ${says}.` }; if (a > b) return { err: `${name} “${bit}” runs backwards. Put the smaller number first.` }; for (let x = a; x <= b; x += s) out.add(i === 4 ? x % 7 : x); }
+  return { v: [...out].sort((a, b) => a - b), any: text.trim() === '*', step: /^\*\/(\d+)$/.exec(text.trim())?.[1] };
+}
+const two = (n) => String(n).padStart(2, '0'), ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'), run = (v) => v.length > 2 && v.every((x, i) => !i || x === v[i - 1] + 1);
+function words([mi, h, d, mo, w]) {
+  const time = mi.any && h.any ? 'Every minute' : mi.step && h.any ? `Every ${mi.step} minutes` : h.any ? `Every hour at ${and(mi.v.map((x) => `${x} past`))}`.replace('at 0 past', 'on the hour') : h.step && mi.v.length === 1 ? `Every ${h.step} hours, at ${mi.v[0]} past` : mi.any || mi.step ? `${mi.any ? 'Every minute' : `Every ${mi.step} minutes`} from ${h.v[0]}:00 to ${h.v.at(-1)}:59` : h.v.length * mi.v.length <= 6 ? `At ${and(h.v.flatMap((x) => mi.v.map((y) => `${x}:${two(y)}`)))}` : `At ${and(mi.v.map((x) => `${x} past`))}, from ${h.v[0]}:00 to ${h.v.at(-1)}:59`;
+  const wd = w.any ? '' : w.v.join() === '1,2,3,4,5' ? 'Monday to Friday' : run(w.v) ? `${D.DAYS[w.v[0]]} to ${D.DAYS[w.v.at(-1)]}` : and([...w.v].sort((a, b) => (a || 7) - (b || 7)).map((x) => D.DAYS[x])), dt = d.any ? '' : `on the ${d.step ? `${and(d.v.slice(0, 3).map(ord))} and so on` : run(d.v) ? `${ord(d.v[0])} to ${ord(d.v.at(-1))}` : and(d.v.map(ord))}`, m = mo.any ? '' : ` in ${run(mo.v) ? `${D.MONTHS[mo.v[0] - 1]} to ${D.MONTHS[mo.v.at(-1) - 1]}` : and(mo.v.map((x) => D.MONTHS[x - 1]))}`;
+  return `${time}${dt && wd ? `, ${dt}${m}, and also every ${wd}` : wd ? `, ${wd}${m}` : dt ? `, ${dt}${mo.any ? ' of every month' : m}` : m ? `, every day${m}` : h.any || mi.any || mi.step ? '' : ', every day'}`;
+}
+// Day and weekday both set: either is enough, as cron has it
+function runs([mi, h, d, mo, w], n = 5) { const a = []; let day = D.today(); for (let k = 0; k < 1500 && a.length < n; k++, day = D.addDays(day, 1)) { const md = d.v.includes(day.getDate()), wd = w.v.includes(day.getDay()); if (!mo.v.includes(day.getMonth() + 1) || !(d.any && w.any || (d.any ? wd : w.any ? md : md || wd))) continue; for (const x of h.v) for (const y of mi.v) if (a.length < n && (k || x * 60 + y > 9 * 60 + 41)) a.push([day, x, y]); } return a; }
+function show() {
+  const p = F.map((f, i) => part(f.value, i)), bad = p.findIndex((x) => x.err); F.forEach((f, i) => { f.setAttribute('aria-invalid', !!p[i].err); }); const [b, t] = $('said').children, body = $('runs').tBodies[0]; $('said').classList.toggle('is-bad', bad >= 0); $('runs').hidden = bad >= 0;
+  if (bad >= 0) { b.textContent = p[bad].err; t.textContent = 'The old schedule stays until this one can be read.'; return; }
+  b.textContent = words(p); const r = runs(p), all = p[0].v.length * p[1].v.length; t.textContent = !r.length ? 'No such date in the next four years. Check the day and the month.' : !p[2].any && !p[4].any ? 'Day and weekday are both set: it runs when either one fits.' : p[2].v.length === 1 && p[2].v[0] > 28 ? `Months without a ${ord(p[2].v[0])} are left out.` : all > 24 ? `${all} runs a day.` : ''; $('runs').hidden = !r.length;
+  body.innerHTML = r.map(([d, x, y]) => { const u = x - 11, e = u < 0 ? D.addDays(d, -1) : d; return `<tr><td>${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d)}, ${x}:${two(y)}</td><td>${D.DAYS[e.getDay()].slice(0, 3)} ${(u + 24) % 24}:${two(y)}</td></tr>`; }).join('');
+}
+const put = (c) => { c.trim().split(/\s+/).slice(0, 5).forEach((x, i) => { F[i].value = x; }); show(); };
+F.forEach((f, i) => { f.addEventListener('input', show); f.addEventListener('focus', () => { f.select(); $('hint').textContent = `${P[i][0]}: ${P[i][3]}. * is every, 1-5 a range, 1,3 a list, */2 every second.`; });
+  f.addEventListener('paste', (e) => { const t = e.clipboardData.getData('text').trim(); if (t.split(/\s+/).length !== 5) return; e.preventDefault(); put(t); ui.say('Schedule pasted'); }); f.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); F[Math.min(4, i + 1)].focus(); } if (e.key === 'Backspace' && !f.value && i) { e.preventDefault(); F[i - 1].focus(); } }); });
+$('common').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { ui.hide($('common')); put(b.dataset.c); } });
+document.addEventListener('ui:state', () => { put({ error: '0 25 * * 1-5', 'both-days': '0 9 1 * 1', often: '*/15 8-17 * * mon-fri', never: '0 0 31 2 *' }[ui.state] ?? '0 2 * * 1-5'); $('hint').textContent = 'Paste all five parts at once, or press Space to go to the next.'; });
+</script>
+</body>
+</html>

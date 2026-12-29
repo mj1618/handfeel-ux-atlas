@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm by email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px 24px; display: grid; gap: 28px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; } .cap { padding-bottom: 7px; margin-bottom: 20px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .view { display: grid; gap: 18px; } .view h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .view .lead { margin-top: 6px; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .big { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); } .big--good { background: color-mix(in oklab, var(--good) 13%, var(--surface)); color: var(--good); } .big--bad { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); color: var(--warn); }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .mail__top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--bg); } .mail__body { display: grid; gap: 14px; justify-items: start; padding: 20px 16px; overflow-wrap: anywhere; } .mail__body h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .none { padding: 48px 16px; text-align: center; color: var(--text-muted); } .rest { display: grid; justify-items: start; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } main { padding: 16px; } .cap { margin-bottom: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="two">
+    <section aria-label="The page"><p class="cap">The page</p>
+      <form class="view" id="v-form" novalidate hidden><div><h1 tabindex="-1">Create your account</h1><p class="lead">No puzzle. We email you a link to confirm.</p></div>
+        <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email" aria-describedby="mail-m"><p class="ui-help" id="mail-m"></p></div>
+        <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"><span>Create account</span></button></form>
+      <div class="view" id="v-sent" hidden><span class="big"><i data-ui-icon="mail"></i></span><div><h1 tabindex="-1">Check your email to finish</h1><p class="lead">We sent a link to <b id="to"></b>. Your account opens when you press it.</p></div>
+        <p class="fine">The link works for 24 hours. You can close this page: what you filled in is kept until then.</p>
+        <div class="rest"><p class="fine" id="wait"></p><button class="ui-btn ui-btn--link" type="button" id="resend">Send it again</button><button class="ui-btn ui-btn--link" type="button" id="change">Change the address</button></div></div>
+      <div class="view" id="v-late" hidden><span class="big big--bad"><i data-ui-icon="clock"></i></span><div><h1 tabindex="-1">This link has run out</h1><p class="lead">It worked until yesterday at 2:10 pm. What you filled in is still here.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="fresh">Send a new link</button></div></div>
+      <div class="view" id="v-done" hidden><span class="big big--good"><i data-ui-icon="check"></i></span><div><h1 tabindex="-1">Email confirmed</h1><p class="lead">Your account is ready, with everything you filled in.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-go="form">Go to your account</button></div></div>
+    </section>
+    <section aria-label="Their mailbox"><p class="cap">Their mailbox</p>
+      <article class="mail" id="letter"><div class="mail__top"><span class="ui-avatar ui-avatar--1">PR</span><span class="ui-two"><b>Planroom</b><small id="mail-to"></small></span><time class="fine" id="mail-at"></time></div>
+        <div class="mail__body"><h2>Confirm your email to open your account</h2><p>Somebody used this address to create a Planroom account. If it was you, press the button.</p><button class="ui-btn ui-btn--primary" type="button" id="open">Confirm my email</button><p class="fine">Was it not you? Do nothing. No account opens and we delete the address after 7 days.</p></div></article>
+      <p class="none" id="none" hidden>Nothing here yet</p></section>
+  </div>
+  <div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="form" aria-pressed="false">Form</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Link sent</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="address-wrong" aria-pressed="false">Address wrong</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="ran-out" aria-pressed="false">Link ran out</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="confirmed" aria-pressed="false">Confirmed</button></div>
+</main>
+<script>
+  const st = () => ui.state === 'link-sent' ? 'default' : ui.state;
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  let timers = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; }, halt = () => { timers.forEach(clearTimeout); timers = []; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); });
+  const mark = (name) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+  let address = 'dana@fernbank.example', sends = 1, tick = 0;
+  function view(name, focus = true) { for (const v of ['form', 'sent', 'late', 'done']) id('v-' + v).hidden = v !== name; clearInterval(tick); if (focus) { $('h1', id('v-' + name)).focus(); ui.settle(id('v-' + name)); } }
+  function box(at) { id('letter').hidden = !at; id('none').hidden = !!at; id('mail-to').textContent = 'to ' + address; id('mail-at').textContent = at || ''; id('open').disabled = false; }
+  function help(text, bad) { const p = id('mail-m'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = (bad ? ui.icon('alert', 'sm') : '') + `<span>${text}</span>`; bad ? id('mail').setAttribute('aria-invalid', 'true') : id('mail').removeAttribute('aria-invalid'); }
+  function wait(sec) { const until = Date.now() + sec * 1000, show = () => { const s = Math.ceil((until - Date.now()) / 1000); id('resend').hidden = s > 0; id('wait').textContent = s > 0 ? `Nothing yet? Look in spam. You can send it again in ${s} s.` : sends > 2 ? 'Sent 3 times. If nothing came, the address may be wrong.' : 'Nothing yet? Look in spam, or'; if (s <= 0) { clearInterval(tick); if (sends > 2) id('resend').hidden = true; } }; clearInterval(tick); tick = setInterval(show, 500); show(); }
+  function sent(sec = 20) { id('to').textContent = address; view('sent'); box('2:14 pm'); wait(sec); }
+  id('v-form').onsubmit = (e) => { e.preventDefault(); const v = id('mail').value.trim(); if (id('go').getAttribute('aria-busy') === 'true') return; if (!/^\S+@\S+\.\S{2,}$/.test(v)) { help(v ? 'Add the ending, such as .example' : 'Enter your email.', true); id('mail').focus(); return; } address = v; id('go').setAttribute('aria-busy', 'true'); later(() => { id('go').removeAttribute('aria-busy'); sends = 1; sent(); mark('default'); }, 600); };
+  id('mail').addEventListener('input', () => { if (id('mail').getAttribute('aria-invalid')) help('We send one email to this address.'); });
+  id('resend').onclick = () => { sends++; box('Just now'); wait(20); ui.toast('Sent again to ' + address); $('#v-sent h1').focus(); };
+  id('change').onclick = () => { view('form', false); id('mail').value = address; help('We send one email to this address.'); id('mail').focus(); id('mail').select(); mark('form'); };
+  id('open').onclick = () => { const b = id('open'); if (st() === 'ran-out' && !b.dataset.fresh) { view('late'); return; } view('done'); b.disabled = true; mark('confirmed'); };
+  id('fresh').onclick = () => { id('open').dataset.fresh = '1'; sends = 1; sent(); mark('default'); };
+  document.addEventListener('ui:state', () => {
+    halt(); const s = st(); mark(s); delete id('open').dataset.fresh; id('go').removeAttribute('aria-busy'); address = 'dana@fernbank.example'; sends = 1; help('We send one email to this address.'); id('mail').value = '';
+    if (s === 'form') { view('form', false); box(''); } else if (s === 'address-wrong') { view('form', false); box(''); id('mail').value = 'dana@fernbank'; help('Add the ending, such as .example', true); } else if (s === 'ran-out') { view('late'); box('Yesterday'); } else if (s === 'confirmed') { view('done'); box('2:14 pm'); id('open').disabled = true; } else { sent(); }
+  });
+</script>
+</body>
+</html>

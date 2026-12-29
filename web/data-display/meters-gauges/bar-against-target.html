@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullet chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .stage { max-width: 880px; gap: 28px; } .hero { max-width: none; gap: 40px; } .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; } .head h2 { font-size: var(--fs-16); line-height: 24px; }
+  .b { position: relative; height: var(--h, 20px); background: var(--wash-2); border-radius: 3px; } .b > .now { position: absolute; left: 0; top: 25%; bottom: 25%; width: var(--now); border-radius: 0 2px 2px 0; background: var(--accent); transition: width var(--dur-3) var(--ease-out); } .b > .was { position: absolute; inset: 0 auto 0 0; width: var(--was); border-radius: 3px 0 0 3px; background: var(--wash-3); border-right: 1px solid var(--line-field); transition: width var(--dur-3) var(--ease-out); } .b > .aim { position: absolute; left: var(--aim); top: -3px; bottom: -3px; width: 3px; margin-left: -1px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); transition: left var(--dur-3) var(--ease-out); }
+  .total { display: grid; gap: 6px; padding: 0 0 8px; } .total .b { --h: 40px; } .call { position: relative; height: 38px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .call > span { position: absolute; bottom: 0; white-space: nowrap; } .call b { display: block; color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .call .at-was { right: calc(100% - var(--was)); padding-right: 6px; text-align: right; } .call .at-aim { right: calc(100% - var(--aim) - 2px); text-align: right; }
+  .total .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; } .total .big b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows > li { display: grid; grid-template-columns: 140px minmax(0, 1fr) 232px; gap: 2px 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .rows .fig { display: grid; text-align: right; } .rows small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rows .fig b { font-weight: var(--fw-strong); } .rows .fig .word { justify-content: flex-end; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 18px; height: 8px; background: var(--accent); border-radius: 1px; } .key .k-was { height: 14px; background: var(--wash-3); border-right: 1px solid var(--line-field); } .key .k-aim { width: 3px; height: 16px; background: var(--text); }
+  @media (max-width: 640px) { .rows > li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 0; } .rows .b { grid-row: 2; grid-column: 1 / -1; } .hero { gap: 28px; } } @media (prefers-reduced-motion: reduce) { .b > * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage"><section class="hero" aria-label="December sales against target">
+  <div class="total" id="total"></div>
+  <div class="ui-stack"><div class="head"><h2>By channel</h2><span class="ui-segment" role="group" aria-label="Scale" id="scale"><button data-value="own" aria-pressed="true">Targets lined up</button><button data-value="same" aria-pressed="false">Same scale</button></span></div>
+  <ul class="rows" id="rows"></ul>
+  <ul class="key" aria-label="How to read it"><li><i></i>This December</li><li><i class="k-was"></i>Last December</li><li><i class="k-aim"></i>Target</li></ul></div>
+</section></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const n = (v, d = 1) => v.toLocaleString('en-AU', { maximumFractionDigits: d }), cash = (v) => '$' + n(v, 0);
+const word = (tone, text) => `<span class="word is-${tone}">${tone === 'plain' ? '' : icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+const slide = (el, fn) => { const set = () => { el.style.setProperty('--v', (el.value - el.min) / (el.max - el.min) * 100 + '%'); fn(+el.value); }; el.addEventListener('input', set); set(); return (v) => { el.value = v; set(); }; };
+/* Sales so far, target and last December. Sorted by the share of the target, furthest behind first. */
+const ROWS = [['Wholesale', 8700, 14000, 9900], ['Online shop', 21400, 24000, 18200], ['Shop counter', 2700, 3000, 1000], ['Marketplace', 4100, 4000, 2300]];
+const SETS = { 'all-reached': [['Online shop', 25100, 24000, 18200], ['Wholesale', 14900, 14000, 9900], ['Shop counter', 3300, 3000, 1000], ['Marketplace', 5900, 4000, 2300]], 'no-target': [['Online shop', 21400, 24000, 18200], ['Shop counter', 2700, 3000, 1000], ['Wholesale', 8700, null, 9900], ['Marketplace', 4100, 4000, null]] };
+let own = ui.state !== 'same-scale', rows = ROWS;
+const say = (v, aim, was) => aim === null ? `<a class="ui-link" href="#target">Set a target</a>` : v >= aim ? word('good', v === aim ? 'Target reached' : `${cash(v - aim)} over target`) : was !== null && v < was ? word('warn', `${cash(aim - v)} to go, below last year`) : `${cash(aim - v)} to go`;
+const bullet = (name, v, aim, was, max) => `<div class="b" ${aim === null ? `role="img" aria-label="${name}: ${cash(v)}, no target${was === null ? '' : ', last December ' + cash(was)}"` : `role="meter" aria-label="${name}" aria-valuemin="0" aria-valuemax="${Math.round(max)}" aria-valuenow="${v}" aria-valuetext="${cash(v)}, target ${cash(aim)}${was === null ? ', no figure for last December' : ', last December ' + cash(was)}"`} style="--now:${v / max * 100}%;--aim:${(aim ?? 0) / max * 100}%;--was:${(was ?? 0) / max * 100}%">${was === null ? '' : '<span class="was"></span>'}<span class="now"></span>${aim === null ? '' : '<span class="aim"></span>'}</div>`;
+/* Lined up: every target stands at 4/5 of the width, unless one channel is more than a quarter over. Without a target the row uses the largest scale. */
+function draw() {
+  const sum = (i) => rows.reduce((t, r) => t + (r[i] ?? 0), 0), v = sum(1), aim = sum(2), was = sum(3), some = rows.some((r) => r[2] === null), over = Math.max(1.25, ...rows.map((r) => r[2] ? r[1] / r[2] : 0), ...rows.map((r) => r[2] && r[3] ? r[3] / r[2] : 0)), top = Math.max(...rows.flatMap((r) => [r[1], r[2] ?? 0, r[3] ?? 0])) * 1.04;
+  const max = Math.max(v, aim, was) * 1.02;
+  $('#total').innerHTML = some ? `<h2>December sales</h2><p class="big"><b class="num">${cash(v)}</b><span>Wholesale has no target, so the total has none</span></p>` : `<h2>December sales</h2><p class="big"><b class="num">${cash(v)}</b><span>${say(v, aim, was)}</span></p><div class="call" aria-hidden="true" style="--was:${was / max * 100}%;--aim:${aim / max * 100}%"><span class="at-was">Last December<b>${cash(was)}</b></span><span class="at-aim">Target<b>${cash(aim)}</b></span></div>${bullet('December sales', v, aim, was, max)}`;
+  $('#rows').innerHTML = rows.map(([name, a, b, c]) => `<li><h3>${name}</h3>${bullet(name, a, b, c, own && b ? b * over : own ? Math.max(a, c) * over : top)}<div class="fig"><span class="num"><b>${cash(a)}</b> ${b === null ? '' : 'of ' + cash(b)}</span><small>${say(a, b, c)}</small></div></li>`).join('');
+}
+$('#scale').addEventListener('ui:change', (e) => { own = e.detail.value === 'own'; draw(); });
+$('#rows').addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); rows = ROWS; draw(); $('#scale button').focus(); ui.toast('Target of $14,000 set for Wholesale', { action: 'Undo', onAction() { rows = SETS['no-target']; draw(); } }); } });
+document.addEventListener('ui:state', () => { rows = SETS[ui.state] || ROWS; own = ui.state !== 'same-scale'; $$('#scale button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'own') === own)); draw(); });
+</script>
+</body>
+</html>

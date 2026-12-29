@@ -87,6 +87,7 @@ One column. In each section: heading, box with the summary, then the clauses in 
 - [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
 - Alternative to [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.
+- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
 
 ## Tested by agents, not by people
 

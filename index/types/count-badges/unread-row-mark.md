@@ -81,3 +81,4 @@ The message opens as its own page with Back, and the focus goes back to its row.
 - [Unread divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/unread-line.md) in Dividers and grouping: A coloured line above the first new message, and a button that takes you to it.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
+- Alternative to [Mark as read or unread](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/mark-as-unread.md) in Message actions, replies and read receipts: Press the dot beside a chat, mark from one message on, or clear everything, with Undo.

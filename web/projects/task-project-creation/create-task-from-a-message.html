@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create task from a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+.pick { width: 288px; } .pick__list { display: grid; padding: 6px; } .pick__list .ui-menu__item { width: 100%; }
+  .pick__list .ui-menu__item > span:first-of-type { flex: 1; } .pick__list hr { margin: 6px 0; }
+  .pick .ui-cal { padding: 4px 12px 12px; } .pick .ui-menu__item[aria-pressed="true"] { background: var(--wash-accent); }
+  @media (max-width: 639px) { .pick { width: 100%; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chip .ui-avatar { margin-left: -2px; } .chip > span:last-child { overflow-wrap: anywhere; }
+  #pickmenu { min-width: 220px; }
+/* the conversation, with the form under the message it comes from */
+  body { background: var(--surface); }
+  .pg { max-width: 760px; margin: 0 auto; padding: 24px 32px 48px; } .pg h1 { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .pg p { margin: 0; }
+  .m { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0 10px; } .m__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 28px; } .m__head time { font-size: var(--fs-13); color: var(--text-muted); } .m__head .ui-btn { margin-left: auto; }
+  .m__body { grid-column: 2; display: grid; gap: 10px; } .m__text { overflow-wrap: anywhere; line-height: 22px; max-width: 60ch; } .m__text::selection, .m__text *::selection { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); }
+  .form { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .form .ui-row { justify-content: flex-end; } .form .ui-help { margin: 0; }
+  .link { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); overflow-wrap: anywhere; } .link .ui-icon { color: var(--text-muted); } .link small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .grab { padding: 4px; } 
+  @media (max-width: 639px) { .pg { padding: 16px 16px 40px; } .m__body { grid-column: 1 / -1; } .wide { display: none; } .m__head .ui-btn span { text-transform: capitalize; } .form .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1>Bellbird Primary School website</h1><div id="talk"></div></main>
+<div class="ui-popover grab" id="grab" popover="manual"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="grabit"><i data-ui-icon="check-circle sm"></i>Make a task from this</button></div>
+<div class="ui-popover ui-popover--sheet ui-popover--flush pick" id="duepick" popover aria-label="Due date">
+  <div class="pick__list" id="duelist"></div>
+  <div class="ui-cal" data-ui-calendar id="duecal" hidden></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="pickmenu" popover></div>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const PRIO = { 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low', 0: 'No priority' };
+/* bars that fill up; Urgent is another shape altogether, so it needs no colour to stand out */
+const bars = (p) => p === 1
+  ? `<svg class="mark mark--1" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="1" width="14" height="14" rx="3.5"/><path d="M8 4.2v4.6M8 11.4v.4" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>`
+  : p ? `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><rect class="on" x="1" y="10" width="3.6" height="5" rx="1"/><rect class="${p < 4 ? 'on' : 'off'}" x="6.2" y="6" width="3.6" height="9" rx="1"/><rect class="${p < 3 ? 'on' : 'off'}" x="11.4" y="1.5" width="3.6" height="13.5" rx="1"/></svg>`
+  : `<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h2.4M6.8 8h2.4M11.6 8H14" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const M = [
+  { id: 'a', n: 'Helen Marsh', i: 'HM', c: 4, at: 'Yesterday, 4:12 pm', x: 'Hello all, the new pictures look lovely. Thank you for that.' },
+  { id: 'b', n: 'Helen Marsh', i: 'HM', c: 4, at: '9:05 am', x: 'One more thing: the opening hours on the contact page are still the old ones. Could you change them to 8:30 to 3:30 by Thursday? Parents keep calling the office.' },
+  { id: 'c', who: 'malik', at: '9:20 am', x: 'Will do. I also noticed that the map on that page is missing on phones.' }
+];
+let open = '', f = null, busy = false;
+/* the title is the sentence that asks for something, or else the first one; a day named in the text becomes the due date */
+function guess(x, picked) {
+  const parts = (picked || x.x).split(/(?<=[.?!])\s+/), ask = parts.find((s) => /could you|can you|please|change|need/i.test(s)) || parts.find((s) => !/^(will do|hello|hi|thanks)/i.test(s)) || parts[0];
+  let t = ask.replace(/^(could|can) you (please )?/i, '').replace(/^i also noticed that /i, '').replace(/\s+by (\w+day|tomorrow|today)\b/i, '').replace(/[?.!]$/, ''); t = t.replace(/\bthem\b/, /hours/.test(x.x) ? 'the opening hours' : 'them'); t = t[0].toUpperCase() + t.slice(1);
+  const w = x.x.match(/\bby (\w+day|tomorrow|today)\b/i), d = w && D.parse(w[1], today);
+  return { t: t.slice(0, 120), who: '', due: d ? D.iso(d) : '', said: w ? w[0] : '', p: 0, label: '' };
+}
+const form = (x) => `<form class="form" data-id="${x.id}" novalidate><div class="ui-field"><label class="ui-label" for="t">Task</label><input class="ui-input" id="t" value="${ui.escape(f.t)}" autocomplete="off"><p class="ui-error" id="t-e" hidden>${ui.icon('alert', 'sm')}<span>Say what has to be done</span></p></div>
+  <div class="chips">${['who', 'due', 'p'].map((k) => chipHtml(k, f)).join('')}</div><p class="ui-help" id="said">${f.said ? `The date comes from “${f.said}” in the message. ` : ''}The message goes with the task.</p>
+  <div class="ui-row"><button type="button" class="ui-btn" data-no>Cancel</button><button class="ui-btn ui-btn--primary">Create task</button></div></form>`;
+const made = (k) => `<div class="link">${ui.icon('check-circle')}<span>${ui.escape(k.t)}<small>${[k.who ? TEAM[k.who][0] : 'Nobody yet', k.due ? `due ${long(k.due)}` : 'no date'].join(', ')}</small></span><button type="button" class="ui-btn ui-btn--sm" data-see>Open</button></div>`;
+function message(x) { const [n, i, c] = x.who ? TEAM[x.who] : [x.n, x.i, x.c]; return `<article class="m" data-id="${x.id}"><span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${i}</span><div class="m__head"><b>${n}</b><time>${x.at}</time>${open === x.id ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-make aria-label="Make a task from the message of ${n}, ${x.at}">${ui.icon('check-circle', 'sm')}<span><span class="wide">Make a </span>task</span></button>`}</div>
+  <div class="m__body"><p class="m__text">${ui.escape(x.x)}</p>${(x.tasks || []).map(made).join('')}${open === x.id ? form(x) : ''}</div></article>`; }
+const draw = () => { $('#talk').innerHTML = M.map(message).join(''); };
+/* one menu for every due date: likely days first, the calendar one press away */
+let dueNow = null;
+const duepick = document.getElementById('duepick'), duelist = document.getElementById('duelist'), duecal = document.getElementById('duecal');
+function drawDue(value) {
+  const monday = day(((8 - today.getDay()) % 7) || 7), rows = [['Today', day(0)], ['Tomorrow', day(1)], ['This Friday', day((5 - today.getDay() + 7) % 7)], ['Next week', monday], ['In two weeks', D.iso(D.addDays(D.fromIso(monday), 7))]];
+  duelist.innerHTML = rows.map(([t, v]) => `<button type="button" class="ui-menu__item" data-day="${v}" aria-pressed="${v === value}"><span>${t}</span><span class="ui-menu__end">${long(v)}</span></button>`).join('')
+    + `<hr class="ui-divider"><button type="button" class="ui-menu__item" data-cal aria-expanded="false"><i data-ui-icon="calendar"></i><span>Pick a date</span></button>`
+    + (value ? `<button type="button" class="ui-menu__item" data-day=""><i data-ui-icon="x"></i><span>No date</span></button>` : '');
+  duecal.hidden = true; duelist.hidden = false;
+}
+let dueShut = [null, 0]; duepick.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') dueShut = [dueNow?.button, performance.now()]; });
+function openDue(button, value, set) {
+  if (dueShut[0] === button && performance.now() - dueShut[1] < 250) return; // the second press on the button closes it
+  dueNow = { button, value, set }; drawDue(value); ui.show(duepick, button, { align: 'start' }); queueMicrotask(() => { ui.enhance(duelist); ($('[aria-pressed="true"]', duelist) || $('button', duelist)).focus(); }); }
+function setDue(v) { ui.hide(duepick); dueNow?.set(v); }
+duelist.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.day !== undefined) return setDue(b.dataset.day);
+  duelist.hidden = true; duecal.hidden = false; duecal.uiSet?.(dueNow.value || day(0)); $('.ui-cal__day[tabindex="0"]', duecal)?.focus();
+});
+duelist.addEventListener('keydown', (e) => {
+  const all = $$('button', duelist), i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+});
+duecal.addEventListener('ui:change', (e) => setDue(e.detail.value));
+/* one menu for people and priority: drawn for the button that was pressed */
+const pickmenu = document.getElementById('pickmenu'); let pickSet = null, pickBy = null, pickShut = 0; pickmenu.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') pickShut = performance.now(); });
+function openPick(button, label, rows, value, set) {
+  if (pickBy === button && performance.now() - pickShut < 250) return; // the second press on the button closes it
+  pickBy = button; pickSet = set; pickmenu.setAttribute('aria-label', label);
+  pickmenu.innerHTML = `<div class="ui-menu__label">${label}</div>` + rows.map(([v, html, end, n]) => `<button type="button" class="ui-menu__item" role="menuitemradio" data-v="${v}" aria-checked="${String(v) === String(value)}">${html}${n ? `<span class="ui-menu__end">${n}</span>` : ''}${end ? `<kbd>${end}</kbd>` : ''}</button>`).join('');
+  ui.show(pickmenu, button, { align: 'start' }); queueMicrotask(() => ($('[aria-checked="true"]', pickmenu) || $('button', pickmenu)).focus());
+}
+pickmenu.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { ui.hide(pickmenu); pickSet?.(b.dataset.v); } });
+/* the small buttons for person, date and priority: each opens its own menu and shows the choice */
+const CHIP = {
+  who: (f) => `${f.who ? face(f.who, 'xs') : ui.icon('user')}<span>${f.who ? TEAM[f.who][0] : 'Person'}</span>`,
+  due: (f) => `${ui.icon('calendar')}<span>${f.due ? due(f.due).text : 'Due date'}</span>`,
+  p: (f) => `${bars(f.p)}<span>${f.p ? PRIO[f.p] : 'Priority'}</span>`,
+  label: (f) => `${ui.icon('tag')}<span>${f.label || 'Label'}</span>`
+};
+const NAME = { who: 'Person', due: 'Due date', p: 'Priority', label: 'Label' };
+const chipHtml = (k, f) => `<button type="button" class="chip" data-chip="${k}" aria-haspopup="${k === 'due' ? 'dialog' : 'menu'}" aria-label="${NAME[k]}: ${k === 'who' ? (f.who ? TEAM[f.who][0] : 'nobody yet') : k === 'due' ? due(f.due).full : k === 'p' ? PRIO[f.p] : f.label || 'none'}">${CHIP[k](f)}</button>`;
+function chipPress(b, f, after) {
+  const k = b.dataset.chip, set = (v) => { f[k] = k === 'p' ? Number(v) : v; b.outerHTML = chipHtml(k, f); after(k); };
+  if (k === 'due') return openDue(b, f.due, set);
+  if (k === 'who') return openPick(b, 'Person', [...Object.entries(TEAM).map(([id, m]) => [id, `${face(id)}<span>${m[0]}${id === 'dana' ? ' (you)' : ''}</span>`]), ['', `${face('')}<span>Nobody yet</span>`]], f.who || null, set);
+  if (k === 'p') return openPick(b, 'Priority', [1, 2, 3, 4, 0].map((p) => [p, `${bars(p)}<span>${PRIO[p]}</span>`, String(p)]), f.p || null, set);
+  openPick(b, 'Label', ['Website', 'Design', 'Text', 'Customer'].map((t) => [t, `<span>${t}</span>`]).concat([['', '<span>No label</span>']]), f.label || null, set);
+}
+function start(id, picked) { const x = M.find((m) => m.id === id); if (open === id) return $('#t').focus(); open = id; f = guess(x, picked); draw(); const t = $('#t'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.closest('.form').scrollIntoView({ block: 'nearest' }); }
+function shut() { const id = open; open = ''; draw(); $(`[data-id="${id}"] [data-make]`)?.focus({ preventScroll: true }); }
+$('#talk').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const x = M.find((m) => m.id === b.closest('.m').dataset.id);
+  if (b.matches('[data-make]')) start(x.id); if (b.matches('[data-no]')) shut();
+  if (b.matches('[data-see]')) ui.toast('Opens the task. The message is shown in it, with a link back here.');
+  if (b.dataset.chip) chipPress(b, f, (k) => { if (k === 'due') { f.said = ''; $('#said').textContent = 'The message goes with the task.'; } $(`[data-chip="${k}"]`).focus(); });
+});
+$('#talk').addEventListener('input', (e) => { if (e.target.id === 't') { f.t = e.target.value; if (f.t.trim()) wrong(false); } });
+$('#talk').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.form')) shut(); });
+const wrong = (on) => { $('#t-e').hidden = !on; $('#t').setAttribute('aria-invalid', on); on ? $('#t').setAttribute('aria-describedby', 't-e') : $('#t').removeAttribute('aria-describedby'); };
+$('#talk').addEventListener('submit', (e) => {
+  e.preventDefault(); if (busy) return; if (!f.t.trim()) { wrong(true); return $('#t').focus(); } const x = M.find((m) => m.id === open), k = { ...f, t: f.t.trim() };
+  busy = true; $('.form .ui-btn--primary').setAttribute('aria-busy', true);
+  setTimeout(() => { busy = false; (x.tasks ||= []).push(k); open = ''; draw(); ui.settle($(`[data-id="${x.id}"]`)); $(`[data-id="${x.id}"] .link:last-of-type [data-see]`).focus({ preventScroll: true }); ui.toast('Task created', { action: 'Undo', onAction() { x.tasks.splice(x.tasks.indexOf(k), 1); draw(); $(`[data-id="${x.id}"] [data-make]`).focus(); } }); }, 400);
+});
+/* marking words in a message offers the same thing for just those words */
+let picked = null; const grab = $('#grab');
+document.addEventListener('pointerup', () => setTimeout(() => { const s = getSelection(), at = s.rangeCount && s.getRangeAt(0).commonAncestorContainer, p = (at?.nodeType === 1 ? at : at?.parentElement)?.closest?.('.m__text'); const full = p?.textContent || '', words = String(s).trim(), from = full.indexOf(words); // half words are made whole
+  const text = from < 0 ? words : full.slice(full.slice(0, from).search(/[^\s]*$/), from + words.length + full.slice(from + words.length).match(/^[^\s.,?!]*/)[0].length); if (!p || words.length < 4) return grab.matches(':popover-open') && ui.hide(grab); picked = { id: p.closest('.m').dataset.id, text }; const r = s.getRangeAt(0).getBoundingClientRect(); ui.show(grab, p, { at: { x: r.left, y: r.bottom + 4 }, manual: true }); }, 10));
+$('#grabit').addEventListener('click', () => { ui.hide(grab); getSelection().removeAllRanges(); if (picked) { open = ''; start(picked.id, picked.text); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && grab.matches(':popover-open')) ui.hide(grab); });
+function begin() { M.forEach((m) => { delete m.tasks; }); open = ''; if (ui.state === 'created') M[1].tasks = [{ t: 'Change the opening hours to 8:30 to 3:30', who: 'priya', due: day(3) }]; draw(); if (ui.state === 'form-open' || window.hf?.preview) start('b'); }
+draw(); addEventListener('load', () => { begin(); document.addEventListener('ui:state', begin); });
+</script>
+</body>
+</html>

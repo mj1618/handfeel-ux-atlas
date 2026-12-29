@@ -94,3 +94,4 @@ Each file is a card: picture and file name, then Name in full width, Type and Da
 - [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md): Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Photo list with captions](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/photos-with-captions.md) in Profile picture and photo fields: One photo after another, each with a line of text beside it, in the order you choose.

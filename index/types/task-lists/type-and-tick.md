@@ -86,8 +86,8 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - Alternative to [Add row in the list](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/inline-add-row.md) in New button and create menu: “+ Add task” is the last line of the list. Type there, press Enter, type the next.
-- Alternative to [Pass or fail checklist](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
-- Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
+- Alternative to [Tick off a task](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/tick-off-a-task.md) in Task cards, due dates and priority: Press the circle: the line is crossed out, waits a moment with Undo, then joins the finished ones.
 
 ## Tested by agents, not by people
 

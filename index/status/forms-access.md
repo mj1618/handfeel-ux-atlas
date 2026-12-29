@@ -26,7 +26,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 7 of 8 | Enter or choose how to pay: card, wallet or bank account |
 | Required and optional marks `required-optional-marks` | element | 72 | built | `field-labels` | 4 of 4 | Show which fields must be filled and which can stay empty |
 | Sign-in dialog over the page `sign-in-dialog` | component | 72 | built | `sign-in-walls` | 3 of 5 | Sign in or join without losing the page you were on |
-| Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 4 of 5 | Show a question only when an earlier answer makes it needed |
+| Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 5 of 5 | Show a question only when an earlier answer makes it needed |
 | Error summary `error-summary` | component | 70 | reviewed | `form-validation` `banners` | 3 of 5 | List all mistakes at the top of a form, with links to the fields |
 | First-run questions and set-up `first-run` | flow | 70 | reviewed | `first-run` | 7 of 8 | Ask a few things at the start and shape the product to the answers |
 | Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 3 | Edit one item while the list behind stays in view |
@@ -48,7 +48,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Survey form `survey` | flow | 62 | built | `surveys` | 6 of 6 | Ask a longer set of questions, with sections and paths that depend on answers |
 | Welcome screen `welcome-screen` | screen | 62 | reviewed | `first-run` | 0 of 4 | Greet a new person and offer one good first step |
 | Workspace chooser after sign-in `workspace-chooser` | screen | 62 | reviewed | `switchers` | 2 of 3 | Pick which organisation to enter, or find and join one |
-| Bot check (CAPTCHA) `bot-check` | component | 60 | mapped |  | 0 of 8 | Keep robots out of a form without making people prove much |
+| Bot check (CAPTCHA) `bot-check` | component | 60 | built | `bot-checks` | 7 of 8 | Keep robots out of a form without making people prove much |
 | Asking for a device permission `device-permission-prompts` | flow | 60 | reviewed | `device-permission-prompts` | 6 of 7 | Ask for camera, place, microphone or messages at the right moment |
 | Enquiry and quote request form `enquiry-form` | flow | 60 | built | `enquiry-forms` | 5 of 5 | Tell a business what is wanted and learn what happens next and when |
 | Focus trap `focus-trap` | component | 60 | built | `keyboard-focus` | 0 of 0 | Keeps keyboard focus inside an open layer |
@@ -61,11 +61,11 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Save and come back later `save-and-return` | flow | 58 | reviewed | `multi-step-forms` | 4 of 4 | Leave a long form half done and carry on another day or device |
 | Confirm it is you before a risky step `step-up-check` | flow | 58 | reviewed | `extra-checks` | 1 of 3 | Ask for a fresh proof just before money, secrets or deletion |
 | Task list page for a long application `task-list-form` | page | 58 | reviewed | `multi-step-forms` | 2 of 3 | Show the parts of a long form with their state, done in any order |
-| Allow an app to use your account `app-authorisation` | screen | 57 | mapped, brief ready |  | 0 of 8 | Say what another app may see and do, then allow or refuse it |
+| Allow an app to use your account `app-authorisation` | screen | 57 | built | `app-authorisation` | 8 of 8 | Say what another app may see and do, then allow or refuse it |
 | Form builder `form-builders` | flow | 57 | built | `form-builders` | 7 of 10 | Make a form from questions, order and rules without code |
 | Verify a phone number `phone-verification` | flow | 57 | built | `connect-and-verify` | 3 of 4 | Prove that a phone number belongs to the person |
 | Create a passkey `passkey-setup` | flow | 56 | built | `sign-in` | 2 of 3 | Offer a passkey and store it |
-| Password-protected page `password-protected-page` | page | 56 | mapped |  | 1 of 4 | Open one page, file or site with a shared password or code |
+| Password-protected page `password-protected-page` | page | 56 | built | `shared-item-pages` | 1 of 4 | Open one page, file or site with a shared password or code |
 | Product tour `product-tours` | component | 56 | built | `product-tours` | 7 of 9 | Show new people where things are, in the product itself |
 | Permission explanation before the prompt `permission-priming` | component | 55 | reviewed | `device-permission-prompts` | 2 of 5 | Explain why access is needed before the system asks |
 | Recovery codes `recovery-codes` | component | 55 | reviewed | `extra-checks` | 2 of 4 | Give codes to keep for the day the phone is lost |
@@ -86,7 +86,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Was this you? Sign-in alert `suspicious-sign-in` | flow | 52 | built | `sign-in-messages` | 4 of 7 | Find out if a sign-in was mine, and make the account safe if not |
 | Checker or calculator `checkers-calculators` | flow | 51 | reviewed | `checkers-calculators` | 7 of 8 | Answer a few questions and get a number or an answer at once |
 | Company details step `business-details-setup` | flow | 50 | built | `workspace-setup` | 2 of 3 | Collect name, tax number and address of a firm |
-| Sign in a TV or terminal with a code `device-code-sign-in` | flow | 50 | reviewed | `sign-in-on-tv` `sign-in-on-terminal` | 0 of 7 | The device shows a code or QR, and you finish signing in on your phone |
+| Sign in a TV or terminal with a code `device-code-sign-in` | flow | 50 | reviewed | `sign-in-on-tv` `sign-in-on-terminal` `app-authorisation` | 3 of 7 | The device shows a code or QR, and you finish signing in on your phone |
 | Identity verification (ID and selfie) `identity-checks` | flow | 50 | built | `identity-checks` | 10 of 13 | Prove who someone is with a document, a face or official records |
 | Signed out page `signed-out-page` | page | 50 | built | `sign-in-messages` | 1 of 3 | Confirm that the account was left, and offer a way back |
 | Application status page `application-status` | page | 48 | reviewed | `sign-up` `status-trackers` | 3 of 7 | Follow something you applied for until it is decided |
@@ -182,7 +182,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Tick each statement `acknowledgement-checklist` | component | 30 | mapped |  | 0 of 2 | Make sure that every point was seen before going on |
 | Claim a business page `claim-listing` | flow | 30 | mapped |  | 0 of 6 | Prove that a listed business or profile is yours, and take it over |
 | Sign in with a national identity `national-id-sign-in` | element | 30 | mapped |  | 0 of 3 | Use the state's or bank's login for official services |
-| Override a calculated value `override-calculated-value` | element | 30 | mapped |  | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
+| Override a calculated value `override-calculated-value` | element | 30 | built | `dependent-fields` | 0 of 2 | Unlock a worked-out amount and type your own; lock it again and the rule fills it in |
 | Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
 | Install an app or program `software-install` | section | 30 | mapped |  | 0 of 5 | Choose place and options, then put a program on the device |
 | Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |

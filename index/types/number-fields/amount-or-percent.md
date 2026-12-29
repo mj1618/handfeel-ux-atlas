@@ -84,6 +84,8 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Preset values with custom option](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/with-own-value.md) in Segmented controls and toggles: Usual values are one click; “Custom” turns into a field for any other.
 - Alternative to [Measurement with its unit](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/measure-with-its-unit.md): A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm.
+- Alternative to [Calculation breakdown with override](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/breakdown-with-override.md) in Fields that depend on other fields: Open a figure to see how it was worked out, and change it by hand with a reason.
+- Alternative to [Two-way linked fields](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/two-way-linked-fields.md) in Fields that depend on other fields: Type in either field and the other one follows: price or margin, end date or length.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment page, before your visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  body { display: block; place-items: normal; padding: 0; background: var(--surface); } .head { padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); text-align: center; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); }
+  h1 { margin: 0; font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; } .was { margin: 0 0 6px; color: var(--text-muted); } .sub { margin: 10px 0 var(--sp-5); font-size: var(--fs-16); line-height: var(--lh-16); }
+  .acts { display: grid; gap: var(--sp-2); } .acts .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .ok { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 10px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 10%, var(--surface)); font-weight: var(--fw-medium); } .ok .ui-icon { flex: none; color: var(--good); } .rule { margin: var(--sp-3) 0 0; }
+  section h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: var(--lh-16); } .info { display: grid; gap: var(--sp-6); align-content: start; } .info p { margin: 0; } .bring { margin: 0; padding: 0; list-style: none; } .bring label { min-height: 40px; }
+  .map { display: block; width: 100%; height: auto; margin: var(--sp-3) 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); } .map .r { stroke: var(--surface); stroke-width: 16; fill: none; } .map .r2 { stroke-width: 9; } .map text { fill: var(--text-muted); font: 500 12px var(--font-ui); } .map .pin { fill: var(--accent); } .map .walk { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; } .map .water { fill: color-mix(in oklab, var(--accent) 14%, var(--surface-2)); }
+  .slots { margin: 0 0 var(--sp-4); padding: 0; border: 0; } .slots legend { margin-bottom: var(--sp-3); padding: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); } .slots h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .times .ui-btn { min-width: 0; padding-inline: 4px; } .times [aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .line { display: grid; gap: var(--sp-2); justify-items: start; }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-4) var(--sp-10); max-width: 520px; } h1 { font-size: 28px; } .acts .two .ui-btn { min-width: 0; } }
+</style>
+</head>
+<body>
+<header class="head">Harbour Physio</header>
+<main><section id="main" aria-live="polite"></section><div class="info" id="info"></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="cancel"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel this appointment?</h2></div><div class="ui-dialog__body"><p id="cw"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Cancel appointment</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const SL = [['Wednesday 30 December', ['2:00 pm', '3:30 pm']], ['Thursday 31 December', ['9:45 am', '11:15 am', '1:00 pm']], ['Monday 4 January', ['8:30 am', '10:15 am', '4:45 pm']]];
+let a = { d: 'Wednesday 30 December', t: '10:15 am', s: 'new' }, prev = null, view = 'home', pick = null; const M = $('#main');
+const ics = () => `<button class="ui-btn ui-btn--ghost" data-do="ics">${ui.icon('calendar')}Add to calendar</button>`, two = '<div class="two"><button class="ui-btn ui-btn--lg" data-do="move">Move</button><button class="ui-btn ui-btn--lg" data-do="cancel">Cancel</button></div>', near = (d) => d === 'Wednesday 30 December' ? 'In 2 days' : d === 'Thursday 31 December' ? 'In 3 days' : 'In 1 week';
+function draw(focus) {
+  const off = a.s === 'off', late = ui.state === 'too-late', over = ui.state === 'over'; let h;
+  if (view === 'move') h = `<fieldset class="slots"><legend tabindex="-1">Choose another time</legend><p class="ui-muted" style="margin:0">You keep ${a.d} at ${a.t} until you confirm the new one.</p>${SL.map(([d, t]) => `<h3>${d}</h3><div class="times">${t.map((x) => `<button class="ui-btn ui-btn--lg" data-slot="${d}|${x}" aria-pressed="${pick === `${d}|${x}`}" aria-label="${d}, ${x}">${x}</button>`).join('')}</div>`).join('')}</fieldset><div class="acts"><button class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" data-do="take" ${pick ? '' : 'disabled'}>${pick ? `Move to ${pick.replace(/(\w{3})\w* (\d+) (\w{3})\w*\|/, '$1 $2 $3, ')}` : 'Pick a time'}</button><button class="ui-btn ui-btn--lg" data-do="stay">Keep my time</button></div>`;
+  else if (over) h = '<h1 tabindex="-1">This appointment is over</h1><p class="sub">It was on Friday 18 December at 9:00 am with Malik Osei.</p><div class="acts"><button class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" data-do="book">Book another appointment</button></div>';
+  else if (off) h = `<h1 tabindex="-1">Cancelled</h1><p class="sub">${a.d}, ${a.t} is free for somebody else. There is nothing to pay.</p><div class="acts"><button class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" data-do="book">Book another time</button><button class="ui-btn ui-btn--lg" data-do="undo">Take the appointment back</button></div>`;
+  else h = `<p class="was">${late ? 'Tomorrow' : near(a.d)}</p><h1 tabindex="-1">${late ? 'Tuesday 29 December' : a.d}, ${a.t}</h1><p class="sub">45 minutes with Malik Osei, physiotherapist</p><div class="acts">${a.s === 'new' ? '<button class="ui-btn ui-btn--xl ui-btn--primary ui-btn--block" data-do="yes">Yes, I will come</button>' : `<p class="ok">${ui.icon('check')}${a.s === 'moved' ? 'Moved and confirmed' : 'You are coming'}. We have told the front desk.</p>`}${late ? '<a class="ui-btn ui-btn--lg ui-btn--wrap" href="tel:0255500006">' + ui.icon('phone') + 'Call to move or cancel, 02 5550 0006</a>' : two}</div><p class="ui-small ui-muted rule">${late ? 'Less than 24 hours before, only the front desk can change it.' : `You can move or cancel here until 24 hours before.`}</p><div style="margin:8px 0 0 -12px">${ics()}</div>`;
+  M.innerHTML = h; $('#info').hidden = off || over || view === 'move' && matchMedia('(max-width: 760px)').matches; if (focus) { $(focus, M)?.focus({ preventScroll: true }); if (focus !== '[aria-pressed="true"]') scrollTo(0, 0); }
+}
+$('#info').innerHTML = `<section><h2>Please bring</h2><ul class="bring">${['Your referral letter, if you have one', 'Your health fund card', 'Shorts or loose trousers'].map((x) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox"><span>${x}</span></label></li>`).join('')}</ul></section>
+<section><h2>Getting here</h2><p>12 Quay Street, level 2. The lift is on the left of the entrance.</p>
+<svg class="map" viewBox="0 0 440 200" role="img" aria-label="Map: 12 Quay Street is a four minute walk from Harbour Station"><path class="water" d="M0 0h440v38c-90 22-150-6-240 10S60 62 0 50z"/><path class="r" d="M0 92c120-14 300 0 440-16M120 60v140M318 66v134"/><path class="r r2" d="M0 158h440M218 84v116"/><path class="walk" d="M62 158h58v-68l190-3"/><circle cx="62" cy="158" r="7" fill="var(--text)"/><text x="30" y="184">Harbour Station</text><path class="pin" d="M318 90c-13-17-19-24-19-33a19 19 0 1 1 38 0c0 9-6 16-19 33z"/><circle cx="318" cy="57" r="7" fill="var(--surface)"/><text x="344" y="60">12 Quay Street</text><text x="150" y="80">Quay Street</text></svg>
+<div class="line"><p>4 minutes on foot from Harbour Station. Parking behind the building, 2 hours free.</p><button class="ui-btn" data-ui-copy="12 Quay Street, level 2">${ui.icon('copy')}Copy address</button></div></section>
+<section><h2>Running late?</h2><p>Call <a class="ui-link" href="tel:0255500006">02 5550 0006</a>. After 15 minutes we may have to find you a new time.</p></section>`;
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-slot]'), b = e.target.closest('[data-do]'); if (s) { pick = s.dataset.slot; return draw('[aria-pressed="true"]'); } if (!b) return; const d = b.dataset.do;
+  if (d === 'yes') { a.s = 'yes'; draw('h1'); } if (d === 'move' || d === 'book') { view = 'move'; pick = null; draw('legend'); } if (d === 'stay') { view = 'home'; draw('h1'); }
+  if (d === 'take') { const [day, t] = pick.split('|'); prev = { ...a }; a = { d: day, t, s: 'moved' }; view = 'home'; if (ui.state === 'over') ui.state = 'default'; draw('h1'); ui.settle(M); ui.toast(`Moved to ${day}, ${t}`, { action: 'Undo', ms: 10000, onAction() { a = prev; draw('h1'); } }); }
+  if (d === 'cancel') { $('#cw').textContent = `${a.d}, ${a.t}, with Malik Osei. There is nothing to pay. If the time is the problem, you can move it instead.`; ui.open('cancel', b); } if (d === 'undo') { a = prev; draw('h1'); }
+  if (d === 'ics') ui.toast('Calendar file saved: appointment-30-december.ics');
+});
+$('#cancel').addEventListener('close', () => { if ($('#cancel').returnValue === 'yes') { prev = { ...a }; a.s = 'off'; draw('h1'); ui.settle(M); } $('#cancel').returnValue = ''; });
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'coming') a.s = 'yes'; if (ui.state === 'cancelled') { prev = { ...a }; a.s = 'off'; } if (ui.state === 'moving') view = 'move'; draw(); }));
+</script>
+</body>
+</html>

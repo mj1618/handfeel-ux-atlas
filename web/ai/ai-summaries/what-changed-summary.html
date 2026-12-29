@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch-up summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the conversation and the source buttons: the same in every option of this type ---- */
+  body { background: var(--surface); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .talk { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; } .talk li { scroll-margin: 90px; border-radius: var(--r-md); } .talk li:focus { outline: 0; } .talk li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; } .talk .ui-comment__body { max-width: 68ch; }
+  .s.is-found { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 26%, var(--surface)); border-radius: 2px; }
+  .src { display: inline; padding: 1px 7px; margin: 0 1px; border: 0; border-radius: 9px; background: var(--wash-2); color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 18px; white-space: nowrap; cursor: pointer; position: relative; } .src:hover { background: var(--wash-3); color: var(--text); } .src[aria-current="true"] { background: var(--wash-accent); color: var(--accent); } .src::after { content: ""; position: absolute; inset: -4px 0; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .by > .end { margin-left: auto; display: flex; gap: 4px; } .ai { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; margin: 0; } .ai .ui-icon { color: var(--text-muted); }
+  .back { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); } .word { display: flex; gap: 8px; align-items: flex-start; } .word .ui-icon { flex: none; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); }
+  @media (max-width: 640px) { .src { padding-block: 4px; line-height: 26px; } .src::after { inset: -8px 0; } }
+  /* ---- this option ---- */
+  .room { display: grid; gap: 24px; max-width: 800px; margin: 0 auto; padding: 32px 32px 64px; } .news { display: grid; gap: 14px; padding: 16px 20px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .news__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .news h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .news ul { display: grid; margin: 0; padding: 0; list-style: none; } .news li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 24px; } .news li > span:first-child { color: var(--text-muted); } .news li.is-you > span:first-child { color: var(--text); font-weight: var(--fw-strong); } .news del { color: var(--text-muted); } .news ins { text-decoration: none; font-weight: var(--fw-strong); } .news .by { border-top: 1px solid var(--line); padding-top: 10px; }
+  .calm { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0; } .calm .ui-icon { color: var(--good); } .new { display: flex; align-items: center; gap: 12px; margin: 0; font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--accent); scroll-margin: 24px; } .new::before, .new::after { content: ""; height: 1px; flex: 1; background: var(--accent); } .talk > .new { list-style: none; } .fold { justify-self: start; }
+  @media (max-width: 640px) { .room { padding: 16px 16px 72px; } .news { padding: 14px; } .news li { grid-template-columns: minmax(0, 1fr); gap: 0; } .news__head .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><header class="top"><h1>40 oak chairs and 10 meeting tables</h1><p>Order SO-2218, Bellbird Interiors</p></header><section class="news" id="news" aria-label="What is new"></section><ol class="talk" id="talk"></ol></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* One order, 17 messages in three weeks. Each sentence stands alone, so that a summary can point at the exact one. You are Malik. */
+const WHO = { A: ['Ailsa McKinnon', 'AM', 1, 'Bellbird Interiors'], M: ['You', 'MO', 2, 'Sales'], P: ['Priya Raghunathan', 'PR', 3, 'Warehouse'], I: ['Imogen Kerr', 'IK', 4, 'Accounts'] };
+const TALK = [
+  ['A', '7 Dec', '9:14 am', ['We would like to go ahead with 40 oak chairs and 10 meeting tables for our new office at Harbour Street.', 'Everything has to be there by Friday 18 December, because we open on Tuesday 5 January.']],
+  ['M', '7 Dec', '10:02 am', ['Thank you, that is booked.', 'We deliver on Thursday 17 December between 8 and 10 am.', 'Please keep the lift free for those two hours.']],
+  ['A', '9 Dec', '2:20 pm', ['The lift is 2.1 metres high and the tables are 2.2 metres long.', 'Can the legs come off, or do we need the stairs?']],
+  ['P', '9 Dec', '3:05 pm', ['The legs come off, and the tops fit if they lean.', 'Two of us will come, and we put the tables together in the room.']],
+  ['P', '14 Dec', '8:47 am', ['We have a problem with the chairs: only 28 of the 40 are in stock.', 'The truck with the other 12 is held up, and they now arrive on 6 January.']],
+  ['M', '14 Dec', '11:30 am', ['Ailsa, I am sorry about this.', 'We can bring everything on 6 January, or 28 chairs and the tables on 17 December and the last 12 later.', 'The second trip would cost you nothing.']],
+  ['A', '15 Dec', '9:10 am', ['Then please split it.', 'But we need 40 seats for the opening on 5 January.', 'Can you lend us 12 chairs until ours arrive?']],
+  ['M', '15 Dec', '9:42 am', ['Yes. You get 12 black chairs from our showroom, free of charge, until yours are there.']],
+  ['A', '17 Dec', '10:55 am', ['Everything arrived this morning, and your two people were very good.', 'One tabletop has a scratch of about 30 centimetres, photo attached.']],
+  ['M', '17 Dec', '1:15 pm', ['I am sorry about the scratch.', 'We can send a new top, or take 20% off that table.', 'Which would you like?']],
+  ['A', '18 Dec', '4:31 pm', ['A new top, please, before the opening if you can.', 'And the invoice should go to our new address, 14 Mill Lane, with cost centre 4410 on it.']],
+  ['I', '21 Dec', '9:20 am', ['Invoice INV-2046 for $18,640 is on its way to 14 Mill Lane.', 'For the cost centre I need a purchase order number from you, Ailsa.']],
+  ['P', '23 Dec', '11:20 am', ['The new tabletop is ready, but the courier has nothing free before 7 January.', 'I can bring it myself on Monday 4 January if somebody lets me in.']],
+  ['A', '24 Dec', '8:58 am', ['4 January is perfect, the caretaker is there from 7 to 11 am.', 'The purchase order number is 88120.']],
+  ['I', '24 Dec', '9:36 am', ['Thank you. INV-2046 now shows cost centre 4410 and order 88120.', 'I moved the due date from 20 to 22 January.']],
+  ['P', '28 Dec', '8:32 am', ['Good news: the last 12 chairs reach us on Saturday 2 January.', 'I will bring them on 4 January together with the tabletop.']],
+  ['A', '28 Dec', '9:05 am', ['Wonderful, then we do not need the loan chairs.', 'One more thing: could we have 4 more of the oak chairs for the small meeting room, at the same price?']],
+];
+const first = (i) => WHO[TALK[i - 1][0]][0].split(' ')[0];
+const src = (...refs) => refs.map((r) => { const i = +r.split('.')[0]; return `<button type="button" class="src" data-ref="${r}" aria-label="Show source: ${first(i)}, ${TALK[i - 1][1]}">${first(i)}, ${TALK[i - 1][1]}</button>`; }).join(' ');
+const msg = (i, extra = '') => { const [w, d, t, text] = TALK[i - 1], [name, ab, c, org] = WHO[w]; return `<li class="ui-comment" id="m${i}" tabindex="-1">${extra}<span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${ab}</span><div class="ui-comment__head"><b>${name}</b><time class="ui-num">${d}, ${t}</time></div><p class="ui-comment__body">${text.map((s, k) => `<span class="s" data-s="${i}.${k}">${esc(s)}</span>`).join(' ')}</p></li>`; };
+const talk = (from = 1, to = TALK.length) => Array.from({ length: to - from + 1 }, (_, k) => msg(from + k)).join('');
+/* A source button goes to its sentence and marks it. A button at the bottom goes back to where you were reading. */
+let cameFrom = null;
+function unmark() { $$('.s.is-found').forEach((x) => x.classList.remove('is-found')); $$('.src[aria-current]').forEach((x) => x.removeAttribute('aria-current')); $('.back')?.remove(); }
+function jump(btn, { back = 'Back to the summary', before } = {}) {
+  const ref = btn.dataset.ref, y = scrollY; before?.(); unmark(); const s = $(`[data-s="${ref}"]`); if (!s) return; cameFrom = [btn, y]; btn.setAttribute('aria-current', 'true'); s.classList.add('is-found');
+  const li = s.closest('li'); li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); ui.say(`Source marked: ${s.textContent}`);
+  if (back) { const b = document.createElement('button'); b.className = 'ui-btn ui-btn--primary back'; b.innerHTML = icon('arrow-up') + back; b.onclick = goBack; document.body.append(b); }
+}
+function goBack() { const [btn, y] = cameFrom || []; const at = btn?.isConnected ? btn : null; unmark(); if (at) { at.focus({ preventScroll: true }); scrollTo({ top: y, behavior: calm.matches ? 'auto' : 'smooth' }); } }
+/* Lines arrive one after the other, each only when it is complete. */
+function arrive(items, done) { const wait = calm.matches ? 120 : 420; items.forEach((el) => { el.hidden = true; }); let i = 0, timer = setTimeout(function next() { if (i < items.length) { items[i++].hidden = false; timer = setTimeout(next, wait); } else done?.(); }, wait * 2); return () => clearTimeout(timer); }
+/* How far back: the first new message, and what is different now. Kind, text, sources. "you" comes first. */
+const NEWS = { visit: [13, 'since Tuesday 22 December, 4:40 pm', [['For you', 'Ailsa asks for 4 more oak chairs at the same price.', ['17.1'], 1], ['Changed', 'Last 12 chairs: <del>6 January</del> <ins>4 January</ins>, together with the new tabletop.', ['16.1']], ['Changed', 'Loan chairs: <del>12 for the opening</del> <ins>not needed</ins>.', ['17.0']], ['Changed', 'Invoice due: <del>20 January</del> <ins>22 January</ins>.', ['15.1']], ['Answered', 'The purchase order number is 88120.', ['14.1']]]],
+  today: [16, 'today', [['For you', 'Ailsa asks for 4 more oak chairs at the same price.', ['17.1'], 1], ['Changed', 'Last 12 chairs: <del>6 January</del> <ins>4 January</ins>.', ['16.1']], ['Changed', 'Loan chairs: <del>12 for the opening</del> <ins>not needed</ins>.', ['17.0']]]],
+  week: [12, 'since Monday 21 December', [['For you', 'Ailsa asks for 4 more oak chairs at the same price.', ['17.1'], 1], ['Changed', 'Last 12 chairs: <del>6 January</del> <ins>4 January</ins>, together with the new tabletop.', ['16.1']], ['Changed', 'Loan chairs: <del>12 for the opening</del> <ins>not needed</ins>.', ['17.0']], ['New', 'Invoice INV-2046 for $18,640 was sent, due on 22 January.', ['12.0', '15.1']], ['Answered', 'The purchase order number is 88120.', ['14.1']]]] };
+let since = 'visit', all = false, read = false, st = 'default';
+const pickSince = () => `<span class="ui-select ui-select--sm"><select id="since" aria-label="New since">${[['visit', 'Since my last visit'], ['today', 'Today'], ['week', 'Since Monday last week']].map(([v, t]) => `<option value="${v}"${v === since ? ' selected' : ''}>${t}</option>`).join('')}</select></span>`;
+function draw() {
+  unmark(); const total = 17, one = st === 'one-new', none = st === 'nothing-new' || read, from = one ? 17 : NEWS[since][0], fresh = total - from + 1, box = $('#news');
+  if (none) box.innerHTML = `<p class="calm">${icon('check-circle')}<span>${read ? 'You are up to date.' : 'Nothing new since you were here today at 9:12 am.'}</span>${read ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="undo">Mark as unread</button>' : ''}</p>`;
+  else if (one) box.innerHTML = `<div class="news__head"><h2>1 new message since today at 8:40 am</h2><button class="ui-btn ui-btn--sm" data-do="first">Go to it</button></div>`;
+  else if (st === 'failed') box.innerHTML = `<div class="news__head"><h2>${fresh} new messages ${NEWS[since][1]}</h2></div><p class="word is-bad" style="margin:0">${icon('alert', 'sm')}<span>They could not be summarized. All of them are below.</span></p><div class="by"><button class="ui-btn ui-btn--sm" data-do="again">Try again</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="first">Go to the first new one</button></div>`;
+  else box.innerHTML = `<div class="news__head"><h2>What changed ${NEWS[since][1]}</h2>${pickSince()}</div><ul>${NEWS[since][2].map(([k, t, r, you]) => `<li class="${you ? 'is-you' : ''}"><span>${k}</span><span>${t} ${src(...r)}</span></li>`).join('')}</ul><div class="by"><span class="ai" style="font-weight:400;font-size:var(--fs-13)">${icon('sparkle', 'sm')}AI summary of ${fresh} new messages</span><span class="end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="first">Read them</button><button class="ui-btn ui-btn--sm" data-do="read">Mark as read</button></span></div>`;
+  $('#talk').innerHTML = none ? talk() : (all ? talk(1, from - 1) : `<li class="fold"><button class="ui-btn ui-btn--sm" data-do="all">${icon('chevron-up', 'sm')}Show ${from - 1} earlier messages</button></li>`) + `<li class="new" id="line" tabindex="-1">New</li>` + talk(from);
+}
+$('#news').onclick = (e) => { const s = e.target.closest('.src'); if (s) return jump(s); const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'read') { read = true; draw(); $('[data-do="undo"]').focus(); ui.settle($('#news')); ui.say('Marked as read'); } if (d === 'undo') { read = false; draw(); $('[data-do="read"]')?.focus(); } if (d === 'again') { st = 'default'; draw(); $('#since').focus(); } if (d === 'first') { const l = $('#line'); l.focus({ preventScroll: true }); l.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); } };
+$('#news').onchange = (e) => { since = e.target.value; draw(); $('#since').focus(); };
+$('#talk').onclick = (e) => { if (e.target.closest('[data-do="all"]')) { const h = document.documentElement.scrollHeight, y = scrollY; all = true; draw(); scrollTo(0, y + document.documentElement.scrollHeight - h); $(`#m${NEWS[since][0] - 1}`).focus({ preventScroll: true }); } };
+document.addEventListener('ui:state', () => { st = ui.state; since = 'visit'; read = false; all = false; draw(); });
+</script>
+</body>
+</html>

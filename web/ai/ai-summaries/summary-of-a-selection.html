@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summarize selected text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the conversation and the source buttons: the same in every option of this type ---- */
+  body { background: var(--surface); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .talk { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; } .talk li { scroll-margin: 90px; border-radius: var(--r-md); } .talk li:focus { outline: 0; } .talk li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; } .talk .ui-comment__body { max-width: 68ch; }
+  .s.is-found { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 26%, var(--surface)); border-radius: 2px; }
+  .src { display: inline; padding: 1px 7px; margin: 0 1px; border: 0; border-radius: 9px; background: var(--wash-2); color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 18px; white-space: nowrap; cursor: pointer; position: relative; } .src:hover { background: var(--wash-3); color: var(--text); } .src[aria-current="true"] { background: var(--wash-accent); color: var(--accent); } .src::after { content: ""; position: absolute; inset: -4px 0; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .by > .end { margin-left: auto; display: flex; gap: 4px; } .ai { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; margin: 0; } .ai .ui-icon { color: var(--text-muted); }
+  .back { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); } .word { display: flex; gap: 8px; align-items: flex-start; } .word .ui-icon { flex: none; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); }
+  @media (max-width: 640px) { .src { padding-block: 4px; line-height: 26px; } .src::after { inset: -8px 0; } }
+  /* ---- this option ---- */
+  .room { display: grid; grid-template-columns: minmax(0, 680px) 320px; gap: 24px 48px; justify-content: center; padding: 32px 32px 64px; } .bar { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .talk { grid-column: 1; user-select: text; } .side { grid-column: 2; grid-row: 2; position: relative; min-width: 0; }
+  .s.is-in { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--wash-accent); } .pop { padding: 4px; display: flex; gap: 2px; }
+  .res { position: absolute; left: 0; right: 0; top: var(--y, 0); display: grid; gap: 10px; padding: 14px 16px 10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); } .res__top { display: flex; align-items: center; justify-content: space-between; margin: -6px -8px -4px 0; } .res ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; line-height: 22px; } .res .later { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .res .later p { margin: 0; } .res .by { border-top: 1px solid var(--line); padding-top: 6px; justify-content: space-between; }
+  .talk.is-choosing .ui-comment { grid-template-columns: auto auto minmax(0, 1fr); } .talk.is-choosing .ui-comment > .ui-check { grid-row: span 3; margin-top: 8px; } .choose { position: sticky; z-index: 3; bottom: 0; grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line-press); background: var(--surface); }
+  .load { display: grid; gap: 12px; padding: 6px 0; }
+  @media (max-width: 1060px) { .room { grid-template-columns: minmax(0, 720px); } .side { grid-column: 1; grid-row: auto; position: fixed; z-index: 4; inset: auto 12px 12px; } .res { position: static; max-width: 560px; margin: 0 auto; max-height: 60dvh; overflow: auto; } } @media (max-width: 640px) { .room { padding: 16px 16px 72px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><div class="bar"><header class="top"><h1>40 oak chairs and 10 meeting tables</h1><p>Order SO-2218, Bellbird Interiors</p></header><button class="ui-btn" id="choose" aria-pressed="false">Choose messages</button></div><ol class="talk" id="talk"></ol><div class="side" id="side"></div><div class="choose" id="tray" hidden><span id="n" aria-live="polite"></span><span class="ui-row"><button class="ui-btn ui-btn--ghost" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="go"><i data-ui-icon="sparkle"></i>Summarize</button></span></div></main>
+<div class="ui-popover pop" id="pop" popover="manual" role="toolbar" aria-label="Selected text"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="sum"><i data-ui-icon="sparkle sm"></i>Summarize</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="copy">Copy</button></div>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* One order, 17 messages in three weeks. Each sentence stands alone, so that a summary can point at the exact one. You are Malik. */
+const WHO = { A: ['Ailsa McKinnon', 'AM', 1, 'Bellbird Interiors'], M: ['You', 'MO', 2, 'Sales'], P: ['Priya Raghunathan', 'PR', 3, 'Warehouse'], I: ['Imogen Kerr', 'IK', 4, 'Accounts'] };
+const TALK = [
+  ['A', '7 Dec', '9:14 am', ['We would like to go ahead with 40 oak chairs and 10 meeting tables for our new office at Harbour Street.', 'Everything has to be there by Friday 18 December, because we open on Tuesday 5 January.']],
+  ['M', '7 Dec', '10:02 am', ['Thank you, that is booked.', 'We deliver on Thursday 17 December between 8 and 10 am.', 'Please keep the lift free for those two hours.']],
+  ['A', '9 Dec', '2:20 pm', ['The lift is 2.1 metres high and the tables are 2.2 metres long.', 'Can the legs come off, or do we need the stairs?']],
+  ['P', '9 Dec', '3:05 pm', ['The legs come off, and the tops fit if they lean.', 'Two of us will come, and we put the tables together in the room.']],
+  ['P', '14 Dec', '8:47 am', ['We have a problem with the chairs: only 28 of the 40 are in stock.', 'The truck with the other 12 is held up, and they now arrive on 6 January.']],
+  ['M', '14 Dec', '11:30 am', ['Ailsa, I am sorry about this.', 'We can bring everything on 6 January, or 28 chairs and the tables on 17 December and the last 12 later.', 'The second trip would cost you nothing.']],
+  ['A', '15 Dec', '9:10 am', ['Then please split it.', 'But we need 40 seats for the opening on 5 January.', 'Can you lend us 12 chairs until ours arrive?']],
+  ['M', '15 Dec', '9:42 am', ['Yes. You get 12 black chairs from our showroom, free of charge, until yours are there.']],
+  ['A', '17 Dec', '10:55 am', ['Everything arrived this morning, and your two people were very good.', 'One tabletop has a scratch of about 30 centimetres, photo attached.']],
+  ['M', '17 Dec', '1:15 pm', ['I am sorry about the scratch.', 'We can send a new top, or take 20% off that table.', 'Which would you like?']],
+  ['A', '18 Dec', '4:31 pm', ['A new top, please, before the opening if you can.', 'And the invoice should go to our new address, 14 Mill Lane, with cost centre 4410 on it.']],
+  ['I', '21 Dec', '9:20 am', ['Invoice INV-2046 for $18,640 is on its way to 14 Mill Lane.', 'For the cost centre I need a purchase order number from you, Ailsa.']],
+  ['P', '23 Dec', '11:20 am', ['The new tabletop is ready, but the courier has nothing free before 7 January.', 'I can bring it myself on Monday 4 January if somebody lets me in.']],
+  ['A', '24 Dec', '8:58 am', ['4 January is perfect, the caretaker is there from 7 to 11 am.', 'The purchase order number is 88120.']],
+  ['I', '24 Dec', '9:36 am', ['Thank you. INV-2046 now shows cost centre 4410 and order 88120.', 'I moved the due date from 20 to 22 January.']],
+  ['P', '28 Dec', '8:32 am', ['Good news: the last 12 chairs reach us on Saturday 2 January.', 'I will bring them on 4 January together with the tabletop.']],
+  ['A', '28 Dec', '9:05 am', ['Wonderful, then we do not need the loan chairs.', 'One more thing: could we have 4 more of the oak chairs for the small meeting room, at the same price?']],
+];
+const first = (i) => WHO[TALK[i - 1][0]][0].split(' ')[0];
+const src = (...refs) => refs.map((r) => { const i = +r.split('.')[0]; return `<button type="button" class="src" data-ref="${r}" aria-label="Show source: ${first(i)}, ${TALK[i - 1][1]}">${first(i)}, ${TALK[i - 1][1]}</button>`; }).join(' ');
+const msg = (i, extra = '') => { const [w, d, t, text] = TALK[i - 1], [name, ab, c, org] = WHO[w]; return `<li class="ui-comment" id="m${i}" tabindex="-1">${extra}<span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${ab}</span><div class="ui-comment__head"><b>${name}</b><time class="ui-num">${d}, ${t}</time></div><p class="ui-comment__body">${text.map((s, k) => `<span class="s" data-s="${i}.${k}">${esc(s)}</span>`).join(' ')}</p></li>`; };
+const talk = (from = 1, to = TALK.length) => Array.from({ length: to - from + 1 }, (_, k) => msg(from + k)).join('');
+/* A source button goes to its sentence and marks it. A button at the bottom goes back to where you were reading. */
+let cameFrom = null;
+function unmark() { $$('.s.is-found').forEach((x) => x.classList.remove('is-found')); $$('.src[aria-current]').forEach((x) => x.removeAttribute('aria-current')); $('.back')?.remove(); }
+function jump(btn, { back = 'Back to the summary', before } = {}) {
+  const ref = btn.dataset.ref, y = scrollY; before?.(); unmark(); const s = $(`[data-s="${ref}"]`); if (!s) return; cameFrom = [btn, y]; btn.setAttribute('aria-current', 'true'); s.classList.add('is-found');
+  const li = s.closest('li'); li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); ui.say(`Source marked: ${s.textContent}`);
+  if (back) { const b = document.createElement('button'); b.className = 'ui-btn ui-btn--primary back'; b.innerHTML = icon('arrow-up') + back; b.onclick = goBack; document.body.append(b); }
+}
+function goBack() { const [btn, y] = cameFrom || []; const at = btn?.isConnected ? btn : null; unmark(); if (at) { at.focus({ preventScroll: true }); scrollTo({ top: y, behavior: calm.matches ? 'auto' : 'smooth' }); } }
+/* Lines arrive one after the other, each only when it is complete. */
+function arrive(items, done) { const wait = calm.matches ? 120 : 420; items.forEach((el) => { el.hidden = true; }); let i = 0, timer = setTimeout(function next() { if (i < items.length) { items[i++].hidden = false; timer = setTimeout(next, wait); } else done?.(); }, wait * 2); return () => clearTimeout(timer); }
+/* What each sentence comes down to, how much it matters (3 most), and what later messages changed about it. */
+const SHORT = { '1.0': ['Bellbird orders 40 oak chairs and 10 tables', 3], '1.1': ['They need it by 18 December and open on 5 January', 3], '2.1': ['Delivery is booked for 17 December, 8 to 10 am', 3], '2.2': ['The lift has to be free for it', 1], '3.0': ['The tables are 10 cm longer than the lift is high', 2], '3.1': ['Ailsa asks whether the legs come off', 1], '4.0': ['The tables fit in the lift without their legs', 3], '4.1': ['Two people put them together on site', 1], '5.0': ['12 of the 40 chairs are missing', 3], '5.1': ['The missing chairs come on 6 January', 3, 'The chairs now come on 4 January.', '16.1'], '6.1': ['Bellbird can wait for everything or have it in two deliveries', 2], '6.2': ['A second delivery is free', 2], '7.0': ['Ailsa chooses two deliveries', 3], '7.1': ['She needs 40 seats on 5 January', 2], '7.2': ['She asks for 12 chairs on loan', 2], '8.0': ['Bellbird gets 12 showroom chairs on loan, free', 3, 'Ailsa no longer needs the loan chairs.', '17.0'], '9.0': ['The delivery arrived and went well', 2], '9.1': ['One tabletop has a 30 cm scratch', 3], '10.1': ['Ailsa can have a new top or 20% off that table', 3, 'She chose a new top.', '11.0'], '11.0': ['Ailsa wants a new top before the opening', 3], '11.1': ['The invoice goes to 14 Mill Lane with cost centre 4410', 3], '12.0': ['Invoice INV-2046 for $18,640 was sent', 3], '12.1': ['Imogen needs a purchase order number', 2, 'Ailsa sent it: 88120.', '14.1'], '13.0': ['The new top is ready, the courier is full until 7 January', 2], '13.1': ['Priya can bring it on 4 January', 3], '14.0': ['4 January works, 7 to 11 am', 3], '14.1': ['The purchase order number is 88120', 2], '15.0': ['The invoice now has the cost centre and order number', 2], '15.1': ['It is due on 22 January, not 20', 3], '16.0': ['The last 12 chairs reach the warehouse on 2 January', 2], '16.1': ['Priya brings them on 4 January with the tabletop', 3], '17.0': ['The loan chairs are not needed', 3], '17.1': ['Ailsa asks for 4 more chairs at the same price', 3] };
+let ids = [], stop, choosing = false; const wide = matchMedia('(min-width: 1061px)'), pop = $('#pop'), side = $('#side');
+/* Up to 4 lines, in the order of the conversation. With more to say, what matters less goes first. */
+function lines(list) { const all = list.filter((id) => SHORT[id]); const keep = [...all].sort((a, b) => SHORT[b][1] - SHORT[a][1] || all.indexOf(b) - all.indexOf(a)).slice(0, 4); return all.filter((id) => keep.includes(id)); }
+function clear(focus) { stop?.(); ids = []; side.innerHTML = ''; $$('.s.is-in').forEach((s) => s.classList.remove('is-in')); unmark(); if (focus) $('#choose').focus({ preventScroll: true }); }
+function summarize(list, how) {
+  clear(); ids = list; if (!list.length) return; list.forEach((id) => $(`[data-s="${id}"]`).classList.add('is-in')); hide(); getSelection().removeAllRanges();
+  const words = list.reduce((t, id) => t + $(`[data-s="${id}"]`).textContent.split(' ').length, 0), msgs = new Set(list.map((id) => id.split('.')[0])).size, y = $(`[data-s="${list[0]}"]`).closest('li').offsetTop - side.offsetTop;
+  const head = `<div class="res__top"><h2 class="ai">${icon('sparkle', 'sm')}In short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="close" aria-label="Close">${icon('x')}</button></div>`, box = (h) => { side.innerHTML = `<section class="res" aria-label="Summary of what you marked" style="--y:${Math.max(0, y)}px" tabindex="-1">${head}${h}</section>`; };
+  const show = () => { const l = lines(list); const later = [...new Map(l.filter((id) => SHORT[id][2]).map((id) => [SHORT[id][3], SHORT[id][2]])).entries()].filter(([r]) => !list.includes(r));
+    if (how === 'failed') { box(`<p class="word is-bad" style="margin:0">${icon('alert', 'sm')}<span>This could not be summarized. Your marking is still there.</span></p><div class="by"><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>`); return; }
+    if (words < 14 || !l.length) { box(`<p style="margin:0">That is already short. Mark at least two sentences.</p>`); return; }
+    box(`<ul>${l.map((id) => `<li>${SHORT[id][0]}.</li>`).join('')}</ul>${later.length ? `<div class="later"><p class="word is-warn">${icon('clock', 'sm')}<b>Changed later in the conversation</b></p>${later.map(([r, t]) => `<p>${t} ${src(r)}</p>`).join('')}</div>` : ''}<div class="by"><span>From ${words} words in ${msgs} ${msgs === 1 ? 'message' : 'messages'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="copy">Copy</button></div>`); };
+  if (!wide.matches) $(`[data-s="${list[0]}"]`).closest('li').scrollIntoView({ block: 'start' });
+  if (how) show(); else { box(`<div class="load" role="status" aria-label="Reading what you marked"><span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:70%"></span></div>`); $('.res').focus({ preventScroll: true }); const t = setTimeout(() => { show(); $('.res').focus({ preventScroll: true }); ui.say('Summary: ' + $('.res').innerText); }, 800); stop = () => clearTimeout(t); }
+}
+/* Half a sentence can say the opposite, so a selection grows to whole sentences. */
+const picked = () => { const g = getSelection(); if (g.isCollapsed || !g.rangeCount) return []; const r = g.getRangeAt(0); return $$('.talk .s').filter((s) => { if (!r.intersectsNode(s)) return false; const q = document.createRange(); q.selectNodeContents(s); const a = r.compareBoundaryPoints(Range.START_TO_END, q) > 0, b = r.compareBoundaryPoints(Range.END_TO_START, q) < 0; return a && b; }).map((s) => s.dataset.s); };
+const hide = () => { if (pop.matches(':popover-open')) pop.hidePopover(); };
+function offer() { if (choosing) return; const p = picked(); if (!p.length) return hide(); const r = [...getSelection().getRangeAt(0).getClientRects()].filter((x) => x.width > 1), b = r.at(-1); if (!b) return; if (!pop.matches(':popover-open')) pop.showPopover(); pop.style.cssText = `position:fixed;inset:auto;margin:0;left:${Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, b.right - pop.offsetWidth / 2))}px;top:${Math.min(innerHeight - pop.offsetHeight - 8, b.bottom + 8)}px`; }
+let wait; document.addEventListener('selectionchange', () => { clearTimeout(wait); wait = setTimeout(offer, 220); }); addEventListener('scroll', () => { if (pop.matches(':popover-open')) offer(); }, { passive: true });
+pop.addEventListener('pointerdown', (e) => e.preventDefault()); $('#sum').onclick = () => summarize(picked()); $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(String(getSelection())); } catch { /* a browser may refuse */ } hide(); ui.toast('Copied'); };
+side.onclick = async (e) => { const s = e.target.closest('.src'); if (s) return jump(s, { back: 'Back to what you marked' }); const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'close') clear(true); if (d === 'again') summarize(ids); if (d === 'copy') { try { await navigator.clipboard.writeText($$('.res li').map((x) => x.textContent).join('\n')); } catch { /* a browser may refuse */ } ui.toast('Summary copied'); } };
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pop.matches(':popover-open')) { hide(); getSelection().removeAllRanges(); } else if (choosing) choose(false); else if (ids.length) clear(true); });
+const count = () => { const c = $$('.talk .ui-check:checked').length; $('#n').textContent = c ? `${c} ${c === 1 ? 'message' : 'messages'} chosen` : 'Tick the messages to summarize'; $('#go').disabled = !c; };
+function choose(on) { choosing = on; if (on) clear(); $('#choose').setAttribute('aria-pressed', on); $('#tray').hidden = !on; $('#talk').classList.toggle('is-choosing', on); $$('.talk .ui-check').forEach((c) => c.remove()); if (on) { $$('.talk > li').forEach((li) => { const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'ui-check'; c.setAttribute('aria-label', 'Choose the message from ' + $('b', li).textContent + ', ' + $('time', li).textContent); li.prepend(c); }); count(); $('.talk .ui-check').focus({ preventScroll: true }); } else $('#choose').focus({ preventScroll: true }); }
+$('#choose').onclick = () => choose(!choosing); $('#cancel').onclick = () => choose(false); $('#talk').addEventListener('change', count);
+$('#go').onclick = () => { const l = $$('.talk .ui-check:checked').flatMap((c) => $$('.s', c.closest('li')).map((s) => s.dataset.s)); choose(false); summarize(l); $(`[data-s="${l[0]}"]`).closest('li').scrollIntoView({ block: wide.matches ? 'center' : 'start' }); };
+document.addEventListener('ui:state', () => { $('#talk').innerHTML = talk(); clear(); const s = ui.state, few = ['5.0', '5.1', '6.0', '6.1', '6.2', '7.0']; if (s === 'choosing') { choose(true); $$('.talk .ui-check').slice(4, 7).forEach((c) => { c.checked = true; }); count(); } else if (s === 'too-short') summarize(['7.0'], 'now'); else if (s === 'failed') summarize(few, 'failed'); else if (s === 'words-marked') { const r = document.createRange(); r.setStart($('[data-s="3.0"]').firstChild, 4); r.setEnd($('[data-s="4.0"]').firstChild, 30); getSelection().removeAllRanges(); getSelection().addRange(r); } else if (s !== 'nothing-marked') summarize(few, 'now'); });
+</script>
+</body>
+</html>

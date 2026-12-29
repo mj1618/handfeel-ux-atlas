@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message actions bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(720px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .feed { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .msg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg__who { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .msg__who b { font-weight: var(--fw-strong); } .msg__who time, .msg__who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .msg__text { margin: 0; overflow-wrap: anywhere; }
+  .write { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; }
+  .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .cap + p { min-height: 40px; margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .box { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .wide { width: min(1160px, 100%); }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); } .cap + p { min-height: 0; } .wide { width: min(480px, 100%); } }
+  .feed { padding-top: 20px; }
+  .msg.is-on, .msg:focus-within { background: var(--wash-1); }
+  .acts { position: absolute; z-index: 2; top: -16px; right: var(--sp-4); display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); visibility: hidden; }
+  .msg.is-on .acts, .msg:focus-within .acts, .msg:has([aria-expanded="true"]) .acts { visibility: visible; }
+  .dots { display: none; }
+  .reacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .reacts:empty { display: none; }
+  .react { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; }
+  .react:hover { background: var(--wash-1); } .react[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+  .row { display: flex; gap: 2px; padding: 0 0 6px; } .row .ui-menu__item { width: 40px; justify-content: center; padding: 0; } #more .row { display: none; }
+  .fail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); margin-top: 4px; color: var(--bad); font-size: var(--fs-13); } .fail p { display: flex; align-items: center; gap: 6px; margin: 0 4px 0 0; }
+  .gone { color: var(--text-muted); } .edit { display: grid; gap: 8px; margin-top: 4px; } .edit div { display: flex; gap: 8px; }
+  .strip { display: flex; align-items: center; gap: 8px; padding: 6px 8px 0 var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .strip p { flex: 1; min-width: 0; margin: 0; } .strip:not([hidden]) + .write { border-top: 0; }
+  .hint { margin: 0; padding: 0 var(--sp-4) var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); } .hint .phone { display: none; }
+  @media (max-width: 640px), (hover: none) {
+    .acts { display: none; } .dots { position: absolute; top: 0; right: 4px; display: inline-flex; min-width: 44px; min-height: 44px; } .msg { padding-right: 48px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .react { min-height: 40px; border-radius: 20px; padding: 0 14px; }
+    #more kbd { display: none; }
+    #more .row { display: flex; justify-content: space-between; } .row .ui-menu__item { width: 52px; border-radius: 26px; background: var(--wash-1); }
+    .hint .phone { display: inline; } .hint .desk { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="top"><h1>Order 4182, Bellwether Cafe</h1></header>
+  <ul class="feed" id="feed" aria-label="Messages"></ul>
+  <p class="hint"><span class="desk">Point at a message for its actions, or use the arrow keys.</span><span class="phone">Hold a message for its actions, or press the dots.</span></p>
+  <div class="strip" id="strip" hidden><p class="ui-truncate"></p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="unreply" aria-label="Stop replying"><i data-ui-icon="x sm"></i></button></div>
+  <form class="write" id="write"><input class="ui-input" id="text" aria-label="Write a message" placeholder="Write a message" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form>
+</main>
+<div class="ui-menu" id="react" popover aria-label="React"><div class="row" style="padding:0" role="group" aria-label="Reactions"></div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Message actions"></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], priya: ['Priya Raman', 'PR', 5], tom: ['Tom Whitaker', 'TW', 4] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const R = { 'thumb-up': 'Thumbs up', check: 'Done', heart: 'Heart', smile: 'Smile', eye: 'Looking at it' };
+const M = [
+  { id: 1, p: 'rosa', t: '9:02 am', x: 'Bellwether Cafe want their delivery moved to Thursday. Can we do that?', r: { eye: ['Malik Osei'] } },
+  { id: 2, p: 'malik', t: '9:05 am', x: 'Thursday morning is full. Any time after 1 pm works, and the van can take all 12 boxes.', r: { 'thumb-up': ['Rosa Lind', 'Priya Raman'] } },
+  { id: 3, p: 'me', t: '9:11 am', x: 'I will offer them Thursday between 1 and 3 pm.', r: {} },
+  { id: 4, p: 'me', t: '9:14 am', x: 'They said yes. Rosa, please move it in the plan.', r: {}, failed: true }];
+let on = 2, target = null, replyTo = null; const feed = $('#feed'), more = $('#more'), of = (id) => M.find((m) => m.id === id), li = (id) => $(`[data-id="${id}"]`);
+const phone = () => matchMedia('(max-width: 640px), (hover: none)').matches;
+const btn = (d, icon, tip, extra = '') => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="${d}" data-ui-tip="${tip}" ${extra}><i data-ui-icon="${icon}"></i></button>`;
+function inside(m) {
+  if (m.gone) return `${face(m.p)}<div><div class="msg__who"><b>${P[m.p][0]}</b><time>${m.t}</time></div><p class="msg__text gone">${m.p === 'me' ? 'You deleted this message' : 'Message deleted'}</p></div>`;
+  const me = m.p === 'me';
+  return `${m.failed || m.editing ? '' : `<div class="acts" role="toolbar" aria-label="Actions for this message">${btn('thumb', 'thumb-up', 'Thumbs up')}${btn('react', 'smile', 'React', 'data-ui-menu="react" data-ui-align="end"')}${btn('reply', 'undo', 'Reply', 'data-ui-tip-key="r"')}${me ? btn('edit', 'edit', 'Edit', 'data-ui-tip-key="e"') : btn('copy', 'copy', 'Copy text', 'data-ui-tip-key="c"')}${btn('more', 'more', 'More', 'data-ui-menu="more" data-ui-align="end"')}</div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon dots" data-do="more" data-ui-menu="more" data-ui-align="end" aria-label="Actions for the message from ${P[m.p][0]}, ${m.t}"><i data-ui-icon="more"></i></button>`}
+    ${face(m.p)}<div><div class="msg__who"><b>${P[m.p][0]}</b><time>${m.t}</time>${m.edited ? '<small>Edited</small>' : ''}${m.pin ? '<small>Pinned</small>' : ''}${m.saved ? '<small>Reminder tomorrow, 9:00 am</small>' : ''}</div>
+    ${m.re ? `<p class="ui-small ui-muted ui-truncate" style="margin:0">Reply to ${esc(m.re)}</p>` : ''}
+    ${m.editing ? `<form class="edit"><textarea class="ui-textarea" rows="2" aria-label="Edit message">${esc(m.x)}</textarea><div><button class="ui-btn ui-btn--sm ui-btn--primary">Save</button><button type="button" class="ui-btn ui-btn--sm" data-do="unedit">Cancel</button></div></form>` : `<p class="msg__text" id="x${m.id}">${esc(m.x)}</p>`}
+    <div class="reacts">${Object.entries(m.r).filter(([, w]) => w.length).map(([k, w]) => `<button class="react" data-r="${k}" aria-pressed="${w.includes('You')}" data-ui-tip="${esc(w.join(', '))}" aria-label="${R[k]}, ${w.length}: ${esc(w.join(', '))}">${ui.icon(k, 'sm')}${w.length}</button>`).join('')}</div>
+    ${m.failed ? `<div class="fail"><p>${ui.icon('alert', 'sm')}Not sent. The connection dropped.</p><button class="ui-btn ui-btn--sm" data-do="again" ${m.busy ? 'aria-busy="true"' : ''}>Try again</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="delete">Delete</button></div>` : ''}</div>`;
+}
+function draw(id) {
+  const m = of(id); let el = li(id); const had = el?.contains(document.activeElement);
+  if (!el) { el = document.createElement('li'); el.className = 'msg'; el.dataset.id = id; el.tabIndex = -1; feed.append(el); }
+  el.innerHTML = inside(m); el.classList.toggle('is-on', on === id); if (had) el.focus({ preventScroll: true });
+  $$('.msg', feed).forEach((x, i, all) => { x.tabIndex = x.dataset.id == (on ?? all.at(-1).dataset.id) ? 0 : -1; });
+}
+const point = (id) => { if (on === id) return; on = id; $$('.msg').forEach((x) => { x.classList.toggle('is-on', +x.dataset.id === id); x.tabIndex = +x.dataset.id === id ? 0 : -1; }); };
+const toggle = (m, k) => { const w = (m.r[k] ??= []), i = w.indexOf('You'); i < 0 ? w.push('You') : w.splice(i, 1); draw(m.id); ui.say(i < 0 ? `${R[k]} added` : `${R[k]} removed`); };
+const rowOf = (m) => Object.entries(R).map(([k, n]) => `<button class="ui-menu__item" data-r="${k}" aria-label="${n}" ${m.r[k]?.includes('You') ? 'aria-current="true"' : ''}>${ui.icon(k)}</button>`).join('');
+function fill(m) {
+  const me = m.p === 'me', it = (d, i, w, k = '', c = '') => `<button class="ui-menu__item ${c}" data-do="${d}"><i data-ui-icon="${i}"></i><span>${w}</span>${k ? `<kbd>${k}</kbd>` : ''}</button>`;
+  $('#react .row').innerHTML = rowOf(m);
+  more.innerHTML = `<div class="row" role="group" aria-label="Reactions">${rowOf(m)}</div>` + it('reply', 'undo', 'Reply', 'R') + it('copy', 'copy', 'Copy text', 'C') + (me ? it('edit', 'edit', 'Edit', 'E') : '') + it('remind', 'clock', m.saved ? 'Remove the reminder' : 'Remind me tomorrow') + it('pin', 'pin', m.pin ? 'Unpin' : 'Pin to the conversation') + (me ? '<div class="ui-menu__sep"></div>' + it('delete', 'trash', 'Delete', '', 'ui-menu__item--danger') : '');
+}
+function run(d, m) {
+  if (d === 'thumb') return toggle(m, 'thumb-up');
+  if (d === 'reply') { replyTo = m; $('#strip').hidden = false; $('#strip p').textContent = `Replying to ${m.p === 'me' ? 'yourself' : P[m.p][0]}: ${m.x}`; return $('#text').focus(); }
+  if (d === 'copy') { navigator.clipboard?.writeText(m.x).catch(() => {}); return ui.toast('Text copied', { replace: true }); }
+  if (d === 'edit') { m.editing = true; draw(m.id); const t = $('textarea', li(m.id)); t.focus(); return t.setSelectionRange(t.value.length, t.value.length); }
+  if (d === 'unedit') { m.editing = false; draw(m.id); return li(m.id).focus(); }
+  if (d === 'pin') { m.pin = !m.pin; return draw(m.id); } if (d === 'remind') { m.saved = !m.saved; return draw(m.id); }
+  if (d === 'again') { m.busy = true; draw(m.id); return setTimeout(() => { m.busy = m.failed = false; draw(m.id); ui.say('Sent'); }, 900); }
+  if (d === 'delete') { m.gone = true; draw(m.id); ui.toast('Message deleted', { action: 'Undo', ms: 10000, onAction() { m.gone = false; draw(m.id); li(m.id).focus(); } }); }
+}
+M.forEach((m) => draw(m.id));
+feed.addEventListener('pointerover', (e) => { const x = e.target.closest('.msg'); if (x && e.pointerType === 'mouse' && !$('.ui-menu:popover-open')) point(+x.dataset.id); });
+feed.addEventListener('focusin', (e) => { const x = e.target.closest('.msg'); if (x) point(+x.dataset.id); });
+document.addEventListener('click', (e) => { const b = e.target.closest('.msg [data-ui-menu]'); if (b) { target = of(+b.closest('.msg').dataset.id); fill(target); } }, true);
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('.msg [data-ui-menu]'); if (b && /Arrow/.test(e.key)) { target = of(+b.closest('.msg').dataset.id); fill(target); } }, true);
+feed.addEventListener('click', (e) => {
+  const m = of(+e.target.closest('.msg')?.dataset.id), r = e.target.closest('.react'), b = e.target.closest('[data-do]'); if (!m) return;
+  if (r) { const k = r.dataset.r; toggle(m, k); $(`[data-r="${k}"]`, li(m.id))?.focus(); } else if (b && !b.dataset.uiMenu) run(b.dataset.do, m);
+});
+for (const x of [more, $('#react')]) x.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const m = target; ui.hide(x); b.dataset.r ? toggle(m, b.dataset.r) : run(b.dataset.do, m); });
+feed.addEventListener('submit', (e) => { e.preventDefault(); const m = of(+e.target.closest('.msg').dataset.id), v = $('textarea', e.target).value.trim(); if (v && v !== m.x) { m.x = v; m.edited = true; } m.editing = false; draw(m.id); li(m.id).focus(); });
+feed.addEventListener('keydown', (e) => {
+  const x = e.target.closest('.msg'), m = of(+x.dataset.id);
+  if (e.target.matches('textarea')) { if (e.key === 'Escape') { e.stopPropagation(); run('unedit', m); } if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } return; }
+  if (/^Arrow(Up|Down)$/.test(e.key) && !e.target.dataset.uiMenu) { e.preventDefault(); (e.key === 'ArrowUp' ? x.previousElementSibling : x.nextElementSibling)?.focus(); }
+  else if (/^Arrow(Left|Right)$/.test(e.key) && e.target.closest('.acts')) { const all = $$('.acts button', x), i = all.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : -1); all.at(i % all.length).focus(); }
+  else if (e.key === 'Escape' && e.target !== x) x.focus();
+  else if (e.target === x && !e.metaKey && !e.ctrlKey && !e.altKey && !m.gone && !m.failed) { const d = { r: 'reply', c: 'copy', e: m.p === 'me' && 'edit' }[e.key.toLowerCase()]; if (d) { e.preventDefault(); run(d, m); } }
+});
+/* a long press on a phone opens the same menu as a sheet */
+let hold, from;
+feed.addEventListener('pointerdown', (e) => { const x = e.target.closest('.msg'); if (e.pointerType === 'mouse' || !x || e.target.closest('button, textarea')) return; from = [e.clientX, e.clientY]; hold = setTimeout(() => { const d = $('.dots', x); if (!d) return; target = of(+x.dataset.id); fill(target); more.popover = 'manual'; ui.show(more, d, { align: 'end' }); ui.settle(more, 300); navigator.vibrate?.(10); }, 450); });
+/* opened by a finger that is still down: lifting it must not count as a press outside, so the sheet closes itself */
+const held = () => more.popover === 'manual' && more.matches(':popover-open');
+document.addEventListener('pointerdown', (e) => { if (!held() || more.contains(e.target)) return; ui.hide(more); addEventListener('click', (c) => { c.stopPropagation(); c.preventDefault(); }, { capture: true, once: true }); }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && held()) ui.hide(more); });
+more.addEventListener('toggle', (e) => { if (e.newState === 'closed') more.popover = 'auto'; });
+feed.addEventListener('pointermove', (e) => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 10) clearTimeout(hold); });
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => clearTimeout(hold));
+feed.addEventListener('contextmenu', (e) => { const x = e.target.closest('.msg'), m = x && of(+x.dataset.id); if (!m || m.failed || m.gone || m.editing) return; e.preventDefault(); if (phone()) return; target = m; fill(m); ui.show(more, x, { at: { x: e.clientX, y: e.clientY } }); });
+const noReply = () => { replyTo = null; $('#strip').hidden = true; };
+$('#unreply').onclick = () => { noReply(); $('#text').focus(); }; $('#text').onkeydown = (e) => { if (e.key === 'Escape') noReply(); };
+$('#write').onsubmit = (e) => { e.preventDefault(); const v = $('#text').value.trim(); if (!v) return; const id = M.length + 1; M.push({ id, p: 'me', t: '9:20 am', x: v, r: {}, re: replyTo && `${P[replyTo.p][0]}: ${replyTo.x}` }); draw(id); $('#text').value = ''; noReply(); };
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  if (ui.state === 'menu') $(phone() ? '.dots' : '[data-do="more"]', li(2)).click();
+  if (ui.state === 'own') { point(3); $(phone() ? '.dots' : '[data-do="more"]', li(3)).click(); }
+  if (ui.state === 'editing') { on = 3; run('edit', of(3)); }
+  if (ui.state === 'deleted') { on = null; run('delete', of(3)); point(3); }
+}));
+</script>
+</body>
+</html>

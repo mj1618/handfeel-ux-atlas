@@ -10,7 +10,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Skeleton screen `skeleton` | component | 87 | reviewed | `loading` | 2 of 6 | Grey shapes hold the place of content while it loads |
 | No results `no-results` | component | 83 | reviewed | `empty-states` | 2 of 3 | Nothing matched the search or filter, with ways to widen it |
 | Page not found (404) `page-not-found` | page | 83 | reviewed | `error-pages` | 2 of 3 | The address leads nowhere, with ways to go on |
-| Progress bar `progress-bar` | element | 82 | reviewed | `long-jobs` | 1 of 8 | Shows how much of a job is done |
+| Progress bar `progress-bar` | element | 82 | reviewed | `long-jobs` | 3 of 8 | Shows how much of a job is done |
 | Success message `success-message` | component | 82 | reviewed | `inline-messages` `toasts` | 3 of 4 | Says that an action worked |
 | Toast `toast` | component | 82 | reviewed | `toasts` | 5 of 5 | Short message that appears after an action and goes away by itself |
 | Error message `error-message` | component | 81 | reviewed | `inline-messages` `error-pages` | 3 of 4 | Says what went wrong, why, and how to put it right |
@@ -39,7 +39,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
 | Maintenance page `maintenance-page` | page | 60 | reviewed | `error-pages` | 1 of 3 | The site is closed for now, with the time it comes back |
 | Success or failure dialog `result-dialog` | component | 60 | reviewed | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
-| Progress ring `progress-ring` | element | 59 | reviewed | `loading` | 0 of 7 | Progress as a circle, often with a number inside |
+| Progress ring `progress-ring` | element | 59 | reviewed | `loading` `meters-gauges` | 2 of 7 | Progress as a circle, often with a number inside |
 | Feedback form `feedback-form` | flow | 58 | built | `feedback-forms` | 3 of 3 | Say what is good, wrong or missing |
 | Help panel beside the page `help-panel` | component | 58 | built | `product-tours` `help-blocks` | 2 of 3 | Help for this page opens at the side and stays while you work |
 | System and push notification `system-notification` | component | 58 | reviewed | `notification-centres-on-phone` `peek-hold-notifications` | 0 of 8 | Message shown by the phone or computer, outside the app |
@@ -62,7 +62,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | New ticket form `new-ticket-form` | flow | 51 | reviewed | `contact-pages` | 2 of 6 | Topic, text and files |
 | Retry `retry-prompt` | component | 51 | reviewed | `error-pages` `alert-watch` | 3 of 4 | Try again, by hand or by itself after a failure |
 | Service status page `status-page` | page | 51 | reviewed | `status-pages` | 5 of 5 | Says which systems work now, and past trouble |
-| Read-only notice `read-only-notice` | component | 50 | built | `read-only-forms` | 3 of 5 | Says why this cannot be edited now and what to do |
+| Read-only notice `read-only-notice` | component | 50 | built | `read-only-forms` | 4 of 5 | Says why this cannot be edited now and what to do |
 | Out of date notice `stale-data` | component | 50 | built | `content-freshness` | 2 of 4 | What you see is old or has changed, with a refresh |
 | Deadline warning `deadline-warning` | component | 49 | reviewed | `banners` | 3 of 4 | Something must be done before a date |
 | Technical details of an error `error-details` | component | 49 | mapped |  | 0 of 3 | Code and facts to copy when asking for help |

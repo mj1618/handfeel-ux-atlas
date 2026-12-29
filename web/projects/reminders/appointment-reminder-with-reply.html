@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment reminder text with reply</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  main { width: min(960px, 100%); } .pair { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; } body { align-items: start; padding-top: clamp(24px, 6vh, 64px); }
+  .phone { display: flex; flex-direction: column; height: min(600px, calc(100dvh - 120px)); min-height: 440px; } .phone .top { flex: none; } .phone .top .ui-two { flex: 1; } .phone .ui-chat { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--sp-3) var(--sp-3); } .phone .ui-bubble { max-width: 86%; white-space: pre-line; } .phone .ui-chat > :first-child { margin-top: auto; }
+  .quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 10px var(--sp-3) 0; border-top: 1px solid var(--line); } .quick .ui-btn { flex: 1 1 auto; } .quick:empty { padding: 0; } .write { display: flex; gap: var(--sp-2); padding: 10px var(--sp-3) var(--sp-3); } .write .ui-input { flex: 1; min-width: 0; }
+  .appt { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); } .appt:last-child { border: 0; } .appts { margin: 0; padding: 0; list-style: none; } .appt .ui-num { font-weight: var(--fw-medium); } .appt.is-off .ui-num, .appt.is-off b { color: var(--text-muted); text-decoration: line-through; } .appt b { font-weight: var(--fw-medium); } .appt small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .appt.is-hit { background: var(--wash-accent); } .need { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--sp-4); } .need .ui-alert { width: 100%; }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } main { width: min(460px, 100%); } .phone { height: 540px; } }
+  @media (max-width: 480px) { .appt { grid-template-columns: 68px minmax(0, 1fr); } .appt > :last-child { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="pair">
+  <section><h1 class="cap">What Priya gets</h1><div class="stage phone"><header class="top"><span class="ui-avatar ui-avatar--square" aria-hidden="true">HP</span><span class="ui-two"><b>Harbour Physio</b><small>Text message</small></span></header><div class="ui-chat" id="chat" role="log" aria-label="Text messages" tabindex="0"></div><div class="quick" id="quick" role="group" aria-label="Quick answers"></div><form class="write" id="write"><input class="ui-input" id="text" aria-label="Your answer" placeholder="Text message" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div></section>
+  <section><h2 class="cap">What the front desk sees</h2><div class="stage"><header class="top"><h2>Wednesday 30 December</h2><span class="ui-small ui-muted" id="sum"></span></header><ul class="appts" id="appts"></ul></div><div class="need" id="need"></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const SLOTS = [['Wednesday 30 December', '3:30 pm'], ['Thursday 31 December', '9:45 am'], ['Monday 4 January', '10:15 am']];
+let ap = { day: 'Wednesday 30 December', t: '10:15 am', s: 'wait' }, step = 'ask', chat = [], hit = false, before = null, asks = 0; const HINT = 'Reply YES to confirm, MOVE for another time or CANCEL.';
+const S = { wait: ['ui-status', 'No answer yet'], yes: ['ui-status ui-status--done', 'Confirmed'], moved: ['ui-status ui-status--done', 'Confirmed'], off: ['ui-status ui-status--stopped', 'Cancelled'], ask: ['ui-badge ui-badge--warn', 'Needs an answer'] };
+const them = (x) => { chat.push([0, x]); }, me = (x) => { chat.push([1, x]); };
+const QUICK = { ask: ['Yes', 'Move', 'Cancel'], pick: ['1', '2', '3', 'None of these'], sure: ['Yes, cancel', 'Keep it'], yes: ['Move', 'Cancel'], off: ['Undo'], person: [] };
+const other = () => [{ t: '9:30 am', n: 'Tom Whitaker', s: 'yes', w: 'By text, Sunday 6:12 pm' }, { t: '11:00 am', n: 'Rosa Lind', s: 'yes', w: 'By email, Sunday 8:40 pm' }];
+function draw() {
+  $('#chat').innerHTML = `<span class="ui-chat__day">Today, 9:00 am</span>` + chat.map(([m, x], i) => `<div class="ui-bubble ${m ? 'ui-bubble--me' : ''}">${esc(x)}</div>${chat[i + 1]?.[0] !== m ? '<span style="height:8px"></span>' : ''}`).join('');
+  $('#quick').innerHTML = QUICK[step].map((q) => `<button class="ui-btn" data-q="${q}">${q}</button>`).join(''); $('#chat').scrollTop = 1e5;
+  const here = ap.day === 'Wednesday 30 December', mine = { t: here ? ap.t : '10:15 am', n: 'Priya Raman', s: here ? ap.s : 'off', w: ap.note ?? 'Reminder sent today, 9:00 am', me: true }, free = !here || ap.s === 'off';
+  if (!here) { mine.gone = true; mine.w = `Moved to ${ap.day}, ${ap.t}`; }
+  const list = [...other(), mine].sort((a, b) => toMin(a.t) - toMin(b.t));
+  $('#appts').innerHTML = list.map((a) => `<li class="appt ${a.me && hit ? 'is-hit' : ''} ${a.s === 'off' ? 'is-off' : ''}"><span class="ui-num">${a.t}</span><div><b>${a.n}</b><small>${esc(a.w)}</small></div>${a.gone ? '<span class="ui-status ui-status--done">Moved</span>' : `<span class="${S[a.s][0]}">${S[a.s][1]}</span>`}</li>`).join('');
+  $('#sum').textContent = free ? '10:15 am is free' : ''; $('#need').innerHTML = ap.s === 'ask' ? `<div class="ui-alert ui-alert--warn">${ui.icon('chat')}<div class="ui-alert__body"><p class="ui-alert__title">Priya wrote something the reminder cannot answer</p><p>“${esc(ap.asked)}”</p></div><button class="ui-btn ui-btn--sm" id="answer">Answer</button></div>` : '';
+}
+const start = () => { chat = []; them(`Harbour Physio: Priya, your appointment is on Wednesday 30 December at 10:15 am, 12 Quay Street, level 2.\n${HINT}`); };
+const set = (s, note, more = {}) => { ap = { ...ap, s, note, ...more }; hit = true; };
+const offer = () => { step = 'pick'; them(`These times are free:\n${SLOTS.map((s, i) => `${i + 1}  ${s[0]}, ${s[1]}`).join('\n')}\nReply with the number. Your present time stays yours until then.`); };
+const human = (x) => { step = 'person'; set('ask', 'Wrote back today, 2:41 pm', { asked: x }); them('Thank you. Someone at the front desk will read this and answer today before 5 pm. Your appointment stays as it is.'); };
+function read(x) {
+  const w = x.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').trim(), has = (r) => r.test(w); hit = false;
+  if (has(/^stop$/)) { step = 'person'; return them('You will get no more texts from Harbour Physio. Your appointment stays as it is. Reply START to get them again.'); } if (has(/^start$/)) { step = 'ask'; return them(`You will get texts again. ${HINT}`); }
+  if (step === 'pick') { const n = /^(?:number |option )?([1-3])$/.exec(w); if (n) { const [day, t] = SLOTS[n[1] - 1]; set('moved', 'Moved by text, today, 2:41 pm', { day, t }); step = 'yes'; return them(`Moved. See you on ${day} at ${t}, 12 Quay Street.\nReply MOVE or CANCEL if that changes.`); } if (has(/none|other|different/)) return human(x); }
+  if (step === 'sure') { if (has(/^(y|yes|yep|ok)\b|cancel/)) { before = { ...ap }; set('off', 'Cancelled by text, today, 2:41 pm'); step = 'off'; return them('Your appointment is cancelled. There is nothing to pay.\nReply UNDO within 30 minutes to get it back.'); } if (has(/keep|^n(o|ope)?\b/)) { step = ap.s === 'wait' ? 'ask' : 'yes'; return them(`Kept: ${ap.day} at ${ap.t}.${ap.s === 'wait' ? '\nReply YES to confirm.' : ''}`); } }
+  if (step === 'off') { if (has(/undo|back|mistake/)) { ap = before; step = ap.s === 'wait' ? 'ask' : 'yes'; hit = true; return them(`Your appointment is back: ${ap.day} at ${ap.t}.${ap.s === 'wait' ? '\nReply YES to confirm.' : ''}`); } return human(x); }
+  if (has(/\?|\b(can|what|where|how|do|should|is|late|bring|park)\b/) && !has(/can't|cannot|cant|move|resched/) || x.includes('?')) return human(x);
+  if (has(/cancel|not coming|^x$/)) { step = 'sure'; return them(`Cancel ${ap.day} at ${ap.t}? Reply YES to cancel or KEEP.`); }
+  if (has(/move|resched|another time|different time|^r$|can't|cannot|cant/)) return offer();
+  if (has(/^(y|yes|yep|yeah|ok|okay|sure|c|confirm|confirmed|see you|thanks|thank you)\b/)) { if (!has(/^(thanks|thank you)$/) || step === 'ask') set('yes', 'Confirmed by text, today, 2:41 pm'); step = 'yes'; return them(`Thank you, confirmed. See you on ${ap.day} at ${ap.t}.\nReply MOVE or CANCEL if that changes.`); }
+  if (has(/^(n|no|nope)$/)) return offer(); if (asks++ < 1) return them(`Sorry, I did not understand that. ${HINT}\nOr write your question and a person will answer.`); human(x);
+}
+function say(x) { me(x); draw(); $('#quick').innerHTML = ''; $('#chat').scrollTop = 1e5; setTimeout(() => { read(x); draw(); ui.say(chat.at(-1)[1]); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 700); }
+$('#quick').onclick = (e) => { const b = e.target.closest('[data-q]'); if (b) { say(b.dataset.q); $('#text').focus({ preventScroll: true }); } };
+$('#write').onsubmit = (e) => { e.preventDefault(); const v = $('#text').value.trim(); if (v) { $('#text').value = ''; say(v); } };
+$('#need').onclick = (e) => { if (!e.target.closest('#answer')) return; them('Hello Priya, this is Imogen at the front desk. Yes, there is parking behind the building. Is Wednesday at 10:15 am still good for you?\nReply YES, MOVE or CANCEL.'); step = 'ask'; set('wait', 'Answered by Imogen, 2:44 pm'); asks = 0; draw(); $('#text').focus(); };
+document.addEventListener('ui:state', () => queueMicrotask(() => { start(); const go = { confirmed: ['Yes'], 'other-times': ['Move'], moved: ['Move', '2'], cancelled: ['Cancel', 'Yes, cancel'], question: ['Is there parking at the building?'] }[ui.state] ?? []; go.forEach((x) => { me(x); read(x); }); draw(); }));
+</script>
+</body>
+</html>

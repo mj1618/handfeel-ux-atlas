@@ -79,3 +79,4 @@ The ring and the bar stand under each other. In a test the bar sticks to the top
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.

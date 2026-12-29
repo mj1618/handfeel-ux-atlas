@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat rule as a sentence</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 420px; }
+  .wd label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); cursor: pointer; }
+  .wd input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  @media (hover: hover) { .wd label:hover { background: var(--wash-1); } }
+  .wd label:has(:checked) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .wd label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { max-width: 820px; }
+  .lead { font-size: var(--fs-14); font-weight: var(--fw-medium); margin-bottom: var(--sp-3) !important; }
+  .say { font-size: 28px; line-height: 56px; letter-spacing: -.01em; } @media (max-width: 640px) { .say { font-size: 22px; line-height: 54px; } }
+  .bit { position: relative; display: inline-flex; align-items: center; vertical-align: middle; height: 44px; max-width: 100%; margin: 0 2px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--accent); border-radius: var(--r-md) var(--r-md) 0 0; background: var(--wash-accent); color: var(--text); font: inherit; line-height: 1.2; font-weight: var(--fw-strong); cursor: pointer; appearance: none; -webkit-appearance: none; }
+  .bit:hover { background: var(--wash-3); } .bit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } select.bit { field-sizing: content; }
+  input.bit { width: 2.6em; text-align: center; font-variant-numeric: tabular-nums; cursor: text; appearance: textfield; -moz-appearance: textfield; } input.bit::-webkit-inner-spin-button { display: none; }
+  .bit[aria-invalid=true] { border-color: var(--bad); }
+  #days { line-height: 1.25; text-align: left; white-space: normal; height: auto; min-height: 44px; }
+  .err { min-height: 24px; margin-top: var(--sp-2) !important; }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); }
+  .next { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line-press); } .next h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .next ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-2); list-style: none; margin: var(--sp-3) 0; padding: 0; } .next li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); font-variant-numeric: tabular-nums; } .next li b { display: block; font-size: var(--fs-16); } .next li span { color: var(--text-muted); font-size: var(--fs-13); }
+  .pop { width: min(360px, calc(100vw - 32px)); } .pop .wd { gap: 4px; } .pop .ui-btn { margin-top: var(--sp-3); }
+  .date { display: inline-flex; vertical-align: middle; width: 190px; } .date .ui-control { width: 100%; font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Repeat</h1>
+  <p class="lead">Team meeting, from Tuesday 5 January 2027</p>
+  <div class="say" id="say" role="group" aria-label="How often it repeats">Repeat every <input class="bit" id="n" type="number" min="1" max="99" inputmode="numeric" aria-label="Every how many"> <select class="bit" id="f" aria-label="Days, weeks, months or years"><option value="day"></option><option value="week"></option><option value="month"></option><option value="year"></option></select>
+    <span id="w">on <button class="bit" id="days" type="button" data-ui-popover="pop"></button></span><span id="m">on <select class="bit" id="by" aria-label="Which day of the month"><option value="date"></option><option value="nth"></option><option value="lastday">the last day</option></select></span><span id="y"></span>
+    <select class="bit" id="end" aria-label="When it stops"><option value="never">and never stop</option><option value="on">until a date</option><option value="after">a number of times</option></select><span id="u"> <span class="date"><span class="ui-control" data-ui-date id="until"><input class="ui-input" aria-label="Last day" data-min="2027-01-05"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></span></span></span><span id="t"> <input class="bit" id="times" type="number" min="1" max="200" inputmode="numeric" aria-label="How many times"> times</span>.</div>
+  <p class="ui-error err" id="err" role="alert"><span></span></p>
+  <section class="next" aria-labelledby="nh"><h2 id="nh">Next dates</h2><ol id="next"></ol><p class="muted" id="more"></p></section>
+</main>
+<div class="ui-popover pop" id="pop" popover aria-label="Days of the week"><div class="wd" id="wd"></div><button class="ui-btn ui-btn--block" type="button" data-ui-close>Done</button></div>
+<script>
+// A rule: { f: day|week|month|year, n: every n, days: [1, 4], by: date|nth|last|lastday, until: '2027-06-30', times: 10 }. Weeks start on Monday
+const D = ui.date, WEEK = [1, 2, 3, 4, 5, 6, 0], NTH = ['first', 'second', 'third', 'fourth', 'last'];
+const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'), and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const lastOf = (d) => D.addDays(D.addMonths(new Date(d.getFullYear(), d.getMonth(), 1, 12), 1), -1).getDate(), monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7));
+const nthDay = (y, m, wd, nth) => { const a = new Date(y, m, 1, 12), n = lastOf(a), one = 1 + (wd - a.getDay() + 7) % 7, days = []; for (let x = one; x <= n; x += 7) days.push(x); return D.fromIso(D.iso(new Date(y, m, nth === 5 ? days.at(-1) : days[nth - 1], 12))); };
+function dates(r, start, max = 5) {
+  const out = [], end = r.until ? D.fromIso(r.until) : null, first = new Date(start.getFullYear(), start.getMonth(), 1, 12);
+  const add = (d) => { if (d < start || out.length >= max) return out.length < max; if ((end && d > end) || (r.times && out.length >= r.times)) return false; out.push(d); return true; };
+  for (let k = 0; k < 2000 && out.length < max; k++) {
+    let ok = true; const i = k * r.n;
+    if (r.f === 'day') ok = add(D.addDays(start, i));
+    if (r.f === 'week') for (const w of WEEK) if (r.days.includes(w)) ok = ok && add(D.addDays(monday(start), i * 7 + (w + 6) % 7));
+    if (r.f === 'month') { const m = D.addMonths(first, i), y = m.getFullYear(), mo = m.getMonth(), n = lastOf(m); ok = add(r.by === 'nth' || r.by === 'last' ? nthDay(y, mo, r.wd ?? start.getDay(), r.by === 'last' ? 5 : r.nth ?? Math.ceil(start.getDate() / 7)) : D.addDays(m, (r.by === 'lastday' ? n : Math.min(n, r.md ?? start.getDate())) - 1)); }
+    if (r.f === 'year') ok = add(D.addMonths(start, i * 12));
+    if (!ok) break;
+  }
+  return out;
+}
+const dayList = (days) => { const s = WEEK.filter((d) => days.includes(d)); return s.length === 7 ? 'every day' : and(s.map((d) => D.DAYS[d])); };
+function words(r, start) {
+  const n = r.n, every = `Every ${n > 1 ? `${n} ${r.f}s` : r.f}`, wd = D.DAYS[r.wd ?? start.getDay()], s = r.f === 'week' ? [...r.days].sort().join('') : '';
+  const main = r.f === 'day' ? every : r.f === 'week' ? (s === '12345' && n === 1 ? 'Every weekday' : s === '06' && n === 1 ? 'Every weekend' : s === '0123456' && n === 1 ? 'Every day' : `${every} on ${dayList(r.days)}`)
+    : r.f === 'month' ? `${every} on the ${r.by === 'lastday' ? 'last day' : r.by === 'last' ? `last ${wd}` : r.by === 'nth' ? `${NTH[(r.nth ?? Math.ceil(start.getDate() / 7)) - 1]} ${wd}` : ord(r.md ?? start.getDate())}` : `${every} on ${start.getDate()} ${D.MONTHS[start.getMonth()]}`;
+  return main + (r.until ? `, until ${D.text(D.fromIso(r.until))}` : r.times ? `, ${r.times} ${r.times === 1 ? 'time' : 'times'}` : '');
+}
+// "Tue 5 Jan 2027, Tue 12 Jan": the year only where it changes
+const dayText = (d, was) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, !was || was.getFullYear() !== d.getFullYear())}`;
+const nextText = (r, start, n = 3) => { const a = dates(r, start, n + 1); return a.length ? `${a.slice(0, n).map((d, i) => dayText(d, i ? a[i - 1] : D.today())).join(', ')}${a.length > n ? ' and so on' : ', then it stops'}` : 'No dates'; };
+const $ = (id) => document.getElementById(id), start = D.fromIso('2027-01-05'); let r, end;
+$('wd').innerHTML = WEEK.map((d) => `<label><input type="checkbox" value="${d}" aria-label="${D.DAYS[d]}"><span aria-hidden="true">${D.DAYS[d].slice(0, 2)}</span></label>`).join('');
+$('by').options[0].textContent = `the ${ord(start.getDate())}`; $('by').options[1].textContent = `the ${NTH[Math.ceil(start.getDate() / 7) - 1]} ${D.DAYS[start.getDay()]}`; $('y').textContent = `on ${start.getDate()} ${D.MONTHS[start.getMonth()]}`;
+// The words around a part change with it: 1 week, 2 weeks. A part that does not apply is not in the sentence
+function show() {
+  const n = +$('n').value, bad = !(Number.isInteger(n) && n >= 1 && n <= 99) ? 'Write a number from 1 to 99.' : r.f === 'week' && !r.days.length ? 'Choose at least one day.' : end === 'after' && !(+$('times').value >= 1) ? 'Write how many times, 1 or more.' : end === 'on' && !$('until').uiValue ? 'Write the last day like 30 Jun 2027.' : '';
+  [...$('f').options].forEach((o) => { o.textContent = o.value + (n === 1 ? '' : 's'); }); $('w').hidden = r.f !== 'week'; $('m').hidden = r.f !== 'month'; $('y').hidden = r.f !== 'year'; $('u').hidden = end !== 'on'; $('t').hidden = end !== 'after';
+  $('end').options[1].textContent = end === 'on' ? 'until' : 'until a date'; $('end').options[2].textContent = end === 'after' ? 'for' : 'for a number of times';
+  $('days').textContent = r.days.length ? ([...r.days].sort().join('') === '12345' ? 'every weekday' : dayList(r.days)) : 'choose days'; $('days').setAttribute('aria-label', `Days: ${r.days.length ? dayList(r.days) : 'none chosen'}`);
+  $('n').setAttribute('aria-invalid', bad.includes('99')); $('times').setAttribute('aria-invalid', bad.includes('many')); $('days').setAttribute('aria-invalid', bad.includes('least')); $('err').querySelector('span').textContent = bad;
+  if (bad) { $('more').textContent = 'The dates come back when the sentence is complete.'; $('next').replaceChildren(); return; }
+  const x = { ...r, n }; if (end === 'on') x.until = $('until').uiValue; if (end === 'after') x.times = +$('times').value; const a = dates(x, start, 201), all = a.length < 201 && end !== 'never';
+  $('next').innerHTML = a.slice(0, 6).map((d) => `<li><b>${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}</b><span>${D.DAYS[d.getDay()].slice(0, 3)} ${d.getFullYear()}</span></li>`).join(''); $('more').textContent = !a.length ? 'No date fits before it stops.' : all ? `${a.length} ${a.length === 1 ? 'date' : 'dates'} in all, the last on ${dayText(a.at(-1))}.` : end === 'never' ? 'And so on, until you stop it.' : 'More than 200 dates.';
+}
+$('n').addEventListener('input', show); $('times').addEventListener('input', show); $('f').addEventListener('change', () => { r.f = $('f').value; show(); }); $('by').addEventListener('change', () => { r.by = $('by').value; show(); });
+$('end').addEventListener('change', () => { end = $('end').value; show(); if (end === 'on') $('until').querySelector('input').focus(); if (end === 'after') $('times').focus(); }); $('until').addEventListener('ui:change', show);
+$('wd').addEventListener('change', () => { r.days = [...$('wd').querySelectorAll(':checked')].map((i) => +i.value); show(); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; r = { f: s === 'monthly' ? 'month' : 'week', days: s === 'no-day' ? [] : [2, 4], by: 'nth' }; end = { default: 'on', 'fixed-number': 'after' }[s] ?? 'never'; $('n').value = s === 'monthly' ? 3 : s === 'fixed-number' ? 1 : 2; $('f').value = r.f; $('by').value = r.by; $('end').value = end; $('times').value = 5; $('until').uiSet('2027-06-30'); $('wd').querySelectorAll('input').forEach((i) => { i.checked = r.days.includes(+i.value); }); show(); }));
+</script>
+</body>
+</html>

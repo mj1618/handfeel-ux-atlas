@@ -92,6 +92,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Reminder with snooze](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/comes-up-with-snooze.md) in Reminders and appointment reminders: When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
 
 ## Tested by agents, not by people
 

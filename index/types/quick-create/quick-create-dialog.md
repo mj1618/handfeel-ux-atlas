@@ -81,3 +81,4 @@ A sheet from the bottom with one column of fields. Create and Create and open sh
 - [Add row in the list](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/inline-add-row.md): “+ Add task” is the last line of the list. Type there, press Enter, type the next.
 - [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.

@@ -97,7 +97,9 @@ The rule first, the dates under it with the page as the only scroll. The sentenc
 - [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts, sent and to come.
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
+- Alternative to [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md) in Repeat and weekday pickers: Pick a common repeat made from the date, such as every Tuesday, or open Custom.
 - Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md): Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- Alternative to [This one, later ones or all](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/this-later-or-all.md) in Repeat and weekday pickers: On saving, choose how far the change reaches and see the dates it changes.
 
 ## Tested by agents, not by people
 

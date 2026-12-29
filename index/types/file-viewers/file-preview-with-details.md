@@ -89,7 +89,7 @@ The file fills the screen. Name, menu and Close are on top. At the foot: arrows,
 - [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
-- Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md): The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
 
 ## Tested by agents, not by people
 

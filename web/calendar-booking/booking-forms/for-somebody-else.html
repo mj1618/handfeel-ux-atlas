@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking for someone else</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shared by every option of this type ---- */
+body { background: var(--bg); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } ul { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { display: grid; grid-template-columns: minmax(0, var(--w, 880px)); justify-content: center; padding: 32px 24px; }
+.book__head { padding: 20px 24px; border-bottom: 1px solid var(--line); } .book__head p { color: var(--text-muted); }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); } .held { display: grid; gap: 16px; align-content: start; justify-items: start; padding: 24px; border-right: 1px solid var(--line); } .held h2, .done h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.facts { display: grid; gap: 6px; } .facts li { display: flex; gap: 8px; } .facts .ui-icon { flex: none; color: var(--text-muted); }
+.hold { display: grid; gap: 8px; justify-items: start; width: 100%; } .hold p { display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .hold .ui-icon { flex: none; margin-top: 2px; } .hold.soon p { color: var(--warn); font-weight: var(--fw-medium); } .hold progress { width: 100%; }
+.you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 520px; } .you .ui-btn--primary { justify-self: start; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.off > .ui-icon { color: var(--text-muted); } .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(460px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot { min-height: 40px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; } .slot:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); } .slot[aria-current] { border-color: var(--accent); background: var(--wash-accent); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 6px 0 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; } }
+@media (max-width: 640px) { .wrap { padding: 0; } .wrap > .ui-card { border-width: 0; border-radius: 0; box-shadow: none; min-height: 100vh; } .book__head { padding: 16px; } .held, .you, .done { padding: 20px 16px; } .you { max-width: none; } .you .ui-btn--primary { width: 100%; justify-self: stretch; } .slot { min-height: 44px; } .pair { grid-template-columns: minmax(0, 1fr); } }
+/* ---- This option ---- */
+.wrap { --w: 960px; } .you { gap: 28px; max-width: 580px; } .part { display: grid; gap: 16px; } .part h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part h2 + p { margin-top: -12px; color: var(--text-muted); } .part legend { margin-bottom: 10px; } .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.next { width: 100%; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; } .next h2 { font-size: var(--fs-14) !important; line-height: 20px !important; } .next li { display: flex; gap: 8px; } .next .ui-icon { flex: none; color: var(--text-muted); } .next span { min-width: 0; overflow-wrap: anywhere; } .phone { display: none; }
+@media (max-width: 760px) { .held .next { display: none; } .phone { display: grid; } } @media (max-width: 640px) { .who { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="ui-card"><header class="book__head"><h1 class="ui-title">Your details</h1><p>Elm Street Physio</p></header><div class="two" id="form"><section class="held" aria-label="The time"><h2 id="when" tabindex="-1"></h2><div class="hold" id="hold"></div><div id="facts"></div><button class="ui-btn" type="button" id="change">Change time</button><div class="next" data-next></div></section><form class="you" id="f"></form></div><section class="done" id="done" hidden></section></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* ---- Shared by every option of this type ---- */
+const { icon, escape: esc } = ui, D = ui.date, iso = D.iso, today = D.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), short = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}`, long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}\u00a0${m < 720 ? 'am' : 'pm'}`;
+const loaded = Date.now(), nowAt = (plus = 0) => clock(602 + Math.floor((Date.now() - loaded + plus * 1000) / 6e4));
+const VISIT = { what: 'Physio follow-up', len: 30, price: '$85', who: 'Hana Sato', where: '14 Elm Street, Fitzroy', ref: 'EL-40718' };
+/* Free times: no Sundays, no New Year’s Day, the same every time the page opens */
+const dice = (s) => { let h = 2166136261; for (const x of s) h = Math.imul(h ^ x.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return ((h ^ (h >>> 13)) >>> 0) % 100; };
+const freeOn = (d) => { const n = Math.round((d - today) / 864e5); if (n < 1 || d.getDay() === 0 || iso(d) === '2027-01-01') return []; const out = []; for (let m = 480; m <= (d.getDay() === 6 ? 720 : 1050); m += 30) if ((m < 720 || m >= 780) && (dice(`${iso(d)}/${m}`) < 46 || (iso(d) === '2027-01-05' && m === 570))) out.push({ d, m }); return out; };
+const TIME = { d: D.fromIso('2027-01-05'), m: 570 }, say = (s) => `${short(s.d)}, ${clock(s.m)}`, same = (a, b) => iso(a.d) === iso(b.d) && a.m === b.m;
+const factList = (extra = []) => `<ul class="facts">${[['calendar-check', `${VISIT.what}, ${VISIT.len} minutes`], ['user', VISIT.who], ['map-pin', VISIT.where], ['receipt', `${VISIT.price}, paid on the day`], ...extra].map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+
+/* One field with its error. Checked on leaving it and on sending, never while somebody types */
+const field = (id, label, value, attrs, err, help = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(value)}" ${attrs}${help ? ` aria-describedby="${id}-h"` : ''}>${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
+const good = { name: (v) => v.trim().length > 1, mobile: (v) => v.replace(/\D/g, '').length >= 8, email: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) };
+const check = (i, kind = i.dataset.kind) => { const ok = good[kind](i.value), e = document.getElementById(`${i.id}-e`); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', ok ? (document.getElementById(`${i.id}-h`) ? `${i.id}-h` : '') : `${i.id}-e`); if (ok && !document.getElementById(`${i.id}-h`)) i.removeAttribute('aria-describedby'); return ok; };
+/* An error that appears or goes while the button is being pressed would move the button away from under the finger: wait for the release */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => setTimeout(() => { down = false; }), true);
+const later = (i) => { const go = () => (down ? setTimeout(go, 30) : i.isConnected && i.offsetParent && check(i)); go(); };
+const guard = (form, send) => { form.noValidate = true; form.addEventListener('focusout', (e) => { if (e.target.dataset?.kind && e.target.value) later(e.target); }); form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) check(e.target); }); form.addEventListener('submit', (e) => { e.preventDefault(); const go = $('button.ui-btn--primary', form); if (go.getAttribute('aria-busy')) return; const bad = $$('[data-kind]', form).filter((i) => i.offsetParent && !check(i)); if (bad[0]) return bad[0].focus(); go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); send(); }, 700); }); };
+const NAME = 'autocomplete="name" data-kind="name"', MOBILE = 'type="tel" inputmode="tel" autocomplete="tel" data-kind="mobile"', EMAIL = 'type="email" autocomplete="email" data-kind="email"';
+const E_NAME = 'Enter the first and last name', E_MOB = 'Enter a mobile number, such as 0491 570 156', E_MAIL = 'Enter an email address, such as name@company.example';
+
+/* The hold: ten minutes. Quiet until the last two, then it counts and offers more time */
+function holder(box, minutes = 10) {
+  let end, t, over; const el = () => $(box);
+  const draw = () => { const e = el(); if (!e) return; const left = Math.max(0, Math.round((end - Date.now()) / 1000)), soon = left <= 120;
+    if (left === 0) { clearInterval(t); if (!over) { over = true; e.className = 'hold soon'; e.innerHTML = `<p>${icon('clock', 'sm')}<span>We no longer keep this time, but it is still free.</span></p><button class="ui-btn ui-btn--sm" type="button" data-hold>Hold it again</button>`; ui.say('We no longer keep this time, but it is still free.'); } return; }
+    if (soon) { if (!e.classList.contains('soon')) { e.className = 'hold soon'; e.innerHTML = `<p>${icon('clock', 'sm')}<span>Held for <b class="ui-num"></b> more</span></p><button class="ui-btn ui-btn--sm" type="button" data-hold>I need more time</button>`; ui.say('Your time is held for two more minutes'); } $('b', e).textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; }
+    else if (!e.dataset.on) { e.dataset.on = 1; e.className = 'hold'; e.innerHTML = `<p class="ui-muted">${icon('clock', 'sm')}<span>Held for you until ${nowAt(left)}</span></p>`; } };
+  const go = (s) => { over = false; end = Date.now() + s * 1000; const e = el(); if (e) { delete e.dataset.on; e.className = 'hold'; e.innerHTML = ''; } clearInterval(t); t = setInterval(draw, 1000); draw(); };
+  document.addEventListener('click', (ev) => { if (ev.target.closest(`${box} [data-hold]`)) { go(minutes * 60); ui.say(`Held for ten more minutes`); } });
+  return { go: (s = minutes * 60) => go(s), stop: () => clearInterval(t) };
+}
+/* Another time, without losing what was typed */
+function otherTime(now, done, title = 'Choose another time') {
+  let w = $('#times'); if (!w) { document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="times" aria-labelledby="times-t"></dialog>'); w = $('#times'); }
+  const days = Array.from({ length: 8 }, (_, i) => D.addDays(now.d, i - 3)).filter((d) => freeOn(d).length).slice(0, 5);
+  w.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="times-t">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><p class="ui-muted" style="margin-bottom:16px">With ${VISIT.who}. What you typed stays.</p>${days.map((d) => `<h3 class="ui-strong">${long(d)}</h3><div class="slots">${freeOn(d).map((s) => `<button type="button" class="slot" data-t="${iso(d)}/${s.m}"${same(s, now) ? ' aria-current="true"' : ''}>${clock(s.m)}</button>`).join('')}</div>`).join('')}</div>`;
+  w.onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const [d, m] = b.dataset.t.split('/'); ui.close('times'); done({ d: D.fromIso(d), m: +m }); }; ui.open('times');
+}
+/* Booked: what, who, what happens now, and the ways to change it */
+function doneView(el, { time, lines, note, again }) {
+  el.innerHTML = `<div class="done__t">${icon('check-circle')}<div><h2 tabindex="-1">Booked for ${say(time)}</h2><p>${note}</p></div></div><dl class="ui-dl ui-dl--start"><dt>What</dt><dd>${VISIT.what}, ${VISIT.len} minutes</dd><dt>With</dt><dd>${VISIT.who}</dd><dt>Where</dt><dd>${VISIT.where}</dd>${lines.map(([k, v]) => `<dt>${k}</dt><dd style="overflow-wrap:anywhere">${esc(v)}</dd>`).join('')}<dt>Reference</dt><dd class="ui-num">${VISIT.ref}</dd></dl><div class="acts"><button class="ui-btn" type="button" data-cal>${icon('calendar')}Add to calendar</button><button class="ui-btn" type="button" data-move>Move</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-cancel>Cancel booking</button></div>`;
+  $('[data-cal]', el).onclick = () => { const p = (m) => `${iso(time.d).replace(/-/g, '')}T${String(Math.floor(m / 60)).padStart(2, '0')}${String(m % 60).padStart(2, '0')}00`, a = document.createElement('a'); a.download = 'visit.ics'; a.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:${VISIT.ref}\r\nSUMMARY:${VISIT.what}\r\nLOCATION:${VISIT.where}\r\nDTSTART;TZID=Australia/Melbourne:${p(time.m)}\r\nDTEND;TZID=Australia/Melbourne:${p(time.m + VISIT.len)}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' })); a.click(); ui.toast('Calendar file saved'); };
+  $('[data-move]', el).onclick = () => otherTime(time, (t) => { doneView(el, { time: t, lines, note, again }); $('h2', el).focus(); ui.toast(`Moved to ${say(t)}`, { action: 'Undo', onAction() { doneView(el, { time, lines, note, again }); } }); }, 'Move to another time');
+  $('[data-cancel]', el).onclick = () => { el.innerHTML = `<div class="done__t off">${icon('x-circle')}<div><h2 tabindex="-1">Cancelled: ${say(time)}</h2><p>Nothing to pay. We keep the time for you for 5 minutes, in case you change your mind.</p></div></div><div class="acts"><button class="ui-btn" type="button" data-undo>Undo, keep my booking</button><button class="ui-btn" type="button" data-again>Book another time</button></div>`; $('[data-undo]', el).onclick = () => { doneView(el, { time, lines, note, again }); $('h2', el).focus(); }; $('[data-again]', el).onclick = again; $('h2', el).focus(); };
+}
+const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => { $$('dialog[open]').forEach((x) => x.close()); fn(ui.state); }); };
+/* ---- This option ---- */
+let time; const H = holder('#hold'), F = $('#f'), v = (id) => $(`#${id}`)?.value.trim() ?? '';
+$('#facts').innerHTML = factList();
+F.innerHTML = `<fieldset class="part"><legend><h2>Who is this visit for?</h2></legend><div class="ui-cards who" role="radiogroup" aria-label="Who is this visit for?"><label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="for" value="me"><span class="ui-choice__text"><b>Me</b></span></label><label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="for" value="other"><span class="ui-choice__text"><b>Someone else</b></span></label></div></fieldset>
+<section class="part" id="them"><h2>Who is coming</h2>${field('their', 'Their name', '', 'data-kind="name" autocomplete="off"', E_NAME)}<div class="ui-field"><label class="ui-label" for="rel">They are</label><span class="ui-select"><select id="rel"><option value="family">Family or a friend</option><option value="child">A child under 16</option><option value="care">Somebody I care for</option><option value="work">A colleague or customer</option></select></span><p class="ui-help" id="rel-h" hidden>An adult has to come along. We only write to you, never to the child.</p></div></section>
+<section class="part"><h2 id="you-h">You, who are booking</h2><p id="you-p">We contact you if something changes.</p>${field('name', 'Your name', '', NAME, E_NAME)}<div class="pair">${field('mobile', 'Your mobile', '', MOBILE, E_MOB)}${field('email', 'Your email', '', EMAIL, E_MAIL)}</div></section>
+<fieldset class="part" id="rem"><legend><h2>Who gets the text reminder?</h2></legend><div class="ui-choices">${[['me', 'You'], ['them', 'They do'], ['both', 'Both of you']].map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="rem" value="${k}"${k === 'me' ? ' checked' : ''}><span data-w="${k}">${t}</span></label>`).join('')}</div><div id="tm">${field('theirs', 'Their mobile', '', 'type="tel" inputmode="tel" autocomplete="off" data-kind="mobile"', E_MOB, 'Used for this visit only.')}</div></fieldset>
+<section class="next phone part" data-next></section><div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><p class="fine">Pay ${VISIT.price} on the day. Free to move or cancel until 24 hours before.</p></div>`;
+const other = () => $('[name=for]:checked')?.value === 'other', child = () => other() && $('#rel').value === 'child', rem = () => (!other() || child() ? 'me' : $('[name=rem]:checked').value), first = (n) => n.split(/\s+/)[0];
+/* Shows and hides parts and writes the plan. No field is drawn again */
+function paint() {
+  const o = other(), t = first(v('their')) || 'they'; $('#them').hidden = !o; $('#them').style.display = o ? '' : 'none'; $('#rem').hidden = !o || child(); $('#rem').style.display = !o || child() ? 'none' : ''; $('#tm').hidden = rem() === 'me'; $('#rel-h').hidden = !child();
+  $('#you-h').textContent = o ? 'You, who are booking' : 'Your details'; $('#you-p').textContent = o ? 'We contact you if something changes.' : 'We send the details here.'; $('[data-w="them"]').textContent = v('their') ? first(v('their')) : 'They do'; $('[data-w="both"]').textContent = v('their') ? `You and ${first(v('their'))}` : 'Both of you';
+  const to = { me: `To you${v('mobile') ? `, ${v('mobile')}` : ''}`, them: `To ${v('their') ? first(v('their')) : 'them'}${v('theirs') ? `, ${v('theirs')}` : ''}`, both: `To you and ${v('their') ? first(v('their')) : 'them'}` }[rem()];
+  const html = `<h2>What happens next</h2><ul class="ui-stack ui-stack--sm"><li>${icon('user')}<span><b>${o ? esc(v('their') || 'The other person') : esc(v('name') || 'You')}</b> ${o || v('name') ? 'comes' : 'come'} to the visit${child() ? ', with an adult' : ''}</span></li><li>${icon('mail')}<span>Confirmation: to you${v('email') ? `, ${esc(v('email'))}` : ''}</span></li><li>${icon('phone')}<span>Text the day before: ${esc(to.replace('To', 'to'))}</span></li><li>${icon('edit')}<span>Only you can move or cancel</span></li></ul>`;
+  $$('[data-next]').forEach((n) => { n.innerHTML = html; }); $('#go').innerHTML = `<span>Book ${say(time)}${o && v('their') ? ` for ${esc(first(v('their')))}` : ''}</span>`;
+}
+$('#go').classList.add('ui-btn--wrap');
+F.addEventListener('input', paint); F.addEventListener('change', paint);
+const put = (t) => { time = t; $('#when').textContent = say(t); H.go(); paint(); };
+$('#change').onclick = () => otherTime(time, (t) => { put(t); $('#when').focus(); });
+const show = (d) => { $('#form').hidden = d; $('#form').style.display = d ? 'none' : ''; $('#done').hidden = !d; $('.book__head h1').textContent = d ? 'Your booking' : 'Your details'; };
+const finish = () => { H.stop(); show(true); const o = other(), r = rem(), t = v('their'); doneView($('#done'), { time, lines: [...(o ? [['Who comes', t], ['Booked by', v('name')]] : [['Name', v('name')]]), ['Reminder', r === 'me' ? `Text to you, ${v('mobile')}` : r === 'them' ? `Text to ${t}, ${v('theirs')}` : `Text to you and ${t}`]], note: `The confirmation is on its way to you, ${esc(v('email'))}.${o ? ' Forward it if they want a copy.' : ''}`, again: () => { show(false); put(time); $('#change').click(); } }); $('#done h2').focus(); scrollTo(0, 0); };
+guard(F, finish);
+start((s) => {
+  const set = (o) => { for (const [k, x] of Object.entries(o)) $(`#${k}`).value = x; }; show(false); time = TIME; $$('[data-kind]', F).forEach((i) => { i.value = ''; i.removeAttribute('aria-invalid'); $(`#${i.id}-e`).hidden = true; });
+  $(`[name=for][value=${s === 'for-me' ? 'me' : 'other'}]`).checked = true; $('#rel').value = s === 'a-child' ? 'child' : 'family'; $(`[name=rem][value=${s === 'both-get-the-reminder' || s === 'booked' ? 'both' : 'me'}]`).checked = true;
+  if (s !== 'for-me') set({ their: s === 'a-child' ? 'Mia Karlsson' : 'Rosa Karlsson', name: 'Imogen Karlsson', mobile: '0491 570 156', email: 'imogen@karlsson.example' }); if (s === 'both-get-the-reminder' || s === 'booked') set({ theirs: '0491 570 158' });
+  put(TIME); if (s === 'something-missing') { set({ their: '', email: 'imogen' }); check($('#their')); check($('#email')); paint(); } if (s === 'booked') finish();
+});
+});
+</script>
+</body>
+</html>

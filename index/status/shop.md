@@ -63,7 +63,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Product specification table `product-specifications` | component | 56 | reviewed | `product-pages` `description-lists` | 2 of 8 | Exact facts and measures of a product |
 | Shop hero `shop-hero` | section | 56 | reviewed | `shop-home-pages` `heroes` | 1 of 4 | Opens a shop page with one offer or range |
 | Added to cart message `added-to-cart-notice` | component | 55 | reviewed | `baskets` | 2 of 3 | Says it is in and offers the cart or more shopping |
-| Restaurant menu `food-menu` | section | 55 | mapped |  | 2 of 8 | Dishes, prices and allergy marks for guests to choose from |
+| Restaurant menu `food-menu` | section | 55 | built | `food-menus` | 6 of 8 | Dishes, prices and allergy marks for guests to choose from |
 | Product comparison `product-comparison` | page | 55 | reviewed | `comparisons` `related-products` | 4 of 4 | Set a few products beside each other and see what differs |
 | Write a review `write-review` | flow | 55 | reviewed | `ratings` | 3 of 5 | Rate and describe something you bought |
 | Buy now button `buy-now` | component | 54 | built | `cart-pay-buttons` | 2 of 4 | Skip the cart and pay for one thing |
@@ -76,7 +76,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Travel search form `travel-search` | component | 53 | mapped |  | 0 of 9 | Where, when and who, for flights, stays, trains or cars |
 | Delivery date estimate `delivery-estimate` | component | 52 | built | `stock-delivery-messages` | 3 of 4 | When it arrives, before it is ordered |
 | Delivery slot picker `delivery-slot` | component | 52 | reviewed | `slot-pickers` | 1 of 4 | Choose the day and hour it comes |
-| Dish options and extras `dish-options` | component | 52 | mapped |  | 0 of 6 | Choose size, sides, extras and what to leave out |
+| Dish options and extras `dish-options` | component | 52 | built | `food-menus` | 3 of 6 | Choose size, sides, extras and what to leave out |
 | Pay for something page `make-a-payment` | flow | 52 | reviewed | `pay-invoice-pages` | 2 of 3 | Pay one bill, fee or fine without a shop around it |
 | Pay button with amount `pay-button` | element | 52 | built | `cart-pay-buttons` | 2 of 4 | Says how much and with what before the press |
 | Payment failed page `payment-failed-page` | page | 52 | reviewed | `billing-pages` `order-confirmation-pages` | 2 of 3 | Says what went wrong, that nothing was taken, and how to go on |
@@ -180,7 +180,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | One-page order form `order-form` | flow | 40 | mapped |  | 0 of 2 | Order items by filling one form |
 | Reorder suggestions `reorder-suggestions` | screen | 40 | reviewed | `stock-control` | 1 of 3 | What to buy now before it runs out |
 | If something is out of stock choice `substitutions` | component | 40 | mapped |  | 0 of 3 | Say what to send instead, or nothing |
-| Allergen and diet filter `allergen-filter` | component | 39 | mapped |  | 0 of 4 | Hide or mark what you cannot eat |
+| Allergen and diet filter `allergen-filter` | component | 39 | built | `food-menus` | 2 of 4 | Hide or mark what you cannot eat |
 | Shop by brand list `brand-list` | section | 39 | mapped |  | 0 of 3 | Find a brand among many |
 | Cancellation policy line `cancellation-policy` | component | 39 | mapped |  | 0 of 3 | Until when it is free, then what it costs |
 | Fits my model check `compatibility-check` | component | 39 | reviewed | `product-listings` `related-products` | 2 of 5 | Tell what you own and see only parts that fit |
@@ -210,7 +210,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | My coupons `coupon-wallet` | screen | 37 | mapped |  | 0 of 4 | Coupons you have, clip or save, and when they end |
 | If nobody is home `delivery-instructions` | component | 37 | mapped |  | 0 of 3 | Where to leave it and how to get in |
 | Digital product page `digital-download-shop` | page | 37 | mapped |  | 0 of 3 | Sells files, licences or presets with format and licence |
-| Dish page `dish-page` | component | 37 | reviewed | `product-pages` | 1 of 3 | One dish with picture, what is in it and Add |
+| Dish page `dish-page` | component | 37 | reviewed | `product-pages` `food-menus` | 2 of 3 | One dish with picture, what is in it and Add |
 | Place and distance filter `distance-filter` | component | 37 | mapped |  | 0 of 3 | Only things within so far from here |
 | My downloads `downloads-page` | page | 37 | reviewed | `order-confirmation-pages` | 1 of 3 | Get files you bought, again if needed |
 | Fare class comparison `fare-families` | component | 37 | mapped |  | 0 of 4 | What each ticket level includes |
@@ -327,7 +327,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Customers who owe the shop `credit-customers` | screen | 29 | mapped |  | 1 of 2 | Who may buy on credit, how much is open |
 | Line-up section `event-lineup` | section | 29 | built | `event-page-designs` | 1 of 3 | Who plays or speaks, by size or time |
 | Get or install button `get-button` | element | 29 | mapped |  | 0 of 2 | Buy, get, fill up and open in one button |
-| Cost, price and margin fields `margin-field` | component | 29 | mapped |  | 0 of 2 | Set a price and see what is earned |
+| Cost, price and margin fields `margin-field` | component | 29 | built | `dependent-fields` | 1 of 2 | Set a price and see what is earned |
 | Name on each ticket `name-per-ticket` | flow | 29 | mapped |  | 0 of 3 | Collect who uses each ticket |
 | Insurance offer at checkout `order-protection` | component | 29 | mapped |  | 0 of 3 | Cover for a parcel, trip or device, offered with a fair no |
 | Recipe to shopping list `recipe-to-list` | flow | 29 | reviewed | `storefront-screen` | 1 of 3 | Puts what a recipe needs on a list or in the cart |

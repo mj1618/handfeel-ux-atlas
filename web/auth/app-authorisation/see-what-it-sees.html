@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See what Reportwell would see</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; } [hidden] { display: none !important; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* The strip that belongs to the demo, not to the product */
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  body { background: var(--bg); }
+  .door { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; justify-items: center; padding: 28px 20px 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .m { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); } .m--app { background: var(--c5); color: var(--surface); } .m--lg { width: 52px; height: 52px; border-radius: 13px; } .m--lg .ui-icon { width: 28px; height: 28px; }
+  .card { width: 100%; max-width: var(--w, 540px); align-self: start; margin-top: 24px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); overflow: clip; } .in { padding: 32px 36px; display: grid; gap: 22px; }
+  .pair { display: flex; align-items: center; gap: 12px; color: var(--text-muted); }
+  .card h1 { font-size: 26px; line-height: 34px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; } .lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-medium); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .can h2, .sub { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .can ul { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 10px; } .can li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; line-height: 20px; } .can .ui-icon { color: var(--good); } .cannot .ui-icon { color: var(--text-muted); } .cannot li { color: var(--text-muted); }
+  .yesno { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .yesno .ui-btn { min-width: 0; }
+  .addr { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .rule { border-top: 1px solid var(--line); padding-top: 18px; } .t { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; min-height: 28px; text-align: start; }
+  .demo { margin-top: 20px; }
+  @media (max-width: 640px) { .door { padding: 16px 12px 12px; } .card { margin-top: 14px; } .in { padding: 22px 18px; gap: 18px; } .card h1 { font-size: 22px; line-height: 30px; } .t { min-height: 44px; } .m--lg { width: 44px; height: 44px; } }
+  .card { --w: 940px; } .in { gap: 24px; } .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
+  .peek { display: grid; grid-template-columns: 296px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; min-height: 356px; } .peek > button { grid-column: 1; display: grid; grid-template-columns: 24px minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 16px; border: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; text-align: start; cursor: pointer; } .peek > button b { font-weight: var(--fw-medium); } .peek > button small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .peek > button:hover { background: var(--wash-1); } .peek > button[aria-expanded="true"] { background: var(--surface); border-right-color: transparent; } .peek > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .peek > button > .ui-icon { color: var(--text-muted); } .peek > .rest { grid-column: 1; border-right: 1px solid var(--line); background: var(--bg); padding: 16px; }
+  .show { grid-column: 2; grid-row: 1 / span 4; padding: 16px 20px; min-width: 0; display: grid; align-content: start; gap: 12px; } .show table { width: 100%; border-collapse: collapse; } .show td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; } .show td:last-child { text-align: end; color: var(--text-muted); padding-right: 0; } .show tr.is-out td { color: var(--text-muted); text-decoration: line-through; } .show tr.is-out .ui-badge { display: none; }
+  .say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); } .leave { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; } .end > p { flex: 1 1 260px; }
+  @media (max-width: 860px) { .peek { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; } .peek > button, .peek > .rest, .show { grid-column: 1; grid-row: auto; border-right: 0; } .show { border-bottom: 1px solid var(--line); padding: 14px 16px; } .peek > button > .ui-icon:last-child { rotate: 90deg; } .end .acts { flex: 1 1 100%; } .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<div class="door"><header class="brand"><span class="m"><i data-ui-icon="board"></i></span>Planroom</header>
+  <main style="width:100%;display:grid;justify-items:center">
+  <section class="card" data-page="ask"><div class="in">
+    <div class="top"><span class="m m--app m--lg"><i data-ui-icon="chart"></i></span><div><h1 tabindex="-1" id="t">This is what Reportwell would see</h1><p class="lead">Your own data in Planroom, as <b>dana@fernbank.example</b>. Nothing has been shared yet.</p></div></div>
+    <div class="peek" id="peek">
+      <button type="button" aria-expanded="true" aria-controls="p0"><i data-ui-icon="folder"></i><span><b>See projects and tasks</b><small id="n0"></small></span><i data-ui-icon="chevron-right sm"></i></button><div class="show" id="p0" role="region" aria-label="Projects it would see"></div>
+      <button type="button" aria-expanded="false" aria-controls="p1"><i data-ui-icon="users"></i><span><b>See your team</b><small id="n1"></small></span><i data-ui-icon="chevron-right sm"></i></button><div class="show" id="p1" role="region" aria-label="People it would see" hidden></div>
+      <button type="button" aria-expanded="false" aria-controls="p2"><i data-ui-icon="chat"></i><span><b>Add comments</b><small>In your name, marked as an app</small></span><i data-ui-icon="chevron-right sm"></i></button><div class="show" id="p2" role="region" aria-label="A comment it would write" hidden></div>
+      <div class="rest"><p class="fine"><b style="color:var(--text);font-weight:500">Stays closed:</b> invoices, rates, time entries, files, passwords.</p></div>
+    </div>
+    <div class="end"><p class="fine" id="sum" role="status"></p><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="no">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="yes"><span>Allow this</span></button></div></div>
+    <p class="fine rule">Made by Reportwell Pty Ltd, not by Planroom. You go back to <b style="color:var(--text);font-weight:500">reportwell.example</b>. Remove it at any time in Settings, Connected apps.</p></div></section>
+  <section class="card" id="back" hidden><p class="addr"><i data-ui-icon="lock sm"></i>reportwell.example</p><div class="in"><div style="display:flex;gap:14px;align-items:flex-start"><span class="m m--app m--lg"><i data-ui-icon="chart"></i></span><div><h1 tabindex="-1" id="back-t"></h1><p class="lead" id="back-p"></p></div></div><ul class="ui-dl--none can" id="back-l" style="list-style:none;padding:0;display:grid;gap:8px"></ul><div class="acts" id="back-a"></div><p class="fine rule" id="back-n"></p></div></section></main>
+  <div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default" aria-pressed="false">Projects</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="people" aria-pressed="false">People</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="comments" aria-pressed="false">Comments</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="private-left-out" aria-pressed="false">Private left out</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="nothing-yet" aria-pressed="false">Nothing yet</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="cannot-show" aria-pressed="false">Cannot show</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="allowed" aria-pressed="false">Allowed</button></div>
+</div>
+<script>
+  const st = () => ui.state === 'projects' ? 'default' : ui.state;
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s), esc = ui.escape;
+  let timers = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; }, halt = () => { timers.forEach(clearTimeout); timers = []; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) ui.setState(b.dataset.go); });
+  const mark = (name) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+  /* ---- back at the app that asked ---- */
+  function back(ok, { got = [], title, text, note } = {}) {
+    document.querySelectorAll('[data-page]').forEach((p) => { p.hidden = true; }); id('back').hidden = false; $('.brand').style.visibility = 'hidden';
+    id('back-t').textContent = title || (ok ? 'Planroom is connected' : 'Planroom is not connected'); id('back-p').textContent = text || (ok ? 'As Dana Whitlock, Fernbank Studio.' : 'You did not allow it, so nothing was shared.');
+    id('back-l').hidden = !got.length; id('back-l').innerHTML = got.map((g) => `<li>${ui.icon('check')}<span>${esc(g)}</span></li>`).join('');
+    id('back-a').innerHTML = ok ? '<button class="ui-btn ui-btn--primary" type="button" data-go="default">Make a report</button>' : '<button class="ui-btn" type="button" data-go="default">Connect again</button><button class="ui-btn ui-btn--ghost" type="button" data-go="default">Go on without it</button>';
+    id('back-n').textContent = note || (ok ? 'Changed your mind? Planroom, Settings, Connected apps, Remove. It stops at once.' : 'You can still upload a file from Planroom by hand.');
+    id('back-t').focus(); ui.settle(id('back')); scrollTo(0, 0);
+  }
+  const page = (name) => { document.querySelectorAll('[data-page]').forEach((p) => { p.hidden = p.dataset.page !== name; }); id('back').hidden = true; $('.brand').style.visibility = ''; };
+  const busy = (b, fn) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); later(() => { b.removeAttribute('aria-busy'); fn(); }, 600); };
+  const P = [['Salary review 2027', 14, 1], ['Website relaunch', 48, 1], ['Tenant portal', 73], ['Online shop', 64], ['Office move', 31]], T = [['Dana Whitlock', 'dana'], ['Marcus Oyelaran', 'marcus'], ['Priya Raghunathan', 'priya'], ['Annalise Vandersteen-Whitcombe', 'annalise'], ['Tom Reyes', 'tom']];
+  let out = false, names = false, mode = 'full';
+  const heads = [...document.querySelectorAll('.peek > button')], show = (n) => heads.forEach((b, i) => { b.setAttribute('aria-expanded', i === n); id('p' + i).hidden = i !== n; });
+  heads.forEach((b, i) => { b.onclick = () => show(i); });
+  function draw() {
+    id('n0').textContent = mode === 'none' ? 'None yet' : out ? '11 projects, 257 tasks' : '13 projects, 319 tasks'; id('n1').textContent = mode === 'none' ? 'Only you' : names ? '23 people, names only' : '23 people';
+    const fail = '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">We cannot show your data right now</p><p>The list on the left still says all that it may do. Wait, or decide from that.</p></div><button class="ui-btn ui-btn--sm" type="button" data-go="default">Load again</button></div>';
+    id('p0').innerHTML = mode === 'fail' ? fail : mode === 'none' ? '<p><b style="font-weight:600">You have no projects yet.</b></p><p class="ui-muted">Reportwell would see each one you create from now on, with its tasks and due dates.</p>' : `<table><tbody>${P.map(([n, t, k]) => `<tr class="${k && out ? 'is-out' : ''}"><td>${n} ${k ? '<span class="ui-badge ui-badge--warn">Private</span>' : ''}</td><td>${k && out ? 'Left out' : t + ' tasks'}</td></tr>`).join('')}</tbody></table><p class="fine">and 8 more, with task names, dates and who does them</p><label class="ui-choice leave"><input class="ui-check" type="checkbox" id="leave" ${out ? 'checked' : ''}><span>Leave out the 2 private projects</span></label>`;
+    id('p1').innerHTML = mode === 'fail' ? fail : `<table><tbody>${(mode === 'none' ? T.slice(0, 1) : T).map(([n, m]) => `<tr><td>${n}</td><td>${names ? 'Email hidden' : m + '@fernbank.example'}</td></tr>`).join('')}</tbody></table>${mode === 'none' ? '' : '<p class="fine">and 18 more</p>'}<label class="ui-choice leave"><input class="ui-check" type="checkbox" id="nm" ${names ? 'checked' : ''}><span>Names only, no email addresses</span></label>`;
+    id('p2').innerHTML = '<p class="fine">A comment would look like this:</p><div class="say"><span class="ui-avatar ui-avatar--2">DW</span><div><p><b style="font-weight:600">Dana Whitlock</b> <span class="fine">through Reportwell</span> <span class="ui-badge ui-badge--outline">App</span></p><p style="margin-top:4px">Weekly report: 9 tasks done, 2 late. The next date is Friday 8 January.</p></div></div><p class="fine">People who follow the project get it by email, as with any comment of yours.</p>';
+    id('sum').textContent = mode === 'none' ? 'It sees what you add later.' : `It also sees what you add later${out ? ', except private projects' : ''}.`;
+    const l = id('leave'), m = id('nm'); if (l) l.onchange = () => { out = l.checked; draw(); id('leave').focus(); ui.say(out ? '2 private projects left out' : 'Private projects included'); }; if (m) m.onchange = () => { names = m.checked; draw(); id('nm').focus(); };
+  }
+  const yes = () => { back(true, { got: [out ? '11 projects. Private ones stay closed' : '13 projects with their tasks', names ? 'Names of your team, no email addresses' : 'Names and email addresses of your team', 'Comments in your name'] }); mark('allowed'); };
+  id('yes').onclick = () => busy(id('yes'), yes); id('no').onclick = () => { back(false); mark(''); };
+  document.addEventListener('ui:state', () => { halt(); const s = st(); mark(s); id('yes').removeAttribute('aria-busy'); out = s === 'private-left-out'; names = false; mode = s === 'nothing-yet' ? 'none' : s === 'cannot-show' ? 'fail' : 'full'; draw(); show(s === 'people' ? 1 : s === 'comments' ? 2 : 0); if (s === 'allowed') return yes(); page('ask'); ui.settle(id('yes').parentElement); });
+</script>
+</body>
+</html>

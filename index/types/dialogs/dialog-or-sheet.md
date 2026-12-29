@@ -84,3 +84,4 @@ The sheet: full width, radio buttons in one column with 44 px each, two equal bu
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Dish options in a sheet](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/dish-options-sheet.md) in Restaurant menus and dish options: Size, side, sauce and extras in groups; what is required comes first, and the total is on the button.

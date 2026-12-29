@@ -92,9 +92,9 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
 - [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- Alternative to [Task card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
 - Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
 - Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
-- Alternative to [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md): Move tasks from the backlog into the next two weeks until the days are full.
 
 ## Tested by agents, not by people
 

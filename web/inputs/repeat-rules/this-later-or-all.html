@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change this one, later ones or all</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 760px; }
+  .stage h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ed { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-4); margin: var(--sp-5) 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ser { list-style: none; margin: var(--sp-6) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .ser li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .ser li.is-this { font-weight: var(--fw-strong); } .ser .is-off { text-decoration: line-through; color: var(--text-muted); }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); } @media (max-width: 640px) { .ask { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ser li { grid-template-columns: 110px minmax(0, 1fr); } .ser li > :last-child:not(:nth-child(2)) { grid-column: 2; } }
+  .ask .ui-choices--list { align-self: start; } .ask .ui-choice { padding: 12px; } .ask .ui-choice:has(:disabled) { cursor: not-allowed; }
+  .own { margin-top: var(--sp-4); }
+  .chg h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .chg ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-variant-numeric: tabular-nums; } .chg li { display: flex; justify-content: space-between; gap: var(--sp-3); min-height: 32px; align-items: center; border-top: 1px solid var(--line); font-size: var(--fs-13); } .chg li span:last-child { text-align: right; } .chg li.is-no { color: var(--text-muted); } .chg s { color: var(--text-muted); margin-right: 6px; } .chg b { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Change a repeating meeting</h1>
+  <h2>Team meeting</h2><p class="muted" id="sub"></p>
+  <div class="ed"><div class="ui-field"><label class="ui-label" for="day">Day</label><span class="ui-select"><select id="day"></select></span></div><div class="ui-field"><label class="ui-label" for="time">Starts</label><span class="ui-select"><select id="time"></select></span></div><div class="ui-field"><label class="ui-label" for="room">Place</label><span class="ui-select"><select id="room"><option>Room 2</option><option>Room 5</option><option>Video call</option></select></span></div></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary" id="save" type="button">Save</button><button class="ui-btn ui-btn--danger-quiet" id="del" type="button">Delete</button><span class="muted" id="msg" role="status" style="align-self:center"></span></div>
+  <ul class="ser" id="ser" aria-label="Meetings in this series"></ul></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><div style="flex:1;min-width:0"><h2 class="ui-dialog__title" id="at"></h2><p class="muted" id="as"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ask"><div><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="at" id="how"></div><label class="ui-choice own" id="own" hidden><input class="ui-check" type="checkbox" id="ownc"><span class="ui-choice__text"><span id="ownt"></span><span class="muted">It was moved by hand. We leave it alone unless you tick this.</span></span></label></div><div class="chg"><h3 id="ct" role="status"></h3><ul id="cl"></ul></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" id="go" type="button"></button></div></dialog>
+<script>
+const D = ui.date, $ = (id) => document.getElementById(id), HERE = 6; let S, how, act, was;
+const TIMES = ['9:00', '9:30', '10:00', '10:30', '11:00', '13:00', '14:00', '15:00', '16:00'], WEEKD = [1, 2, 3, 4, 5]; $('time').innerHTML = TIMES.map((t) => `<option>${t}</option>`).join(''); $('day').innerHTML = WEEKD.map((d) => `<option value="${d}">${D.DAYS[d]}</option>`).join('');
+// Twelve Tuesdays from 1 December. Four are over; the one on 2 February was moved by hand to Wednesday
+const fresh = () => Array.from({ length: 12 }, (_, i) => { const d = D.addDays(D.fromIso('2026-12-01'), i * 7 + (i >= 4 ? 7 : 0)); return { base: d, d: i === 8 ? D.addDays(d, 1) : d, t: i === 8 ? '11:00' : '10:00', p: 'Room 2', past: d < D.today(), own: i === 8, off: false }; });
+const day = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`, cur = () => S[HERE], monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7));
+const want = () => ({ w: +$('day').value, t: $('time').value, p: $('room').value }), diff = () => { const c = cur(), w = want(); return { w: w.w !== c.d.getDay(), t: w.t !== c.t, p: w.p !== c.p }; };
+const reach = (h) => S.map((m, i) => i).filter((i) => !S[i].past && !S[i].off && (h === 'this' ? i === HERE : h === 'later' ? i >= HERE : true) && (!S[i].own || i === HERE || $('ownc').checked));
+const moved = (m) => { const w = want(), f = diff(); return { ...m, d: f.w ? D.addDays(monday(m.d), w.w - 1) : m.d, t: f.t ? w.t : m.t, p: f.p ? w.p : m.p }; };
+function page() { $('sub').textContent = `${day(cur().d)}, ${cur().t}. One of a series: every week on Tuesday`; $('ser').innerHTML = S.map((m, i) => m.past ? '' : `<li class="${i === HERE ? 'is-this' : ''}"><span class="${m.off ? 'is-off' : ''}">${day(m.d)}</span><span class="${m.off ? 'is-off' : ''}">${m.t}, ${m.p}</span><span class="muted">${m.off ? 'Deleted' : i === HERE ? 'You are changing this one' : m.own ? 'Moved by hand' : ''}</span></li>`).join(''); }
+function set() { const c = cur(); $('day').value = c.d.getDay(); $('time').value = c.t; $('room').value = c.p; }
+function ask(a) {
+  act = a; const f = diff(), c = cur(), w = want(); how = 'this'; $('ownc').checked = false; if (a === 'save' && !f.w && !f.t && !f.p) { $('msg').textContent = 'Nothing has changed.'; return; } $('msg').textContent = '';
+  $('at').textContent = a === 'save' ? 'Change which meetings?' : 'Delete which meetings?'; $('as').textContent = a === 'save' ? `Team meeting: ${[f.w && `${D.DAYS[c.d.getDay()]} to ${D.DAYS[w.w]}`, f.t && `${c.t} to ${w.t}`, f.p && `${c.p} to ${w.p}`].filter(Boolean).join(', ')}` : 'Team meeting, every Tuesday at 10:00';
+  const next = S.filter((m, i) => i > HERE && !m.off).length, before = S.filter((m, i) => i < HERE && !m.past && !m.off).length;
+  $('how').innerHTML = [['this', 'Only this one', day(c.d)], ['later', 'This and later ones', next ? `From ${day(c.d)} on` : 'There are no later ones'], ['all', 'All in the series', before ? 'Those that are over stay as they were' : 'Same as above: the earlier ones are over']].map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}"${v === how ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="muted">${s}</span></span></label>`).join('');
+  list(); ui.open('ask', $(a === 'save' ? 'save' : 'del')); $('how').querySelector('input').focus();
+}
+function list() {
+  const r = reach(how), n = r.length, own = S.findIndex((m, i) => m.own && !m.off && !m.past && i !== HERE); $('own').hidden = how === 'this' || own < 0; if (own >= 0) $('ownt').textContent = `Also ${day(S[own].d)}, ${S[own].t}`;
+  const verb = act === 'save' ? 'Change' : 'Delete'; $('ct').textContent = act === 'save' ? `${n} ${n === 1 ? 'meeting changes' : 'meetings change'}` : `${n} ${n === 1 ? 'meeting goes' : 'meetings go'}`; $('go').textContent = `${verb} ${n} ${n === 1 ? 'meeting' : 'meetings'}`; $('go').className = `ui-btn ui-btn--${act === 'save' ? 'primary' : 'danger'}`;
+  const from = Math.min(HERE, ...r), f = diff(); $('cl').innerHTML = S.map((m, i) => { if (i < from || m.past || m.off) return ''; const on = r.includes(i), x = moved(m); if (!on) return `<li class="is-no"><span>${day(m.d)}</span><span>stays ${m.t}</span></li>`; return act === 'save' ? `<li><span>${f.w ? `<s>${day(m.d)}</s><b>${day(x.d)}</b>` : day(m.d)}</span><span>${f.t ? `<s>${m.t}</s><b>${x.t}</b>` : f.p ? `<s>${m.p}</s><b>${x.p}</b>` : m.t}</span></li>` : `<li><s>${day(m.d)}</s><span><s>${m.t}</s></span></li>`; }).join('');
+}
+$('how').addEventListener('change', (e) => { how = e.target.value; list(); }); $('ownc').addEventListener('change', list); $('save').addEventListener('click', () => ask('save')); $('del').addEventListener('click', () => ask('delete'));
+$('go').addEventListener('click', () => { was = S; const r = reach(how); S = S.map((m, i) => !r.includes(i) ? m : act === 'delete' ? { ...m, off: true } : { ...moved(m), own: how === 'this' || m.own && i !== HERE }); if (how !== 'this' && act === 'save') S.forEach((m, i) => { if (r.includes(i)) m.own = false; }); ui.close('ask'); set(); page(); ui.toast(`${r.length} ${r.length === 1 ? 'meeting' : 'meetings'} ${act === 'delete' ? 'deleted' : 'changed'}`, { ms: 10000, action: 'Undo', onAction() { S = was; set(); page(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; S = fresh(); set(); page(); ui.close('ask'); if (s === 'before-saving') return; if (s === 'delete') { setTimeout(() => ask('delete'), 60); return; } if (s === 'another-day') $('day').value = 4; else $('time').value = '14:00'; setTimeout(() => { ask('save'); if (s === 'later-ones' || s === 'another-day') { const l = $('how').querySelector('[value=later]'); l.checked = true; l.focus(); how = 'later'; list(); } }, 60); });
+</script>
+</body>
+</html>

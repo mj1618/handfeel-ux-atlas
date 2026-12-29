@@ -88,6 +88,7 @@ The list fills the page and the reason stands under the name. A press opens the 
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+- Alternative to [Appointment reminder text](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/appointment-reminder-with-reply.md) in Reminders and appointment reminders: A text with day, time and place; answer yes, move or cancel, and the calendar follows.
 
 ## Tested by agents, not by people
 

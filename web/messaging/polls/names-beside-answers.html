@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open poll with names</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 640px; }
+  .poll { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .poll__head { padding: var(--sp-5) var(--sp-5) var(--sp-3); }
+  .poll__head h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ans { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-5) var(--sp-3); border-top: 1px solid var(--line); }
+  .ans .ui-choice { grid-column: 1; padding: 8px 0 6px; font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 24px; }
+  .ans .ui-check { width: 20px; height: 20px; margin-top: 2px; }
+  .ans__n { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .who { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 0 0 4px 30px; min-height: 28px; align-items: center; }
+  .who > span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); }
+  .who > .is-you { font-weight: var(--fw-strong); }
+  .ans.is-closed .ui-choice { color: var(--text); cursor: default; font-weight: var(--fw-regular); } .ans.is-closed.is-top .ui-choice { font-weight: var(--fw-strong); } .is-closed .who { padding-left: 0; }
+  .add { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .add form { display: flex; gap: var(--sp-2); } .add .ui-input { flex: 1; min-width: 0; }
+  .add .ui-error { margin-top: 6px; }
+  .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .foot p { flex: 1 1 240px; }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Open poll with names</h1>
+  <section class="poll" aria-labelledby="q">
+    <div class="poll__head"><h2 id="q">What should we build next?</h2><p class="muted" id="sub"></p></div>
+    <div id="rows"></div>
+    <div class="add" id="add"><form novalidate><input class="ui-input ui-input--lg" id="new" aria-label="Add your own answer" placeholder="Add your own answer" maxlength="80" autocomplete="off" aria-describedby="err"><button class="ui-btn ui-btn--lg">Add</button></form>
+      <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="foot"><p class="muted" id="wait" role="status"></p><button class="ui-btn" id="nudge" type="button">Remind them</button></div>
+  </section>
+</main>
+<script>
+const TEAM = ['Priya Raghunathan', 'Marcus Oyelaran', 'Hannah Lindqvist', 'Tom Achterberg', 'Sofia Marchetti', 'Dev Kapoor', 'Ellen Fairweather', 'Jonas Brandt'];
+const first = (n) => n.split(' ')[0], initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (n, size = 'sm') => `<span class="ui-avatar ui-avatar--${size}${n === 'You' ? '' : ` ui-avatar--${TEAM.indexOf(n) % 6 + 1}`}" aria-hidden="true">${n === 'You' ? 'You' : initials(n)}</span>`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const MORE = ['Amara Nwosu', 'Leo Hartigan', 'Freya Sandoval', 'Omar Haddad', 'Isla Pemberton', 'Kenji Watanabe', 'Ruth Abernathy', 'Mateo Villalobos', 'Grace Oduya', 'Nils Ekström', 'Chloe Vandermeer', 'Arjun Mehta'];
+const $ = (id) => document.getElementById(id);
+let team, rows, closed, wide;
+function start() {
+  const s = ui.state, T = TEAM; closed = s === 'closed'; wide = new Set(); team = s === 'many' ? [...T, ...MORE] : [...T];
+  rows = [
+    { t: 'Automatic payment reminders', who: [T[4], T[7]] }, { t: 'Customer portal', who: [T[0], T[1], T[4], T[2]] },
+    { t: 'Faster search', who: [T[2], T[5], T[1]] }, { t: 'Export to Excel', who: [], by: T[7] }];
+  if (s === 'many') { rows[1].who.push(...MORE.slice(0, 9)); rows[2].who.push(...MORE.slice(6, 11)); }
+  if (s === 'nobody-yet') rows.forEach((r) => { r.who = []; });
+  if (closed) rows[1].who.unshift('You');
+  $('sub').textContent = closed ? 'Closed Wednesday 23 December. Customer portal has the most: 5 people.' : 'Choose as many as you like. Everybody in Product team sees the names. Closes Wednesday 6 pm.';
+  $('add').hidden = closed; $('nudge').hidden = false; $('nudge').disabled = false; $('nudge').textContent = 'Remind them'; $('err').hidden = true;
+  $('rows').replaceChildren(...rows.map(row)); rest();
+}
+function row(r) {
+  const el = document.createElement('div'); el.className = closed ? `ans is-closed${r.who.includes('You') ? ' is-top' : ''}` : 'ans'; r.el = el;
+  el.innerHTML = `<label class="ui-choice"><input${closed ? ' hidden' : ''} class="ui-check" type="checkbox"${closed ? ' disabled' : ''}><span>${ui.escape(r.t)}</span></label><span class="ans__n"></span><div class="who"></div>`;
+  el.querySelector('input').addEventListener('change', (e) => { r.who = r.who.filter((n) => n !== 'You'); if (e.target.checked) r.who.unshift('You'); fill(r); rest(); });
+  el.querySelector('.who').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) { wide.add(r); fill(r); el.querySelector('input').focus(); } if (e.target.closest('[data-del]')) { const at = rows.indexOf(r); rows.splice(at, 1); el.remove(); $('new').focus(); rest(); ui.toast(`“${r.t}” removed`, { action: 'Undo', onAction() { rows.splice(at, 0, r); $('rows').insertBefore(el, $('rows').children[at] ?? null); rest(); } }); } });
+  fill(r); return el;
+}
+function fill(r) {
+  const n = r.who.length, cut = !wide.has(r) && n > 7 ? 6 : n, own = r.by === 'You' && r.who.every((w) => w === 'You') && !closed;
+  r.el.querySelector('input').checked = r.who.includes('You');
+  r.el.querySelector('.ans__n').innerHTML = `${n}<span class="ui-sr"> ${n === 1 ? 'person' : 'people'}</span>`;
+  r.el.querySelector('.who').innerHTML = r.who.slice(0, cut).map((p) => `<span class="${p === 'You' ? 'is-you' : ''}">${TEAM.includes(p) ? face(p, 'xs') : p === 'You' ? '' : `<span class="ui-avatar ui-avatar--xs" aria-hidden="true">${initials(p)}</span>`}${p === 'You' ? 'You' : n > 8 ? first(p) : p}</span>`).join('')
+    + (cut < n ? `<button class="ui-link" type="button" data-all>and ${n - cut} more</button>` : '') + (n ? '' : '<span class="muted">Nobody yet</span>')
+    + (own ? '<button class="ui-link ui-link--quiet" type="button" data-del>Remove my answer</button>' : r.by ? `<span class="muted">Added by ${r.by === 'You' ? 'you' : first(r.by)}</span>` : '');
+}
+function rest() {
+  const done = new Set(rows.flatMap((r) => r.who)), left = team.filter((p) => !done.has(p)), me = done.has('You');
+  const names = left.length > 4 ? `${left.length} people` : list([...left.map(first), ...(me || closed ? [] : ['you'])]);
+  $('wait').textContent = !left.length ? (me || closed ? 'Everybody has answered.' : 'Everybody but you has answered.') : closed ? `${names} did not answer.` : `Still to answer: ${names}${me || left.length <= 4 ? '' : ' and you'}.`;
+  $('nudge').hidden = closed || !left.length;
+}
+$('add').querySelector('form').addEventListener('submit', (e) => {
+  e.preventDefault(); const t = $('new').value.trim().replace(/\s+/g, ' '), same = rows.find((r) => r.t.toLowerCase() === t.toLowerCase()), bad = !t ? 'Write your answer first.' : same ? `“${same.t}” is already there, so we ticked it for you.` : '';
+  $('err').hidden = !bad; $('err').querySelector('span').textContent = bad; $('new').toggleAttribute('aria-invalid', !t); if (!t) { $('new').setAttribute('aria-invalid', 'true'); return; }
+  if (same) { if (!same.who.includes('You')) { same.who.unshift('You'); fill(same); rest(); } $('new').value = ''; return; }
+  const r = { t, who: ['You'], by: 'You' }; rows.push(r); $('rows').append(row(r)); rest(); $('new').value = ''; ui.say(`${t} added with your vote`);
+});
+$('new').addEventListener('input', () => { $('err').hidden = true; $('new').removeAttribute('aria-invalid'); });
+$('nudge').addEventListener('click', () => { $('nudge').textContent = 'Reminder sent'; $('nudge').disabled = true; });
+document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

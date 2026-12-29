@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked choice poll</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 640px; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .part { margin-top: var(--sp-5); }
+  .rank, .rest { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .item { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 4px 6px 4px 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); }
+  .item.is-up { position: relative; z-index: 2; box-shadow: var(--shadow); border-color: var(--accent); }
+  .item__grip { display: grid; place-items: center; width: 32px; align-self: stretch; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .item__n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .item__t { flex: 1; min-width: 0; padding: 0 var(--sp-1); font-size: var(--fs-16); line-height: 22px; }
+  .item__b { display: flex; }
+  .pick { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: 8px 12px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; }
+  .pick:hover { background: var(--wash-1); } .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pick > span:last-child { margin-left: auto; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-5); }
+  .win { margin-top: var(--sp-5); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); }
+  .win b { display: block; font-size: var(--fs-20); line-height: 28px; }
+  .rounds { width: 100%; margin-top: var(--sp-2); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .rounds th { padding: 8px 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; border-bottom: 1px solid var(--line-press); }
+  .rounds th:first-child { padding-left: 0; }
+  .rounds td, .rounds tbody th { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; text-align: left; }
+  .rounds tbody th { color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-regular); padding-left: 0; } .rounds .is-win > * { font-weight: var(--fw-strong); }
+  .rounds small { display: block; min-height: 16px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); }
+  .bar { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .bar > i { display: block; height: 100%; background: var(--text-muted); } .is-win .bar > i { background: var(--accent); }
+  .steps { margin: var(--sp-4) 0 0; padding-left: 20px; } .steps li { margin-top: 4px; }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Ranked choice poll</h1>
+  <h2 id="q" tabindex="-1">What should we build next?</h2><p class="muted" id="sub"></p>
+  <div id="ballot"><section class="part"><h3 id="yh">Your order</h3><p class="muted" id="none">Nothing yet. Press your favourite first.</p><ol class="rank" id="rank" aria-labelledby="yh"></ol></section>
+    <section class="part" id="restpart"><h3 id="rh">Press in the order you want them</h3><ul class="rest" id="rest" aria-labelledby="rh"></ul></section>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" type="button">Send my order</button><span class="muted" id="hint"></span></div></div>
+  <div id="result" hidden></div>
+</main>
+<script>
+const C = ['Automatic payment reminders', 'Customer portal', 'Faster search', 'Export to Excel'];
+// The 11 orders already sent, as positions in C. An order may stop early
+const SENT = [[1, 2, 0], [1, 0, 2], [1, 3], [0, 2, 1], [0, 2, 3], [0, 1, 2], [0, 3], [2, 1, 0], [2, 1], [2, 0, 1], [3, 1, 2]];
+const $ = (id) => document.getElementById(id); let mine = [], closed = false;
+const ib = (icon, label, act, off) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="${act}" aria-label="${label}"${off ? ' disabled' : ''}>${ui.icon(icon, 'sm')}</button>`;
+function draw(focus) {
+  $('none').hidden = mine.length > 0; $('rank').hidden = !mine.length;
+  $('rank').innerHTML = mine.map((c, i) => `<li class="item" data-c="${c}"><span class="item__grip" aria-hidden="true">${ui.icon('grip')}</span><span class="item__n">${i + 1}</span><span class="item__t">${C[c]}</span><span class="item__b">${ib('arrow-up', `Move ${C[c]} up`, 'up', !i)}${ib('arrow-down', `Move ${C[c]} down`, 'down', i === mine.length - 1)}${ib('x', `Take ${C[c]} out`, 'out')}</span></li>`).join('');
+  const rest = C.map((_, i) => i).filter((i) => !mine.includes(i)), word = ['first', 'second', 'third', 'fourth'][mine.length];
+  $('restpart').hidden = !rest.length; $('rest').innerHTML = rest.map((c) => `<li><button class="pick" type="button" data-c="${c}"><span>${C[c]}</span><span>Make it ${word}</span></button></li>`).join('');
+  $('send').disabled = !mine.length; $('hint').textContent = !mine.length ? 'Choose at least one.' : rest.length ? 'You may leave the others out.' : '';
+  if (focus) (document.querySelector(focus) ?? $('send')).focus();
+}
+$('rest').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (!b) return; const at = [...$('rest').children].indexOf(b.parentNode); mine.push(+b.dataset.c); draw(`#rest li:nth-child(${Math.min(at + 1, C.length - mine.length)}) button`); ui.say(`${C[b.dataset.c]} is number ${mine.length}`); });
+$('rank').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const c = +b.closest('li').dataset.c, i = mine.indexOf(c), a = b.dataset.act;
+  if (a === 'out') { mine.splice(i, 1); draw(`.pick[data-c="${c}"]`); return; }
+  const j = i + (a === 'up' ? -1 : 1); [mine[i], mine[j]] = [mine[j], mine[i]]; draw(`#rank li[data-c="${c}"] [data-act=${a}]:not(:disabled)`); if (document.activeElement === $('send')) document.querySelector(`#rank li[data-c="${c}"] [data-act=${a === 'up' ? 'down' : 'up'}]`).focus(); ui.say(`${C[c]} is number ${j + 1}`); });
+// Drag by the handle: the others make room, the number changes under the pointer
+$('rank').addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.item__grip'); if (!g || e.button) return; e.preventDefault(); const li = g.closest('li'), c = +li.dataset.c; let y0 = e.clientY; li.classList.add('is-up'); g.setPointerCapture(e.pointerId);
+  const number = () => [...$('rank').children].forEach((l, i) => { l.querySelector('.item__n').textContent = i + 1; });
+  const move = (ev) => { li.style.transform = `translateY(${ev.clientY - y0}px)`; const h = li.offsetHeight + 8, d = ev.clientY - y0, other = d > h / 2 ? li.nextElementSibling : d < -h / 2 ? li.previousElementSibling : null; if (!other) return; const keep = li.getBoundingClientRect().top; d > 0 ? other.after(li) : other.before(li); li.style.transform = ''; y0 += li.getBoundingClientRect().top - (keep - d); li.style.transform = `translateY(${ev.clientY - y0}px)`; number(); };
+  const end = (ev) => { g.removeEventListener('pointermove', move); if (ev.type === 'pointercancel') { draw(); return; } mine = [...$('rank').children].map((l) => +l.dataset.c); draw(); ui.say(`${C[c]} is number ${mine.indexOf(c) + 1}`); };
+  g.addEventListener('pointermove', move); g.addEventListener('pointerup', end, { once: true }); g.addEventListener('pointercancel', end, { once: true });
+});
+// Instant runoff: count first choices; nobody over half, so the last one leaves and those votes go to the next choice
+function count(orders) {
+  let left = C.map((_, i) => i); const rounds = [];
+  for (;;) {
+    const n = Object.fromEntries(left.map((c) => [c, 0])); let live = 0; orders.forEach((o) => { const c = o.find((x) => left.includes(x)); if (c !== undefined) { n[c]++; live++; } });
+    const best = Math.max(...Object.values(n)), low = Math.min(...Object.values(n)), top = left.filter((c) => n[c] === best), r = { n, live }; rounds.push(r);
+    if (best > live / 2) { r.win = top; return rounds; } if (top.length === left.length) { r.win = top; r.tie = true; return rounds; }
+    const last = left.filter((c) => n[c] === low), firsts = (c) => orders.filter((o) => o[0] === c).length, few = Math.min(...last.map(firsts)); r.out = last.filter((c) => firsts(c) === few).at(-1); r.tied = last.length < 2 ? '' : last.every((c) => firsts(c) === few) ? ' It was level with another, so the lower one in the list goes.' : ' It was level with another, which had more first places at the start.'; left = left.filter((c) => c !== r.out);
+  }
+}
+function result(focus) {
+  const R = count(mine.length ? [...SENT, mine] : SENT), end = R.at(-1), N = SENT.length + (mine.length ? 1 : 0), w = end.win[0], plus = (a) => a > 0 ? `+${a}` : '';
+  $('ballot').hidden = true; $('result').hidden = false; $('sub').textContent = closed ? `Closed Wednesday 23 December. ${N} people voted.` : `${N} of 12 people voted. Closes Wednesday 6 pm.`;
+  const story = R.map((r, i) => r.out === undefined ? (r.tie ? 'What is left has the same number of votes.' : `${C[w]} has ${r.n[w]} of ${r.live}: more than half.`) : `Nobody has more than half. ${C[r.out]} has the fewest votes and leaves.${r.tied} Those votes go to the next choice on each list.`);
+  $('result').innerHTML = `<div class="win">${end.tie ? `<b>A tie: ${end.win.map((c) => C[c]).join(' and ')}</b>The person who asked decides.` : `<b>${C[w]} ${closed ? 'won' : 'is ahead'}</b>${R.length > 1 ? `Decided in round ${R.length}, with ${end.n[w]} of ${end.live} votes.` : `More than half put it first: ${end.n[w]} of ${end.live}.`}`}</div>
+    <section class="part"><h3>How it was counted</h3><table class="rounds"><thead><tr><th scope="col">Choice</th>${R.map((_, i) => `<th scope="col">Round ${i + 1}</th>`).join('')}</tr></thead><tbody>${C.map((_, i) => i).sort((a, b) => R.filter((r) => b in r.n).length - R.filter((r) => a in r.n).length || (end.n[b] ?? 0) - (end.n[a] ?? 0)).map((c) => `<tr class="${end.win.includes(c) ? 'is-win' : ''}"><th scope="row">${C[c]}</th>${R.map((r, i) => c in r.n ? `<td>${r.n[c]}<span class="bar"><i style="width:${r.n[c] / N * 100}%"></i></span><small>${r.out === c ? 'leaves' : i ? plus(r.n[c] - R[i - 1].n[c]) : ''}</small></td>` : '<td class="muted">out</td>').join('')}</tr>`).join('')}</tbody></table>
+    <ol class="steps muted">${story.map((s) => `<li>${s}</li>`).join('')}</ol></section>
+    ${mine.length ? `<section class="part"><h3>Your order</h3><p>${mine.map((c, i) => `${i + 1}. ${C[c]}`).join(', ')}</p></section>` : ''}${closed ? '' : '<div class="foot"><button class="ui-btn" type="button" id="edit">Change my order</button></div>'}`;
+  $('edit')?.addEventListener('click', ballot); if (focus) { $('q').focus(); ui.say(`Order sent. ${C[w]} is ahead`); }
+}
+function ballot() { $('result').hidden = true; $('ballot').hidden = false; $('sub').textContent = 'Press them in your order. If your first cannot win, your vote goes to your second. Closes Wednesday 6 pm.'; draw(mine.length ? '#rank button:not(:disabled)' : ''); }
+$('send').addEventListener('click', () => result(true));
+document.addEventListener('ui:state', () => { const s = ui.state; closed = s === 'closed'; mine = { default: [1, 0], result: [1, 0, 2] }[s] ?? []; s === 'result' || closed ? result() : ballot(); document.activeElement?.blur(); });
+</script>
+</body>
+</html>

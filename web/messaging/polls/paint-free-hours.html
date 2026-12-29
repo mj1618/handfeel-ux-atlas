@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 1120px; padding-top: var(--sp-6); }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .sw { display: none; margin-top: var(--sp-4); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10); margin-top: var(--sp-5); }
+  .hd { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); min-height: 36px; margin-bottom: var(--sp-2); } .hd h3 { flex: 1; }
+  .g { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; user-select: none; -webkit-user-select: none; }
+  .g thead th { padding: 0 0 4px; font-size: var(--fs-13); font-weight: var(--fw-medium); } .g thead button { width: 100%; min-height: 36px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; cursor: pointer; } .g thead button:hover { background: var(--wash-1); } .g thead button:focus-visible { outline: 2px solid var(--accent); }
+  .g thead span { display: block; min-height: 36px; line-height: 36px; }
+  .g tbody th { position: relative; width: 48px; padding: 0 8px 0 0; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); text-align: right; font-variant-numeric: tabular-nums; } .g col:first-child { width: 48px; } .g tbody th > span { position: relative; top: -10px; }
+  .g td { height: 24px; padding: 0; border-left: 1px solid var(--line-press); border-top: 1px solid transparent; background: var(--surface); }
+  .g tr.is-hour td { border-top-color: var(--line-press); } .g tr:last-child td { border-bottom: 1px solid var(--line-press); } .g td:last-child { border-right: 1px solid var(--line-press); }
+  .g td:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+  #mine td { cursor: cell; touch-action: none; } #mine td.is-on { background: var(--primary); } @media (hover: hover) { #mine td:not(.is-on):hover { background: var(--wash-accent); } }
+  #all td { background: color-mix(in oklab, var(--accent) calc(var(--k) * 1%), var(--surface)); } #all td.is-top { box-shadow: inset 0 0 0 2px var(--text); } #all td.is-in { outline: 2px solid var(--text); outline-offset: -2px; }
+  .scale { display: flex; align-items: center; gap: 6px; } .scale i { width: 18px; height: 12px; background: color-mix(in oklab, var(--accent) calc(var(--k) * 1%), var(--surface)); border: 1px solid var(--line-press); }
+  .say { min-height: 40px; margin-top: var(--sp-2) !important; }
+  .best { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .best label { display: inline-flex; align-items: center; gap: 8px; } .best ol { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
+  .best .ui-btn b { font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .sw { display: flex; } .sw button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .two:not([data-show=all]) > :last-child, .two[data-show=all] > :first-child { display: none; } .best .ui-btn { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Availability grid</h1>
+  <h2>Planning meeting: when are you free?</h2><p class="muted">11 to 15 January, Melbourne time. Saved as you paint.</p>
+  <div class="ui-segment sw" role="group" aria-label="Show"><button aria-pressed="true" data-value="mine">My free hours</button><button aria-pressed="false" data-value="all">Everybody</button></div>
+  <div class="two" id="two">
+    <section aria-labelledby="mh"><div class="hd"><h3 id="mh">My free hours</h3><button class="ui-btn ui-btn--sm" id="cal" type="button">Fill from my calendar</button><button class="ui-btn ui-btn--sm" id="clear" type="button">Clear</button></div><table class="g" id="mine" role="grid" aria-labelledby="mh"></table><p class="muted say" id="msay"></p></section>
+    <section aria-labelledby="ah"><div class="hd"><h3 id="ah">Everybody</h3><span class="scale muted" aria-hidden="true"><span>Nobody</span><i style="--k:0"></i><i style="--k:18"></i><i style="--k:42"></i><i style="--k:68"></i><i style="--k:100"></i><span>All</span></span></div><table class="g" id="all" role="grid" aria-labelledby="ah"></table><p class="muted say" id="asay" role="status"></p></section>
+  </div>
+  <div class="best"><label for="len"><b>Best times for</b><span class="ui-select ui-select--sm"><select id="len"><option value="1">30 minutes</option><option value="2" selected>1 hour</option><option value="4">2 hours</option></select></span></label><ol id="best"></ol><span class="muted" id="none"></span></div>
+</main>
+<script>
+const TEAM = ['Priya Raghunathan', 'Marcus Oyelaran', 'Hannah Lindqvist', 'Tom Achterberg', 'Sofia Marchetti', 'Dev Kapoor', 'Ellen Fairweather', 'Jonas Brandt'];
+const first = (n) => n.split(' ')[0], initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const face = (n, size = 'sm') => `<span class="ui-avatar ui-avatar--${size}${n === 'You' ? '' : ` ui-avatar--${TEAM.indexOf(n) % 6 + 1}`}" aria-hidden="true">${n === 'You' ? 'You' : initials(n)}</span>`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const DAYS = ['Mon 11', 'Tue 12', 'Wed 13', 'Thu 14', 'Fri 15'], N = 16, $ = (id) => document.getElementById(id), hour = (r) => `${9 + (r >> 1)}:${r % 2 ? '30' : '00'}`, key = (d, r) => d * N + r;
+// Free hours of each person: per day "from-to" in half hours after 9:00
+const FREE = ['0-6 8-16|2-10|0-8|4-12|', '4-12|0-6|2-9|8-16|0-4', '0-4|2-8 12-16|1-10|2-6|2-8', '6-16||2-7 10-14|4-10|0-6', '|0-8|0-7|6-16|4-10', '2-8|3-9|2-12||8-16', '8-14|0-5|2-6|2-9|2-6', '0-16|4-8|3-8|10-16|'];
+const set = (s) => { const x = new Set(); s.split('|').forEach((d, i) => d.split(' ').filter(Boolean).forEach((p) => { const [a, b] = p.split('-').map(Number); for (let r = a; r < b; r++) x.add(key(i, r)); })); return x; };
+const CAL = '0-3 6-16|3-8 10-16|0-2 4-10|0-16|5-12'; let mine = new Set(), others = FREE.map(set), pick = null, painted = false;
+function build(id, own) {
+  $(id).innerHTML = `<colgroup><col>${'<col>'.repeat(5)}</colgroup><thead><tr><td style="border:0;background:none"></td>${DAYS.map((d, i) => `<th scope="col">${own ? `<button type="button" data-day="${i}" aria-label="All of ${d} January">${d}</button>` : `<span>${d}</span>`}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: N }, (_, r) => `<tr class="${r % 2 ? '' : 'is-hour'}"><th scope="row">${r % 2 ? `<span class="ui-sr">${hour(r)}</span>` : `<span>${hour(r)}</span>`}</th>${DAYS.map((_, d) => `<td role="gridcell" data-d="${d}" data-r="${r}" tabindex="${d || r ? -1 : 0}"></td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+build('mine', true); build('all');
+const cell = (id, d, r) => $(id).tBodies[0].rows[r].cells[d + 1], at = (d, r) => `${DAYS[d]} January, ${hour(r)}`;
+const who = (k) => { const yes = TEAM.filter((_, j) => others[j].has(k)); return { n: yes.length + (mine.has(k) ? 1 : 0), no: [...(mine.has(k) ? [] : ['you']), ...TEAM.filter((n, j) => others[j].size && !others[j].has(k)).map(first)] }; };
+function paint() {
+  const total = others.filter((o) => o.size).length + (mine.size ? 1 : 0);
+  for (let d = 0; d < 5; d++) for (let r = 0; r < N; r++) { const k = key(d, r), on = mine.has(k), w = who(k), a = cell('mine', d, r), b = cell('all', d, r); a.classList.toggle('is-on', on); a.setAttribute('aria-selected', on); a.setAttribute('aria-label', `${at(d, r)}: ${on ? 'free' : 'not free'}`); b.style.setProperty('--k', total ? Math.round((w.n / total) ** 1.6 * 100) : 0); b.classList.toggle('is-in', !!pick && pick.d === d && r >= pick.r && r < pick.r + pick.len); b.setAttribute('aria-label', `${at(d, r)}: ${w.n} of ${total} free`); }
+  $('clear').hidden = !mine.size; $('cal').hidden = mine.size > 0;
+  $('msay').textContent = mine.size ? `${mine.size / 2} hours free. Drag to paint, drag over painted hours to take them away.` : 'Drag over the hours you are free, or press a day for all of it.';
+  const wait = TEAM.filter((_, j) => !others[j].size).map(first); if (!pick) $('asay').textContent = !total ? 'Nobody has painted yet. You are the first.' : `${total} of ${TEAM.length + 1} have answered${wait.length ? `, not yet ${list(wait)}` : ''}. Point at an hour to see who is free.`; best(total);
+}
+function best(total) {
+  const len = +$('len').value, a = []; for (let d = 0; d < 5; d++) for (let r = 0; r + len <= N; r++) { let ok = mine.size ? Array.from({ length: len }, (_, i) => key(d, r + i)).every((k) => mine.has(k)) ? 1 : 0 : 0; others.forEach((o) => { let y = o.size > 0; for (let i = 0; y && i < len; i++) y = o.has(key(d, r + i)); if (y) ok++; }); a.push({ d, r, n: ok, len }); }
+  const top = []; for (const x of a.sort((p, q) => q.n - p.n || p.d - q.d || p.r - q.r)) { if (x.n < 2 || top.length === 3) break; if (!top.some((t) => t.d === x.d && Math.abs(t.r - x.r) < len)) top.push(x); }
+  $('best').innerHTML = top.map((x) => `<li><button class="ui-btn" type="button" aria-pressed="${!!pick && pick.d === x.d && pick.r === x.r}" data-d="${x.d}" data-r="${x.r}"><span><b>${DAYS[x.d]}, ${hour(x.r)}</b> · ${x.n} of ${total}</span></button></li>`).join(''); $('none').textContent = top.length ? '' : 'No time suits two people yet.';
+}
+function tell(d, r) { const w = who(key(d, r)), total = others.filter((o) => o.size).length + (mine.size ? 1 : 0); $('asay').textContent = `${at(d, r)}: ${w.n} of ${total} free.${w.no.length && w.no.length < 9 ? ` Not ${list(w.no)}.` : ''}`; }
+// Painting: the first cell decides whether the drag gives or takes; the drag fills the rectangle
+let drag = null; const M = $('mine');
+const fill = (d, r) => { mine = new Set(drag.was); const [d1, d2] = [drag.d, d].sort((a, b) => a - b), [r1, r2] = [drag.r, r].sort((a, b) => a - b); for (let x = d1; x <= d2; x++) for (let y = r1; y <= r2; y++) drag.on ? mine.add(key(x, y)) : mine.delete(key(x, y)); pick = null; paint(); };
+const begin = (c) => { drag = { d: +c.dataset.d, r: +c.dataset.r, was: new Set(mine), on: !c.classList.contains('is-on') }; };
+function rove(c) { const g = c.closest('table'); g.querySelectorAll('td[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); c.tabIndex = 0; c.focus(); }
+M.addEventListener('pointerdown', (e) => { const c = e.target.closest('td[data-d]'); if (!c || e.button) return; e.preventDefault(); begin(c); rove(c); M.setPointerCapture(e.pointerId); fill(drag.d, drag.r); });
+M.addEventListener('pointermove', (e) => { if (!drag || !M.hasPointerCapture(e.pointerId)) return; const b = M.tBodies[0].getBoundingClientRect(), a = cell('mine', 0, 0).getBoundingClientRect(), lim = (v, m) => Math.max(0, Math.min(m, Math.floor(v))); fill(lim((e.clientX - a.left) / a.width, 4), lim((e.clientY - b.top) / (b.height / N), N - 1)); });
+M.addEventListener('pointerup', () => { if (drag) { drag = null; ui.say(`${mine.size / 2} hours free`); } }); M.addEventListener('pointercancel', () => { if (drag) { mine = drag.was; drag = null; paint(); } });
+M.addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; const d = +b.dataset.day, ks = Array.from({ length: N }, (_, r) => key(d, r)), full = ks.every((k) => mine.has(k)); ks.forEach((k) => full ? mine.delete(k) : mine.add(k)); pick = null; paint(); });
+document.addEventListener('keydown', (e) => { const c = e.target.closest?.('td[data-d]'); if (!c) return; const g = c.closest('table').id, d = +c.dataset.d, r = +c.dataset.r, v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], Home: [-d, 0], End: [4 - d, 0] }[e.key];
+  if (v) { e.preventDefault(); const nd = Math.max(0, Math.min(4, d + v[0])), nr = Math.max(0, Math.min(N - 1, r + v[1])); if (g === 'mine' && e.shiftKey) { if (!drag) { begin(c); drag.on = true; } fill(nd, nr); } rove(cell(g, nd, nr)); }
+  if ((e.key === ' ' || e.key === 'Enter') && g === 'mine') { e.preventDefault(); begin(c); fill(d, r); drag = null; } });
+document.addEventListener('keyup', (e) => { if (e.key === 'Shift') drag = null; });
+for (const ev of ['pointerover', 'pointerdown', 'focusin']) $('all').addEventListener(ev, (e) => { const c = e.target.closest('td[data-d]'); if (c) tell(+c.dataset.d, +c.dataset.r); });
+$('best').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.d, r = +b.dataset.r, len = +$('len').value; pick = pick && pick.d === d && pick.r === r ? null : { d, r, len }; if (pick) { $('two').dataset.show = 'all'; document.querySelectorAll('.sw button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'all')); } paint(); if (pick) tell(d, r); $('best').querySelector(`[data-d="${d}"][data-r="${r}"]`)?.focus(); });
+$('len').addEventListener('change', () => { pick = null; paint(); });
+$('clear').addEventListener('click', () => { const was = mine; mine = new Set(); pick = null; paint(); $('cal').focus(); ui.toast('Cleared', { action: 'Undo', onAction() { mine = was; paint(); } }); });
+$('cal').addEventListener('click', () => { mine = set(CAL); pick = null; paint(); $('clear').focus(); ui.toast('Filled in the hours with nothing in your calendar', { action: 'Undo', onAction() { mine = new Set(); paint(); } }); });
+document.querySelector('.sw').addEventListener('ui:change', (e) => { $('two').dataset.show = e.detail.value; });
+document.addEventListener('ui:state', () => { const s = ui.state; pick = null; others = s === 'first-one' ? FREE.map(() => new Set()) : FREE.map((f, j) => s === 'everybody-in' || j !== 7 ? set(f) : new Set()); mine = s === 'empty' || s === 'first-one' ? new Set() : set(s === 'everybody-in' ? CAL : '0-3|4-8|2-8||6-12'); paint(); if (s === 'everybody-in') $('best').querySelector('button').click(); document.activeElement?.blur(); });
+</script>
+</body>
+</html>

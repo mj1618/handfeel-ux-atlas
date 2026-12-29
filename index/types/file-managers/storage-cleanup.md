@@ -105,6 +105,7 @@ The same order in one column. Who opened a file and when moves below its folder,
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
 - [Media clean-up list](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Segmented bar by kind](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
 
 ## Tested by agents, not by people
 

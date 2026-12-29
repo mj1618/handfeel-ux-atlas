@@ -84,9 +84,9 @@ One column. The bar of groups scrolls sideways and is cut off in the middle of a
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Menu with a section bar](https://mj1618.github.io/handfeel-ui-library/index/types/food-menus/menu-with-section-bar.md) in Restaurant menus and dish options: One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - Alternative to [Product grid with subcategory chips](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/subcategory-chips.md) in Shop categories: menu and pages: All products show at once; a strip of subcategories above them narrows the grid in place.
 - Alternative to [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
-- Alternative to [Category tabs over cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/category-tabs-over-cards.md) in Card grids: Tabs with a number each stand over the cards. Press one, and only its cards stay.
 
 ## Tested by agents, not by people
 

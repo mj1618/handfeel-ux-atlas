@@ -20,7 +20,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Attention cards and insights `attention-cards-and-insights` | section | 64 | reviewed | `attention-insights` | 7 of 7 | Tell people what to do next, and why, from their own data |
 | Stacked bar chart `stacked-bar-chart` | component | 64 | reviewed | `bar-share-charts` | 1 of 3 | Totals and what each is made of, side by side |
 | Bar list `bar-list` | component | 63 | reviewed | `bar-share-charts` | 1 of 3 | Ranked rows with the bar behind or under each name |
-| Single bar in parts `single-bar-in-parts` | component | 62 | reviewed | `bar-share-charts` | 1 of 3 | One bar split into shares, such as what fills your storage |
+| Single bar in parts `single-bar-in-parts` | component | 62 | reviewed | `bar-share-charts` `meters-gauges` | 2 of 3 | One bar split into shares, such as what fills your storage |
 | Report library pages `report-library-pages` | page | 61 | reviewed | `report-library-pages` | 6 of 6 | Find the right report among many |
 | Analytics report pages `analytics-report-pages` | page | 60 | reviewed | `analytics-report-pages` `analytics-screen` | 8 of 8 | Read figures by source, page or product and ask why they moved |
 | Area chart `area-chart` | component | 60 | built | `trend-charts` | 0 of 2 | A line with the space below it filled, for amounts that add up |
@@ -35,7 +35,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart empty state `chart-empty-state` | element | 56 | built | `chart-cards` | 4 of 4 | Says why there is nothing to draw and what to do |
 | Combo chart `combo-chart` | component | 56 | built | `trend-charts` | 1 of 3 | Bars and a line on one plot, such as sales and margin |
 | Funnel chart `funnel-chart` | component | 56 | built | `funnel-retention-charts` | 5 of 6 | How many are left after each step, and where they leave |
-| Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 2 of 5 | How near a target is, how much is left and whether you are on pace |
+| Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 3 of 5 | How near a target is, how much is left and whether you are on pace |
 | Stacked area chart `stacked-area-chart` | component | 56 | reviewed | `trend-charts` | 1 of 2 | How parts and their total change over time |
 | Annotated chart `annotated-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
 | Dashboard widget `dashboard-widget` | component | 55 | reviewed | `dashboards` `chart-cards` | 1 of 5 | One block on a dashboard with title, menu and its own states |
@@ -48,7 +48,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | 100% stacked bar chart `100-percent-stacked-bar-chart` | component | 53 | built | `bar-share-charts` | 0 of 2 | Compare the mix of parts when the totals do not matter |
 | Chart title and source `chart-title-and-source` | element | 53 | built | `chart-cards` | 2 of 3 | The finding, the unit, the period and where the data comes from |
 | Dashboard builder `dashboard-builder` | screen | 53 | reviewed | `dashboards` | 1 of 4 | Add, move and size blocks, and save the board |
-| Gauge `gauge` | component | 53 | mapped |  | 0 of 4 | One value on a dial or arc with zones |
+| Gauge `gauge` | component | 53 | built | `meters-gauges` | 2 of 4 | One value on a dial or arc with zones |
 | Rating distribution `rating-distribution` | component | 53 | reviewed | `ratings` | 1 of 2 | How many people gave each score |
 | Chart zoom and pan `chart-zoom-and-pan` | element | 51 | reviewed | `trend-charts` | 1 of 4 | Look closer at a part and move along |
 | Heat map table `heat-map-table` | component | 51 | built | `pattern-charts` | 1 of 3 | Colour shows the size of values over two sets of labels |
@@ -58,7 +58,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart loading state `chart-loading-state` | element | 49 | built | `chart-cards` | 0 of 3 | Placeholder while data comes, without the page jumping |
 | Pivot table `pivot-table` | component | 49 | reviewed | `report-builders` `tree-tables` | 2 of 5 | Group by rows and columns and sum in the cells |
 | Usage dashboard `usage-dashboard` | page | 49 | mapped |  | 0 of 3 | How much of a service is used, by day and by thing |
-| Bullet chart `bullet-chart` | component | 47 | built | `bar-share-charts` | 0 of 3 | One value against its target and good to poor bands, in one row |
+| Bullet chart `bullet-chart` | component | 47 | built | `bar-share-charts` `meters-gauges` | 1 of 3 | One value against its target and good to poor bands, in one row |
 | Busy hours heat map `busy-hours-heat-map` | component | 47 | built | `pattern-charts` | 1 of 2 | When things happen by weekday and hour |
 | Chart axis `chart-axis` | element | 47 | mapped |  | 0 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
 | Cross-filtering charts `cross-filtering-charts` | component | 47 | reviewed | `dashboards` `linked-brush-histograms` | 2 of 6 | Pick in one chart and the others follow |
@@ -83,7 +83,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Cash flow chart `cash-flow-chart` | component | 44 | mapped |  | 0 of 3 | Money in against money out by month |
 | Dual axis chart `dual-axis-chart` | component | 44 | built | `trend-charts` | 1 of 3 | Two measures with different units on one time line |
 | Executive dashboard `executive-dashboard` | page | 44 | reviewed | `dashboards` | 2 of 2 | Few top figures for leaders, with a line of explanation |
-| Linear gauge `linear-gauge` | component | 44 | mapped |  | 0 of 4 | One value on a straight scale with zones |
+| Linear gauge `linear-gauge` | component | 44 | built | `meters-gauges` | 1 of 4 | One value on a straight scale with zones |
 | Marketing dashboard `marketing-dashboard` | page | 44 | mapped |  | 0 of 3 | Campaign results by channel, cost and sales |
 | Support dashboard `support-dashboard` | page | 44 | reviewed | `help-desk-screen` | 1 of 1 | Tickets, waits and ratings, by team |
 | Chart builder `chart-builder` | screen | 42 | reviewed | `report-builders` | 0 of 7 | Pick data, chart type and looks |

@@ -85,5 +85,6 @@ Photo on top at full width, tools below, Save in a bar at the bottom. Handles ha
 
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - [Focal point with previews](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/focal-point.md): Put one point on what matters. Every shape of the photo is shown beside it.
+- Alternative to [Profile picture upload](https://mj1618.github.io/handfeel-ui-library/index/types/picture-fields/profile-picture-upload.md) in Profile picture and photo fields: The round picture with Change and Remove; a chosen photo is positioned in a circle.
 - Alternative to [Export with preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.
 - Alternative to [Custom emoji upload](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji and icon pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.

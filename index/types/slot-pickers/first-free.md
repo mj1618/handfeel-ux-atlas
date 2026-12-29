@@ -92,8 +92,8 @@ The same list. Rows are 64 px high, the four choices take the full width, and "S
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 - [Waitlist for an earlier time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/earlier-time-waitlist.md): Book a time now; when an earlier one opens, see both and choose to move or keep.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
+- Alternative to [Inline booking widget](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/widget-in-the-page.md) in Booking details forms and widgets: The whole booking sits inside a page of the firm’s own website, and never changes its height.
 - Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
-- Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
 ## Tested by agents, not by people
 

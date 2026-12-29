@@ -92,6 +92,7 @@ The same list at full width. Rows have at least 64 px and the whole row selects.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+- Alternative to [Same as above checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/same-as-checkbox.md) in Fields that depend on other fields: One tick takes over a whole group of answers, such as the delivery address for billing.
 - Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
 
 ## Tested by agents, not by people

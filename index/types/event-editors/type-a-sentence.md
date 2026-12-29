@@ -95,6 +95,7 @@ The same page in one column. The box wraps to several lines, and the microphone 
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
+- Alternative to [Repeat typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/type-it-in-words.md) in Repeat and weekday pickers: Type “every last friday” and see what was understood, with the next dates.
 
 ## Tested by agents, not by people
 

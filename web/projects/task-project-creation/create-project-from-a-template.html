@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create project from a template</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+/* pick one, give one date, see the whole plan */
+  body { background: var(--surface); }
+  .pg { max-width: 1080px; margin: 0 auto; padding: 28px 32px 16px; } .pg h1 { margin: 0 0 20px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; } .pg p { margin: 0; }
+  .split { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .tpl { display: grid; gap: 8px; } .main { display: grid; gap: 20px; min-width: 0; }
+  .set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: end; } .set .ui-segment { width: 100%; } .set .ui-segment button { flex: 1; } .set .ui-field { align-self: start; } .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .plan { width: 100%; border-collapse: collapse; } .plan th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); height: 32px; } .plan td { height: 40px; padding: 6px 12px 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .plan td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; } .plan .is-bad { color: var(--bad); font-weight: var(--fw-medium); } .plan .ui-person { min-width: 0; }
+  .acts { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .made { max-width: 560px; display: grid; gap: 16px; }
+  @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); gap: 24px; } .tpl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .pg { padding: 20px 16px 88px; } .tpl, .set, .roles { grid-template-columns: minmax(0, 1fr); } .plan .ui-person > span:last-child { display: none; } .plan td:last-child, .plan th:last-child { width: 32px; padding-right: 0; } .plan th:last-child { font-size: 0; } .acts { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .acts .ui-btn { flex: 1; } .acts .ui-muted { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <form id="f" novalidate><h1>New project</h1>
+    <div class="split">
+      <div class="tpl" role="radiogroup" aria-label="Template" id="tpl"></div>
+      <div class="main">
+        <div class="ui-field"><label class="ui-label" for="n">Project name</label><input class="ui-input" id="n" autocomplete="off"><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Give the project a name</span></p></div>
+        <div class="set"><span class="ui-segment" role="group" aria-label="Which date do you know?" id="dir"><button type="button" data-value="start" aria-pressed="true">Starts on</button><button type="button" data-value="end" aria-pressed="false">Must be done by</button></span>
+          <div class="ui-field"><div class="ui-control" data-ui-date id="box"><input class="ui-input" id="date" aria-label="Date" data-value="2027-01-04"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+        <div class="roles" id="roles"></div>
+        <div class="ui-alert ui-alert--warn" id="late" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="late-t"></p><p id="late-p"></p></div><button type="button" class="ui-btn ui-btn--sm" id="soon">Start today</button></div>
+        <div><div class="ui-heading"><h2 id="sum" aria-live="polite"></h2></div><table class="plan"><thead><tr><th>Task</th><th>Due</th><th>Person</th></tr></thead><tbody id="plan"></tbody></table></div>
+        <div class="acts"><button class="ui-btn ui-btn--primary" id="go">Create project</button><span class="ui-small ui-muted">Every date and person can still be changed</span></div>
+      </div>
+    </div></form>
+  <section class="made" id="made" hidden></section>
+</main>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+/* each task: working days after the start, and the role that does it */
+const TPL = {
+  site: { t: 'Website', s: '8 tasks, 6 weeks', roles: { Lead: 'dana', Design: 'priya', Building: 'malik' }, list: [['Kick-off with the customer', 1, 'Lead'], ['Collect text, logos and photos', 5, 'Lead'], ['Design the home page', 10, 'Design'], ['Design the other pages', 15, 'Design'], ['Build the pages', 22, 'Building'], ['Test on phones and old browsers', 25, 'Building'], ['Customer says yes', 28, 'Lead'], ['Go live', 30, 'Building']] },
+  shop: { t: 'Online shop', s: '6 tasks, 8 weeks', roles: { Lead: 'dana', Design: 'priya', Building: 'malik' }, list: [['List of products and prices', 5, 'Lead'], ['Design the product page', 12, 'Design'], ['Connect payments and delivery', 22, 'Building'], ['Put in the first 50 products', 30, 'Lead'], ['Ten test orders', 36, 'Building'], ['Open the shop', 40, 'Lead']] },
+  brand: { t: 'Brand refresh', s: '5 tasks, 4 weeks', roles: { Lead: 'dana', Design: 'priya' }, list: [['Interview with the owners', 2, 'Lead'], ['Three directions', 8, 'Design'], ['Choose one together', 10, 'Lead'], ['Logo, colours and type', 17, 'Design'], ['Hand over the files', 20, 'Design']] }
+};
+const n = $('#n'), box = $('#box'); let key = 'site', dir = 'start', roles = {}, plan = [], known = day(7);
+const free = (d) => d.getDay() % 6 === 0 || (d.getDate() === 1 && d.getMonth() === 0);
+/* counts working days forwards or backwards; day 1 is the start itself */
+function shift(iso, k) { let d = D.fromIso(iso), step = k < 0 ? -1 : 1; while (free(d)) d = D.addDays(d, step); for (let left = Math.abs(k); left > 0;) { d = D.addDays(d, step); if (!free(d)) left--; } return D.iso(d); }
+$('#tpl').innerHTML = Object.entries(TPL).map(([k, x]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="k" value="${k}" ${k === key ? 'checked' : ''}><span class="ui-choice__text"><b>${x.t}</b><span class="ui-small ui-muted">${x.s}</span></span></label>`).join('');
+function drawRoles() { $('#roles').innerHTML = Object.keys(TPL[key].roles).map((r) => `<div class="ui-field"><label class="ui-label" for="r-${r}">${r}</label><span class="ui-select"><select id="r-${r}" data-r="${r}"><option value="">Nobody yet</option>${Object.entries(TEAM).map(([k, m]) => `<option value="${k}" ${roles[r] === k ? 'selected' : ''}>${m[0]}</option>`).join('')}</select></span></div>`).join(''); }
+function draw() {
+  const x = TPL[key], last = x.list.at(-1)[1], ok = !!known, begin = ok && (dir === 'start' ? shift(known, 0) : shift(known, 1 - last)), end = ok && shift(begin, last - 1);
+  plan = x.list.map(([t, k, r]) => ({ t, r, due: ok ? shift(begin, k - 1) : '' })); const gone = ok && begin < day(0);
+  $('#plan').innerHTML = plan.map((p) => `<tr><td>${p.t}</td><td class="${p.due && away(p.due) < 0 ? 'is-bad' : ''}">${p.due ? long(p.due) : 'No date'}</td><td><span class="ui-person">${face(roles[p.r], 'xs')}<span>${roles[p.r] ? TEAM[roles[p.r]][0] : 'Nobody yet'}</span></span></td></tr>`).join('');
+  $('#sum').textContent = ok ? `${plan.length} tasks, ${long(begin)} to ${long(end)}` : `${plan.length} tasks, no dates yet`;
+  $('#late').hidden = !gone; if (gone) { $('#late-t').textContent = `This should have started on ${long(begin)}`; $('#late-p').textContent = `Started today, it is done by ${long(shift(day(0), last - 1))}.`; }
+}
+function pick(k) { const auto = !n.value.trim() || Object.values(TPL).some((x) => n.value === `${x.t} for `); key = k; roles = { ...TPL[k].roles }; if (auto) n.value = ''; n.placeholder = `${TPL[k].t} for Pellrowe Physio`; drawRoles(); draw(); }
+$('#tpl').addEventListener('change', (e) => pick(e.target.value));
+$('#roles').addEventListener('change', (e) => { roles[e.target.dataset.r] = e.target.value; draw(); });
+function setDir(v) { dir = v; $$('#dir button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('#dir').addEventListener('ui:change', (e) => { const x = TPL[key], last = x.list.at(-1)[1]; if (known) { known = e.detail.value === 'end' && dir === 'start' ? shift(known, last - 1) : e.detail.value === 'start' && dir === 'end' ? shift(known, 1 - last) : known; box.uiSet(known); } dir = e.detail.value; draw(); });
+box.addEventListener('ui:change', (e) => { known = e.detail.bad ? '' : e.detail.value; draw(); });
+$('#soon').addEventListener('click', () => { setDir('start'); known = day(0); box.uiSet(known); draw(); $('#date').focus(); });
+const wrong = (on) => { $('#n-e').hidden = !on; n.setAttribute('aria-invalid', on); on ? n.setAttribute('aria-describedby', 'n-e') : n.removeAttribute('aria-describedby'); };
+n.addEventListener('input', () => { if (n.value.trim()) wrong(false); });
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); if (!n.value.trim()) { wrong(true); return n.focus(); } $('#go').setAttribute('aria-busy', true); setTimeout(() => { $('#go').removeAttribute('aria-busy'); done(); }, 450); });
+function done() { $('#f').hidden = true; const m = $('#made'), first = plan[0], who = [...new Set(Object.values(roles).filter((k) => k && k !== 'dana'))].map((k) => TEAM[k][0]); m.hidden = false;
+  m.innerHTML = `<h1 tabindex="-1" style="margin:0">${ui.escape(n.value.trim())}</h1><p>Created with ${plan.length} tasks. ${who.length ? `${who.join(' and ')} ${who.length === 1 ? 'was' : 'were'} told.` : ''}</p><p><b>First: ${first.t}</b><br><span class="ui-muted">${first.due ? `Due ${long(first.due)}` : 'No date yet'}${roles[first.r] ? `, ${TEAM[roles[first.r]][0]}` : ''}</span></p><div><button type="button" class="ui-btn" id="again">New project</button></div>`; $('h1', m).focus(); $('#again').addEventListener('click', () => { reset(); n.focus(); }); }
+function reset() { $('#f').hidden = false; $('#made').hidden = true; n.value = ''; wrong(false); known = day(7); box.uiSet?.(known); setDir('start'); $('#tpl input').checked = true; pick('site'); }
+function start() { reset(); if (ui.state === 'default' && !window.hf?.preview) return; n.value = 'Website for Pellrowe Physio'; if (ui.state === 'too-late') { setDir('end'); known = day(25); box.uiSet?.(known); draw(); } if (ui.state === 'created') done(); }
+pick('site'); addEventListener('load', () => { start(); document.addEventListener('ui:state', start); });
+</script>
+</body>
+</html>

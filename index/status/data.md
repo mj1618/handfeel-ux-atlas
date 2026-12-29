@@ -52,7 +52,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Tree view `tree-view` | component | 62 | reviewed | `trees-reordering` `sidebars` | 3 of 11 | Items in levels that open and close, such as folders |
 | Trend indicator `trend-indicator` | element | 62 | reviewed | `stat-tiles` `numbers-as-text` | 4 of 7 | Says a value went up or down since before, and if that is good |
 | Key facts block `key-facts` | section | 61 | reviewed | `description-lists` `record-pages` | 2 of 3 | The five or so facts of a record people look for first |
-| Meter `meter` | component | 61 | mapped |  | 2 of 8 | How full or far something is, against a limit or range. Parts hide in stat tiles and usage limits |
+| Meter `meter` | component | 61 | built | `meters-gauges` | 8 of 8 | How full or far something is, against a limit or range. Parts hide in stat tiles and usage limits |
 | Bulk edit `bulk-edit` | flow | 60 | reviewed | `bulk-actions` `editable-grids` | 2 of 4 | Change one or more fields on many records at once |
 | Row opens in a side panel `side-peek` | layout | 60 | reviewed | `list-and-detail` `index-pages` | 2 of 5 | Look at one record beside the table and step to the next |
 | Unread and new markers `unread-marker` | element | 60 | built | `count-badges` | 3 of 4 | Small mark on what someone has not seen yet |
@@ -145,7 +145,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Copy rows or a table `copy-table` | flow | 34 | mapped |  | 0 of 3 | Take rows to a spreadsheet or mail with one press |
 | Dismiss with a scope `dismiss-suggestion` | component | 34 | mapped |  | 1 of 2 | Say no to a suggestion: now, for a while or for good |
 | Change with a start date `future-dated-change` | component | 34 | mapped |  | 0 of 3 | Enter a new value now that takes over on a chosen day, with the old one until then |
-| List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 2 of 3 | New lines come at the end; the view follows until you scroll up |
+| List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 3 of 3 | New lines come at the end; the view follows until you scroll up |
 | Selection basket `selection-basket` | component | 34 | mapped |  | 0 of 3 | Keeps what was chosen while moving between pages and searches |
 | Network diagram `network-diagram` | component | 33 | reviewed | `customer-profiles` | 1 of 8 | Things as dots, and what ties them, as lines |
 | Number format menu `cell-format-menu` | component | 32 | mapped |  | 0 of 3 | Choose how a value shows: money, date, percent, decimals |
@@ -153,7 +153,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Transfer many records to a new owner `mass-owner-transfer` | screen | 32 | mapped |  | 0 of 3 | Move all or filtered records of one person to another, with what hangs on them |
 | Row numbers `row-numbers` | element | 32 | mapped |  | 0 of 2 | A number before each row to talk about it or count |
 | Swipe card deck `swipe-deck` | component | 32 | reviewed | `two-stage-swipe-triage` | 0 of 4 | Decide on one card at a time by throwing it left or right |
-| Vote tally `vote-tally` | component | 32 | mapped |  | 0 of 3 | Votes per choice as counts and shares |
+| Vote tally `vote-tally` | component | 32 | built | `polls` | 3 of 3 | Votes per choice as counts and shares |
 | Weighted scoring `weighted-scoring` | component | 32 | reviewed | `comparisons` | 1 of 4 | Say how much each point matters and see the ranking change |
 | Change the type of a record `change-record-type` | flow | 30 | mapped |  | 0 of 3 | Turn a record into another kind or move it to another project, and map fields that do not fit |
 | Chart data range and series `chart-data-source` | component | 30 | mapped |  | 0 of 3 | Choose which cells feed a chart: rows or columns, each series, its name and order |

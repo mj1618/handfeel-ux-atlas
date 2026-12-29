@@ -80,6 +80,7 @@ Rows stack and buttons fill the width at 48 px. The browser’s question stands 
 - phone: The same rule in an app: ask on the press. The reason goes into the system question itself (the purpose text on iOS).
 - watch: Ask on the phone during set-up; the watch only says "Allow this on your phone".
 - kiosk: No question: the camera or scanner belongs to the machine. Say when it is on.
+- Equivalent to [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
 
 ## Also consider
 

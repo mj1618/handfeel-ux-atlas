@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remind me if no reply</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  body { align-items: start; padding-top: clamp(24px, 6vh, 64px); } main { width: min(1080px, 100%); } @media (max-width: 860px) { main { width: min(520px, 100%); } }
+  .mail { padding: var(--sp-4); } .mail .ui-field { margin-bottom: var(--sp-4); } .mail textarea { min-height: 116px; } .if { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 12px var(--sp-4); border-top: 1px solid var(--line); } .if > label { flex: 1 1 210px; } .if .ui-btn { font-variant-numeric: tabular-nums; }
+  .foot { display: flex; align-items: center; gap: var(--sp-3); padding: 12px var(--sp-4); border-top: 1px solid var(--line); } .foot p { flex: 1; margin: 0; }
+  .sent { padding: var(--sp-8) var(--sp-4); text-align: center; } .sent p { margin: 4px 0 var(--sp-4); color: var(--text-muted); text-wrap: balance; } .sent h2 { margin: 0; font-size: var(--fs-16); }
+  .w { padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); } .w:last-child { border: 0; } .ws { margin: 0; padding: 0; list-style: none; } .w__top { display: flex; align-items: baseline; gap: var(--sp-3); } .w__top b { flex: 1; min-width: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .w__top time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .w p { display: flex; gap: 6px; margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); } .w p .ui-icon { flex: none; margin-top: 1px; } .w.is-up p { color: var(--text); } .w.is-up p .ui-icon { color: var(--warn); } .w.is-ok p .ui-icon { color: var(--good); } .w__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="pair">
+    <section><h1 class="cap">Write</h1><div class="stage" id="write"></div></section>
+    <section><h2 class="cap">Waiting for an answer</h2><div class="stage"><ul class="ws" id="ws"></ul></div></section>
+  </div>
+  <div class="try"><span>What happens next</span><button class="ui-btn ui-btn--sm" id="answer">Priya replies</button><button class="ui-btn ui-btn--sm" id="silence">Nobody replies for 3 days</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="days" popover aria-label="Remind me after"></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const MAIL = 'Hello Priya,\n\nYour appointment on 14 January clashes with another booking. Would 11:30 am on the same day suit you?\n\nImogen';
+let day = 0, watch = true, after = 3, body = MAIL, sent = false; const at = (n) => (day + n) * DAY + 540;
+const W = [{ id: 'inv', x: 'INV-2051 to Mason Plumbing', k: 'pay', t: 'Fri 18 Dec', at: DAY * 1 + 540, note: 'Comes back if it is not paid by' }, { id: 'ref', x: 'Referral letter to Dr Whitaker', k: 'reply', t: 'Wed 23 Dec', at: DAY * 9 + 540, note: 'Comes back if nobody replies by' }];
+const lab = () => `In ${after} days, ${shortDay(at(after))}`;
+function pane(text) {
+  sent = false; if (text != null) body = text;
+  $('#write').innerHTML = `<form><div class="mail"><div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" value="Priya Raman" readonly></div><div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" value="Your appointment on 14 January"></div><div class="ui-field" style="margin:0"><label class="ui-label" for="body">Message</label><textarea class="ui-textarea" id="body" rows="7"></textarea></div></div>
+  <div class="if"><label class="ui-choice"><input class="ui-check" type="checkbox" id="if" ${watch ? 'checked' : ''}><span>Remind me if nobody replies</span></label><button type="button" class="ui-btn ui-btn--sm" id="dayb" data-ui-menu="days" data-ui-align="end" ${watch ? '' : 'hidden'}><span id="dayl">${lab()}</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Send</button></div></form>`; $('#body').value = body;
+}
+function done() { sent = true; $('#write').innerHTML = `<div class="sent"><h2 tabindex="-1">Sent to Priya Raman</h2><p>${watch ? `If nobody replies by ${longDay(at(after))}, 9:00 am, this comes back to you.` : 'You will not be reminded.'}</p><button class="ui-btn" id="new">Write again</button></div>`; }
+const wait = (w) => `${ui.icon('clock', 'sm')}<span>${w.note} ${shortDay(w.at)}, ${clock(w.at)}</span>`;
+function list() {
+  const s = [...W].sort((a, b) => (b.up ? 1 : 0) - (a.up ? 1 : 0) || (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || a.at - b.at);
+  $('#ws').innerHTML = s.map((w) => `<li class="w ${w.up ? 'is-up' : ''} ${w.ok ? 'is-ok' : ''}" data-id="${w.id}"><div class="w__top"><b>${esc(w.x)}</b><time>Sent ${w.t}</time></div><p>${w.ok ? `${ui.icon('check', 'sm')}<span>${w.ok}</span>` : w.up ? `${ui.icon('bell', 'sm')}<span>${w.k === 'pay' ? 'Not paid' : 'No reply'} after ${w.n ?? 11} days</span>` : wait(w)}</p>${w.up ? `<div class="w__acts"><button class="ui-btn ui-btn--sm" data-do="again">${w.k === 'pay' ? 'Send a reminder' : 'Write again'}</button><button class="ui-btn ui-btn--sm" data-do="more">Wait 3 more days</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="drop">Stop waiting</button></div>` : w.ok ? '' : '<div class="w__acts"><button class="ui-btn ui-btn--sm ui-btn--ghost" style="margin-left:-10px" data-do="drop">Stop waiting</button></div>'}</li>`).join('') || '<li class="w ui-muted">Nothing is waiting for an answer.</li>';
+  const m = W.find((w) => w.id === 'mail' && !w.ok && !w.up); $('#silence').textContent = `Nobody replies for ${after} day${after > 1 ? 's' : ''}`; $('#answer').disabled = $('#silence').disabled = !m;
+}
+const post = () => { const i = W.findIndex((w) => w.id === 'mail'); if (i >= 0) W.splice(i, 1); if (watch) W.push({ id: 'mail', x: 'Priya Raman: Your appointment on 14 January', k: 'reply', t: day ? shortDay(day * DAY) : 'today', at: at(after), n: after, note: 'Comes back if nobody replies by' }); };
+function send() { body = $('#body')?.value ?? body; post(); done(); list(); $('#write h2').focus(); ui.say(watch ? 'Sent. You will be reminded if nobody replies' : 'Sent'); }
+$('#write').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+$('#write').addEventListener('change', (e) => { if (e.target.id === 'if') { watch = e.target.checked; $('#dayb').hidden = !watch; } });
+$('#write').addEventListener('click', (e) => { if (e.target.closest('#new')) { pane(MAIL); $('#body').focus(); } });
+for (const ev of ['click', 'keydown']) document.addEventListener(ev, (e) => { if (e.target.closest?.('#dayb') && (ev === 'click' || /Arrow/.test(e.key))) $('#days').innerHTML = '<div class="ui-menu__label">Remind me after</div>' + [1, 2, 3, 7, 14].map((n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === after}" data-n="${n}"><i data-ui-icon="check"></i><span>${n === 1 ? '1 day' : n === 7 ? '1 week' : n === 14 ? '2 weeks' : `${n} days`}</span><span class="ui-menu__end">${shortDay(at(n))}</span></button>`).join(''); }, true);
+$('#days').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { after = +b.dataset.n; ui.hide($('#days')); $('#dayl').textContent = after === 1 ? `In 1 day, ${shortDay(at(1))}` : lab(); if (!W.some((w) => w.id === 'mail')) list(); } };
+$('#ws').onclick = (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const w = W.find((x) => x.id === b.closest('.w').dataset.id), i = W.indexOf(w), was = { ...w }, d = b.dataset.do;
+  if (d === 'again') { if (w.k === 'pay') { w.up = false; w.at = at(3); list(); return ui.toast('Reminder sent to Mason Plumbing. Waiting 3 more days', { kind: 'good' }); } pane('Hello Priya,\n\nDid you see my message about 14 January? 11:30 am is still free until Monday.\n\nImogen'); $('#body').focus(); return; }
+  if (d === 'more') { w.up = false; w.at = at(3); } if (d === 'drop') W.splice(i, 1); list();
+  ui.toast(d === 'more' ? `Comes back ${shortDay(w.at)} if nobody answers` : `Not waiting for ${w.k === 'pay' ? 'this payment' : 'a reply'} any more`, { action: 'Undo', onAction() { d === 'drop' ? W.splice(i, 0, was) : Object.assign(w, was); list(); } });
+};
+function answer() { const w = W.find((x) => x.id === 'mail'); w.ok = 'Priya replied today, 4:12 pm. No reminder needed'; list(); ui.say(w.ok); }
+function silence() { const w = W.find((x) => x.id === 'mail'); day = w.at / DAY | 0; w.t = shortDay(0); W.forEach((x) => { if (x.at <= w.at && !x.ok) x.up = true; }); W.find((x) => x.id === 'inv')?.up && (W.find((x) => x.id === 'inv').n = 13); list(); ui.say('No reply. The message is back on top'); }
+$('#answer').onclick = answer; $('#silence').onclick = silence;
+document.addEventListener('ui:state', () => queueMicrotask(() => { pane(); if (ui.state && ui.state !== 'default') { post(); done(); if (ui.state === 'answered') answer(); if (ui.state === 'no-reply') silence(); } if (ui.state === 'empty') { W.length = 0; pane(); } list(); }));
+</script>
+</body>
+</html>

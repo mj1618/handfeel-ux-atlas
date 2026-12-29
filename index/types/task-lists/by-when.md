@@ -89,8 +89,8 @@ The same groups with two-line rows. The date button opens the choices, More stan
 - [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - Alternative to [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- Alternative to [Due date chip and menu](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/due-date-chip.md) in Task cards, due dates and priority: A small date button that says Tomorrow, Friday or 5 days late; press it to move the date.
 - Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md) in Transactional emails: Says who gave you which task and until when, shows its text, and has one button to open it.
-- Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,1115 @@
+{
+ "id": "bot-checks",
+ "name": "Bot checks (CAPTCHA)",
+ "section": "auth",
+ "job": "Keep robots out of a form without making people prove much.",
+ "summary": "Tick box, invisible check, email link, full-page check, question, picture grid or slider puzzle.",
+ "usefulness": 60,
+ "aka": [
+  "CAPTCHA",
+  "reCAPTCHA",
+  "hCaptcha",
+  "Turnstile",
+  "I am not a robot",
+  "I am human",
+  "verify you are human",
+  "human verification",
+  "bot protection",
+  "spam protection",
+  "anti-spam",
+  "challenge page",
+  "honeypot",
+  "proof of work"
+ ],
+ "tags": [
+  "security",
+  "spam",
+  "sign-up",
+  "forms",
+  "accessibility"
+ ],
+ "decide": [
+  {
+   "if": "Any public form that robots find: sign-up, contact, comments",
+   "use": "unseen-check",
+   "because": "Nearly everybody passes without doing anything. Only a doubtful visit gets the tick box, so the cost falls on few."
+  },
+  {
+   "if": "You want one visible step that everybody knows, or need the fallback for the invisible check",
+   "use": "tick-box-check",
+   "because": "One press, no reading and no picture. Its failed, expired and not-loaded states are where the work is."
+  },
+  {
+   "if": "The form collects an email address anyway: accounts, newsletters, bookings",
+   "use": "confirm-by-email",
+   "because": "It proves that the address works as well, and there is nothing to solve. It costs a trip to the mailbox."
+  },
+  {
+   "if": "Robots load whole pages: scraping, ticket sales, an attack going on",
+   "use": "full-page-check",
+   "because": "It stops them before the page is built. Switch it on for an attack or for single addresses, not for the whole site for good."
+  },
+  {
+   "if": "A small site with little spam, and no outside service allowed",
+   "use": "simple-question",
+   "because": "An ordinary field that any form can hold. Only simple robots are stopped."
+  },
+  {
+   "if": "A doubtful visit needs a harder test than a tick, on any screen",
+   "use": "picture-puzzle",
+   "because": "People know it. Offer sound and email beside it, because many cannot do it."
+  },
+  {
+   "if": "A doubtful visit needs a harder test, mostly on phones and in several languages",
+   "use": "slider-puzzle",
+   "because": "One drag and hardly any words. Arrows and an email link are needed for those who cannot drag."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "What a person does",
+   "Who gets stuck",
+   "Stops simple robots",
+   "Stops determined robots",
+   "Best place"
+  ],
+  "rows": {
+   "tick-box-check": [
+    "One press",
+    "Private windows and VPNs",
+    "Yes",
+    "Partly",
+    "Above the send button"
+   ],
+   "unseen-check": [
+    "Nothing, mostly",
+    "Doubtful visits only",
+    "Yes",
+    "Partly",
+    "Every public form"
+   ],
+   "confirm-by-email": [
+    "Open a mail, press",
+    "Mail in spam",
+    "Yes",
+    "No, mailboxes are cheap",
+    "Sign-up and newsletters"
+   ],
+   "full-page-check": [
+    "Waits 3 seconds",
+    "Old browsers, cookies off",
+    "Yes",
+    "Partly",
+    "Before a page under attack"
+   ],
+   "simple-question": [
+    "Reads and types",
+    "Trouble with sums or language",
+    "Yes",
+    "No",
+    "Small contact forms"
+   ],
+   "picture-puzzle": [
+    "Looks, picks 3 pictures",
+    "People who see poorly",
+    "Yes",
+    "Less every year",
+    "After a doubtful check"
+   ],
+   "slider-puzzle": [
+    "Drags once",
+    "Shaky hands, poor sight",
+    "Yes",
+    "Less every year",
+    "After a doubtful check, phones"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Press and hold a button for 3 seconds in place of the tick",
+  "Words of the box: \"I am not a robot\", \"I am a person\", \"Verify you are human\"",
+  "Size: full width, normal, or compact for a narrow column",
+  "Where the invisible check says that it runs: a line under the button, or a badge in the corner",
+  "Grid of 9 or 16 pictures, or one large picture cut into squares",
+  "Code by email in place of a link",
+  "A honeypot: a hidden field that only robots fill in. Use it with every option"
+ ],
+ "pitfalls": [
+  "Asking everybody. Check in the background first and ask only the doubtful few.",
+  "No way on after a failed check. A person who cannot pass needs a link by email or somebody to contact.",
+  "A puzzle in sign-in with no other method. WCAG 2.2 asks for a way without solving or remembering anything.",
+  "A sound button as the only other way. It leaves out people who neither see nor hear well.",
+  "Emptying the form when the check fails or runs out.",
+  "A check that runs out while somebody fills in a long form. Start it at the first key, or renew it quietly.",
+  "Deciding in the browser. The server has to verify each result, and accept it once.",
+  "Throwing away a suspicious message without a word. Hold it, or ask for an email link: some of them are people with autofill.",
+  "Distorted letters in a picture. Programs read them better than people do.",
+  "A script from another company with no plan for when it is blocked or down.",
+  "Telling a person \"You are a robot\". Say that the check was not sure."
+ ],
+ "usedIn": [
+  "sign-up",
+  "sign-in",
+  "calls-to-action",
+  "account-recovery"
+ ],
+ "goesWith": [
+  "sign-up",
+  "sign-in",
+  "extra-checks",
+  "sign-in-messages",
+  "calls-to-action"
+ ],
+ "sources": [
+  {
+   "title": "Turnstile widgets",
+   "url": "https://developers.cloudflare.com/turnstile/concepts/widget/",
+   "publisher": "Cloudflare Docs",
+   "howUsed": "Three modes: asks when in doubt, visible without a press, invisible. States: loading, tick box, success, unknown error, timed out, too old a browser.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Interstitial Challenge Pages",
+   "url": "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/",
+   "publisher": "Cloudflare Docs",
+   "howUsed": "A full page before the destination, most people pass by themselves, and the request then goes on to where it was going.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Choosing the type of reCAPTCHA",
+   "url": "https://developers.google.com/recaptcha/docs/versions",
+   "publisher": "Google for Developers",
+   "howUsed": "A score without any question, a tick box, and an invisible badge that asks only suspicious traffic. A low score can lead to another factor or to moderation.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "hCaptcha Accessibility",
+   "url": "https://www.hcaptcha.com/accessibility",
+   "publisher": "hCaptcha",
+   "howUsed": "A text challenge and an account for people who cannot do the picture test.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Friendly Captcha",
+   "url": "https://friendlycaptcha.com/",
+   "publisher": "Friendly Captcha",
+   "howUsed": "A sum solved by the browser starts when somebody begins to fill in the form and is usually done before sending.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Slider CAPTCHA: how it works, limits and selection guide",
+   "url": "https://www.geetest.com/en/article/slider-captcha-top-tool-for-security-and-usability",
+   "publisher": "GeeTest",
+   "howUsed": "Drag a piece into the gap, or a handle to the end. The server compares the position, and there has to be a way on when the drag cannot be done.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "About double opt-in",
+   "url": "https://mailchimp.com/help/about-double-opt-in/",
+   "publisher": "Mailchimp",
+   "howUsed": "Form, then a page that says to check the mail, then a link that adds the contact.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Inaccessibility of CAPTCHA",
+   "url": "https://www.w3.org/TR/turingtest/",
+   "publisher": "W3C",
+   "howUsed": "Sums and word questions shut out some people, sound is often not understood, a honeypot should be tried first, and answers must be read flexibly.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Understanding SC 3.3.8: Accessible Authentication (Minimum)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+   "publisher": "W3C",
+   "howUsed": "No puzzle or memory test without another way in a sign-in. Recognising objects is an exception at the lower level.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Using CAPTCHAs",
+   "url": "https://www.gov.uk/service-manual/technology/using-captchas",
+   "publisher": "GOV.UK Service Manual",
+   "howUsed": "Only on suspicious activity and after other ways were tried: limits on speed, honeypots, watching transactions.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "The Accessibility Problem With Authentication Methods Like CAPTCHA",
+   "url": "https://www.smashingmagazine.com/2025/11/accessibility-problem-authentication-methods-captcha/",
+   "publisher": "Smashing Magazine",
+   "howUsed": "Who gets stuck on pictures, sliders, sound and sums.",
+   "accessed": "2026-12-29",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "tick-box-check",
+   "name": "Tick box: I am not a robot",
+   "usefulness": 60,
+   "idea": "Press one box. It checks for a second, then shows a tick or a way on.",
+   "bestFor": "Sign-up, contact and comment forms that need one visible step, and as the fallback of an invisible check",
+   "avoidWhen": "Most visits can be checked in the background, or the form is used by the same people every day",
+   "tradeoffs": {
+    "gains": [
+     "Everybody knows it, and it takes one press",
+     "Nothing to read, see or solve",
+     "Works with keyboard and screen reader"
+    ],
+    "costs": [
+     "Everybody pays, also the many who needed no check",
+     "Fails more often in private windows and behind VPNs, with no fault of the person",
+     "Trained robots press it too"
+    ]
+   },
+   "seenIn": [
+    "Google reCAPTCHA v2",
+    "Cloudflare Turnstile (when a visit is doubtful)",
+    "Mailchimp sign-up forms"
+   ],
+   "spec": {
+    "anatomy": [
+     "One wide box, at least 68 px high, that is a single button from edge to edge",
+     "Left: a square of 28 px that holds nothing, a spinner, a tick or a warning sign",
+     "Middle: the words \"I am not a robot\", 16 px or more",
+     "Right: a shield with \"Bot check\", so people know what this is. A service puts its own name and privacy link there",
+     "Below the box: one line that explains, only when something needs explaining",
+     "Below that: \"Try again\" and \"Email me a link instead\", only after a failure",
+     "The send button of the form"
+    ],
+    "flow": [
+     "The person presses anywhere on the box, or Space.",
+     "The square turns into a spinner and the words say \"Checking\". It takes about a second.",
+     "Passed: a green tick and \"Checked\".",
+     "Not sure: a warning sign, \"We could not tell\", one line on why this happens, and two ways on.",
+     "\"Email me a link instead\": the box says \"Check your email\". Pressing the link ticks the box in this window.",
+     "The person sends the form. The result is used up, whatever happens next."
+    ],
+    "behaviour": [
+     "The send button stays active. Pressed too early it marks the box, says \"Tick this box, then create your account.\" and puts the focus on the box.",
+     "A pass counts for 2 minutes and once. Then the box is empty again and says so. The form keeps its content.",
+     "If the script does not load within 8 seconds the box says so and offers the same two ways on.",
+     "While it checks and after it passed, more presses do nothing.",
+     "After 2 failures in a row, do not offer a harder test: lead with the email link.",
+     "The server verifies the result. The tick in the browser is only the picture of it."
+    ],
+    "states": [
+     "Before: empty square",
+     "Checking: spinner, box not pressable",
+     "Passed: green square with a tick",
+     "Forgotten: red border and one line, after the form was sent without it",
+     "Ran out: empty again, \"The check ran out after 2 minutes\"",
+     "Not sure: warning sign, reason, two ways on",
+     "Did not load: same shape, other words",
+     "Link sent: envelope, address, how long it works"
+    ],
+    "keyboard": [
+     "Tab: to the box, then to the ways on if they are there",
+     "Space or Enter: start the check",
+     "Enter in a field: sends the form, which marks the box if it is still empty"
+    ],
+    "phone": "Full width, 80 px high. The mark on the right stays small; the words wrap before they shrink. The ways on wrap below each other.",
+    "a11y": [
+     "A button with role=\"checkbox\" and aria-checked. It stays in place while it checks, so the focus is not lost.",
+     "aria-busy while checking. Result and reason are announced, and tied to the box with aria-describedby.",
+     "No time limit on the press itself.",
+     "Never make the picture test the only next step."
+    ],
+    "copy": [
+     "\"I am not a robot\", not \"Verify\"",
+     "After a failure: \"We could not tell\", not \"Verification failed\"",
+     "Say what is safe: \"Nothing you typed is lost.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "In an app nobody is asked: the app store's device check proves a real phone. On the web the same check, full width"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Leave it out. Somebody stands in front of it"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "On a phone line: \"Press 5 to go on\""
+    },
+    {
+     "formFactor": "tv",
+     "ref": "app-authorisation/code-from-another-device",
+     "how": "Do not ask on the TV. Show a code to use on a phone"
+    }
+   ],
+   "alternatives": [
+    "unseen-check",
+    "confirm-by-email",
+    "picture-puzzle"
+   ],
+   "states": [
+    "before",
+    "checking",
+    "passed",
+    "forgotten",
+    "ran-out",
+    "not-sure",
+    "did-not-load",
+    "link-instead"
+   ],
+   "height": 760,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "bot-checks/full-page-check",
+     "as": "alternative"
+    },
+    {
+     "ref": "bot-checks/slider-puzzle",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/auth/bot-checks/tick-box-check.html",
+   "preview": "web/auth/bot-checks/previews/tick-box-check.jpg",
+   "previewSize": [
+    920,
+    704
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/tick-box-check-phone.jpg"
+  },
+  {
+   "id": "unseen-check",
+   "name": "Invisible check in the background",
+   "usefulness": 58,
+   "idea": "Nothing to do: the check runs while you type, and only a doubtful visit is asked.",
+   "bestFor": "Every public form with many honest visitors: sign-up, contact, checkout, comments",
+   "avoidWhen": "You have to show an auditor or a visitor that everybody was checked, or you cannot say on the page what is measured",
+   "tradeoffs": {
+    "gains": [
+     "Nearly all people notice nothing",
+     "No loss on the form",
+     "The harder step falls on few, and only once"
+    ],
+    "costs": [
+     "People do not know that they are measured, so you have to say it",
+     "When it is wrong, the extra step comes as a surprise",
+     "Needs signals from the browser, which privacy tools hide"
+    ]
+   },
+   "seenIn": [
+    "Cloudflare Turnstile (invisible mode)",
+    "Google reCAPTCHA v3",
+    "Friendly Captcha"
+   ],
+   "spec": {
+    "anatomy": [
+     "The form as it would be without a check",
+     "A hidden field that people never see and robots fill in (honeypot)",
+     "The send button",
+     "One quiet line under it: a small shield, \"Checked for robots in the background.\" and \"What is checked\"",
+     "Only for a doubtful visit: \"One more step before we create it.\" and the tick box, between the fields and the button"
+    ],
+    "flow": [
+     "The check starts with the first key in the form and is usually done before the person is.",
+     "The person presses \"Create account\". The button is busy for as long as the check still needs, 1 second at most.",
+     "Looks like a person: the account is created. Nothing was seen of the check.",
+     "Doubtful: nothing is sent. The tick box appears above the button, the focus moves to it, everything typed stays.",
+     "The tick passes: the form is sent by itself, without a second press.",
+     "Looks like a robot: \"Confirm your email to finish\". The account opens with the link, so a person can still get through."
+    ],
+    "behaviour": [
+     "Signals: time on the form, the hidden field, uneven typing and pointer, and a small sum the browser solves.",
+     "Three results: create, ask, hold. Never throw away in silence.",
+     "A filled hidden field alone is not proof: some password managers fill it. It leads to the email link.",
+     "If the check cannot run at all, treat the visit as doubtful, not as a robot.",
+     "A pass is good for this form for 30 minutes and is renewed quietly while the person types.",
+     "\"What is checked\" opens a short note: what is measured, what is not, how long it is kept."
+    ],
+    "states": [
+     "Ordinary visit: only the line under the button",
+     "Sending: busy button",
+     "Doubtful: tick box above the button",
+     "Forgotten: box marked red when the form is sent again without it",
+     "Held: the page asks to confirm by email",
+     "Created"
+    ],
+    "keyboard": [
+     "Enter in the field: send",
+     "Tab never stops at the hidden field",
+     "After a doubtful check: Space ticks the box that has just got the focus"
+    ],
+    "phone": "The same. The tick box is full width and pushes the button down; the page scrolls so that both are in sight above the keyboard.",
+    "a11y": [
+     "The hidden field is outside the tab order, hidden from screen readers and labelled \"Leave this empty\" for the rest.",
+     "When the box appears it gets the focus and is announced: \"One more step.\"",
+     "Do not use typing speed alone: speech input and switch devices look like a robot."
+    ],
+    "copy": [
+     "\"Checked for robots in the background.\"",
+     "\"One more step before we create it.\", not \"Suspicious activity detected\"",
+     "Name what you do not do: \"We do not look at other sites you visit.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "In an app nobody is asked: the app store's device check proves a real phone. On the web the same check, full width"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "A caller is not told. An odd call gets one question from a person"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same in a web view; a desktop app uses its licence or sign-in"
+    }
+   ],
+   "alternatives": [
+    "tick-box-check",
+    "confirm-by-email"
+   ],
+   "states": [
+    "ordinary",
+    "doubtful",
+    "asks-for-a-tick",
+    "looks-like-a-robot",
+    "created"
+   ],
+   "height": 640,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "bot-checks/full-page-check",
+     "as": "alternative"
+    },
+    {
+     "ref": "bot-checks/simple-question",
+     "as": "alternative"
+    },
+    {
+     "ref": "bot-checks/slider-puzzle",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/auth/bot-checks/unseen-check.html",
+   "preview": "web/auth/bot-checks/previews/unseen-check.jpg",
+   "previewSize": [
+    920,
+    384
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/unseen-check-phone.jpg"
+  },
+  {
+   "id": "confirm-by-email",
+   "name": "Confirm by email (double opt-in)",
+   "usefulness": 53,
+   "idea": "No puzzle: the form is kept, and counts once you press the link we mailed you.",
+   "bestFor": "New accounts, newsletters, bookings and comments, where a working address is needed anyway",
+   "avoidWhen": "The person has to go on at once, such as in a checkout, or the form does not ask for an address",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to solve or see, so nobody is shut out by the test",
+     "Proves that the address works and belongs to them",
+     "A typing mistake in the address shows at once"
+    ],
+    "costs": [
+     "A trip to the mailbox, and some do not come back",
+     "Mail lands in spam or comes late",
+     "Robots with their own mailboxes pass, and strangers can be sent a mail: limit how many"
+    ]
+   },
+   "seenIn": [
+    "Mailchimp (double opt-in)"
+   ],
+   "spec": {
+    "anatomy": [
+     "The form with an email field and one line: \"No puzzle. We email you a link to confirm.\"",
+     "After sending: envelope, \"Check your email to finish\", the address in bold",
+     "How long the link works, and that the page can be closed",
+     "Below a line: wait or \"Send it again\", and \"Change the address\"",
+     "The mail: subject \"Confirm your email to open your account\", why it came, one button, what to do if it was not them",
+     "The page behind the link: \"Email confirmed\" and one button to go on"
+    ],
+    "flow": [
+     "The person fills in the form and sends it.",
+     "The entry is stored as not confirmed. The page changes to \"Check your email to finish\".",
+     "They open the mail and press \"Confirm my email\".",
+     "The account opens. If the first page is still open it goes on by itself within 5 seconds.",
+     "Nothing came: after 20 seconds \"Send it again\" appears, 3 mails at most.",
+     "Wrong address: \"Change the address\" brings the form back with everything filled in."
+    ],
+    "behaviour": [
+     "The link works for 24 hours and once. A second press says \"Already confirmed\" and leads to sign-in.",
+     "A link that ran out offers \"Send a new link\" with the entry still there. Entries are deleted after 7 days.",
+     "Mail scanners open links by themselves. The link opens a page, and the button on it confirms, or the first real press does.",
+     "At most 3 mails to one address in an hour, whoever asks.",
+     "If the address has an account already, the page looks the same and the mail says so.",
+     "Until confirmed nothing else happens: no welcome mail, no team message, no place in a booking without saying so."
+    ],
+    "states": [
+     "Form",
+     "Address without an ending: error under the field",
+     "Link sent, waiting",
+     "Send again possible",
+     "Sent 3 times: suggests that the address is wrong",
+     "Link ran out",
+     "Confirmed"
+    ],
+    "keyboard": [
+     "Enter in the field: send",
+     "After each step the focus is on the new heading"
+    ],
+    "phone": "The mail opens in the mail app and the link comes back to a new page, so that page has to make sense alone: who, what was confirmed, one button.",
+    "a11y": [
+     "No time pressure: 24 hours.",
+     "New heading gets the focus after each step.",
+     "The countdown is not read out each second.",
+     "The button in the mail is a real link with words, not a picture."
+    ],
+    "copy": [
+     "\"Check your email to finish\", not \"Verification pending\"",
+     "\"If it was not you, do nothing.\"",
+     "Say what is kept: \"What you filled in is kept until then.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; a link by text message when a number was given"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the mail with its button"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Type the address there, confirm later on the own phone"
+    }
+   ],
+   "alternatives": [
+    "sign-in-messages/check-your-email",
+    "connect-and-verify/email-code",
+    "sign-in/link-by-email",
+    "unseen-check"
+   ],
+   "states": [
+    "link-sent",
+    "form",
+    "address-wrong",
+    "ran-out",
+    "confirmed"
+   ],
+   "height": 640,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "bot-checks/tick-box-check",
+     "as": "alternative"
+    },
+    {
+     "ref": "bot-checks/simple-question",
+     "as": "alternative"
+    },
+    {
+     "ref": "bot-checks/picture-puzzle",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/auth/bot-checks/confirm-by-email.html",
+   "preview": "web/auth/bot-checks/previews/confirm-by-email.jpg",
+   "previewSize": [
+    960,
+    447
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/confirm-by-email-phone.jpg"
+  },
+  {
+   "id": "full-page-check",
+   "name": "Full-page check before the site",
+   "usefulness": 40,
+   "idea": "A page of its own says \"Checking\" for 3 seconds, then takes you where you were going.",
+   "bestFor": "A site under attack, pages that get scraped, ticket and sneaker sales",
+   "avoidWhen": "A single form gets spam. Check the form, not the whole visit",
+   "tradeoffs": {
+    "gains": [
+     "Robots never reach the page, so it costs you nothing to serve",
+     "Covers a whole site with one switch",
+     "Most people press nothing"
+    ],
+    "costs": [
+     "Everybody waits, on the first page they ever see of you",
+     "A person who fails sees nothing of the site, not even how to reach you",
+     "Search engines, screen readers and old browsers need exceptions"
+    ]
+   },
+   "seenIn": [
+    "Cloudflare challenge pages"
+   ],
+   "spec": {
+    "anatomy": [
+     "The address of the site with its mark, so people see where they are",
+     "Title: \"Checking that you are a person\"",
+     "One line: how long, that it goes on by itself, that there is nothing to press",
+     "A bar that fills in about 3 seconds",
+     "Foot: where they were going, and a check number with a copy button",
+     "Only when needed: the tick box, or a list of three ways on with two buttons"
+    ],
+    "flow": [
+     "The person opens a link. This page answers first.",
+     "The bar fills. When the check passes the wanted page opens by itself, with the address and the form data it had.",
+     "Not sure: the title becomes \"One press and you are in\" and the tick box replaces the bar.",
+     "Failed: \"We could not check this browser\", three things that help, \"Check again\" and \"Email me a link\".",
+     "Cookies off: says so, and where to allow them."
+    ],
+    "behaviour": [
+     "A pass is remembered for 24 hours on this device in one cookie. No second check on the next page.",
+     "The check page must not be in the history: Back goes to where the person came from.",
+     "Never load it again by itself more than once. A loop looks like a broken site.",
+     "If the check service is down, let people through.",
+     "The answer code is 403, so that search engines do not store the page. Known search engines are let through.",
+     "The page works without the site's own scripts and styles, and has text for browsers with scripts off."
+    ],
+    "states": [
+     "Checking",
+     "Not sure: tick box",
+     "Failed: three ways on",
+     "Cookies off",
+     "Link sent by email",
+     "Through: the wanted page, unchanged"
+    ],
+    "keyboard": [
+     "Nothing to press while it checks",
+     "Tick box: Space",
+     "Failed: Tab to \"Check again\", \"Email me a link\", \"Copy the check number\""
+    ],
+    "phone": "One column from the top, the same words. The foot wraps into two lines.",
+    "a11y": [
+     "The title gets the focus when it changes, so a screen reader hears each step once.",
+     "The bar is a real progress element with a name.",
+     "People get a phone number and a check number to read out."
+    ],
+    "copy": [
+     "Say how long: \"This takes about 3 seconds.\"",
+     "\"We could not check this browser\", not \"Access denied\"",
+     "Name where they were going: \"Your invoices\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; apps use the device check and show nothing"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Do not use it. TV browsers fail often"
+    }
+   ],
+   "alternatives": [
+    "tick-box-check",
+    "unseen-check",
+    "error-pages"
+   ],
+   "states": [
+    "checking",
+    "asks",
+    "failed",
+    "cookies-off",
+    "through"
+   ],
+   "width": "full",
+   "height": 720,
+   "origin": "sourced",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/bot-checks/full-page-check.html",
+   "preview": "web/auth/bot-checks/previews/full-page-check.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/full-page-check-phone.jpg"
+  },
+  {
+   "id": "simple-question",
+   "name": "Question: a small sum or a word",
+   "usefulness": 36,
+   "idea": "One more field asks \"What is 7 plus 4?\" and takes the answer in figures or words.",
+   "bestFor": "Contact and comment forms of small sites with a little spam and no outside service",
+   "avoidWhen": "Somebody attacks you on purpose, visitors speak many languages, or it guards a sign-in",
+   "tradeoffs": {
+    "gains": [
+     "An ordinary text field: works everywhere, no script needed",
+     "Nothing is measured and nothing goes to another company",
+     "A question about your own trade stops foreign spam well"
+    ],
+    "costs": [
+     "Any language model answers it",
+     "Sums are a real barrier for some people",
+     "Needs a translation, and new questions now and then"
+    ]
+   },
+   "seenIn": [
+    "Described by the W3C as logic puzzles: simple sums, word puzzles and trivia"
+   ],
+   "spec": {
+    "anatomy": [
+     "Small line: \"To keep robots out:\"",
+     "The question as the label, in bold: \"What is 7 plus 4?\"",
+     "A text field",
+     "Help: \"In figures or in words.\"",
+     "\"Another question\""
+    ],
+    "flow": [
+     "The person reads the question and types the answer.",
+     "It is checked when the form is sent, together with the other fields.",
+     "Right: \"Right. You can send the form.\"",
+     "Wrong: the text stays, the line under the field says what to look at.",
+     "Twice wrong: suggests another question, or writing to an address."
+    ],
+    "behaviour": [
+     "Accept \"11\", \"eleven\", \"Eleven.\", with spaces and capitals.",
+     "Sums: only plus and minus, both numbers under 10, answer above 0.",
+     "Word questions name the choices: \"Which of these is a colour: chair, green, Monday?\" Never general knowledge.",
+     "Three kinds: a sum, a word from a list, something visitors know from your page.",
+     "At least 20 questions, changed when spam comes back.",
+     "The right answer is not in the page. The server checks it.",
+     "Write numbers as digits and the sign as a word, so that a screen reader says it properly."
+    ],
+    "states": [
+     "Empty",
+     "Wrong: text kept, reason",
+     "Wrong twice: other question or an address",
+     "Right",
+     "Sent without an answer: \"Answer the question first.\""
+    ],
+    "keyboard": [
+     "Enter: check",
+     "Tab: to \"Another question\""
+    ],
+    "phone": "Full width. The ordinary keyboard, because words are allowed too.",
+    "a11y": [
+     "The question is the label, so it is read with the field.",
+     "Do not use it alone in front of a sign-in: WCAG 2.2, 3.3.8.",
+     "Swap brings the focus back to the field and the new question is announced."
+    ],
+    "copy": [
+     "Say why: \"To keep robots out\"",
+     "\"Add it up once more.\", not \"Incorrect answer\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same field"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Works well by voice: the question is asked and the answer spoken"
+    }
+   ],
+   "alternatives": [
+    "unseen-check",
+    "confirm-by-email"
+   ],
+   "states": [
+    "empty",
+    "wrong",
+    "wrong-twice",
+    "right"
+   ],
+   "height": 440,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/bot-checks/simple-question.html",
+   "preview": "web/auth/bot-checks/previews/simple-question.jpg",
+   "previewSize": [
+    920,
+    382
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/simple-question-phone.jpg"
+  },
+  {
+   "id": "picture-puzzle",
+   "name": "Picture CAPTCHA: pick the pictures",
+   "usefulness": 34,
+   "idea": "Pick every picture with a bicycle out of nine, or listen to numbers instead.",
+   "bestFor": "The second step for a doubtful visit, where robots are worth stopping: free trials, tickets, vouchers",
+   "avoidWhen": "It would be shown to everybody, or in front of a sign-in without another way",
+   "tradeoffs": {
+    "gains": [
+     "People know what to do",
+     "Harder for simple robots than a tick",
+     "No typing"
+    ],
+    "costs": [
+     "People who see poorly cannot do it",
+     "Slow, and edge cases make people doubt themselves",
+     "Image recognition solves it, often better than people"
+    ]
+   },
+   "seenIn": [
+    "Google reCAPTCHA v2 (after the tick)",
+    "hCaptcha"
+   ],
+   "spec": {
+    "anatomy": [
+     "Head in the main colour: \"Pick every picture with\", and the thing in large letters: \"a bicycle\"",
+     "Nine square pictures, 3 by 3",
+     "One line: how many are picked, or what went wrong",
+     "Foot: New pictures, Listen instead, Email me a link instead, and \"Check\" on the right"
+    ],
+    "flow": [
+     "The person presses each picture that fits. It shrinks a little and gets a tick. A second press takes it off.",
+     "\"Check\" compares. All right: \"Checked. You can go on\".",
+     "One missing or one too many: a new set with another thing, \"Not quite. Here is a new set.\"",
+     "After the second miss the line offers a link by email.",
+     "\"Listen instead\": play 5 numbers, type them. \"Email me a link instead\": no test at all."
+    ],
+    "behaviour": [
+     "Always 3 of 9 fit, and each is complete and clear. Never cut one thing across several squares.",
+     "No set comes twice in a row. \"New pictures\" has no limit and does not count as a miss.",
+     "Check with nothing picked: \"Pick every picture with a bicycle first.\" This is no miss.",
+     "At most 2 rounds. A third set in a row makes people leave.",
+     "A pass counts for 2 minutes and once.",
+     "Things everybody in the world knows: bicycle, truck, umbrella, cup. No fire hydrants, no crosswalks.",
+     "The numbers can be played again without end, are read slowly, and may be typed with spaces."
+    ],
+    "states": [
+     "Nothing picked",
+     "Some picked: \"2 picked\"",
+     "Checking: busy button",
+     "Missed once: new set",
+     "Missed twice: link by email offered",
+     "Sound: play, type, wrong numbers keep the text",
+     "Email: link sent",
+     "Passed"
+    ],
+    "keyboard": [
+     "Tab: into the grid, then to the foot",
+     "Arrows, Home, End: move between pictures",
+     "Space: pick or take off",
+     "Enter on \"Check\": compare"
+    ],
+    "phone": "The grid fills the width, each picture 110 px or more. In a dialog it becomes a sheet from below.",
+    "a11y": [
+     "Pictures are named \"Picture 1 of 9\". A description would give the answer away, which is why sound and email have to be there.",
+     "Sound alone is not enough: some people neither see nor hear well. The email link is the way for everybody.",
+     "The picked state has a tick and a border, not only a colour.",
+     "The three small buttons have names and tips."
+    ],
+    "copy": [
+     "\"Pick every picture with a bicycle\", not \"Select all squares containing\"",
+     "\"Not quite. Here is a new set.\", not \"Try again\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "In an app nobody is asked: the app store's device check proves a real phone. On the web the same check, full width"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same grid in a dialog, 400 px wide"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "The sound version: say the five numbers back"
+    }
+   ],
+   "alternatives": [
+    "slider-puzzle",
+    "tick-box-check",
+    "confirm-by-email"
+   ],
+   "states": [
+    "pictures",
+    "one-missed",
+    "second-miss",
+    "by-sound",
+    "by-email",
+    "passed"
+   ],
+   "height": 800,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/bot-checks/picture-puzzle.html",
+   "preview": "web/auth/bot-checks/previews/picture-puzzle.jpg",
+   "previewSize": [
+    448,
+    689
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/picture-puzzle-phone.jpg"
+  },
+  {
+   "id": "slider-puzzle",
+   "name": "Slider CAPTCHA: push the piece into the gap",
+   "usefulness": 30,
+   "idea": "Drag a slider until the puzzle piece sits in the gap of the picture.",
+   "bestFor": "The second step for a doubtful visit, mostly on phones, where one drag beats nine presses",
+   "avoidWhen": "Many visitors use a keyboard or a screen reader, or it guards a sign-in without another way",
+   "tradeoffs": {
+    "gains": [
+     "Fast: one movement",
+     "Hardly any words, so it works in every language",
+     "Pleasant with a thumb"
+    ],
+    "costs": [
+     "Hard with a tremor, a poor trackpad or without sight",
+     "The gap is easy to find for a program; the path of the hand has to be judged too",
+     "Needs arrows and another way, which are often forgotten"
+    ]
+   },
+   "seenIn": [
+    "GeeTest"
+   ],
+   "spec": {
+    "anatomy": [
+     "Head: \"Slide the piece into the gap\"",
+     "A picture, 16 by 9, with a dark gap in the shape of a jigsaw piece and the piece itself at the left edge, at the right height",
+     "A track with a large handle (60 by 46 px), as wide as the picture, with \"Drag, or press the arrows\"",
+     "An arrow button at each end for small steps",
+     "One line of help",
+     "Foot: New picture, Listen instead, Email me a link instead, \"Check\""
+    ],
+    "flow": [
+     "The person drags the handle. The piece follows, only sideways.",
+     "They let go. It is checked at once.",
+     "In the gap: \"Checked. You can go on\". Next to it: a new picture, \"That was not the gap. Try this one.\"",
+     "Without dragging: press the track or the arrow buttons, then \"Check\".",
+     "After the second miss a link by email is offered."
+    ],
+    "behaviour": [
+     "Right means at most 5 px off in a picture of 320 px.",
+     "A drag that ends is checked. A press on the track, a key or an arrow button only moves the piece, so that nobody is judged half way.",
+     "Arrow buttons move 1 in 100 steps, and go on while held.",
+     "Check without having moved: \"Move the piece first.\" This is no miss.",
+     "The gap is never in the first third, or a robot could guess by not moving.",
+     "The server knows the place of the gap and looks at the path: people speed up, overshoot and correct.",
+     "A pass counts for 2 minutes and once."
+    ],
+    "states": [
+     "Start: piece at the left",
+     "Nearly: piece close to the gap, not checked yet",
+     "Checking",
+     "Missed: new picture, piece back at the start",
+     "Missed twice: link by email",
+     "Sound",
+     "Email",
+     "Passed"
+    ],
+    "keyboard": [
+     "Left, Right: small steps",
+     "Page Up, Page Down: large steps",
+     "Home, End: to the ends",
+     "Enter: check"
+    ],
+    "phone": "Picture and track fill the width. The page must not scroll while the handle is dragged. The arrows are 44 px.",
+    "a11y": [
+     "A real range input, so keys and screen readers work.",
+     "It says \"Before the gap\", \"In the gap\" or \"Past the gap\", so it can be done without seeing the picture. If your risk does not allow that, sound and email have to be there.",
+     "WCAG 2.5.7: everything that is dragged also works with single presses.",
+     "WCAG 1.4.11: the edge of the gap is light and dark, so it shows on any picture."
+    ],
+    "copy": [
+     "\"Slide the piece into the gap\", not \"Complete the security verification\"",
+     "\"That was not the gap. Try this one.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "In an app nobody is asked: the app store's device check proves a real phone. On the web the same check, full width"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same, 400 px wide, not across the whole screen"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Leave it out"
+    }
+   ],
+   "alternatives": [
+    "picture-puzzle",
+    "tick-box-check",
+    "unseen-check"
+   ],
+   "states": [
+    "start",
+    "nearly",
+    "missed",
+    "missed-twice",
+    "by-sound",
+    "by-email",
+    "passed"
+   ],
+   "height": 640,
+   "origin": "sourced",
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/bot-checks/slider-puzzle.html",
+   "preview": "web/auth/bot-checks/previews/slider-puzzle.jpg",
+   "previewSize": [
+    448,
+    585
+   ],
+   "previewPhone": "web/auth/bot-checks/previews/slider-puzzle-phone.jpg"
+  }
+ ],
+ "created": "2026-12-29",
+ "linkedFrom": [],
+ "path": "web/auth/bot-checks",
+ "doc": "index/types/bot-checks.md",
+ "devices": [],
+ "review": null
+}

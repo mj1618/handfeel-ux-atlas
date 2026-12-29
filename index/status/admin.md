@@ -23,7 +23,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Signed-in devices `active-sessions` | component | 68 | reviewed | `profile-security` | 1 of 2 | Where my account is signed in, with sign out |
 | Language and region settings `language-region-settings` | page | 68 | reviewed | `language-region-pickers` | 2 of 4 | Language, time zone, date, number and money form |
 | Saved payment methods `payment-methods` | component | 68 | reviewed | `billing-pages` `payment-fields` | 2 of 2 | Add, replace, remove or choose the default card or account |
-| Usage meter `usage-meter` | component | 68 | reviewed | `usage-limits` | 2 of 5 | How much of an allowance is used and when it starts again |
+| Usage meter `usage-meter` | component | 68 | reviewed | `usage-limits` `meters-gauges` | 4 of 5 | How much of an allowance is used and when it starts again |
 | Plan change preview `change-plan-preview` | component | 67 | reviewed | `plan-pickers` | 1 of 2 | What changes, what it costs today and from the next bill |
 | Delete account `delete-account` | flow | 67 | reviewed | `profile-security` | 1 of 5 | Close my account, knowing what goes and until when I can return |
 | Audit log `audit-log` | page | 66 | reviewed | `change-history` | 2 of 6 | Who changed what and when, for checks and disputes |
@@ -55,7 +55,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Custom domain setup `custom-domain` | flow | 58 | built | `connect-and-verify` | 3 of 3 | Use our own web address with this product |
 | Export menu `export-menu` | component | 58 | built | `imports-exports` | 0 of 0 | Takes the list out in a format |
 | Pending invitations `pending-invites` | component | 58 | reviewed | `team-members` | 2 of 2 | Invitations sent but not taken up: send again or cancel |
-| Profile picture chooser `profile-picture` | flow | 58 | mapped |  | 0 of 3 | Take, choose or build a picture for the account |
+| Profile picture chooser `profile-picture` | flow | 58 | built | `picture-fields` | 3 of 3 | Take, choose or build a picture for the account |
 | Role picker `role-picker` | component | 58 | reviewed | `team-members` `permissions` | 2 of 3 | Give someone a role and see what it allows |
 | Settings search `settings-search` | component | 58 | reviewed | `settings-pages` | 1 of 2 | Type a word and jump to the right setting |
 | Integration settings `integration-settings` | page | 57 | built | `integrations` | 1 of 3 | What syncs, in which direction, how often and for whom |
@@ -64,7 +64,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Display density setting `display-density` | component | 56 | built | `display-density` | 5 of 5 | Fit more rows on the screen or give them more air |
 | Monthly or yearly switch `billing-period-switch` | element | 55 | reviewed | `plan-pickers` | 2 of 5 | Show prices per month or year, with the saving |
 | Buy credits `buy-credits` | screen | 55 | reviewed | `usage-limits` | 1 of 3 | Buy more units before they run out |
-| Consent choices in a form `consent-choices` | component | 55 | reviewed | `privacy-choices` `terms-consent` | 3 of 9 | Say yes or no to messages and each use of data, separately |
+| Consent choices in a form `consent-choices` | component | 55 | reviewed | `privacy-choices` `terms-consent` | 4 of 9 | Say yes or no to messages and each use of data, separately |
 | Customer account admin page `customer-account-admin` | page | 54 | built | `admin-panels` | 6 of 7 | One customer in our back office: plan, users, use, and safe actions |
 | Document template settings `document-template-settings` | page | 54 | reviewed | `settings-pages` `printed-documents` | 2 of 3 | Choose the look and contents of invoices, quotes and labels |
 | Notification and email templates `message-templates` | page | 54 | mapped, brief ready |  | 0 of 5 | Change the words of messages the product sends by itself |
@@ -96,7 +96,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Trial bar `trial-bar` | section | 50 | built | `trial-status` | 2 of 3 | Says how long a trial lasts and offers to buy |
 | Apps with access to my account `apps-with-access` | page | 49 | mapped |  | 0 of 3 | See which other products can read or change my things, and stop them |
 | Bank account connection `bank-connection` | flow | 49 | built | `connect-and-verify` | 2 of 5 | Link or prove a bank account |
-| Storage use and clean-up `storage-use` | page | 49 | mapped |  | 0 of 4 | What takes the space and what can go |
+| Storage use and clean-up `storage-use` | page | 49 | mapped |  | 1 of 4 | What takes the space and what can go |
 | Team notification recipients `team-notification-recipients` | page | 49 | reviewed | `notification-preferences` | 1 of 2 | Decide which colleagues hear about orders, errors or requests |
 | AI settings `ai-settings` | page | 48 | mapped |  | 0 of 7 | Which AI functions are on, which model, and what may be used |
 | Credits balance `credits-balance` | component | 48 | reviewed | `usage-limits` | 3 of 5 | What is left, when it runs out, and what used it |
@@ -260,7 +260,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Referral and partner settings `referral-setup` | page | 30 | mapped |  | 0 of 3 | Set rewards for people who bring customers |
 | Simple and advanced mode `simple-advanced-mode` | element | 30 | mapped |  | 0 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
 | Voice and speech settings `speech-settings` | component | 30 | mapped |  | 0 of 5 | Which voice reads or answers, and how fast |
-| App install requests `app-install-requests` | page | 29 | mapped |  | 0 of 2 | Members ask for an add-on, an admin says yes or no |
+| App install requests `app-install-requests` | page | 29 | built | `app-authorisation` | 0 of 2 | Members ask for an add-on, an admin says yes or no |
 | Article limit meter `article-limit-meter` | component | 29 | mapped |  | 0 of 3 | Free reads left before paying |
 | Personal or shared connection `connection-owner` | component | 29 | mapped |  | 0 of 2 | Whose sign-in a connection uses, and what happens when they leave |
 | Open with `open-with` | component | 29 | mapped |  | 0 of 4 | Chooses which app or tool opens this file or link |

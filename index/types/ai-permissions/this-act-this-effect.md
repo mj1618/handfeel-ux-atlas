@@ -95,6 +95,7 @@ One column: email, then the reasons. Send email and Don’t send stay at the bot
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
 - Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Consent with a preview of your data](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/see-what-it-sees.md) in Allow an app to use your account (OAuth consent): Beside each right you see your real projects and names that the app would get.
 
 ## Tested by agents, not by people
 

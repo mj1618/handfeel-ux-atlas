@@ -95,7 +95,7 @@ Large line in 26 px, facts, then the filled button in full width. Under it, two 
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/find-by-reference.md): No account: type the booking number and last name, and that one booking opens.
 - Alternative to [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
-- Alternative to [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- Alternative to [Appointment page before a visit](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/before-your-visit-page.md) in Reminders and appointment reminders: The link in a reminder opens one page: confirm, move or cancel, what to bring, how to get there.
 
 ## Tested by agents, not by people
 

@@ -92,7 +92,8 @@ The line stands upright at the left, one stop below the other. The editor follow
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
-- Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+- Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
+- Alternative to [Remind me if no reply](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/only-if-nobody-answered.md) in Reminders and appointment reminders: Send a message or invoice; it only comes back to you if no reply or payment arrives.
 
 ## Tested by agents, not by people
 

@@ -14,7 +14,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Editor tool palette `editor-tool-palette` | component | 46 | reviewed | `toolbars` | 2 of 6 | Column or bar of tools where one is active |
 | Infinite canvas `infinite-canvas` | component | 45 | mapped |  | 0 of 6 | A surface without edges to pan and zoom over |
 | Automatic photo backup `automatic-photo-backup` | flow | 44 | mapped |  | 0 of 4 | Sends new photos from the phone to the cloud by itself, with what, when and how far |
-| Camera capture `camera-capture` | screen | 44 | mapped |  | 0 of 6 | Live view, shutter, then keep or take again |
+| Camera capture `camera-capture` | screen | 44 | built | `picture-fields` | 4 of 6 | Live view, shutter, then keep or take again |
 | Canvas workspace `canvas-workspace` | component | 44 | mapped |  | 0 of 3 | The surface where the work is drawn, with edges, empty space and what is chosen |
 | Directions planner `directions-planner` | screen | 44 | reviewed | `maps` `team-schedulers` | 2 of 12 | From, to, way of travel and choices |
 | Map controls `map-controls` | component | 44 | mapped |  | 0 of 0 | Zoom, turn north, find me |
@@ -51,7 +51,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Flow chart `flow-chart` | component | 37 | mapped |  | 0 of 4 | Steps and decisions, joined by arrows |
 | New document dialog `new-document-dialog` | component | 37 | mapped |  | 0 of 4 | Choose size, unit and background before starting |
 | On-canvas text editing `on-canvas-text-editing` | component | 37 | mapped |  | 0 of 3 | Click and type in the picture itself |
-| Review shot `review-shot` | component | 37 | mapped |  | 0 of 0 | Look at the photo and keep it or take it again |
+| Review shot `review-shot` | component | 37 | built | `picture-fields` | 0 of 0 | Look at the photo and keep it or take it again |
 | Swatches panel `swatches-panel` | component | 37 | reviewed | `colour-pickers` | 1 of 3 | Named or saved colours to click |
 | Tool options bar `tool-options-bar` | component | 37 | reviewed | `toolbars` | 1 of 4 | Settings of the active tool, changing with the tool |
 | Waveform player `waveform-player` | component | 37 | mapped |  | 0 of 3 | Click the shape of the sound to play from there |
@@ -83,7 +83,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Route on map `route-on-map` | component | 33 | reviewed | `maps` | 1 of 3 | The way between places, drawn |
 | Split view of one document `split-view-of-one-document` | component | 33 | mapped |  | 0 of 0 | The same work at two zooms or two places |
 | Straighten ruler `straighten-ruler` | component | 33 | built | `image-editors` | 1 of 3 | A fine scale to level and turn a picture |
-| Avatar maker `avatar-maker` | component | 31 | mapped |  | 0 of 6 | Build a figure of yourself |
+| Avatar maker `avatar-maker` | component | 31 | built | `picture-fields` | 1 of 6 | Build a figure of yourself |
 | Basemap picker `basemap-picker` | component | 31 | mapped |  | 0 of 2 | Streets, satellite or plain |
 | Bulk create from a sheet `bulk-create-from-a-sheet` | component | 31 | mapped |  | 0 of 2 | Rows of a table become finished designs |
 | Collage maker `collage-maker` | screen | 31 | mapped |  | 0 of 3 | Several pictures in one frame |
@@ -396,7 +396,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Transition picker `transition-picker` | component | 23 | mapped |  | 0 of 3 | How one clip turns into the next |
 | Trip steps with stops `trip-steps-with-stops` | screen | 23 | mapped |  | 0 of 0 | Each leg, platform and change of a journey |
 | Variable font axis sliders `variable-font-axis-sliders` | component | 23 | mapped |  | 0 of 0 | Weight, width and slant as sliders |
-| Voting on a board `voting-on-a-board` | component | 23 | mapped |  | 0 of 0 | Everyone gets a few votes, counted at the end |
+| Voting on a board `voting-on-a-board` | component | 23 | built | `polls` | 0 of 0 | Everyone gets a few votes, counted at the end |
 | Word guess grid `word-guess-grid` | component | 23 | mapped |  | 0 of 0 | Five letters, colours tell how near |
 | 3D measuring tool `3d-measuring-tool` | component | 22 | mapped |  | 0 of 0 | Press points or faces to read sizes |
 | 3D print slicer `3d-print-slicer` | screen | 22 | mapped |  | 0 of 0 | Place models, set, slice and check the time |

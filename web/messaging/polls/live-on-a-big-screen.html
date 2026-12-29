@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live audience poll</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .stage { max-width: 1240px; padding-block: var(--sp-6); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+  .cap { margin-bottom: var(--sp-2) !important; color: var(--text-muted); font-size: var(--fs-13); }
+  .screen { display: flex; flex-direction: column; min-height: 520px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .screen__join { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-20); line-height: 32px; } .screen__join b { font-variant-numeric: tabular-nums; letter-spacing: .04em; } .screen__join > span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-16); }
+  .screen h2 { margin: var(--sp-6) 0; font-size: clamp(24px, 3vw, 36px); line-height: 1.2; font-weight: var(--fw-strong); text-wrap: balance; }
+  .bars { display: grid; gap: var(--sp-5); margin: 0; padding: 0; list-style: none; }
+  .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); align-items: baseline; font-size: clamp(16px, 1.7vw, 22px); line-height: 1.3; } .bars b { font-variant-numeric: tabular-nums; }
+  .bars .bar { grid-column: 1 / -1; height: 20px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .bars i { display: block; height: 100%; width: 0; background: color-mix(in oklab, var(--text-muted) 70%, var(--surface)); transition: width var(--dur-3) var(--ease-out); } .bars .is-top i { background: var(--primary); } .bars .is-top { font-weight: var(--fw-strong); }
+  .screen__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-6); } .screen__foot > p { flex: 1 1 200px; color: var(--text-muted); font-size: var(--fs-16); }
+  .phone { min-height: 520px; padding: var(--sp-6) var(--sp-4) var(--sp-4); border: 1px solid var(--line-press); border-radius: 28px; }
+  .phone h3 { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .phone .muted { margin-top: 4px; color: var(--text-muted); } .phone form { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .phone .ui-input { height: 56px; font-size: 24px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  .votes { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .votes button { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .votes button > span { flex: 1; min-width: 0; } .votes .ui-icon { visibility: hidden; } .votes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .votes [aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .votes [aria-pressed="true"] .ui-icon { visibility: visible; color: var(--accent); } .votes button:disabled { cursor: default; color: var(--text-muted); }
+  .sw { display: none; margin-bottom: var(--sp-4); }
+  @media (max-width: 860px) { .sw { display: flex; } .sw > button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .two:not([data-show=screen]) > .is-screen, .two[data-show=screen] > .is-phone { display: none; } .phone { border: 0; padding: 0; } .screen { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Live audience poll</h1>
+  <div class="ui-segment sw" role="group" aria-label="Look at"><button aria-pressed="true" data-value="phone">Your phone</button><button aria-pressed="false" data-value="screen">The big screen</button></div>
+  <div class="two" id="two">
+    <section class="is-screen" aria-label="The big screen"><p class="cap">The big screen: bars grow as votes arrive</p>
+      <div class="screen"><p class="screen__join"><span>Go to <b>vote.harlow.example</b></span><span>Code <b>417 209</b></span><span id="in"></span></p><h2>What should we build next?</h2><ul class="bars" id="bars"></ul>
+        <div class="screen__foot"><p id="count"></p><button class="ui-btn" id="hide" type="button" data-ui-key="h">Hide result</button><button class="ui-btn ui-btn--primary" id="stop" type="button" data-ui-key="s">Stop voting</button></div></div></section>
+    <section class="is-phone" aria-label="Your phone"><p class="cap">Your phone: enter the code, press an answer</p><div class="phone" id="phone"></div></section>
+  </div>
+</main>
+<script>
+const C = ['Automatic payment reminders', 'Customer portal', 'Faster search', 'Export to Excel'], ROOM = 48, CODE = '417209', $ = (id) => document.getElementById(id);
+// The order in which the room votes, so that the demo runs the same way every time
+const NEXT = '1210213121021301210122110231012'.split('').map(Number);
+let n, at, mine, joined, over, hidden, offline, timer;
+$('bars').innerHTML = C.map((c) => `<li><span>${c}</span><b></b><span class="bar"><i></i></span></li>`).join('');
+const sum = () => n.reduce((a, b) => a + b, 0);
+function screen() {
+  const all = sum(), top = Math.max(...n); $('in').textContent = `${ROOM} people here`;
+  [...$('bars').children].forEach((li, i) => { const p = all ? Math.round(n[i] / all * 100) : 0; li.classList.toggle('is-top', !hidden && all > 0 && n[i] === top); li.querySelector('b').textContent = hidden || !all ? '' : `${p}%`; li.querySelector('i').style.width = `${hidden ? 0 : p}%`; });
+  const wins = C.filter((_, i) => n[i] === top);
+  $('count').textContent = over ? `Voting is closed. ${wins.length > 1 ? `Tie: ${wins.join(' and ')}` : `${wins[0]} won`}, ${top} of ${all} votes.` : all ? `${all} of ${ROOM} voted${hidden ? '. The result is hidden.' : ''}` : 'Waiting for the first vote';
+  $('hide').textContent = hidden ? 'Show result' : 'Hide result'; $('hide').hidden = over; $('stop').textContent = over ? 'Vote again' : 'Stop voting';
+}
+function phone(focus) {
+  const p = $('phone');
+  if (!joined) {
+    p.innerHTML = `<h3>Join the vote</h3><p class="muted">The code is on the big screen.</p><form novalidate><div class="ui-field"><label class="ui-label" for="code">Code</label><input class="ui-input" id="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-describedby="ce"><p class="ui-error" id="ce" role="alert" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Join</button><p class="muted">No account and no name needed.</p></form>`;
+    const f = p.querySelector('form'), c = $('code'), err = (t) => { $('ce').hidden = !t; $('ce').querySelector('span').textContent = t; t ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'); };
+    c.addEventListener('input', () => err('')); f.addEventListener('submit', (e) => { e.preventDefault(); const v = c.value.replace(/\D/g, ''); if (v !== CODE) { err(v.length < 6 ? 'The code has 6 numbers.' : 'No vote has this code. Check the big screen.'); c.focus(); return; } joined = true; phone(true); }); return;
+  }
+  p.innerHTML = `<h3 tabindex="-1">What should we build next?</h3><p class="muted" role="status"></p><div class="votes">${C.map((c, i) => `<button type="button" data-i="${i}"><span>${c}</span>${ui.icon('check')}</button>`).join('')}</div>`; press(); ui.settle(p.querySelector('.votes')); if (focus) p.querySelector('h3').focus();
+}
+function press() { if (!joined) return; $('phone').querySelectorAll('.votes button').forEach((b, i) => { b.setAttribute('aria-pressed', mine === i); b.disabled = over; }); $('phone').querySelector('[role=status]').textContent = over ? 'Voting is closed. Look at the big screen.' : offline && mine !== null ? 'No connection. We keep your vote and send it when you are back.' : mine === null ? 'Press one answer.' : 'Your vote is in. Press another to change it.'; }
+$('phone').addEventListener('click', (e) => { const b = e.target.closest('.votes button'); if (!b || over) return; const i = +b.dataset.i; if (!offline) { if (mine !== null) n[mine]--; n[i]++; } mine = i; press(); screen(); });
+$('hide').addEventListener('click', () => { hidden = !hidden; screen(); });
+$('stop').addEventListener('click', () => { if (over) { n = [0, 0, 0, 0]; at = 0; mine = null; over = false; hidden = false; run(); } else { over = true; hidden = false; clearInterval(timer); } press(); screen(); });
+document.querySelector('.sw').addEventListener('ui:change', (e) => { $('two').dataset.show = e.detail.value; });
+function run() { clearInterval(timer); timer = setInterval(() => { if (hf.paused || over || at >= NEXT.length) return; n[NEXT[at++]]++; screen(); }, 1100); }
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(timer); n = [3, 6, 4, 1]; at = 0; mine = null; joined = s !== 'default'; over = false; hidden = false; offline = s === 'offline';
+  if (s === 'first-vote') n = [0, 0, 0, 0]; if (s === 'hidden') { hidden = true; n = [9, 14, 10, 3]; } if (s === 'closed') { n = [11, 18, 12, 4]; mine = 1; over = true; } if (offline) mine = 2;
+  if (s === 'hidden') mine = 0; phone(); screen(); if (!over && s !== 'first-vote') run(); });
+</script>
+</body>
+</html>

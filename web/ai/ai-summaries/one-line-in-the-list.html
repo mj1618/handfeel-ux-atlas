@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-line summaries in a list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the conversation and the source buttons: the same in every option of this type ---- */
+  body { background: var(--surface); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .talk { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; } .talk li { scroll-margin: 90px; border-radius: var(--r-md); } .talk li:focus { outline: 0; } .talk li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; } .talk .ui-comment__body { max-width: 68ch; }
+  .s.is-found { background: color-mix(in oklab, var(--warn) 26%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 26%, var(--surface)); border-radius: 2px; }
+  .src { display: inline; padding: 1px 7px; margin: 0 1px; border: 0; border-radius: 9px; background: var(--wash-2); color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 18px; white-space: nowrap; cursor: pointer; position: relative; } .src:hover { background: var(--wash-3); color: var(--text); } .src[aria-current="true"] { background: var(--wash-accent); color: var(--accent); } .src::after { content: ""; position: absolute; inset: -4px 0; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .by > .end { margin-left: auto; display: flex; gap: 4px; } .ai { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; margin: 0; } .ai .ui-icon { color: var(--text-muted); }
+  .back { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; box-shadow: var(--shadow); } .word { display: flex; gap: 8px; align-items: flex-start; } .word .ui-icon { flex: none; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); }
+  @media (max-width: 640px) { .src { padding-block: 4px; line-height: 26px; } .src::after { inset: -8px 0; } }
+  /* ---- this option ---- */
+  .room { max-width: 920px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 16px; } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .bar h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .list > li { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto 16px; gap: 2px 20px; align-items: start; width: 100%; padding: 14px 8px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row > .ui-two { min-width: 0; } .row time { color: var(--text-muted); font-size: var(--fs-13); } .row > .ui-icon { margin-top: 2px; color: var(--text-muted); transition: rotate var(--dur-2); } .row[aria-expanded="true"] > .ui-icon { rotate: 180deg; } .is-new .row b { font-weight: var(--fw-strong); } .row b { font-weight: var(--fw-regular); }
+  .line { min-width: 0; line-height: 22px; overflow-wrap: anywhere; } .line .ui-icon { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; color: var(--text-muted); } .line.is-words { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .line.is-quiet { color: var(--text-muted); }
+  .why { padding: 2px 44px 18px 218px; display: grid; gap: 10px; } .why blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--line-press); line-height: 22px; } .why footer { font-size: var(--fs-13); color: var(--text-muted); } .why h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .why .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 700px) { .room { padding: 16px 16px 32px; } .row { grid-template-columns: minmax(0, 1fr) auto 16px; padding: 14px 0; } .row > .line { grid-row: 2; grid-column: 1 / -1; padding-right: 8px; } .why { padding: 0 0 18px; } } @media (prefers-reduced-motion: reduce) { .row > .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><div class="bar"><h1>Customer conversations</h1><span class="ui-segment" role="group" aria-label="Second line" id="kind"><button data-value="sum" aria-pressed="true">AI summary</button><button data-value="words" aria-pressed="false">Last message</button></span></div><ul class="list" id="list"></ul></main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+/* who, company, time, messages, new, summary, last message as written, the words behind the summary */
+const LIST = [
+  ['Ailsa McKinnon', 'Bellbird Interiors', '9:05 am', 17, 1, 'Asks for 4 more oak chairs at the same price. The rest of the order comes on 4 January.', 'Wonderful, then we do not need the loan chairs. One more thing: could we have 4 more of the oak chairs for the small meeting room, at the same price?', [['Ailsa, today 9:05 am', 'Could we have 4 more of the oak chairs for the small meeting room, at the same price?'], ['Priya, today 8:32 am', 'I will bring them on 4 January together with the tabletop.']]],
+  ['Tomas Lindqvist', 'Northgate Dental Care', '8:51 am', 6, 1, 'Wants to cancel unless the cabinets arrive this week.', 'Hello Malik, I hope you had a good Christmas. We are back since this morning and I have just been through my emails. I still cannot see a delivery date for our cabinets.', [['Tomas, today 8:51 am', 'If you cannot get them here by Thursday, I am afraid we will have to cancel.']]],
+  ['Grace Oyelaran', 'Ridgeway Primary School', '8:20 am', 4, 1, 'Approved the quote for 60 stools. Needs the invoice dated before 31 December.', 'Thanks for your patience, the board met last week and I have been waiting for the minutes. Here they are, with all the attachments.', [['Grace, today 8:20 am', 'The board has approved quote Q-0318 for 60 stools.'], ['Grace, today 8:20 am', 'It has to be on an invoice from this year, so dated 31 December at the latest.']]],
+  ['Clara Whitlock', 'Whitlock and Daughters', 'Thu', 1, 0, null, 'Received, thank you.', null, 'short'],
+  ['Yusuf Demir', 'Harbour Bakery', 'Thu', 9, 0, 'Two of six bar stools wobble. He chose new ones over a refund, and Priya ordered them.', 'Ok great.', [['Yusuf, Wed 2:14 pm', 'Two of the six wobble, even on a flat floor.'], ['Yusuf, Thu 9:02 am', 'New ones please, no refund.'], ['Priya, Thu 9:30 am', 'Ordered, they ship on 5 January.']]],
+  ['Hanna Brandt', 'Fernhill Guest House and Conference Centre', 'Wed', 12, 0, 'Moved the delivery to February because their building work is late. No exact date yet.', 'I will let you know as soon as the builders tell me more, but please do not hold your breath, it has been like this since October.', [['Hanna, Wed 11:05 am', 'The builders need until the end of January, so nothing before February please.']]],
+  ['Peter Novak', 'Novak Legal', 'Tue', 3, 0, null, 'Please keep the content of this conversation confidential.', null, 'private'],
+];
+let kind = 'sum', open = -1, writing = false;
+function line(r, i) { if (r[8] === 'short') return `<span class="line">${esc(r[6])}</span>`; if (kind === 'words') return `<span class="line is-words">${esc(r[6])}</span>`; if (r[8] === 'private') return `<span class="line is-quiet">${icon('lock', 'sm')}Private, so AI does not read it</span>`; if (writing && r[4]) return '<span class="line" role="img" aria-label="Summary is being written"><span class="ui-skel" style="width:80%;margin-top:6px"></span></span>'; return `<span class="line">${icon('sparkle', 'sm')}<span class="ui-sr">AI summary: </span>${esc(r[5])}</span>`; }
+function why(r) { return `<div class="why">${r[7] && !(writing && r[4]) ? `<h2>The words behind it</h2>${r[7].map(([w, t]) => `<blockquote>${esc(t)}<footer>${w}</footer></blockquote>`).join('')}` : `<blockquote>${esc(r[6])}<footer>Last message</footer></blockquote>`}<div class="acts"><button class="ui-btn ui-btn--sm" data-do="open">Open conversation, ${r[3]} ${r[3] === 1 ? 'message' : 'messages'}</button>${r[7] && !(writing && r[4]) ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="wrong">Summary is wrong</button>' : ''}</div></div>`; }
+function draw() { $('#list').innerHTML = LIST.map((r, i) => `<li class="${r[4] ? 'is-new' : ''}"><button type="button" class="row" data-i="${i}" aria-expanded="${i === open}"><span class="ui-two ui-two--wrap"><b>${r[0]}${r[4] ? '<span class="ui-sr">, new,</span>' : ''}</b><small>${r[1]}</small></span>${line(r, i)}<time class="ui-num">${r[2]}</time>${icon('chevron-down', 'sm')}</button>${i === open ? why(r) : ''}</li>`).join(''); }
+$('#list').onclick = (e) => { const b = e.target.closest('.row'), d = e.target.closest('[data-do]')?.dataset.do; if (b) { const i = +b.dataset.i; open = open === i ? -1 : i; draw(); $(`[data-i="${i}"]`).focus(); }
+  if (d === 'open') ui.toast(`${LIST[open][0]}: the conversation opens at its newest message`); if (d === 'wrong') { const i = open, r = LIST[i], was = [...r]; r[8] = 'short'; r[7] = null; draw(); $(`[data-i="${i}"]`).focus(); ui.toast('Summary removed. The last message is shown.', { action: 'Undo', onAction() { was.length = 8; r.length = 0; r.push(...was); draw(); } }); } };
+$('#list').onkeydown = (e) => { const all = $$('.row'), i = all.indexOf(document.activeElement); if (e.key === 'Escape' && open >= 0) { const o = open; open = -1; draw(); $(`[data-i="${o}"]`).focus(); } if (i < 0) return; const to = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key]; if (to !== undefined && all[to]) { e.preventDefault(); all[to].focus(); } };
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { kind = ui.state === 'last-message' ? 'words' : 'sum'; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); open = ui.state === 'default' || ui.state === 'words-open' ? (ui.state === 'default' ? -1 : 1) : -1; writing = ui.state === 'being-written'; draw(); });
+</script>
+</body>
+</html>

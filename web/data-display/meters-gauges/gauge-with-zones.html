@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge with zones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1040px; margin: 0 auto; padding: 40px 32px 48px; }
+  .stage h2, .stage h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .stage p { margin: 0; }
+  .hero { display: grid; gap: var(--sp-6); width: 100%; max-width: 640px; margin: 0 auto; } .hero h2 { font-size: var(--fs-16); line-height: 24px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 40px; }
+  .form { display: grid; gap: 12px; align-content: start; min-width: 0; } .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word { display: inline-flex; align-items: flex-start; gap: 6px; } .word .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .is-warn > .ui-icon { color: var(--warn); } .is-bad > .ui-icon { color: var(--bad); } .is-good > .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .stage { gap: 32px; padding: 20px 16px 32px; } .try { grid-template-columns: minmax(0, 1fr); } }
+  /* ---- this option ---- */
+  .hero { max-width: 560px; } .g { display: grid; justify-items: center; gap: 4px; min-width: 0; text-align: center; } .g svg { display: block; width: 100%; max-width: var(--d, 380px); overflow: visible; }
+  .g path { fill: none; stroke-width: 14; stroke: color-mix(in oklab, var(--z) 26%, var(--surface)); } .g path.is-on { stroke: var(--z); } .g .needle { stroke: none; fill: var(--text); transform: rotate(var(--deg)); transform-origin: 100px 100px; transition: transform var(--dur-3) var(--ease-out); } .g .hub { fill: var(--text); } .g text { fill: var(--text-muted); font: 9px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .z-good { --z: var(--good); } .z-ok { --z: var(--accent); } .z-warn { --z: var(--warn); } .z-bad { --z: var(--bad); } .z-none { --z: var(--text-muted); }
+  .hero .g > h2 { margin-bottom: 12px; } .g .fig { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .g .say { font-size: var(--fs-16); line-height: 24px; } .g .say b { font-weight: var(--fw-strong); }
+  .g--sm .fig { font-size: var(--fs-20); line-height: 28px; } .g--sm .say { font-size: var(--fs-14); line-height: 20px; } .g--sm text { font-size: 14px; } .g--sm path { stroke-width: 18; }
+  .zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; } .zones li { display: grid; gap: 2px; padding: 8px 12px; border-top: 4px solid color-mix(in oklab, var(--z) 26%, var(--surface)); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .zones li.is-on { border-color: var(--z); color: var(--text); } .zones b { font-size: var(--fs-14); font-weight: var(--fw-regular); } .zones .is-on b { font-weight: var(--fw-strong); }
+  .line { display: grid; gap: 8px; } .line__track { position: relative; display: flex; gap: 2px; height: 10px; } .line__track > i { flex: var(--n) 1 0; background: color-mix(in oklab, var(--z) 26%, var(--surface)); } .line__track > i.is-on { background: var(--z); } .line__track > i:first-child { border-radius: 5px 0 0 5px; } .line__track > i:last-of-type { border-radius: 0 5px 5px 0; } .line__track > span { position: absolute; left: var(--at); top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .line__ends { position: relative; height: 16px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .line__ends > span { position: absolute; } .line__top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; } .line__top b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .zones li { padding: 8px 0; } } @media (prefers-reduced-motion: reduce) { .g .needle { transition: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="hero" aria-label="First reply time"><div class="g" id="main"></div><ul class="zones" id="zones" aria-label="Zones"></ul>
+    <label class="try"><span>Try another value</span><input class="ui-range" id="try" type="range" min="0" max="10" step="0.1"></label></section>
+  <section class="forms" id="forms" aria-label="All states"></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const n = (v, d = 1) => v.toLocaleString('en-AU', { maximumFractionDigits: d }), cash = (v) => '$' + n(v, 0);
+const word = (tone, text) => `<span class="word is-${tone}">${tone === 'plain' ? '' : icon(tone === 'good' ? 'check-circle' : 'alert', 'sm')}<span>${text}</span></span>`;
+const slide = (el, fn) => { const set = () => { el.style.setProperty('--v', (el.value - el.min) / (el.max - el.min) * 100 + '%'); fn(+el.value); }; el.addEventListener('input', set); set(); return (v) => { el.value = v; set(); }; };
+/* A scale is its end and its zones; each zone has the value where it stops. A value on a border belongs to the better zone. */
+const REPLY = { name: 'First reply time, last 7 days', max: 8, unit: ' h', zones: [{ to: 2, name: 'Fast', tone: 'good' }, { to: 4, name: 'On target', tone: 'ok' }, { to: 8, name: 'Slow', tone: 'bad' }] };
+const COVER = { name: 'Stock on hand', max: 60, unit: ' days', zones: [{ to: 10, name: 'Too little', tone: 'bad' }, { to: 40, name: 'Healthy', tone: 'good' }, { to: 60, name: 'Too much', tone: 'warn' }] };
+const SCORE = { name: 'Customer satisfaction', max: 100, unit: '', zones: [{ to: 50, name: 'Poor', tone: 'bad' }, { to: 75, name: 'Fair', tone: 'warn' }, { to: 100, name: 'Good', tone: 'good' }] };
+const zoneOf = (s, v) => v === null ? null : s.zones.find((z) => v <= z.to) || s.zones.at(-1), full = (s, v) => v > s.max ? `Over ${s.max}${s.unit}` : n(v) + s.unit;
+const pt = (a, r) => { const t = Math.PI * (1 - a); return [(100 + r * Math.cos(t)).toFixed(2), (100 - r * Math.sin(t)).toFixed(2)]; };
+function gauge(s, v, { small = false, none = 'No reading' } = {}) {
+  const on = zoneOf(s, v), gap = 0.006; let from = 0;
+  const arcs = s.zones.map((z) => { const a = from / s.max + (from ? gap : 0), b = z.to / s.max - (z.to < s.max ? gap : 0); from = z.to; return `<path class="z-${v === null ? 'none' : z.tone} ${z === on ? 'is-on' : ''}" d="M${pt(a, 82)} A82 82 0 0 1 ${pt(b, 82)}"/>`; }).join('');
+  const marks = [0, ...s.zones.map((z) => z.to)].map((x) => { const [px, py] = pt(x / s.max, x === 0 || x === s.max ? 82 : 97), end = x === 0 || x === s.max; return small && !end ? '' : `<text x="${px}" y="${end ? (small ? 118 : 113) : py}" text-anchor="${end || Math.abs(px - 100) < 12 ? 'middle' : px < 100 ? 'end' : 'start'}">${x}</text>`; }).join('');
+  return `<svg viewBox="0 0 200 ${small ? 122 : 116}" ${v === null ? `role="img" aria-label="${s.name}: ${none}"` : `role="meter" aria-label="${s.name}" aria-valuemin="0" aria-valuemax="${s.max}" aria-valuenow="${Math.min(v, s.max)}" aria-valuetext="${full(s, v)}, ${on.name}"`}>${arcs}${marks}${v === null ? '' : `<polygon class="needle" points="100,96.6 32,100 100,103.4" style="--deg:${Math.min(1, v / s.max) * 180}deg"/><circle class="hub" cx="100" cy="100" r="6"/>`}</svg>`;
+}
+const block = (s, v, o = {}) => `<div class="g g--sm" style="--d:200px">${gauge(s, v, { small: true, ...o })}<p class="fig">${v === null ? (o.none || 'No reading') : full(s, v)}</p><p class="say">${o.say ?? `<b>${zoneOf(s, v).name}</b>`}</p><p class="ui-small ui-muted">${s.name}</p></div>`;
+const main = $('#main'); main.innerHTML = `<h2>${REPLY.name}</h2><div id="dial" style="width:100%;display:grid;justify-items:center"></div><p class="fig" id="fig"></p><p class="say" id="say"></p>`;
+$('#zones').innerHTML = [['Fast', 'up to 2 h', 'good'], ['On target', '2 to 4 h', 'ok'], ['Slow', 'over 4 h', 'bad']].map(([a, b, t]) => `<li class="z-${t}"><b>${a}</b><span class="num">${b}</span></li>`).join('');
+const set = slide($('#try'), (v) => { const z = zoneOf(REPLY, v), needle = $('.needle', main);
+  if (needle) { const t = document.createElement('div'); t.innerHTML = gauge(REPLY, v); const a = $('svg', t), b = $('#dial svg'); ['aria-valuenow', 'aria-valuetext'].forEach((k) => b.setAttribute(k, a.getAttribute(k))); $$('path', b).forEach((p, i) => p.classList.toggle('is-on', REPLY.zones[i] === z)); needle.style.setProperty('--deg', Math.min(1, v / REPLY.max) * 180 + 'deg'); } else $('#dial').innerHTML = gauge(REPLY, v);
+  $('#fig').textContent = full(REPLY, v); $('#say').innerHTML = `<b>${z.name}</b>${v > 4 ? `, ${n(v - 4)} h over the target of 4 h` : v > 2 ? ', the target is 4 h' : ''}`; $$('#zones li').forEach((li, i) => li.classList.toggle('is-on', REPLY.zones[i] === z)); $$('#zones li').forEach((li, i) => REPLY.zones[i] === z ? li.setAttribute('aria-current', 'true') : li.removeAttribute('aria-current')); });
+document.addEventListener('ui:state', () => set({ fast: 1.4, slow: 6.2, 'off-the-scale': 9.5 }[ui.state] ?? 3.2));
+const line = (s, v) => { const z = zoneOf(s, v); let f = 0; return `<div class="line"><div class="line__top"><h3>${s.name}</h3><span class="num"><b>${n(v)}</b>, ${z.name.toLowerCase()}</span></div><div class="line__track" role="meter" aria-label="${s.name}" aria-valuemin="0" aria-valuemax="${s.max}" aria-valuenow="${v}" aria-valuetext="${v}, ${z.name}" style="--at:${v / s.max * 100}%">${s.zones.map((x) => { const w = x.to - f; f = x.to; return `<i class="z-${x.tone} ${x === z ? 'is-on' : ''}" style="--n:${w}"></i>`; }).join('')}<span></span></div><div class="line__ends">${[0, ...s.zones.map((x) => x.to)].map((x) => `<span style="left:${x / s.max * 100}%;translate:-${x / s.max * 100}% 0">${x}</span>`).join('')}</div></div>`; };
+$('#forms').innerHTML = [
+  ['Good in the middle, bad at both ends', block(COVER, 24)], ['Too low', block(COVER, 6)], ['Off the scale: the needle stops, the number says so', block(REPLY, 9.5)],
+  ['More is better', block(SCORE, 82)], ['No reading: no needle', block(REPLY, null, { say: 'No new tickets in the last 7 days' })],
+  ['Straight, where height is short', line(SCORE, 82) + '<div style="height:12px"></div>' + line({ ...SCORE, name: 'Delivery score' }, 61)],
+].map(([c, h]) => `<div class="form"><p class="cap">${c}</p>${h}</div>`).join('');
+</script>
+</body>
+</html>

@@ -91,8 +91,8 @@ The same single column. Questions keep the quote above the answer. In the folded
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
-- Alternative to [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- Alternative to [Check typed details first](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/details-first-check.md) in Identity verification (ID and selfie): Type name, birth date and address. An ID is asked for only if records do not agree.
+- Alternative to [Autofill from a chosen record](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/autofill-from-record.md) in Fields that depend on other fields: Choose a customer and their email, terms and address fill in, each still open to change.
+- Alternative to [Returning customer: check and confirm](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/known-customer.md) in Booking details forms and widgets: Everything is filled in already; read it, change a line if you must, confirm in one press.
 
 ## Tested by agents, not by people
 

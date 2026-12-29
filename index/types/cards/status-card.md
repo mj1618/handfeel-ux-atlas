@@ -91,3 +91,4 @@ One column, 16 px from the edges, the same order. The button has the full width 
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- Alternative to [Project card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/project-card.md) in Task cards, due dates and priority: Name, state, the latest update in one sentence, progress, end date and people of one project.

@@ -11,7 +11,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, property-screen
-- Parts: invoice-editors, integrations, getting-paid, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
+- Parts: invoice-editors, dependent-fields, integrations, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
 
 ## CRM: contacts, deals, quotes
 
@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: invoice-editors, kanban, text-editors, toolbars, comments, gantt, emoji-icon-pickers, inspections
+- Parts: invoice-editors, text-editors, toolbars, comments, task-project-creation, gantt, emoji-icon-pickers, inspections
 
 ## Booking: appointments, reservations, calendars
 
@@ -56,7 +56,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, local-business-pages, people-directories, review-management, health-screen, health-record-pages
-- Parts: timelines, hero-designs, event-editors, working-hours, team-schedulers, maps, rosters, quizzes
+- Parts: timelines, hero-designs, working-hours, team-schedulers, reminders, maps, rosters, quizzes
 
 ## Education: courses, lessons, students
 

@@ -94,9 +94,9 @@ A sheet from the bottom with the same rows. After Copy link offer the share shee
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Separate link for each person](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-per-person.md): Everybody gets their own link. See whose was opened and switch off just one.
 - [Share menu](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
+- Alternative to [Shared file page with top bar](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/shared-file-page.md) in Shared link and password pages: The document is on the page at once. A slim bar says who shared it and has Download.
 - Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md) in Media library pages: You see named sets with a cover first; open one to see, add and share its pictures.
-- Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
-- Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md) in Roles and permissions: Give extra access until a set day or hour. It ends by itself.
+- Alternative to [Password-protected page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/password-protected-page.md) in Shared link and password pages: Says what it is and who sent it, then asks for the one password they gave you.
 
 ## Tested by agents, not by people
 

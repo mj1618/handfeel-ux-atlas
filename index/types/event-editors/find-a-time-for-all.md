@@ -95,8 +95,9 @@ The people fold into one line. Best times in two columns come first, then the gr
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- Alternative to [Date poll](https://mj1618.github.io/handfeel-ui-library/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
 - Alternative to [Suggested staff and times](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
-- Alternative to [Propose new times](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists/suggest-another-time.md) in Bookings list for staff: Answer a request with up to three free times; the customer confirms one with a press.
+- Alternative to [Availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/polls/paint-free-hours.md) in Polls and date polls: Drag over the hours you are free. The darkest hours suit the most people.
 
 ## Tested by agents, not by people
 

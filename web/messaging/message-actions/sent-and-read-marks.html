@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read receipts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(720px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .feed { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .msg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg__who { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .msg__who b { font-weight: var(--fw-strong); } .msg__who time, .msg__who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .msg__text { margin: 0; overflow-wrap: anywhere; }
+  .write { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; }
+  .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .cap + p { min-height: 40px; margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .box { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .wide { width: min(1160px, 100%); }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); } .cap + p { min-height: 0; } .wide { width: min(480px, 100%); } }
+  .talk { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 288px; padding: var(--sp-3) var(--sp-3) var(--sp-4); }
+  .ui-bubble { max-width: 88%; margin-top: 8px; } .ui-bubble--me + .ui-bubble--me { margin-top: 4px; }
+  .in { display: inline-flex; align-items: center; gap: 3px; float: right; margin: 5px 0 -3px 10px; font-size: var(--fs-12); line-height: 16px; }
+  .in .ui-icon, .two { width: 18px; height: 16px; } .in.is-read { font-weight: var(--fw-strong); } .two { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .t-ticks .ui-bubble--me { background: var(--surface-2); color: var(--text); } .t-ticks .in { color: var(--text-muted); } .t-ticks .in.is-read svg { color: var(--accent); stroke-width: 2.4; }
+  .under { align-self: flex-end; display: flex; align-items: center; gap: 6px; min-height: 20px; margin: 4px 2px 0; color: var(--text-muted); font-size: var(--fs-12); }
+  .faces { align-self: flex-end; display: inline-flex; align-items: center; min-height: 28px; margin: 2px -4px 0 0; padding: 2px 4px; border: 0; border-radius: 14px; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); cursor: pointer; } .faces:hover { background: var(--wash-1); } .faces .ui-avatar + .ui-avatar { margin-left: -5px; box-shadow: 0 0 0 2px var(--surface); }
+  .fail { align-self: flex-end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; margin-top: 4px; color: var(--bad); font-size: var(--fs-13); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 10px var(--sp-3); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-12); list-style: none; } .key li { display: inline-flex; align-items: center; gap: 4px; } .key .is-read svg { color: var(--accent); stroke-width: 2.4; }
+  .write { padding: var(--sp-5) 0 0; border: 0; } .write .ui-field { flex: 1; min-width: 0; }
+  .who { width: 260px; } .who h3 { margin: 0 0 4px; font-size: var(--fs-13); } .who ul { margin: 0 0 12px; padding: 0; list-style: none; } .who ul:last-child { margin: 0; } .who li { display: flex; align-items: center; gap: 8px; min-height: 32px; } .who time { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .talk { min-height: 0; } .faces { min-height: 44px; } }
+</style>
+</head>
+<body>
+<h1 class="ui-sr">Read receipts, three ways</h1>
+<main>
+  <div class="three">
+    <section class="t-ticks"><h2 class="cap">Ticks</h2><p>On every message you sent. For chats with one person.</p><div class="box"><div class="talk" id="ticks" role="log" aria-label="Chat with ticks"></div><ul class="key" id="key" aria-label="What the ticks mean"></ul></div></section>
+    <section><h2 class="cap">Words</h2><p>Under your last message only. Nothing to learn.</p><div class="box"><div class="talk" id="words" role="log" aria-label="Chat with words"></div><ul class="key"><li>Sending</li><li>Sent</li><li>Delivered</li><li>Read, with the time</li></ul></div></section>
+    <section><h2 class="cap">Faces</h2><p>Each face stands at the last message that person read. For groups.</p><div class="box"><div class="talk" id="faces" role="log" aria-label="Group chat with faces"></div><ul class="key"><li>Press the faces to see who read it and when</li></ul></div></section>
+  </div>
+  <form class="write wide" id="write"><div class="ui-field"><label class="ui-label" for="text">Send a message to all three and watch the marks</label><input class="ui-input" id="text" placeholder="Write a message" autocomplete="off"></div><button class="ui-btn ui-btn--lg ui-btn--primary">Send</button></form>
+</main>
+<div class="ui-popover who" id="who" popover aria-label="Who has read this message"></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], priya: ['Priya Raman', 'PR', 5], tom: ['Tom Whitaker', 'TW', 4] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+/* stage: 0 sending, 1 sent, 2 delivered, 3 read, -1 failed */
+const TWO = '<svg class="two" viewBox="0 0 22 16" aria-hidden="true"><path d="m2 9 3.6 3.6L13 4.6M10.4 12l.6.6 7.6-8"/></svg>';
+const MARK = [ui.icon('clock', 'sm'), ui.icon('check', 'sm'), TWO, TWO], WORD = ['Sending', 'Sent', 'Delivered', 'Read'];
+const M = [{ me: 0, x: 'Can the delivery come on Thursday?', t: '9:02 am' }, { me: 1, x: 'Yes, between 1 and 3 pm.', t: '9:05 am', s: 3, r: '9:06 am' }, { me: 1, x: 'Who will be there to open the side door?', t: '9:07 am', s: 2 }];
+const readBy = { malik: [1, '9:06 am'], rosa: [2, '9:08 am'], priya: [2, '9:15 am'], tom: [-1, ''] }; let off = false, open = null;
+$('#key').innerHTML = WORD.map((w, i) => `<li class="${i === 3 ? 'is-read' : ''}">${MARK[i]}${w}</li>`).join('');
+const again = (i) => `<div class="fail"><span>Not sent. The connection dropped.</span><button class="ui-btn ui-btn--sm" data-again="${i}">Try again</button></div>`;
+function draw() {
+  const lastMe = M.findLastIndex((m) => m.me);
+  $('#ticks').innerHTML = M.map((m, i) => `<div class="ui-bubble ${m.me ? 'ui-bubble--me' : ''}">${esc(m.x)} <span class="in ${m.s === 3 ? 'is-read' : ''}">${m.t}${m.me && m.s >= 0 ? `${MARK[m.s]}<span class="ui-sr">${WORD[m.s]}</span>` : ''}</span></div>${m.s === -1 ? again(i) : ''}`).join('');
+  $('#words').innerHTML = M.map((m, i) => `<div class="ui-bubble ${m.me ? 'ui-bubble--me' : ''}">${esc(m.x)}</div>${m.s === -1 ? again(i) : i === lastMe ? `<div class="under">${m.s === 3 ? `Read ${m.r}` : WORD[m.s]}${off && m.s === 2 ? '. Rosa has read receipts turned off' : ''}</div>` : ''}`).join('');
+  $('#faces').innerHTML = M.map((m, i) => { const w = Object.keys(readBy).filter((p) => readBy[p][0] === i); return `<div class="ui-bubble ${m.me ? 'ui-bubble--me' : ''}">${esc(m.x)}</div>${m.s === -1 ? again(i) : w.length ? `<button class="faces" data-who="${i}" data-ui-popover="who" data-ui-align="end" aria-label="Last message read by ${w.map((p) => P[p][0]).join(', ')}. See all">${w.map((p) => face(p, 'ui-avatar--xs')).join('')}</button>` : i === lastMe ? `<div class="under">${m.s < 2 ? WORD[m.s] : 'Delivered'}</div>` : ''}`; }).join('');
+}
+function who(i) { const yes = Object.keys(readBy).filter((p) => readBy[p][0] >= i), no = Object.keys(readBy).filter((p) => readBy[p][0] < i); $('#who').innerHTML = `<h3>Read by ${yes.length} of ${yes.length + no.length}</h3><ul>${yes.map((p) => `<li>${face(p, 'ui-avatar--sm')}${P[p][0]}<time>${readBy[p][0] === i ? readBy[p][1] : 'Earlier'}</time></li>`).join('')}</ul>${no.length ? `<h3>Not yet</h3><ul>${no.map((p) => `<li>${face(p, 'ui-avatar--sm')}${P[p][0]}</li>`).join('')}</ul>` : ''}`; }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) who(+b.dataset.who); }, true);
+const at = (ms, f) => setTimeout(f, ms), step = (i, s) => { M[i].s = s; if (s === 3) { M[i].r = '9:21 am'; M.forEach((m, k) => { if (m.me && k < i && m.s < 3 && m.s > 0) { m.s = 3; m.r = '9:21 am'; } }); } draw(); };
+function send(i) {
+  step(i, 0); if (!navigator.onLine) return at(800, () => step(i, -1));
+  at(700, () => step(i, 1)); at(1700, () => step(i, 2)); const see = (p) => { if (readBy[p][0] < i) { readBy[p] = [i, '9:21 am']; $('#who').matches(':popover-open') ? 0 : draw(); } };
+  at(3400, () => { if (!off) step(i, 3); see('rosa'); ui.say('Read by Rosa'); }); at(4300, () => see('malik')); at(5400, () => see('priya'));
+}
+$('#write').onsubmit = (e) => { e.preventDefault(); const v = $('#text').value.trim(); if (!v) return; M.push({ me: 1, x: v, t: '9:20 am', s: 0 }); $('#text').value = ''; if (M.length > 5) { const n = M.length - 5; M.splice(0, n); Object.values(readBy).forEach((r) => { r[0] = Math.max(-1, r[0] - n); }); } send(M.length - 1); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (b) { send(+b.dataset.again); $('#text').focus(); } });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'read') { M[2].s = 3; M[2].r = '9:15 am'; readBy.malik = [2, '9:12 am']; readBy.tom = [2, '9:31 am']; }
+  if (ui.state === 'not-sent') M.push({ me: 1, x: 'Please answer by noon.', t: '9:20 am', s: -1 }); if (ui.state === 'receipts-off') off = true;
+  draw(); if (ui.state === 'who-read') $('[data-who="2"]').click();
+}));
+draw();
+</script>
+</body>
+</html>

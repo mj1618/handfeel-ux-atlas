@@ -87,9 +87,9 @@ The same list. Thumbs up and Reply move into the menu behind three dots, which s
 - [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/new-messages-line.md) in Message actions, replies and read receipts: A line shows where you stopped reading, and a button counts what is still below.
 - Alternative to [Date divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/date-divider.md) in Dividers and grouping: The day stands once on a line between the rows, and stays in view as you scroll.
 - Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
-- Alternative to [Unread divider](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/unread-line.md) in Dividers and grouping: A coloured line above the first new message, and a button that takes you to it.
 
 ## Tested by agents, not by people
 

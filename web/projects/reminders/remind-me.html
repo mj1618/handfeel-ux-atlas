@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remind me menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { width: min(680px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top h1, .top h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); width: min(1080px, 100%); } .pair > section { min-width: 0; } .pair .stage { width: 100%; }
+  .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); width: min(520px, 100%); } }
+  .item { display: flex; align-items: center; gap: var(--sp-3); min-height: 68px; padding: 8px var(--sp-3) 8px var(--sp-4); border-bottom: 1px solid var(--line); } .item:last-child { border: 0; } .item__main { flex: 1; min-width: 0; } .item__main p { margin: 0; overflow-wrap: anywhere; } .item.is-done .item__main > p:first-child { color: var(--text-muted); text-decoration: line-through; }
+  .items { margin: 0; padding: 0; list-style: none; } .set { display: inline-flex; align-items: center; gap: 6px; } .set .ui-icon { color: var(--accent); } .set + .ui-muted { margin-left: 0; }
+  .bell { flex: none; } .bell.is-set { color: var(--accent); }
+  .ui-menu { min-width: 300px; } .pick { width: 300px; } .pick .ui-field { margin-bottom: var(--sp-4); } #ok { width: 100%; } .pick h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .pick { width: auto; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="top"><h1>My tasks</h1><span class="ui-small ui-muted" id="n"></span></header>
+  <ul class="items" id="items"></ul>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Remind me"></div>
+<div class="ui-popover ui-popover--sheet pick" id="pick" popover aria-label="Pick a day and time"><form id="form"><h2>Pick a day and time</h2>
+  <div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="at">Time</label><div class="ui-combo" data-ui-time="30" data-min="7am" data-max="8pm" id="atbox"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="at" data-value="9:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div><p class="ui-error" id="late" hidden><i data-ui-icon="alert sm"></i><span>That time has passed. Pick one after 2:41 pm</span></p></div>
+  <button class="ui-btn ui-btn--primary" id="ok">Remind me</button></form></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* times are minutes from midnight of today, Monday 28 December 2026; it is 2:41 pm */
+const DAY = 1440, NOW = 14 * 60 + 41, D = ui.date, clock = (m) => { const t = ((m % DAY) + DAY) % DAY, h = (t / 60) | 0; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayOf = (m) => D.addDays(D.today(), Math.floor(m / DAY)), longDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, shortDay = (m) => { const d = dayOf(m); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const when = (m) => { const n = Math.floor(m / DAY); return `${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : shortDay(m)}, ${clock(m)}`; };
+const toMin = (text) => { const r = /(\d+)(?::(\d+))?\s*(am|pm)/i.exec(text ?? ''); return r ? (r[1] % 12) * 60 + +(r[2] ?? 0) + (/pm/i.test(r[3]) ? 720 : 0) : null; };
+const dayNo = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+const T = [
+  { id: 1, x: 'Call Priya Raman about her invoice', s: 'INV-2046, $318.40', at: null },
+  { id: 2, x: 'Send Mason Plumbing the new price list', s: 'Asked for by email this morning', at: DAY + 540 },
+  { id: 3, x: 'Order more treatment towels', s: 'Two packs left', at: null },
+  { id: 4, x: 'Check that the lift in the Quay Street building has been repaired before the first patients come in', s: 'Building manager: Tom Whitaker', at: null }];
+let cur = null; const of = (id) => T.find((t) => t.id === +id), menu = $('#menu'), li = (id) => $(`.item[data-id="${id}"]`);
+const second = (t) => t.done ? 'Done' : t.at != null ? `<span class="set">${ui.icon('bell', 'sm')}Reminder ${when(t.at).replace(/^T/, 't')}</span>` : esc(t.s);
+function draw() {
+  if (!$('.item')) $('#items').innerHTML = T.map((t) => `<li class="item" data-id="${t.id}"><input class="ui-check ui-check--lg" type="checkbox" aria-label="Done: ${esc(t.x)}"><div class="item__main"><p>${esc(t.x)}</p><p class="ui-small ui-muted" data-second></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon bell" data-ui-menu="menu" data-ui-align="end"><i data-ui-icon="bell"></i></button></li>`).join('');
+  T.forEach((t) => { const x = li(t.id), b = $('.bell', x), s = second(t); x.classList.toggle('is-done', !!t.done); if ($('[data-second]', x).innerHTML !== s) $('[data-second]', x).innerHTML = s; b.classList.toggle('is-set', t.at != null); b.hidden = !!t.done; b.setAttribute('aria-label', t.at != null ? `Change the reminder, ${when(t.at)}: ${t.x}` : `Remind me: ${t.x}`); });
+  const n = T.filter((t) => t.at != null && !t.done).length; $('#n').textContent = n ? `${n} reminder${n > 1 ? 's' : ''} set` : '';
+}
+/* only times that still lie ahead; "Later today" goes after 5 pm */
+const quick = () => [...(NOW < 16 * 60 ? [['sun', 'Later today', 17 * 60]] : []), ['arrow-right', 'Tomorrow', DAY + 540], ['calendar', 'Next week', 7 * DAY + 540]];
+function fill(t) { menu.innerHTML = `<div class="ui-menu__label">${t.at != null ? `Reminder ${when(t.at).replace(/^T/, 't')}` : 'Remind me'}</div>` + quick().map(([i, w, m]) => `<button class="ui-menu__item" data-m="${m}"><i data-ui-icon="${i}"></i><span>${w}</span><span class="ui-menu__end">${m < DAY ? clock(m) : `${shortDay(m)}, ${clock(m)}`}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-pick><i data-ui-icon="clock"></i><span>Pick a day and time</span></button>${t.at != null ? '<button class="ui-menu__item" data-off><i data-ui-icon="bell-off"></i><span>Remove reminder</span></button>' : ''}`; }
+function set(t, m) { const was = t.at; t.at = m; draw(); $('.bell', li(t.id)).focus(); ui.toast(m == null ? 'Reminder removed' : `Reminder set for ${when(m).replace(/^T/, 't')}`, { action: 'Undo', onAction() { t.at = was; draw(); } }); }
+draw();
+for (const ev of ['click', 'keydown']) document.addEventListener(ev, (e) => { const b = e.target.closest?.('.bell'); if (b && (ev === 'click' || /Arrow/.test(e.key))) { cur = of(b.closest('.item').dataset.id); fill(cur); } }, true);
+menu.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const bell = $('.bell', li(cur.id)); ui.hide(menu); if ('pick' in b.dataset) { $('#late').hidden = true; ui.show($('#pick'), bell, { align: 'end' }); return $('#day').focus(); } set(cur, 'off' in b.dataset ? null : +b.dataset.m); });
+$('#items').addEventListener('change', (e) => { const t = of(e.target.closest('.item').dataset.id), was = t.at; t.done = e.target.checked; if (t.done) t.at = null; else t.at = t.was ?? null; t.was = was; draw(); if (t.done && was != null) ui.say('Done. Its reminder is removed'); });
+$('#form').onsubmit = (e) => { e.preventDefault(); const d = $('#daybox').uiValue, h = toMin($('#atbox').uiValue || $('#at').value); if (!d) return $('#day').focus(); if (h == null) return $('#at').focus(); const m = dayNo(d) * DAY + h; $('#late').hidden = m > NOW; if (m <= NOW) return $('#at').focus(); ui.hide($('#pick')); set(cur, m); };
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (!ui.state || ui.state === 'default') $('.bell', li(1)).click(); if (ui.state === 'set') { of(1).at = 17 * 60; draw(); } if (ui.state === 'change') $('.bell', li(2)).click();
+  if (ui.state === 'pick-a-time') { cur = of(1); ui.show($('#pick'), $('.bell', li(1)), { align: 'end' }); }
+}));
+</script>
+</body>
+</html>

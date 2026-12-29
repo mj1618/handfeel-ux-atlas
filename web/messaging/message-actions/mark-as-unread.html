@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark as read or unread</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px 16px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(720px, 100%); min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .feed { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .msg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg__who { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .msg__who b { font-weight: var(--fw-strong); } .msg__who time, .msg__who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .msg__text { margin: 0; overflow-wrap: anywhere; }
+  .write { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .three > section { display: flex; flex-direction: column; min-width: 0; }
+  .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .cap + p { min-height: 40px; margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .box { display: flex; flex: 1; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .wide { width: min(1160px, 100%); }
+  @media (max-width: 860px) { .three { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); } .cap + p { min-height: 0; } .wide { width: min(480px, 100%); } }
+  .stage { flex-direction: row; width: min(1000px, 100%); height: min(560px, calc(100dvh - 48px)); overflow: hidden; } .pane { display: flex; flex-direction: column; min-width: 0; } .pane--list { flex: 0 0 420px; border-right: 1px solid var(--line); } .pane--open { flex: 1; }
+  .rows { flex: 1; min-height: 0; margin: 0; padding: 0; overflow: auto; list-style: none; }
+  .chat { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--line); } .chat:hover { background: var(--wash-1); } .chat.is-open { background: var(--wash-accent); }
+  .chat__go { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; min-height: 64px; padding: 8px var(--sp-4) 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .chat__go > .ui-two { flex: 1; } .chat__go:focus-visible { outline-offset: -2px; } .chat__go time { align-self: flex-start; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .is-new .ui-two > span { font-weight: var(--fw-strong); } .is-new .ui-two small { color: var(--text); }
+  .dot { display: grid; place-items: center; flex: none; width: 40px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; } .dot::before { content: ''; width: 10px; height: 10px; border: 2px solid transparent; border-radius: 50%; } .is-new .dot::before { border-color: var(--accent); background: var(--accent); } .chat:not(.is-new):is(:hover, :focus-within) .dot::before { border-color: var(--line-field); } .dot:hover::before { box-shadow: 0 0 0 4px var(--wash-2); }
+  .tick { display: grid; place-items: center; flex: none; width: 40px; height: 48px; }
+  .top .ui-count { margin-left: 6px; } .bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px var(--sp-4); border-top: 1px solid var(--line); } .bulk p { flex: 1; margin: 0; white-space: nowrap; }
+  .scroll { flex: 1; min-height: 0; overflow: auto; } .msg .go { position: absolute; top: 4px; right: 12px; visibility: hidden; } .msg:hover .go, .msg:focus-within .go, .go[aria-expanded="true"] { visibility: visible; } .msg { padding-right: 52px; }
+  .new { display: flex; align-items: center; gap: 10px; margin: 6px var(--sp-4); color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-strong); } .new::before, .new::after { content: ''; flex: 1; height: 1px; background: currentColor; } .new::before { flex: 0 1 32px; }
+  .none { margin: auto; padding: 24px; color: var(--text-muted); text-align: center; } #back { display: none; }
+  @media (max-width: 860px) { .pane--list { flex: 1; border: 0; } .pane--open { display: none; } .stage.has-open .pane--list { display: none; } .stage.has-open .pane--open { display: flex; } #back { display: inline-flex; } .stage { max-width: 480px; } }
+  @media (hover: none), (max-width: 640px) { .dot { width: 44px; } .chat .dot::before { border-color: var(--line-field); } .msg .go { visibility: visible; top: 0; right: 4px; min-width: 44px; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <section class="pane pane--list" aria-label="Messages">
+    <header class="top"><h1>Messages<span class="ui-count ui-count--accent" id="n"></span></h1><button class="ui-btn ui-btn--sm ui-btn--ghost" id="pick" aria-pressed="false">Select</button><button class="ui-btn ui-btn--sm" id="all">Mark all as read</button></header>
+    <ul class="rows" id="rows"></ul>
+    <div class="bulk" id="bulk" data-ui-foot hidden><p id="picked"></p><button class="ui-btn ui-btn--sm" data-bulk="read">Mark as read</button><button class="ui-btn ui-btn--sm" data-bulk="unread">Mark as unread</button></div>
+  </section>
+  <section class="pane pane--open" id="open" aria-label="Conversation"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="from"><i data-ui-icon="mail"></i><span>Mark as unread from here</span></button><button class="ui-menu__item" id="copy"><i data-ui-icon="copy"></i><span>Copy text</span></button></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], priya: ['Priya Raman', 'PR', 5], tom: ['Tom Whitaker', 'TW', 4] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+/* from: number of the first unread message, or null when all is read */
+const C = [
+  { id: 'a', n: 'Order 4182, Bellwether Cafe', t: '9:18 am', from: 2, m: [['me', '9:01 am', 'Order 4182 goes out this week, 12 boxes.'], ['malik', '9:05 am', 'Thursday morning is full. Any time after 1 pm works.'], ['rosa', '9:16 am', 'They said yes to between 1 and 3 pm.'], ['rosa', '9:18 am', 'Please wait with the invoice, the date changes too.']] },
+  { id: 'b', n: 'Priya Raman', p: 'priya', t: '9:12 am', from: 1, m: [['me', '8:50 am', 'Did Riverside Vets call back?'], ['priya', '9:12 am', 'Yes. They want to know when their chairs arrive.']] },
+  { id: 'c', n: 'Malik Osei', p: 'malik', t: '8:55 am', from: null, m: [['malik', '8:40 am', 'I am out until 10.'], ['malik', '8:42 am', 'Can you check the freight for Mason Plumbing?'], ['me', '8:55 am', 'Will do after the stocktake.']] },
+  { id: 'd', n: 'Front desk', t: 'Yesterday', from: 0, m: [['tom', 'Yesterday, 5:02 pm', 'A parcel for you is at the desk.']] },
+  { id: 'e', n: 'Rosa Lind', p: 'rosa', t: 'Friday', from: null, m: [['rosa', 'Friday, 4:10 pm', 'City Print paid invoice 2046.'], ['me', 'Friday, 4:12 pm', 'Great, thank you.']] },
+  { id: 'f', n: 'Tom Whitaker', p: 'tom', t: 'Friday', from: null, m: [['tom', 'Friday, 2:30 pm', 'The stocktake starts at 8 on Monday.']] }];
+let open = null, picking = false, sel = new Set(), held = null; const of = (id) => C.find((c) => c.id === id);
+const copyOf = () => C.map((c) => c.from), back = (s) => { C.forEach((c, i) => { c.from = s[i]; }); list(); show(); };
+/* going unread again starts at the last message somebody else wrote */
+const last = (c) => { const i = c.m.findLastIndex((m) => m[0] !== 'me'); return i < 0 ? null : i; };
+function list() {
+  $('#rows').innerHTML = C.map((c) => { const u = c.from != null, m = c.m.at(-1); return `<li class="chat ${u ? 'is-new' : ''} ${c.id === open && !picking ? 'is-open' : ''}" data-id="${c.id}">${picking ? `<label class="tick"><input class="ui-check" type="checkbox" ${sel.has(c.id) ? 'checked' : ''} aria-label="Select ${esc(c.n)}"></label>` : `<button class="dot" data-ui-tip="${u ? 'Mark as read' : 'Mark as unread'}" aria-label="${u ? 'Mark as read' : 'Mark as unread'}: ${esc(c.n)}"></button>`}<button class="chat__go" ${c.id === open ? 'aria-current="true"' : ''}>${c.p ? face(c.p) : `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${c.n.slice(0, 2).toUpperCase()}</span>`}<span class="ui-two"><span>${esc(c.n)}${u ? '<span class="ui-sr">, unread</span>' : ''}</span><small>${m[0] === 'me' ? 'You: ' : ''}${esc(m[2])}</small></span><time>${c.t}</time></button></li>`; }).join('');
+  const n = C.filter((c) => c.from != null).length; $('#n').textContent = n; $('#n').hidden = !n; $('#n').setAttribute('aria-label', `${n} unread`); $('#all').toggleAttribute('disabled', !n); $('#bulk').hidden = !picking; $('#picked').textContent = sel.size ? `${sel.size} selected` : 'Select conversations'; $$('#bulk button').forEach((b) => { b.disabled = !sel.size; });
+}
+function show() {
+  const c = open && of(open); $('#stage').classList.toggle('has-open', !!c); if (!c) { $('#open').innerHTML = '<p class="none">Open a conversation, or press the dot beside it to mark it as read or unread.</p>'; return; }
+  $('#open').innerHTML = `<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to messages"><i data-ui-icon="chevron-left"></i></button><h1 class="ui-truncate" tabindex="-1">${esc(c.n)}</h1><button class="ui-btn ui-btn--sm" id="toggle">${held ? 'Mark as read' : 'Mark as unread'}</button></header><div class="scroll"><ul class="feed">${c.m.map((m, i) => `${c.line === i ? `<li class="new">${held ? 'Unread from here' : 'New'}</li>` : ''}<li class="msg">${face(m[0])}<div><div class="msg__who"><b>${P[m[0]][0]}</b><time>${m[1]}</time></div><p class="msg__text">${esc(m[2])}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm go" data-i="${i}" data-ui-menu="more" data-ui-align="end" aria-label="Actions for the message from ${P[m[0]][0]}, ${m[1]}"><i data-ui-icon="more"></i></button></li>`).join('')}</ul></div>`;
+}
+function enter(id) { const c = of(id); open = id; held = null; C.forEach((x) => { x.line = null; }); c.line = c.from; c.from = null; list(); show(); if (matchMedia('(max-width: 860px)').matches) $('#open h1').focus(); else $(`[data-id="${id}"] .chat__go`).focus(); }
+function unread(c, i) { c.from = i; if (c.id === open) { held = true; c.line = i; show(); } list(); }
+function read(c) { c.from = null; if (c.id === open) { held = null; c.line = null; show(); } list(); }
+$('#rows').addEventListener('click', (e) => {
+  const x = e.target.closest('.chat'); if (!x) return; const c = of(x.dataset.id);
+  if (picking) { if (e.target.closest('.chat__go')) { sel.has(c.id) ? sel.delete(c.id) : sel.add(c.id); list(); $(`[data-id="${c.id}"] .chat__go`).focus(); } return; }
+  if (e.target.closest('.dot')) { const u = c.from != null; u ? read(c) : unread(c, last(c)); ui.say(`${c.n} marked as ${u ? 'read' : 'unread'}`); $(`[data-id="${c.id}"] .dot`).focus(); } else enter(c.id);
+});
+$('#rows').addEventListener('change', (e) => { const id = e.target.closest('.chat').dataset.id; e.target.checked ? sel.add(id) : sel.delete(id); list(); $(`[data-id="${id}"] input`).focus(); });
+$('#rows').addEventListener('keydown', (e) => { const x = e.target.closest('.chat'); if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const n = e.key === 'ArrowUp' ? x.previousElementSibling : x.nextElementSibling; n && $('.chat__go', n).focus(); } if (e.key.toLowerCase() === 'u' && !e.metaKey && !e.ctrlKey && !picking) { e.preventDefault(); const go = e.target.matches('.chat__go'); $('.dot', x).click(); if (go) $(`[data-id="${x.dataset.id}"] .chat__go`).focus(); } });
+const pick = (on) => { picking = on; sel.clear(); $('#pick').setAttribute('aria-pressed', on); $('#pick').textContent = on ? 'Cancel' : 'Select'; $('#all').hidden = on; list(); };
+$('#pick').onclick = () => pick(!picking); $('#bulk').onclick = (e) => { const b = e.target.closest('[data-bulk]'); if (!b) return; const s = copyOf(), n = sel.size, u = b.dataset.bulk === 'unread'; C.forEach((c) => { if (sel.has(c.id)) { c.from = u ? c.from ?? last(c) : null; if (c.id === open) { held = u || null; c.line = c.from; } } }); pick(false); show(); $('#pick').focus(); ui.toast(`${n} marked as ${u ? 'unread' : 'read'}`, { action: 'Undo', onAction: () => back(s) }); };
+$('#all').onclick = () => { const s = copyOf(), h = held, n = C.filter((c) => c.from != null).length; C.forEach((c) => { c.from = null; }); held = null; if (open) of(open).line = null; list(); show(); $('#pick').focus(); ui.toast(`${n} marked as read`, { action: 'Undo', ms: 10000, onAction() { held = h; if (h) of(open).line = s[C.indexOf(of(open))]; back(s); } }); };
+let at = 0; $('#open').addEventListener('click', (e) => { const g = e.target.closest('.go'); if (g) at = +g.dataset.i; const c = of(open); if (e.target.closest('#toggle')) { held ? read(c) : unread(c, last(c)); $('#toggle').focus(); } if (e.target.closest('#back')) { const id = open; open = null; held = null; list(); show(); $(`[data-id="${id}"] .chat__go`).focus(); } });
+$('#from').onclick = () => { const c = of(open), i = at; ui.hide($('#more')); unread(c, i); $('#toggle').focus(); ui.say('Marked as unread from here'); }; $('#copy').onclick = () => { navigator.clipboard?.writeText(of(open).m[at][2]).catch(() => {}); ui.hide($('#more')); ui.toast('Text copied'); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && picking && !$('.ui-menu:popover-open')) { pick(false); $('#pick').focus(); } });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const small = matchMedia('(max-width: 860px)').matches; if (ui.state === 'from-here' || (!small && ui.state !== 'all-read')) { open = 'a'; const c = of('a'); if (ui.state === 'from-here') { c.from = c.line = 1; held = true; } else { c.line = 2; c.from = null; } }
+  if (ui.state === 'all-read') C.forEach((c) => { c.from = null; }); if (ui.state === 'selecting') { pick(true); sel = new Set(['b', 'd']); } list(); show();
+}));
+</script>
+</body>
+</html>

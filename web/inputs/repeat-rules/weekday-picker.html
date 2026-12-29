@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekday picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; }
+  .wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 420px; }
+  .wd label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); cursor: pointer; }
+  .wd input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  @media (hover: hover) { .wd label:hover { background: var(--wash-1); } }
+  .wd label:has(:checked) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .wd label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { max-width: 1040px; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--sp-8) var(--sp-10); align-items: start; } .sheet.is-one { max-width: 420px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .cap { margin-bottom: var(--sp-3) !important; color: var(--text-muted); font-size: var(--fs-13); }
+  .days { margin: 0; padding: 0; border: 0; min-width: 0; } .days legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .days .ui-help, .days .ui-error { margin-top: 8px; min-height: 20px; } .sets { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .is-round .wd label { border-radius: 50%; min-height: 0; aspect-ratio: 1; max-width: 44px; width: 100%; justify-self: center; } .is-round .wd { gap: 4px; }
+  .is-long .wd { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .is-long .wd label { grid-template-columns: 1fr 20px; justify-items: start; padding: 0 14px; border: 0; border-radius: 0; } .is-long .wd label + label { border-top: 1px solid var(--line); } .is-long .wd label:has(:checked) { background: var(--wash-accent); color: var(--text); } .is-long .wd label .ui-icon { visibility: hidden; color: var(--accent); } .is-long .wd label:has(:checked) .ui-icon { visibility: visible; } .is-long .wd label:has(:focus-visible) { outline-offset: -2px; }
+  .wd label:has(:disabled) { border-color: var(--line); background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; } .wd label:has(:disabled) span { text-decoration: line-through; } .is-locked .wd label:has(:disabled) span { text-decoration: none; } .is-locked .wd label:has(:checked) { border-color: var(--line-press); background: var(--surface-2); color: var(--text); font-weight: var(--fw-strong); } .is-locked .wd label:not(:has(:checked)) { background: none; }
+  .is-bad .wd label { border-color: var(--bad); }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Weekday picker</h1><div class="sheet" id="sheet"></div></main>
+<script>
+// A rule: { f: day|week|month|year, n: every n, days: [1, 4], by: date|nth|last|lastday, until: '2027-06-30', times: 10 }. Weeks start on Monday
+const D = ui.date, WEEK = [1, 2, 3, 4, 5, 6, 0], NTH = ['first', 'second', 'third', 'fourth', 'last'];
+const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'), and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const lastOf = (d) => D.addDays(D.addMonths(new Date(d.getFullYear(), d.getMonth(), 1, 12), 1), -1).getDate(), monday = (d) => D.addDays(d, -((d.getDay() + 6) % 7));
+const nthDay = (y, m, wd, nth) => { const a = new Date(y, m, 1, 12), n = lastOf(a), one = 1 + (wd - a.getDay() + 7) % 7, days = []; for (let x = one; x <= n; x += 7) days.push(x); return D.fromIso(D.iso(new Date(y, m, nth === 5 ? days.at(-1) : days[nth - 1], 12))); };
+function dates(r, start, max = 5) {
+  const out = [], end = r.until ? D.fromIso(r.until) : null, first = new Date(start.getFullYear(), start.getMonth(), 1, 12);
+  const add = (d) => { if (d < start || out.length >= max) return out.length < max; if ((end && d > end) || (r.times && out.length >= r.times)) return false; out.push(d); return true; };
+  for (let k = 0; k < 2000 && out.length < max; k++) {
+    let ok = true; const i = k * r.n;
+    if (r.f === 'day') ok = add(D.addDays(start, i));
+    if (r.f === 'week') for (const w of WEEK) if (r.days.includes(w)) ok = ok && add(D.addDays(monday(start), i * 7 + (w + 6) % 7));
+    if (r.f === 'month') { const m = D.addMonths(first, i), y = m.getFullYear(), mo = m.getMonth(), n = lastOf(m); ok = add(r.by === 'nth' || r.by === 'last' ? nthDay(y, mo, r.wd ?? start.getDay(), r.by === 'last' ? 5 : r.nth ?? Math.ceil(start.getDate() / 7)) : D.addDays(m, (r.by === 'lastday' ? n : Math.min(n, r.md ?? start.getDate())) - 1)); }
+    if (r.f === 'year') ok = add(D.addMonths(start, i * 12));
+    if (!ok) break;
+  }
+  return out;
+}
+const dayList = (days) => { const s = WEEK.filter((d) => days.includes(d)); return s.length === 7 ? 'every day' : and(s.map((d) => D.DAYS[d])); };
+function words(r, start) {
+  const n = r.n, every = `Every ${n > 1 ? `${n} ${r.f}s` : r.f}`, wd = D.DAYS[r.wd ?? start.getDay()], s = r.f === 'week' ? [...r.days].sort().join('') : '';
+  const main = r.f === 'day' ? every : r.f === 'week' ? (s === '12345' && n === 1 ? 'Every weekday' : s === '06' && n === 1 ? 'Every weekend' : s === '0123456' && n === 1 ? 'Every day' : `${every} on ${dayList(r.days)}`)
+    : r.f === 'month' ? `${every} on the ${r.by === 'lastday' ? 'last day' : r.by === 'last' ? `last ${wd}` : r.by === 'nth' ? `${NTH[(r.nth ?? Math.ceil(start.getDate() / 7)) - 1]} ${wd}` : ord(r.md ?? start.getDate())}` : `${every} on ${start.getDate()} ${D.MONTHS[start.getMonth()]}`;
+  return main + (r.until ? `, until ${D.text(D.fromIso(r.until))}` : r.times ? `, ${r.times} ${r.times === 1 ? 'time' : 'times'}` : '');
+}
+// "Tue 5 Jan 2027, Tue 12 Jan": the year only where it changes
+const dayText = (d, was) => `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, !was || was.getFullYear() !== d.getFullYear())}`;
+const nextText = (r, start, n = 3) => { const a = dates(r, start, n + 1); return a.length ? `${a.slice(0, n).map((d, i) => dayText(d, i ? a[i - 1] : D.today())).join(', ')}${a.length > n ? ' and so on' : ', then it stops'}` : 'No dates'; };
+const say = (d) => { const s = [...d].sort().join(''); return !s ? '' : s === '0123456' ? 'Every day' : s === '12345' ? 'Every weekday' : s === '06' ? 'Every weekend' : s.length === 6 ? `Every day but ${D.DAYS[WEEK.find((x) => !d.includes(x))]}` : `Every ${dayList(d)}`; };
+const SETS = [['Weekdays', [1, 2, 3, 4, 5]], ['Weekend', [6, 0]], ['Every day', WEEK]];
+// letters: 1, 2, 3 or all. sets: the buttons above. off: days that cannot be chosen, with the reason
+function picker({ cap, legend = 'Send the sales report on', value = [], letters = 3, sets = false, off = [], why = '', cls = '', order = WEEK, one = false, locked = false, bad = false, empty = 'Choose at least one day.' }) {
+  const box = document.createElement('section'), id = `w${Math.random().toString(36).slice(2, 7)}`;
+  box.innerHTML = `${cap ? `<p class="cap">${cap}</p>` : ''}<fieldset class="days ${cls}${locked ? ' is-locked' : ''}" aria-describedby="${id}"><legend>${legend}</legend>${sets ? `<div class="sets">${SETS.map(([n], i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-set="${i}" aria-pressed="false">${n}</button>`).join('')}</div>` : ''}
+    <div class="wd">${order.map((d) => `<label><input type="${one ? 'radio' : 'checkbox'}" name="${id}n" value="${d}" aria-label="${D.DAYS[d]}"${value.includes(d) ? ' checked' : ''}${off.includes(d) || locked ? ' disabled' : ''}><span aria-hidden="true">${letters > 3 ? D.DAYS[d] : D.DAYS[d].slice(0, letters)}</span>${letters > 3 ? ui.icon('check', 'sm') : ''}</label>`).join('')}</div>
+    <p class="ui-help" id="${id}" aria-live="polite"></p><p class="ui-error" hidden>${ui.icon('alert', 'sm')}<span>${empty}</span></p></fieldset>`;
+  const f = box.querySelector('fieldset'), ins = [...box.querySelectorAll('.wd input')], get = () => ins.filter((i) => i.checked).map((i) => +i.value); let left = bad;
+  const show = () => { const d = get(), none = !d.length && left; box.querySelector('.ui-help').hidden = none; box.querySelector('.ui-help').textContent = d.length ? `${say(d)}${why ? `. ${why}` : ''}` : why || 'No day chosen yet'; box.querySelector('.ui-error').hidden = !none; f.classList.toggle('is-bad', none);
+    box.querySelectorAll('[data-set]').forEach((b) => { const s = SETS[b.dataset.set][1]; b.setAttribute('aria-pressed', [...s].sort().join() === [...d].sort().join()); }); };
+  box.addEventListener('change', show); box.addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (!b) return; const s = SETS[b.dataset.set][1], on = b.getAttribute('aria-pressed') === 'true'; ins.forEach((i) => { i.checked = !on && s.includes(+i.value) && !i.disabled; }); show(); });
+  // The arrows walk along the days; Space ticks. Radios do that by themselves
+  box.addEventListener('keydown', (e) => { const i = ins.indexOf(e.target), s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (i < 0 || one || !s) return; e.preventDefault(); let j = i; do j = (j + s + 7) % 7; while (ins[j].disabled); ins[j].focus(); });
+  f.addEventListener('focusout', (e) => { if (!f.contains(e.relatedTarget) && e.relatedTarget && !one) { left = true; show(); } });
+  show(); return box;
+}
+const STATES = {
+  'with-sets': [{ value: [1, 2, 3, 4, 5], sets: true }], error: [{ bad: true }], 'full-names': [{ value: [1, 4], letters: 9, cls: 'is-long' }], 'view-only': [{ value: [1, 4], locked: true }],
+  default: [{ cap: 'Short names: tick as many as you like', value: [1, 4] }, { cap: 'With ready sets above', value: [1, 2, 3, 4, 5], sets: true }, { cap: 'Single letters in circles, where it is narrow', value: [2, 6], letters: 1, cls: 'is-round' }, { cap: 'Only one day', legend: 'Pay day', value: [4], one: true },
+    { cap: 'Some days cannot be chosen', legend: 'Deliver on', value: [3, 5], off: [6, 0], why: 'No deliveries at the weekend' }, { cap: 'Week starts on Sunday', value: [0, 3], order: [0, 1, 2, 3, 4, 5, 6] }, { cap: 'Nothing chosen: said after you leave it', bad: true }, { cap: 'To read only', value: [1, 4], locked: true }] };
+document.addEventListener('ui:state', () => { const s = STATES[ui.state] ?? STATES.default; document.getElementById('sheet').classList.toggle('is-one', s.length === 1); document.getElementById('sheet').replaceChildren(...s.map(picker)); });
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+  .stage { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; gap: 28px; align-content: start; }
+  .cap { margin: 0 0 10px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  h2.cap { font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); }
+  .stage p { margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; }
+  .chip:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); }
+  .chip .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+  .chip--none { color: var(--text-muted); border-style: dashed; }
+  .chip--bad { color: var(--bad); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+  .chip--warn { color: var(--warn); font-weight: var(--fw-medium); border-color: color-mix(in oklab, var(--warn) 45%, var(--surface)); }
+  .chip--bad .ui-icon, .chip--warn .ui-icon { color: inherit; }
+  .chip--read { border-color: transparent; padding: 0; cursor: default; background: none; }
+  .tick { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  .tick i, .tick b { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: 50%; color: transparent; transition: background var(--dur-1), border-color var(--dur-1); }
+  .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tick:hover b { border-color: var(--good); color: var(--good); }
+  .tick[aria-checked="true"] b { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .tick[aria-disabled="true"] { cursor: default; } .tick[aria-disabled="true"] b { border-style: dashed; border-color: var(--line-press); color: transparent; }
+  .mark { width: 16px; height: 16px; flex: none; }
+  .mark .off { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .mark .on { fill: currentColor; }
+  .mark--1 { color: var(--bad); }
+  @media (max-width: 639px) { .stage { padding: 20px 16px 32px; gap: 24px; } .chip { min-height: 36px; padding: 0 10px; } .chip--read { padding: 0; } .tick { width: 36px; height: 36px; } .chip, .tick { position: relative; } .chip::before, .tick::before { content: ""; position: absolute; inset: -4px 0; } }
+/* the project card */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .pc { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; } .pc:hover { border-color: var(--line-press); } .pc:has(.pc__open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pc__open:focus-visible { outline: 0; }
+  .pc__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: start; }
+  .pc h3 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .pc__open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .pc__open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .pc__top small { grid-column: 1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .star { position: relative; z-index: 1; margin: -6px -8px -6px 0; } .star .ui-icon { color: var(--text-muted); } .star[aria-pressed="true"] .ui-icon { fill: currentColor; color: var(--text); }
+  .pc__say { display: grid; gap: 6px; align-content: start; font-size: var(--fs-13); line-height: 19px; } .pc__say p { color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .pc__say small { font-size: var(--fs-12); color: var(--text-muted); } .pc__say small.is-old { color: var(--warn); font-weight: var(--fw-medium); }
+  .pc__bar { display: grid; gap: 6px; } .pc__bar div { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .pc__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: var(--fs-13); } .pc__foot .is-bad { color: var(--bad); font-weight: var(--fw-medium); } .pc__foot .is-warn { color: var(--warn); font-weight: var(--fw-medium); } .pc__date { display: inline-flex; gap: 6px; align-items: center; } .pc__date .ui-icon { width: 16px; height: 16px; }
+  .small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; } .pc--small { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 14px; align-items: center; } .pc--small h3 { font-size: var(--fs-14); line-height: 20px; } .pc--small .ui-progress { grid-column: 1 / -1; } .pc--small .pc__date { font-size: var(--fs-13); color: var(--text-muted); }
+  .hist { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; } .hist li { display: grid; gap: 4px; justify-items: start; } .hist p { overflow-wrap: anywhere; }
+  .cap + .cards, .cap + .small { margin-top: 0; }
+  @media (max-width: 899px) { .cards, .small { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .cards, .small { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">Full: how it goes, in one sentence</h2><div class="cards" id="full"></div></section>
+  <section id="smalls"><h2 class="cap">Small: name, state, progress</h2><div class="small" id="small"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="proj" aria-labelledby="proj-t"></dialog>
+<script>
+/* Shared by every option of this type: the people, the tasks and how a due date is written */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const D = ui.date, today = D.today(), day = (n) => D.iso(D.addDays(today, n));
+const TEAM = { dana: ['Dana Whitlock', 'DW', 1], malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tom: ['Tom Becker', 'TB', 3] };
+const face = (id, size = 'sm') => id ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[id][2]}" aria-hidden="true">${TEAM[id][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const MON = D.MONTHS.map((m) => m.slice(0, 3)), DAY = D.DAYS;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const long = (iso) => { const d = D.fromIso(iso); return `${DAY[d.getDay()].slice(0, 3)} ${short(iso)}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - today) / 864e5);
+/* the words change as the day comes near */
+function due(iso, done) {
+  if (!iso) return { text: 'No date', kind: 'none', full: 'No due date' };
+  const n = away(iso), full = long(iso);
+  if (done) return { text: short(iso), kind: '', full };
+  if (n < -13) return { text: `${Math.floor(-n / 7)} weeks late`, kind: 'bad', full };
+  if (n < -1) return { text: `${-n} days late`, kind: 'bad', full };
+  if (n === -1) return { text: 'Yesterday', kind: 'bad', full };
+  if (n === 0) return { text: 'Today', kind: 'warn', full };
+  if (n === 1) return { text: 'Tomorrow', kind: '', full };
+  if (n < 7) return { text: DAY[D.fromIso(iso).getDay()], kind: '', full };
+  return { text: n > 180 ? `${short(iso)} ${iso.slice(0, 4)}` : short(iso), kind: '', full };
+}
+const STATE = { on: ['On track', 'good', 'part'], risk: ['At risk', 'warn', 'part'], off: ['Off track', 'bad', 'part'], idle: ['Not started', '', ''], done: ['Finished', '', 'done'] };
+const P = {
+  bell: { t: 'Bellbird Primary School website', c: 'Bellbird Primary School', s: 'risk', n: [12, 18], due: day(17), who: ['malik', 'priya', 'tom'], star: true, log: [['malik', day(-1), 'risk', 'The move to the new server waits for the password of the old one. The school answers on Tuesday.'], ['priya', day(-11), 'on', 'All pages are designed and approved.']] },
+  shop: { t: 'Online shop for Harbour Bakery', c: 'Harbour Bakery', s: 'on', n: [31, 40], due: day(38), who: ['priya', 'dana'], log: [['priya', day(-3), 'on', 'Payments work. Next are the photos of the bread and the cakes.']] },
+  okaf: { t: 'Brand refresh', c: 'Okafor and Daughters', s: 'off', n: [4, 22], due: day(-4), who: ['dana'], log: [['dana', day(-24), 'off', 'The first drafts were turned down. We need a new date.']] },
+  care: { t: 'Yearly care plan and small changes for all customer websites', c: 'Lane & Partners', s: 'on', n: [57, 60], due: '', who: ['tom', 'malik', 'dana', 'priya'], log: [['tom', day(0), 'on', 'December updates are done for every site.']] },
+  book: { t: 'Booking page', c: 'Pellrowe Physio', s: 'idle', n: [0, 0], due: day(63), who: [], log: [] },
+  menu: { t: 'Menu and price list', c: 'Harbour Bakery', s: 'done', n: [9, 9], due: day(-13), who: ['tom'], log: [['tom', day(-13), 'done', 'Printed and delivered.']] }
+};
+const pill = (s) => `<span class="ui-status ${STATE[s][2] ? `ui-status--${STATE[s][2]}` : ''} ${STATE[s][1] && s !== 'on' ? `ui-status--${STATE[s][1]}` : ''}">${STATE[s][0]}</span>`;
+const ago = (iso) => { const n = -away(iso); return n === 0 ? 'today' : n === 1 ? 'yesterday' : n < 14 ? `${n} days ago` : `${Math.floor(n / 7)} weeks ago`; };
+const faces = (w) => w.length ? `<span class="ui-avatars" role="img" aria-label="${w.map((k) => TEAM[k][0]).join(', ')}">${w.slice(0, 3).map((k) => face(k)).join('')}${w.length > 3 ? `<span class="ui-avatar ui-avatar--sm">+${w.length - 3}</span>` : ''}</span>` : '<span class="ui-muted">Nobody yet</span>';
+function when(x) { const d = due(x.due, x.s === 'done'); if (!x.due) return '<span class="pc__date ui-muted">No end date</span>'; return `<span class="pc__date ${d.kind === 'bad' ? 'is-bad' : ''}">${ui.icon(x.s === 'done' ? 'check' : 'calendar')}${x.s === 'done' ? `Finished ${d.text}` : d.kind === 'bad' ? d.text : `Due ${d.text}`}</span>`; }
+const bar = (x) => `<progress class="ui-progress" max="${x.n[1] || 1}" value="${x.n[0]}" aria-label="${x.n[0]} of ${x.n[1]} tasks done"></progress>`;
+function full(id) {
+  const x = P[id], l = x.log[0], old = l && x.s !== 'done' && -away(l[1]) > 13;
+  return `<article class="pc" data-id="${id}"><div class="pc__top"><h3><button type="button" class="pc__open">${ui.escape(x.t)}</button></h3><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon star" aria-pressed="${!!x.star}" aria-label="Star ${ui.escape(x.t)}">${ui.icon('star')}</button><small>${ui.escape(x.c)}</small></div>
+    <div class="pc__say">${pill(x.s)}${l ? `<p>${ui.escape(l[2 + 1])}</p><small class="${old ? 'is-old' : ''}">${old ? `No update since ${short(l[1])}` : `${TEAM[l[0]][0]}, ${ago(l[1])}`}</small>` : '<p class="ui-muted">No update yet</p>'}</div>
+    <div class="pc__bar">${bar(x)}<div><span>${x.n[1] ? `${x.n[0]} of ${x.n[1]} tasks` : 'No tasks yet'}</span>${x.n[1] ? `<span class="ui-num">${Math.round(x.n[0] / x.n[1] * 100)}%</span>` : ''}</div></div>
+    <div class="pc__foot">${when(x)}${faces(x.who)}</div></article>`;
+}
+const small = (id) => { const x = P[id]; return `<article class="pc pc--small" data-id="${id}"><h3><button type="button" class="pc__open">${ui.escape(x.t)}</button></h3>${pill(x.s)}${bar(x)}</article>`; };
+const bone = '<div class="pc" aria-hidden="true"><span class="ui-skel" style="width:75%"></span><span class="ui-skel" style="width:95%"></span><span class="ui-skel" style="width:60%"></span><span class="ui-skel" style="width:100%"></span></div>';
+function draw() {
+  const wait = ui.state === 'loading', ids = ui.state === 'finished-and-empty' ? ['care', 'book', 'menu'] : ['bell', 'shop', 'okaf'];
+  $('#full').innerHTML = wait ? bone.repeat(3) : ids.map(full).join(''); $('#full').setAttribute('aria-busy', wait); $('#smalls').hidden = wait; $('#small').innerHTML = Object.keys(P).filter((k) => !ids.includes(k)).map(small).join('');
+}
+function page(id) {
+  const x = P[id];
+  $('#proj').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="proj-t">${ui.escape(x.t)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body ui-stack ui-stack--lg"><form id="say" class="ui-stack" data-id="${id}"><fieldset class="ui-choices"><legend>How is it going?</legend>${['on', 'risk', 'off'].map((s) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${s}" ${x.s === s || (s === 'on' && !['risk', 'off'].includes(x.s)) ? 'checked' : ''}><span>${STATE[s][0]}</span></label>`).join('')}</fieldset>
+      <div class="ui-field"><label class="ui-label" for="line">What changed?</label><textarea class="ui-textarea" id="line" rows="3" aria-describedby="line-h"></textarea><p class="ui-help" id="line-h">The first two lines show on the card.</p><p class="ui-error" id="line-e" hidden>${ui.icon('alert', 'sm')}<span>Write one sentence</span></p></div><div><button class="ui-btn ui-btn--primary">Post update</button></div></form>
+      <div><div class="ui-heading ui-heading--rule"><h2>Earlier updates</h2></div>${x.log.length ? `<ul class="hist">${x.log.map((l) => `<li>${pill(l[2])}<p>${ui.escape(l[3])}</p><span class="ui-small ui-muted">${TEAM[l[0]][0]}, ${ago(l[1])}</span></li>`).join('')}</ul>` : '<p class="ui-muted">None yet</p>'}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('.star'); if (s) { const x = P[s.closest('.pc').dataset.id]; x.star = !x.star; s.setAttribute('aria-pressed', x.star); return ui.say(x.star ? 'Starred' : 'Star taken off'); }
+  const o = e.target.closest('.pc__open'); if (o) { page(o.closest('.pc').dataset.id); ui.open('proj', o); }
+});
+$('#proj').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target, id = f.dataset.id, x = P[id], text = $('#line').value.trim();
+  if (!text) { $('#line-e').hidden = false; $('#line').setAttribute('aria-invalid', true); $('#line').setAttribute('aria-describedby', 'line-e'); return $('#line').focus(); }
+  const was = x.s, s = new FormData(f).get('s'); x.s = s; x.log.unshift(['dana', day(0), s, text]); ui.close('proj'); draw(); $(`[data-id="${id}"] .pc__open`).focus({ preventScroll: true });
+  ui.toast('Update posted', { action: 'Undo', onAction() { x.s = was; x.log.shift(); draw(); } });
+});
+document.addEventListener('ui:state', draw); draw();
+</script>
+</body>
+</html>

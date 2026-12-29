@@ -67,7 +67,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` | 2 of 2 | One link or heading that shows more below it |
 | Copy button `copy-button` | element | 66 | reviewed | `description-lists` | 2 of 4 | Copies a value and says so |
 | Bulleted and numbered list `icon-list` | element | 66 | built | `text-styles` | 3 of 4 | Short points in a row, with dots, numbers or ticks |
-| Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` | 3 of 6 | Choose, crop and change one picture |
+| Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 6 | Choose, crop and change one picture |
 | Star rating `ratings` | component | 66 | reviewed | `ratings` | 3 of 8 | Give or show a score in stars |
 | Select with pictures or details `rich-select` | component | 66 | reviewed | `selects` | 1 of 2 | A list whose rows explain or show each choice |
 | Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 1 | Ticks or clears a whole group and shows a partial state |
@@ -84,7 +84,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Share button `share-button` | element | 61 | reviewed | `share-dialogs` | 1 of 6 | Send this page or item to somebody |
 | Phone, email and map links `contact-links` | element | 60 | built | `text-links` | 2 of 3 | Start a call, message or route from an address |
 | Download link `download-link` | element | 60 | built | `text-links` | 3 of 3 | A link or button that fetches a file and names its type and size |
-| Due and overdue label `due-label` | element | 60 | built | `countdowns` | 2 of 3 | Counts down to a date and says when it is late |
+| Due and overdue label `due-label` | element | 60 | built | `countdowns` `task-cards` | 3 of 3 | Counts down to a date and says when it is late |
 | Duration field `duration-field` | component | 60 | reviewed | `date-time-fields` | 1 of 3 | Give a length of time |
 | Rating summary `rating-display` | component | 60 | reviewed | `ratings` | 2 of 3 | Shows the average, the spread and the reviews |
 | Read-only field `read-only-field` | element | 60 | built | `read-only-forms` | 2 of 2 | A value people can copy but not change |
@@ -93,7 +93,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Several phones and emails `contact-details-field` | component | 58 | built | `personal-details-fields` | 3 of 3 | Keep more than one number or address, each with its kind |
 | External link mark `external-link` | element | 58 | built | `text-links` | 2 of 3 | Says a link leaves this site or opens a new tab |
 | Formatted field `input-mask` | component | 58 | reviewed | `text-fields` | 1 of 4 | Shapes typing into a set pattern |
-| Linked dropdowns `linked-selects` | component | 58 | mapped |  | 0 of 1 | The second list depends on the first |
+| Linked dropdowns `linked-selects` | component | 58 | built | `dependent-fields` | 1 of 1 | The second list depends on the first |
 | Month, quarter or year picker `month-picker` | component | 58 | built | `date-time-fields` | 2 of 3 | Pick a period without a day |
 | Period stepper `period-stepper` | component | 58 | reviewed | `date-ranges` | 1 of 1 | Step to the previous or next week, month or quarter |
 | Time range picker `time-range-field` | component | 58 | reviewed | `date-time-fields` | 1 of 2 | Pick a start and an end time |
@@ -101,7 +101,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Key and value editor `key-value-editors` | component | 57 | built | `key-value-editors` | 5 of 5 | Edit pairs of names and values |
 | Link with an arrow `action-link` | element | 56 | built | `text-links` | 2 of 2 | A stronger link to the next step |
 | Bank account field `bank-account-field` | component | 56 | reviewed | `payment-fields` | 1 of 3 | Type bank details with a check on the bank and holder |
-| Calculated field `calculated-field` | component | 56 | mapped |  | 1 of 2 | Shows an answer worked out from other fields |
+| Calculated field `calculated-field` | component | 56 | built | `dependent-fields` | 2 of 2 | Shows an answer worked out from other fields |
 | Username and slug field `handle-fields` | component | 56 | built | `personal-details-fields` | 4 of 4 | Make a short unique name for an address |
 | Person card `person-card` | component | 56 | reviewed | `avatars` | 4 of 11 | One person with picture, role and ways to reach them |
 | Picture choice `picture-choice` | component | 56 | built | `choice-lists` | 3 of 3 | Choose by picture |
@@ -139,13 +139,13 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Expanding search button `expanding-search` | element | 50 | built | `search-boxes` | 1 of 2 | A symbol that opens into a search field |
 | File type icon `file-type-icon` | element | 50 | built | `file-lists` | 3 of 3 | Shows what kind of file it is |
 | Floating label field `floating-label-field` | component | 50 | reviewed | `text-fields` | 1 of 3 | A label that starts in the box and moves up when used |
-| Field that fills from another `follows-another-field` | component | 50 | mapped |  | 0 of 2 | Writes itself from another answer until you change it |
+| Field that fills from another `follows-another-field` | component | 50 | built | `dependent-fields` | 2 of 2 | Writes itself from another answer until you change it |
 | Forgiving field `forgiving-field` | component | 50 | reviewed | `text-fields` | 1 of 1 | Takes many ways of writing one thing and shows what it understood |
 | Highlighted text `highlight` | element | 50 | built | `text-styles` | 2 of 2 | Marks words that matter or match a search |
 | Illustration `illustration` | element | 50 | built | `icons-logos` | 2 of 3 | A drawing that explains or warms a page |
 | Compare two periods `period-comparison` | component | 50 | reviewed | `date-ranges` | 1 of 1 | Pick a period and the one to hold it against |
-| Take a photo in a form `photo-field` | component | 50 | mapped |  | 0 of 4 | Open the camera straight from a field |
-| Priority or severity mark `priority-mark` | element | 50 | mapped |  | 0 of 5 | Shows how urgent something is at a glance |
+| Take a photo in a form `photo-field` | component | 50 | built | `picture-fields` | 3 of 4 | Open the camera straight from a field |
+| Priority or severity mark `priority-mark` | element | 50 | built | `task-cards` | 5 of 5 | Shows how urgent something is at a glance |
 | Agree or disagree scale `scale-question` | component | 50 | built | `choice-lists` | 2 of 3 | Place yourself on a line of points |
 | Barcode and QR scan field `scan-fields` | component | 50 | reviewed | `comboboxes` | 1 of 9 | Read a code with the camera or a scanner, into a field or on its own |
 | Search with filter tokens `search-tokens` | component | 50 | reviewed | `search-boxes` `table-filters` | 3 of 3 | Filters typed into the search box as chips |
@@ -153,7 +153,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Text with merge fields `template-field` | component | 50 | mapped |  | 0 of 4 | Put names and values into a text others will get |
 | Preset amounts `tip-shares` | component | 50 | reviewed | `number-fields` | 1 of 1 | A few ready amounts and your own |
 | Tree select `tree-select` | component | 50 | reviewed | `selects` | 1 of 6 | Pick one or more places in a tree |
-| Weekday picker `weekday-picker` | component | 50 | mapped |  | 0 of 2 | Pick days of the week |
+| Weekday picker `weekday-picker` | component | 50 | built | `repeat-rules` | 2 of 2 | Pick days of the week |
 | Guest and passenger picker `guest-picker` | component | 49 | reviewed | `number-fields` | 1 of 3 | Counts adults, children and rooms |
 | Link preview card `link-preview` | component | 49 | reviewed | `popovers-tooltips` `avatars` | 2 of 6 | Shows title and picture of the page behind a link |
 | Recommend score (NPS) `nps-question` | component | 49 | reviewed | `ratings` | 2 of 4 | Asks 0 to 10 how likely someone recommends you |
@@ -170,7 +170,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Keyboard key hint `keyboard-key` | element | 46 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a key or combination beside an action |
 | Lead paragraph and line above `lead-text` | element | 46 | mapped |  | 1 of 3 | Opens a text: a small line above and a larger first paragraph |
 | Level mark `level-mark` | element | 46 | mapped |  | 0 of 3 | Shows low, medium or high, such as signal, stock or difficulty |
-| Two values that move together `linked-values` | component | 46 | reviewed | `number-fields` | 1 of 4 | Change one side and the other follows |
+| Two values that move together `linked-values` | component | 46 | reviewed | `number-fields` `dependent-fields` | 2 of 4 | Change one side and the other follows |
 | National ID or passport number field `national-id-field` | component | 46 | mapped |  | 1 of 6 | Type a government number that is checked and kept hidden |
 | Add button that becomes a counter `quantity-add-button` | component | 46 | built | `cart-pay-buttons` | 1 of 2 | Add once, then change the amount in the same place |
 | Search in one place `scoped-search` | component | 46 | mapped |  | 0 of 5 | Choose where to look before searching |
@@ -268,7 +268,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Vehicle plate or VIN field `plate-field` | component | 32 | mapped |  | 0 of 4 | Type a plate or chassis number and see the vehicle |
 | Ruler picker `ruler-picker` | component | 32 | mapped |  | 0 of 3 | Slide a ruler under a mark to set an amount |
 | Button that acts by itself `timed-button` | component | 32 | mapped |  | 0 of 2 | Runs when its time is up unless stopped |
-| Cron field `cron-field` | component | 31 | mapped |  | 0 of 4 | Write a machine schedule and read it back in words |
+| Cron field `cron-field` | component | 31 | built | `repeat-rules` | 2 of 4 | Write a machine schedule and read it back in words |
 | Amount with frequency `amount-with-frequency` | component | 30 | mapped |  | 0 of 1 | An amount and how often it is paid |
 | Avatar pair `avatar-pair` | component | 30 | mapped |  | 0 of 0 | Two things tied, such as app and owner |
 | Sweep over checkboxes `drag-select-checkboxes` | component | 30 | mapped |  | 0 of 2 | Drag down a column to tick many at once |

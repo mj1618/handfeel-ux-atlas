@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation breakdown with override</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 36px 32px; }
+  .grid > section { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 560px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; }
+  .ui-help .ui-link { white-space: normal; text-align: start; padding-block: 4px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px 56px; max-width: 860px; margin: 0 auto; }
+  .from { display: grid; gap: 16px; align-content: start; }
+  .res { min-width: 0; }
+  .fig { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .fig output { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .fig s { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .work { margin-top: 12px; border-top: 1px solid var(--line); }
+  .work > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; font-weight: var(--fw-medium); list-style: none; }
+  .work > summary::-webkit-details-marker { display: none; } .work > summary .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .work[open] > summary .ui-icon { rotate: 180deg; }
+  .sumtab { width: 100%; border-collapse: collapse; } .sumtab td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: top; } .sumtab td:last-child { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 16px; }
+  .sumtab small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .sumtab .end td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); } .sumtab .hand td { font-weight: var(--fw-regular); }
+  .edit { display: grid; gap: 16px; margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .edit .pair { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px 12px; }
+  .new { margin-top: 12px; }
+  .why { margin: 4px 0 0; }
+  @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } .res { padding-top: 20px; border-top: 1px solid var(--line); } }
+  @media (max-width: 420px) { .edit .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<h1 class="ui-sr">Calculation breakdown with override</h1>
+<div class="two">
+  <div class="from">
+    <div class="ui-field"><label class="ui-label" for="kg">Weight</label><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" value="42"><span class="ui-control__affix">kg</span></div></div>
+    <div class="ui-field"><label class="ui-label" for="zone">Deliver to</label><span class="ui-select"><select id="zone"><option value="metro">Melbourne</option><option value="region" selected>Regional Victoria</option><option value="state">Another state</option></select></span></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="lift" checked><span>Carry up the stairs</span></label>
+  </div>
+  <section class="res" aria-labelledby="lab">
+    <span class="ui-label" id="lab">Shipping</span>
+    <div class="fig"><output id="out" for="kg zone lift" aria-live="off" aria-labelledby="lab"></output><s id="was" hidden></s><span class="ui-badge" id="tag" hidden>Changed by hand</span><button class="ui-btn ui-btn--sm" type="button" id="change"><i data-ui-icon="edit sm"></i>Change amount</button></div>
+    <p class="ui-help why" id="why"></p>
+    <div class="ui-alert ui-alert--warn new" id="new" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="new-t"></p></div><button class="ui-btn ui-btn--sm" type="button" id="take"></button></div>
+    <form class="edit" id="edit" hidden novalidate>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="amt">New amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal"></div></div>
+      <div class="ui-field"><label class="ui-label" for="rea">Reason</label><span class="ui-select"><select id="rea"><option value="">Choose a reason</option><option>Agreed with the customer</option><option>Free shipping offer</option><option>Quote from the carrier</option><option>Several orders in one trip</option></select></span></div></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Use this amount</button><button class="ui-btn" type="button" id="no">Cancel</button></div>
+    </form>
+    <details class="work" id="work" open><summary>How it was worked out<i data-ui-icon="chevron-down sm"></i></summary><table class="sumtab"><caption class="ui-sr">How the shipping was worked out</caption><tbody id="rows"></tbody></table></details>
+  </section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id), cents = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
+const num = (t) => { const s = t.trim().replace(/[$,\s]/g, ''); return s && /^(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN; };
+const RATE = { metro: ['Melbourne', .65], region: ['Regional Victoria', 1.1], state: ['Another state', 1.95] };
+let hand = null, last = 0;                       /* hand: { amount, why, on: what the sum gave then } */
+function sum() {
+  const kg = num($('kg').value); if (Number.isNaN(kg)) return null;
+  const [zone, rate] = RATE[$('zone').value], rows = [['Base price', 'Every delivery', 18]];
+  rows.push(['Weight', `${kg} kg × ${ui.money(rate)} for ${zone}`, cents(kg * rate)]);
+  if ($('lift').checked) rows.push(['Carrying upstairs', 'Fixed price', 25]);
+  const part = cents(rows.reduce((t, r) => t + r[2], 0)); rows.push(['Fuel', `8% of ${ui.money(part)}`, cents(part * .08)]);
+  return { rows, total: cents(part + cents(part * .08)) };
+}
+let t; const say = (x) => { clearTimeout(t); t = setTimeout(() => ui.say(x), 800); };
+function draw(quiet) {
+  const s = sum(), now = hand ? hand.amount : s?.total;
+  $('out').textContent = now === undefined ? '–' : ui.money(now); last = now ?? last;
+  $('tag').hidden = !hand; $('was').hidden = !hand || !s; if (hand && s) $('was').textContent = ui.money(s.total);
+  $('change').disabled = !s; if ($('change').lastChild.nodeType === 3) $('change').lastChild.textContent = hand ? 'Change again' : 'Change amount';
+  const why = $('why'); why.textContent = '';
+  if (hand) { why.append(`${hand.why}. Imogen Kerr, today at 2:41 pm. `); const b = document.createElement('button'); b.type = 'button'; b.className = 'ui-link'; b.textContent = 'Use the calculated amount'; b.onclick = back; why.append(b); }
+  else why.textContent = s ? 'Follows the weight and the place' : 'Enter the weight to see the shipping';
+  /* What it depends on has changed since: the amount by hand stays, and it says so */
+  const moved = hand && s && s.total !== hand.on; $('new').hidden = !moved;
+  if (moved) { $('new-t').textContent = `The order has changed since. It now works out at ${ui.money(s.total)}, not ${ui.money(hand.on)}.`; $('take').textContent = `Use ${ui.money(s.total)}`; }
+  $('rows').innerHTML = !s ? '<tr><td>The weight is missing</td><td>–</td></tr>' : s.rows.map(([a, b, v]) => `<tr><td>${a}<small>${b}</small></td><td>${ui.money(v)}</td></tr>`).join('') + `<tr class="end ${hand ? 'hand' : ''}"><td>${hand ? 'Calculated' : 'Shipping'}</td><td>${ui.money(s.total)}</td></tr>` + (hand ? `<tr><td>Changed by hand<small>${ui.escape(hand.why)}</small></td><td>${ui.money(cents(hand.amount - s.total))}</td></tr><tr class="end"><td>Shipping</td><td>${ui.money(hand.amount)}</td></tr>` : '');
+  if (!quiet) say(moved ? $('new-t').textContent : `Shipping ${$('out').textContent}`);
+}
+const shut = (focus) => { $('edit').hidden = true; if (focus) $('change').focus(); };
+function back() { const old = hand; hand = null; draw(); $('change').focus(); ui.toast('Back to the calculated amount', { action: 'Undo', onAction() { hand = old; draw(); } }); }
+$('take').onclick = back;
+$('kg').addEventListener('input', () => draw()); $('zone').addEventListener('change', () => draw()); $('lift').addEventListener('change', () => draw());
+$('change').onclick = () => { if (!$('edit').hidden) return shut(true); $('edit').hidden = false; $('amt').value = ui.money(last, ''); $('rea').value = hand?.why || ''; clear(); $('amt').focus(); $('amt').select(); };
+$('no').onclick = () => shut(true); $('edit').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); shut(true); } });
+const err = (i, text) => { const f = i.closest('.ui-field'); f.querySelector('.ui-error')?.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (text) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', i.id + '-e'); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${i.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); } };
+const clear = () => { err($('amt')); err($('rea')); };
+$('amt').addEventListener('input', () => err($('amt'))); $('rea').addEventListener('change', () => err($('rea')));
+$('edit').addEventListener('submit', (e) => { e.preventDefault(); const v = num($('amt').value), s = sum(); err($('amt'), Number.isNaN(v) ? 'Enter an amount, such as 45 or 0' : ''); err($('rea'), $('rea').value ? '' : 'Choose a reason'); const bad = $('edit').querySelector('[aria-invalid]'); if (bad) return bad.focus(); if (!s) return; hand = { amount: cents(v), why: $('rea').value, on: s.total }; shut(true); draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'closed') $('work').open = false;
+  if (s === 'changed-by-hand' || s === 'order-changed-since') hand = { amount: 45, why: 'Agreed with the customer', on: sum().total };
+  if (s === 'order-changed-since') $('kg').value = '68'; if (s === 'answer-missing') $('kg').value = '';
+  draw(true); if (s === 'changing') { $('edit').hidden = false; $('amt').value = '45.00'; }
+});
+</script>
+</body>
+</html>

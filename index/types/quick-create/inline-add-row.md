@@ -81,3 +81,4 @@ Name on the first line, date and person on the second. The row stays above the k
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Quick add in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/quick-add-in-plain-words.md): Type name, date and person in one line. What was understood is marked.
 - Alternative to [Quick create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/quick-create-dialog.md): Two to four fields over the page you are on, then Create, or Create and open.
+- Alternative to [Create task dialog](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-task-dialog.md) in Create task and create project forms: A small dialog with a title and a description; person, date and priority are chips below.
