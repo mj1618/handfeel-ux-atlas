@@ -72,9 +72,11 @@ Text is 16 px and scrolls sideways inside the box. Copy all and the lines to fix
 
 - phone: Import a file from the share menu, then check it as rows.
 - terminal: Open the list in the editor, or import a file with one command.
+- Equivalent to [Form and code side by side](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/form-or-code.md) in Code, query and formula editors: The same settings as a form and as a file, each following the other.
 
 ## Also consider
 
 - [Key and value rows](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Code blocks and snippets](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks.md): Let someone read, copy and adapt code.
+- Alternative to [Code field](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-field.md) in Code, query and formula editors: A form field for JSON, YAML or a one-line rule, with the error on its line.

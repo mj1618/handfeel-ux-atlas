@@ -4,7 +4,7 @@
 Move through a calendar, and see, open and change what is in it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: calendar toolbar, calendar header, calendar navigation, mini calendar, date navigator, event block, event chip, appointment block, event popover, event details, event drawer, event inspector, drag and drop calendar, resize event, today button, day week month switch.
+8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: calendar toolbar, calendar header, calendar navigation, mini calendar, date navigator, event block, event chip, appointment block, event popover, event details, event drawer, event inspector, drag and drop calendar, resize event, today button, day week month switch, all-day row, all-day section, multi-day events, spanning events, now line, now indicator, current time indicator, today marker, closed hours, business hours shading, weekend shading, public holidays, blocked hours, calendar sync, calendar subscription, subscribe to calendar, iCal feed, ICS link, webcal link, connected calendars.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,9 +12,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you build any calendar with more than one period: **Calendar toolbar** (`calendar-toolbar`). Today, before, after, the name of the period and the view are what everybody looks for first.
 - If people jump weeks or months ahead, and there is a side column: **Mini calendar** (`mini-calendar`). One press on a day replaces many presses on Next.
 - If you draw events on hours or in a month: **Event block** (`event-block`). It says what to show at each size and how each state looks, so nothing has to be opened to be understood.
+- If the calendar shows hours, and some events last whole days: **All-day row, now line and closed hours** (`all-day-row-and-now-line`). Leave, fairs and holidays stand above the hours, and the line and the shading say what is now and what is closed.
 - If people open an event to check one fact, answer or join: **Event details popover** (`event-details-popover`). It stands beside the event and goes away with one press.
 - If people go from event to event, or events carry people, files and notes: **Event details drawer** (`event-details-drawer`). It stays open while they press through the day, and it has room.
 - If people plan with the calendar and times change often: **Drag to create, move and stretch** (`drag-to-create-and-move`). The new time is seen among the others, with no form.
+- If people keep another calendar as well, at work or on the phone: **Calendar sync and feed address** (`subscribe-to-a-calendar`). Busy times from there stop double bookings, and a feed address shows this calendar anywhere.
 
 ## Compare
 
@@ -24,7 +26,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Mini calendar | Jump to a day | About 260 px at the side | High | Behind the title, as a sheet | Medium: keyboard grid |
 | Event block | Read an event without opening | 15 px or more in height | Medium: patterns need learning | One line, or half a screen wide | Medium: sizes and overlaps |
 | Event details popover | Check, answer, join | No room of its own | High | Sheet from the bottom | Medium: placing it |
+| All-day row, now line and closed hours | Whole days, now, closed hours | Hours on a grid | High | Three days, bars cut at edges | Medium: bars across days |
 | Drag to create, move and stretch | Create and change times | Hours on a grid | Medium: must be tried once | Hold, then drag, or buttons | High: touch, keys, undo |
+| Calendar sync and feed address | Keep two calendars in step | A page in the settings | Medium: two directions | One column, copy button wide | High: accounts, errors, conflicts |
 | Event details drawer | Read and work through several | 380 px at the side | High | A full page with Back | Medium |
 
 ## Options
@@ -49,12 +53,22 @@ An event as a coloured block: its height is its length, its pattern says if it i
 Press an event and a small card opens beside it with the facts, your answer and Edit. Best for: Quick looks: when, where, who, join the call, say yes or no. Avoid when: People read several events in a row, or an event holds files, notes and a history.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-popover.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-popover.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-popover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/event-details-popover.html)
 
-### 5. Drag to create, move and stretch (`drag-to-create-and-move`)
+### 5. All-day row, now line and closed hours (`all-day-row-and-now-line`)
+
+Day-long events lie in a row above the hours, a red line marks now, closed time is shaded. Best for: Every day and week view with hours: team calendars, bookings, staff plans. Avoid when: The view has no hours. In a month, day-long events are bars in the weeks. When most events last days, use a timeline.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/all-day-row-and-now-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/all-day-row-and-now-line.html)
+
+### 6. Drag to create, move and stretch (`drag-to-create-and-move`)
 
 Drag free time to create an event, drag an event to move it, drag its edge to stretch it. Best for: Planners who change times all day: receptions, dispatch, their own week. Avoid when: Most people use a phone, or a change needs a reason or the customer’s consent first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/drag-to-create-and-move.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/drag-to-create-and-move-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/drag-to-create-and-move.html)
 
-### 6. Event details drawer (`event-details-drawer`)
+### 7. Calendar sync and feed address (`subscribe-to-a-calendar`)
+
+Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere. Best for: Booking tools, CRM, HR and team calendars whose people already live in another calendar. Avoid when: One event has to go into a calendar once: offer an “Add to calendar” button there. Or the company connects everybody at once: that is a page for administrators.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/subscribe-to-a-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/subscribe-to-a-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/subscribe-to-a-calendar.html)
+
+### 8. Event details drawer (`event-details-drawer`)
 
 Details stay open at the side with people, files and notes, while you press through events. Best for: Preparing a day, visits with notes and files, and going through events one by one. Avoid when: The screen is under about 1100 px, or people only check the time and place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-drawer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/previews/event-details-drawer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendar-parts/event-details-drawer.html)
@@ -72,9 +86,12 @@ Details stay open at the side with people, files and notes, while you press thro
 - Dragging with no other way. Rules for accessible pages ask for a way with single presses, and keyboards need one too.
 - On touch screens, dragging that starts at once and steals scrolling. Wait for a hold of about a third of a second.
 - Moving something that belongs to somebody else and refusing only after the drop. Say it when the drag starts.
+- An all-day row without a limit: five people on leave push the hours off the screen. Show three lines, then “+2 more”.
+- Leaving out nights or weekends and the events in them without a word. Say how many are hidden and offer to show them.
+- A calendar feed address with no warning. Whoever has it reads the calendar, so call it private and let people replace it.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Classes and guest lists](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Classes and guest lists](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=calendar-parts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.json

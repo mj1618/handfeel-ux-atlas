@@ -89,6 +89,8 @@ One column, with the total on the first screen. A line keeps the name and one am
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
+- Alternative to [Bank accounts and feeds list](https://mj1618.github.io/handfeel-ui-library/index/types/chart-of-accounts/bank-accounts-and-feeds.md) in Chart of accounts: Linked accounts with bank and book balance, last update, and Reconnect where a feed stopped.
 - Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
 
 ## Tested by agents, not by people

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve repeat prescriptions in a batch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-8)}
+.page>*{min-width:0}h2{font-size:var(--fs-16);margin:0}
+.rq{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 320px;gap:var(--sp-2) var(--sp-5);align-items:center;padding:var(--sp-3) var(--sp-2);outline-offset:-2px}
+.rq[aria-current=true]{background:var(--wash-1)}
+.rq p{margin:0}.why{color:var(--warn);font-weight:var(--fw-medium)}
+.rq__b{display:flex;justify-content:flex-end;gap:var(--sp-2);flex-wrap:wrap}
+.det{grid-column:1/-1;background:var(--surface-2);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4)}
+.pile{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.pile__h{padding:var(--sp-4);display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);justify-content:space-between;align-items:center}.pile__h p{margin:var(--sp-1) 0 0}
+.pile li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:var(--sp-1) var(--sp-4);align-items:center;border-top:1px solid var(--line);padding:var(--sp-2) var(--sp-4);min-height:44px}
+.pile ul{list-style:none;margin:0;padding:0}
+@media(max-width:760px){.page{padding:var(--sp-5) var(--sp-4) var(--sp-12)}.rq{grid-template-columns:minmax(0,1fr);padding:var(--sp-3) 0}.rq__b .ui-btn{flex:1 1 0}.pile li{grid-template-columns:auto minmax(0,1fr);padding:var(--sp-3)}.pile li>:nth-child(n+3){grid-column:2}.keys{display:none}.pile__h .ui-btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="ui-spread"><div><h1 class="ui-title">Repeat prescriptions</h1><p class="ui-small ui-muted" style="margin:var(--sp-1) 0 0" id="sub" role="status"></p></div><span class="ui-small ui-muted keys"><kbd class="ui-kbd">J</kbd> <kbd class="ui-kbd">K</kbd> move, <kbd class="ui-kbd">A</kbd> approve, <kbd class="ui-kbd">D</kbd> decline</span></header>
+  <section id="look"></section><section id="safe"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dec"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dect"></h2></div><div class="ui-dialog__body ui-stack"><fieldset style="border:0;padding:0;margin:0" class="ui-choices"><legend class="ui-label">What should happen</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="Please book your check first. Then I can renew this." checked><span>Needs a check first</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="Please book a visit. I want to talk about this medicine."><span>Needs a visit</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="You should have enough for now. Please ask again when you have 10 days left."><span>Asked too early</span></label></fieldset><div class="ui-field"><label class="ui-label" for="dm">The patient reads</label><textarea class="ui-textarea" id="dm"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" value="">Cancel</button><button class="ui-btn ui-btn--primary" value="ok">Decline and send</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s)
+let LOOK = [
+  { id: 1, p: 'Rosalind Achterberg', b: '14 Mar 1959', m: 'Metformin 500 mg, 60 tablets', w: 'Blood test overdue since June', d: [['Last blood test', '12 Dec 2025, kidneys normal'], ['Last seen', '21 Sep 2026'], ['She wrote', '“I have 4 days left.”']], a: 'Approve 2 weeks' },
+  { id: 2, p: 'Harold Smythe', b: '1 Dec 1947', m: 'Warfarin 3 mg, 28 tablets', w: 'New antibiotic since 22 Dec may raise the effect', d: [['New', 'Clarithromycin, 7 days, by the hospital'], ['Last INR', '2.4 on 9 Dec'], ['Dose', 'Unchanged since May']], a: 'Approve 2 weeks' },
+  { id: 3, p: 'Minh Nguyen', b: '19 Jul 2001', m: 'Salbutamol inhaler, 1', w: 'Third inhaler in 6 weeks', d: [['Asked before', '16 Nov, 7 Dec'], ['Preventer inhaler', 'Last ordered in August'], ['Last seen', '22 Aug 2026']], a: 'Approve once' }]
+let SAFE = [['Tomasz Bielak', 'Ramipril 5 mg, 30', 'Reviewed 18 Dec'], ['Anjali Pillai', 'Levothyroxine 75 mcg, 90', 'Reviewed 30 Oct'], ['Linh Nguyen', 'Combined pill, 3 months', 'Reviewed 11 Dec'], ['Joan Whitaker', 'Atorvastatin 20 mg, 30', 'Reviewed 3 Jul'], ['Daniel Okonkwo-Price', 'Cetirizine 10 mg, 30', 'Reviewed 14 Dec'], ['Maria-Magdalena Papadimitriou-Featherstonehaugh', 'Omeprazole 20 mg, 28', 'Reviewed 9 Nov'], ['Walter Imhof', 'Allopurinol 100 mg, 90', 'Reviewed 2 Oct']].map((x, i) => ({ id: 'q' + i, p: x[0], m: x[1], r: x[2], on: true }))
+if (ui.state === 'done') { LOOK = []; SAFE = [] } if (ui.state === 'only-safe') LOOK = []
+let cur = 0, open = new Set(ui.state === 'default' ? [1] : []), done = 0, fail = ui.state === 'failed'
+function draw() {
+  const n = LOOK.length + SAFE.length, on = SAFE.filter(x => x.on).length; cur = Math.max(0, Math.min(cur, LOOK.length - 1))
+  $('#sub').textContent = n ? `${n} waiting. The oldest came in on Sunday at 7:12 pm.` : ''
+  $('#look').innerHTML = LOOK.length ? `<h2 style="margin-bottom:var(--sp-3)">${LOOK.length} need a look</h2>` + LOOK.map((x, i) => `<article class="rq" data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><b>${x.p}</b><small>Born ${x.b}</small></span><div><p>${x.m}</p><p class="why">${x.w}</p></div><div class="rq__b"><button class="ui-btn ui-btn--ghost ui-btn--fold" aria-expanded="${open.has(x.id)}" data-det="${x.id}">Details</button><button class="ui-btn" data-dec="${x.id}" aria-label="Decline, ${x.p}">Decline</button><button class="ui-btn" data-app="${x.id}" aria-label="${x.a}, ${x.p}">${x.a}</button></div>${open.has(x.id) ? `<dl class="ui-dl ui-dl--start det">${x.d.map(d => `<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>` : ''}</article>`).join('') : ''
+  $('#safe').innerHTML = SAFE.length ? `${fail ? `<div class="ui-alert ui-alert--bad" style="margin-bottom:var(--sp-4)">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${SAFE.length} could not be sent to the pharmacy</p><p>The pharmacy did not answer. The others went through. Nothing was sent twice.</p></div></div>` : ''}<div class="pile"><div class="pile__h"><div><h2>${SAFE.length} within your limits</h2><p class="ui-small ui-muted">Same dose, asked on time, reviewed in the past 12 months, no warnings</p></div><button class="ui-btn ui-btn--primary" id="all" ${on ? '' : 'aria-disabled="true"'}>${fail ? 'Send' : 'Approve'} ${on === SAFE.length ? `all ${on}` : `${on} of ${SAFE.length}`}</button></div><ul>${SAFE.map(x => `<li><input class="ui-check" type="checkbox" id="${x.id}" ${x.on ? 'checked' : ''} aria-label="Include ${x.p}"><label for="${x.id}">${x.p}</label><span>${x.m}</span><span class="ui-small ui-muted">${x.r}</span></li>`).join('')}</ul></div>` : n ? '' : `<div class="ui-empty"><h2>No requests waiting</h2><p>${done ? `You answered ${done} today.` : 'New requests show here as they come in.'}</p></div>`
+}
+function say(t, undo) { ui.toast(t, { action: 'Undo', ms: 10000, onAction() { undo(); draw() } }) }
+const A = id => LOOK.find(x => x.id == id)
+function approve(id) { const x = A(id), old = [...LOOK]; LOOK = LOOK.filter(y => y !== x); done++; draw(); focusRow(); say(`${x.p}: approved. Goes to the pharmacy in 10 seconds.`, () => { LOOK = old; done-- }) }
+let dec; function decline(id) { dec = A(id); $('#dect').textContent = `Decline ${dec.m.split(',')[0].toLowerCase()} for ${dec.p}?`; $('#dm').value = $('[name=d]:checked').value; ui.open('dec') }
+$('#dec').addEventListener('change', e => { if (e.target.name === 'd') ui.write($('#dm'), e.target.value) })
+$('#dec').addEventListener('close', () => { if ($('#dec').returnValue !== 'ok') return; const x = dec, old = [...LOOK]; LOOK = LOOK.filter(y => y !== x); done++; draw(); focusRow(); say(`${x.p}: declined, message sent in 10 seconds`, () => { LOOK = old; done-- }) })
+function focusRow() { ui.settle($('#look')); ($(`#look [data-i="${cur}"] [data-det]`) || $('#all') || document.body).focus() }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset
+  if (d.det) { const i = +d.det; open.has(i) ? open.delete(i) : open.add(i); cur = LOOK.findIndex(x => x.id === i); draw(); $(`[data-det="${i}"]`).focus() }
+  if (d.app) approve(d.app); if (d.dec) decline(d.dec)
+  if (b.id === 'all' && !b.getAttribute('aria-disabled')) { const old = SAFE.map(x => ({ ...x })), n = SAFE.filter(x => x.on).length; SAFE = SAFE.filter(x => !x.on).map(x => ({ ...x, on: false })); done += n; fail = false; draw(); say(`${n} approved. They go to the pharmacy in 10 seconds.`, () => { SAFE = old; done -= n }) } })
+$('#safe').addEventListener('change', e => { SAFE.find(x => x.id === e.target.id).on = e.target.checked; const id = e.target.id; draw(); $('#' + id).focus() })
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]') || e.target.matches('textarea') || !LOOK.length) return
+  const k = e.key.toLowerCase(); if (k === 'j' || k === 'k') { cur = Math.max(0, Math.min(LOOK.length - 1, cur + (k === 'j' ? 1 : -1))); draw(); $(`#look [data-i="${cur}"] [data-det]`).focus() } if (k === 'a') approve(LOOK[cur].id); if (k === 'd') { e.preventDefault(); decline(LOOK[cur].id) } })
+if (fail) { LOOK = []; SAFE = SAFE.slice(0, 2) } draw()
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 
 Let a support team answer the right customer next, with the order and history at hand.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: help desk, ticket queue, shared inbox, agent workspace, ticketing system, support console, customer service inbox, case management, service desk, helpdesk, ticket management, customer support dashboard.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: support-inboxes/hand-over-a-conversation, support-inboxes/routing-rules.
+8 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: help desk, ticket queue, shared inbox, agent workspace, ticketing system, support console, customer service inbox, case management, service desk, helpdesk, ticket management, customer support dashboard, transfer a chat, transfer a conversation, reassign a ticket, ticket handover, escalate a ticket, warm transfer, invite an agent, assignment rules, round robin, auto-assign, lead assignment rules, ticket routing, distribute cases, allocate work, hand out work.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many tickets arrive for the same fault, such as an outage or a wrong bill: **Linked incident tickets** (`linked-incident-tickets`). One answer goes to everybody with their own name, order and amount. The others can only answer one by one. Add it to any inbox.
 - If large team, similar tickets, and easy ones get picked first: **Auto-assigned next ticket** (`auto-assigned-next-ticket`). The most urgent ticket opens by itself. Passing it on needs a reason.
 - If customers often ask three or four things in one message: **Question-by-question reply** (`question-by-question-reply`). An open question shows before you send, and one can go to a colleague while the others are answered. Put it inside another inbox.
+- If a chat or ticket has to go to somebody else while the customer waits: **Hand over a conversation** (`hand-over-a-conversation`). The colleague gets a note on what is known, and the chat stays yours until they accept. Add it to any inbox.
+- If the same kinds of tickets, leads or orders go to the same people every day: **Routing rules** (`routing-rules`). A list of rules hands them out in turn or by who has the least to do, and passes over who is away or full.
 
 ## Compare
 
@@ -25,6 +27,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ticket workspace with tabs | You, from the first tab | Open ones as tabs, list one press away | Good, facts at the left | Best: draft and place are kept | One by one | Tabs become a menu |
 | Linked incident tickets | Does not apply | All with the same fault | One text, or a personal one | Best: one answer for all | One owner for all | Answer and tickets as two views |
 | Auto-assigned next ticket | The system, by time left | One | Best: nothing else on screen | Not possible | By itself, by rules | Best: one thing per screen |
+| Hand over a conversation | You, by name or team | One, with people beside it | A colleague goes on, informed | Does not apply | Best for one, with a note | Whole screen, then a bar |
+| Routing rules | Rules, from top to bottom | None, or all that wait | Does not apply | Waiting ones handed out together | Best: by itself, with limits | Rules as blocks |
 | Question-by-question reply | Used inside another inbox | One, split into questions | Best for long messages | Questions side by side | One question to a colleague | Message on top, then questions |
 
 ## Options
@@ -54,7 +58,17 @@ Tickets about the same fault are linked, and one answer goes to all of them. Bes
 No list to choose from: the most urgent ticket opens by itself, then the next one. Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time. Avoid when: Specialists follow their own cases for days, or a team of three talks across the table anyway. In the test: Restful: one customer, one box, then the next. You also feel that somebody else decides.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/auto-assigned-next-ticket.html)
 
-### 6. Question-by-question reply (`question-by-question-reply`)
+### 6. Hand over a conversation (`hand-over-a-conversation`)
+
+Pass an open chat to a colleague or team, with a note on what is known and what to do. Best for: Teams where one person starts and another finishes: live chat, special skills, end of a shift. Avoid when: One person sees every case through, or a ticket only has to change its owner while the customer is not waiting: a menu with names is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/hand-over-a-conversation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/hand-over-a-conversation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/hand-over-a-conversation.html)
+
+### 7. Routing rules (`routing-rules`)
+
+A list of rules decides who gets each new ticket: the first one that fits wins. Best for: Teams of about four to forty people with different skills, where tickets, leads or orders arrive all day. Avoid when: Two or three people share everything: taking turns, or picking from the list, needs no rules.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/routing-rules.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/routing-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/routing-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/routing-rules.html)
+
+### 8. Question-by-question reply (`question-by-question-reply`)
 
 New idea, not seen in a product yet. A long message is split into its questions, and each one gets its own answer. Best for: Shops, agencies, property and travel, where people write once with four things in it. Avoid when: Chat, or tickets with one question. The rows only add presses there. In the test: Like ticking off a list. The email builds itself beside it, and you cannot overlook the open question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/question-by-question-reply.html)
@@ -70,6 +84,8 @@ New idea, not seen in a product yet. A long message is split into its questions,
 - After the chat robot hands over, the customer has to explain it all again. Show what the robot wrote.
 - Closing a ticket tells nobody that a new message opens it again, so people keep tickets open to be safe.
 - Red everywhere. Only late is red. Less than an hour is amber. Everything else is grey.
+- Handing over without a note. The colleague reads forty messages, or asks the customer again.
+- A rule that sends tickets to somebody on holiday. Pass over who is away, and say what happens when nobody is left.
 
 ## Test results
 
@@ -101,6 +117,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=support-inboxes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.json

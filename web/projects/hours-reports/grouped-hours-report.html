@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hours report by client, project and person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.ctl { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; } .ctl .ui-toolbar__end { margin-left: auto; } .ctl label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); } .ctl .ui-select { width: 180px; }
+.rp { width: 100%; border-collapse: collapse; } .rp :is(th, td) { height: 44px; padding: 0 0 0 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .rp :is(th, td):first-child { text-align: left; padding-left: 0; white-space: normal; } .rp thead th { height: 32px; color: var(--text-muted); font-size: var(--fs-13); border-color: var(--line-press); } .rp .hh { font-weight: var(--fw-strong); } .rp .sub .hh { font-weight: var(--fw-regular); } .rp .sub th { padding-left: 28px; } .rp .mu { color: var(--text-muted); } .rp tfoot :is(th, td) { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 0; }
+.op { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 6px 6px 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .op svg { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } .op[aria-expanded=true] svg { transform: rotate(90deg); }
+.br { display: flex; height: 12px; } .br i { display: block; height: 100%; } .br i:first-child { border-radius: 3px 0 0 3px; } .br i:last-child { border-radius: 0 3px 3px 0; } .br .x { background: var(--primary); } .br .y { background: color-mix(in oklab, var(--text) 22%, var(--surface)); } .sub .br { height: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--primary); } .key i.y { background: color-mix(in oklab, var(--text) 22%, var(--surface)); }
+.lk { border: 0; background: none; padding: 6px 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+.es { margin: 0; padding: 0; list-style: none; } .es li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .es time, .es small { color: var(--text-muted); font-size: var(--fs-13); } .es span { display: grid; }
+@media (max-width: 760px) { .rp, .rp tbody, .rp tfoot { display: block; } .rp thead { display: none; } .rp tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .rp :is(th, td), .rp :is(th, td):first-child { height: auto; padding: 0; border: 0 !important; } .rp .c-b { grid-column: 1 / -1; grid-row: 2; padding: 4px 0; } .rp .c-p { display: none; } .rp .c-m { grid-row: 3; grid-column: 1 / -1; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .rp .c-o { display: none; } .rp .sub { margin-left: 22px; } .rp .sub th { padding: 0; } .op, .lk { min-height: 40px; } .ctl label:not(:last-child) { flex: 1 1 130px; display: grid; gap: 4px; } .ctl label:first-child { flex-basis: 100%; } .ctl .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Hours report</h1><p id="sum" aria-live="polite"></p></div><div class="do"><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Download as CSV</button></div></header>
+  <div class="ctl"><label>Period <span class="ui-select"><select id="per"><option value="dec">December so far</option><option value="nov">November</option><option value="both">Both months</option></select></span></label>
+    <label>Group by <span class="ui-select"><select id="g1"><option value="c">Client</option><option value="p">Project</option><option value="w">Person</option></select></span></label><label>then by <span class="ui-select"><select id="g2"></select></span></label>
+    <label style="flex:none;color:inherit"><input class="ui-switch" type="checkbox" role="switch" id="only">Billable only</label></div>
+  <div id="full" class="ui-stack"><div class="key"><span><i></i>Billable</span><span><i class="y"></i>Not billable</span></div>
+  <table class="rp"><thead><tr><th style="width:28%" id="c1"></th><th class="c-b" style="width:32%;text-align:left">Hours</th><th></th><th>Share</th><th id="cm"></th><th>Worth</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+  <div class="ui-empty" id="none" hidden><h3>No billable hours in this period</h3><p>Everything logged was our own time.</p><div class="ui-empty__actions"><button class="ui-btn" id="show">Show all hours</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="ent"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="et"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="ui-muted" id="es" style="margin:0 0 8px"></p><ul class="es" id="el"></ul></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`, hrs = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const words = m => { const a = Math.floor(m / 60), b = Math.round(m % 60); return [a && `${a} h`, (b || !a) && `${b} min`].filter(Boolean).join(' '); };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+// 1:30, 1.5, 1h 30m, 90m
+function readTime(t) { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d+):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\s*(?:(\d+)\s*(?:m\w*)?)?$/))) return Math.round(m[1] * 60) + +(m[2] || 0); if ((m = t.match(/^(\d+)\s*m\w*$/))) return +m[1]; if ((m = t.match(/^\d+(?:\.\d+)?$/))) return Math.round(+t * 60); return null; }
+// client, project, person, hours in December so far, hours in November, billed by the hour
+const RATE = { 'Website redesign': 140, 'Online shop': 140, 'Product photos': 110, 'Booking site': 140, 'Care plan': 120 };
+const MONTH = [['Bellbird Primary School', 'Website redesign', 'ik', 48.5, 36.25], ['Bellbird Primary School', 'Website redesign', 'jw', 58, 71.5], ['Bellbird Primary School', 'Website redesign', 'am', 22.25, 12], ['Okafor and Daughters', 'Online shop', 'ik', 34.75, 28], ['Okafor and Daughters', 'Online shop', 'am', 71.5, 64.25], ['Okafor and Daughters', 'Online shop', 'jw', 18, 6.5], ['Okafor and Daughters', 'Product photos', 'jw', 19.5, 0], ['Northside Dental Group', 'Booking site', 'ik', 21, 30.5], ['Northside Dental Group', 'Booking site', 'am', 24.75, 41], ['Northside Dental Group', 'Booking site', 'mo', 62.5, 58.25], ['Harbour Bakery', 'Care plan', 'mo', 21.25, 24.5], ['Harbour Bakery', 'Care plan', 'rl', 18.5, 15], ['Our own time', 'Sales', 'pr', 52, 61], ['Our own time', 'Sales', 'ik', 9.5, 14], ['Our own time', 'Meetings', 'ik', 14, 16], ['Our own time', 'Meetings', 'jw', 12, 15.5], ['Our own time', 'Meetings', 'am', 12.5, 15], ['Our own time', 'Meetings', 'mo', 13, 15.5], ['Our own time', 'Meetings', 'rl', 9, 10], ['Our own time', 'Meetings', 'pr', 26, 31], ['Our own time', 'Training', 'mo', 24, 8], ['Our own time', 'Office work', 'pr', 18, 24], ['Our own time', 'Office work', 'rl', 14, 17.5]].map(([c, p, w, dec, nov]) => ({ c, p, w: PEOPLE[w][0], k: w, dec, nov, rate: RATE[p] || 0 }));
+const N = { c: 'Client', p: 'Project', w: 'Person' }; let g1 = state === 'by-person' ? 'w' : 'c', g2 = state === 'by-person' ? 'p' : 'w', per = 'dec', only = false, open = new Set(['Okafor and Daughters']);
+const src = state === 'nothing-billable' ? MONTH.filter(r => !r.rate) : MONTH; if (state === 'nothing-billable') only = true; if (state === 'by-person') open = new Set(['Imogen Kerr']); if (state === 'november') per = 'nov';
+const v = r => per === 'both' ? r.dec + r.nov : r[per], before = r => r.nov, data = () => src.filter(r => v(r) && (!only || r.rate)), add = (l, f = v) => l.reduce((s, r) => s + f(r), 0);
+function groups(l, k) { return [...new Set(l.map(r => r[k]))].map(n => { const x = l.filter(r => r[k] === n); return { n, l: x, t: add(x), b: add(x.filter(r => r.rate)) }; }).sort((a, b) => (a.n === 'Our own time') - (b.n === 'Our own time') || b.t - a.t); }
+const cells = (g, max, all) => `<td class="c-b"><span class="br" role="img" aria-label="${hrs(g.b)} billable, ${hrs(g.t - g.b)} not billable">${g.b ? `<i class="x" style="width:${g.b / max * 100}%"></i>` : ''}${g.t - g.b ? `<i class="y" style="width:${(g.t - g.b) / max * 100}%"></i>` : ''}</span></td>`;
+function draw() {
+  const l = data(), t = add(l), b = add(l.filter(r => r.rate)), G = groups(l, g1), max = Math.max(...G.map(g => g.t), 1), money = x => { const m = x.reduce((s, r) => s + v(r) * r.rate, 0); return m ? '$' + Math.round(m).toLocaleString('en-AU') : '<span class="mu">Not billed</span>'; };
+  $('#none').hidden = !!l.length; $('#full').hidden = !l.length; $('#only').checked = only; $('#per').value = per; $('#g1').value = g1; $('#g2').innerHTML = Object.keys(N).filter(k => k !== g1).map(k => `<option value="${k}">${N[k]}</option>`).join(''); $('#g2').value = g2;
+  $('#sum').innerHTML = `<b>${hrs(t)} hours</b>, ${t ? Math.round(b / t * 100) : 0}% of them billable.`; $('#c1').textContent = `${N[g1]}, then ${N[g2].toLowerCase()}`; $('#cm').textContent = per === 'dec' ? 'November' : '';
+  const line = (g, sub, id) => `${cells(g, max)}<td class="hh"><button class="lk" data-e="${h(id)}" aria-label="Show the entries behind ${hrs(g.t)} hours">${hrs(g.t)}</button></td><td class="c-p mu">${Math.round(g.t / t * 100)}%</td><td class="c-o mu">${per === 'dec' ? hrs(add(g.l, before)) : ''}</td><td class="c-m">${money(g.l)}</td>`;
+  $('#rows').innerHTML = G.map(g => { const o = open.has(g.n); return `<tr><th scope="row"><button class="op" data-o="${h(g.n)}" data-k="${h(g.n)}" aria-expanded="${o}">${icon('chevron-right', 'sm')}${h(g.n)}</button></th>${line(g, 0, g.n)}</tr>` + (o ? groups(g.l, g2).map(s => `<tr class="sub"><th scope="row">${h(s.n)}</th>${line(s, 1, g.n + '|' + s.n)}</tr>`).join('') : ''); }).join('');
+  $('#foot').innerHTML = `<tr><th>All</th><td class="c-b"></td><td class="num">${hrs(t)}</td><td class="c-p">100%</td><td class="c-o">${per === 'dec' ? hrs(add(l, before)) : ''}</td><td class="c-m">${money(l)}</td></tr>`;
+}
+const WHAT = { 'Website redesign': ['Templates', 'Enrolment form', 'Photo pages', 'Comments from the school'], 'Online shop': ['Product pages', 'Delivery prices', 'Import of products', 'Payments'], 'Product photos': ['Photos of 40 products', 'Retouching'], 'Booking site': ['Calendar', 'Reminders', 'Test bookings', 'Old appointments'], 'Care plan': ['Updates', 'Opening hours'], Sales: ['Offers', 'First calls'], Meetings: ['Weekly planning', 'Stand-up'], Training: ['Accessibility course'], 'Office work': ['Invoices and email'] };
+function entries(id) {
+  const [a, b] = id.split('|'), l = data().filter(r => r[g1] === a && (!b || r[g2] === b)), out = [];
+  l.forEach((r, i) => [['nov', 'Nov', 27], ['dec', 'Dec', 24]].filter(x => per === 'both' || per === x[0]).forEach(([k, m, last]) => { let left = r[k], d = last - i % 3, n = 0; const wd = () => new Date(Date.UTC(2026, k === 'nov' ? 10 : 11, d)).getUTCDay(); while (left > 0) { while (wd() % 6 === 0) d--; const t = Math.min(left, [3.5, 5, 2.25, 6][(n + i) % 4]); out.push({ d, m, t, r, w: WHAT[r.p][(n + i) % WHAT[r.p].length] }); left -= t; d = d > 2 ? d - 1 : last; n++; } }));
+  out.sort((x, y) => (x.m < y.m ? -1 : x.m > y.m ? 1 : y.d - x.d)); $('#et').textContent = b ? `${a}, ${b}` : a; $('#es').textContent = `${out.length} entries, ${hrs(out.reduce((s, x) => s + x.t, 0))} hours`;
+  $('#el').innerHTML = out.slice(0, 40).map(x => `<li><time>${x.d} ${x.m}</time><span>${x.w}<small>${x.r.w}, ${x.r.p}</small></span><b class="num">${hrs(x.t)}</b></li>`).join('') + (out.length > 40 ? `<li><time></time><span><small>And ${out.length - 40} older ones. Choose a smaller group to see them.</small></span></li>` : ''); ui.open('ent');
+}
+$('#rows').addEventListener('click', e => { const o = e.target.closest('[data-o]'), n = e.target.closest('[data-e]'); if (o) { open.has(o.dataset.o) ? open.delete(o.dataset.o) : open.add(o.dataset.o); keep(draw); } if (n) entries(n.dataset.e); });
+$('#per').addEventListener('change', e => { per = e.target.value; draw(); }); $('#g1').addEventListener('change', e => { g1 = e.target.value; if (g2 === g1) g2 = g1 === 'c' ? 'p' : 'c'; open.clear(); draw(); }); $('#g2').addEventListener('change', e => { g2 = e.target.value; draw(); });
+$('#only').addEventListener('change', e => { only = e.target.checked; draw(); }); $('#show').addEventListener('click', () => { only = false; draw(); $('#only').focus(); });
+$('#csv').addEventListener('click', () => { const t = [['Client', 'Project', 'Person', 'Hours', 'Billable', 'Worth'], ...data().map(r => [r.c, r.p, r.w, v(r), r.rate ? 'yes' : 'no', v(r) * r.rate])].map(r => r.map(c => `"${c}"`).join(',')).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = 'hours.csv'; a.click(); ui.toast(`Downloaded ${data().length} rows, as filtered here`); });
+draw(); if (state === 'entries') addEventListener('load', () => entries('Okafor and Daughters|Jonah Weiss'));
+</script>
+</body>
+</html>

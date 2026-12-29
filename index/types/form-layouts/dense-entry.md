@@ -3,7 +3,7 @@
 
 The whole record on one screen, filled with the keyboard only. Enter moves on.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Back offices that key in dozens of records a day from paper or by phone

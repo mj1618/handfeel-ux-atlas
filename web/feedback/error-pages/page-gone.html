@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This report was deleted, Harrow Accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+  h1:focus { outline: 0; }
+  [tabindex="-1"]:focus { outline: 0; }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { margin: 0; text-wrap: pretty; }
+  .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .err { width: min(696px, 100% - 64px); margin: 0 auto; padding: 72px 0 var(--sp-16); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .flat { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .flat .ui-list__row { padding-inline: 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .err { width: calc(100% - 32px); padding: var(--sp-8) 0 var(--sp-12); gap: var(--sp-6); } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn { flex: 1 1 100%; } .foot .ui-btn { min-height: 44px; } }
+  .err { justify-items: center; text-align: center; padding-top: 128px; gap: var(--sp-6); }
+  .err .lead { max-width: 52ch; }
+  .err .acts { justify-content: center; width: 100%; }
+  @media (max-width: 860px) { .err { padding-top: 72px; } }
+  #support .ui-dl > div { align-items: center; }
+  /* Nothing in the menu works while the whole app is down. */
+  .is-down :is([data-nav], .ui-navbar__end, .ui-topbar > button) { display: none; }
+  .is-down .ui-topbar { padding-inline: var(--sp-4); }
+  .gone dt { color: var(--text-muted); } .gone dd { overflow-wrap: anywhere; } .gone { border-top: 1px solid var(--line); }
+  .gone > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); justify-content: start; gap: var(--sp-4); } .gone dd { text-align: left; }
+  .oldbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .gone > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  .err { justify-items: stretch; text-align: left; } .err .acts, .err .foot { justify-content: flex-start; } .err .copyrow { max-width: 480px; }
+  @media (min-width: 861px) { .err { padding-top: 72px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#/dashboard"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harrow Accounts</a>
+  <nav class="ui-navbar__links" aria-label="Main" data-nav></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost" data-ui-menu="me" data-ui-align="end"><span class="ui-avatar ui-avatar--xs ui-avatar--2" id="me-av">PN</span><span id="me-name">Priya Nair</span></button></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Harrow Accounts</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav" data-nav-phone></ul></nav></div></dialog>
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail">priya@northside.example</div><a class="ui-menu__item" href="#/dashboard"><i data-ui-icon="home"></i><span>Dashboard</span></a><a class="ui-menu__item" href="#/invoices"><i data-ui-icon="receipt"></i><span>Invoices</span></a></div>
+<main class="err" id="error">
+  <div><h1 tabindex="-1" id="title"></h1><p class="lead" id="lead"></p></div>
+  <dl class="ui-dl ui-dl--rows gone" id="facts"></dl>
+  <div class="acts" id="acts"></div>
+  <div class="foot" id="tell"></div>
+</main>
+<main class="ui-page ui-page--narrow" id="there" hidden></main>
+<script>
+  /* ---- The rest of the app: small, but every link goes somewhere. The browser's Back returns here. ---- */
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], id = (s) => document.getElementById(s);
+  const NAV = [['dashboard', 'Dashboard', 'home'], ['invoices', 'Invoices', 'receipt'], ['customers', 'Customers', 'users'], ['bills', 'Bills', 'wallet'], ['reports', 'Reports', 'trend-up']];
+  const CUSTOMERS = [['harbour-bakery', 'Harbour Bakery', 'accounts@harbourbakery.example'], ['bellbird-primary-school', 'Bellbird Primary School', 'office@bellbird.example'], ['okafor-and-daughters', 'Okafor and Daughters', 'hello@okafor.example'], ['riverside', 'Riverside Property Management and Maintenance Group', 'payables@riverside.example']];
+  const INVOICES = [
+    { n: 'INV-2048', who: 'okafor-and-daughters', sent: '28 December 2026', due: '27 January 2027', sum: 386.1, is: 'Sent' },
+    { n: 'INV-2047', who: 'riverside', sent: '22 December 2026', due: '21 January 2027', sum: 7425, is: 'Sent' },
+    { n: 'INV-2046', who: 'harbour-bakery', sent: '18 December 2026', due: '17 January 2027', sum: 1240, is: 'Sent' },
+    { n: 'INV-2045', who: 'bellbird-primary-school', sent: '9 December 2026', due: '23 December 2026', sum: 4290, is: 'Overdue' },
+    { n: 'INV-2041', who: 'harbour-bakery', sent: '3 December 2026', due: '2 January 2027', sum: 682, is: 'Paid' },
+    { n: 'INV-2038', who: 'riverside', sent: '16 November 2026', due: '16 December 2026', sum: 1118.7, is: 'Overdue' }];
+  const BILLS = [['Voltline Wholesale', 'Due Wednesday 30 December', 1864.2], ['City Fleet Leasing', 'Due Thursday 31 December', 640], ['Halden Insurance', 'Due Monday 4 January', 412.75]];
+  const day = (t) => t.replace(/ \d{4}$/, '');
+  const customer = (slug) => CUSTOMERS.find((c) => c[0] === slug)?.[1] ?? slug;
+  const badge = (i) => i.is === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : i.is === 'Paid' ? '<span class="ui-status ui-status--done">Paid</span>' : `<span class="ui-badge">${i.is}</span>`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
+  const sum = (n) => `<span class="ui-num">${ui.money(n)}</span>`;
+  const invoiceRow = (i) => row(`#/invoices/${i.n}`, customer(i.who), `${i.n}, due ${day(i.due)}`, `${i.is === 'Sent' ? '' : badge(i)}${sum(i.sum)}`);
+  const list = (rows) => `<ul class="flat">${rows}</ul>`;
+  const table = (head, rows, foot) => `<table class="ui-table"><thead><tr>${head.map((h, i) => `<th${i ? ' class="is-num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="is-num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>${foot ? `<tfoot><tr>${foot.map((c, i) => `<td${i ? ' class="is-num"' : ''}>${c}</td>`).join('')}</tr></tfoot>` : ''}</table>`;
+  function pageFor(path) {
+    const [a, b] = path.split('/');
+    if (a === 'dashboard') return { nav: a, title: 'Dashboard', html: `<h2>Overdue invoices</h2>${list(INVOICES.filter((i) => i.is === 'Overdue').map(invoiceRow).join(''))}<h2>Bills to pay</h2>${list(BILLS.map((x) => plain(x[0], x[1], sum(x[2]))).join(''))}` };
+    if (a === 'invoices' && b) { const i = INVOICES.find((x) => x.n === b); return i && { nav: a, up: ['#/invoices', 'Invoices'], title: i.n, badge: badge(i), lead: customer(i.who), html: `<dl class="ui-dl ui-dl--rows"><div><dt>Amount</dt><dd class="ui-num">${ui.money(i.sum)}</dd></div><div><dt>Sent</dt><dd>${i.sent}</dd></div><div><dt>Due</dt><dd>${i.due}</dd></div></dl>` }; }
+    if (a === 'invoices') return { nav: a, title: 'Invoices', html: list(INVOICES.map(invoiceRow).join('')) };
+    if (a === 'customers' && b) { const c = CUSTOMERS.find((x) => x[0] === b); return c && { nav: a, up: ['#/customers', 'Customers'], title: c[1], lead: c[2], html: `<h2>Invoices</h2>${list(INVOICES.filter((i) => i.who === b).map(invoiceRow).join(''))}` }; }
+    if (a === 'customers') return { nav: a, title: 'Customers', html: list(CUSTOMERS.map((c) => row(`#/customers/${c[0]}`, c[1], c[2])).join('')) };
+    if (a === 'bills') return { nav: a, title: 'Bills', html: list(BILLS.map((x) => plain(x[0], x[1], sum(x[2]))).join('')) };
+    if (a === 'reports' && b === 'profit-and-loss') return { nav: a, up: ['#/reports', 'Reports'], title: 'Profit and loss', lead: '1 July to 28 December 2026', html: table(['', 'Amount'], [['Sales', ui.money(148620)], ['Materials', ui.money(-61340.5)], ['Wages', ui.money(-52180)], ['Other costs', ui.money(-11275.25)]], ['Profit', ui.money(23824.25)]) };
+    if (a === 'reports' && !b) return { nav: a, title: 'Reports', html: list(row('#/reports/profit-and-loss', 'Profit and loss', 'Sales, costs and what is left') + row('#/invoices', 'Unpaid invoices', 'Who owes you, and since when')) };
+    return extraPage?.(path);
+  }
+  const draw = (p) => `<header class="ui-pagehead">${p.up ? `<nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="${p.up[0]}">${p.up[1]}</a></li></ol></nav>` : ''}<div class="ui-pagehead__title"><h1 tabindex="-1">${p.title}</h1>${p.badge ?? ''}</div>${p.lead ? `<p class="ui-pagehead__lead">${p.lead}</p>` : ''}</header>${p.top ?? ''}<div class="ui-stack">${p.html}</div>`;
+  let errorTitle = document.title, homeNav;
+  function route(first) {
+    const p = pageFor(location.hash.replace(/^#\/?/, '')), nav = p ? p.nav : homeNav;
+    id('error').hidden = !!p; id('there').hidden = !p;
+    if (p) { id('there').innerHTML = draw(p); document.title = `${p.title}, Harrow Accounts`; p.after?.(); } else document.title = errorTitle;
+    $$('[data-nav]').forEach((el) => { el.innerHTML = NAV.map(([k, t]) => `<a class="ui-tab" href="#/${k}"${k === nav ? ' aria-current="page"' : ''}>${t}</a>`).join(''); });
+    $$('[data-nav-phone]').forEach((el) => { el.innerHTML = NAV.map(([k, t, i]) => `<li><a class="ui-nav__item" href="#/${k}"${k === nav ? ' aria-current="page"' : ''}>${ui.icon(i)}<span>${t}</span></a></li>`).join(''); });
+    if (first !== true) { if (id('nav')?.open) ui.close('nav'); if (id('me')?.matches(':popover-open')) id('me').hidePopover(); scrollTo(0, 0); $('h1', p ? id('there') : id('error'))?.focus(); }
+  }
+  addEventListener('hashchange', route);
+  /* The clock starts at the same minute every time, then runs. */
+  const T0 = Date.now(), clock = (start) => { const m = Math.floor(start + (Date.now() - T0) / 6e4); return `${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  /* A page that was here. It says what it was, who took it away, when, why, and what to use now. */
+  const link = (href, t, main = 1) => `<a class="ui-btn ${main ? 'ui-btn--primary ' : ''}ui-btn--lg" href="${href}">${t}</a>`, press = (k, t, main = 0) => `<button class="ui-btn ${main ? 'ui-btn--primary ' : ''}ui-btn--lg" id="go-${k}"><span>${t}</span></button>`;
+  const ALL = 'All reports are in <a class="ui-link" href="#/reports">Reports</a>.';
+  const CASES = {
+    deleted: { h: 'This report was deleted', p: 'It was here, and your link is right.', rows: [['Report', 'Cash flow, October 2026'], ['Deleted by', 'Malik Osei, on Thursday 3 December 2026'], ['Reason', '“October is now in the quarterly report.”'], ['Can come back', 'Until Saturday 2 January 2027']], acts: link('#/reports/cash-flow-quarter', 'Open the quarterly report') + press('ask', 'Ask Malik to restore it'), foot: ALL },
+    replaced: { h: 'This price list was replaced', p: 'The prices in it are no longer valid.', rows: [['Price list', 'Prices 2026'], ['Valid until', 'Thursday 24 December 2026'], ['Replaced by', 'Prices 2027, valid from Friday 25 December 2026']], acts: link('#/prices/2027', 'Open Prices 2027') + link('#/prices/2026', 'Look at the old one', 0), foot: 'Old price lists stay readable for 7 years.' },
+    'in-trash': { h: 'This report is in the trash', p: 'You can put it back where it was, with everything in it.', rows: [['Report', 'Cash flow, October 2026'], ['Deleted by', 'You, today at 9:20 am'], ['Can come back', 'Until Wednesday 27 January 2027. After that it is gone for good']], acts: press('restore', 'Restore this report', 1) + link('#/reports', 'Go to Reports', 0), foot: '3 people have a link to this report. For them it is closed too.' },
+    'gone-for-good': { h: 'This report is gone for good', p: 'Nobody can bring it back, also not our support.', rows: [['Report', 'Cash flow, October 2025'], ['Deleted by', 'Malik Osei, on Monday 9 November 2026'], ['Kept in the trash', 'Until Wednesday 9 December 2026'], ['Still there', 'All invoices and bills it was made from']], acts: press('again', 'Make this report again', 1) + link('#/reports', 'Go to Reports', 0), foot: 'It is made from the same invoices, so the figures are the same. Notes in it are lost.' },
+    'no-details': { h: 'This page is no longer available', p: 'The business that shared it took it down. Ask the person who sent you the link.', rows: [], acts: link('#/dashboard', 'Go to your dashboard'), foot: 'We do not say what it was or who removed it, because you were not signed in to that business.' },
+  };
+  const kind = CASES[ui.state] ? ui.state : 'deleted', c = CASES[kind];
+  id('title').textContent = c.h; id('lead').textContent = c.p; errorTitle = `${c.h}, Harrow Accounts`; homeNav = kind === 'no-details' ? '' : 'reports';
+  id('facts').hidden = !c.rows.length; id('facts').innerHTML = c.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  id('acts').innerHTML = c.acts; id('tell').innerHTML = `<span>${c.foot}</span>`;
+  const flow = (rows, sumUp) => table(['', 'Amount'], rows.map(([a, n]) => [a, ui.money(n)]), [sumUp[0], ui.money(sumUp[1])]);
+  function extraPage(path) {
+    if (path === 'reports/cash-flow-october') return { nav: 'reports', up: ['#/reports', 'Reports'], title: 'Cash flow, October 2026', lead: '1 to 31 October 2026', html: flow([['Money in', 31840], ['Money out', -26115.4]], ['Left', 5724.6]) };
+    if (path === 'reports/cash-flow-2025') return { nav: 'reports', up: ['#/reports', 'Reports'], title: 'Cash flow, October 2025', lead: '1 to 31 October 2025. Made again today', html: flow([['Money in', 27310], ['Money out', -24980.15]], ['Left', 2329.85]) };
+    if (path === 'reports/cash-flow-quarter') return { nav: 'reports', up: ['#/reports', 'Reports'], title: 'Cash flow, October to December 2026', lead: 'By month, up to today', html: flow([['October', 5724.6], ['November', 3190.2], ['December', 7418.05]], ['Left', 16332.85]) };
+    if (path === 'prices/2027' || path === 'prices/2026') { const old = path.endsWith('6'); return { nav: 'reports', up: ['#/reports', 'Reports'], title: old ? 'Prices 2026' : 'Prices 2027', badge: old ? '<span class="ui-badge ui-badge--warn">No longer valid</span>' : '', lead: old ? 'Valid until 24 December 2026' : 'Valid from 25 December 2026', top: old ? '<div class="ui-alert ui-alert--warn oldbar"><div class="ui-alert__body"><p>These prices ended on 24 December 2026.</p></div><a class="ui-btn ui-btn--sm" href="#/prices/2027">Open Prices 2027</a></div>' : '', html: table(['', 'For one hour'], [['Call-out', ui.money(old ? 95 : 98)], ['Electrician', ui.money(old ? 128 : 132)], ['Apprentice', ui.money(old ? 74 : 76)]]) }; }
+  }
+  const work = (b, then) => { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 700); };
+  id('go-restore')?.addEventListener('click', (e) => work(e.currentTarget, () => { history.replaceState(null, '', '#/reports/cash-flow-october'); route(); ui.toast('Report restored. All 3 links work again', { kind: 'good' }); }));
+  id('go-again')?.addEventListener('click', (e) => work(e.currentTarget, () => { location.hash = '#/reports/cash-flow-2025'; ui.toast('Report made again', { kind: 'good' }); }));
+  id('go-ask')?.addEventListener('click', (e) => work(e.currentTarget, () => {
+    const b = id('go-ask'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Asked Malik`; b.onclick = null;
+    id('tell').innerHTML = '<span>Malik has your question. When he restores it, this link works again and you get an email at priya@northside.example.</span>'; ui.say(id('tell').textContent);
+  }), { once: true });
+  route(true);
+</script>
+</body>
+</html>

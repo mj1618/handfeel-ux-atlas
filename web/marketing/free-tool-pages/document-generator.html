@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+.gen { display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); gap: 32px; align-items: start; } .gen form { display: grid; gap: 28px; } .gen fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; } .gen legend { padding: 0; margin-bottom: 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ln { display: grid; grid-template-columns: minmax(0, 1fr) 64px 100px 36px; gap: 8px; align-items: center; } .ln + .ln { margin-top: 8px; } .ln--h { font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 4px; } .ln--h span:nth-child(n+2):nth-child(-n+3) { text-align: right; }
+.view { position: sticky; top: 16px; display: grid; gap: 16px; min-width: 0; } .view__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .desk { padding: 28px; border-radius: var(--r-lg); background: var(--surface-2); } .desk .ui-paper { box-sizing: border-box; max-width: 560px; min-height: 620px; margin-inline: auto; padding: 36px; display: flex; flex-direction: column; gap: 24px; font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; }
+.pp { display: flex; justify-content: space-between; gap: 24px; } .pp > div { min-width: 0; } .pp h2 { font-size: 24px; line-height: 30px; } .pp small { display: block; font-size: var(--fs-12); } .pre { white-space: pre-line; } .paper table { width: 100%; border-collapse: collapse; } .paper th, .paper td { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; white-space: nowrap; } .paper th { font-weight: var(--fw-medium); } .paper th:first-child, .paper td:first-child { padding-left: 0; text-align: left; white-space: normal; } .paper .ui-totals { width: min(260px, 100%); margin-inline-start: auto; } .paper .is-eg { color: var(--text-muted); } .paper .now { background: var(--wash-accent); border-radius: 4px; box-shadow: 0 0 0 4px var(--wash-accent); } .paper .pay { margin-top: auto; }
+.docbar { display: none; } #tab { display: none; }
+@media (max-width: 1000px) { .gen { grid-template-columns: minmax(0, 1fr); } .view { position: static; } }
+@media (max-width: 860px) { html { --bar-bottom: 84px; } main { padding-bottom: 112px; } .view__top .ui-btn--primary { display: none; } .desk { padding: 12px; } .desk .ui-paper { padding: 20px; min-height: 480px; } .pp { gap: 12px; } .pp h2 { font-size: 20px; white-space: nowrap; } #tab { display: flex; margin-bottom: 20px; } #tab button { flex: 1; } .gen.is-form .view, .gen.is-view form { display: none; } .docbar { display: flex; align-items: center; gap: 12px; position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .docbar p { flex: 1; min-width: 0; } .docbar b { display: block; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .ln { grid-template-columns: minmax(0, 1fr) 72px 104px 40px; } .ln:not(.ln--h) > :first-child { grid-column: 1 / -1; } .ln--h { display: none; } .ln:not(.ln--h) > :nth-child(2) { grid-column: 2; } .ln + .ln { margin-top: 16px; } }
+@media print { .bar, .intro, form, .view__top, .next, .more, .docbar, #tab, .saved { display: none !important; } .gen { display: block; } .desk { padding: 0; background: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>Free invoice maker</h1><p>Fill in the form, watch the invoice, download the PDF. No account and no watermark.</p></div>
+  <span class="ui-segment" role="group" aria-label="Show" id="tab"><button type="button" aria-pressed="true" data-value="form">Fill in</button><button type="button" aria-pressed="false" data-value="view">See invoice</button></span>
+  <div class="gen is-form" id="gen">
+    <form id="f" novalidate>
+      <fieldset><legend>From you</legend><div class="ui-field"><label class="ui-label" for="me">Your business</label><input class="ui-input" id="me" autocomplete="organization"></div><div class="two"><div class="ui-field"><label class="ui-label" for="abn">ABN</label><input class="ui-input" id="abn" inputmode="numeric"></div><div class="ui-field"><label class="ui-label" for="mymail">Email</label><input class="ui-input" id="mymail" type="email" autocomplete="email"></div></div></fieldset>
+      <fieldset><legend>To your customer</legend><div class="ui-field"><label class="ui-label" for="cust">Customer</label><input class="ui-input" id="cust"></div><div class="ui-field"><label class="ui-label" for="addr">Address</label><textarea class="ui-textarea" id="addr" rows="2"></textarea></div><div class="two"><div class="ui-field"><label class="ui-label" for="no">Invoice number</label><input class="ui-input" id="no"></div><div class="ui-field"><label class="ui-label" for="terms">Pay within</label><span class="ui-select"><select id="terms"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></span></div></div></fieldset>
+      <fieldset><legend>What for</legend><div><div class="ln ln--h" aria-hidden="true"><span>Description</span><span>Qty</span><span>Price</span><span></span></div><div id="lines"></div></div><div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus sm"></i>Add a line</button></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="gst" checked><span>Add 10% GST</span></label></fieldset>
+      <fieldset><legend>How to pay</legend><div class="ui-field"><label class="ui-label" for="pay">Bank details or a note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="pay" rows="2"></textarea></div></fieldset>
+      <p class="fine safe"><i data-ui-icon="lock sm"></i>Kept in this browser only, so your details are here next time. <button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="new">Start a new one</button></p>
+    </form>
+    <section class="view" aria-label="Invoice">
+      <div class="view__top"><p class="fine" id="left" role="status"></p><button class="ui-btn ui-btn--primary" type="button" data-pdf><i data-ui-icon="download"></i>Download PDF</button></div>
+      <div class="ui-alert ui-alert--good saved" id="saved" tabindex="-1" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="savedt"></p><p>Want to know when it is paid? <a class="ui-link" href="#x">Send this invoice with Pennyline</a>. Your details go along.</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="hide" aria-label="Close"><i data-ui-icon="x sm"></i></button></div>
+      <div class="desk"><article class="ui-paper paper" aria-label="Preview of the invoice">
+        <div class="pp"><div><h2>Tax invoice</h2><span data-p="no"></span></div><div style="text-align:end"><b data-p="me"></b><small data-p="abn"></small><small data-p="mymail"></small></div></div>
+        <div class="pp"><div><small>To</small><b data-p="cust"></b><div class="pre" data-p="addr"></div></div><div style="text-align:end"><small>Date</small><span id="pd"></span><small>Due</small><b id="due" data-p="terms"></b></div></div>
+        <table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody id="body"></tbody></table>
+        <dl class="ui-totals" id="tot"></dl><div class="pay pre" data-p="pay"></div></article></div>
+    </section>
+  </div>
+  <section class="next"><div><h2>More than a few a month?</h2><p>Pennyline sends them, reminds late payers and does the GST return.</p></div><a class="ui-btn" href="#x">Try Pennyline free for 30 days</a></section>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<div class="docbar" data-ui-foot><p><span class="fine">Total</span><b id="btot"></b></p><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-pdf>Download PDF</button></div>
+<script>
+const $ = id => document.getElementById(id), EG = { me: 'Your business', abn: '12 345 678 901', mymail: 'you@yourbusiness.example', cust: 'Your customer', addr: 'Their address', no: 'INV-001', pay: 'Your bank details' }, FULL = { me: 'Tamsin Reeve Painting', abn: '51 824 753 556', mymail: 'tamsin@reevepainting.example', cust: 'Bellbird Primary School', addr: '22 Wattle Road\nCoburg VIC 3058', no: 'INV-2046', pay: 'Bank transfer to BSB 063-000, account 1022 4471.\nPlease write INV-2046 as the reference.' };
+const LINES = [['Paint two classrooms, walls and ceilings', '2', '1450.00'], ['Repair plaster beside the door', '3', '85.00'], ['Paint and materials', '1', '512.40']];
+const num = t => { t = String(t).replace(/[$,\s]/g, ''); return t === '' ? 0 : /^-?\d*\.?\d*$/.test(t) && !/^[-.]*$/.test(t) ? +t : NaN; };
+function line(v = ['', '1', '']) { const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = `<input class="ui-input" aria-label="Description" placeholder="What you did or sold"><input class="ui-input ui-input--num" aria-label="Quantity" inputmode="decimal"><input class="ui-input ui-input--num" aria-label="Price" inputmode="decimal" placeholder="0.00"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Remove line"><i data-ui-icon="x sm"></i></button>`; [...d.querySelectorAll('input')].forEach((x, i) => x.value = v[i]); $('lines').append(d); return d; }
+const rows = () => [...$('lines').children].map(d => [...d.querySelectorAll('input')].map(x => x.value));
+let ready = false;
+function draw() {
+  for (const el of document.querySelectorAll('[data-p]')) { const k = el.dataset.p; if (!EG[k]) continue; const v = $(k).value.trim(); el.textContent = (k === 'abn' && v ? 'ABN ' : '') + (v || (k === 'pay' && ready ? '' : EG[k])); el.classList.toggle('is-eg', !v); }
+  const t = ui.date.today(); $('pd').textContent = ui.date.text(t); $('due').textContent = ui.date.text(ui.date.addDays(t, +$('terms').value));
+  const L = rows().filter(r => r[0].trim() || r[2].trim()); let sum = 0; $('body').innerHTML = L.length ? L.map(r => { const q = num(r[1]) || 0, p = num(r[2]) || 0, a = Math.round(q * p * 100) / 100; sum += a; return `<tr><td>${ui.escape(r[0]) || '<span class="is-eg">Description</span>'}</td><td>${ui.escape(r[1])}</td><td>${ui.money(p, '')}</td><td>${ui.money(a, '')}</td></tr>`; }).join('') : '<tr class="is-eg"><td>What you did or sold</td><td>1</td><td>0.00</td><td>0.00</td></tr>';
+  const g = $('gst').checked ? Math.round(sum * 10) / 100 : 0; $('tot').innerHTML = ($('gst').checked ? `<dt>Subtotal</dt><dd>${ui.money(sum, '')}</dd><dt>GST 10%</dt><dd>${ui.money(g, '')}</dd>` : '') + `<div class="ui-totals__sum"><dt>Total AUD</dt><dd>${ui.money(sum + g, '')}</dd></div>`; $('btot').textContent = ui.money(sum + g);
+  const miss = [['me', 'your business'], ['cust', 'the customer'], ['no', 'a number']].filter(m => !$(m[0]).value.trim()); if (!L.length || !sum) miss.push(['line', 'a price']); ready = !miss.length; const s = ready ? 'Ready to download' : 'Still missing: ' + miss.map(m => m[1]).join(', '); if ($('left').textContent !== s) $('left').textContent = s; return miss;
+}
+$('f').addEventListener('input', e => { $('saved').hidden = true; if (e.target.getAttribute('aria-invalid')) e.target.removeAttribute('aria-invalid'); draw(); mark(e.target); });
+const mark = el => { document.querySelectorAll('.now').forEach(x => x.classList.remove('now')); const p = document.querySelector(`[data-p="${el.id}"]`); if (p && el.id) p.classList.add('now'); else { const d = el.closest('.ln'); if (d && $('lines').contains(d)) { const full = [...$('lines').children].filter(x => { const i = x.querySelectorAll('input'); return i[0].value.trim() || i[2].value.trim(); }); $('body').children[full.indexOf(d)]?.firstElementChild?.classList.add('now'); } } };
+$('f').addEventListener('focusin', e => mark(e.target)); $('f').addEventListener('focusout', e => { document.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (e.target.matches('.ln .ui-input--num')) { const n = num(e.target.value); e.target.setAttribute('aria-invalid', Number.isNaN(n)); if (!Number.isNaN(n) && e.target.value && e.target.getAttribute('aria-label') === 'Price') { const t = ui.money(n, ''); if (t !== e.target.value) ui.write(e.target, t); } } });
+$('f').addEventListener('submit', e => e.preventDefault()); $('f').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.ln')) { e.preventDefault(); const d = e.target.closest('.ln'); (d.nextElementSibling || line()).querySelector('input').focus(); draw(); } });
+$('add').onclick = () => { line().querySelector('input').focus(); draw(); };
+$('lines').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.closest('.ln'), i = [...$('lines').children].indexOf(d), next = d.nextElementSibling; if ($('lines').children.length === 1) line(); d.remove(); draw(); ($('lines').children[i] || $('lines').lastElementChild).querySelector('input').focus(); ui.toast('Line removed', { action: 'Undo', onAction() { $('lines').insertBefore(d, next?.isConnected ? next : null); draw(); } }); });
+const show = v => { $('gen').className = 'gen is-' + v; for (const b of $('tab').children) b.setAttribute('aria-pressed', b.dataset.value === v); };
+$('tab').addEventListener('ui:change', e => show(e.detail.value));
+document.addEventListener('click', e => { if (!e.target.closest('[data-pdf]')) return; const miss = draw(); if (miss.length) { show('form'); const first = miss[0][0] === 'line' ? $('lines').querySelectorAll('input')[2] : $(miss[0][0]); for (const m of miss) (m[0] === 'line' ? $('lines').querySelectorAll('input')[2] : $(m[0])).setAttribute('aria-invalid', true); first.focus(); return ui.toast('Fill in ' + miss.map(m => m[1]).join(', '), { kind: 'warn' }); } done(); });
+function done() { show('view'); $('savedt').textContent = $('no').value.trim() + '.pdf downloaded'; $('saved').hidden = false; $('saved').focus({ preventScroll: innerWidth > 860 }); }
+$('hide').onclick = () => { $('saved').hidden = true; document.querySelector('[data-pdf]').focus(); };
+function fill(v, L) { for (const k in EG) $(k).value = v[k] || ''; $('lines').innerHTML = ''; L.forEach(l => line(l)); $('saved').hidden = true; draw(); }
+$('new').onclick = () => { const was = Object.fromEntries(Object.keys(EG).map(k => [k, $(k).value])), L = rows(), next = was.no.replace(/\d+$/, d => String(+d + 1).padStart(d.length, '0')); fill({ me: was.me, abn: was.abn, mymail: was.mymail, pay: was.pay.replaceAll(was.no || '\0', next), no: next }, [['', '1', '']]); $('cust').focus(); ui.toast('New invoice. Your own details are kept.', { action: 'Undo', onAction: () => fill(was, L) }); };
+document.addEventListener('ui:state', () => { if (ui.state === 'blank') fill({}, [['', '1', '']]); else fill(FULL, LINES.map(l => [l[0], l[1], ui.money(+l[2], '')])); if (ui.state === 'downloaded') done(); if (ui.state === 'preview') show('view'); });
+</script>
+</body>
+</html>

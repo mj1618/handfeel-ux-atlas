@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project progress bar: done, doing and to do</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.pg { gap: var(--sp-8); } .main { display: grid; gap: var(--sp-3); max-width: 880px; width: 100%; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-4); } .top h1 { margin: 0; flex: 1 1 240px; font-size: var(--fs-20); line-height: 28px; } .top p { font-size: var(--fs-16); } .top b { font-size: var(--fs-24); font-variant-numeric: tabular-nums; }
+.pb { display: flex; gap: 2px; height: 28px; border-radius: 8px; overflow: hidden; background: var(--surface); }
+.pb > * { flex: var(--n) 1 0; min-width: 6px; padding: 0; border: 0; border-radius: 0; background: var(--surface-2); } .pb > [hidden] { display: none; }
+.pb button { cursor: pointer; } .pb button:hover { filter: brightness(.94); } .pb button[aria-pressed=true] { box-shadow: inset 0 -5px 0 var(--text); }
+.done { background: var(--primary) !important; } .doing { background: color-mix(in oklab, var(--primary) 55%, var(--surface)) !important; } .stuck { background: repeating-linear-gradient(135deg, var(--bad) 0 4px, color-mix(in oklab, var(--bad) 45%, var(--surface)) 4px 8px) !important; } .todo { background: color-mix(in oklab, var(--text) 13%, var(--surface)) !important; }
+.lg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.lg button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lg button:hover { background: var(--wash-1); } .lg button[aria-pressed=true] { border-color: var(--line-field); background: var(--wash-2); } .lg i { width: 12px; height: 12px; flex: none; border-radius: 3px; } .lg b { font-variant-numeric: tabular-nums; }
+.tasks { border-top: 1px solid var(--line-press); } .tasks h2 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; } .tasks ul { margin: 0; padding: 0; list-style: none; } .tasks li { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); } .tasks label { flex: 1; min-width: 0; padding: 8px 0; cursor: pointer; } .tasks li > small { padding: 6px 0; color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+.forms { max-width: 880px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--sp-6) var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+.forms > div { display: grid; gap: 6px; align-content: start; } .forms small { color: var(--text-muted); font-size: var(--fs-13); } .forms .pb { height: 10px; border-radius: 5px; } .forms .pb > * { min-width: 3px; } .forms .two { display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 640px) { .lg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tasks li > small { max-width: 34%; } .pb { height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page pg">
+  <section class="main" aria-labelledby="t"><div class="top"><h1 id="t">New customer portal</h1><p id="head"></p></div>
+    <div class="pb" id="bar" role="group" aria-label="Tasks by state"></div><div class="lg" id="lg" role="group" aria-label="Show the tasks that are"></div>
+    <p class="ui-small ui-muted" id="note"></p><div class="tasks" id="tasks" hidden></div></section>
+  <section class="forms" aria-label="Other forms" id="forms"></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const T = { done: 'Choose a sign-in provider;Draw the first screens;Test the screens with five customers;Agree the texts;Set up the test server;Sign-in with a link;Sign-in with a password;Forgotten password;Page for invoices;Page for one invoice;Download an invoice;Page for orders;Page for one order;Order again;Change an address;Add a second person;Rights for each person;Phone version of invoices;Phone version of orders;Email when an invoice is ready;Search;Error pages;Privacy text;Move 20 test customers;Security check, first part;Help texts for sign-in'.split(';').map((n, i) => [n, ['Ailsa', 'Jonah', 'Dev'][i % 3]]),
+  doing: [['Pay an invoice by card', 'Ailsa'], ['Pay by direct debit', 'Dev'], ['Email when an order ships', 'Ailsa'], ['Dark colours', 'Jonah'], ['Phone version of payments', 'Jonah'], ['Texts in Spanish', 'Imogen'], ['Check with a screen reader', 'Jonah']],
+  stuck: [['Connect the old customer numbers', 'Dev, waits for the export from Ferrow Data'], ['Refunds in the portal', 'Imogen, waits for an answer from Finance']],
+  todo: 'Move all customers;Close the old portal;Load test with 500 people;Security check, second part;Letter to all customers;Help page for payments;Train the support team;Short film for the start page;Backup and restore test;Feedback button;Reports for the sales team;Redirect old links;Launch on 26 January'.split(';').map(n => [n, '']) };
+if (state === 'not-started') { T.todo = [...T.done, ...T.doing, ...T.stuck, ...T.todo].map(t => [t[0], '']); T.done = []; T.doing = []; T.stuck = []; }
+if (state === 'all-done') { T.done = [...T.done, ...T.doing, ...T.stuck, ...T.todo]; T.doing = []; T.stuck = []; T.todo = []; }
+const L = { done: 'Done', doing: 'In progress', stuck: 'Blocked', todo: 'To do' }; let open = state === 'part-open' ? 'stuck' : null, full = false;
+const n = k => T[k].length, sum = () => n('done') + n('doing') + n('stuck') + n('todo');
+const pb = (o, label) => `<div class="pb" role="img" aria-label="${label}">${Object.entries(o).filter(x => x[1]).map(([k, v]) => `<span class="${k}" style="--n:${v}"></span>`).join('')}</div>`;
+function draw() {
+  const all = sum(), pc = Math.floor(n('done') / all * 100);
+  $('#head').innerHTML = `<b>${n('done')} of ${all}</b> tasks done, ${pc}%`;
+  $('#bar').innerHTML = Object.keys(L).filter(n).map(k => `<button class="${k}" style="--n:${n(k)}" tabindex="-1" data-p="${k}" aria-pressed="${open === k}" aria-label="${L[k]}: ${n(k)}"></button>`).join('');
+  $('#lg').innerHTML = Object.keys(L).filter(k => n(k) || k !== 'stuck').map(k => `<button data-p="${k}" data-k="${k}" aria-pressed="${open === k}"><i class="${k}"></i><span><b>${n(k)}</b> ${L[k].toLowerCase()}</span></button>`).join('');
+  $('#note').textContent = pc === 100 ? 'Finished on 23 December, 34 days before the date.' : n('done') ? '6 tasks were added since 1 December. Before that it was 42.' : 'The first task starts on 4 January.';
+  $('#tasks').hidden = !open; if (!open) return; const list = T[open], cut = full ? list.length : 8;
+  $('#tasks').innerHTML = `<h2>${L[open]}, ${list.length}</h2><ul>${list.slice(0, cut).map(([t, w], i) => `<li><input class="ui-check" type="checkbox" id="c${i}" data-i="${i}" ${open === 'done' ? 'checked' : ''}><label for="c${i}">${h(t)}</label><small>${h(w || (open === 'todo' ? 'Nobody yet' : ''))}</small></li>`).join('')}</ul>${list.length > cut ? `<button class="ui-btn ui-btn--ghost" id="all">Show all ${list.length}</button>` : ''}${list.length ? '' : '<p class="ui-muted">Nothing here.</p>'}`;
+}
+document.addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (p) { open = open === p.dataset.p ? null : p.dataset.p; full = false; keep(draw); } if (e.target.closest('#all')) { full = true; draw(); $('#tasks input')?.focus(); } });
+$('#tasks').addEventListener('change', e => {
+  const i = +e.target.dataset.i, from = open, to = from === 'done' ? 'todo' : 'done', [t] = T[from].splice(i, 1); T[to].unshift(t);
+  setTimeout(() => { draw(); $$('#tasks input')[Math.min(i, $$('#tasks input').length - 1)]?.focus(); }, 160);
+  ui.toast(to === 'done' ? `“${t[0]}” is done` : `“${t[0]}” is open again`, { action: 'Undo', onAction() { T[to].splice(T[to].indexOf(t), 1); T[from].splice(i, 0, t); draw(); } });
+});
+$('#forms').innerHTML = [
+  ['In a list, small', pb({ done: 26, doing: 9, todo: 13 }, '26 done, 9 in progress, 13 to do'), '26 of 48'],
+  ['Not started', pb({ todo: 22 }, 'None of 22 done'), '0 of 22'], ['Finished', pb({ done: 22 }, 'All 22 done'), '22 of 22'],
+  ['Something is blocked', pb({ done: 9, doing: 5, stuck: 4, todo: 6 }, '9 done, 5 in progress, 4 blocked, 6 to do'), '4 blocked'],
+  ['One very small part', pb({ done: 1, doing: 2, todo: 197 }, '1 done, 2 in progress, 197 to do'), '1 of 200'],
+  ['Counted in hours, not tasks', pb({ done: 310, doing: 160, todo: 290 }, '310 hours done, 160 in progress, 290 to do'), '310 of 760 h']].map(([a, b, c]) => `<div><span class="two"><span>${a}</span><small class="num">${c}</small></span>${b}</div>`).join('');
+draw();
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 3 of 5 | How near a target is, how much is left and whether you are on pace |
 | Stacked area chart `stacked-area-chart` | component | 56 | reviewed | `trend-charts` | 1 of 2 | How parts and their total change over time |
 | Annotated chart `annotated-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
-| Dashboard widget `dashboard-widget` | component | 55 | reviewed | `dashboards` `chart-cards` | 1 of 5 | One block on a dashboard with title, menu and its own states |
+| Dashboard widget `dashboard-widget` | component | 55 | built | `dashboards` `chart-cards` | 1 of 5 | One block on a dashboard with title, menu and its own states |
 | Drill-down chart `drill-down-chart` | component | 55 | built | `bar-share-charts` | 1 of 4 | Press a part to see what is inside it |
 | Forecast chart `forecast-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | What happened, then the likely range ahead |
 | Form responses `form-responses` | screen | 55 | built | `form-responses` | 6 of 6 | Reads and exports what people sent |
@@ -57,7 +57,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Calendar heat map `calendar-heat-map` | component | 49 | built | `pattern-charts` | 1 of 4 | A year of days shaded by amount |
 | Chart loading state `chart-loading-state` | element | 49 | built | `chart-cards` | 0 of 3 | Placeholder while data comes, without the page jumping |
 | Pivot table `pivot-table` | component | 49 | reviewed | `report-builders` `tree-tables` | 2 of 5 | Group by rows and columns and sum in the cells |
-| Usage dashboard `usage-dashboard` | page | 49 | mapped |  | 0 of 3 | How much of a service is used, by day and by thing |
+| Usage dashboard `usage-dashboard` | page | 49 | built | `dashboards` | 1 of 3 | How much of a service is used, by day and by thing |
 | Bullet chart `bullet-chart` | component | 47 | built | `bar-share-charts` `meters-gauges` | 1 of 3 | One value against its target and good to poor bands, in one row |
 | Busy hours heat map `busy-hours-heat-map` | component | 47 | built | `pattern-charts` | 1 of 2 | When things happen by weekday and hour |
 | Chart axis `chart-axis` | element | 47 | built | `chart-parts` | 2 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
@@ -68,7 +68,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Phone dashboard `phone-dashboard` | screen | 47 | reviewed | `dashboards-on-phone` | 0 of 2 | Key figures in one column with room to press |
 | Report settings form `report-settings-form` | component | 47 | mapped |  | 0 of 3 | Choices to make before a report runs: dates, place, layout |
 | Scatter plot `scatter-plot` | component | 47 | built | `pattern-charts` | 1 of 5 | See how two measures of many things relate |
-| Top N with others `top-n-with-others` | component | 47 | mapped |  | 0 of 3 | The largest few, with the rest summed as one bar |
+| Top N with others `top-n-with-others` | component | 47 | built | `bar-share-charts` | 1 of 3 | The largest few, with the rest summed as one bar |
 | Chart range slider `chart-range-slider` | element | 46 | reviewed | `trend-charts` | 1 of 2 | A small overview under the chart sets the part shown |
 | Chart summary in words `chart-summary-in-words` | component | 46 | built | `chart-parts` | 2 of 3 | One or two sentences that say what the chart shows |
 | Chart type switcher `chart-type-switcher` | element | 46 | built | `chart-controls` | 2 of 3 | Draw the same figures another way |
@@ -80,11 +80,11 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Time step selector `time-step-selector` | element | 46 | built | `chart-controls` | 1 of 2 | Choose if each point is an hour, day, week or month |
 | Treemap `treemap` | component | 46 | reviewed | `bar-share-charts` | 1 of 3 | Nested boxes sized by value, for many parts at once |
 | Break down by `break-down-by` | component | 44 | built | `chart-controls` | 2 of 3 | Split a measure by country, product, device or person |
-| Cash flow chart `cash-flow-chart` | component | 44 | mapped |  | 0 of 3 | Money in against money out by month |
+| Cash flow chart `cash-flow-chart` | component | 44 | built | `bar-share-charts` | 1 of 3 | Money in against money out by month |
 | Dual axis chart `dual-axis-chart` | component | 44 | built | `trend-charts` | 1 of 3 | Two measures with different units on one time line |
 | Executive dashboard `executive-dashboard` | page | 44 | reviewed | `dashboards` | 2 of 2 | Few top figures for leaders, with a line of explanation |
 | Linear gauge `linear-gauge` | component | 44 | built | `meters-gauges` | 1 of 4 | One value on a straight scale with zones |
-| Marketing dashboard `marketing-dashboard` | page | 44 | mapped |  | 0 of 3 | Campaign results by channel, cost and sales |
+| Marketing dashboard `marketing-dashboard` | page | 44 | built | `dashboards` | 1 of 3 | Campaign results by channel, cost and sales |
 | Support dashboard `support-dashboard` | page | 44 | reviewed | `help-desk-screen` | 1 of 1 | Tickets, waits and ratings, by team |
 | Chart builder `chart-builder` | screen | 42 | reviewed | `report-builders` | 0 of 7 | Pick data, chart type and looks |
 | Chart drill panel of records `chart-drill-panel-of-records` | section | 42 | built | `chart-controls` | 2 of 3 | The rows behind a point, without leaving the page |
@@ -93,13 +93,13 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | KPI scorecard `kpi-scorecard` | component | 42 | reviewed | `analytics-report-pages` | 1 of 3 | Measures in rows with goal, trend and light |
 | Range chart `range-chart` | component | 42 | built | `pattern-charts` | 0 of 3 | A band or bar from lowest to highest per day or item |
 | Running total chart `running-total-chart` | component | 42 | reviewed | `trend-charts-on-tv` | 0 of 3 | Adds up day by day against a plan or last year |
-| Satisfaction score chart `satisfaction-score-chart` | component | 42 | mapped |  | 0 of 3 | One score from promoters and critics, with its parts |
+| Satisfaction score chart `satisfaction-score-chart` | component | 42 | built | `bar-share-charts` | 1 of 3 | One score from promoters and critics, with its parts |
 | Selectable data tile `selectable-data-tile` | component | 42 | built | `chart-controls` | 1 of 1 | Number that also switches a chart line |
 | Share a dashboard `share-a-dashboard` | flow | 42 | mapped |  | 0 of 4 | Give view access, a link, a picture or an embed code |
 | What drove the change `what-drove-the-change` | section | 42 | built | `analytics-screen` | 1 of 3 | Splits a change into the parts that caused it |
 | Bubble chart `bubble-chart` | component | 40 | built | `pattern-charts` | 0 of 2 | Scatter plot with a third measure as size of the dot |
 | Chart scrubbing `chart-scrubbing` | element | 40 | reviewed | `trend-charts-on-phone` `two-finger-range-compare` | 0 of 3 | Slide a finger along the line to read each value |
-| Email results `email-results` | page | 40 | mapped |  | 0 of 3 | Sent, opened, pressed and left, by campaign |
+| Email results `email-results` | page | 40 | built | `dashboards` | 1 of 3 | Sent, opened, pressed and left, by campaign |
 | Metric picker `metric-picker` | component | 40 | reviewed | `stat-tiles` | 1 of 3 | Choose which measure the chart shows |
 | Missing data on a chart `missing-data-on-a-chart` | element | 40 | built | `chart-parts` | 2 of 4 | Shows honestly where values are missing or not final |
 | Retention curve `retention-curve` | component | 40 | built | `funnel-retention-charts` | 1 of 2 | Share still active as time passes since the start |

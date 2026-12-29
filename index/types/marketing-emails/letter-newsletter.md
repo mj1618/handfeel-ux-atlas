@@ -3,7 +3,7 @@
 
 Plain text from one person, without logo or pictures. One link, and you can reply.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Consultants, small firms, founders and experts, whose readers want one voice and one thought.
@@ -87,3 +87,4 @@ The same text, 17 px, with 16 px at the sides. No column gets narrower and nothi
 - [Newsletter with several stories](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/newsletter-with-stories.md): One large story on top, then three short ones with a small picture and a link each.
 - [Plain email from a person](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/personal-email.md) in Transactional emails: A few sentences from a named person, with no logo or button. A reply reaches them.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.

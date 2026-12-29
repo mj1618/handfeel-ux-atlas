@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One field to search and create</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+.n-title, .n-body { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: var(--text); font: inherit; resize: none; field-sizing: content; overflow: hidden; outline: none; overflow-wrap: anywhere; }
+.n-title { font-size: var(--fs-24); line-height: 1.3; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.n-body { font-size: 16px; line-height: 1.6; min-height: 8em; }
+.n-title::placeholder, .n-body::placeholder { color: var(--text-muted); opacity: 1; }
+.n-row { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; }
+.n-row:hover { background: var(--wash-1); }
+.n-row[aria-current="true"] { background: var(--wash-accent); }
+.n-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.n-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.n-row small { display: flex; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); margin-top: 2px; }
+.n-row small > span:last-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-row time { white-space: nowrap; color: var(--text); }
+body { background: var(--bg); }
+.app { max-width: 880px; margin: 0 auto; height: 100dvh; padding: 20px 24px; box-sizing: border-box; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 0; }
+.fieldwrap { padding-bottom: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; }
+.res { height: 292px; overflow: auto; padding: 6px; box-sizing: border-box; max-height: none; }
+.res .ui-option { min-height: 40px; display: flex; gap: 12px; align-items: center; }
+.res .t { font-weight: var(--fw-strong); max-width: 55%; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res .s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+.res .t:only-of-type { max-width: 80%; }
+.res .ui-option__end { font-variant-numeric: tabular-nums; }
+.res .make .t { max-width: 100%; flex: 1; color: var(--accent); }
+.hintline { display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); min-height: 20px; }
+.note { background: var(--surface); border: 1px solid var(--line-press); border-top: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); min-height: 0; display: flex; flex-direction: column; }
+.note > .scroll { overflow: auto; padding: 16px 20px; flex: 1; }
+.notebar { display: flex; align-items: center; gap: 8px; padding: 6px 12px 0 20px; min-height: 40px; }
+.notebar .ui-small { flex: 1; }
+.n-title { font-size: var(--fs-20); margin-bottom: 8px; }
+#back { display: none; }
+@media (max-width: 859px) {
+  .app { padding: 12px 12px 0; grid-template-rows: auto minmax(0, 1fr); }
+  .panel { border: 0; background: none; border-radius: 0; display: flex; flex-direction: column; min-height: 0; }
+  .res { height: auto; flex: 1; padding: 0 0 40px; }
+  .res .ui-option { flex-wrap: wrap; gap: 0 12px; padding: 8px; min-height: 56px; align-content: center; }
+  .res .t { flex: 1; max-width: none !important; min-width: 0; } .res .s { flex-basis: 100%; order: 3; }
+  .hintline { display: none; }
+  .app:not(.reading) .note, .app.reading .panel, .app.reading .fieldwrap { display: none; }
+  .app.reading { grid-template-rows: minmax(0, 1fr); padding: 0; }
+  .note { border: 0; border-radius: 0; } #back { display: inline-flex; } .notebar { padding: 8px; } .note > .scroll { padding: 8px 16px 80px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="fieldwrap"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="text" aria-label="Search, or type the title of a new note" placeholder="Search, or type a new note" autocomplete="off" autofocus data-ui-key="mod+l"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="panel"><div class="ui-listbox res" id="res" role="listbox" aria-label="Notes"></div><div class="hintline"><span id="does" aria-live="polite"></span><span id="n"></span></div></div>
+  <main class="note" id="note" aria-label="Note"></main>
+</div>
+<script>
+// ---- the same notes in every option ----
+const TODAY = ui.date.today();
+const NOTES = [
+  ['Stocktake on Saturday 2 January', 'Shop closes at 1 pm, we start at 1.30. Count the back room first.', 'How-tos', 'stock team', '2026-12-28 08:40', { pin: 1, tint: 1, list: [['Print the count sheets, one per shelf', 1], ['Charge both scanners overnight', 1], ['Move the returned lamps off shelf C', 0], ['Ask Malik to bring the second ladder', 0], ['Put a note on the door: closed from 1 pm', 0], ['Order lunch for five, one without nuts', 0]] }],
+  ['Card machine: when it says “No connection”', 'Hold the green and yellow keys for five seconds. It restarts by itself and takes about a minute.\n\nStill nothing? Plug the white cable into the lower socket behind the till. The upper one is only for the phone.\n\nLast resort: take the order by payment link and send it to the customer from the counter.', 'How-tos', 'how-to shop', '2026-11-30 16:05', { pin: 1 }],
+  ['Bellbird Primary School, deliveries', 'Goods go in through the Wattle Street gate, not the front office. Ask for Dermot. The gate is locked from 12.30 to 1.30.\n\nThey pay on the 20th of the month after the invoice. Send it to accounts@bellbird.example, not to the principal.\n\nNext order: 40 lunch bowls, wanted before term starts on 27 January.', 'Customers', 'customer delivery', '2026-12-28 09:12'],
+  ['Ring Priya back about Thursday', '', 'Personal', '', '2026-12-28 08:15'],
+  ['Freight prices compared', 'For a 12 kg box to the city:\nCourier we use now $18.40, next day\nParcel post $14.10, three to five days\nPallet share $62 for up to 20 boxes, Tuesdays only\n\nPallet share wins from five boxes on.', 'Suppliers', 'supplier delivery prices', '2026-12-27 11:20'],
+  ['Orana Ceramics: new prices from February', 'Call with Tomas. Bowls go up 6%, plates stay as they are. Orders placed before 31 January keep the old price.\n\nHe can hold stock for us until March if we pay a third now. Ask for that in writing.', 'Suppliers', 'supplier prices', '2026-12-24 15:32', { tint: 2 }],
+  ['Penrose Lane Café, trial order', '24 mugs and 12 side plates, all in chalk white. Wants them stacked, no single boxes.\n\nDeliver before 7.30 am or after 3 pm. If the mugs survive a month of the dishwasher they order 120.', 'Customers', 'customer delivery', '2026-12-23 10:48'],
+  ['Team meeting, Monday 21 December', 'Imogen takes the shop on 2 January, Malik the back room.\nReturns: we refund without asking when it is under $50.\nThe new roster starts on 11 January. Everybody checks their Saturdays by Friday.', 'Meetings', 'team', '2026-12-21 17:10'],
+  ['Everything Marlow & Finch Interiors asked for before they place the spring order, with the answers so far', 'Can we match a paint sample? Yes, from 50 pieces.\nCan we store their stock? Up to two pallets.\nTrade discount on lamps? Not decided. Imogen wants to see volumes first.', 'Customers', 'customer prices', '2026-12-18 14:02', { tint: 4 }],
+  ['Photos to take again', '', 'Ideas', 'website', '2026-12-17 09:30', { list: [['Linen lamp, too yellow', 1], ['Large bowl beside a hand, for size', 0], ['Side plates, stacked', 0], ['Gift boxes, open', 0]] }],
+  ['What customers call our sizes', '“Cereal bowl” is our Medium. “Pasta bowl” is our Wide 24. Nobody has ever asked for a “Wide 24”.\n\nPut their words in the product names.', 'Ideas', 'website customer', '2026-12-16 12:25', { tint: 3 }],
+  ['Returned lamps, batch 0388', 'Nine back so far, all with a loose switch. Supplier sends 30 new switches and pays for the postage.\n\nDo not sell the last 14 from this batch. They are on shelf C with a red sticker.', 'Suppliers', 'supplier returns stock', '2026-12-14 16:44'],
+  ['Packing fragile orders', 'Two layers of paper, then the corner pieces, then the box. If it moves when you shake it, add paper.\n\nPlates stand on their edge, never flat.', 'How-tos', 'how-to delivery', '2026-12-10 10:05'],
+  ['Questions for the accountant', 'Can we claim the van for the days it is at my place?\nDoes the workshop rent go under Rent or Production?\nWhat do we do with gift cards nobody has used for three years?', 'Meetings', 'money', '2026-12-09 19:20'],
+  ['Meeting with the landlord, 3 December', 'New gutter before March, he pays. Rent stays the same until July.\nHe wants a date for the sign over the door. Told him February.', 'Meetings', 'shop money', '2026-12-03 13:15'],
+  ['Okafor and Daughters, trade terms', '15% off from $500, 20% from $2,000. Thirty days to pay.\nAlways talk to Chidera about orders and to Ngozi about money.', 'Customers', 'customer prices', '2026-12-02 11:40'],
+  ['Gift wrapping: what it costs us', 'Paper $0.60, ribbon $0.35, card $0.20, four minutes of work. We charge $5 and that is about right.', 'Ideas', 'prices shop', '2026-11-26 15:00'],
+  ['Alarm: what to do when it goes off', 'Type the code within 30 seconds. The company rings the shop first, then my mobile.\n\nIf it was us, tell them the word on the card in the till drawer.', 'How-tos', 'how-to shop', '2026-11-19 18:30'],
+  ['Saturday assistant, what we need', 'From 9 to 5, every second Saturday. Can lift 15 kg and likes talking to people. Till experience is a bonus.', 'Ideas', 'team', '2026-11-12 08:50'],
+  ['Window for autumn', 'One table laid for six, warm light, nothing hanging. Borrow the oak table from Marlow & Finch.', 'Ideas', 'shop', '2026-11-05 17:45', { tint: 5 }],
+  ['Books people told me to read', 'The one about small shops, from Imogen. The one with the red cover, ask Dad.', 'Personal', '', '2026-10-22 21:10']
+].map(([title, body, folder, tags, at, x = {}], i) => ({ id: 'n' + (i + 1), title, body, folder, tags: tags ? tags.split(' ') : [], at, pin: !!x.pin, tint: x.tint || 0, list: x.list ? x.list.map(([t, done]) => ({ t, done: !!done })) : null }));
+let nextId = 100;
+const esc = ui.escape, $ = (id) => document.getElementById(id);
+const CLOCK = '2026-12-28 09:41';                       // the time in the demo
+const dayOf = (n) => ui.date.fromIso(n.at.slice(0, 10));
+const daysAgo = (n) => Math.round((TODAY - dayOf(n)) / 864e5);
+const clock = (at) => { const [h, m] = at.slice(11).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayMonth = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+const when = (n) => { const a = daysAgo(n); return a === 0 ? clock(n.at) : a === 1 ? 'Yesterday' : `${dayOf(n).getDate()} ${ui.date.MONTHS[dayOf(n).getMonth()].slice(0, 3)}`; };
+const whenLong = (n) => { const a = daysAgo(n); return `${a === 0 ? 'today' : a === 1 ? 'yesterday' : 'on ' + dayMonth(dayOf(n))}, ${clock(n.at)}`; };
+const group = (n) => { const a = daysAgo(n); return a === 0 ? 'Today' : a === 1 ? 'Yesterday' : a <= 7 ? 'Last 7 days' : ui.date.MONTHS[dayOf(n).getMonth()]; };
+const textOf = (n) => [n.body, ...(n.list || []).map((i) => i.t)].filter(Boolean).join('\n');
+const nameOf = (n) => n.title.trim() || textOf(n).split('\n')[0].slice(0, 80) || 'New note';
+const newest = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/** The words around the first hit, so a result shows why it is there. */
+function snippet(n, q) {
+  let s = textOf(n).replace(/\s*\n+\s*/g, ' ');
+  if (q) { const w = q.trim().toLowerCase().split(/\s+/)[0], i = s.toLowerCase().indexOf(w); if (i > 40) s = '…' + s.slice(s.lastIndexOf(' ', i - 24) + 1); }
+  return s.slice(0, 160);
+}
+/** A text box as high as its text. */
+const fits = CSS.supports('field-sizing', 'content');
+const grow = (t) => { if (!fits) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
+const phone = matchMedia('(max-width: 859px)');
+// ---- this option ----
+let notes = NOTES, openId = null, writing = false;
+const get = (id) => notes.find((n) => n.id === id);
+const typed = () => $('q').value.trim();
+/** Titles that begin with the words come first, then titles that contain them, then text. Inside each: newest first. */
+function found() {
+  const q = typed(), low = q.toLowerCase(); if (!q) return [...notes].sort(newest);
+  const rank = (n) => { const t = nameOf(n).toLowerCase(); return t === low ? 0 : t.startsWith(low) ? 1 : ui.matches(t, q) ? 2 : ui.matches(t + ' ' + textOf(n), q) ? 3 : 9; };
+  return notes.map((n) => [rank(n), n]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0] || newest(a[1], b[1])).map(([, n]) => n);
+}
+function draw() {
+  const q = typed(), l = found(), same = l[0] && nameOf(l[0]).toLowerCase() === q.toLowerCase();
+  $('res').innerHTML = (q && !same ? `<div class="ui-option make" role="option" id="o-new" data-new><i data-ui-icon="plus"></i><span class="t">New note “${esc(q)}”</span></div>` : '')
+    + l.map((n) => `<div class="ui-option" role="option" id="o-${n.id}" data-id="${n.id}"><span class="t">${q ? ui.mark(nameOf(n), q) : esc(nameOf(n))}</span><span class="s">${q ? ui.mark(snippet(n, q), q) : esc(snippet(n))}</span><span class="ui-option__end">${when(n)}</span></div>`).join('')
+    + (!notes.length && !q ? '<div class="ui-empty"><h3>No notes yet</h3><p>Type a few words above and press Enter. They become the title of your first note.</p></div>' : '');
+  nav.refresh();
+  const starts = q && l[0] && nameOf(l[0]).toLowerCase().startsWith(q.toLowerCase());
+  nav.set(q ? (starts ? $('o-' + l[0].id) : $('o-new')) : null);
+  $('n').textContent = q ? `${plural(l.length, 'note')} found` : plural(notes.length, 'note');
+  if (!q) { $('does').textContent = notes.length ? 'Arrow down to look through your notes' : ''; }
+  if (!nav.active) show(null);
+}
+const nav = ui.listbox($('q'), $('res'), { first: false, pick(o) { choose(o, true); } });
+$('res').addEventListener('ui:active', () => { const o = nav.active; if (!o) return; if ('new' in o.dataset) { $('does').innerHTML = `<kbd class="ui-kbd">Enter</kbd> makes a new note with this title`; show(null); } else { $('does').innerHTML = `<kbd class="ui-kbd">Enter</kbd> to write in this note${typed() ? '. <kbd class="ui-kbd">Shift</kbd> <kbd class="ui-kbd">Enter</kbd> makes a new one' : ''}`; if (!writing) show(get(o.dataset.id)); } });
+function choose(o, focus) { if ('new' in o.dataset) return create(); show(get(o.dataset.id), true); if (focus) { $('app').classList.add('reading'); const b = $('body'); b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }
+function create() { const others = found().length, n = { id: 'n' + nextId++, title: typed(), body: '', tags: [], at: CLOCK, list: null }; notes.push(n); draw(); nav.set($('o-' + n.id)); show(n); $('app').classList.add('reading'); $('body').focus(); ui.say('New note');
+  if (others) ui.toast(`New note “${n.title}” made`, { action: 'Undo', onAction() { notes = notes.filter((x) => x !== n); openId = null; writing = false; $('app').classList.remove('reading'); $('q').value = n.title; draw(); $('q').focus(); } }); }
+function show(n) {
+  if (n && n.id === openId && $('body')) return; openId = n?.id || null;
+  if (!n) { $('note').innerHTML = `<div class="ui-empty" style="margin:auto"><p>${typed() && $('res').querySelector('[data-id]') ? 'Nothing is made until you press Enter. The notes above already have these words.' : typed() ? 'Press Enter and write on here.' : 'The note you choose shows here.'}</p></div>`; return; }
+  $('note').innerHTML = `<div class="notebar"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="chevron-left"></i>Notes</button><span class="ui-small ui-muted" id="edited">Changed ${whenLong(n)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="del" data-ui-tip="Delete note" data-ui-tip-side="left"><i data-ui-icon="trash"></i></button></div><div class="scroll"><textarea class="n-title" id="title" rows="1" aria-label="Title"></textarea><textarea class="n-body" id="body" aria-label="Note text" placeholder="Write here. It saves itself."></textarea></div>`;
+  $('title').value = n.title; $('body').value = textOf(n); grow($('title')); grow($('body'));
+}
+$('q').addEventListener('input', () => { writing = false; draw(); });
+$('q').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.shiftKey && typed()) { e.preventDefault(); e.stopImmediatePropagation(); create(); }
+  if (e.key === 'Escape' && $('q').value) { e.preventDefault(); $('q').value = ''; $('q').dispatchEvent(new Event('input')); }
+}, true);
+const toField = () => { writing = false; $('app').classList.remove('reading'); $('q').focus(); $('q').select(); };
+$('note').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); toField(); } if (e.target.id === 'title' && e.key === 'Enter') { e.preventDefault(); $('body').focus(); } });
+$('note').addEventListener('input', (e) => {
+  const n = get(openId); writing = true; n.title = $('title').value.replace(/\n/g, ' '); n.body = $('body').value; n.list = null; n.at = CLOCK; grow(e.target); $('edited').textContent = 'Saved ' + whenLong(n);
+  const o = $('o-' + n.id); if (o) { o.querySelector('.t').textContent = nameOf(n); o.querySelector('.s').textContent = snippet(n); o.querySelector('.ui-option__end').textContent = when(n); }
+});
+$('note').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'back') { writing = false; $('app').classList.remove('reading'); draw(); $('q').focus(); }
+  if (b.id === 'del') { const n = get(openId), i = notes.indexOf(n); notes.splice(i, 1); openId = null; writing = false; $('app').classList.remove('reading'); draw(); $('q').focus(); ui.toast('Note deleted', { action: 'Undo', onAction() { notes.splice(i, 0, n); draw(); nav.set($('o-' + n.id)); show(n); } }); } });
+
+const s = ui.state || 'default';
+if (s === 'empty') notes = [];
+$('q').value = { default: phone.matches ? '' : 'return', 'title-found': 'okaf', 'only-in-text': 'plates', 'nothing-found': 'Van service in March' }[s] || '';
+draw();
+if (s === 'writing') { $('q').value = 'Van service in March'; create(); $('body').value = 'Ask for the early slot. Brakes squeak when it is cold.'; $('body').dispatchEvent(new Event('input', { bubbles: true })); addEventListener('load', () => $('body').focus()); }
+</script>
+</body>
+</html>

@@ -87,3 +87,4 @@ Rows over the full width, at least 44 px high; long questions wrap. The pencil i
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 - [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md): Select words in an answer and ask about them beside it. The main chat stays as it is.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Scheduled task offered in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/schedule-in-chat.md) in Prompt libraries and playgrounds: Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card.

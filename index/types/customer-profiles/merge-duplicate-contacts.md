@@ -3,7 +3,7 @@
 
 Two contacts side by side: choose between what differs and see the result.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 - Best for: One pair where both sides hold something worth keeping

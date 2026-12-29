@@ -87,6 +87,8 @@ One column: words, field, button at full width, then the small print. The error 
 - [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - Alternative to [Coming soon page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/coming-soon-page.md) in Landing pages: Says what is coming and on which day, and offers one email when it opens.
+- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
+- Alternative to [Swap contact details both ways](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/swap-contact-details.md) in Staff profile pages: Their card on the left, yours on the right; one press sends both.
 
 ## Tested by agents, not by people
 

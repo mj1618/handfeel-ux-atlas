@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS composer with parts and cost</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 1000px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; } .ed { display: grid; gap: var(--sp-5); min-width: 0; }
+  #txt { min-height: 128px; field-sizing: content; font-size: 16px; line-height: 24px; }
+  .ins { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+  .count { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .count__top { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; font-variant-numeric: tabular-nums; } .bars { display: flex; gap: 4px; } .bars i { flex: 1; height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--text) 14%, var(--surface)); overflow: hidden; } .bars i::before { content: ""; display: block; height: 100%; width: var(--v); background: var(--accent); border-radius: 4px; }
+  .odd { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: var(--fs-13); line-height: 19px; padding-top: 8px; border-top: 1px solid var(--line); } .odd span { flex: 1 1 240px; } .odd mark { padding: 0 4px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 24%, var(--surface)); color: var(--text); }
+  .cost { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; } .cost b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .phone { position: sticky; top: 24px; border: 1px solid var(--line-press); border-radius: 34px; padding: 14px; background: var(--surface); } .phone__in { display: flex; flex-direction: column; min-height: 440px; border-radius: 22px; background: var(--surface-2); padding: 14px; } .phone h2 { text-align: center; } .phone .note { text-align: center; } .sms { align-self: flex-start; max-width: 94%; margin-top: 18px; padding: 9px 13px; border-radius: 18px 18px 18px 5px; background: var(--surface); line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere; } .phone .who { margin-top: auto; padding-top: 14px; }
+  .who select { width: 100%; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .phone { position: static; max-width: 340px; width: 100%; margin: 0 auto; } .phone__in { min-height: 260px; } .go { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; } .go .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Text message to customers</h1></div>
+  <div class="two">
+    <form class="ed" id="f" novalidate>
+      <div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"><option value="406,6">Customers who agreed to texts, 412</option><option value="87,0">Newsletter members in Geelong, 87</option><option value="1,0">Only me, as a test</option></select></span><p class="ui-help" id="to-h"></p></div>
+      <div class="ui-field"><label class="ui-label" for="txt">Message</label><textarea class="ui-textarea" id="txt" aria-describedby="cnt"></textarea>
+        <div class="ins"><button class="ui-btn ui-btn--sm" type="button" data-ins="[first name]">First name</button><button class="ui-btn ui-btn--sm" type="button" data-ins="fernhill.example/thu">Short link</button><label class="ui-choice" style="margin-left:6px"><input class="ui-check" type="checkbox" id="stop" checked><span>Way to stop, “Reply STOP”</span></label></div></div>
+      <div class="count" id="cnt"></div>
+      <div class="ui-field"><label class="ui-label" for="at">Send</label><span class="ui-select"><select id="at"><option value="now">Now, Monday 11:20 am</option><option value="tom">Tomorrow, 10:00 am</option><option value="thu">Thursday 7 January, 10:00 am</option><option value="late">Tonight, 9:30 pm</option></select></span><p class="ui-error" id="late" hidden><i data-ui-icon="alert sm"></i><span>Texts wake people up. Choose a time between 8 am and 8 pm.</span></p></div>
+      <div class="cost"><b id="sum" aria-live="polite"></b><span class="note" id="how"></span></div>
+      <div class="ui-row go" data-ui-foot><button class="ui-btn ui-btn--primary" id="send"></button><button class="ui-btn" type="button" id="test">Text it to me first</button></div>
+    </form>
+    <section class="phone" aria-label="Preview"><div class="phone__in"><h2>Fernhill</h2><p class="note" id="p-at"></p><div class="sms" id="p"></div><div class="who"><label class="note" for="as" style="display:block;margin-bottom:4px;text-align:left">As seen by</label><span class="ui-select ui-select--sm" style="width:100%"><select id="as"><option value="Alexandrina">Alexandrina, longest name</option><option value="Jo">Jo</option><option value="there">Customer without a name</option></select></span></div></div></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="ok"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ok-t"></h2></div><div class="ui-dialog__body"><p id="ok-b"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="ok-y">Send</button></div></dialog>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, txt = $('txt'), PRICE = 0.06, STOP = ' Reply STOP to end';
+  // letters of the ordinary text alphabet; those in TWO count double; anything else switches the whole text to the short count
+  const GSM = '@£$¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà\n\r', TWO = '^{}\\[~]|€';
+  const PLAIN = { '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...', ' ': ' ' };
+  const full = (name) => txt.value.replace(/\[first name\]/g, name) + ($('stop').checked && txt.value.trim() ? STOP : '');
+  function measure(s) { const odd = [...new Set([...s].filter((c) => !GSM.includes(c) && !TWO.includes(c)))], n = odd.length ? s.length : [...s].reduce((a, c) => a + (TWO.includes(c) ? 2 : 1), 0), [one, many] = odd.length ? [70, 67] : [160, 153]; return { odd, n, parts: n === 0 ? 0 : n <= one ? 1 : Math.ceil(n / many), size: n <= one ? one : many }; }
+  let now, people, sent = false;
+  function draw() {
+    const m = now = measure(full('Alexandrina')), [n, skip] = $('to').value.split(',').map(Number), late = $('at').value === 'late', swap = m.odd.filter((c) => PLAIN[c] !== undefined), stay = m.odd.filter((c) => PLAIN[c] === undefined); people = n;
+    $('to-h').textContent = skip ? `${n} get it. ${skip} have no mobile number.` : n === 1 ? '0400 000 142' : `${n} get it.`;
+    const left = m.parts ? m.parts * m.size - m.n : 160;
+    $('cnt').innerHTML = `<div class="count__top"><b>${m.parts ? `${m.parts} ${m.parts === 1 ? 'text' : 'texts'} per person` : 'Nothing written yet'}</b><span class="ui-muted">${m.n} letters, ${left} left${m.parts > 1 ? ' in this part' : ''}</span></div><div class="bars" aria-hidden="true">${[...Array(Math.max(1, m.parts))].map((_, i) => `<i style="--v:${m.parts ? Math.max(0, Math.min(1, (m.n - i * m.size) / m.size)) * 100 : 0}%"></i>`).join('')}</div>${m.odd.length ? `<div class="odd"><span>${[...swap, ...stay].map((c) => `<mark>${esc(c)}</mark>`).join(' ')} cut${m.odd.length === 1 ? 's' : ''} the room from 160 letters to 70, so the text costs more.</span>${`<button class="ui-btn ui-btn--sm" type="button" id="fix">${stay.length ? 'Take out' : 'Use plain ones'}</button>`}</div>` : /\[first name\]/.test(txt.value) ? '<div class="odd"><span class="ui-muted">Counted with your longest first name, Alexandrina.</span></div>' : ''}`;
+    $('sum').textContent = ui.money(n * m.parts * PRICE); $('how').textContent = `${n} ${n === 1 ? 'person' : 'people'} × ${m.parts} ${m.parts === 1 ? 'text' : 'texts'} × 6 cents`;
+    $('late').hidden = !late; $('at').setAttribute('aria-invalid', late); $('send').disabled = !m.parts || late; $('send').textContent = `${$('at').value === 'now' ? 'Send to' : 'Plan for'} ${n} ${n === 1 ? 'person' : 'people'}`;
+    $('p').innerHTML = esc(full($('as').value)).replace(/(fernhill\.example\/\w+)/g, '<u>$1</u>') || '<span class="ui-muted">Your message</span>'; $('p-at').textContent = { now: 'Today, 11:20 am', tom: 'Tomorrow, 10:00 am', thu: '7 January, 10:00 am', late: 'Tonight, 9:30 pm' }[$('at').value];
+  }
+  $('f').oninput = draw; $('as').onchange = draw;
+  document.querySelectorAll('[data-ins]').forEach((b) => { b.onclick = () => { txt.focus(); const v = txt.value, s = txt.selectionStart, gap = s && !/\s/.test(v[s - 1]) ? ' ' : ''; document.execCommand('insertText', false, gap + b.dataset.ins); draw(); }; });
+  $('cnt').onclick = (e) => { if (e.target.id !== 'fix') return; const odd = now.odd; ui.write(txt, [...txt.value].map((c) => (odd.includes(c) ? PLAIN[c] ?? '' : c)).join('').replace(/ {2,}/g, ' ')); draw(); txt.focus(); ui.say(`Now ${now.parts} texts per person`); };
+  $('test').onclick = () => ui.toast('Sent to your phone, 0400 000 142', { kind: 'good' });
+  $('f').onsubmit = (e) => { e.preventDefault(); const p = people === 1 ? '1 person' : `${people} people`, later = $('at').value !== 'now'; $('ok-t').textContent = `${later ? 'Plan' : 'Send'} this text for ${p}?`; $('ok-b').textContent = `It costs ${$('sum').textContent}. ${later ? 'You can change or stop it until it goes out.' : 'A text cannot be taken back once it is on its way.'}`; $('ok-y').textContent = later ? 'Plan it' : `Send for ${$('sum').textContent}`; ui.open('ok', $('send')); };
+  $('ok').addEventListener('close', () => { if ($('ok').returnValue === 'yes') { const later = $('at').value !== 'now'; ui.toast(later ? 'Planned' : `Sending to ${people}. Answers arrive in your inbox.`, { kind: 'good', ...(later ? { action: 'Undo', onAction() {} } : {}) }); } $('ok').returnValue = ''; });
+  const A = 'Hi [first name], we stay open until 8 pm every Thursday from 7 January. First evening: meet two potters, tea is on us. See what is on: fernhill.example/thu';
+  document.addEventListener('ui:state', () => { txt.value = { empty: '', 'special-letters': 'Hi [first name], we’re open until 8 pm every Thursday from 7 January. Tea is on us… See what is on: fernhill.example/thu' }[ui.state] ?? A; if (ui.state === 'at-night') $('at').value = 'late'; draw(); });
+})();
+</script>
+</body>
+</html>

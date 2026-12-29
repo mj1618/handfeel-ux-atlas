@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection expired</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.stop { align-items: flex-start; } .stop .ui-alert__body { min-width: 0; } .stop .do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .stop progress { max-width: 420px; margin-top: 10px; display: block; }
+.keep { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .keep li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); } .keep .ui-icon { color: var(--text-muted); } .keep small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.body { display: grid; gap: 18px; } .body p, .body h3 { margin: 0; } .body h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); margin-bottom: 8px; }
+.provider { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 14px; }
+.mail { max-width: 600px; margin: 32px auto; width: 100%; padding-inline: 16px; display: grid; gap: 20px; } .mail .from { border-bottom: 1px solid var(--line); padding-bottom: 16px; } .mail h1 { margin: 0 0 12px; font-size: var(--fs-20); line-height: var(--lh-20); } .mail p { margin: 0; } .mail .ui-btn { justify-self: start; } .mail .text { display: grid; gap: 14px; }
+.foot { margin: 0; }
+@media (max-width: 640px) { .stop .do .ui-btn { flex: 1 1 auto; } .mail .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h1">Invoices</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New invoice</button></div></header>
+  <div id="note"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><caption class="ui-sr">Invoices</caption><thead><tr><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">In Bramble Books</th><th scope="col" class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="foot ui-small ui-muted" id="foot"></p>
+</main>
+<main class="mail" id="mail" hidden></main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="fix" data-ui-strict>
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fix-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body body" id="fix-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</dialog>
+<script>
+/* Larkfield Supplies and its connection to Bramble Books, as in the other options: signed out on Tuesday, 14 invoices wait.
+   Here the news stands where the work is: on the page of invoices. It is Monday 28 December, 2:40 pm. All names are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const INV = [['INV-3072', 'Penrose Architects', '28 Dec', 240], ['INV-3071', 'Tran Dental', '28 Dec', 219.4], ['INV-3070', 'Aldous and Finch', '24 Dec', 64], ['INV-3067', 'Quince Catering', '24 Dec', 372.15], ['INV-3066', 'Bellbird Primary School', '24 Dec', 128.6], ['INV-3064', 'Penrose Architects', '24 Dec', 455.9], ['INV-3063', 'Marlow Physio', '23 Dec', 310], ['INV-3061', 'Harbour Café', '23 Dec', 95.2], ['INV-3060', 'Northcote Library', '23 Dec', 233.75], ['INV-3058', 'Tran Dental', '23 Dec', 168], ['INV-3057', 'Kestrel Fitout and Interior Joinery Pty Ltd', '22 Dec', 740.3], ['INV-3054', 'Okafor and Daughters', '22 Dec', 86.4], ['INV-3052', 'Bellbird Primary School', '22 Dec', 1290], ['INV-3051', 'Harbour Café', '22 Dec', 412.5], ['INV-3050', 'Marlow Physio', '22 Dec', 96], ['INV-3049', 'Quince Catering', '21 Dec', 518.25]];
+const HELD = 14, SUM = INV.slice(0, HELD).reduce((a, r) => a + r[3], 0);
+let state, sent, asked, step, run = 0;
+
+function draw() {
+  const s = state, n = HELD - sent;
+  const btn = (t, id, cls = '') => `<button class="ui-btn ${cls}" id="${id}">${t}</button>`;
+  $('note').innerHTML = {
+    expired: `<div class="ui-alert ui-alert--bad stop" role="region" aria-label="Connection">${ui.icon('plug')}<div class="ui-alert__body"><p class="ui-alert__title">Bramble Books signed us out on Tuesday</p><p>Its password was changed. ${HELD} invoices, ${ui.money(SUM)}, wait here and go through once you sign in again. Nothing is lost.</p><div class="do">${btn('Sign in again', 'b-fix', 'ui-btn--primary')}${btn('Show the 14 invoices', 'b-show')}</div></div></div>`,
+    denied: `<div class="ui-alert ui-alert--bad stop" role="region" aria-label="Connection">${ui.icon('plug')}<div class="ui-alert__body"><p class="ui-alert__title">New invoices do not reach Bramble Books</p><p>It signed us out on Tuesday. Amira Haddad connected it, or an admin can sign in again. Go on writing invoices: they wait here, and nothing is lost.</p><div class="do">${asked ? `<span class="ui-row">${ui.icon('check', 'sm')}Amira was asked just now</span>` : btn('Ask Amira', 'b-ask')}</div></div></div>`,
+    soon: `<div class="ui-alert ui-alert--warn stop" role="region" aria-label="Connection">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Your sign-in at Bramble Books ends on Saturday 2 January</p><p>It asks for a new sign-in every 90 days. Do it now, and no invoice has to wait.</p><div class="do">${btn('Sign in again', 'b-fix', 'ui-btn--primary')}${btn('Remind me on Thursday', 'b-later')}</div></div></div>`,
+    sending: `<div class="ui-alert stop" role="status">${ui.icon('refresh')}<div class="ui-alert__body"><p class="ui-alert__title">Signed in again</p><p id="p-t">${sent} of ${HELD} invoices sent.</p><progress class="ui-progress" id="p-b" max="${HELD}" value="${sent}" aria-label="Sending invoices"></progress></div></div>`,
+    done: `<div class="ui-alert ui-alert--good" role="status">${ui.icon('check-circle')}<div class="ui-alert__body"><p>Bramble Books works again. ${asked === 'soon' ? 'The next sign-in is on 28 March 2027.' : `All ${HELD} invoices, ${ui.money(SUM)}, are there.`}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dismiss aria-label="Close">${ui.icon('x', 'sm')}</button></div>`,
+    held: `<div class="ui-alert ui-alert--warn stop" role="region" aria-label="Connection">${ui.icon('pause')}<div class="ui-alert__body"><p class="ui-alert__title">Signed in again. ${HELD} older invoices still wait</p><p>New ones go through by themselves.</p><div class="do">${btn('Send the 14 invoices', 'b-send')}</div></div></div>`, none: '',
+  }[s];
+  const waiting = ['expired', 'denied', 'sending', 'held'].includes(s);
+  $('rows').innerHTML = INV.map(([id, who, d, sum], i) => { const w = waiting && i < n; return `<tr${w ? ' data-w' : ''}><td data-m="title"><span class="ui-two"><span>${esc(who)}</span><small>${id}</small></span></td><td data-m="meta">${d}</td><td data-m="meta-end"><span class="ui-status ${w ? 'ui-status--stopped' : 'ui-status--done'}">${w ? 'Waiting' : 'Sent'}</span></td><td class="is-num" data-m="end">${ui.money(sum)}</td></tr>`; }).join('');
+  $('foot').innerHTML = ['expired', 'denied'].includes(s) ? 'Amira Haddad, who connected Bramble Books, got an email on Tuesday. <button class="ui-link" id="b-mail">See the email</button>' : '';
+}
+function dialog(n, wrong) {
+  step = n; $('go').removeAttribute('aria-busy'); $('fix-t').textContent = n ? 'Bramble Books' : 'Sign in to Bramble Books again'; $('go').textContent = n ? 'Allow' : 'Go to Bramble Books';
+  $('fix-b').innerHTML = n === 0 ? `<p>You sign in there. We never see the password.</p>
+    <div><h3>Your set-up stays</h3><ul class="keep"><li>${ui.icon('link', 'sm')}<span>Company: Larkfield Supplies</span></li><li>${ui.icon('settings', 'sm')}<span>Every 15 minutes, invoices and payments, both ways</span></li><li>${ui.icon('columns', 'sm')}<span>12 matched fields and 3 tax codes</span></li></ul></div>
+    ${state === 'soon' ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" id="send" checked><span class="ui-choice__text"><span>Then send the ${HELD} waiting invoices</span><span class="ui-small ui-muted">${ui.money(SUM)}, with the dates they were written</span></span></label>`}`
+    : `${wrong ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">That is another company</p><p>Your set-up belongs to Larkfield Supplies. Choose that one, so that nothing lands in the wrong books.</p></div></div>` : ''}<div class="provider"><p class="ui-small ui-muted">Signed in as Amira Haddad</p><fieldset class="ui-choices"><legend>Which company may Larkfield Orders use?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="org" value="trade"><span>Larkfield Trade</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="org" value="ok" checked><span>Larkfield Supplies</span></label></fieldset></div>`;
+}
+const openFix = (b) => { dialog(0); ui.open('fix', b); };
+let sendAll = true;
+$('go').onclick = async () => {
+  if ($('go').getAttribute('aria-busy')) return; const mine = run; $('go').setAttribute('aria-busy', 'true');
+  if (step === 0) { sendAll = $('send')?.checked ?? false; await sleep(700); if (mine !== run || !$('fix').open) return; dialog(1); document.querySelector('[name=org]:checked').focus(); ui.settle($('fix-b')); return; }
+  const ok = document.querySelector('[name=org]:checked').value === 'ok'; await sleep(700); if (mine !== run || !$('fix').open) return; if (!ok) return dialog(1, true);
+  ui.close('fix'); if (state === 'soon') { asked = 'soon'; state = 'done'; draw(); $('h1').focus({ preventScroll: true }); } else if (sendAll) send(); else { state = 'held'; draw(); $('b-send').focus(); }
+};
+async function send() {
+  const mine = run; state = 'sending'; sent = 0; draw(); $('h1').focus({ preventScroll: true });
+  while (sent < HELD) { await sleep(220); if (mine !== run) return; sent++; $('p-t').textContent = `${sent} of ${HELD} invoices sent.`; $('p-b').value = sent; const r = document.querySelectorAll('tr[data-w]'); const l = r[r.length - 1]; if (l) { l.removeAttribute('data-w'); const c = l.querySelector('.ui-status'); c.className = 'ui-status ui-status--done'; c.textContent = 'Sent'; } }
+  await sleep(300); if (mine !== run) return; state = 'done'; draw(); ui.say('Bramble Books works again');
+}
+function mail(on) {
+  $('page').hidden = on; $('mail').hidden = !on; if (!on) return;
+  $('mail').innerHTML = `<div class="from"><h1 tabindex="-1">Bramble Books needs you to sign in again</h1><span class="ui-person"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span><span class="ui-two ui-two--wrap"><span>Larkfield Orders</span><small>To amira.haddad@larkfield.example, Tue 22 Dec, 9:31 am</small></span></span></div>
+    <div class="text"><p>Hello Amira,</p><p>Bramble Books signed us out at 9:29 am, because its password was changed. You connected it, so this comes to you.</p><p>Until you sign in again, new invoices wait in Larkfield Orders. None are lost, and your set-up stays as it is.</p></div>
+    <button class="ui-btn ui-btn--primary" id="m-go">Sign in again</button><p class="ui-small ui-muted">Not you any more? <button class="ui-link" id="m-other">Pass it to somebody else</button>. We write once more after 3 days, then only to the admins.</p>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'b-fix') openFix(b); if (b.id === 'b-send') send();
+  if (b.id === 'b-ask') { asked = true; draw(); $('h1').focus({ preventScroll: true }); ui.toast('Amira got a message with a link to sign in'); }
+  if (b.id === 'b-later') { state = 'none'; draw(); $('h1').focus({ preventScroll: true }); ui.toast('We remind you on Thursday', { action: 'Undo', onAction() { state = 'soon'; draw(); } }); }
+  if (b.id === 'b-show') { const all = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', all); b.textContent = all ? 'Show all invoices' : 'Show the 14 invoices'; document.querySelectorAll('#rows tr:not([data-w])').forEach((r) => { r.hidden = all; }); }
+  if (b.id === 'b-mail') { mail(true); $('mail').querySelector('h1').focus(); scrollTo(0, 0); }
+  if (b.id === 'm-go') { mail(false); if (state === 'denied') state = 'expired'; draw(); openFix($('b-fix')); }
+  if (b.id === 'm-other') ui.toast('This lets you choose an admin'); if (b.id === 'new') ui.toast('This opens a new invoice. It waits here like the others');
+});
+function start(s) {
+  run++; asked = false; sent = 0; if ($('fix').open) ui.close('fix'); state = { 'expires-soon': 'soon', 'not-allowed': 'denied', reconnected: 'done' }[s] ?? 'expired'; draw(); mail(s === 'email');
+  if (s === 'another-company') queueMicrotask(() => { openFix($('b-fix')); dialog(1, true); });
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

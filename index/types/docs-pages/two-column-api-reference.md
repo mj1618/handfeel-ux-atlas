@@ -96,8 +96,8 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md): The whole manual on one page, with a contents list and a search inside it.
 - [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
 - Alternative to [Code tabs by language](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-language-tabs.md) in Code blocks and snippets: One tab per language. Choose Python once and every example shows Python.
-- Alternative to [Runnable code example](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/runnable-code.md) in Code blocks and snippets: Change the code on the page, press Run, and see the result beside it.
 
 ## Tested by agents, not by people
 

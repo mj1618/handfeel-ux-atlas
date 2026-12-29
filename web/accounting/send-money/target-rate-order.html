@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange at a target rate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1040px; margin-inline: auto; } h1, h2 { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "c f" "o f"; grid-template-rows: auto 1fr; gap: 0 var(--sp-10); align-items: start; } .two > * { min-width: 0; } #chart { grid-area: c; padding-bottom: var(--sp-8); } .ord { grid-area: o; } .form { grid-area: f; } .seg { width: fit-content; } .dot { position: absolute; right: -5px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; } .ax b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .ch { position: relative; touch-action: pan-y; } .ch svg { display: block; width: 100%; height: 300px; overflow: visible; } .ch .ln { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; } .ch .gr { stroke: var(--line); vector-effect: non-scaling-stroke; }
+  .tg { position: absolute; left: 0; right: 0; height: 44px; margin-top: -22px; border: 0; background: none; cursor: ns-resize; touch-action: none; display: flex; align-items: center; } .tg::before { content: ""; position: absolute; inset: 21px 0 auto; border-top: 2px dashed var(--accent); } .tg span { position: relative; margin-left: auto; padding: 4px 10px; border-radius: 99px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .tg:focus-visible { outline: 0; } .tg:focus-visible span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ax { display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-12); color: var(--text-muted); }
+  .form { display: grid; gap: var(--sp-5); } .form > * { margin: 0; min-width: 0; } .rate { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: var(--sp-2); } .rate .ui-input { text-align: center; font-size: 20px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rate .ui-btn { width: 44px; height: auto; } .quick { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); } .quick .ui-btn { flex: 1; }
+  .get { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .get b { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; }
+  .orders { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .orders li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 12px 0; border-top: 1px solid var(--line); } .orders .ui-two { flex: 1 1 220px; } .orders .ui-progress { width: 100px; } .try { margin-top: var(--sp-3); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); grid-template-areas: "c" "f" "o"; grid-template-rows: none; gap: 0; } #chart { padding-bottom: var(--sp-6); } .ord { margin-top: var(--sp-8); } .ch svg { height: 180px; } .seg { display: flex; width: auto; } .seg button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><h1 class="ui-title">Exchange when the rate is right</h1>
+  <span class="ui-segment seg" id="seg" role="group" aria-label="How often"><button aria-pressed="true" data-value="once">Once, at my rate</button><button aria-pressed="false" data-value="each">Every time</button></span>
+  <div id="msg"></div>
+  <div class="two">
+      <div id="chart"><div class="ch" id="ch"><svg viewBox="0 0 90 100" preserveAspectRatio="none" aria-hidden="true"><path class="gr" d="M0 0H90M0 50H90M0 100H90"/><path class="ln" id="ln"/></svg><i class="dot" id="now"></i><button class="tg" type="button" id="tg" role="slider" aria-label="Your rate" aria-valuemin="0.58" aria-valuemax="0.63"><span></span></button></div><div class="ax"><span>29 September</span><span>Today <b>0.6021</b></span></div><p class="ui-small ui-muted" id="hist" style="margin:12px 0 0"></p></div>
+      <section class="ord"><h2 tabindex="-1" id="o-h">Waiting orders</h2><ul class="orders" id="orders"></ul></section>
+    <form class="form" id="form" novalidate></form></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), LO = .58, HI = .63, NOW = .6021, eu = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR', au = n => ui.money(n).replace(/\.00$/, '') + ' AUD', r4 = n => n.toFixed(4);
+const D = Array.from({ length: 90 }, (_, i) => .598 + .0095 * Math.sin(i / 11 + .4) + .0042 * Math.sin(i / 3.1) + .0016 * Math.sin(i * 1.7)); const off = NOW - D[89]; D.forEach((v, i) => D[i] = v + off * i / 89);
+let rate = .61, mode = 'once', orders = [], amt = 1000, until = '1 month'; const bal = 2418.6, y = v => (HI - v) / (HI - LO) * 100;
+$('#ln').setAttribute('d', D.map((v, i) => (i ? 'L' : 'M') + (i * 90 / 89).toFixed(2) + ' ' + y(v).toFixed(2)).join('')); $('#now').style.top = y(NOW) / 100 * 100 + '%';
+const ends = { '1 week': 'Mon 4 January', '1 month': 'Thu 28 January', '3 months': 'Sun 28 March' };
+const num = s => { const t = s.replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? +t : NaN; };
+function live(skip) {
+  const good = rate > NOW; $('#tg').style.top = y(Math.min(HI, Math.max(LO, rate))) + '%'; $('#tg span').textContent = r4(rate); $('#tg').setAttribute('aria-valuenow', r4(rate)); $('#tg').setAttribute('aria-valuetext', `1 AUD = ${r4(rate)} EUR`);
+  if (!skip && $('#r')) $('#r').value = r4(rate); const days = D.filter(v => v >= rate).length;
+  $('#hist').textContent = !good ? 'The rate is there already.' : days ? `In the last 90 days the rate was this good on ${days} day${days > 1 ? 's' : ''}. Nobody knows if it will be again.` : 'It was never this good in the last 90 days. This may not happen.';
+  if ($('#get')) { const a = amt > 0 ? amt : 0; $('#get').innerHTML = `At that rate you get <b>${eu(a * rate)}</b>${good ? `${eu(a * (rate - NOW))} more than now` : `Now you get ${eu(a * NOW)}`}`; }
+  if (mode === 'each') return each(); if ($('#go')) $('#go').textContent = good ? 'Set order' : 'Exchange now'; if ($('#r')) { $('#r').removeAttribute('aria-invalid'); $('#r-e').hidden = true; }
+}
+const FR = { 'US dollars': .648, Euros: .6021, 'British pounds': .512 }, TO = { 'Australian dollars': 1, 'New Zealand dollars': 1.104 };
+function each() { const k = Math.max(0, num($('#k').value) || 0), n = Math.max(0, 1000 - k), g = n * .9955 / FR[$('#f').value] * TO[$('#t').value]; $('#ex').innerHTML = `If 1,000 ${$('#f').value} come in ${n ? `<b>${Math.round(g).toLocaleString('en-AU')} ${$('#t').value}</b>is about what you get for ${n.toLocaleString('en-AU')} of them, at the rate of that day less 0.45%.` : '<b>nothing is changed</b>because you keep them all back.'}`; }
+function form() {
+  $('#chart').hidden = mode === 'each';
+  $('#form').innerHTML = mode === 'once' ? `<div class="ui-field"><label class="ui-label" for="r">Change when 1 AUD is at least</label><div class="rate"><button class="ui-btn ui-btn--icon" type="button" data-by="-0.0005" aria-label="Lower">${ui.icon('minus')}</button><input class="ui-input" id="r" inputmode="decimal" autocomplete="off" aria-describedby="r-e"><button class="ui-btn ui-btn--icon" type="button" data-by="0.0005" aria-label="Higher">${ui.icon('plus')}</button></div><p class="ui-error" id="r-e" hidden>${ui.icon('alert', 'sm')}<span>Write a rate, such as 0.6100</span></p><div class="quick">${[.5, 1, 2].map(p => `<button class="ui-btn ui-btn--sm" type="button" data-up="${p}">+${p}%</button>`).join('')}</div></div>
+    <div class="ui-field"><label class="ui-label" for="a">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" value="${amt > 0 ? amt.toLocaleString('en-AU') : ''}"><span class="ui-control__affix">AUD</span></div><p class="ui-help" id="a-e">${ui.money(bal)} available. It stays yours until then</p></div>
+    <div class="ui-field"><label class="ui-label" for="u">Stop trying after</label><span class="ui-select"><select id="u">${Object.keys(ends).map(k => `<option ${k === until ? 'selected' : ''}>${k}</option>`).join('')}</select></span></div><p class="get" id="get"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Set order</button>`
+  : `<div class="ui-field"><label class="ui-label" for="f">When this comes in</label><span class="ui-select"><select id="f"><option>US dollars</option><option>Euros</option><option>British pounds</option></select></span></div><div class="ui-field"><label class="ui-label" for="t">Change it to</label><span class="ui-select"><select id="t"><option>Australian dollars</option><option>New Zealand dollars</option></select></span></div><div class="ui-field"><label class="ui-label" for="k">Keep back</label><div class="ui-control"><input class="ui-input ui-input--num" id="k" inputmode="decimal" value="200"></div><p class="ui-help">This much stays as it is, for bills in that currency.</p></div><p class="get" id="ex"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Turn on</button>`;
+  live();
+}
+function list() {
+  $('#orders').innerHTML = orders.length ? orders.map(o => o.rule ? `<li data-id="${o.id}"><span class="ui-two ui-two--wrap"><span>${ui.escape(o.rule)}</span><small>${o.sub}</small></span><button class="ui-btn ui-btn--sm" data-x>Turn off</button></li>` : `<li data-id="${o.id}"><span class="ui-two ui-two--wrap"><span>${au(o.a)} to EUR at ${r4(o.r)} or better</span><small>${o.done ? `Done today at ${r4(o.r)}. You got ${eu(o.a * o.r)}` : `${((o.r / NOW - 1) * 100).toFixed(1)}% to go. Ends ${o.end}`}</small></span>${o.done ? '<span class="ui-status ui-status--done">Exchanged</span>' : '<button class="ui-btn ui-btn--sm" data-x>Cancel</button>'}</li>`).join('') + (orders.some(o => !o.done && !o.rule) ? '<li class="try"><span class="ui-muted ui-small">Try it:</span><button class="ui-btn ui-btn--sm" data-move>Let the rate rise</button></li>' : '') : '<li class="ui-muted">None. An order waits for its rate day and night, also when this page is closed.</li>';
+}
+$('#seg').addEventListener('ui:change', e => { mode = e.detail.value; form(); });
+$('#form').addEventListener('input', e => { if (mode === 'each') return each(); if (e.target.id === 'r') { const n = num(e.target.value); if (n > 0) { rate = n; live(true); } } if (e.target.id === 'a') { amt = num(e.target.value); live(true); $('#a').removeAttribute('aria-invalid'); $('#a-e').className = 'ui-help'; $('#a-e').textContent = `${ui.money(bal)} available. It stays yours until then`; } });
+$('#form').addEventListener('change', e => { if (e.target.id === 'u') until = e.target.value; });
+$('#form').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.by) { rate = Math.round((rate + +b.dataset.by) * 1e4) / 1e4; live(); } if (b.dataset.up) { rate = Math.round(NOW * (1 + b.dataset.up / 100) * 1e4) / 1e4; live(); } };
+$('#form').onsubmit = e => { e.preventDefault(); if (mode === 'each') { orders.unshift({ id: Date.now(), rule: `${$('#f').value} to ${$('#t').value}, every time`, sub: `Keeps ${$('#k').value || 0} back` }); list(); $('#o-h').focus(); return ui.toast('Turned on', { kind: 'good' }); }
+  const n = num($('#r').value); if (!(n > 0 && n < 10)) { $('#r-e').hidden = false; $('#r').setAttribute('aria-invalid', 'true'); return $('#r').focus(); }
+  if (!(amt >= 10) || amt > bal) { $('#a').setAttribute('aria-invalid', 'true'); $('#a-e').className = 'ui-error'; $('#a-e').textContent = amt > bal ? `Too much. ${ui.money(bal)} is available` : 'Write an amount of 10 or more'; return $('#a').focus(); }
+  const now = rate <= NOW; orders.unshift({ id: Date.now(), a: amt, r: now ? NOW : rate, end: ends[until], done: now }); list(); $('#o-h').focus(); ui.toast(now ? `Exchanged. You got ${eu(amt * NOW)}` : `Order set. We tell you when ${r4(rate)} is reached`, { kind: 'good' }); };
+$('#orders').onclick = e => { if (e.target.closest('[data-move]')) { orders.filter(o => !o.done && !o.rule).forEach(o => { o.done = true; }); list(); $('#o-h').focus(); return ui.toast('Your rate is reached. Money is exchanged', { kind: 'good' }); } const b = e.target.closest('[data-x]'); if (!b) return; const i = orders.findIndex(o => o.id == b.closest('li').dataset.id), [o] = orders.splice(i, 1); list(); $('#o-h').focus(); ui.toast(o.rule ? 'Turned off' : 'Order cancelled', { action: 'Undo', onAction() { orders.splice(i, 0, o); list(); } }); };
+const tg = $('#tg'), at = e => { const b = $('#ch svg').getBoundingClientRect(); rate = Math.round(Math.min(HI, Math.max(LO, HI - (e.clientY - b.top) / b.height * (HI - LO))) * 2000) / 2000; live(); };
+tg.onpointerdown = e => { tg.setPointerCapture(e.pointerId); tg.onpointermove = at; }; tg.onpointerup = tg.onpointercancel = () => { tg.onpointermove = null; };
+tg.onkeydown = e => { const d = { ArrowUp: .0005, ArrowRight: .0005, ArrowDown: -.0005, ArrowLeft: -.0005, PageUp: .005, PageDown: -.005 }[e.key]; if (!d) return; e.preventDefault(); rate = Math.min(HI, Math.max(LO, Math.round((rate + d) * 1e4) / 1e4)); live(); };
+document.addEventListener('ui:state', () => { const s = ui.state, o = { id: 1, a: 1000, r: .61, end: ends['1 month'] }; if (s === 'every-time') { mode = 'each'; document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode)); } if (s === 'order-waiting') orders = [o]; if (s === 'exchanged') orders = [{ ...o, done: true }]; if (s === 'rate-reached-already') rate = .6; if (s === 'too-much') amt = 5000;
+  if (s === 'order-stopped') $('#msg').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Your rate came, but the money was not there</p><p>0.6100 was reached today at 7:42 am. The account had $640.10, the order needed $1,000. The order has ended.</p></div></div>`; form(); list(); if (s === 'too-much') $('#form').requestSubmit(); });
+</script>
+</body>
+</html>

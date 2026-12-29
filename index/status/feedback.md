@@ -81,16 +81,16 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Error log with fixes `error-log` | screen | 44 | reviewed | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
 | Explained word `glossary-term` | element | 44 | built | `names-ids-in-text` | 4 of 11 | A term in the text opens its meaning in place |
 | Suggested next step `nudge` | component | 44 | reviewed | `attention-insights` | 1 of 3 | Points at the most useful thing to do now |
-| Offline drafts `offline-drafts` | screen | 44 | mapped |  | 0 of 0 | Keeps work made without signal and sends later |
+| Offline drafts `offline-drafts` | screen | 44 | built | `sync-presence` | 2 of 2 | Keeps work made without signal and sends later |
 | Large result panel `result-panel` | component | 44 | built | `result-messages` | 1 of 2 | Coloured box with the main outcome on top of a page |
 | Sign in to see this `sign-in-needed` | page | 44 | built | `sign-in-walls` | 3 of 3 | The page exists, but you have to be signed in |
-| Undo history list `undo-history` | component | 44 | mapped |  | 2 of 6 | Every step taken, to go back to any; saved versions exist, session steps do not |
+| Undo history list `undo-history` | component | 44 | reviewed | `change-history` | 3 of 7 | Every step taken, to go back to any; saved versions exist, session steps do not |
 | Help menu `help-menu` | component | 43 | built | `help-blocks` | 1 of 3 | One menu to docs, support, shortcuts and what is new |
 | Notification digest `notification-digest` | component | 43 | reviewed | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
 | Question after buying `after-purchase-question` | component | 42 | mapped |  | 0 of 2 | One question right after an order |
 | Alert rules `alert-rules` | screen | 42 | built | `alert-watch` | 3 of 7 | Decide when to be told, on past data |
-| Offline page `offline-page` | page | 42 | reviewed | `error-pages` | 0 of 3 | Shown when a page cannot load without a connection |
-| Removed content page `page-gone` | page | 42 | mapped |  | 0 of 3 | Something was here and was taken away, and why |
+| Offline page `offline-page` | page | 42 | built | `error-pages` | 0 of 3 | Shown when a page cannot load without a connection |
+| Removed content page `page-gone` | page | 42 | built | `error-pages` | 1 of 4 | Something was here and was taken away, and why |
 | Resend with a wait `resend-cooldown` | element | 42 | built | `countdowns` | 1 of 2 | Says when you can do it again, such as send a new code |
 | Shared editing toolbar `shared-editing-toolbar` | component | 42 | mapped |  | 0 of 0 | Tools and people in a shared space |
 | Signal in the browser tab `browser-tab-signal` | element | 41 | built | `count-badges` | 2 of 4 | Count or mark in the tab calls people back |
@@ -98,11 +98,11 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Export being prepared `export-being-prepared` | page | 41 | reviewed | `long-jobs` | 1 of 2 | Waits for a big file, then links to it |
 | Live activity pill `activity-pill` | component | 40 | reviewed | `cutout-activity-pill` `status-trackers-on-phone` | 0 of 8 | Small pill shows a running job or timer and opens for detail |
 | Blurred image while loading `blurred-image-placeholder` | element | 40 | built | `images` | 1 of 3 | A rough picture stands in until the sharp one is there |
-| Cookies page `cookies-page` | page | 40 | mapped |  | 0 of 1 | Explain cookies and let people change them |
+| Cookies page `cookies-page` | page | 40 | built | `policy-pages` | 1 of 1 | Explain cookies and let people change them |
 | Interruption page `interruption-page` | page | 40 | reviewed | `confirmations` | 1 of 3 | Full page that stops people to read one important thing |
 | Shared item activity `shared-item-activity` | component | 40 | mapped |  | 0 of 0 | Who is here, what changed, manage access |
 | Swipe to dismiss `swipe-to-dismiss` | element | 40 | mapped |  | 0 of 2 | Slide a notice away to close it |
-| Unsupported browser notice `unsupported-browser` | component | 40 | mapped |  | 0 of 4 | This browser or device cannot do it, and what to use |
+| Unsupported browser notice `unsupported-browser` | component | 40 | built | `error-pages` | 1 of 5 | This browser or device cannot do it, and what to use |
 | Checks before going on `preflight-checks` | component | 39 | mapped |  | 0 of 3 | Lists what must be right first and tests it again in place |
 | Warning text `warning-text` | element | 39 | reviewed | `inline-messages` | 0 of 2 | One strong line about a serious consequence |
 | Splash and loading screen `launch-screen` | screen | 38 | reviewed | `loading` | 1 of 8 | First moment while the app starts |

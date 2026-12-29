@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create first project wizard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top b { flex: 1; min-width: 0; }
+  .wiz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: calc(100dvh - 57px); }
+  .form { display: flex; flex-direction: column; width: 100%; max-width: 560px; justify-self: end; padding: var(--sp-6) var(--sp-8); }
+  .form .ui-steps { margin-bottom: var(--sp-8); }
+  .form h1, .made h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; } :is(.form, .made) h1:focus { outline: 0; }
+  .why { margin: 4px 0 var(--sp-5); color: var(--text-muted); text-wrap: pretty; }
+  .form .ui-field + .ui-field { margin-top: var(--sp-5); }
+  .ideas { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .foot { display: flex; align-items: center; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-6); } .foot .gap { flex: 1; }
+  .rows { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; gap: 6px; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; }
+  .ppl { list-style: none; margin: var(--sp-4) 0 0; padding: 0; border-bottom: 1px solid var(--line); } .ppl li { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; border-top: 1px solid var(--line); } .ppl .ui-two { flex: 1; min-width: 0; }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .see { min-width: 0; padding: var(--sp-8); background: var(--bg); border-left: 1px solid var(--line); } .see > * { max-width: 640px; } .cap { margin: 0 0 var(--sp-3); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .proj { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .proj h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; overflow-wrap: anywhere; } .proj h2.is-none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); margin: 6px 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .facts > span { display: inline-flex; align-items: center; gap: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .list li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .list li > span:last-child { min-width: 0; }
+  .ring { flex: none; width: 18px; height: 18px; border: 1.5px solid var(--line-field); border-radius: 50%; } .hole { height: 8px; width: 45%; border-radius: 4px; background: var(--surface-2); }
+  .made { max-width: 800px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); } .made .facts { margin-bottom: var(--sp-6); font-size: var(--fs-14); }
+  .made .list label { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; min-height: 32px; cursor: pointer; } .made .is-did span { text-decoration: line-through; color: var(--text-muted); }
+  .made .ui-alert { margin-bottom: var(--sp-6); } .made .add { margin-top: var(--sp-3); }
+  @media (max-width: 860px) {
+    .top { padding: 8px var(--sp-4); } .wiz { grid-template-columns: minmax(0, 1fr); } .form { justify-self: stretch; max-width: none; padding: var(--sp-5) var(--sp-4); } .form .ui-steps { margin-bottom: var(--sp-5); } .foot { margin-top: 0; } .foot .ui-btn--primary { flex: 1; } .foot .gap { display: none; }
+    .see { border-left: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .proj { padding: var(--sp-4); } .made { padding: var(--sp-5) var(--sp-4) 96px; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b>Oakline Cleaning</b><button class="ui-btn ui-btn--ghost" id="skip">Skip, look around first</button></header>
+<main>
+  <div class="wiz" id="wiz">
+    <form class="form" id="f" novalidate>
+      <ol class="ui-steps" id="steps"></ol>
+      <section id="s0"><h1 tabindex="-1">What is your first project?</h1><p class="why">Take a real one you are working on now. You can change all of it later.</p>
+        <div class="ui-field"><label class="ui-label" for="nm">Project name</label><input class="ui-input" id="nm" autocomplete="off" maxlength="80" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give the project a name</span></p>
+          <div class="ideas" role="group" aria-label="Examples" id="ideas"></div></div>
+        <div class="ui-field"><label class="ui-label" for="due">Finished by <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="duebox"><input class="ui-input" id="due" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></section>
+      <section id="s1" hidden><h1 tabindex="-1">What has to be done?</h1><p class="why" id="tw"></p><ul class="rows" id="rows" aria-label="Tasks"></ul><button class="ui-btn" type="button" id="more"><i data-ui-icon="plus"></i>Add a task</button></section>
+      <section id="s2" hidden><h1 tabindex="-1">Who works on it with you?</h1><p class="why">They get an email with a link to this project. You can also do this later.</p>
+        <div class="ui-field"><label class="ui-label" for="em">Email <span class="ui-label__hint">Optional</span></label><div class="add"><input class="ui-input" id="em" type="email" autocomplete="off" placeholder="name@oakline.example" aria-describedby="em-e"><button class="ui-btn ui-btn--lg" type="button" id="inv">Add person</button></div><p class="ui-error" id="em-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><ul class="ppl" id="ppl" aria-label="People on this project"></ul></section>
+      <div class="foot"><button class="ui-btn" type="button" id="back">Back</button><span class="gap"></span><button class="ui-btn ui-btn--primary" id="go">Continue</button></div>
+    </form>
+    <aside class="see" aria-label="Your project so far"><p class="cap">Your project so far</p><div class="proj" id="pv"></div></aside>
+  </div>
+  <div class="made" id="made" hidden></div>
+</main>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon, N = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const KINDS = [
+    { ex: 'School holiday deep clean', re: /school|holiday|deep/i, say: 'a deep clean', t: ['Walk through the site with the client', 'Order floor sealer and pads', 'Clean carpets in 12 classrooms', 'Strip and seal the hall floor', 'Final check and photos'] },
+    { ex: 'Office move-in clean', re: /office|move/i, say: 'an office clean', t: ['Get keys and alarm code', 'Clean the kitchen and bathrooms', 'Wipe down desks and glass', 'Vacuum and mop all floors', 'Hand the keys back'] },
+    { ex: 'New website', re: /web|site\b/i, say: 'a new website', t: ['Collect photos of finished jobs', 'Write the list of services', 'Choose a web address', 'Read it all once more', 'Put it online'] }];
+  const STEPS = ['Name', 'Tasks', 'People'], ME = { n: 'Sofia Marsh', m: 'sofia@oakline.example', me: true };
+  let step, d, made, busy;
+  const fresh = () => ({ name: '', due: '', tasks: [], mine: false, kind: null, people: [] });
+  const kindOf = (n) => KINDS.find((k) => k.re.test(n)) ?? null;
+  const ini = (p) => p.n ? p.n.split(' ').map((w) => w[0]).join('') : p.m.slice(0, 2).toUpperCase();
+  const face = (p, i, s = '--sm') => `<span class="ui-avatar ui-avatar${s} ui-avatar--${1 + i % 6}" title="${E(p.n || p.m)}">${E(ini(p))}</span>`;
+  const real = () => d.tasks.map((t) => t.trim()).filter(Boolean);
+  const facts = () => `<div class="facts"><span>${I('calendar', 'sm')}${d.due ? `Finished by ${ui.date.text(ui.date.fromIso(d.due))}` : 'No end date'}</span><span class="ui-avatars">${[ME, ...d.people].map((p, i) => face(p, i, '--xs')).join('')}</span><span>${d.people.length ? N(d.people.length + 1, 'person').replace('persons', 'people') : 'Only you'}</span></div>`;
+  function preview() {
+    const t = real(); $('pv').innerHTML = `<h2 class="${d.name.trim() ? '' : 'is-none'}">${E(d.name.trim() || 'Project name')}</h2>${facts()}<ul class="list">${t.length ? t.map((x) => `<li><span class="ring"></span><span>${E(x)}</span></li>`).join('') : '<li><span class="ring"></span><span class="hole"></span></li>'.repeat(3)}</ul>`;
+  }
+  const rows = () => { $('rows').innerHTML = d.tasks.map((t, i) => `<li><input class="ui-input" data-t="${i}" value="${E(t)}" aria-label="Task ${i + 1}" autocomplete="off" ${i ? '' : 'placeholder="The first thing that comes to mind"'}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${i}" aria-label="Remove ${E(t || `task ${i + 1}`)}">${I('x', 'sm')}</button></li>`).join(''); };
+  const people = () => { $('ppl').innerHTML = [ME, ...d.people].map((p, i) => `<li>${face(p, i)}<span class="ui-two"><span>${E(p.n || p.m)}</span><small>${p.me ? 'You' : 'Invited when you create the project'}</small></span>${p.me ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${i - 1}" aria-label="Remove ${E(p.m)}">${I('x', 'sm')}</button>`}</li>`).join(''); };
+  const inTask = (i) => { const el = $('rows').querySelector(`[data-t="${Math.max(0, i)}"]`); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); };
+  function fillTasks() { // our list stays only as long as nobody has touched it
+    const k = kindOf(d.name); if (!d.mine) { d.kind = k; d.tasks = k ? [...k.t] : ['', '', '']; }
+    $('tw').textContent = d.kind && !d.mine ? `We put in what usually belongs to ${d.kind.say}. Change, remove or add.` : 'One line each. Three are enough to begin with.';
+  }
+  function draw(focus) {
+    $('wiz').hidden = made; $('made').hidden = !made; $('skip').hidden = made; if (made) return;
+    if (step === 1) { fillTasks(); rows(); } people();
+    $('steps').innerHTML = STEPS.map((s, i) => i < step ? `<li class="is-done"><a href="#${i}" data-to="${i}">${s}</a></li>` : `<li ${i === step ? 'aria-current="step"' : ''}>${s}</li>`).join('');
+    [0, 1, 2].forEach((i) => { $('s' + i).hidden = i !== step; }); $('back').hidden = !step; $('go').textContent = step === 2 ? 'Create project' : 'Continue';
+    preview(); if (focus) { (step ? $('s' + step).querySelector('h1') : $('nm')).focus(); scrollTo(0, 0); }
+  }
+  const bad = (id, text) => { $(id).setAttribute('aria-invalid', !!text); $(id + '-e').hidden = !text; if (text) $(id + '-e').querySelector('span').textContent = text; };
+  function addPerson() {
+    const v = $('em').value.trim(); if (!v) { $('em').focus(); return true; }
+    const why = !/^\S+@\S+\.\S+$/.test(v) ? 'Enter an email address, such as tom@oakline.example' : [ME, ...d.people].some((p) => p.m === v.toLowerCase()) ? 'This person is already on the project' : '';
+    bad('em', why); if (why) { $('em').focus(); return false; } d.people.push({ m: v.toLowerCase() }); $('em').value = ''; people(); preview(); ui.say(`${v} added`); $('em').focus(); return true;
+  }
+  function next() {
+    if (busy) return;
+    if (step === 0) { bad('nm', d.name.trim() ? '' : 'Give the project a name'); if (!d.name.trim()) return $('nm').focus(); if ($('due').getAttribute('aria-invalid') === 'true') return $('due').focus(); }
+    if (step === 2) { if ($('em').value.trim() && !addPerson()) return; return create(); }
+    step++; draw(true); ui.settle($('f').querySelector('.foot'));
+  }
+  function create() { busy = true; $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; $('go').removeAttribute('aria-busy'); if (step === 2 && !made) finish(true); }, 700); }
+  function finish(focus) { made = true; d.list = real().map((t) => ({ t, ok: false })); draw(); project(); if (focus) { $('made').querySelector('h1').focus(); scrollTo(0, 0); } }
+  function project() {
+    const left = d.list.filter((x) => !x.ok).length, p = d.people.length;
+    $('made').innerHTML = `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your first project is ready</p><p>${p ? `${N(p, 'invitation')} sent. ` : ''}${d.list.length ? 'Tick a task when it is done.' : 'Add the first task below.'}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dismiss aria-label="Close">${I('x', 'sm')}</button></div>
+      <h1 tabindex="-1">${E(d.name.trim())}</h1>${facts()}<div class="ui-heading"><h2>Tasks</h2><span class="ui-small ui-muted" id="left">${left} to do</span></div><ul class="list" id="todo"></ul>
+      <form class="add" id="addf"><input class="ui-input" id="nt" aria-label="New task" placeholder="Add a task" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>`; todo();
+    $('addf').onsubmit = (e) => { e.preventDefault(); const v = $('nt').value.trim(); if (v) { d.list.push({ t: v, ok: false }); $('nt').value = ''; todo(); } $('nt').focus(); };
+  }
+  function todo() { $('todo').innerHTML = d.list.map((x, i) => `<li class="${x.ok ? 'is-did' : ''}"><label><input class="ui-check" type="checkbox" data-ok="${i}" ${x.ok ? 'checked' : ''}><span>${E(x.t)}</span></label></li>`).join(''); $('left').textContent = `${d.list.filter((x) => !x.ok).length} to do`; }
+  $('ideas').innerHTML = KINDS.map((k) => `<button class="ui-btn ui-btn--sm" type="button" data-ex="${E(k.ex)}">${E(k.ex)}</button>`).join('');
+  $('nm').oninput = () => { d.name = $('nm').value; if (!$('nm-e').hidden) bad('nm', d.name.trim() ? '' : 'Give the project a name'); preview(); };
+  $('em').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing && $('em').value.trim()) { e.preventDefault(); addPerson(); } };
+  $('em').oninput = () => { if (!$('em-e').hidden) bad('em', ''); };
+  $('duebox').addEventListener('ui:change', (e) => { d.due = e.detail.value || ''; preview(); });
+  $('f').onsubmit = (e) => { e.preventDefault(); next(); };
+  $('back').onclick = () => { step--; draw(true); }; $('inv').onclick = addPerson;
+  $('more').onclick = () => { d.mine = true; d.tasks.push(''); rows(); inTask(d.tasks.length - 1); };
+  $('skip').onclick = () => { const was = [step, { ...d }]; ui.toast('Your account opens without a project. “New project” is on the home page.', { action: 'Come back', onAction() { [step, d] = was; draw(true); } }); };
+  $('rows').addEventListener('input', (e) => { d.tasks[e.target.dataset.t] = e.target.value; d.mine = true; preview(); });
+  $('rows').addEventListener('keydown', (e) => {
+    const i = +e.target.dataset.t; if (Number.isNaN(i)) return;
+    if (e.key === 'Enter' && !e.isComposing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); d.mine = true; d.tasks.splice(i + 1, 0, ''); rows(); inTask(i + 1); }
+    if (e.key === 'Backspace' && !e.target.value && d.tasks.length > 1) { e.preventDefault(); d.mine = true; d.tasks.splice(i, 1); rows(); inTask(i - 1); preview(); }
+  });
+  $('rows').addEventListener('paste', (e) => { const lines = (e.clipboardData?.getData('text') ?? '').split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/, '').trim()).filter(Boolean); const i = +e.target.dataset.t; if (lines.length < 2 || Number.isNaN(i)) return; e.preventDefault(); d.mine = true; d.tasks.splice(i, e.target.value.trim() ? 0 : 1, ...lines); rows(); inTask(i + lines.length - 1); preview(); });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-ex],[data-rm],[data-off],[data-to]'); if (!t) return;
+    if (t.dataset.ex) { ui.write($('nm'), t.dataset.ex); d.name = t.dataset.ex; bad('nm', ''); preview(); $('nm').focus(); }
+    if (t.dataset.rm) { const i = +t.dataset.rm, was = [...d.tasks], old = d.mine; d.mine = true; d.tasks.splice(i, 1); rows(); preview(); d.tasks.length ? inTask(Math.min(i, d.tasks.length - 1)) : $('more').focus(); if (was[i].trim()) ui.toast(`“${was[i].trim()}” is removed`, { action: 'Undo', onAction() { d.tasks = was; d.mine = old; rows(); preview(); inTask(i); } }); }
+    if (t.dataset.off) { const [p] = d.people.splice(+t.dataset.off, 1); people(); preview(); $('em').focus(); ui.say(`${p.m} removed`); }
+    if (t.dataset.to) { e.preventDefault(); step = +t.dataset.to; draw(true); }
+  });
+  document.addEventListener('change', (e) => { const i = e.target.dataset?.ok; if (i == null) return; d.list[i].ok = e.target.checked; e.target.closest('li').classList.toggle('is-did', e.target.checked); const left = d.list.filter((x) => !x.ok).length; $('left').textContent = left ? `${left} to do` : 'All done'; ui.say($('left').textContent); });
+  function start(s) {
+    made = busy = false; d = fresh(); step = { start: 0, people: 2, 'no-name': 0 }[s] ?? 1; bad('nm', ''); bad('em', '');
+    if (s !== 'start' && s !== 'no-name') { d.name = KINDS[0].ex; d.due = '2027-01-22'; d.kind = KINDS[0]; d.tasks = [...KINDS[0].t]; }
+    if (s === 'people' || s === 'created') d.people = [{ m: 'tom@oakline.example' }];
+    $('nm').value = d.name; queueMicrotask(() => $('duebox').uiSet?.(d.due)); draw(); if (s === 'created') finish(); if (s === 'no-name') bad('nm', 'Give the project a name');
+  }
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state); addEventListener('load', () => $('duebox').uiSet?.(d.due));
+</script>
+</body>
+</html>

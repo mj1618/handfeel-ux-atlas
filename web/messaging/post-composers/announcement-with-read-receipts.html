@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement channel with read receipts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 820px; }
+  .chan { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); margin-bottom: var(--sp-5); } .chan > div { flex: 1 1 240px; min-width: 0; } .chan h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .new { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 12px; margin-bottom: var(--sp-6); }
+  .to { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; } .to > b { font-weight: var(--fw-medium); margin-right: 4px; }
+  .new textarea { min-height: 84px; field-sizing: content; } .opts { display: flex; flex-wrap: wrap; gap: 8px 20px; } .send { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .send .note { flex: 1 1 200px; }
+  .a { padding: var(--sp-5) 0; border-top: 1px solid var(--line); } .a:first-child { border-top: 0; padding-top: 0; } .a header { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; } .a header .ui-two { flex: 1; } .a h2 { font-size: var(--fs-16); line-height: 22px; margin-bottom: 4px; overflow-wrap: anywhere; } .a p { margin: 0; line-height: 21px; max-width: 64ch; text-wrap: pretty; overflow-wrap: anywhere; }
+  .read { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 440px; margin-top: 14px; padding: 8px 10px; margin-left: -10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-13); color: inherit; text-align: left; cursor: pointer; } .read:hover { background: var(--wash-1); } .read .ui-progress { flex: 1; min-width: 60px; } .read .ui-icon { color: var(--text-muted); }
+  .mine { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .pe { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); } .pe .ui-person { flex: 1; min-width: 0; } .pe time { color: var(--text-muted); font-size: var(--fs-13); }
+  .rem { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 12px 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="chan"><div><h1>Announcements</h1><p class="note" id="sub"></p></div><button class="ui-btn ui-btn--toggle" id="as" aria-pressed="false"><i data-ui-icon="eye"></i>See it as a reader</button></header>
+  <form class="new" id="new" aria-label="New announcement" novalidate>
+    <div class="to" id="to" role="group" aria-label="Send to"></div>
+    <input class="ui-input" id="ti" aria-label="Title" placeholder="Title: say the news in one line" maxlength="80" autocomplete="off">
+    <textarea class="ui-textarea" id="tx" aria-label="Message" placeholder="What changes, from when, and what people have to do"></textarea>
+    <div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ack"><span>Ask people to confirm</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="sms"><span>Text the people without the app</span></label></div>
+    <div class="send"><p class="note" id="sum"></p><button class="ui-btn" type="button" id="later"><i data-ui-icon="clock"></i>Later</button><button class="ui-btn ui-btn--primary" id="send"></button></div>
+  </form>
+  <section id="list" aria-label="Announcements"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-tabs" id="wt" role="tablist" aria-label="People"><button class="ui-tab" role="tab" aria-controls="wp" data-value="no" id="w-no"></button><button class="ui-tab" role="tab" aria-controls="wp" data-value="yes" id="w-yes"></button></div><div id="wp"></div></div></dialog>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const G = { all: ['Everybody', 24], shop: ['Shop', 11], store: ['Warehouse', 8], van: ['Drivers', 5] };
+  const PEOPLE = 'Priya Raman,Owen Castellano,Joel Marsh,Bethany Achterberg-Llewellyn,Sam Okoro,Lena Forsythe,Dario Venn,Ruth Halloran,Ines Moreau,Callum Reid,Aisha Noor,Peter Lindqvist,Mei Tan,Jonah Fell,Clara Bright,Tomas Vega,Ada Quist,Finn Harper,Rosa Delmar,Kofi Mensah,Hanna Weiss,Leo Grant,Yara Haddad,Miles Penn'.split(',').map((name, i) => ({ name, g: i < 11 ? 'shop' : i < 19 ? 'store' : 'van', app: i % 9 !== 8 }));
+  const inG = (gs) => PEOPLE.filter((p) => gs.includes('all') || gs.includes(p.g));
+  let to = ['all'], reader = false, open = null, side = 'no', n = 3;
+  let posts = [
+    { id: 1, by: 'Mia Tran', when: 'today, 8:15 am', to: ['all'], title: 'Late Thursdays start on 7 January', text: 'From 7 January the shop is open until 8 pm every Thursday. The new roster is in the staff room and in the app. Tell Mia by Wednesday if you cannot do your late shift.', ack: true, read: 15, me: false },
+    { id: 2, by: 'Owen Castellano', when: '21 Dec', to: ['store', 'van'], title: 'Loading bay closed on 5 January', text: 'The door is repaired between 7 am and 1 pm. Vans load at the front that morning.', ack: false, read: 13, me: true }];
+  const ppl = (p) => { const l = inG(p.to); return { all: l, yes: l.slice(0, p.read), no: l.slice(p.read) }; };
+  function groups() { $('to').innerHTML = `<b>To</b>${Object.entries(G).map(([k, [t, c]]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" data-g="${k}" aria-pressed="${to.includes(k)}">${t} <span class="ui-num">${c}</span></button>`).join('')}`; sum(); }
+  function sum() { const l = inG(to), no = l.filter((p) => !p.app).length; $('sum').textContent = l.length ? `${plural(l.length, 'person').replace('persons', 'people')} get it once.${no ? ` ${no} ${no === 1 ? 'does' : 'do'} not have the app${$('sms').checked ? ` and ${no === 1 ? 'gets' : 'get'} a text.` : '.'}` : ''}` : 'Choose who gets it.'; $('send').textContent = l.length ? `Send to ${l.length}` : 'Send'; $('send').disabled = $('later').disabled = !l.length || !$('ti').value.trim(); }
+  function draw() {
+    $('as').setAttribute('aria-pressed', reader); $('new').hidden = reader; $('sub').textContent = reader ? 'News from the people who run the shop. You can read and confirm, not write.' : '24 people read here. You, Owen and Priya can write.';
+    $('list').innerHTML = posts.map((p) => { const w = ppl(p), names = p.to.map((g) => G[g][0]).join(' and ');
+      return `<article class="a" data-id="${p.id}"><header><span class="ui-avatar ui-avatar--${p.by[0] === 'M' ? 2 : 4}" aria-hidden="true">${p.by.split(' ').map((x) => x[0]).join('')}</span><span class="ui-two"><span>${p.by}</span><small>${p.when}, to ${names.toLowerCase()}</small></span></header><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p>
+      ${reader ? `<div class="mine">${p.ack ? p.me ? `<button class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}Confirmed</button>` : '<button class="ui-btn ui-btn--primary" data-ok>I have read this</button>' : ''}<span class="note">Questions? Ask ${p.by.split(' ')[0]} directly.</span></div>`
+      : `<button class="read" data-who aria-label="${w.yes.length} of ${w.all.length} have ${p.ack ? 'confirmed' : 'read it'}. See who"><progress class="ui-progress" max="${w.all.length}" value="${w.yes.length}" aria-hidden="true"></progress><span><b>${w.yes.length} of ${w.all.length}</b> ${p.ack ? 'confirmed' : 'read it'}</span>${ui.icon('chevron-right', 'sm')}</button>`}</article>`; }).join('');
+  }
+  function people() {
+    const p = open, w = ppl(p); $('who-t').textContent = p.title; $('w-no').innerHTML = `Not yet <span class="ui-tab__n">${w.no.length}</span>`; $('w-yes').innerHTML = `${p.ack ? 'Confirmed' : 'Read'} <span class="ui-tab__n">${w.yes.length}</span>`;
+    const row = (x, end) => `<div class="pe"><span class="ui-person"><span class="ui-avatar" aria-hidden="true">${x.name.split(' ').map((y) => y[0]).slice(0, 2).join('')}</span><span class="ui-two"><span>${esc(x.name)}</span><small>${G[x.g][0]}${x.app ? '' : ', no app'}</small></span></span>${end}</div>`;
+    $('wp').innerHTML = side === 'no' ? w.no.length ? `<div class="rem"><span class="note">${p.nudged ? 'Reminded just now' : 'Only these people get the reminder'}</span><button class="ui-btn ui-btn--sm" id="nudge"${p.nudged ? ' disabled' : ''}>Remind all ${w.no.length}</button></div>${w.no.map((x) => row(x, x.app ? '' : '<span class="note">by text</span>')).join('')}` : '<div class="ui-empty"><h3>Everybody has read it</h3></div>' : w.yes.map((x, i) => row(x, `<time>${8 + Math.floor((20 + i * 7) / 60)}:${String((20 + i * 7) % 60).padStart(2, '0')} am</time>`)).join('') || '<div class="ui-empty"><h3>Nobody yet</h3><p>It was sent a moment ago.</p></div>';
+  }
+  const see = (p, by) => { open = p; side = 'no'; ui.open('who', by); $('w-no').click(); people(); };
+  $('to').onclick = (e) => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g; to = g === 'all' ? ['all'] : to.includes(g) ? to.filter((x) => x !== g) : [...to.filter((x) => x !== 'all'), g]; if (to.length === 3) to = ['all']; groups(); $('to').querySelector(`[data-g="${g}"]`).focus(); };
+  $('new').oninput = sum; $('as').onclick = () => { reader = !reader; draw(); };
+  $('list').onclick = (e) => { const c = e.target.closest('.a'), p = c && posts.find((x) => x.id === +c.dataset.id); if (e.target.closest('[data-who]')) see(p, e.target.closest('[data-who]')); if (e.target.closest('[data-ok]')) { p.me = true; p.read++; draw(); ui.say('Confirmed'); } };
+  $('wt').addEventListener('ui:change', (e) => { side = e.detail.value; if (open) people(); });
+  $('wp').onclick = (e) => { if (e.target.id === 'nudge') { open.nudged = true; people(); ui.toast(`Reminder sent to ${ppl(open).no.length}`, { kind: 'good' }); } };
+  const send = (when) => {
+    const p = { id: ++n, by: 'Mia Tran', when, to, title: $('ti').value.trim(), text: $('tx').value.trim(), ack: $('ack').checked, read: 0 }, v = [$('ti').value, $('tx').value]; posts = [p, ...posts]; $('ti').value = $('tx').value = ''; $('ack').checked = false; draw(); groups(); $('ti').focus();
+    ui.toast(`Goes out to ${inG(p.to).length} people in 10 seconds`, { ms: 10000, action: 'Stop', onAction() { posts = posts.filter((x) => x !== p); [$('ti').value, $('tx').value] = v; draw(); sum(); } });
+  };
+  $('new').onsubmit = (e) => { e.preventDefault(); if (!$('send').disabled) send('just now'); }; $('later').onclick = () => ui.toast('Planned for tomorrow, 8:00 am, before the first shift');
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    if (ui.state === 'reader') reader = true; if (ui.state === 'writing') { to = ['shop', 'store']; $('ti').value = 'Stocktake on Sunday 10 January'; $('tx').value = 'We count from 7 am and close the shop until noon. Breakfast is ready at 6:45.'; $('ack').checked = $('sms').checked = true; }
+    groups(); draw(); if (ui.state === 'who-has-read') see(posts[0], $('list').querySelector('[data-who]'));
+  }));
+})();
+</script>
+</body>
+</html>

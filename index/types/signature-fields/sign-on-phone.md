@@ -77,6 +77,7 @@ No code. The drawing box is up to 300 px high, with "Type your name instead" abo
 - tablet: Works as the second screen as well, with a pen.
 - tv: The code on the TV, agree on the phone.
 - kiosk: The customer scans and signs on their own phone.
+- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 
 ## Also consider
 

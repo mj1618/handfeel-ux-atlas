@@ -75,8 +75,9 @@ Skips the code: "You are on a phone already, so you can do it here."
 - phone: The second half of this: consent, photo, photo, done.
 - tv: A large code on the television, everything else happens on the phone. See [Sign-in on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/component.json): Scan the code from the sofa, say yes on your phone, and the TV moves on by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/sign-in-on-tv/)
 - car: A code on the screen of the car, only while it is parked. See [Sign-in in a car](https://mj1618.github.io/handfeel-ui-library/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/sign-in-on-car/)
+- Equivalent to [Open an account: one question per screen](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
+- Equivalent to [Open an account: checklist](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.
 - Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
-- Equivalent to [Fill from a photo](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/fill-from-photo.md) in ID, tax, PIN and expiry date fields: Take a photo of the paper, then check each number beside its cut-out.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 A circle cut into slices: each has its name and share beside it, the total is in the middle.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five clearly different parts of one whole: channels, plans, new and returning customers.
@@ -85,3 +85,4 @@ The circle is 236 px wide in the middle. The names become a list below it, 48 px
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Top N with others](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/top-few-and-the-rest.md): The largest few have a bar each; everything else is summed in one grey bar you can open.

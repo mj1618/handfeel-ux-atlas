@@ -88,3 +88,4 @@ The weeks stand below each other as five lines, with the sum and what is left at
 - [Aged receivables table](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md) in Report library pages: Every report is a line of text under a heading such as Sales or Money.
+- Alternative to [Suppliers list](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/suppliers-list.md) in Purchase requests and suppliers: A table of who you buy from, with spending, open orders and share on time.

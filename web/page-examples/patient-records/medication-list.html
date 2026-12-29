@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medication list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.pb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-6);padding:var(--sp-3) var(--sp-8);border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.pb__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);min-width:0}.pb__who b{font-size:var(--fs-16)}
+.pb__al{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--bad);font-weight:var(--fw-medium)}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}}
+.page{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-5)}
+.page>*{min-width:0}
+.ph{display:none}
+.tl{display:grid;gap:var(--sp-2)}
+.tl__row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--sp-4);align-items:center;min-height:40px;border-top:1px solid var(--line)}
+.tl__lane{position:relative;height:24px}
+.tl__bar{position:absolute;top:0;bottom:0;border-radius:var(--r-sm);background:color-mix(in oklab,var(--accent) 16%,var(--surface));border:1px solid var(--accent);font-size:var(--fs-12);line-height:22px;padding:0 var(--sp-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.tl__bar.is-past{background:var(--surface-2);border-color:var(--line-press)}
+.tl__axis{position:relative;height:20px;font-size:var(--fs-12);color:var(--text-muted)}.tl__axis span{position:absolute}
+@media(max-width:700px){.ph{display:inline}.ui-table td{white-space:normal!important}}
+@media(max-width:640px){.page{padding:var(--sp-5) var(--sp-4)}.tl__row{grid-template-columns:1fr;gap:var(--sp-1);padding:var(--sp-2) 0}.tl__row--axis>:first-child{display:none}}
+</style>
+</head>
+<body>
+<header class="pb" aria-label="Patient">
+  <div class="pb__who"><b>Rosalind Achterberg</b><span class="ui-muted">67, female. Born 14 Mar 1959. No. 40822</span></div>
+  <span class="pb__al"><i data-ui-icon="alert sm"></i>Allergic to penicillin</span>
+</header>
+<main class="page">
+  <div class="ui-spread"><div><h1 class="ui-title">Medicines</h1><p class="ui-small ui-muted" style="margin:var(--sp-1) 0 0" id="chk">Checked with Rosalind on 21 Sep 2026</p></div><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add medicine</button></div>
+  <div class="ui-alert ui-alert--bad" id="clash"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Ibuprofen with perindopril can harm the kidneys</p><p>She buys ibuprofen herself and takes it most days.</p></div><button class="ui-btn ui-btn--sm" data-stop="ibu">Stop ibuprofen</button></div>
+  <div class="ui-spread" id="bar"><div class="ui-tabs" role="tablist" aria-label="Medicines"><button class="ui-tab" role="tab" aria-controls="panel" data-value="now">Taking now <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="past" id="tab2">Stopped <span class="ui-tab__n" id="n2"></span></button></div>
+    <span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="list">List</button><button aria-pressed="false" data-value="time">Timeline</button></span></div>
+  <div id="panel"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="act" popover><button class="ui-menu__item" data-do="dose"><i data-ui-icon="edit"></i><span>Change dose</span></button><button class="ui-menu__item" data-do="renew"><i data-ui-icon="refresh"></i><span>Renew for 3 months</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="stop"><i data-ui-icon="x-circle"></i><span>Stop medicine</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="stopd"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="stopt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><fieldset style="border:0;padding:0;margin:0" class="ui-stack ui-stack--sm"><legend class="ui-label" style="margin-bottom:var(--sp-2)">Why</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Harms with another medicine" checked><span>Harms with another medicine</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Side effects"><span>Side effects</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="No longer needed"><span>No longer needed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Patient stopped it"><span>Patient stopped it</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop medicine</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="dosed"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="doset"></h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="d1">Strength</label><input class="ui-input" id="d1"></div><div class="ui-field is-half"><label class="ui-label" for="d2">How to take</label><input class="ui-input" id="d2"></div></div><p class="ui-help">From today. The old dose stays in the timeline.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save dose</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" data-ui-strict><form id="addf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add medicine</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="am">Medicine</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="am" placeholder="Type a name" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Medicines"><div class="ui-option" role="option" data-value="Paracetamol 500 mg">Paracetamol 500 mg</div><div class="ui-option" role="option" data-value="Amoxicillin 500 mg">Amoxicillin 500 mg</div><div class="ui-option" role="option" data-value="Naproxen 250 mg">Naproxen 250 mg</div><div class="ui-option" role="option" data-value="Omeprazole 20 mg">Omeprazole 20 mg</div></div></div></div>
+    <div class="ui-alert" id="warn" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title"></p><p></p></div></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ah">How to take</label><input class="ui-input" id="ah" value="2 tablets, up to 4 times a day"></div><div class="ui-field is-half"><label class="ui-label" for="af">For</label><input class="ui-input" id="af" value="Back pain"></div></div>
+    <div class="ui-field" id="whyf" hidden><label class="ui-label" for="aw">Reason for prescribing anyway</label><input class="ui-input" id="aw"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="addb">Add medicine</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), E = ui.escape
+let L = [
+  { id: 'per', n: 'Perindopril', s: '5 mg', h: '1 tablet in the morning', f: 'Blood pressure', d: '21 Sep 2026', by: 'Dr Amara Nwosu', bars: [[2025.2, 2026.72, '2.5 mg'], [2026.72, 2027, '5 mg']], left: '14 days left' },
+  { id: 'aml', n: 'Amlodipine', s: '5 mg', h: '1 tablet in the morning', f: 'Blood pressure', d: '3 Jun 2025', by: 'Dr Amara Nwosu', bars: [[2025.42, 2027, '5 mg']] },
+  { id: 'met', n: 'Metformin', s: '500 mg', h: '1 tablet twice a day with food', f: 'Type 2 diabetes', d: '12 Feb 2023', by: 'Dr Henrik Sund', bars: [[2025, 2027, '500 mg twice a day']] },
+  { id: 'ato', n: 'Atorvastatin', s: '40 mg', h: '1 tablet at night', f: 'Cholesterol', d: '12 Feb 2023', by: 'Dr Henrik Sund', bars: [[2025, 2027, '40 mg']] },
+  { id: 'ibu', n: 'Ibuprofen', s: '400 mg', h: 'When needed, most days', f: 'Back pain', d: '7 Dec 2026', by: 'Buys it herself', bars: [[2026.93, 2027, '']] },
+  { id: 'hct', n: 'Hydrochlorothiazide', s: '25 mg', h: '1 tablet in the morning', f: 'Blood pressure', d: '14 Aug 2023', by: 'Dr Amara Nwosu', end: '20 May 2025', why: 'Side effects: cramps', bars: [[2025, 2025.38, '25 mg']] },
+  { id: 'ome', n: 'Omeprazole', s: '20 mg', h: '1 capsule in the morning', f: 'Heartburn', d: '8 Jan 2026', by: 'Dr Henrik Sund', end: '2 Apr 2026', why: 'No longer needed', bars: [[2026.02, 2026.25, '20 mg']] }]
+let tab = 'now', view = 'list', cur = null
+const now = () => L.filter(m => !m.end), past = () => L.filter(m => m.end)
+function draw() {
+  $('#n1').textContent = now().length; $('#n2').textContent = past().length
+  $('#clash').hidden = !(now().some(m => m.id === 'ibu') && now().some(m => m.id === 'per'))
+  const p = $('#panel'), rows = tab === 'now' ? now() : past()
+  if (!rows.length) { p.innerHTML = tab === 'now' ? `<div class="ui-empty"><h3>Nobody has asked about medicines yet</h3><p>An empty list does not mean that Rosalind takes nothing.</p><div class="ui-empty__actions"><button class="ui-btn" id="nil">She takes no medicines</button></div></div>` : `<div class="ui-empty"><h3>No stopped medicines</h3></div>`; return }
+  if (view === 'time') {
+    const x = y => Math.max(0, Math.min(100, (y - 2025) / 2 * 100))
+    p.innerHTML = `<div class="tl"><div class="tl__row tl__row--axis" style="border:0"><span></span><div class="tl__axis"><span style="left:0">Jan 2025</span><span style="left:25%">Jul</span><span style="left:50%">Jan 2026</span><span style="left:75%">Jul</span></div></div>` + [...now(), ...past()].map(m => `<div class="tl__row"><span class="ui-two"><span>${E(m.n)}</span>${m.end ? `<small>Stopped ${m.end}</small>` : ''}</span><div class="tl__lane">${m.bars.map(b => `<span class="tl__bar ${m.end ? 'is-past' : ''}" style="left:${x(b[0])}%;width:${Math.max(1, x(b[1]) - x(b[0]))}%" title="${E(m.n)} ${b[2]}">${b[2]}</span>`).join('')}</div></div>`).join('') + '</div>'
+    return
+  }
+  p.innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Medicine</th><th>How to take</th><th>For</th><th>${tab === 'now' ? 'Since' : 'Stopped'}</th><th>${tab === 'now' ? 'Prescribed by' : 'Why'}</th>${tab === 'now' ? '<th><span class="ui-sr">Actions</span></th>' : ''}</tr></thead><tbody>${rows.map(m => `<tr>
+    <td data-m="title"><b>${E(m.n)}</b> <span class="ui-num">${E(m.s)}</span></td><td data-m="meta">${E(m.h)}<span class="ph">. For ${E(m.f.toLowerCase())}${m.why ? '. ' + E(m.why) : '. ' + E(m.by)}</span></td><td>${E(m.f)}</td><td class="ui-num" data-m="status">${m.end || 'Since ' + m.d}</td><td>${E(m.why || m.by)}</td>
+    ${tab === 'now' ? `<td class="is-num" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="act" data-ui-align="end" data-id="${m.id}" aria-label="Actions for ${E(m.n)}">${ui.icon('more')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`
+  if (tab === 'now') p.querySelectorAll('td.ui-num').forEach(td => td.textContent = td.textContent.replace('Since ', matchMedia('(max-width:700px)').matches ? 'Since ' : ''))
+}
+const med = id => L.find(m => m.id === id)
+function askStop(id, by) { cur = id; $('#stopt').textContent = `Stop ${med(id).n.toLowerCase()}?`; ui.open('stopd', by) }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.id) cur = b.dataset.id
+  if (b.dataset.stop) askStop(b.dataset.stop, b)
+  if (b.dataset.do === 'stop') { ui.hide($('#act')); askStop(cur) }
+  if (b.dataset.do === 'renew') { ui.toast(`${med(cur).n} renewed until 28 Mar 2027`, { kind: 'good' }) }
+  if (b.dataset.do === 'dose') { ui.hide($('#act')); const m = med(cur); $('#doset').textContent = `Change ${m.n.toLowerCase()}`; $('#d1').value = m.s; $('#d2').value = m.h; ui.open('dosed') }
+  if (b.id === 'nil') { $('#chk').textContent = 'Takes no medicines. Asked today by Dr Nwosu'; $('#panel').innerHTML = '<div class="ui-empty"><h3>Takes no medicines</h3><p>Asked today, 28 Dec 2026.</p></div>' }
+})
+$('#stopd').addEventListener('close', () => { if ($('#stopd').returnValue !== 'stop') return
+  const m = med(cur); m.end = '28 Dec 2026'; m.why = $('[name=why]:checked').value; draw(); $('#tab2').focus()
+  ui.toast(`${m.n} stopped`, { action: 'Undo', ms: 10000, onAction() { delete m.end; delete m.why; draw() } }) })
+$('#dosed').addEventListener('close', () => { if ($('#dosed').returnValue !== 'save') return
+  const m = med(cur), old = { ...m }; m.s = $('#d1').value; m.h = $('#d2').value; m.d = '28 Dec 2026'; m.by = 'Dr Amara Nwosu'; draw(); ui.toast(`${m.n} is now ${m.s}`, { action: 'Undo', onAction() { Object.assign(m, old); draw() } }) })
+$('#bar').addEventListener('ui:change', e => { const v = e.detail.value; if (v === 'now' || v === 'past') tab = v; else view = v; draw() })
+$('#am').addEventListener('change', check); $('#add').addEventListener('ui:change', check)
+function check() {
+  const v = $('#am').value, w = $('#warn'), al = /amox/i.test(v), cl = /naprox/i.test(v)
+  w.hidden = !(al || cl); w.className = 'ui-alert ui-alert--bad'; $('#whyf').hidden = !(al || cl)
+  if (al || cl) { const [a, b] = w.querySelectorAll('p'); a.textContent = al ? 'Rosalind is allergic to penicillin' : 'Naproxen with perindopril can harm the kidneys'; b.textContent = al ? 'Amoxicillin is a penicillin. Her face swelled in 2009.' : 'The same warning as for ibuprofen.' }
+  $('#addb').textContent = al || cl ? 'Prescribe anyway' : 'Add medicine'; $('#addb').classList.toggle('ui-btn--danger', al || cl); $('#addb').classList.toggle('ui-btn--primary', !(al || cl))
+}
+$('#addf').addEventListener('submit', e => { e.preventDefault(); check()
+  if (!$('#am').value.trim()) return $('#am').focus()
+  if (!$('#whyf').hidden && !$('#aw').value.trim()) return $('#aw').focus()
+  const [, n, s] = $('#am').value.match(/^(.*?)\s*(\d.*)?$/); L.splice(now().length, 0, { id: 'n' + L.length, n, s: s || '', h: $('#ah').value, f: $('#af').value, d: '28 Dec 2026', by: 'Dr Amara Nwosu', bars: [[2026.98, 2027, '']] })
+  ui.close('add'); $('#am').value = ''; tab = 'now'; draw(); ui.toast(`${n} added`) })
+if (ui.state === 'empty') { L = []; $('#chk').textContent = 'Never checked'; $('#bar').hidden = true }
+if (ui.state === 'stopped') { tab = 'past'; $('#tab2').setAttribute('aria-selected', 'true') }
+if (ui.state === 'timeline') { view = 'time'; $('#view').children[0].setAttribute('aria-pressed', 'false'); $('#view').children[1].setAttribute('aria-pressed', 'true') }
+draw()
+if (ui.state === 'allergy') queueMicrotask(() => { ui.open('add'); $('#am').value = 'Amoxicillin 500 mg'; check() })
+</script>
+</body>
+</html>

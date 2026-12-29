@@ -3,7 +3,7 @@
  "name": "Settings pages",
  "section": "settings",
  "job": "Let someone find a setting, change it, and see that it was saved.",
- "summary": "Side menu, list with values, search, accessibility, dialog, click-to-edit preview, shared settings.",
+ "summary": "Side menu, list with values, search, accessibility, dialog, live preview, shared settings, shortcuts.",
  "usefulness": 91,
  "aka": [
   "preferences",
@@ -24,7 +24,13 @@
   "text size setting",
   "high contrast mode",
   "reduce motion setting",
-  "captions setting"
+  "captions setting",
+  "keyboard shortcut settings",
+  "keybindings",
+  "hotkeys",
+  "key map",
+  "shortcut editor",
+  "customize keyboard shortcuts"
  ],
  "tags": [
   "save bar",
@@ -63,7 +69,7 @@
    "because": "People click the thing they saw, not a label they must guess. Keep a list for the rest."
   },
   {
-   "if": "The settings are personal, such as theme and shortcuts",
+   "if": "The settings are few and personal, such as theme and text size",
    "use": "in-a-window",
    "because": "The page stays behind the dialog and shows each change at once."
   },
@@ -71,6 +77,11 @@
    "if": "Branches or teams share most settings and differ in a few",
    "use": "set-for-everyone-or-here",
    "because": "It shows where each value comes from and what a shared change affects."
+  },
+  {
+   "if": "People work by keyboard all day, or come from a product with other keys",
+   "use": "keyboard-shortcuts",
+   "because": "Every action is in one list, and a clash is settled where it happens."
   }
  ],
  "compare": {
@@ -130,6 +141,13 @@
     "One page of six settings",
     "Automatically, with Undo",
     "Example stays on top"
+   ],
+   "keyboard-shortcuts": [
+    "Keys beside every action",
+    "Fine: each counts at once",
+    "By word, or by pressing keys",
+    "Automatically, with Undo",
+    "Read it, needs a keyboard"
    ]
   }
  },
@@ -155,8 +173,8 @@
   "A live preview with one tidy sample. The late fee, the long name and the free shipping never show, so people think those settings are missing.",
   "A note at the bottom right that covers the Save button of the next page. Keep notes above the save bar.",
   "A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.",
-  "A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise.",
-  "A switch for less motion or more contrast that ignores the device. Start with what the device asks for, and let people choose otherwise."
+  "A shortcut that the browser keeps for itself, such as Ctrl+T. Say so when it is chosen, not when it fails.",
+  "Single-letter shortcuts that cannot be turned off. Somebody who dictates sets off one after the other."
  ],
  "usedIn": [
   "app-shells"
@@ -169,7 +187,8 @@
   "permissions",
   "checkboxes-switches",
   "search-boxes",
-  "display-density"
+  "display-density",
+  "launchers"
  ],
  "sources": [
   {
@@ -273,6 +292,22 @@
    "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
    "publisher": "W3C",
    "howUsed": "Let people switch off motion that is not needed, and respect the wish for reduced motion of the system.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Keyboard shortcuts for Visual Studio Code",
+   "url": "https://code.visualstudio.com/docs/configure/keybindings",
+   "publisher": "Microsoft",
+   "howUsed": "A searchable list of commands with their keys, where each can be changed, removed or reset, and a chapter on finding clashes. Basis of the list and of the message about a taken key.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Keyboard shortcuts for Gmail",
+   "url": "https://support.google.com/mail/answer/6594?hl=en",
+   "publisher": "Google",
+   "howUsed": "Single-letter shortcuts can be turned on and off as a whole, and ? shows the list. Informed the one switch for single letters.",
    "accessed": "2026-12-29",
    "verified": true
   }
@@ -813,7 +848,20 @@
     "any"
    ],
    "origin": "sourced",
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "media-players/subtitles-and-captions",
+     "as": "alternative"
+    },
+    {
+     "ref": "policy-pages/accessibility-statement",
+     "as": "equivalent"
+    },
+    {
+     "ref": "settings-pages/keyboard-shortcuts",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/settings-pages/accessibility-settings.html",
    "preview": "web/settings/settings-pages/previews/accessibility-settings.jpg",
    "previewSize": [
@@ -1112,6 +1160,10 @@
     {
      "ref": "settings-pages/accessibility-settings",
      "as": "alternative"
+    },
+    {
+     "ref": "settings-pages/keyboard-shortcuts",
+     "as": "alternative"
     }
    ],
    "origin": "sourced",
@@ -1262,6 +1314,134 @@
     800
    ],
    "previewPhone": "web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg"
+  },
+  {
+   "id": "keyboard-shortcuts",
+   "name": "Keyboard shortcut settings",
+   "usefulness": 40,
+   "idea": "Every action with its keys. Press Change, then the new keys, and see at once if they are taken.",
+   "bestFor": "Tools people use all day by keyboard: mail, help desks, order desks, editors, trading.",
+   "avoidWhen": "There are fewer than about ten shortcuts. Show them in a help window and leave them fixed.",
+   "tradeoffs": {
+    "gains": [
+     "A clash shows the moment it happens, with the other action named",
+     "Find by key answers “what did I just press?”",
+     "A ready-made set brings people over from another product"
+    ],
+    "costs": [
+     "Help pages can no longer name one fixed key",
+     "Browsers keep some keys, so not every wish works",
+     "Every action needs a name people understand"
+    ]
+   },
+   "seenIn": [
+    "VS Code",
+    "Gmail"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title and one line: only for you, on every computer; press one here to try it. “Reset all” at the right, only when something differs",
+     "Tools: a search box, “Find by key”, a switch between All and Changed with the number, and a list of ready-made sets",
+     "One switch: shortcuts without Ctrl, Alt or Cmd, with a line for people who dictate",
+     "Groups by place: Anywhere, Go to, List of orders, Open order",
+     "Row: action, its keys as caps (⌘K, or G then O, or None), a dot with the word “changed”, then Reset (only when changed) and Change"
+    ],
+    "flow": [
+     "Type a word to find an action, or press Find by key and then the keys to see what they do",
+     "Press Change. The row is marked and says “Press the new keys”",
+     "Press them. A single letter waits 1.2 seconds for a second one, so G then N works",
+     "Free: it counts at once. Taken: “X is already used for “Select the order”. That action would have no key.” with Use it here, Choose another, Keep it as it was",
+     "Kept by the browser: it says so and offers Choose another"
+    ],
+    "behaviour": [
+     "Changes count at once and are kept with the account, not with the computer",
+     "A key that starts others (G) cannot stand alone, and the message names one of them",
+     "Taking a key from another action leaves that one with None, and a note says so",
+     "A ready-made set replaces the standard keys. Your own changes stay on top of it, and win when both want the same key",
+     "Reset puts one row back, Reset all everything, both with Undo",
+     "While it waits for keys, nothing on the page runs. Escape cancels, so Escape itself cannot be chosen",
+     "With the switch off, single letters stop working but keep their place in the list, marked “off”",
+     "Keys are written as this computer names them: ⌘ or Ctrl"
+    ],
+    "states": [
+     "Default: standard keys",
+     "Recording: one row waits for keys",
+     "Key taken: the clash with its three ways out",
+     "Find by key: G, and everything that starts with it",
+     "Nothing found: the word that was searched. For a free key: “Z is free”"
+    ],
+    "keyboard": [
+     "Tab: search, Find by key, All or Changed, the set, the switch, then Reset and Change of each row",
+     "Enter on Change: starts to listen; Escape: cancels; Tab still leaves the row",
+     "After a change the focus is back on Change of the same row",
+     "Escape in Find by key: back to searching words",
+     "Any shortcut pressed outside a field runs, so it can be tried"
+    ],
+    "phone": "A note on top says that shortcuts need a keyboard, and that what you set counts on your computers. Each row has two lines: the action, then its keys with the buttons.",
+    "a11y": [
+     "Waiting for keys is a status, a clash an alert with the focus on its first button",
+     "Every Change is named after its action, every Reset also says what it goes back to",
+     "The switch for single letters meets the WCAG rule on character key shortcuts",
+     "“Changed” is a word beside the dot"
+    ],
+    "copy": [
+     "Name actions as the menus do: “Mark as packed”, not “order.pack”",
+     "“G then O” for keys pressed one after the other, “⇧R” for keys pressed together",
+     "Say who loses: “That action would have no key.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same list. A desktop app may take keys that a browser keeps, and shows them in its menus"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A file with one line per action, and a command that lists clashes"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Left out, or read only. Swipes on a row are what people set there instead"
+    },
+    {
+     "formFactor": "gamepad",
+     "ref": "",
+     "how": "A picture of the controller. Choose a button, then the action"
+    }
+   ],
+   "alternatives": [
+    "settings-pages/in-a-window",
+    "settings-pages/accessibility-settings",
+    "launchers/action-panel",
+    "popovers-tooltips/name-of-the-icon"
+   ],
+   "states": [
+    "default",
+    "recording",
+    "key-taken",
+    "find-by-key",
+    "nothing-found"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "support",
+    "commerce",
+    "projects",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/settings-pages/keyboard-shortcuts.html",
+   "preview": "web/settings/settings-pages/previews/keyboard-shortcuts.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/settings/settings-pages/previews/keyboard-shortcuts-phone.jpg"
   }
  ],
  "created": "2026-12-28",

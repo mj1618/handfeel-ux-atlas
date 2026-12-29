@@ -91,6 +91,7 @@ One column. The line with Accept all comes first and the sources are 44 px high 
 - [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
 - Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
 - Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
+- Alternative to [Free text note with shortcuts](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/note-with-shortcuts.md) in Patient records and visit notes: Type .back and a paragraph appears. Tab jumps from blank to blank.
 
 ## Tested by agents, not by people
 

@@ -91,7 +91,7 @@ One column in the same order: tasks with their button at the right, sentences, t
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - Alternative to [Daily digest](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
 
 ## Tested by agents, not by people

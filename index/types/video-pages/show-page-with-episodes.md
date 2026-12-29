@@ -99,6 +99,7 @@ Picture 96 px beside the name, text and buttons below. Each row has picture, tit
 - [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
 - Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 - Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 
 ## Tested by agents, not by people

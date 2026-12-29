@@ -84,6 +84,7 @@ Lines become cards with name and amount on top, date and way of payment below. T
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md): Photograph a receipt, check what was read, and send the claim.
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- Alternative to [Expense list](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/expense-list.md) in Company cards: Every cost as a row with kind, receipt and state. Figures on top filter what is missing.
 
 ## Tested by agents, not by people
 

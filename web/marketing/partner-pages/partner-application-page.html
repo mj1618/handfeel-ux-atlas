@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner application with a check first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by the options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 38px; line-height: 44px; letter-spacing: -.028em; } h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 40px 72px; }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .lead { max-width: 60ch; margin-top: 10px; font-size: 17px; line-height: 26px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 60px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ticks { display: grid; gap: 8px; } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--text-muted); }
+  .tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .logo { display: inline-flex; align-items: center; gap: .4em; max-width: 100%; font-size: 18px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--text); } .logo svg { flex: none; width: 1.5em; height: 1.5em; } .logo--serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: 0; } .logo--light { font-weight: 400; } .logo--wide { font-weight: 600; letter-spacing: .04em; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 24px 56px; } h1 { font-size: 28px; line-height: 34px; } h2 { font-size: 21px; line-height: 28px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+  /* This option */
+  .cols { display: grid; grid-template-columns: minmax(0, 560px) 300px; justify-content: space-between; gap: 64px; margin-top: 28px; align-items: start; } .q { display: grid; gap: 28px; } .q fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .q legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .q .ui-segment { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .res { padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .res h2 { font-size: var(--fs-20); line-height: 28px; } .res p { margin-top: 4px; } .res .ui-btn { margin-top: 16px; } .res:not([data-ok]) h2 { color: var(--text); }
+  aside h2 { font-size: var(--fs-16); line-height: 24px; } aside .ui-timeline { margin-top: 12px; } .got { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; margin-bottom: 24px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } h1 { font-size: 32px; line-height: 40px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 20px; } .res .ui-btn, .acts .ui-btn { width: 100%; } h1 { font-size: 26px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Tarnbrook</b><a href="#sign-in">Sign in</a></div></header>
+<main class="wrap page"><h1 id="h" tabindex="-1">Apply to become a partner</h1><p class="lead" id="lead">Two questions tell you whether it fits. After that, five minutes.</p><div class="cols"><div id="main"></div><aside><h2 id="as">What happens</h2><ol class="ui-timeline" id="tl"></ol><p class="fine" style="margin-top:12px">Questions? Grace Whitlock, (03) 7010 3315, weekdays 9 to 5.</p></aside></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const on = (n) => ui.date.addDays(ui.date.today(), n), dayText = (n) => { const d = on(n); return (n === 0 ? 'Today, ' : n === 1 ? 'Tomorrow, ' : '') + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+/* An error stands under its field, says the fix, and leaves as soon as the field is right */
+function wrong(input, text) {
+  const id = input.id + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; input.closest('.ui-field').append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const RULE = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  firm: (v) => v.trim() ? '' : 'Write the name of your firm',
+  mail: (v) => /^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write the whole address, such as name@company.example',
+};
+function guard(form, rules, done) {
+  form.noValidate = true;
+  for (const [id, rule] of Object.entries(rules)) { const i = $('#' + id, form); i.addEventListener('change', () => { if (i.value.trim()) wrong(i, rule(i.value)); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rule(i.value)) wrong(i); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => { const i = $('#' + id, form); return !wrong(i, rules[id](i.value)); }); if (bad.length) { $('#' + bad[0], form).focus(); return; }
+    const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+const by = dayText(2), KINDS = [['acc', 'We do the books for clients', 'Accountants and bookkeepers'], ['sell', 'We set up software for others', 'Resellers and consultants'], ['app', 'We build an app that connects', 'App makers']], N = ['None', '1 to 9', '10 to 39', '40+'];
+const a = { kind: '', n: '' }, v = {};
+const steps = (now) => { $('#tl').innerHTML = [['You check whether it fits', '1 minute'], ['You tell us about the firm', '5 minutes'], ['We check and call you', 'By ' + by], ['Your partner account opens', 'About a week from today']].map(([t, s], i) => `<li class="${i < now ? 'is-done' : i === now ? 'is-now' : 'is-next'}">${i === now ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${s}</time></li>`).join(''); };
+const swap = (html, focus) => { const first = !$('#main').childElementCount; $('#main').innerHTML = html; if (!first) ui.settle($('#main')); if (focus) { $(focus).focus({ preventScroll: true }); scrollTo(0, 0); } };
+/* The answer stands under the questions as soon as both are given, before anybody types a name */
+function result() {
+  const el = $('#res'); if (!a.kind || !a.n) { el.innerHTML = ''; return; }
+  const no = a.n === 'None' && a.kind !== 'app', level = a.kind === 'app' ? 'Member' : { None: 'Member', '1 to 9': 'Member', '10 to 39': 'Silver', '40+': 'Gold' }[a.n];
+  el.innerHTML = no ? `<div class="res"><h2>Not yet, but you can start today</h2><p class="muted">Partners have at least one client on Tarnbrook. Bring your first with a referral link: you get $100 for each one, with no application. Your answers are kept for later.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="ref">Get a referral link</button></div>`
+    : `<div class="res" data-ok><h2>It fits. You would start as ${level}</h2><p class="muted">${a.kind === 'acc' ? { Member: '10% off for your clients, and Tarnbrook free for your firm.', Silver: '20% off for your clients, and help by phone the same day.', Gold: '30% off for your clients, and a named person to call.' }[level] : a.kind === 'sell' ? { Member: '15% of what each client pays, for two years.', Silver: '20% of what each client pays, for two years.', Gold: '25% of what each client pays, for two years.' }[level] : 'A test company today. Your app is listed after a security check of about 10 days.'}</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="next">Go on to the firm</button></div>`;
+  const nx = $('#next'), rf = $('#ref'); if (nx) nx.onclick = () => firm(true); if (rf) rf.onclick = () => { ui.toast('Your link: tarnbrook.example/r/7K2', { kind: 'good' }); };
+}
+function check(focus) {
+  $('#h').textContent = 'Apply to become a partner'; $('#lead').textContent = 'Two questions tell you whether it fits. After that, five minutes.'; $('#as').textContent = 'What happens'; steps(0);
+  swap(`<div class="q"><fieldset><legend id="q1" tabindex="-1">1. What do you do?</legend><div class="ui-choices ui-choices--list">${KINDS.map(([id, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="${id}" ${a.kind === id ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</div></fieldset><fieldset><legend>2. How many of your clients use Tarnbrook now?</legend><span class="ui-segment" role="group" aria-label="Clients on Tarnbrook">${N.map((n) => `<button type="button" aria-pressed="${a.n === n}" data-value="${n}">${n}</button>`).join('')}</span></fieldset><div id="res" role="status"></div></div>`, focus && '#q1');
+  $$('[name=kind]').forEach((r) => r.onchange = () => { a.kind = r.value; result(); }); $('.ui-segment').addEventListener('ui:change', (e) => { a.n = e.detail.value; result(); }); result();
+}
+const F = [['f', 'Firm', 'organization', RULE.firm], ['s', 'Website', 'url', null, 'Optional'], ['c', 'Your name', 'name', RULE.name], ['m', 'Work email', 'email', RULE.mail], ['p', 'Who takes the course?', 'off', null, '3 hours, can be decided later']];
+function firm(focus) {
+  $('#h').textContent = 'About the firm'; $('#lead').textContent = 'What you type stays when you go back to the questions.'; steps(1);
+  swap(`<div class="got"><p><b>${KINDS.find((x) => x[0] === a.kind)[2]}</b><br><span class="muted">${a.n === 'None' ? 'No clients on Tarnbrook yet' : a.n + ' clients on Tarnbrook'}</span></p><button type="button" class="ui-btn ui-btn--sm" id="back">Change</button></div><form class="ui-stack ui-stack--lg">${F.map(([id, l, ac, , h]) => `<div class="ui-field"><label class="ui-label" for="${id}">${l}${h ? ` <span class="ui-label__hint">${h}</span>` : ''}</label><input class="ui-input" id="${id}" autocomplete="${ac}" ${id === 'm' ? 'type="email"' : ''}></div>`).join('')}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Send the application</button></div><p class="fine">You sign nothing yet. The agreement is two pages: <a class="ui-link" href="#terms">read it now</a>.</p></form>`, focus && '#f');
+  F.forEach(([id]) => { $('#' + id).value = v[id] || ''; $('#' + id).addEventListener('input', (e) => { v[id] = e.target.value; }); }); $('#back').onclick = () => check(true);
+  guard($('form'), { f: RULE.firm, c: RULE.name, m: RULE.mail }, () => sent(true));
+}
+function sent(focus) {
+  $('#h').textContent = `${v.f} has applied`; $('#lead').textContent = `Grace Whitlock calls ${v.c} by ${by}. This page shows where it stands. The link to it is in your email.`; $('#as').textContent = 'Where it stands'; steps(2);
+  swap(`<dl class="ui-dl ui-dl--rows"><div><dt>Kind of partner</dt><dd>${KINDS.find((x) => x[0] === a.kind)[2]}</dd></div><div><dt>Clients on Tarnbrook</dt><dd>${a.n}</dd></div><div><dt>Answer to</dt><dd style="overflow-wrap:anywhere">${esc(v.m)}</dd></div><div><dt>Takes the course</dt><dd>${esc(v.p || 'Not decided')}</dd></div></dl><h3 style="margin-top:28px">Have ready for the call</h3><ul class="ticks" style="margin-top:8px"><li>${ui.icon('check')}<span>How many clients you want to move, and by when</span></li><li>${ui.icon('check')}<span>What they use today</span></li></ul><div class="acts" style="margin-top:24px"><button type="button" class="ui-btn" id="fix">Correct something</button><button type="button" class="ui-btn ui-btn--ghost" id="stop">Withdraw</button></div>`);
+  $('#fix').onclick = () => firm(true); $('#stop').onclick = () => { check(true); ui.toast('Application withdrawn', { action: 'Undo', onAction: () => sent(true) }); }; if (focus) { $('#h').focus(); scrollTo(0, 0); }
+}
+const s = ui.state; if (s !== 'default') Object.assign(a, { kind: 'acc', n: s === 'not-yet' ? 'None' : '10 to 39' }); if (s === 'sent') { Object.assign(v, { f: 'Pell & Rowe Bookkeeping', c: 'Priya Raghunathan', m: 'priya@pellrowe.example' }); sent(); } else if (s === 'firm') firm(); else check();
+</script>
+</body>
+</html>

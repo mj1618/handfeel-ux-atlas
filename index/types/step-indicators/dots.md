@@ -77,3 +77,4 @@ The same, made for it. The picture gets 200 px, Next is at least 88 px wide near
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 - [Step 2 of 4 text](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.

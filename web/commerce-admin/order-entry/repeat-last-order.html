@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat the last order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic svg { width: 32px; height: 32px; fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  /* ---- this option ---- */
+  .who { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: end; margin-bottom: 28px; } .two { display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 48px; align-items: start; } .two > * { min-width: 0; }
+  .past { display: grid; } .past label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px; border-top: 1px solid var(--line); cursor: pointer; } .past label:last-child { border-bottom: 1px solid var(--line); } .past label:has(:checked) { background: var(--wash-accent); } .past small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px 120px 84px 32px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .line b { font-weight: var(--fw-medium); } .line.hd { padding: 0 0 8px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .r { text-align: right; } .line.out b { text-decoration: line-through; color: var(--text-muted); } .line .fix { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .also { margin-top: 28px; } .also ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .also .ui-btn { white-space: normal; height: auto; min-height: var(--h-md); text-align: left; }
+  .end { position: sticky; bottom: 0; z-index: 4; background: var(--surface); display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-top: 28px; padding: 12px 0; border-top: 1px solid var(--line-press); } .end b { display: block; font-size: var(--fs-20); line-height: 28px; } .end > div { text-align: right; } .hs { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+  .none { padding: 32px 0; border-block: 1px solid var(--line); }
+  @media (max-width: 860px) { .who, .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .two { gap: 28px; } .end { position: sticky; bottom: 0; z-index: 4; justify-content: space-between; background: var(--surface); margin: 24px -16px -40px; padding: 12px 16px; } .end > div { text-align: left; } html { --bar-bottom: 88px; } }
+  @media (max-width: 640px) { .line.hd { display: none; } .line { grid-template-columns: 44px minmax(0, 1fr) 76px; row-gap: 8px; } .line .was { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--fs-13); white-space: nowrap; } .line .was::before { content: "Was "; } .line .qty { grid-column: 2; grid-row: 2; width: 140px; justify-self: end; } .line .t { grid-column: 3; grid-row: 2; } .line .x { grid-column: 3; grid-row: 1; justify-self: end; } .line .fix { grid-column: 1 / -1; grid-row: 3; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#orders" aria-label="Back to orders"><i data-ui-icon="arrow-left"></i></a><h1>Repeat an order</h1></header>
+<main class="wrap">
+  <div id="form">
+    <div class="who"><div class="ui-field"><label class="ui-label" for="cust">Customer</label><span class="ui-select"><select id="cust"></select></span></div><p class="ui-small ui-muted" id="about"></p></div>
+    <div class="two" id="two"><section aria-labelledby="h-p"><h2 class="h" id="h-p" style="margin-bottom:12px">Start from</h2><div class="past" role="radiogroup" aria-labelledby="h-p" id="past"></div></section>
+      <section aria-labelledby="h-n"><div class="hs"><h2 class="h" id="h-n">New order</h2><span class="ui-small ui-muted" id="diff"></span></div><div id="lines"></div><div class="also" id="also"></div><div class="end"><div><b class="ui-num" id="sum"></b><small class="ui-small ui-muted" id="was"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go">Order again</button></div></section></div>
+    <div class="none ui-stack" id="none" hidden><h2 class="h">No earlier orders</h2><p class="ui-muted">Hartwell Dental has not ordered before, so there is nothing to repeat.</p><div><a class="ui-btn" href="#new-order">Start an empty order</a></div></div>
+  </div>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the shop: Northside Supplies sells to cafes, schools and offices */
+  const ART = { cup: '<path d="M11 13h18l-3 20H14z"/><path d="M9 9h22v4H9z"/><path d="M12 19h16l-1 7H13z" fill="none"/>', lid: '<ellipse cx="20" cy="22" rx="14" ry="6"/><path d="M10 18c0-3 4-5 10-5s10 2 10 5"/>', apron: '<path d="M15 8h10l2 9 5 2v15H8V19l5-2z"/><path d="M15 8c0-4 10-4 10 0M14 25h12v6H14z" fill="none"/>', shirt: '<path d="M14 8l-9 5 4 7 4-2v15h14V18l4 2 4-7-9-5c-1 4-11 4-12 0z"/>', bag: '<path d="M11 11h18v23H11z"/><path d="M11 11l2-5h14l2 5M15 18h10v8H15z"/>', carton: '<path d="M12 14h16v20H12z"/><path d="M12 14l4-7h8l4 7M12 14h16" /><path d="M16 21h8" />', box: '<path d="M6 15l14-6 14 6v14l-14 6-14-6z"/><path d="M6 15l14 6 14-6M20 21v14" fill="none"/>', bottle: '<path d="M16 5h8v5l3 5v19H13V15l3-5z"/><path d="M13 20h14v8H13z"/>', towel: '<path d="M9 9h22v23H9z"/><path d="M9 26h22M9 29h22M16 9v17" fill="none"/>', glass: '<path d="M12 8h16l-2 26H14z"/><path d="M13 18h14" fill="none"/>' };
+  const pic = (k) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 40 40">${ART[k] ?? ART.box}</svg></span>`;
+  /* id, name, group, picture, words people use, versions: [code, version, price, in stock] */
+  const PRODUCTS = [
+    ['cup', 'Paper cup, sleeve of 50', 'Cups and packaging', 'cup', 'cups coffee takeaway', [['CUP-08', '8 oz', 9.5, 140], ['CUP-12', '12 oz', 11, 96], ['CUP-16', '16 oz', 12.5, 0]]],
+    ['lid', 'Lid for paper cups, sleeve of 50', 'Cups and packaging', 'lid', 'lids', [['LID-S', '8 oz size', 6, 120], ['LID-L', '12 and 16 oz size', 6.5, 88]]],
+    ['box', 'Takeaway box, pack of 100', 'Cups and packaging', 'box', 'boxes food container', [['BOX-100', '', 27.5, 64]]],
+    ['bean', 'House blend coffee beans, 1 kg', 'Coffee and milk', 'bag', 'espresso bean bags', [['BEAN-1', '', 38, 52]]],
+    ['oat', 'Oat milk, carton of 6', 'Coffee and milk', 'carton', 'oatmilk milk cartons', [['OAT-6', '', 21, 40]]],
+    ['filt', 'Filter papers, pack of 100', 'Coffee and milk', 'towel', 'filters paper', [['FILT-100', '', 12, 35]]],
+    ['apron', 'Canvas apron', 'Staff wear', 'apron', 'aprons', [['APR-BLK', 'Black', 32, 22], ['APR-NVY', 'Navy', 32, 9]]],
+    ['shirt', 'Staff T-shirt, black', 'Staff wear', 'shirt', 't-shirts tshirts tee tees shirts', [['TEE-S', 'S', 18, 30], ['TEE-M', 'M', 18, 41], ['TEE-L', 'L', 18, 26], ['TEE-XL', 'XL', 18, 4]]],
+    ['dish', 'Dish liquid, 5 litres', 'Cleaning', 'bottle', 'detergent soap washing', [['DISH-5', '', 18.9, 27]]],
+    ['towel', 'Cotton tea towels, pack of 10', 'Cleaning', 'towel', 'teatowels cloths', [['TOW-10', '', 24, 33]]],
+    ['glass', 'Water glass 300 ml, box of 12', 'Tableware', 'glass', 'glasses tumblers tumbler', [['GLS-12', '', 44, 14]]]
+  ].map(([id, name, group, art, words, v]) => ({ id, name, group, art, words, versions: v.map(([sku, version, price, stock], i) => ({ sku, version, price, stock, code: '93001' + String(48210 + id.length * 731 + sku.charCodeAt(0) * 97 + i * 13).padStart(8, '0') })) }));
+  const SKU = new Map(PRODUCTS.flatMap((p) => p.versions.map((v) => [v.sku, { ...v, p, name: p.name, art: p.art, full: p.name + (v.version ? ', ' + v.version : '') }])));
+  const stockText = (v) => v.stock ? `${v.stock} in stock` : 'None in stock, more on 11 Jan';
+  const CUSTOMERS = [
+    { id: 'juniper', name: 'Juniper Lane Cafe', person: 'Amara Okafor', mail: 'amara@juniperlane.example', phone: '03 5550 0171', at: '18 Juniper Lane, Brunswick 3056', terms: '30 days', owes: 0 },
+    { id: 'bell', name: 'Bellbird Primary School', person: 'Tom Hadley', mail: 'office@bellbird.example', phone: '03 5550 0126', at: '2 Orchard Road, Preston 3072', terms: '30 days', owes: 412.5 },
+    { id: 'hart', name: 'Hartwell Dental', person: 'Priya Nair', mail: 'reception@hartwell.example', phone: '03 5550 0188', at: 'Level 2, 40 Station Street, Fairfield 3078', terms: 'Pays by card', owes: 0 },
+    { id: 'river', name: 'Riverside Community Centre and Function Rooms Incorporated', person: 'Marguerite Delacroix-Whitfield', mail: 'bookings@riversidecentre.example', phone: '03 5550 0140', at: '101 Esplanade, Warrandyte 3113', terms: '14 days', owes: 1864, late: 1240 }
+  ];
+
+  /* ---- this option ---- */
+  /* what each order was: [code, amount, price paid then] */
+  const PAST = { juniper: [['#4121', '2026-12-14', 'Every second Monday', [['CUP-12', 6, 11], ['LID-L', 6, 6.5], ['BEAN-1', 4, 36], ['CUP-16', 2, 12.5], ['SYR-VAN', 2, 14]]], ['#4060', '2026-11-30', 'Every second Monday', [['CUP-12', 6, 11], ['LID-L', 6, 6.5], ['BEAN-1', 4, 36], ['DISH-5', 1, 18.9]]], ['#3987', '2026-11-16', 'Before the street party', [['CUP-08', 20, 9.5], ['LID-S', 20, 6], ['CUP-12', 12, 11], ['LID-L', 12, 6.5], ['TOW-10', 2, 24]]]], bell: [['#4098', '2026-12-07', 'Canteen', [['CUP-08', 10, 9.5], ['TOW-10', 1, 24], ['TEE-M', 8, 18]]]], hart: [], river: [['#4102', '2026-12-09', 'Year-end dinner', [['GLS-12', 4, 44], ['BOX-100', 5, 27.5]]]] };
+  const ALSO = { juniper: [['OAT-6', 3, 'in 4 of 6 orders'], ['FILT-100', 1, 'last on 30 Nov'], ['TOW-10', 1, 'about every 3 months']], bell: [['DISH-5', 1, 'each term']], river: [] };
+  const GONE = { 'SYR-VAN': { name: 'Vanilla syrup, 1 litre', instead: null } };
+  let who = 'juniper', from = 0, lines = [];
+  by('cust').innerHTML = CUSTOMERS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  const order = () => PAST[who][from], add = (sku, q, was, paid) => { const v = SKU.get(sku); return v ? { sku, q, was, paid, v, price: v.price } : { sku, q: 0, was, gone: true, v: { full: GONE[sku].name, art: 'bottle' }, price: 0 }; };
+  const start = () => { lines = order() ? order()[3].map(([s, q, p]) => add(s, q, q, p)) : []; }, total = () => lines.reduce((a, l) => a + l.q * l.price, 0) * 1.1;
+  function tell(l) { if (l.gone) return '<span class="bad">No longer sold. It is left out.</span>'; if (!l.v.stock) return '<span class="warn">None in stock, comes on 11 Jan</span>'; if (l.q > l.v.stock) return `<span class="warn">Only ${l.v.stock} in stock, the rest on 11 Jan</span>`; if (l.paid && l.price !== l.paid) return `<span class="warn">Now ${money(l.price)}, was ${money(l.paid)}</span>`; return `${money(l.price)} each`; }
+  function past() { by('past').innerHTML = PAST[who].map(([n, d, t, ls], i) => `<label><input class="ui-radio" type="radio" name="o" value="${i}" ${i === from ? 'checked' : ''}><span>${i ? day(d) : `Last order, ${day(d)}`}</span><span class="ui-num">${money(ls.reduce((a, l) => a + l[1] * l[2], 0) * 1.1)}</span><small>${n}, ${plural(ls.length, 'product')}. ${t}</small></label>`).join(''); }
+  function sums() {
+    const o = order(); if (!o) return; const before = o[3].reduce((a, l) => a + l[1] * l[2], 0) * 1.1, n = lines.filter((l) => l.gone || !l.v.stock || (l.paid && l.price !== l.paid)).length, live = lines.filter((l) => l.q).length; by('sum').textContent = money(total());
+    by('was').textContent = `${o[0]} was ${money(before)}`; by('diff').textContent = n ? `${plural(n, 'thing')} changed since ${day(o[1])}` : `Nothing changed since ${day(o[1])}`; by('go').toggleAttribute('disabled', !live);
+  }
+  function draw() {
+    const any = PAST[who].length > 0, c = CUSTOMERS.find((x) => x.id === who); by('two').hidden = !any; by('none').hidden = any; by('about').textContent = `${c.person}, ${c.phone}. Goes to ${c.at}.`; if (!any) return; past();
+    by('lines').innerHTML = `<div class="line hd" aria-hidden="true"><span></span><span></span><span class="r">Last time</span><span class="r">Now</span><span class="r">Total</span><span></span></div>` + lines.map((l, i) => `<div class="line${l.gone ? ' out' : ''}" data-i="${i}">${pic(l.v.art)}<div><b>${esc(l.v.full)}</b><div class="ui-small ui-muted" data-w>${tell(l)}</div></div><span class="was r ui-num ui-muted">${l.was || '-'}</span>${l.gone ? '<span class="qty"></span><span class="t"></span>' : `<div class="qty ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="999" value="${l.q}" aria-label="Amount of ${esc(l.v.full)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span class="t r ui-num" data-t>${cash(l.q * l.price)}</span>`}<button class="x ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x aria-label="Leave out ${esc(l.v.full)}"><i data-ui-icon="x sm"></i></button>${l.sku === 'CUP-16' ? '<div class="fix"><button class="ui-btn ui-btn--sm" type="button" data-swap>Send 12 oz instead</button><span class="ui-small ui-muted">or keep it, and it follows on 11 Jan</span></div>' : ''}</div>`).join('');
+    const more = (ALSO[who] ?? []).filter(([s]) => !lines.some((l) => l.sku === s)); by('also').innerHTML = more.length ? `<h3 class="h">Often ordered too, but not in ${order()[0]}</h3><ul>${more.map(([s, q, t]) => `<li><button class="ui-btn" type="button" data-add="${s}" data-n="${q}">${ui.icon('plus', 'sm')}<span>${q} × ${esc(SKU.get(s).full)}, <span class="ui-muted">${t}</span></span></button></li>`).join('')}</ul>` : ''; sums();
+  }
+  const keep = () => { const l = lines, f = from; return () => { lines = l; from = f; draw(); }; };
+  by('cust').addEventListener('change', (e) => { who = e.target.value; from = 0; start(); draw(); });
+  by('past').addEventListener('change', (e) => { const back = keep(); from = Number(e.target.value); start(); draw(); $(`[name=o][value="${from}"]`).focus(); ui.toast(`Amounts taken from ${order()[0]}`, { action: 'Undo', onAction: back }); });
+  by('lines').addEventListener('input', (e) => { const r = e.target.closest('.line'), l = lines[r.dataset.i]; l.q = Math.max(0, parseInt(e.target.value, 10) || 0); $('[data-t]', r).textContent = cash(l.q * l.price); $('[data-w]', r).innerHTML = l.q ? tell(l) : 'Not this time'; sums(); });
+  by('lines').addEventListener('click', (e) => { const r = e.target.closest('.line'); if (!r) return; const i = Number(r.dataset.i), l = lines[i]; if (e.target.closest('[data-x]')) { const back = keep(); lines = lines.filter((x) => x !== l); draw(); focusOn(by('h-n')); ui.toast(`${l.v.full} left out`, { action: 'Undo', onAction: back }); } if (e.target.closest('[data-swap]')) { const back = keep(), has = lines.find((x) => x.sku === 'CUP-12'); lines = lines.filter((x) => x !== l).map((x) => x === has ? { ...x, q: x.q + l.q } : x); if (!has) lines.push(add('CUP-12', l.q, 0)); draw(); focusOn(by('h-n')); ui.toast(`${l.q} more 12 oz cups instead of 16 oz`, { action: 'Undo', onAction: back }); } });
+  by('also').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; lines = [...lines, add(b.dataset.add, Number(b.dataset.n), 0)]; draw(); $('input', $(`[data-i="${lines.length - 1}"]`)).focus(); });
+  function placed() { const c = CUSTOMERS.find((x) => x.id === who), d = by('done'); by('form').hidden = true; d.hidden = false; scrollTo(0, 0); d.innerHTML = `<div class="done__t">${ui.icon('check-circle')}<h2 class="ui-title">Order #4183 placed</h2></div><p>${plural(lines.filter((l) => l.q).length, 'product')} for ${esc(c.name)}, ${money(total())}. ${esc(c.person)} gets an email that names what changed since ${order()[0]}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="edit">Change this order</button></div>`; ui.settle(d); focusOn($('h2', d)); }
+  by('go').addEventListener('click', placed); by('done').addEventListener('click', (e) => { if (e.target.closest('#edit')) { by('done').hidden = true; by('form').hidden = false; focusOn(by('h-n')); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'no-orders' ? 'hart' : s === 'unchanged' ? 'river' : 'juniper'; by('cust').value = who; start(); draw(); if (s === 'placed') placed(); });
+}
+</script>
+</body>
+</html>

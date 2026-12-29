@@ -3,7 +3,7 @@
 
 Three required steps, then “You can start now”, with the optional ones kept quiet below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking.
@@ -93,8 +93,9 @@ One column. The button goes under the text of its row, 44 px high. In the ready 
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md): A ring shows how much of your profile is filled in, what to add next and what that brings.
 - Alternative to [Verification pending](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
-- Alternative to [Onboarding tracker](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/onboarding-tracker.md) in HR screens: A column per new starter, a row per task. The head of each column says if the person can start.
 
 ## Tested by agents, not by people
 

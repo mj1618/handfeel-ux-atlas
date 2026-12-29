@@ -3,7 +3,7 @@
 
 Says what stops and on which day, what keeps working, and the one way to fix it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Declined cards, trials that end, cards, domains and contracts that expire, storage that is full.

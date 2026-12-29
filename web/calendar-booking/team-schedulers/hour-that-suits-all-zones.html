@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time zone planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); } .head h1 { margin: 0; } .head > div:first-child { flex: 1 1 240px; min-width: 0; } .head p { margin: 0; }
+  .head .ui-field { width: 190px; } .head .ui-field + .ui-field { width: 120px; }
+  .pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); }
+  .pick__t { flex: 1 1 300px; min-width: 0; } .pick__t b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .pick__t span { display: flex; gap: 6px; align-items: flex-start; } .pick__t .ui-icon { flex: none; margin-top: 2px; } .is-good .pick__t .ui-icon { color: var(--good); } .is-poor .pick__t .ui-icon { color: var(--warn); } .is-bad .pick__t .ui-icon { color: var(--bad); }
+  .pick__r { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .best { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .best > span { margin-right: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); } .best .ui-btn small { margin-left: 4px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .best .ui-btn[aria-pressed="true"] small { color: inherit; }
+
+  /* rows: who, a day of 24 hours, the time there */
+  .z { --who: 232px; --res: 132px; position: relative; display: grid; }
+  .z__r, .z__top { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) var(--res); align-items: center; }
+  .z__r { min-height: 72px; border-top: 1px solid var(--line); } .z__r:last-of-type { border-bottom: 1px solid var(--line); }
+  .z__top { height: 44px; }
+  .who { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; padding-right: var(--sp-3); } .who > span:nth-child(2) { flex: 1; min-width: 0; } .who b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .who small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .who small.is-new { color: var(--text); }
+  .day { position: relative; height: 44px; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .day__in { position: absolute; inset: 0; border-radius: var(--r-md); overflow: hidden; background: var(--night); }
+  .h { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; border-left: 1px solid var(--surface); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  :root { --night: color-mix(in oklab, var(--text) 19%, var(--surface)); --edge: color-mix(in oklab, var(--accent) 9%, var(--surface)); --work: color-mix(in oklab, var(--accent) 27%, var(--surface)); }
+  .h.is-night { background: var(--night); color: var(--text); } .h.is-edge { background: var(--edge); } .h.is-work { background: var(--work); font-weight: var(--fw-medium); }
+  .h.is-day { border-left: 2px solid var(--text); } .h small { position: absolute; left: 4px; top: 1px; font-size: var(--fs-12); line-height: 14px; font-weight: var(--fw-medium); white-space: nowrap; z-index: 1; } .h.is-day > span { padding-top: 14px; }
+  .m { position: absolute; z-index: 2; top: -7px; bottom: -7px; border: 2px solid var(--text); border-radius: var(--r-md); pointer-events: none; }
+  .res { padding-left: var(--sp-4); } .res b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .res span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .res .is-warn { color: var(--warn); } .res .is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .track { position: relative; height: 44px; touch-action: none; cursor: pointer; } .track::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--surface-2); }
+  .grip { position: absolute; z-index: 3; top: 6px; display: flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 10px; translate: -50% 0; border: 0; border-radius: 16px; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: grab; touch-action: none; } .grip:active { cursor: grabbing; } .grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .foot .ui-combo { width: min(320px, 100%); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key i { width: 14px; height: 14px; border-radius: 3px; background: var(--k); }
+  #hours { width: 280px; } #hours h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); font-weight: var(--fw-strong); } #hours .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-bottom: var(--sp-3); } #hours .ui-select { width: 100%; }
+  @media (max-width: 1100px) { .z { --who: 200px; --res: 116px; } .h span { display: none; } .h.is-3 span { display: inline; } }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); gap: var(--sp-4); } .pick { padding: var(--sp-4); } .pick__r { width: 100%; } .pick__r .ui-btn { flex: 1; }
+    .z__r { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--sp-3); padding: var(--sp-3) 0 var(--sp-4); } .day { grid-column: 1 / 3; grid-row: 2; height: 40px; } .z__top { display: block; } .res { text-align: right; padding-left: var(--sp-2); }
+    .h { border-left-width: 0; } .h small { display: none; } .h.is-day > span { padding: 0; } .head .ui-field { flex: 3 1 0; width: auto; min-width: 0; } .head .ui-field + .ui-field { flex: 2 1 0; width: auto; } .m { top: -4px; bottom: -4px; }
+  }
+  @media (max-width: 640px) { .h.is-3 span { display: none; } .h.is-3.is-6 span { display: inline; } .head > div:first-child { flex: 1 0 100%; } #hours { width: 100vw; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="ui-title">Supplier call</h1><p class="ui-muted" id="lead"></p></div>
+    <div class="ui-field"><label class="ui-label" for="on">Day</label><div class="ui-control" data-ui-date id="on-c"><input class="ui-input" id="on" data-value="2026-12-29" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="len">Length</label><span class="ui-select"><select id="len"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1 h 30 min</option><option value="120">2 hours</option></select></span></div></header>
+  <section class="pick" id="pick" aria-label="Chosen time"><div class="pick__t"><b id="p-t"></b><span id="p-s"></span></div><div class="pick__r"><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy all times</button><button class="ui-btn ui-btn--primary" id="use">Use this time</button></div></section>
+  <div class="best" id="best" role="group" aria-label="Best times"></div>
+  <div class="z" id="z"></div>
+  <footer class="foot"><div class="ui-combo" data-ui-combo id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="add-i" placeholder="Add a person or a city" aria-label="Add a person or a city"></div><div class="ui-listbox" role="listbox" aria-label="People and cities"></div></div>
+    <ul class="key"><li><i style="--k:var(--work)"></i>Working hours</li><li><i style="--k:var(--edge)"></i>Awake</li><li><i style="--k:var(--night)"></i>Night or weekend</li></ul></footer>
+</main>
+<div class="ui-popover ui-popover--sheet" id="hours" popover aria-labelledby="ho-t"><h2 id="ho-t"></h2><div class="two"><div class="ui-field"><label class="ui-label" for="ho-a">From</label><span class="ui-select"><select id="ho-a"></select></span></div><div class="ui-field"><label class="ui-label" for="ho-b">To</label><span class="ui-select"><select id="ho-b"></select></span></div></div><button class="ui-btn ui-btn--danger-quiet" id="ho-x"><i data-ui-icon="x"></i>Take off the list</button></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape, st = ui.state;
+  const at = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${(h + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const span = (a, b) => { const x = at(a), y = at(b); return x.slice(-2) === y.slice(-2) ? `${x.slice(0, -3)} – ${y}` : `${x} – ${y}`; };
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+
+  const P = (name, city, zone, o = {}) => ({ name, city, zone, from: 540, to: 1020, c: 1, ...o });
+  const TEAM = { priya: P('Priya Raman', 'Melbourne', 'Australia/Melbourne', { me: true, c: 1 }), kenji: P('Kenji Watanabe', 'Osaka', 'Asia/Tokyo', { c: 2 }), anjali: P('Anjali Mehta', 'Mumbai', 'Asia/Kolkata', { c: 3 }), omar: P('Omar Haddad', 'Dubai', 'Asia/Dubai', { c: 4 }), clara: P('Clara Lindholm', 'Berlin', 'Europe/Berlin', { c: 5 }), denise: P('Denise Carter', 'New York', 'America/New_York', { c: 6 }) };
+  const CITIES = [['Auckland', 'Pacific/Auckland'], ['Brisbane', 'Australia/Brisbane'], ['Perth', 'Australia/Perth'], ['Singapore', 'Asia/Singapore'], ['Hong Kong', 'Asia/Hong_Kong'], ['Kathmandu', 'Asia/Kathmandu'], ['Nairobi', 'Africa/Nairobi'], ['Cape Town', 'Africa/Johannesburg'], ['Athens', 'Europe/Athens'], ['Madrid', 'Europe/Madrid'], ['London', 'Europe/London'], ['São Paulo', 'America/Sao_Paulo'], ['Toronto', 'America/Toronto'], ['Chicago', 'America/Chicago'], ['Denver', 'America/Denver'], ['Los Angeles', 'America/Los_Angeles']];
+  let list = { 'nobody-fits': ['priya', 'kenji', 'omar', 'denise'], 'clocks-change': ['priya', 'kenji', 'clara'] }[st] ?? ['priya', 'kenji', 'anjali', 'omar']; list = list.map((k) => TEAM[k]);
+  let day = st === 'clocks-change' ? '2027-03-30' : '2026-12-29', len = 60, start = null;
+
+  /* What a zone is ahead of world time at one moment, from the browser's own tables: summer time is right by itself. */
+  const fmt = {}; const ahead = (zone, ms) => { const f = fmt[zone] ??= new Intl.DateTimeFormat('en-GB', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }), p = Object.fromEntries(f.formatToParts(ms).map((x) => [x.type, +x.value])); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(ms / 6e4) * 6e4) / 6e4); };
+  const midnight = (iso) => { const [y, m, d] = iso.split('-').map(Number), u = Date.UTC(y, m - 1, d); return u - ahead(list[0].zone, u) * 6e4; };
+  const diff = (p, iso) => { const u = midnight(iso) + 12 * 36e5; return ahead(p.zone, u) - ahead(list[0].zone, u); };
+  const local = (p, m) => m + diff(p, day); // minutes after midnight there, counted from my day: below 0 is the day before
+  const dayAt = (m) => D.addDays(D.fromIso(day), Math.floor(m / 1440));
+  /** 2 working hours, 1 awake, 0 night or weekend */
+  const kind = (p, m) => { const w = dayAt(m).getDay(), h = ((m % 1440) + 1440) % 1440; if (h < 420 || h >= 1320) return 0; if (w === 0 || w === 6) return 0; return h >= p.from && h < p.to ? 2 : 1; };
+  const fit = (p, s) => { let worst = 2, out = 0; for (let m = s; m < s + len; m += 15) { const k = kind(p, local(p, m)); worst = Math.min(worst, k); if (k < 2) out += k ? 15 : 60; } return { worst, out }; };
+  const cost = (s) => list.reduce((n, p) => { const f = fit(p, s), l = ((local(p, s) % 1440) + 1440) % 1440, far = Math.max(0, p.from - l, l + len - p.to); return n + (f.worst === 2 ? 0 : f.worst === 1 ? 100 + far : 2000 + far * 3); }, 0);
+  const first = (p) => (p.me ? 'you' : p.name.split(' ')[0]), names = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, big = (s) => s[0].toUpperCase() + s.slice(1);
+
+  function best() {
+    const all = Array.from({ length: 48 - len / 30 + 1 }, (_, i) => i * 30).filter((s) => day !== '2026-12-28' || s > 580).map((s) => ({ s, c: cost(s) })).sort((a, b) => a.c - b.c || a.s - b.s), out = [];
+    for (const x of all) { if (out.length === 3) break; if (out.every((o) => Math.abs(o.s - x.s) >= 60)) out.push(x); } return out;
+  }
+  const gapText = (n) => { if (!n) return 'same time as you'; const h = Math.floor(Math.abs(n) / 60), m = Math.abs(n) % 60; return `${h ? `${h} h` : ''}${m ? `${h ? ' ' : ''}${m} min` : ''} ${n < 0 ? 'behind' : 'ahead'}`; };
+  const why = (s) => { const bad = list.filter((p) => fit(p, s).worst === 0), off = list.filter((p) => fit(p, s).worst === 1); if (!bad.length && !off.length) return 'suits everyone'; return bad.length ? `${bad.map(first).join(', ')}: ${bad.every((p) => [0, 6].includes(dayAt(local(p, s)).getDay())) ? 'weekend' : 'night'}` : off.map((p) => p.me ? (s < p.from ? 'before your hours' : 'after your hours') : `${first(p)} ${at(local(p, s))}`).join(', '); };
+
+  function draw() {
+    const b = best(); start ??= b[0].s; const zones = new Set(list.map((p) => diff(p, day))).size; $('#lead').textContent = `${list.length} ${list.length === 1 ? 'person' : 'people'}, ${zones} time ${zones === 1 ? 'zone' : 'zones'}`;
+    $('#best').innerHTML = `<span>${b[0].c ? 'No time is in everyone’s working hours. Closest:' : 'Best times'}</span>${b.map((x) => `<button class="ui-btn ui-btn--sm ui-btn--toggle ui-btn--wrap" data-s="${x.s}" aria-pressed="false">${at(x.s)} <small>${why(x.s)}</small></button>`).join('')}`;
+    $('#z').innerHTML = `<div class="z__top"><span></span><div class="track" id="track"><button class="grip" id="grip" role="slider" aria-label="Start of the call" aria-valuemin="0" aria-valuemax="${1440 - len}"></button></div></div>
+      ${list.map((p, i) => { const d = diff(p, day), was = diff(p, '2026-12-28'); let h = ''; for (let m = Math.ceil(d / 60) * 60 - 60; m < d + 1440; m += 60) { const a = Math.max(m, d), e = Math.min(m + 60, d + 1440); if (e <= a) continue; const k = kind(p, m), mid = ((m % 1440) + 1440) % 1440 === 0, n = ((m / 60) % 24 + 24) % 24;
+        h += `<div class="h is-${['night', 'edge', 'work'][k]}${mid && a === m && m > d ? ' is-day' : ''}${n % 3 ? '' : ' is-3'}${n % 6 ? '' : ' is-6'}" style="left:${(a - d) / 14.4}%;width:${(e - a) / 14.4}%">${e - a < 60 ? '' : `<span>${(n + 11) % 12 + 1}</span>`}${mid && a === m && m > d ? `<small>${D.DAYS[dayAt(m).getDay()].slice(0, 3)}</small>` : ''}</div>`; }
+      return `<div class="z__r" role="group" aria-label="${esc(p.name)}, ${p.city}"><div class="who"><span class="ui-avatar ui-avatar--${p.c}">${p.city === p.name ? ui.icon('map-pin', 'sm') : p.name.split(' ').map((w) => w[0]).join('')}</span><span><b>${esc(p.name)}${p.me ? ' (you)' : ''}</b><small>${p.city === p.name ? '' : `${p.city}, `}${p.me ? 'your time' : gapText(d)}</small>${was !== d ? `<small class="is-new">${gapText(was)} today: clocks change</small>` : ''}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-popover="hours" data-i="${i}" aria-label="Working hours of ${esc(p.name)}"><i data-ui-icon="more"></i></button></div><div class="day" data-day><div class="day__in" aria-hidden="true">${h}</div><div class="m"></div></div><div class="res"><b></b><span></span></div></div>`; }).join('')}`;
+    move(start);
+    $('#add .ui-listbox').innerHTML = [...Object.values(TEAM).filter((p) => !list.includes(p)).map((p) => `<div class="ui-option" role="option" data-value="p:${p.name}" data-label="${p.name}"><span class="ui-two"><span>${p.name}</span><small>${p.city}</small></span></div>`), ...CITIES.filter(([c]) => !list.some((p) => p.city === c)).map(([c, z]) => `<div class="ui-option" role="option" data-value="c:${c}" data-label="${c}"><i data-ui-icon="map-pin"></i><span class="ui-option__text">${c}</span></div>`)].join(''); $('#add').uiRefresh?.();
+  }
+  /* Only what moves with the time: every clock, the mark on every day, the verdict. */
+  function move(s, say) {
+    start = Math.max(0, Math.min(1440 - len, s)); const w = `${start / 14.4}%`, ww = `${len / 14.4}%`;
+    $$('.m').forEach((m) => { m.style.left = w; m.style.width = ww; }); const g = $('#grip'), at0 = (start + len / 2) / 14.4; g.innerHTML = `<i data-ui-icon="grip sm"></i>${span(start, start + len)}`; g.setAttribute('aria-valuenow', start); g.setAttribute('aria-valuetext', `${span(start, start + len)} your time`);
+    const half = g.offsetWidth / 2, full = $('#track').clientWidth; g.style.left = `${Math.max(half, Math.min(full - half, at0 / 100 * full))}px`;
+    const fits = list.map((p) => fit(p, start));
+    $$('.res').forEach((r, i) => { const p = list[i], l = local(p, start), d = dayAt(l), k = fits[i].worst, off = Math.floor(l / 1440), h = ((l % 1440) + 1440) % 1440, wk = [0, 6].includes(d.getDay()); $('b', r).textContent = at(l); const t = $('span', r); t.className = k === 2 ? '' : k ? 'is-warn' : 'is-bad'; t.textContent = `${off ? `${short(d)}. ` : ''}${k === 2 ? (off ? '' : 'Working hours') : k ? (h < p.from ? 'Early' : 'Late') : wk ? 'Weekend' : 'Night'}`; });
+    const bad = list.filter((p, i) => fits[i].worst === 0), off = list.filter((p, i) => fits[i].worst === 1), box = $('#pick'); box.className = `pick ${bad.length ? 'is-bad' : off.length ? 'is-poor' : 'is-good'}`;
+    $('#p-t').textContent = `${short(D.fromIso(day))}, ${span(start, start + len)}`;
+    const text = bad.length ? `Night or weekend for ${names(bad.map(first))}` : off.length ? `Outside working hours for ${names(off.map(first))}` : `In working hours for ${list.length > 2 ? `all ${list.length}` : 'everyone'}`; $('#p-s').innerHTML = ui.icon(bad.length ? 'x-circle' : off.length ? 'alert' : 'check-circle', 'sm') + `<span>${text}</span>`;
+    $$('#best [data-s]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.s === start)); if (say) ui.say(text);
+  }
+  const z = $('#z'); let drag = null;
+  const from = (x) => { const r = $('#track').getBoundingClientRect(); return Math.round(((x.clientX - r.left) / r.width * 1440 - (drag?.off ?? len / 2)) / 15) * 15; };
+  z.addEventListener('pointerdown', (x) => { const g = x.target.closest('.grip'), t = x.target.closest('[data-day], .track'); if (!t || x.button) return; if (g) { const r = $('#track').getBoundingClientRect(); drag = { off: (x.clientX - r.left) / r.width * 1440 - start, id: x.pointerId }; } else { drag = { off: len / 2, id: x.pointerId, x: x.clientX, y: x.clientY, tap: x.pointerType === 'touch' && !t.matches('.track') }; if (!drag.tap) move(from(x)); } });
+  addEventListener('pointermove', (x) => { if (!drag || drag.id !== x.pointerId) return; if (drag.tap && Math.abs(x.clientX - drag.x) < 6) return; drag.tap = false; move(from(x)); });
+  const end = (x) => { if (!drag || drag.id !== x.pointerId) return; if (drag.tap && x.type === 'pointerup') move(from(x)); drag = null; if (x.type === 'pointerup') { move(start, true); $('#grip').focus({ preventScroll: true }); } }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  z.addEventListener('keydown', (x) => { if (x.target.id !== 'grip') return; const d = { ArrowLeft: -15, ArrowDown: -15, ArrowRight: 15, ArrowUp: 15, PageDown: -60, PageUp: 60 }[x.key]; if (d) move(start + d, true); else if (x.key === 'Home') move(0, true); else if (x.key === 'End') move(1440, true); else return; x.preventDefault(); });
+  addEventListener('resize', () => move(start));
+  $('#best').addEventListener('click', (x) => { const b = x.target.closest('[data-s]'); if (b) move(+b.dataset.s, true); });
+  $('#on-c').addEventListener('ui:change', (x) => { if (!x.detail.value || x.detail.bad || x.detail.value === day) return; day = x.detail.value; start = null; draw(); });
+  $('#len').onchange = () => { len = +$('#len').value; start = null; draw(); };
+  $('#add').addEventListener('ui:change', (x) => { const v = x.detail.value; if (!v) return; const [k, n] = [v[0], v.slice(2)]; list.push(k === 'p' ? Object.values(TEAM).find((p) => p.name === n) : P(n, n, CITIES.find((c) => c[0] === n)[1], { c: 1 + list.length % 6 })); start = null; draw(); queueMicrotask(() => { $('#add').uiSet(''); $('#add-i').value = ''; }); ui.say(`${n} added. ${$('#p-s').textContent}`); });
+  /* working hours of one person */
+  let who = 0; $('#ho-a').innerHTML = $('#ho-b').innerHTML = Array.from({ length: 48 }, (_, i) => `<option value="${i * 30}">${at(i * 30)}</option>`).join('');
+  z.addEventListener('click', (x) => { const b = x.target.closest('[data-i]'); if (!b) return; who = +b.dataset.i; const p = list[who]; $('#ho-t').textContent = `${p.name}’s working hours`; $('#ho-a').value = p.from; $('#ho-b').value = p.to; $('#ho-x').hidden = !!p.me; }, true);
+  $('#ho-a').onchange = $('#ho-b').onchange = () => { const p = list[who], a = +$('#ho-a').value, b = +$('#ho-b').value; if (b <= a) { ui.toast('The end has to be after the start', { kind: 'bad', replace: true }); $('#ho-a').value = p.from; $('#ho-b').value = p.to; return; } p.from = a; p.to = b; const s = start; draw(); move(s); };
+  $('#ho-x').onclick = () => { const i = who, p = list[i]; ui.hide($('#hours')); list.splice(i, 1); start = null; draw(); $('#grip').focus({ preventScroll: true }); ui.toast(`${p.name} taken off`, { action: 'Undo', onAction() { list.splice(i, 0, p); start = null; draw(); } }); };
+  $('#copy').onclick = () => { const t = `Supplier call\n${list.map((p) => { const l = local(p, start); return `${p.city}: ${short(dayAt(l))}, ${span(l, l + len)}`; }).join('\n')}`; navigator.clipboard?.writeText(t).catch(() => {}); ui.toast(`Copied: ${list.length} cities, each with its own day and time`, { replace: true }); };
+  $('#use').onclick = () => ui.toast(`Supplier call, ${$('#p-t').textContent}. Everyone gets it in their own time`, { kind: 'good', replace: true });
+  if (st === 'clocks-change') queueMicrotask(() => $('#on-c').uiSet?.(day)); if (st === 'at-night') start = 21 * 60;
+  addEventListener('load', () => { if (st === 'clocks-change') $('#on-c').uiSet(day); }); draw();
+  if (st === 'add-a-city') addEventListener('load', () => { $('#add-i').focus(); $('#add-i').value = 'lon'; $('#add-i').dispatchEvent(new InputEvent('input', { bubbles: true })); });
+}
+</script>
+</body>
+</html>

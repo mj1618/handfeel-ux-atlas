@@ -3,7 +3,7 @@
 
 Pick a setting, tick branches, and see now and after before you apply.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Five or more branches and a change that reaches many of them: new hours, new terms, a new email.

@@ -3,7 +3,7 @@
 
 The box grows as you type and counts. Text over the limit is marked, not cut off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Messages, descriptions, notes and bios of one to twenty lines, above all where people paste.
@@ -87,6 +87,7 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 - Alternative to [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - Alternative to [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
+- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.
 
 ## Tested by agents, not by people
 

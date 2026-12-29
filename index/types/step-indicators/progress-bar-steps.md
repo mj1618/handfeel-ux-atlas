@@ -78,3 +78,4 @@ Thin (4 px) directly under the top bar, over the full width, without the line of
 - [Step 2 of 4 text](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/step-x-of-y.md): One line of text above the heading: "Step 2 of 4". Nothing else.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Profile completeness meter](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md) in Setup checklists: A ring shows how much of your profile is filled in, what to add next and what that brings.

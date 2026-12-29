@@ -3,7 +3,7 @@
 
 Mark what is still missing while you write. Publish then names every gap that is left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Articles, newsletters, offers and product texts where a price, date or name comes later from somebody else.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital business card with a QR code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by the options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, address { margin: 0; } ul, ol { padding: 0; list-style: none; } address { font-style: normal; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 34px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 32px 72px; }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 60px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; }
+  .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .face { --hair: light-dark(var(--text), var(--bg)); --skin: color-mix(in oklab, var(--c2) 56%, color-mix(in oklab, var(--c4) 50%, light-dark(var(--text), var(--bg)))); display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .times .ui-btn { padding-inline: 4px; font-variant-numeric: tabular-nums; }
+  .day { display: grid; gap: 8px; } .day h3 { font-size: var(--fs-14); line-height: 20px; }
+  .bk { display: grid; gap: 20px; } .bk .ui-segment { justify-self: start; } .bk .tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .chosen { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .chosen p { line-height: 20px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 20px 56px; } h1 { font-size: 26px; line-height: 32px; } }
+  /* This option */
+  .board { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 340px); justify-content: center; gap: 48px 96px; width: min(1000px, 100% - 64px); margin-inline: auto; padding-block: 36px; align-items: start; }
+  .lab { margin-bottom: 10px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-family: inherit; font-weight: var(--fw-regular); letter-spacing: 0; }
+  .scene { perspective: 1400px; } .flip { display: grid; transition: transform .5s var(--ease-out); transform-style: preserve-3d; } .flip > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .flip .back { transform: rotateY(180deg); } .flip.is-back { transform: rotateY(180deg); } .flip > [inert] { visibility: hidden; transition: visibility 0s .25s; } @media (prefers-reduced-motion: reduce) { .flip { transition: none; } .flip > [inert] { transition: none; } }
+  .side { display: flex; flex-direction: column; border: 1px solid var(--line-press); border-radius: 20px; padding: 24px; background: var(--surface); } .front { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .front .pic { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; } .front h2 { margin-top: auto; font-size: 30px; line-height: 36px; letter-spacing: -.02em; } .front p { font-size: var(--fs-16); line-height: 24px; } .front .r { display: flex; justify-content: space-between; gap: 12px; align-items: start; font-weight: var(--fw-strong); font-size: var(--fs-16); } .front ul { margin-top: 20px; line-height: 26px; overflow-wrap: anywhere; }
+  .back { align-items: center; text-align: center; } .code { width: min(100%, 304px); padding: 0; margin: 0 auto; box-shadow: none; border-radius: var(--r-md); } .code svg { display: block; width: 100%; height: auto; } .back h2 { font-size: 22px; line-height: 28px; } .back .fine { min-height: 40px; max-width: 34ch; }
+  .under { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .pickc { margin: 12px 0 10px; }
+  .phone { border: 1px solid var(--line-press); border-radius: 32px; padding: 20px 16px 24px; } .phone .addr { display: block; margin-bottom: 16px; padding: 6px 12px; border-radius: 99px; background: var(--surface-2); font-size: var(--fs-12); line-height: 20px; text-align: center; color: var(--text-muted); } .phone .p { display: grid; justify-items: center; gap: 2px; text-align: center; } .phone .pic { width: 80px; height: 80px; margin-bottom: 8px; border-radius: 50%; overflow: hidden; } .phone h3 { font-size: var(--fs-20); line-height: 28px; } .phone ul { margin: 16px 0; border-block: 1px solid var(--line); } .phone li { padding: 8px 0; overflow-wrap: anywhere; line-height: 20px; } .phone li + li { border-top: 1px solid var(--line); } .phone li small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; }
+  .full { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 100%; text-align: center; } .full .code { width: min(88vw, 62vh, 560px); }
+  @media (max-width: 860px) { .board { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); padding-block: 12px 40px; } .board > * { width: 100%; max-width: 420px; margin-inline: auto; } .side { padding: 20px 16px; } .code { width: min(100%, 280px); } }
+</style>
+</head>
+<body>
+<main class="board"><section aria-label="Your card"><p class="lab">On your phone: hold it out</p><div class="scene"><div class="flip is-back" id="flip">
+  <article class="side front" aria-label="Front" inert><div class="r"><span>Marlow &amp; Finch</span><div class="pic"><svg class="face" viewBox="0 0 120 120" role="img" aria-label="Portrait of Helen Adeyemi"><path d="M60 10c22 0 36 14 36 33 0 14-6 26-16 31H40c-10-5-16-17-16-31 0-19 14-33 36-33z" fill="var(--hair)"/><path d="M50 74h20v20c0 9-20 9-20 0z" fill="color-mix(in oklab, var(--skin) 76%, var(--hair))"/><path d="M10 122c2-22 17-31 39-35 3 10 19 10 22 0 22 4 37 13 39 35z" fill="var(--accent)"/><path d="M49 86l11 21 11-21 5 3-10 33H54l-10-33z" fill="light-dark(var(--surface), var(--text))"/><path d="M41 49c0-13 8-20 19-20s19 7 19 20c0 18-8 32-19 32S41 67 41 49z" fill="var(--skin)"/><path d="M39 50c0-14 8-24 21-24s21 10 21 24c-3-7-6-11-11-13-6 2-14 2-20 0-5 2-8 6-11 13z" fill="var(--hair)"/><g fill="none" stroke="var(--hair)" stroke-width="2" stroke-linecap="round"><path d="M48 47c2-2 5-2 7 0M65 47c2-2 5-2 7 0"/><path d="M52 53h.1M68 53h.1" stroke-width="3.6"/><path d="M60 54v7l-2 1" stroke-width="1.6"/><path d="M53 68c4 4 10 4 14 0"/></g><path d="M40 60v5M80 60v5" stroke="var(--c4)" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><h2>Helen Adeyemi</h2><p>Employment lawyer</p><ul><li>0491 570 156</li><li>helen.adeyemi@marlowfinch.example</li><li>Level 4, 210 Queen Street, Melbourne</li></ul></article>
+  <article class="side back" aria-label="Back, with the code"><h2>Helen Adeyemi</h2><p class="muted">Marlow &amp; Finch Lawyers</p><div class="pickc"><span class="ui-segment" role="group" aria-label="What the code holds" id="what"><button type="button" aria-pressed="true" data-value="link">Opens my card</button><button type="button" aria-pressed="false" data-value="file">Works offline</button></span></div><div class="ui-paper code" id="code"></div><p class="fine" id="say"></p></article></div></div>
+  <div class="under"><button type="button" class="ui-btn ui-btn--lg" id="turn"><i data-ui-icon="refresh"></i><span>Show the front</span></button><button type="button" class="ui-btn ui-btn--lg" id="big"><i data-ui-icon="maximize"></i>Full screen</button></div></section>
+<section aria-label="What the other person sees"><p class="lab">On their phone, after pointing the camera at it</p><div class="phone" id="theirs"></div></section></main>
+<dialog class="ui-dialog ui-dialog--full" id="full" aria-label="Code, full screen"><div class="ui-dialog__head"><span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="full"><div class="ui-paper code" id="fcode"></div><h2>Helen Adeyemi</h2><p class="muted">Point your camera at the code</p></div></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const on = (n) => ui.date.addDays(ui.date.today(), n), dayText = (n) => { const d = on(n); return (n === 0 ? 'Today, ' : n === 1 ? 'Tomorrow, ' : '') + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+const save = (name, type, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+/* An error stands under its field, says the fix, and leaves as soon as the field is right */
+function wrong(input, text) {
+  const id = input.id + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; input.closest('.ui-field').append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const RULE = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  reach: (v) => v.includes('@') ? (/^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write the whole address, such as name@company.example') : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  form.noValidate = true;
+  for (const [id, rule] of Object.entries(rules)) { const i = $('#' + id, form); i.addEventListener('change', () => { if (i.value.trim()) wrong(i, rule(i.value)); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rule(i.value)) wrong(i); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => { const i = $('#' + id, form); return !wrong(i, rules[id](i.value)); }); if (bad.length) { $('#' + bad[0], form).focus(); return; }
+    const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+const HELEN = { first: 'Helen', last: 'Adeyemi', role: 'Employment lawyer', firm: 'Marlow & Finch Lawyers', tel: '+61 3 7010 2461', mobile: '+61 491 570 156', mail: 'helen.adeyemi@marlowfinch.example', web: 'marlowfinch.example/helen', street: 'Level 4, 210 Queen Street', city: 'Melbourne', state: 'VIC', code: '3000' };
+const vc = (s) => s.replace(/([,;\\])/g, '\\$1');
+/* The contact file every phone and mail program opens. The short form fits into a code people can still scan. */
+const vcard = (p, short) => ['BEGIN:VCARD', 'VERSION:3.0', `N:${vc(p.last)};${vc(p.first)}`, `FN:${vc(p.first)} ${vc(p.last)}`, p.firm && `ORG:${vc(p.firm)}`, !short && p.role && `TITLE:${vc(p.role)}`, p.mobile && `TEL${short ? '' : ';TYPE=CELL'}:${p.mobile.replace(/ /g, '')}`, !short && p.tel && `TEL;TYPE=WORK:${p.tel.replace(/ /g, '')}`, p.mail && `EMAIL:${p.mail}`, !short && p.web && `URL:https://${p.web}`, !short && p.street && `ADR;TYPE=WORK:;;${vc(p.street)};${p.city};${p.state};${p.code};Australia`, 'END:VCARD'].filter(Boolean).join('\r\n');
+const keep = () => save('helen-adeyemi.vcf', 'text/vcard', vcard(HELEN));
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+/* Four empty squares around the code belong to it: without them many cameras do not see it */
+const code = (text, label) => { const m = qr(text), s = m.length + 8; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/></svg>`; };
+const FACE = $('.face').outerHTML; let what = ui.state === 'offline' ? 'file' : 'link', back = ui.state !== 'front';
+const LINK = 'https://' + HELEN.web, text = () => what === 'link' ? LINK : vcard({ first: HELEN.first, last: HELEN.last, firm: 'Marlow & Finch', mobile: HELEN.mobile, mail: HELEN.mail }, true);
+function draw() {
+  const label = what === 'link' ? 'QR code that opens marlowfinch.example/helen' : 'QR code that holds the contact details of Helen Adeyemi';
+  $('#code').innerHTML = $('#fcode').innerHTML = code(text(), label);
+  $('#say').textContent = what === 'link' ? 'Opens marlowfinch.example/helen, so it is right even after your number changes.' : 'Name, firm, mobile and email are inside the code. No reception needed.';
+  $$('#what button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === what));
+  $('#theirs').innerHTML = what === 'link' ? `<span class="addr">marlowfinch.example/helen</span><div class="p"><div class="pic">${FACE}</div><h3>Helen Adeyemi</h3><p class="muted">Employment lawyer</p></div><ul><li><small>Mobile</small>0491 570 156</li><li><small>Email</small>${HELEN.mail}</li><li><small>Address</small>Level 4, 210 Queen Street</li></ul><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="keep">${ui.icon('user-plus')}Save contact</button>`
+    : `<span class="addr">New contact, no reception</span><div class="p"><span class="ui-avatar ui-avatar--xl" style="margin-bottom:8px">HA</span><h3>Helen Adeyemi</h3><p class="muted">Marlow &amp; Finch</p></div><ul><li><small>Mobile</small>+61 491 570 156</li><li><small>Email</small>${HELEN.mail}</li></ul><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="keep">Add to contacts</button>`;
+  $('#keep').onclick = () => { keep(); ui.toast('Contact file downloaded. Open it to add Helen.'); };
+}
+function turn() { $('#flip').classList.toggle('is-back', back); $('.back').inert = !back; $('.front').inert = back; $('#turn span').textContent = back ? 'Show the front' : 'Show the code'; }
+$('#turn').onclick = () => { back = !back; turn(); ui.say(back ? 'Back of the card, with the code' : 'Front of the card'); };
+$('#what').addEventListener('ui:change', (e) => { what = e.detail.value; draw(); });
+/* Full screen keeps the screen awake, so that it does not go dark while the other person aims */
+let awake; $('#big').onclick = (e) => { ui.open('full', e.currentTarget); navigator.wakeLock?.request('screen').then((w) => { awake = w; }).catch(() => {}); };
+$('#full').addEventListener('close', () => { awake?.release(); awake = null; });
+$('#flip').style.transition = 'none'; draw(); turn(); requestAnimationFrame(() => requestAnimationFrame(() => { $('#flip').style.transition = ''; }));
+</script>
+</body>
+</html>

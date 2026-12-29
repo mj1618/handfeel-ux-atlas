@@ -3,7 +3,7 @@
 
 Main fields in a wide column, status, dates and owner in a narrow one beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Records that are opened and edited often: products, projects, posts, customers

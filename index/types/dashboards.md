@@ -3,8 +3,8 @@
 
 See how things are going and where to look next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 86 of 100, which is how likely a normal product needs this. Also called: overview page, home page, admin dashboard, KPI dashboard, control panel, command centre, widgets, cross-filtering, multi-location dashboard, TV dashboard, wallboard, task dashboard, customizable dashboard, location dashboard, executive summary.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: dashboards/usage-dashboard, dashboards/marketing-dashboard.
+10 options, most useful first. Usefulness 86 of 100, which is how likely a normal product needs this. Also called: overview page, home page, admin dashboard, KPI dashboard, control panel, command centre, widgets, cross-filtering, multi-location dashboard, TV dashboard, wallboard, task dashboard, customizable dashboard, location dashboard, executive summary, usage dashboard, usage report, API usage page, consumption page, service performance page, marketing dashboard, campaign dashboard, ad performance dashboard, email performance, email engagement report, campaign performance.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several roles use it all day and want different things: **Customisable widget dashboard** (`arrange-it-yourself`). One page serves all of them. Start with a good default.
 - If somebody looks after five or more sites or clients: **Table of all locations** (`table-of-all-locations`). The weak site stands near the top with the reason beside it.
 - If the question is why a number is bad: **Cross-filter dashboard** (`press-to-narrow`). Each press filters all charts and the table, down to a single class.
+- If customers pay for what they use, and ask what used it and whether the plan will last: **Usage dashboard** (`usage-dashboard`). One chart splits by service, key or person, and one press goes from a jump to its cause.
+- If somebody spends money on ads and emails and has to say what came of it: **Marketing dashboard** (`marketing-dashboard`). Cost and sales stand in one row for every channel, and each email shows where people dropped out.
 - If a busy owner reads it once a day, often on a phone, and does not like charts: **Written daily summary** (`the-day-in-sentences`). In the test the income and what has to be settled were both on the first phone screen, in words. It covers one day only, so keep another page for slower changes.
 - If a team shares one screen on the wall, at a front desk, in a kitchen or a warehouse: **Wall display dashboard** (`live-on-the-wall`). The numbers can be read from across the room and update by themselves. Nothing can be looked up on it, so use it beside another dashboard.
 
@@ -27,7 +29,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Dashboard with tabs by area | The first area | Yes, per tab | Orange mark on the tab | Yes, in a tab | Only down to the location | Good |
 | Customisable widget dashboard | Whatever you put there | Yes, at once | In red, links away | Yes, with a widget | No, opens a report | Good, own order |
 | Cross-filter dashboard | One figure, split four ways | No | No | Yes, one measure | Yes, down to one class | Works, long page |
+| Usage dashboard | How much of the plan | Against last month | One warning, links to it | No | Yes, to key and day | Good |
 | Table of all locations | Sites with something wrong | Yes, per site | In red, links away | Yes, best of all | Down to the day | Good, as a list |
+| Marketing dashboard | Goals of the period | Against goals, not before | Only a lost connection | No, compares channels | Down to campaign and link | Good |
 | Written daily summary | The answer in a headline | Yes, for one day | Own heading, links away | Only for one day | No | Very good |
 | Wall display dashboard | One huge number | No | In red, nothing to press | No | No | Only for a check |
 
@@ -58,17 +62,27 @@ Add, move, resize and remove widgets until the dashboard suits you. Best for: Di
 Press a bar in one chart and all the other charts show only that. Best for: Finding out why: where a number comes from, and what the bad cases share. Avoid when: A quick look in the morning, or fewer than two or three ways to split the data. In the test: Each press answers the next question. With one scale, the longest bar is the worst place to look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html)
 
-### 6. Table of all locations (`table-of-all-locations`)
+### 6. Usage dashboard (`usage-dashboard`)
+
+How much of a service is used each day, split by service, key or person, with a table below. Best for: Software paid by use: messages, AI, requests, storage, minutes. For the person who pays and the one who has to find a leak. Avoid when: People only need to know how much is left: usage-limits/meters-with-a-date answers that in one bar per limit.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/usage-dashboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/usage-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/usage-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/usage-dashboard.html)
+
+### 7. Table of all locations (`table-of-all-locations`)
 
 One row per site or client with the same figures. A press opens its dashboard. Best for: Chains, agencies, landlords and bookkeepers who look after five or more. Avoid when: There is only one site, or the sites are so different that the same figures mean nothing. In the test: Dense but quick: the rows at the top say in words what is wrong with them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/table-of-all-locations.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/table-of-all-locations.html)
 
-### 7. Written daily summary (`the-day-in-sentences`)
+### 8. Marketing dashboard (`marketing-dashboard`)
+
+Goals on top, cost beside sales for every channel, then what became of each email. Best for: Small teams and owners who run ads, emails and referrals and decide each month where the money goes. Avoid when: You want to know what visitors do on the website: analytics-report-pages/one-page-overview. Or there is only one channel: a list of campaigns is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/marketing-dashboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/marketing-dashboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/marketing-dashboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/marketing-dashboard.html)
+
+### 9. Written daily summary (`the-day-in-sentences`)
 
 A few sentences say how the day went. Press a phrase to see the numbers. Best for: Busy owners who read it once, often on a phone, and do not like charts. Avoid when: People compare many figures, or need numbers during the day. In the test: Reads like a message from a colleague. Good for one day, silent about anything slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html)
 
-### 8. Wall display dashboard (`live-on-the-wall`)
+### 10. Wall display dashboard (`live-on-the-wall`)
 
 A few very large numbers that update by themselves, for a screen on the wall. Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen. Avoid when: One person at a desk who wants to look into things. In the test: Clear from a distance and calm. It shows now, and nothing about how things are going.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html)
@@ -85,6 +99,7 @@ A few very large numbers that update by themselves, for a screen on the wall. Be
 - Totals that do not match the table below them.
 - A failed check that looks like "nothing to do".
 - Small charts beside each other with a scale each: 7.7% drawn as long as 9.0%. Shares need one scale.
+- A missing source counted as zero. A cost of $0 makes the worst channel look like the best one.
 
 ## Test results
 
@@ -123,6 +138,6 @@ Goals:
 
 ## Often used with it
 
-[Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
+[Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Cards and containers](https://mj1618.github.io/handfeel-ui-library/index/types/cards.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=dashboards. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.json

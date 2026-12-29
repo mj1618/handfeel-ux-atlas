@@ -3,7 +3,7 @@
 
 Everyone in one table. Change a role in the row, and see open invitations on top.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of any size where each person has one role for the whole product.

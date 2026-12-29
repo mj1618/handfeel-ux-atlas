@@ -26,7 +26,13 @@
     "route planner",
     "field service schedule",
     "crew scheduling",
-    "job assignment"
+    "job assignment",
+    "time zone planner",
+    "world meeting planner",
+    "time zone overlap",
+    "time zone converter",
+    "time zone comparison",
+    "world clock"
   ],
   "tags": [
     "calendar",
@@ -36,7 +42,8 @@
     "drag and drop",
     "staff",
     "capacity",
-    "conflicts"
+    "conflicts",
+    "time zones"
   ],
   "decide": [
     {
@@ -73,6 +80,11 @@
       "if": "Staff drive to customers, and the distance decides who goes",
       "use": "map-and-rounds",
       "because": "It shows how many extra minutes of driving a visit costs each van."
+    },
+    {
+      "if": "The people are in different time zones and one call has to suit them all",
+      "use": "hour-that-suits-all-zones",
+      "because": "All their days lie under each other, so working hours that overlap are seen at once."
     }
   ],
   "compare": {
@@ -140,6 +152,14 @@
         "Late in red, still allowed",
         "Map on top, list below",
         "High: map, travel times"
+      ],
+      "hour-that-suits-all-zones": [
+        "Working hours that overlap",
+        "Drag, or take a proposed time",
+        "2 to 8 people, one day",
+        "Names who starts early or late",
+        "Days stacked, one handle",
+        "Medium: zones, clock changes"
       ]
     }
   },
@@ -166,7 +186,8 @@
     "Reasons for an absence. “Off” or “Leave” is enough on a screen that others can see.",
     "Red for everything that is not ideal. Keep it for overlaps, overbooked days and broken promises.",
     "Arrival times that look exact. Round to five minutes and say “about”.",
-    "Names cut to “Safety ins…” three times over. Put what differs first, usually the customer."
+    "Names cut to “Safety ins…” three times over. Put what differs first, usually the customer.",
+    "Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting."
   ],
   "usedIn": [
     "booking-screen",
@@ -180,7 +201,9 @@
     "leave",
     "toasts",
     "popovers-tooltips",
-    "maps"
+    "maps",
+    "event-editors/find-a-time-for-all",
+    "calendar-parts"
   ],
   "sources": [
     {
@@ -316,6 +339,30 @@
       "publisher": "Progress",
       "howUsed": "Resources grouped as rows or columns in day, week and timeline views, with dragging and resizing.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "World Time Buddy",
+      "url": "https://www.worldtimebuddy.com/",
+      "publisher": "Helloka",
+      "howUsed": "Rows of hour tiles for each city, compared at a glance, with selected times to share",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Meeting Planner",
+      "url": "https://www.timeanddate.com/worldclock/meeting.html",
+      "publisher": "timeanddate.com",
+      "howUsed": "Choose a day and places, then find a time that suits",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Time Zone Planner",
+      "url": "https://kokonutui.com/docs/inputs/timezone-planner",
+      "publisher": "Kokonut UI",
+      "howUsed": "The same job as a dial of 24 hours with a ring for each person",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -1278,6 +1325,129 @@
         "health",
         "property",
         "commerce"
+      ]
+    },
+    {
+      "id": "hour-that-suits-all-zones",
+      "name": "Time zone planner",
+      "usefulness": 43,
+      "idea": "Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.",
+      "bestFor": "Calls with suppliers, customers or colleagues in two to eight time zones.",
+      "avoidWhen": "You can read everybody’s calendar: then propose times that are free as well. Or guests choose for themselves: show a booking page in their own time.",
+      "tradeoffs": {
+        "gains": [
+          "Shows at once if any hour suits all",
+          "Says who pays for a compromise, and how much",
+          "No sums with time differences, also when clocks change"
+        ],
+        "costs": [
+          "Knows working hours, not who is already busy",
+          "More than eight rows are hard to compare",
+          "Needs width: a phone shows few hour numbers"
+        ]
+      },
+      "seenIn": [
+        "World Time Buddy",
+        "timeanddate.com",
+        "Kokonut UI"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: what it is for, how many people and zones, the day and the length",
+          "The chosen time in large type, with a verdict: “In working hours for all 4”, or who is outside them. Beside it Copy all times and Use this time",
+          "Three best times as buttons, each with its catch: “4 pm suits everyone”, “3 pm Omar 8 am”",
+          "A track with the handle: the time as you have it, “4 – 5 pm”",
+          "A row for each person: name, city and difference (“2 h behind”), a bar of 24 hours, and the time there with a word",
+          "In the bar: working hours strongest, awake hours pale, night and weekend grey, an hour number in each cell, a line with the day where a new day starts",
+          "A frame across every bar at the chosen time",
+          "Foot: Add a person or a city, and the key"
+        ],
+        "flow": [
+          "It opens on the best time for the day and people given",
+          "Drag the handle, or press any hour in any bar: every clock, the frame and the verdict move together",
+          "Or press one of the three best times",
+          "Add a person or a city: the best times are worked out again",
+          "Press the dots beside a name to change the working hours or take the person off",
+          "Press Use this time to go on with the invitation, or Copy all times to paste “Osaka: Tue 29 Dec, 2 – 3 pm” for each"
+        ],
+        "behaviour": [
+          "The bars all start at midnight of the first person, who is you. The others are shifted, so a straight line down is one moment",
+          "The handle moves in steps of 15 minutes and stays inside the day",
+          "Awake is 7 am to 10 pm. Working hours are 9 am to 5 pm unless the person has others. Saturday and Sunday count as night",
+          "Best times: half hours, sorted by the fewest people outside working hours, then by how far outside; night counts far more than early or late. The three are at least an hour apart",
+          "When no time is in everybody’s working hours it says so, and offers the closest",
+          "Half-hour zones shift their bar by half a cell",
+          "Differences are worked out for the chosen day. When one differs from today’s, the row says so: “10 h behind today: clocks change”",
+          "A time on another day carries the day: “Mon 28 Dec. Late”",
+          "A new day, length or person chooses the best time again. Moving the handle never changes the list",
+          "For today, hours that have gone are not proposed"
+        ],
+        "states": [
+          "Default: one hour suits all four",
+          "nobody-fits: no time suits all, the closest three with who would be at night",
+          "clocks-change: a day after the clocks moved in one city",
+          "at-night: a time that is late for two people",
+          "add-a-city: the list of people and cities while typing"
+        ],
+        "keyboard": [
+          "Tab to the handle, which is a slider",
+          "Arrow keys: 15 minutes; Page Up and Page Down: one hour; Home and End: start and end of the day",
+          "Enter on a best time takes it"
+        ],
+        "phone": "Each row has the name and the time there on one line and the bar under it. Only midnight, 6 and noon are numbered. The handle has its own track above, 44 px high, so a finger does not cover the bars; a tap on a bar works too, and moving up or down still scrolls. Use this time stands high up, with the verdict.",
+        "a11y": [
+          "The handle has role slider and says “4 – 5 pm your time”",
+          "The verdict is read out when the handle rests",
+          "Each row is a group named by person and city; the time there and the word (Early, Late, Night) are text",
+          "Bars are hidden from screen readers, as they repeat the text",
+          "Working hours differ in lightness, not only in hue"
+        ],
+        "copy": [
+          "“5 h 30 min behind”, not “UTC+5:30”",
+          "“Outside working hours for you and London”",
+          "“No time is in everyone’s working hours. Closest:”",
+          "Copied times name the city, the day and the time"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "calendars-on-phone",
+          "how": "Rows with the bar under the name; the three best times come first"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the result: turn the crown to move the hour, and read two or three cities with Early, Late or Night"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A small window in the menu bar with the same handle"
+        }
+      ],
+      "alternatives": [
+        "event-editors/find-a-time-for-all",
+        "suggested-people-and-times",
+        "slot-pickers/day-then-time",
+        "working-hours/shifts-by-person"
+      ],
+      "states": [
+        "default",
+        "nobody-fits",
+        "clocks-change",
+        "at-night",
+        "add-a-city"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "projects",
+        "crm",
+        "hr",
+        "booking",
+        "support"
       ]
     }
   ],

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved or cancelled event notice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.why { margin: 4px 0 24px; } .change { width: 100%; border-collapse: collapse; margin-bottom: 24px; } .change th, .change td { padding: 14px 12px 14px 0; text-align: start; vertical-align: top; border-top: 1px solid var(--line); font-weight: 400; } .change tr:last-child > * { border-bottom: 1px solid var(--line); } .change th { width: 96px; color: var(--text-muted); } .change del { display: block; color: var(--text-muted); } .change ins { display: block; font: var(--fw-strong) 20px/28px var(--font-display); text-decoration: none; }
+.asks { display: grid; gap: 12px; } .ask { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .ask > div { flex: 1 1 240px; min-width: 0; } .ask .ui-btn { flex: 0 0 auto; } @media (max-width: 480px) { .ask .ui-btn { flex: 1 1 100%; } .change th { width: 72px; } }
+</style>
+</head>
+<body>
+<main class="page" style="max-width:640px"><p class="fine" style="margin-bottom:12px">Elm Street Clinic, to everybody with a ticket for Saturday 16 January</p><header class="top" style="margin-bottom:0"><h1 id="h" tabindex="-1"></h1></header><p class="why" id="why"></p><table class="change" id="c"></table><div id="ask"></div><p class="fine" id="foot" style="margin-top:20px"></p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const row = (h, a, b) => `<tr><th scope="row">${h}</th><td>${b ? `<del><span class="ui-sr">Before: </span>${a}</del><ins><span class="ui-sr">Now: </span>${b}</ins>` : `${a} <span class="ui-muted">(as before)</span>`}</td></tr>`;
+const ask = (t, p, b, id, first) => `<div class="ask"><div><b>${t}</b><p class="fine">${p}</p></div><button class="ui-btn ui-btn--lg ${first ? 'ui-btn--primary' : ''}" id="${id}" type="button">${b}</button></div>`;
+const KEEP = ask('Come on the new date', 'Your 2 tickets stay valid. You need no new ones.', 'Keep my tickets', 'keep', true), BACK = ask('Get your money back', '$90.00 to the card ending in 4471, until Fri 8 January', 'Refund my tickets', 'refund');
+const N = {
+  moved: { h: 'Your first aid course has moved to Sunday', why: 'The trainer is ill on Saturday. We are sorry for the trouble.', c: row('Date', 'Saturday 16 January', 'Sunday 17 January') + row('Time', '9:00 am to 1:00 pm') + row('Place', 'Elm Street Clinic, level 2'), a: KEEP + BACK, f: 'No answer by Friday 8 January? Then your tickets move to the new date.' },
+  place: { h: 'Your first aid course is in another building', why: 'Level 2 has water damage. The hall is a 6 minute walk from the clinic.', c: row('Date', 'Saturday 16 January') + row('Time', '9:00 am to 1:00 pm') + row('Place', 'Elm Street Clinic, level 2', 'Fenwick Hall, 8 Fenwick Road'), a: ask('Nothing to do', 'Your 2 tickets are valid at the new door.', 'Show on a map', 'map', true), f: 'Cannot come there? Write to courses@elmstreet.example by Friday 8 January.' },
+  cancelled: { h: 'Your first aid course is cancelled', why: 'Too few people signed up. There is nothing you have to do.', c: row('Date', '<del>Saturday 16 January, 9:00 am to 1:00 pm</del> <b>Will not take place</b>').replace(' <span class="ui-muted">(as before)</span>', '') + row('Money back', '<b>$90.00</b> to the card ending in 4471, there by Tue 5 January').replace(' <span class="ui-muted">(as before)</span>', ''), a: ask('Come on another date instead', 'Saturday 13 February, 9:00 am. 11 places left', 'Take 2 places', 'other'), f: 'If you take another date, the $90.00 pays for it.' },
+  later: { h: 'Your first aid course is put off', why: 'There is no new date yet. We write to you by Friday 15 January.', c: row('Date', 'Saturday 16 January', 'Not known yet') + row('Place', 'Elm Street Clinic, level 2'), a: ask('Wait for the new date', 'Your 2 tickets stay valid. You can still get your money back then.', 'I will wait', 'wait', true) + BACK, f: 'Please do not come on 16 January. The doors stay closed.' },
+};
+const DONE = { keep: ['See you on Sunday 17 January', 'Your 2 tickets are valid on the new date. The time is still 9:00 am.', '<button class="ui-btn ui-btn--lg" type="button" data-t="Moved in your calendar">Change it in my calendar</button>'], refund: ['$90.00 is on its way back', 'To the card ending in 4471, there by Tue 5 January. Your 2 tickets no longer work.', ''], wait: ['We write to you by 15 January', 'Your tickets stay valid.', ''], other: ['You are booked for 13 February', '2 places, Saturday 13 February, 9:00 am. Your $90.00 pays for them, so no money comes back.', '<button class="ui-btn ui-btn--lg" type="button" data-t="Added to your calendar">Add to my calendar</button>'] };
+let n = N[{ 'new-place': 'place', cancelled: 'cancelled', 'no-new-date': 'later' }[s] || 'moved'];
+function draw() { $('#h').textContent = n.h; $('#why').textContent = n.why; $('#c').innerHTML = `<caption class="ui-sr">What changed</caption>${n.c}`; $('#c').hidden = false; $('#ask').innerHTML = `<div class="asks">${n.a}</div>`; $('#foot').textContent = n.f; }
+function done(k, focus) { const [t, p, b] = DONE[k]; $('#h').textContent = t; $('#why').textContent = p; $('#c').hidden = k !== 'keep'; $('#ask').innerHTML = `<div class="acts" style="margin:0">${b}<button class="ui-btn ui-btn--lg ui-btn--ghost" id="undo" type="button">${k === 'refund' ? 'Stop the refund' : 'Change my answer'}</button></div>`; $('#foot').textContent = k === 'refund' ? 'You can stop it until 6 pm today.' : k === 'keep' ? 'You can still change your answer until Friday 8 January.' : ''; if (focus) { $('#h').focus(); ui.settle($('#ask')); } }
+$('#ask').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) return ui.toast(b.dataset.t); if (b.id === 'undo') { draw(); $('#h').focus(); return ui.settle($('#ask')); } if (b.id === 'map') return ui.toast('Opens the map at Fenwick Hall'); done(b.id, true); });
+draw(); if (s === 'kept') done('keep'); if (s === 'refunded') done('refund');
+</script>
+</body>
+</html>

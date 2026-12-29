@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave or close a workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 820px; margin-inline: auto; width: 100%; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pick > * { min-width: 0; }
+.part { display: grid; gap: 4px; } .part > h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .part > p { margin: 0; color: var(--text-muted); }
+.todo { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.todo li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, auto); gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.todo b { font-weight: var(--fw-medium); } .todo small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); text-wrap: pretty; }
+.todo .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: var(--fs-13); font-weight: var(--fw-medium); } .todo .is-ok .dot { background: none; color: var(--good); }
+.todo .ui-select { width: 232px; max-width: 100%; } .todo .need { color: var(--bad); }
+.then { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; } .then li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; } .then li > :first-child { color: var(--text-muted); }
+.go { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 14px; justify-items: start; } .go .ui-field { width: 100%; max-width: 360px; } .go > p { margin: 0; }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; }
+.wait { display: grid; gap: 16px; justify-items: start; } .wait p { margin: 0; max-width: 62ch; }
+.gone { max-width: 440px; margin: 48px auto; display: grid; gap: 20px; } .gone h1 { margin: 0; } .gone p { margin: 0; } .gone .ui-list__row { width: 100%; text-align: left; }
+@media (max-width: 640px) { .pick { grid-template-columns: minmax(0, 1fr); } .todo li { grid-template-columns: 24px minmax(0, 1fr); } .todo li > :nth-child(3) { grid-column: 2; justify-self: start; margin-top: 6px; } .todo .ui-select { width: 100%; } .todo li > :nth-child(3).ui-select { justify-self: stretch; } .then li { grid-template-columns: 88px minmax(0, 1fr); } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="main">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Leave or close</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 tabindex="-1" id="h1">Leave or close Marlowe Office Supplies</h1></div>
+  </header>
+  <div class="pick" role="radiogroup" aria-label="What do you want to do?" id="pick">
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="way" value="leave" checked><span class="ui-choice__text"><b>Leave it</b><span class="ui-small ui-muted">Only you go. The workspace and 22 others stay</span></span></label>
+    <label class="ui-choice ui-choice--card" id="c-close"><input class="ui-radio" type="radio" name="way" value="close"><span class="ui-choice__text"><b>Close it for everyone</b><span class="ui-small ui-muted" id="close-s">All 23 people lose access, and the data is deleted</span></span></label>
+  </div>
+  <div id="body" class="ui-stack ui-stack--lg"></div>
+</main>
+<main class="gone" id="gone" hidden></main>
+<script>
+/* Marlowe Office Supplies, the company of the other options: 9 branches, 23 people. Priya Nair is its only owner. All names are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const NAME = 'Marlowe Office Supplies', PEOPLE = [['tom', 'Tom Okafor', 'Admin, Geelong'], ['mei', 'Mei Lindqvist', 'Admin, Ballarat'], ['alex', 'Alexandra Papadopoulos', 'Admin, Newcastle'], ['ruth', 'Ruth Callaghan', 'Member, Canberra'], ['jack', 'Jack Tauiliili', 'Member, Brisbane']];
+let way, owner, done, isOwner, tried, run = 0;
+const TASKS = () => way === 'leave'
+  ? [isOwner && { id: 'owner', must: 1, t: 'Name a new owner', s: 'You are the only owner. Somebody has to look after billing and people.', ok: () => owner && `${who(owner)} becomes the owner when you leave.`, pick: 'Choose an owner', from: PEOPLE.slice(0, 3) },
+     { id: 'work', must: 1, t: 'Hand over 6 open orders and 2 weekly reports', s: 'They are in your name and would stop.', ok: () => done.work && `${who(done.work)} takes them over.`, pick: 'Choose a person', from: PEOPLE },
+     { id: 'files', t: 'Save what is yours', s: '14 private notes and drafts. Nobody else sees them, and they go with you.', ok: () => done.files && 'Saved to your computer today.', act: 'Download' }].filter(Boolean)
+  : [{ id: 'bill', must: 1, t: 'Pay the open bill, $184.00', s: 'For December, due on 4 January.', ok: () => done.bill && 'Paid today with the card ending 4471.', act: 'Pay $184.00' },
+     { id: 'orders', must: 1, t: 'Finish or cancel 3 open orders', s: 'Customers still wait for them: #4182, #4190 and #4193.', ok: () => done.orders && 'All three are cancelled. The customers were told.', act: 'Cancel and tell them' },
+     { id: 'copy', must: 1, t: 'Take a copy of the records', s: 'Invoices, customers and files, 2.1 GB. You must keep invoices for five years.', ok: () => done.copy && 'On its way to priya.nair@marlowe.example.', act: 'Email me a copy' }];
+const who = (id) => PEOPLE.find((p) => p[0] === id)?.[1];
+const open = () => TASKS().filter((t) => t.must && !t.ok());
+
+function draw(focus) {
+  const T = TASKS(), left = open().length, close = way === 'close';
+  $('body').innerHTML = `<section class="part" aria-labelledby="h-todo"><h2 id="h-todo">${close ? 'Before it can close' : 'Before you go'}</h2><p role="status">${left ? `${left} ${left === 1 ? 'thing' : 'things'} to settle.` : 'Everything is settled.'}</p>
+    <ul class="todo">${T.map((t, i) => { const ok = t.ok(), miss = tried && t.must && !ok; return `<li class="${ok ? 'is-ok' : ''} ${tried && t.must ? 'is-must' : ''}"><span class="dot" aria-hidden="true">${ok ? ui.icon('check-circle') : i + 1}</span><div><b>${t.t}</b>${t.must ? '' : ' <span class="ui-muted">Optional</span>'}<small id="s-${t.id}">${miss ? '<span class="need">Still to do.</span> ' : ''}${ok || t.s}</small></div>${t.from ? `<span class="ui-select"><select data-pick="${t.id}" aria-label="${t.t}" aria-describedby="s-${t.id}"${miss ? ' aria-invalid="true"' : ''}><option value="">${t.pick}</option>${t.from.map((p) => `<option value="${p[0]}"${(t.id === 'owner' ? owner : done[t.id]) === p[0] ? ' selected' : ''}>${p[1]}, ${p[2]}</option>`).join('')}</select></span>` : ok ? '<span></span>' : `<button class="ui-btn" data-act="${t.id}">${t.act}</button>`}</li>`; }).join('')}</ul></section>
+  <section class="part" aria-labelledby="h-then"><h2 id="h-then">What happens then</h2><ul class="then">${(close
+    ? [['Today', 'All 23 people get an email and can only look. The plan stops, and no further bill comes.'], ['Until 27 January', 'Any owner can open it again, exactly as it was.'], ['27 January', 'Orders, customers, files and accounts are deleted for good.']]
+    : [['At once', 'You are signed out of this workspace on 2 devices. Your other workspaces stay.'], ['Your name', 'Stays on past orders, notes and invoices.'], ['Coming back', `${isOwner ? 'The new owner' : 'An owner'} can invite you again. You get your old work back within 30 days.`]]).map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></section>
+  <form class="go" id="go" novalidate>${close ? `<div class="ui-field"><label class="ui-label" for="typed"><span>Type <b>${NAME}</b> to confirm</span></label><input class="ui-input" id="typed" autocomplete="off" spellcheck="false" aria-describedby="typed-e"><p class="ui-error" id="typed-e" hidden>${ui.icon('alert', 'sm')}<span>Write the name exactly as it stands above</span></p></div>` : ''}
+    <button class="ui-btn ui-btn--danger" id="b-go">${close ? 'Close for all 23 people' : 'Leave Marlowe Office Supplies'}</button></form>`;
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+$('body').addEventListener('change', (e) => { const k = e.target.dataset.pick; if (!k) return; if (k === 'owner') owner = e.target.value; else done[k] = e.target.value; draw(`[data-pick="${k}"]`); });
+$('body').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if (!b || b.getAttribute('aria-busy')) { if (e.target.closest('#b-keep')) keep(); return; }
+  const mine = run, k = b.dataset.act; b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 600)); if (mine !== run) return;
+  done[k] = true; const typed = $('typed')?.value; draw(); if (typed) $('typed').value = typed;
+  (document.querySelector('[data-act]') || $('typed') || $('b-go')).focus({ preventScroll: true }); ui.say(TASKS().find((t) => t.id === k).ok());
+});
+$('body').addEventListener('input', (e) => { if (e.target.id === 'typed') { e.target.removeAttribute('aria-invalid'); $('typed-e').hidden = true; } });
+$('body').addEventListener('submit', (e) => {
+  e.preventDefault(); const miss = open();
+  if (miss.length) { tried = true; const typed = $('typed')?.value; draw(); if (typed) $('typed').value = typed; const f = document.querySelector(`[data-pick="${miss[0].id}"], [data-act="${miss[0].id}"]`); f.focus({ preventScroll: true }); f.closest('li').scrollIntoView({ block: 'center' }); ui.say(`First: ${miss[0].t}`); return; }
+  if (way === 'close') { if ($('typed').value.trim().toLowerCase() !== NAME.toLowerCase()) { $('typed').setAttribute('aria-invalid', 'true'); $('typed-e').hidden = false; return $('typed').focus(); } return closing(true); }
+  left(true);
+});
+$('pick').addEventListener('change', (e) => { if (e.target.name === 'way') { way = e.target.value; tried = false; draw(); } });
+
+function closing(focus) {
+  $('pick').hidden = true; $('h1').textContent = 'Marlowe Office Supplies is closed';
+  $('body').innerHTML = `<div class="wait"><p class="big">It will be deleted on 27 January 2027</p><p>Nobody can change anything until then. You closed it today at 2:40 pm, and all 23 people were told. Any owner can open it again with one press.</p><button class="ui-btn ui-btn--primary" id="b-keep">Open it again</button></div>
+    <section class="part" aria-labelledby="h-t"><h2 id="h-t">What comes next</h2><ol class="ui-timeline" style="margin-top:12px"><li class="is-done"><span>Closed, everybody told</span><time>Today, 2:40 pm</time></li><li class="is-done"><span>Copy of the records sent to you</span><time>Today, 2:52 pm</time></li><li class="is-next"><span>Reminder to all owners</span><time>20 January</time></li><li class="is-next"><span>Everything is deleted</span><time>27 January</time></li></ol></section>`;
+  if (focus) { $('h1').focus(); scrollTo(0, 0); }
+}
+function keep() { start('close'); $('h1').focus(); ui.toast('The workspace is open again. All 23 people were told', { kind: 'good' }); }
+function left(focus) {
+  $('main').hidden = true; $('gone').hidden = false; const f = owner ? `${who(owner)} is the owner now.` : 'The owner was told.';
+  $('gone').innerHTML = `<h1 class="ui-title" tabindex="-1">You left Marlowe Office Supplies</h1><p>${f} An email with what you handed over is on its way.</p><div class="ui-card"><h2 class="ui-list__group"><b>Go on in</b></h2><ul class="ui-list"><li><button class="ui-list__row ui-list__row--link" data-to="Nair Family Trust"><span class="ui-avatar ui-avatar--square ui-avatar--3" aria-hidden="true">NT</span><span class="ui-two"><span>Nair Family Trust</span><small>Owner, 2 people</small></span></button></li><li><button class="ui-list__row ui-list__row--link" data-to="a new workspace"><span class="ui-avatar ui-avatar--square ui-avatar--none" aria-hidden="true">${ui.icon('plus', 'sm')}</span><span class="ui-two"><span>Start a new workspace</span></span></button></li></ul></div>`;
+  if (focus) { $('gone').querySelector('h1').focus(); scrollTo(0, 0); }
+}
+$('gone').addEventListener('click', (e) => { const t = e.target.closest('[data-to]'); if (t) ui.toast(`This opens ${t.dataset.to}`); });
+function start(s) {
+  run++; isOwner = s !== 'member'; owner = ''; done = {}; tried = false; way = ['close', 'ready', 'closing'].includes(s) ? 'close' : 'leave';
+  $('main').hidden = false; $('gone').hidden = true; $('pick').hidden = false; $('h1').textContent = 'Leave or close Marlowe Office Supplies';
+  document.querySelectorAll('[name=way]').forEach((r) => { r.checked = r.value === way; r.disabled = r.value === 'close' && !isOwner; });
+  $('close-s').textContent = isOwner ? 'All 23 people lose access, and the data is deleted' : 'Only an owner can do this: ask Priya Nair';
+  if (s === 'ready') done = { bill: true, orders: true, copy: true };
+  if (s === 'left') owner = 'tom';
+  draw(); if (s === 'closing') closing(); if (s === 'left') left();
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

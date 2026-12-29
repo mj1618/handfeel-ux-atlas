@@ -91,6 +91,7 @@ The sentence becomes three labelled fields, one below the other, and the picture
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - Alternative to [Services with proof](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-proof.md) in Services sections and pages: Beside each service stands one finished job with the figure before and after.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
 ## Tested by agents, not by people
 

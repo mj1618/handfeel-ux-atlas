@@ -3,7 +3,7 @@
 
 A numbered list with scores on top, then a short review of each.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Review sites, shop magazines and lists of tools, with five to fifteen things

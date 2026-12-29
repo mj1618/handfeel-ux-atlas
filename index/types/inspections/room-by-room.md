@@ -3,7 +3,7 @@
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rentals, hotels, offices and machines that are looked at again and again.

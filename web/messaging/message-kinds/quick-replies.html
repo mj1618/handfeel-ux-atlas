@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick reply buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+.two .stage--fit { flex: none; height: min(560px, calc(100dvh - 116px)); } .bub { animation: in var(--dur-2) var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); margin: 0 var(--sp-4) var(--sp-3); } .replies .ui-btn, .sugg .ui-btn { height: auto; min-height: var(--h-lg); border-radius: 20px; white-space: normal; text-align: left; } .replies .ui-btn { border-color: var(--accent); color: var(--accent); }
+  .sugg { display: flex; flex: none; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4) 0; border-top: 1px solid var(--line); } .sugg[hidden] { display: none; } .sugg + .write { border-top: 0; } .sugg[hidden] + .write { border-top: 1px solid var(--line); }
+  .wait { width: 44px; } .wait i { display: inline-block; width: 5px; height: 5px; margin-right: 3px; border-radius: 50%; background: var(--text-muted); }
+  @media (max-width: 860px) { .two .stage--fit { height: 540px; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section><h1 class="cap">Answers to a question</h1><p>The assistant asks, the customer taps. The buttons go once one is chosen.</p><div class="stage stage--fit"><header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span><span class="ui-two"><h2>Fieldhouse Supply</h2><small id="who"></small></span><button class="ui-btn ui-btn--sm" id="again">Start again</button></header><div class="feed" id="bot" role="log" aria-label="Chat with Fieldhouse Supply" tabindex="0"></div><form data-ui-foot class="write" id="f1"><input class="ui-input" id="t1" aria-label="Write a message" placeholder="Or write it in your own words" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div></section>
+  <section><h1 class="cap">Suggested replies</h1><p>Short answers to a person. A tap puts one in the field, ready to change.</p><div class="stage stage--fit"><header class="top"><span class="ui-avatar ui-avatar--6" aria-hidden="true">CD</span><span class="ui-two"><h2>Camille Durand</h2><small>Bellwether Cafe</small></span></header><div class="feed" id="hum" role="log" aria-label="Chat with Camille Durand" tabindex="0"></div><div class="sugg" id="sugg" role="group" aria-label="Suggested replies"></div><form data-ui-foot class="write" id="f2"><input class="ui-input" id="t2" aria-label="Write to Camille" placeholder="Write to Camille" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5], camille: ['Camille Durand', 'CD', 6] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', globe: '<circle class="c" cx="60" cy="38" r="19"/><path class="c" d="M54 57h12v7H54zM46 64h28v4H46z"/>', arc: '<path class="l" d="M42 66V34c0-18 34-18 34 0"/><path class="c" d="M64 34h24l-5 13H69zM32 64h22v4H32z"/>',
+  drum: '<rect class="c" x="38" y="22" width="44" height="24" rx="2"/><path class="c" d="M58 46h4v18h-4zM48 64h24v4H48z"/>', cone: '<path class="c" d="M60 16 84 46H36z"/><path class="c" d="M58 46h4v18h-4zM50 64h20v4H50z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const msg = (p, t, inner, extra = '') => `<article class="msg" ${extra}>${p === 'app' ? `<span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>` : face(p)}<div><div class="who"><b>${p === 'app' ? 'Orders' : P[p][0]}</b>${p === 'app' ? '<small>App</small>' : ''}<time>${t}</time></div>${inner}</div></article>`;
+const text = (x) => `<p class="txt">${esc(x)}</p>`;
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+const bot = $('#bot'), hum = $('#hum'); let timer = 0, person = false, day = '';
+const MENU = ['Where is my order?', 'Change the delivery day', 'Return something', 'Talk to a person'];
+const STEP = { start: ['Hello Camille, I am the assistant of Fieldhouse Supply. What is it about?', MENU], where: ['Order 4182 is packed. It comes tomorrow, 29 December, between 1 and 3 pm.', ['Change the delivery day', 'That is all', 'Talk to a person']], change: ['Which day suits you for order 4182?', ['Wed 30 December', 'Mon 4 January', 'Tue 5 January', 'None of these']],
+  returns: ['Which item from order 4182 do you want to return?', ['Linen table lamp', 'Stoneware bowl', 'The whole order']], label: ['The return label is on its way to your email address. You have until 27 January to send it.', ['That is all', 'Talk to a person']], bye: ['Good. This chat stays here if you need it again.', []], person: ['I am passing you to Priya Raman. She sees this chat and usually answers within 5 minutes.', []], none: ['Then a person can look for another day with you.', ['Talk to a person', 'Keep tomorrow']], what: ['I did not understand that. Is it one of these?', MENU] };
+const bub = (x, me, s = '') => `<div class="bub ${me ? 'bub--me' : ''}"><div class="ui-bubble ${me ? 'ui-bubble--me' : ''}">${esc(x)}</div>${s ? `<small>${s}</small>` : ''}</div>`;
+const next = (x) => { const w = x.toLowerCase(), has = (...k) => k.some((y) => w.includes(y)); if (/^(wed|mon|tue) \d/.test(w)) { day = x; return 'moved'; } if (has('none of')) return 'none'; if (has('person', 'human', 'somebody', 'call me')) return 'person'; if (has('return', 'refund', 'broken')) return 'returns'; if (has('change', 'another day', 'move', 'later')) return 'change'; if (has('where', 'order?', 'track', 'when')) return 'where'; if (has('lamp', 'bowl', 'whole order')) return 'label'; if (has('that is all', 'thank', 'keep', 'bye')) return 'bye'; return 'what'; };
+function ask(k, now) { const [q, a] = k === 'moved' ? [`Done. Order 4182 now comes on ${day}, between 1 and 3 pm.`, ['Change the delivery day', 'That is all']] : STEP[k]; $('.wait', bot)?.closest('.bub').remove(); person = k === 'person'; $('#who').textContent = person ? 'Waiting for Priya Raman' : 'Assistant'; bot.insertAdjacentHTML('beforeend', bub(q) + (a.length ? `<div class="replies" role="group" aria-label="Answers">${a.map((x) => `<button class="ui-btn">${x}</button>`).join('')}</div>` : '')); toEnd(bot); const r = $('.replies', bot); if (r) ui.settle(r, now ? 0 : 400); if (r && !now && document.activeElement !== $('#t1')) $('button', r).focus({ preventScroll: true }); }
+function say(x, now) { clearTimeout(timer); const typed = document.activeElement === $('#t1'); $('.replies', bot)?.remove(); bot.insertAdjacentHTML('beforeend', bub(x, true)); if (person) return toEnd(bot); if (now) return ask(next(x), true); if (!typed) bot.focus({ preventScroll: true }); bot.insertAdjacentHTML('beforeend', '<div class="bub"><div class="ui-bubble wait" aria-label="Writing"><i></i><i></i><i></i></div></div>'); toEnd(bot); timer = setTimeout(() => ask(next(x)), 650); }
+bot.addEventListener('click', (e) => { const b = e.target.closest('.replies button'); if (b) say(b.textContent); });
+bot.addEventListener('keydown', (e) => { const b = $$('.replies button', bot), i = b.indexOf(document.activeElement), n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (i >= 0 && n) { e.preventDefault(); b[(i + n + b.length) % b.length].focus(); } });
+$('#f1').onsubmit = (e) => { e.preventDefault(); const i = $('#t1'); if (i.value.trim()) { say(i.value.trim()); i.value = ''; } };
+const start = () => { clearTimeout(timer); bot.innerHTML = ''; ask('start', true); }; $('#again').onclick = () => { start(); $('.replies button', bot).focus(); };
+const SUG = ['Yes, 1 to 3 pm works', 'Let me check with the driver', 'Sorry, tomorrow is full'];
+function human() { hum.innerHTML = bub('Hello Imogen, we are only here from 1 pm tomorrow. Can the driver come after that?', false, '9:16 am'); $('#sugg').hidden = false; $('#sugg').innerHTML = SUG.map((x) => `<button class="ui-btn">${x}</button>`).join(''); $('#t2').value = ''; }
+$('#sugg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = $('#t2'); i.focus(); ui.write(i, b.textContent); i.setSelectionRange(i.value.length, i.value.length); };
+$('#f2').onsubmit = (e) => { e.preventDefault(); const i = $('#t2'); if (!i.value.trim()) return; hum.insertAdjacentHTML('beforeend', bub(i.value.trim(), true, '9:20 am')); i.value = ''; $('#sugg').hidden = true; toEnd(hum); };
+document.addEventListener('ui:state', () => { const s = ui.state; person = false; start(); human(); if (s === 'answered') { say('Change the delivery day', true); say('Mon 4 January', true); } if (s === 'not-understood') say('Do you also sell chairs in green', true); if (s === 'with-a-person') say('Talk to a person', true); if (s === 'suggestion-taken') $('#t2').value = SUG[0]; });
+</script>
+</body>
+</html>

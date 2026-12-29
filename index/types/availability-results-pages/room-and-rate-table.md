@@ -97,7 +97,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 
 ## Tested by agents, not by people

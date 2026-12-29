@@ -3,8 +3,8 @@
 
 Let someone choose which notifications they get, where, and when.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings, notification frequency, digest settings, mute notifications, notification fallback, notification escalation, email if unread, staff notifications, notification recipients.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: notification-preferences/ways-to-reach-me.
+10 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: notification settings, email preferences, alert settings, notification matrix, preference centre, unsubscribe page, do not disturb, quiet hours, mute, email frequency, push settings, notification frequency, digest settings, mute notifications, notification fallback, notification escalation, email if unread, staff notifications, notification recipients, notification channels, alert channels, contact methods, push devices, test notification, verify phone for alerts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If notifications reach phones outside working hours: **Do not disturb schedule** (`quiet-times`). It answers when, not what. Add it next to one of the others.
 - If people complain that they get too many notifications: **Notification volume review** (`volume-review`). It names the loudest kinds and bundles them once a day in one press. Add it to a settings page.
 - If something important at work must always reach somebody in the team: **Team notification recipients** (`team-recipients`). It puts what reaches nobody on top, and three presses close the gap. Personal settings stay beside it.
+- If news must really arrive, by more than email: **Notification channels** (`ways-to-reach-me`). A test and a clear “blocked” show a dead channel before it matters. Add it next to one of the others.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Per-project notification settings | Project | One, plus the exceptions | No | Says how many it covers | At once, with Undo | Rows with a sheet |
 | Do not disturb schedule | Hours, days and people | Days, two times, exceptions | One summary after quiet time | Yes, a picture of the week | At once | Same picture, smaller |
 | Team notification recipients | Event and people | People or a role per event | No | Yes, who is really told | On Save, with Undo | Rows with a sheet |
+| Notification channels | The channels themselves | One per kind of news | No | Yes, by a real test | At once, new ones by code | Buttons under each row |
 | Notification volume review | The noisiest kinds | One button, or per kind | Yes, once a day | Yes, before and after | On Save, with Undo | Cards with a bar |
 
 ## Options
@@ -75,7 +77,12 @@ Set the days and hours notifications may arrive; the rest waits. Best for: Produ
 Each work event with the people who are really told about it, and a warning when it is nobody. Best for: Teams of about 4 to 50 people where failed payments, outages or new enquiries must not go unnoticed. Avoid when: One or two people do everything, or only personal news is sent. In the test: The one thing that is wrong stands on top with its button. The rest is a calm list you can check in a minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/team-recipients.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/team-recipients.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/team-recipients-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/team-recipients.html)
 
-### 9. Notification volume review (`volume-review`)
+### 9. Notification channels (`ways-to-reach-me`)
+
+Each way to reach you as a row: whether it works, a test button, and how to repair it. Best for: Products whose news must arrive: on-call alerts, payments, bookings, security, deliveries. Avoid when: You only send email to the address people sign in with.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/ways-to-reach-me.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/ways-to-reach-me.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/ways-to-reach-me-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/ways-to-reach-me.html)
+
+### 10. Notification volume review (`volume-review`)
 
 New idea, not seen in a product yet. See which kinds sent the most last week, how many you opened, and turn those down. Best for: Busy products where people complain about too many notifications, offered as a check every few months. Avoid when: People get fewer than about 20 a week, or have no history yet. In the test: Starts from the real noise, and shows the new number before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/volume-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/previews/volume-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/notification-preferences/volume-review.html)
@@ -94,6 +101,7 @@ New idea, not seen in a product yet. See which kinds sent the most last week, ho
 - Times without a time zone. Say which one counts, and what happens when somebody travels.
 - An app left open in a background tab counted as “seen”. Then nothing reaches the phone, and the news is lost.
 - Everybody turned the same event off for good reasons, and nobody notices that it now reaches no one.
+- Calling a channel “connected” because a number was typed in. Ask for a code, and show when something last arrived.
 
 ## Test results
 
@@ -132,6 +140,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Alerts and monitoring](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=notification-preferences. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.json

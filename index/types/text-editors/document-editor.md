@@ -3,7 +3,7 @@
 
 A sheet of paper under one bar with every tool, and a list of contents at the left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, guides, contracts, reports and letters, written by people used to a word processor.
@@ -90,8 +90,8 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - Alternative to [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
+- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
-- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
 
 ## Tested by agents, not by people
 

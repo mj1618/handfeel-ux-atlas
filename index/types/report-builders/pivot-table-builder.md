@@ -79,6 +79,7 @@ The list of fields and dragging go away. The four boxes stand two by two, and th
 - tablet: Fields are dragged with a finger after a short hold; boxes stay above the table.
 - phone: One split at a time: a list with totals, and a press on a row shows its second split.
 - desktop: The same four boxes with keyboard paths, as in a spreadsheet program.
+- Equivalent to [Hours report by client, project and person](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/grouped-hours-report.md) in Hours reports and unbilled work: Group hours by client, project or person, then open a row to see what is in it.
 
 ## Also consider
 

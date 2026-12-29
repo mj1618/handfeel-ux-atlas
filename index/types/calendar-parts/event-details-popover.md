@@ -3,7 +3,7 @@
 
 Press an event and a small card opens beside it with the facts, your answer and Edit.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quick looks: when, where, who, join the call, say yes or no.

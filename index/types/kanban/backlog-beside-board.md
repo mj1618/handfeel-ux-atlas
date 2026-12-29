@@ -3,7 +3,7 @@
 
 A ranked list of later work sits beside the board. Send tasks over when ready.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with far more ideas than room, who choose what comes next every week.

@@ -76,6 +76,7 @@ Sources two in a row when they are short, the result under them in full width. F
 - kiosk: The total stands large beside the number pad. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/number-fields-on-kiosk/)
 - watch: One figure on the face; the crown changes the one source, such as people sharing a bill.
 - voice: "Twelve at 289 dollars is 3,468 dollars. Shall I add it?".
+- Equivalent to [Formula editor](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/formula-editor.md) in Code, query and formula editors: Type a formula with suggestions, read it back in words, and see it work on real rows.
 
 ## Also consider
 
@@ -84,3 +85,4 @@ Sources two in a row when they are short, the result under them in full width. F
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Copies another field until you edit it](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields/copies-until-changed.md): Writes itself from another field as you type there, and stops as soon as you edit it.
+- Alternative to [Formula builder](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.

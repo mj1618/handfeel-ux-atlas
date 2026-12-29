@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several currencies at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); } .page { max-width: 640px; margin-inline: auto; } .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: var(--sp-6); display: grid; gap: var(--sp-4); } .box > * { min-width: 0; margin: 0; }
+  .rows { margin: 0; padding: 0; list-style: none; } .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px) 40px; align-items: center; gap: var(--sp-3); min-height: 68px; border-top: 1px solid var(--line); padding: 0; } .row:last-child { border-bottom: 1px solid var(--line); } .row.is-base { background: var(--wash-accent); box-shadow: -12px 0 0 var(--wash-accent), 12px 0 0 var(--wash-accent); }
+  .row label b { display: block; font-weight: var(--fw-strong); } .row label i { font-style: normal; font-weight: var(--fw-regular); margin-left: 4px; } .row label span { color: var(--text-muted); font-size: var(--fs-13); } .row input { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid transparent; border-bottom-color: var(--line-field); background: none; color: inherit; font: inherit; font-size: 22px; font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; border-radius: 0; } .row input:hover { background: var(--wash-1); } .row input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-radius: var(--r-md); background: var(--surface); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .foot p { margin: 0; } .menu-in { max-height: 320px; overflow: auto; }
+  @media (max-width: 640px) { body { background: var(--surface); } .box { border: 0; padding: 0; } .row { grid-template-columns: minmax(0, 1fr) minmax(0, 170px) 40px; gap: var(--sp-2); } .row.is-base { box-shadow: -16px 0 0 var(--wash-accent), 16px 0 0 var(--wash-accent); } .row input { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><section class="box"><h1 class="ui-title">Currency converter</h1><p class="ui-muted">Type in any row. The others follow.</p><div id="msg"></div><ul class="rows" id="rows"></ul><p class="ui-error" id="e" hidden><i data-ui-icon="alert sm"></i><span>Write a number, such as 250</span></p>
+  <div class="foot"><button class="ui-btn" id="add" data-ui-menu="more"><i data-ui-icon="plus"></i>Add a currency</button><p class="ui-small ui-muted" id="when" role="status"></p></div></section></main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Add a currency"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Name or code" aria-label="Find a currency"></label><div role="menu" class="menu-in" id="list" aria-label="Currencies"></div><p class="ui-menu__none" hidden>No currency by that name</p></div>
+<script>
+const $ = s => document.querySelector(s), CUR = { AUD: ['Australian dollar', 1, 'Australia'], EUR: ['Euro', .6021, 'Germany France Spain Italy'], USD: ['US dollar', .648, 'America'], GBP: ['British pound', .512, 'England UK'], NZD: ['New Zealand dollar', 1.104, ''], JPY: ['Japanese yen', 97.4, 'Japan'], SGD: ['Singapore dollar', .842, ''], INR: ['Indian rupee', 54.9, 'India'], CHF: ['Swiss franc', .579, 'Switzerland'], CAD: ['Canadian dollar', .905, 'Canada'], FJD: ['Fijian dollar', 1.466, 'Fiji'], THB: ['Thai baht', 22.3, 'Thailand'] };
+let on = ['AUD', 'EUR', 'USD', 'GBP', 'JPY'], base = 'AUD', aud = 250, off = false;
+const dec = c => ['JPY', 'INR', 'THB'].includes(c) ? 0 : 2, fmt = (n, c) => n.toLocaleString('en-AU', { minimumFractionDigits: dec(c), maximumFractionDigits: dec(c) });
+const inp = c => $('#v-' + c);
+function fill() { document.querySelectorAll('.row').forEach(r => { const c = r.dataset.c; r.classList.toggle('is-base', c === base); const i = inp(c); if (c !== base || document.activeElement !== i) i.value = aud === null ? '' : fmt(aud * CUR[c][1], c); r.querySelector('label span').textContent = c === base ? 'You type here' : `1 ${base} = ${(CUR[c][1] / CUR[base][1]).toLocaleString('en-AU', { minimumSignificantDigits: 4, maximumSignificantDigits: 4 })}`; }); $('#when').textContent = off ? 'Rates of yesterday, 6:30 pm' : 'Bank rates of 9:10 am, without fees'; }
+function rows() { $('#rows').innerHTML = on.map(c => `<li class="row" data-c="${c}"><label for="v-${c}"><b>${c} <i>${CUR[c][0]}</i></b><span></span></label><input id="v-${c}" inputmode="decimal" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del aria-label="Remove ${CUR[c][0]}" ${on.length < 3 ? 'hidden' : ''}>${ui.icon('x', 'sm')}</button></li>`).join(''); $('#list').innerHTML = Object.keys(CUR).filter(c => !on.includes(c)).map(c => `<button class="ui-menu__item" data-add="${c}" data-words="${c} ${CUR[c][2]}"><span>${CUR[c][0]}</span><span class="ui-menu__end">${c}</span></button>`).join(''); $('#add').hidden = on.length >= 10 || on.length === Object.keys(CUR).length; fill(); }
+$('#rows').addEventListener('input', e => { const c = e.target.closest('.row').dataset.c, t = e.target.value.replace(/[,\s$€£]/g, ''), bad = t !== '' && !/^\d*\.?\d*$/.test(t); base = c; $('#e').hidden = !bad; e.target.setAttribute('aria-invalid', bad); if (!bad) { aud = t === '' || t === '.' ? null : t / CUR[c][1]; fill(); } });
+$('#rows').addEventListener('focusin', e => { if (e.target.matches('input')) setTimeout(() => e.target.select()); });
+$('#rows').addEventListener('change', e => { if (aud !== null && $('#e').hidden) ui.write(e.target, fmt(aud * CUR[base][1], base)); });
+$('#rows').addEventListener('keydown', e => { if (!e.target.matches('input') || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return; const l = [...document.querySelectorAll('.row input')], n = l[l.indexOf(e.target) + (e.key === 'ArrowUp' ? -1 : 1)]; if (n) { e.preventDefault(); n.focus(); } });
+$('#rows').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; const c = b.closest('.row').dataset.c, i = on.indexOf(c), was = [on.slice(), base]; on.splice(i, 1); if (base === c) base = on[0]; rows(); inp(on[Math.min(i, on.length - 1)]).focus(); ui.toast(`${CUR[c][0]} removed`, { action: 'Undo', onAction() { [on, base] = was; rows(); } }); };
+$('#list').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; ui.hide($('#more')); on.push(b.dataset.add); rows(); inp(b.dataset.add).focus(); };
+$('#msg').onclick = e => { if (e.target.closest('button')) { off = false; $('#msg').innerHTML = ''; fill(); inp(on[0]).focus(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'ten-currencies') on = Object.keys(CUR).slice(0, 10); if (s === 'typed-in-yen') { base = 'JPY'; aud = 12800 / 97.4; } if (s === 'empty') aud = null; if (s === 'offline') { off = true; $('#msg').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('cloud')}<div class="ui-alert__body"><p class="ui-alert__title">No connection. Rates of yesterday, 6:30 pm</p><p>Good enough for a price in a shop, not for sending money.</p></div><button class="ui-btn ui-btn--sm">Try again</button></div>`; } rows(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The form opens in a panel on the right while the list stays in view.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating

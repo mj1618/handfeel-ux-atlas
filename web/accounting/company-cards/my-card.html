@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 960px; margin-inline: auto; gap: var(--sp-6); }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; display: grid; gap: var(--sp-5); } .two h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .plastic { display: grid; align-content: space-between; aspect-ratio: 1.586; max-width: 340px; width: 100%; padding: 18px 20px; border-radius: 14px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; } .plastic div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--sp-3); } .plastic b { font-weight: var(--fw-strong); } .plastic .no { font-size: 17px; letter-spacing: 1.2px; } .plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .money { display: grid; gap: 8px; } .money p { margin: 0; } .money .ui-progress { width: 100%; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .acts :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .todo { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5) var(--sp-2); } .todo p { margin: 4px 0 var(--sp-2); } .todo.is-late { border-color: var(--warn); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-3); min-height: 56px; border-top: 1px solid var(--line); } .rows .ui-num { text-align: right; } .rows small { color: var(--text-muted); font-size: var(--fs-13); } .has { display: inline-flex; gap: 4px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .plastic { max-width: none; aspect-ratio: auto; min-height: 172px; } .acts .ui-btn { min-height: 48px; } .two.is-late > :last-child { order: -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>My card</h1></div><p class="ui-pagehead__lead">Tom Whitlock, Fernway Design Studio</p></header>
+  <div class="two"><section id="card" aria-label="The card"></section>
+  <section><div id="todo"></div><div><h2>Bought this month</h2><ul class="rows" id="buys" style="margin-top:12px"></ul></div></section></div>
+</main>
+<input type="file" id="file" accept="image/*,.pdf" hidden>
+<dialog class="ui-dialog ui-dialog--sheet" id="more"><button class="ui-sheet__grip" type="button"></button><form id="ask" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask for a higher limit</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="a-n">How much more</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a-n" inputmode="decimal" autofocus></div></div><div class="ui-field"><label class="ui-label" for="a-w">What for</label><input class="ui-input" id="a-w" placeholder="Hotel in Hobart, 29 to 30 December"></div><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount and what it is for. Priya reads both.</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Ask Priya</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, m = n => ui.money(n);
+const buys = [['Corner Bean Cafe', 'Today, 8:12 am', 23.5, 0], ['Skyhop Air', 'Yesterday', 418, 0], ['Harbour Rail', 'Wed 23 December', 64.4, 1], ['Hotel Lindenhof', 'Fri 11 December', 894.5, 1], ['Skyhop Air', 'Thu 10 December', 512, 1]];
+const lim = 2000, spent = 1912.4; let off = '', shown = 0, asked = '', late = false, clock;
+function card() {
+  $('#card').innerHTML = `<div class="plastic ${off ? 'is-off' : ''}"><div><b>${off ? 'Frozen' : 'Fernway Design Studio'}</b><span>Site travel</span></div><div><span class="no">${shown ? '5500 0000 1234 7702' : '•••• •••• •••• 7702'}</span></div><div><span>Tom Whitlock</span><span>${shown ? '09/29, code 318' : '09/29'}</span></div></div>
+  <div class="money"><p class="big" id="left">${m(lim - spent)}</p><p>left until 31 December</p><progress class="ui-progress ui-progress--warn" max="${lim}" value="${spent}" aria-label="Spent of the limit"></progress><p class="note">${m(spent)} of ${m(lim)} spent. Travel and meals only.</p></div>
+  <div class="acts"><button class="ui-btn" id="freeze" ${off === 'late' ? 'disabled' : ''}>${ui.icon(off ? 'play' : 'pause')}${off ? 'Unfreeze' : 'Freeze card'}</button><button class="ui-btn" id="num" aria-pressed="${!!shown}" ${off ? 'disabled' : ''}>${ui.icon(shown ? 'eye-off' : 'eye')}${shown ? 'Hide number' : 'Show number'}</button><button class="ui-btn" id="up" ${asked ? 'disabled' : ''}>${asked ? 'Asked for ' + asked : 'Ask for a higher limit'}</button></div>
+  ${shown ? '<p class="note" role="status">The number hides by itself after 30 seconds.</p>' : off === 'you' ? '<p class="note">New payments are declined. Refunds still arrive. Lost it? Call 1800 555 014.</p>' : asked ? '<p class="note">Priya usually answers the same day. You get a message.</p>' : ''}`;
+}
+function list() {
+  const miss = buys.filter(b => !b[3]).length;
+  $('#todo').hidden = !miss && off !== 'late';
+  $('#todo').innerHTML = !miss ? '' : `<div class="todo ${off === 'late' ? 'is-late' : ''}"><h2>${off === 'late' ? 'Your card is frozen until the receipts are in' : `Add ${miss} receipt${miss > 1 ? 's' : ''} by Thursday`}</h2><p class="ui-muted">${off === 'late' ? 'Add both and it works again at once.' : 'Without them the card freezes on 1 January.'}</p><ul class="rows">${buys.map((b, i) => b[3] ? '' : `<li><span class="ui-two"><span>${esc(b[0])}</span><small>${b[1]}</small></span><span class="ui-num">${m(b[2])}</span><button class="ui-btn ui-btn--sm" data-add="${i}" aria-label="Add receipt for ${esc(b[0])}, ${m(b[2])}">${ui.icon('receipt', 'sm')}Add</button></li>`).join('')}</ul></div>`;
+  $('#buys').innerHTML = buys.map(b => `<li><span class="ui-two"><span>${esc(b[0])}</span><small>${b[1]}</small></span><span class="has">${b[3] ? ui.icon('paperclip', 'sm') + 'Receipt' : 'No receipt yet'}</span><span class="ui-num">${m(b[2])}</span></li>`).join('');
+}
+const all = () => { $('.two').classList.toggle('is-late', off === 'late'); card(); list(); };
+$('#card').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'freeze') { const was = off; off = was ? '' : 'you'; shown = 0; card(); $('#freeze').focus(); ui.toast(was ? 'Your card works again' : 'Your card is frozen', { action: 'Undo', onAction() { off = was; card(); } }); }
+  if (b.id === 'num') { shown = shown ? 0 : 1; clearTimeout(clock); if (shown) clock = setTimeout(() => { shown = 0; card(); }, 30000); card(); $('#num').focus(); }
+  if (b.id === 'up') { $('#ask').reset(); $('#a-e').hidden = true; ui.open('more'); } };
+let at = 0; $('#todo').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; at = +b.dataset.add; $('#file').value = ''; $('#file').click(); };
+$('#file').onchange = () => { buys[at][3] = 1; const left = buys.some(b => !b[3]), was = off; if (!left && off === 'late') off = ''; all(); ui.toast(was === 'late' && !off ? 'All receipts are in. Your card works again' : `Receipt added to ${buys[at][0]}`, { kind: 'good', action: 'Undo', onAction() { buys[at][3] = 0; off = was; all(); } }); ($('[data-add]') || $('#freeze')).focus(); };
+$('#ask').onsubmit = e => { e.preventDefault(); const n = parseFloat($('#a-n').value.replace(/[$,\s]/g, '')), w = $('#a-w').value.trim(); if (!(n > 0) || !w) { $('#a-e').hidden = false; $('#a-n').setAttribute('aria-invalid', !(n > 0)); $('#a-w').setAttribute('aria-invalid', !w); return (n > 0 ? $('#a-w') : $('#a-n')).focus(); } asked = m(n).replace('.00', '') + ' more'; ui.close('more'); card(); ui.toast('Priya has your request'); };
+document.addEventListener('ui:state', () => { const s = ui.state; off = s === 'frozen' ? 'you' : s === 'frozen-for-receipts' ? 'late' : ''; shown = s === 'number-shown' ? 1 : 0; if (s === 'all-receipts-in') buys.forEach(b => b[3] = 1); if (s === 'limit-asked') asked = '$600 more'; all(); });
+</script>
+</body>
+</html>

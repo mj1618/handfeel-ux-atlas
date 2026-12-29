@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step tax return</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 640px); gap: var(--sp-12); padding: var(--sp-8); max-width: 1060px; margin-inline: auto; align-items: start; } .nav h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .nav > p { margin: 2px 0 var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .pays { margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .pays small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .pays b { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .st { list-style: none; margin: 0; padding: 0; } .st button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-align: left; cursor: pointer; } .st button:disabled { cursor: default; } .st .m { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-field); border-radius: 50%; font-size: var(--fs-12); } .st .is-done button { color: var(--text); } .st [aria-current] { color: var(--text); font-weight: var(--fw-strong); } .st [aria-current] .m { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .st .is-done:not(.is-now) .m { background: var(--surface-2); }
+  .q { display: grid; gap: var(--sp-5); } .q h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .q > p { margin: 0; } .q .lead { margin-top: calc(var(--sp-3) * -1); color: var(--text-muted); } .facts { margin: 0; } .facts div { display: grid; grid-template-columns: minmax(0, 1fr) 110px 110px; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .facts div:first-child { border: 0; padding-block: 0 var(--sp-1); font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 0; text-align: right; } .facts dd + dd { color: var(--text-muted); } .facts dt small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .facts .s { font-weight: var(--fw-strong); border-top-color: var(--line-press); } .facts .s dd + dd { font-weight: var(--fw-regular); }
+  .ans { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .ans .eff { flex: 1 0 100%; margin: 0; } .rev { list-style: none; margin: 0; padding: 0; } .rev li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .rev small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .foot p { margin: 0; } details summary { cursor: pointer; min-height: 32px; } details ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; } details li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 6px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+  .cnt { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4); } .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); } .nav > p { margin: 0; } .pays { margin: 0; padding: 0; border: 0; grid-column: 2; grid-row: 1 / 3; text-align: right; } .pays b { font-size: var(--fs-20); } .st { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: var(--sp-3); } .st button { min-height: 44px; } .st button span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st .m { width: 100%; height: 6px; border: 0; border-radius: 3px; background: var(--surface-2); font-size: 0; } .st .m .ui-icon { display: none; } .st .is-done:not(.is-now) .m { background: var(--text-muted); } }
+  @media (max-width: 640px) { .facts div { grid-template-columns: minmax(0, 1fr) auto; } .facts dd + dd { display: none; } .ans .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="shell"><div class="nav"><h1>GST return</h1><p>October and November, due 15 January</p><ol class="st" id="st"></ol><div class="pays"><small id="pw">To pay so far</small><b class="num" id="pn" role="status"></b></div></div><section class="q" id="q" aria-live="off"></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="miss" aria-labelledby="ms-t"><form id="mf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ms-t"></h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="m-w" id="m-wl"></label><input class="ui-input" id="m-w" autofocus></div><div class="ui-field is-half is-keep"><label class="ui-label" for="m-a">Amount with GST</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="m-a" inputmode="decimal"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="m-t">Tax</label><span class="ui-select"><select id="m-t"><option value="g">GST 10%</option><option value="f">GST-free</option></select></span></div><p class="ui-error" id="m-e" hidden><i data-ui-icon="alert sm"></i><span>Fill in a name and an amount</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add it</button></div></form></dialog>
+<script>
+/* One bakery, one return: October and November 2026. Every option of this type shows the same entries. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, ''), W = (n) => ui.money(n, '').replace(/\.\d\d$/, ''), W$ = (n) => ui.money(n).replace(/\.\d\d$/, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* id | date | who | document | S sale, P purchase, E equipment, W wages | tax: g GST, f GST-free, n none | amount with GST (wages: held back in the last column) */
+const DATA = `s1|10-04|Card sales|Week to 4 October|S|g|3984.20
+s2|10-04|Card sales|Week to 4 October, bread|S|f|3712.60
+s3|10-11|Card sales|Week to 11 October|S|g|4120.75
+s4|10-11|Card sales|Week to 11 October, bread|S|f|3688.10
+s5|10-18|Card sales|Week to 18 October|S|g|3871.30
+s6|10-18|Card sales|Week to 18 October, bread|S|f|3590.45
+s7|10-25|Card sales|Week to 25 October|S|g|4208.90
+s8|10-25|Card sales|Week to 25 October, bread|S|f|3805.00
+s9|11-01|Card sales|Week to 1 November|S|g|4063.15
+s10|11-01|Card sales|Week to 1 November, bread|S|f|3741.25
+s11|11-08|Card sales|Week to 8 November|S|g|3946.60
+s12|11-08|Card sales|Week to 8 November, bread|S|f|3702.80
+s13|11-15|Card sales|Week to 15 November|S|g|4290.05
+s14|11-15|Card sales|Week to 15 November, bread|S|f|3866.70
+s15|11-22|Card sales|Week to 22 November|S|g|4102.40
+s16|11-22|Card sales|Week to 22 November, bread|S|f|3780.90
+s17|11-29|Card sales|Week to 29 November|S|g|4377.25
+s18|11-29|Card sales|Week to 29 November, bread|S|f|3911.35
+i1|10-12|Kestrel Deli|INV-1174|S|g|528.00
+i2|10-19|Regional Institute for Adult Education and Training|INV-1179|S|f|1134.00
+i3|10-30|North Quay Hotel|INV-1185|S|f|1920.00
+i4|11-02|Kestrel Deli|INV-1190|S|f|646.00
+i5|11-04|Tern Catering|INV-1193|S|g|2850.00
+i6|11-13|North Quay Hotel|INV-1199|S|f|2040.00
+i7|11-25|Sandpiper Events|INV-1203|S|g|775.00
+p0|09-29|Signwright Print|Bill 81|P|g|385.00
+p1|10-01|Linden Street Property|Bill 82, rent|P|g|2900.00
+p2|10-07|Millbrook Flour|Bill 83|P|f|1980.00
+p3|10-12|Harbour Energy|Bill 85|P|g|396.20
+p4|10-15|Goldhill Dairy|Bill 86|P|f|1264.40
+p5|10-22|Harbour Packaging|Bill 87|P|g|688.60
+p6|10-31|Coastline Bank|Fees for October|P|n|23.70
+p7|11-01|Linden Street Property|Bill 84, rent|P|g|2900.00
+p8|11-05|Millbrook Flour|Bill 88|P|f|2052.00
+p9|11-09|Harbour Packaging|Bill 90|P|g|356.80
+p10|11-10|Proofline Software|Bill 99|P|g|74.10
+p11|11-12|Harbour Energy|Bill 92|P|g|418.35
+p12|11-13|Harbour Energy|Bill 93|P|g|418.35
+p13|11-19|Goldhill Dairy|Bill 96|P|f|1310.20
+p14|11-20|Quayside Insurance|Bill 97|P|g|216.50
+p15|11-24|Orchard Fuel|Card, 6 fills|P|g|371.90
+p16|11-30|Coastline Bank|Fees for November|P|g|47.40
+e1|11-17|Bakers’ Fitout|Bill 98, dough mixer|E|g|2310.00
+w1|10-07|Pay run, 5 people|To 4 October|W|n|7420.00|1208
+w2|10-21|Pay run, 5 people|To 18 October|W|n|7385.50|1196
+w3|11-04|Pay run, 5 people|To 1 November|W|n|7512.00|1231
+w4|11-18|Pay run, 5 people|To 15 November|W|n|7460.25|1217`;
+/* what is odd, the proof, the fix that is offered, and what leaving it means */
+const ODD = { i4: { t: 'No GST on a sale to Kestrel Deli', why: 'INV-1190 is for cakes. INV-1174, also cakes, had GST.', fix: 'Add GST', set: { tax: 'g' }, keep: 'It was bread' },
+  p12: { t: 'Harbour Energy is in twice', why: 'Bill 92 and bill 93 have the same amount, one day apart.', fix: 'Leave out bill 93', set: { out: true }, keep: 'Both are right' },
+  e1: { t: 'No tax invoice for the dough mixer', why: 'You need one to claim GST on anything over $82.50.', fix: 'Attach it', set: { doc: true }, keep: 'Claim it later', keepSet: { out: true } },
+  p16: { t: 'GST on bank fees', why: 'Banks charge no GST on account fees. October has none.', fix: 'Take GST off', set: { tax: 'n' }, keep: 'Leave the GST' },
+  p0: { t: 'A bill from before this period', why: 'Bill 81 is from 29 September and was not in the last return.', fix: 'Claim it now', set: {}, keep: 'Leave it out', keepSet: { out: true } } };
+const load = () => DATA.split('\n').map((l) => { const [id, d, who, ref, kind, tax, amt, held] = l.split('|'); return { id, date: `2026-${d}`, who, ref, kind, tax, amt: +amt, held: +held || 0, odd: ODD[id] ? 'open' : '' }; });
+let X = load(), HAND = {}; const x = (id) => X.find((e) => e.id === id), gst = (e) => (e.tax === 'g' && !e.out ? round(e.amt / 11) : 0), openOdd = () => X.filter((e) => e.odd === 'open');
+const add = (test, f = (e) => e.amt) => round(X.filter((e) => !e.out && test(e)).reduce((n, e) => n + f(e), 0));
+const BOX = { 1: ['All sales', 'with GST', (e) => e.kind === 'S'], 2: ['GST-free sales', 'part of box 1', (e) => e.kind === 'S' && e.tax !== 'g'], 3: ['GST on sales', 'box 1 less box 2, divided by 11', (e) => e.kind === 'S' && e.tax === 'g'],
+  4: ['Purchases with GST', 'stock and running costs', (e) => e.kind === 'P' && e.tax === 'g'], 5: ['Equipment with GST', 'things you keep for years', (e) => e.kind === 'E' && e.tax === 'g'], 6: ['GST on purchases', 'box 4 plus box 5, divided by 11', (e) => 'PE'.includes(e.kind) && e.tax === 'g'],
+  7: ['Wages paid', 'before tax', (e) => e.kind === 'W'], 8: ['Tax held back from wages', 'to pass on', (e) => e.kind === 'W'], 9: ['To pay', 'box 3 less box 6, plus box 8', () => false] }, LAST = { 1: 68214, 2: 34690, 3: 3047, 4: 8126, 5: 0, 6: 738, 7: 29344, 8: 4778, 9: 7087 };
+/* the form takes whole dollars: cents are dropped, never rounded up */
+const exact = (n) => (n === 8 ? add(BOX[8][2], (e) => e.held) : n === 3 || n === 6 ? add(BOX[n][2], gst) : add(BOX[n][2])), box = (n) => (HAND[n] ? HAND[n].v : n === 9 ? box(3) - box(6) + box(8) : n === 3 ? Math.floor((box(1) - box(2)) / 11) : n === 6 ? Math.floor((box(4) + box(5)) / 11) : Math.floor(exact(n))), toPay = () => box(9), payWord = (n = toPay()) => (n < 0 ? `${W$(-n)} comes back to you` : `${W$(n)} to pay`);
+const effect = (e, set) => { const a = toPay(), was = { ...e }; Object.assign(e, set); const d = toPay() - a; Object.keys(e).forEach((k) => delete e[k]); Object.assign(e, was); return d; }, effText = (d) => (d ? `${W$(Math.abs(d))} ${d > 0 ? 'more' : 'less'} to pay` : 'Changes nothing to pay');
+const keep = () => structuredClone([X, HAND]), PERIOD = 'October and November 2026', DUE = 'Friday 15 January', RECEIPT = '7714 20936';
+/* the last step, the same everywhere: say what goes, declare, wait for the receipt */
+let lodged = false, onLodged = () => {};
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="lodge" aria-labelledby="lodge-t" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lodge-t">Lodge this return?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><dl class="ui-dl"><dt>Period</dt><dd>${PERIOD}</dd><dt id="lo-w"></dt><dd class="ui-num ui-strong" id="lo-n"></dd><dt>Pay by</dt><dd>${DUE}</dd></dl><div class="ui-alert ui-alert--warn" id="lo-odd" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p></p></div></div><div class="ui-alert ui-alert--bad" id="lo-bad" hidden role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p>The tax office did not answer. Nothing was lodged. Try again, or come back later: you have until ${DUE}.</p></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="lo-ok" autofocus><span>These figures are true and complete, and I may lodge for Marlow Street Bakery</span></label><p class="ui-error" id="lo-e" hidden><i data-ui-icon="alert sm"></i><span>Tick this first</span></p><p class="ui-small ui-muted">After this the period is locked. Later corrections go in the next return.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="lo-go">Lodge return</button></div></dialog>`);
+let failOnce = false; const askLodge = () => { const n = toPay(), o = openOdd().length; $('#lo-w').textContent = n < 0 ? 'Comes back' : 'To pay'; $('#lo-n').textContent = W$(Math.abs(n)); $('#lo-odd').hidden = !o; $('#lo-odd p').textContent = `${many(o, 'entry looks', 'entries look')} odd and ${o === 1 ? 'is' : 'are'} not checked. You can lodge anyway.`; $('#lo-ok').checked = false; $('#lo-e').hidden = $('#lo-bad').hidden = true; ui.open('lodge'); };
+$('#lo-ok').onchange = () => { $('#lo-e').hidden = true; $('#lo-ok').removeAttribute('aria-invalid'); };
+$('#lo-go').onclick = () => { const b = $('#lo-go'); if (b.getAttribute('aria-busy') === 'true') return; if (!$('#lo-ok').checked) { $('#lo-e').hidden = false; $('#lo-ok').setAttribute('aria-invalid', 'true'); return $('#lo-ok').focus(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (failOnce) { failOnce = false; $('#lo-bad').hidden = false; return; } ui.close('lodge'); lodged = true; onLodged(); }, 1100); };
+const receipt = () => `<div class="ui-alert ui-alert--good" id="rec" tabindex="-1">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Lodged today, receipt ${RECEIPT}</p><p>${toPay() < 0 ? `${W$(-toPay())} comes back to your everyday account, usually within 14 days.` : `Still to do: pay ${W$(toPay())} by ${DUE}.`} The period is locked.</p></div>${toPay() > 0 ? '<button class="ui-btn ui-btn--sm" id="paybtn">Plan payment</button>' : ''}</div>`;
+document.addEventListener('click', (e) => { const b = e.target.closest('#paybtn'); if (!b) return; b.outerHTML = `<span class="ui-small ui-muted">Planned for Thursday 14 January</span>`; ui.toast(`${W$(toPay())} is planned for Thursday 14 January`); });
+const STEPS = ['Sales', 'Purchases', 'Wages', 'Things to check', 'Look over and lodge']; let at = 0, done = new Set(), ans = {}; const oddIds = Object.keys(ODD);
+const fact = (t, h, n) => `<div${n === 3 || n === 6 ? ' class="s"' : ''}><dt>${t}${h ? `<small>${h}</small>` : ''}</dt><dd class="num">${W(box(n))}</dd><dd class="num">${W(LAST[n])}</dd></div>`, facts = (rows) => `<dl class="facts"><div><dt></dt><dd>This time</dd><dd>Aug, Sep</dd></div>${rows}</dl>`;
+const list = (test) => { const l = X.filter((e) => test(e) && !e.out).sort((a, b) => b.date.localeCompare(a.date)); return `<details><summary>See the ${many(l.length, 'entry', 'entries')}</summary><ul tabindex="0" aria-label="Entries">${l.map((e) => `<li><span>${day(e.date)} ${E(e.who)}, ${E(e.ref)}</span><span class="num">${N(e.amt)}</span></li>`).join('')}</ul></details>`; };
+const foot = (skip) => `<div class="foot">${at ? '<button class="ui-btn ui-btn--ghost" data-prev>' + ui.icon('arrow-left') + 'Back</button>' : '<span></span>'}<p class="ui-small ui-muted">Saved. You can stop and come back.</p></div>`;
+const PAGE = [
+  () => `<div><h2 tabindex="-1">Are all your sales in?</h2></div><p class="lead">9 weeks of card sales, the last to 29 November, and ${many(X.filter((e) => e.kind === 'S' && !e.who.startsWith('Card')).length, 'invoice')}.</p>${facts(fact('All sales', '', 1) + fact('Of those, GST-free', 'Bread, for example', 2) + fact('GST you collected', 'A share of 1 in 11 of the rest', 3))}${list((e) => e.kind === 'S')}<div class="ans"><button class="ui-btn ui-btn--primary" data-yes>Yes, all in</button><button class="ui-btn" data-miss="S">One is missing</button></div>`,
+  () => `<div><h2 tabindex="-1">Are all your costs in?</h2></div><p class="lead">You get the GST on these back, so a missing bill costs you money.</p>${facts(fact('Stock and running costs', 'With GST in the price', 4) + fact('Equipment', 'A dough mixer', 5) + fact('GST you get back', 'A share of 1 in 11', 6))}${list((e) => 'PE'.includes(e.kind) && e.tax === 'g')}<div class="ans"><button class="ui-btn ui-btn--primary" data-yes>Yes, all in</button><button class="ui-btn" data-miss="P">One is missing</button></div>`,
+  () => `<div><h2 tabindex="-1">Did you pay wages 4 times?</h2></div><p class="lead">You held back tax from each pay run. It goes to the tax office with this return.</p>${facts(fact('Wages, before tax', '', 7) + fact('Tax you held back', '', 8))}${list((e) => e.kind === 'W')}<div class="ans"><button class="ui-btn ui-btn--primary" data-yes>Yes, 4 pay runs</button><button class="ui-btn" data-wages>No</button></div>`,
+  () => { const l = openOdd().sort((a, b) => oddIds.indexOf(a.id) - oddIds.indexOf(b.id)), e = l[0]; if (!e) return `<div><h2 tabindex="-1">Nothing left to check</h2></div><p class="lead">Every odd entry has an answer.</p><div class="ans"><button class="ui-btn ui-btn--primary" data-yes>Go on</button></div>`; const o = ODD[e.id]; return `<div><p class="cnt" style="margin:0 0 4px">${oddIds.length - l.length + 1} of ${oddIds.length} to check</p><h2 tabindex="-1">${o.t}</h2></div><p>${o.why}</p><dl class="ui-dl"><dt>Entry</dt><dd>${E(e.who)}, ${E(e.ref)}</dd><dt>Date</dt><dd>${day(e.date)}</dd><dt>Amount</dt><dd class="num">${M(e.amt)}</dd></dl><div class="ans"><p class="eff ui-small ui-muted">${o.fix}: ${effText(effect(e, o.set)).toLowerCase()}. ${o.keep}: ${effText(effect(e, o.keepSet || {})).toLowerCase()}.</p><button class="ui-btn ui-btn--primary" data-odd="fix">${o.fix}</button><button class="ui-btn" data-odd="keep">${o.keep}</button><button class="ui-btn ui-btn--ghost" data-later>Ask my accountant</button></div>`; },
+  () => (lodged ? `<div><h2 tabindex="-1">Your return is lodged</h2></div>${receipt()}<p class="ui-muted">Next: the return for December and January, due 15 March.</p>` : `<div><h2 tabindex="-1">${payWord()}</h2></div><p class="lead">By ${DUE}. Look over your answers, then lodge.</p><ul class="rev">${[['GST you collected', ans[0] || 'All sales are in', W(box(3)), 0], ['Less GST you get back', ans[1] || 'All costs are in', `−${W(box(6))}`, 1], ['Plus tax held back from wages', '4 pay runs', W(box(8)), 2], ['Things to check', openOdd().length ? `${openOdd().length} still open` : X.some((e) => e.odd === 'asked') ? `${X.filter((e) => e.odd === 'done').length} answered, ${X.filter((e) => e.odd === 'asked').length} with Dana` : `${oddIds.length} answered`, '', 3]].map(([t, h, v, i]) => `<li><span>${t}<small>${h}</small></span><span class="num">${v}</span><button class="ui-btn ui-btn--sm" data-to="${i}">Change<span class="ui-sr"> ${t}</span></button></li>`).join('')}</ul><div class="ans"><button class="ui-btn ui-btn--primary" id="lg">Lodge return</button></div>`)];
+function draw(focus) { $('#q').innerHTML = PAGE[at]() + (lodged ? '' : foot()); $('#st').innerHTML = STEPS.map((s, i) => `<li class="${done.has(i) ? 'is-done' : ''}${i === at ? ' is-now' : ''}"><button data-to="${i}" ${i === at ? 'aria-current="step"' : ''}${!done.has(i) && i !== at && !(i && done.has(i - 1)) || lodged ? ' disabled' : ''}><span class="m">${done.has(i) && i !== at ? ui.icon('check', 'sm') : i + 1}</span><span>${s}</span></button></li>`).join(''); $('#pw').textContent = lodged ? 'To pay' : at < 4 ? 'To pay so far' : 'To pay'; $('#pn').textContent = W$(toPay()); if (focus) { ui.settle($('#q')); scrollTo(0, 0); $('#q h2').focus({ preventScroll: true }); } }
+const go = (n) => { at = n; draw(true); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('yes' in b.dataset) { done.add(at); go(at === 2 && !openOdd().length && done.has(3) ? 4 : done.has(3) && done.has(at + 1) && done.size > 3 ? 4 : at + 1); } if ('prev' in b.dataset) go(at - 1); if (b.dataset.to) go(+b.dataset.to); if ('later' in b.dataset) { openOdd().sort((a, c) => oddIds.indexOf(a.id) - oddIds.indexOf(c.id))[0].odd = 'asked'; ui.toast('Dana Whitlock gets this question. It stays in the return until she answers.'); after(); } if (b.id === 'lg') askLodge();
+  if (b.dataset.miss) { $('#ms-t').textContent = b.dataset.miss === 'S' ? 'Add a sale' : 'Add a cost'; $('#m-wl').textContent = b.dataset.miss === 'S' ? 'Who bought it' : 'Who you paid'; $('#mf').dataset.k = b.dataset.miss; $('#mf').reset(); $('#m-e').hidden = true; ui.open('miss'); } if ('wages' in b.dataset) ui.toast('Opens your pay runs. This return waits here.');
+  if (b.dataset.odd) { const w = structuredClone(X), en = openOdd().sort((a, c) => oddIds.indexOf(a.id) - oddIds.indexOf(c.id))[0], o = ODD[en.id]; Object.assign(en, b.dataset.odd === 'fix' ? o.set : o.keepSet || {}, { odd: 'done' }); after(); ui.toast(`${b.textContent}: done`, { action: 'Undo', onAction() { X = w; at = 3; done.delete(3); draw(true); } }); } });
+function after() { if (!openOdd().length) { done.add(3); go(4); } else draw(true); }
+$('#mf').onsubmit = (e) => { e.preventDefault(); const w = $('#m-w').value.trim(), a = parseFloat($('#m-a').value.replace(/[$,\s]/g, '')); $('#m-e').hidden = !!(w && a > 0); if (!w || !(a > 0)) return (w ? $('#m-a') : $('#m-w')).focus(); const k = $('#mf').dataset.k; X.push({ id: `n${X.length}`, date: '2026-11-30', who: w, ref: 'Added today', kind: k, tax: $('#m-t').value, amt: a, held: 0, odd: '' }); ans[k === 'S' ? 0 : 1] = 'You added one today'; ui.close('miss'); draw(); ui.toast(`${M(a)} from ${w} is in`, { action: 'Undo', onAction() { X.pop(); draw(); } }); };
+onLodged = () => { at = 4; draw(true); };
+document.addEventListener('ui:state', () => { const s = ui.state, n = { purchases: 1, wages: 2, 'thing-to-check': 3, 'look-over': 4, lodged: 4 }[s] || 0; for (let i = 0; i < n; i++) done.add(i); if (n === 4) Object.entries(ODD).forEach(([id, o]) => Object.assign(x(id), o.set, { odd: 'done' })); if (s === 'lodged') { lodged = true; done.add(4); } at = n; draw(); });
+</script>
+</body>
+</html>

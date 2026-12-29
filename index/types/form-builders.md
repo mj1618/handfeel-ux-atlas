@@ -4,7 +4,7 @@
 Let someone make a form, or add fields to records, without help and without losing answers.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: form builder, form designer, survey builder, form creator, questionnaire editor, question editor, custom fields, custom properties, field manager, form editor, skip logic, conditional logic, branching logic, AI form generator, intake form builder.
+8 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: form builder, form designer, survey builder, form creator, questionnaire editor, question editor, custom fields, custom properties, field manager, form editor, skip logic, conditional logic, branching logic, AI form generator, intake form builder, publish a form, share a form, form settings, embed a form, embedded form, form widget, iframe form, popup form, response limit, close form, form QR code, one response per person.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the questions exist already in an email, a document or somebody’s head: **Form from pasted text or AI prompt** (`paste-or-describe`). A list becomes a form in one paste, and only the doubtful lines need checking.
 - If answers must land in records you already keep: **Form from existing fields** (`form-from-fields`). Each question is a field, so nothing has to be matched afterwards.
 - If different answers lead to different questions or endings: **Form logic flowchart** (`logic-flowchart`). Dead ends and unreachable questions can be seen. Offer it beside an editor.
+- If the form is ready and has to reach people, on a link or on another site: **Publish and share a form** (`publish-a-form`). Link, code, dates and limits stand beside what people see right now. Add it to any of the editors.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Inline question cards | Open a card, edit in place | Very easy | Long scroll | One condition per question | Good, same cards | Medium |
 | Custom field manager | Table and side panel | Easy, one field at a time | Good, with search | None | Good, rows become cards | Medium |
 | Drag-and-drop form builder | Drag in, set at the side | Easy, more to take in | Best, with an outline | One condition per question | Workable, in sheets | High |
+| Publish and share a form | Settings beside a live preview | Easy, link comes first | No difference | Only when it opens, closes | Good, preview at the end | Medium, embed script extra |
 | Document-style form builder | Type, Enter, slash menu | Easy once / is known | Fair, no overview | One condition per question | Good, with an Add button | High |
 | Form from pasted text or AI prompt | Paste or describe, then check | Easiest start | Good for the first draft | None | Good, text and form alternate | Medium, AI extra |
 | Form from existing fields | Switch fields on | Easy if the fields exist | Good | None | Good, three views | Medium |
@@ -46,22 +48,27 @@ A table of the fields on your records, with how full each is and where it is use
 Drag questions from the left onto the real form, and set the chosen one at the right. Best for: Forms with 15 or more questions, rules, or two columns, made by people who build them often. Avoid when: A three-question form made once: the three panels are more than it needs.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/drag-and-drop-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/drag-and-drop-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/drag-and-drop-builder.html)
 
-### 4. Document-style form builder (`document-style-builder`)
+### 4. Publish and share a form (`publish-a-form`)
+
+Link, QR code or website code, when it opens and closes, and what people see now. Best for: Every form tool: it is the page after the editor, and where people come back to close a form. Avoid when: The form lives only inside your own product: then a switch “Show this form” is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/publish-a-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/publish-a-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/publish-a-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/publish-a-form.html)
+
+### 5. Document-style form builder (`document-style-builder`)
 
 Write the form like a page of text; type / to turn a line into a question. Best for: Short forms written by people who live in documents and notes, and products that already have a block editor. Avoid when: Makers are new to slash menus and have no time to learn, or questions carry many settings.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/document-style-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/document-style-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/document-style-builder.html)
 
-### 5. Form from pasted text or AI prompt (`paste-or-describe`)
+### 6. Form from pasted text or AI prompt (`paste-or-describe`)
 
 Paste your questions, or describe the form, and check the form it makes beside it. Best for: Moving from paper, email or an old tool, and getting past the empty page. Avoid when: The form is changed often afterwards: this makes the first version, an editor does the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/paste-or-describe.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/paste-or-describe-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/paste-or-describe.html)
 
-### 6. Form from existing fields (`form-from-fields`)
+### 7. Form from existing fields (`form-from-fields`)
 
 Switch on the record fields you want to ask for; each answer goes into its field. Best for: CRM, booking, HR and project products where a form creates or completes a record. Avoid when: The questions have nothing to do with a record you keep, such as a survey.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/form-from-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/form-from-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/form-from-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/form-from-fields.html)
 
-### 7. Form logic flowchart (`logic-flowchart`)
+### 8. Form logic flowchart (`logic-flowchart`)
 
 The form drawn as boxes, with a line from each answer to what comes next. Best for: Triage, quotes, applications and quizzes where answers lead to different questions or endings. Avoid when: Everybody gets the same questions, or only one or two are hidden: a condition on the question is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/logic-flowchart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/logic-flowchart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/previews/logic-flowchart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-builders/logic-flowchart.html)
@@ -78,9 +85,11 @@ The form drawn as boxes, with a line from each answer to what comes next. Best f
 - Redrawing the field somebody types in, which loses the cursor and the undo.
 - A sixth field called Phone. Show existing fields with a similar name while the new one is being named.
 - Drafts written by AI that go straight into a published form, or replace existing questions with no way back.
+- A closed form that shows an error. Say that it is closed and what people can do instead.
+- An embedded form with its own scroll bar. Let it grow with its questions.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Surveys](https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md), [Form and survey responses](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md), [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md), [Education screens](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Form and survey responses](https://mj1618.github.io/handfeel-ui-library/index/types/form-responses.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages.md), [Surveys](https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md), [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors.md), [Education screens](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=form-builders. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.json

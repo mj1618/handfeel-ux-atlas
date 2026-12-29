@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journey report with people per step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .head > .btns { margin-left: auto; } .head > div:first-child { min-width: 0; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+@media (max-width: 860px) { .head { padding: 12px 16px; } .head > .btns { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 48px; display: grid; gap: 24px; } h1 { font-size: var(--fs-24); line-height: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .top > .btns { margin-left: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+.steps { width: 100%; border-collapse: collapse; } .steps th { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 0 12px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; } .steps th:first-child { text-align: left; padding-left: 0; }
+.steps td { padding: 0 12px; height: 60px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .steps td:first-child { padding: 0; text-align: left; white-space: normal; }
+.st { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 8px 12px 8px calc(8px + var(--in, 0) * 28px); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .st > svg { color: var(--text-muted); } .st b { display: block; font-weight: var(--fw-medium); line-height: 20px; overflow-wrap: anywhere; } .st small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.steps tr.is-row:hover td { background: var(--wash-1); } .steps tr[aria-current] td { background: var(--wash-accent); } .st:focus-visible { outline-offset: -2px; }
+.steps tr.is-path td { height: 34px; font-size: var(--fs-13); color: var(--text-muted); padding-left: 36px; } .bar { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); min-width: 90px; } .bar i { display: block; height: 100%; border-radius: 3px; background: var(--c1); } .wait { font-weight: var(--fw-strong); } .zero { color: var(--text-muted); } .bad { color: var(--bad); }
+.who { position: sticky; top: 16px; display: grid; gap: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px 20px; max-height: calc(100dvh - 32px); overflow-y: auto; } .grid .ui-heading { margin-bottom: 12px; } #note:empty { display: none; } .hd { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .p button.nm { border: 0; padding: 4px 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .p button.nm:hover span:first-child { text-decoration: underline; } .p small { white-space: normal; }
+.lbl { display: none; } .find { max-width: 280px; }
+@media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr); } .who { display: none; } }
+@media (max-width: 640px) { main { padding: 16px 16px 40px; gap: 20px; } h1 { font-size: 22px; line-height: 28px; } .find { max-width: none; } .steps, .steps tbody { display: block; } .steps thead { display: none; } .steps tr.is-row { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; } .steps td { height: auto; border: 0; padding: 0; text-align: left; font-size: var(--fs-13); } .steps td:first-child { grid-column: 1 / -1; } .steps tr.is-row td:not(:first-child) { padding-left: 0; } .steps tr.is-row td:nth-child(2) { padding-left: calc(40px + var(--in, 0) * 20px); } .steps td.is-bar { display: none; } .lbl { display: inline; color: var(--text-muted); font-weight: var(--fw-regular); } .steps tr.is-path td { display: block; padding: 10px 0 0 28px; } .steps tr.is-path { display: block; } .st { padding-left: calc(8px + var(--in, 0) * 20px); min-height: 52px; } .steps tr[aria-current] td { background: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><div class="name"><h1>Welcome new subscribers</h1><span class="ui-badge ui-badge--good" id="onoff">On</span></div><p class="fine" id="sub">Started 28 Nov 2026. Goal: a first order.</p></div><div class="btns"><button class="ui-btn" id="edit"><i data-ui-icon="edit"></i>Change the steps</button><button class="ui-btn" id="pause"><i data-ui-icon="pause"></i><span>Pause</span></button></div></header>
+  <div id="note"></div>
+  <dl class="ui-stats" id="figs"></dl>
+  <div data-ui-when="default step-open person failed paused" class="grid"><section><div class="ui-heading"><h2>Where people are</h2><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" data-ui-key="/" placeholder="Find a person" aria-label="Find a person in this journey" autocomplete="off"></div></div><div class="ui-listbox ui-popover ui-popover--flush" id="hits" role="listbox" aria-label="People" popover="manual"></div>
+    <table class="steps"><thead><tr><th>Step</th><th>Waiting now</th><th>Reached it</th><th>Left here</th><th class="is-bar">Of all who started</th></tr></thead><tbody id="rows"></tbody></table></section>
+    <aside class="who" id="who" aria-live="polite"></aside></div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="people"></i><h3>Nobody has come in yet</h3><p>The journey is on. The next person who joins the email list appears here at the first step.</p><div class="ui-empty__actions"><button class="ui-btn" id="testme">Send myself through it</button></div></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="People at this step"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body ui-stack ui-stack--sm" id="sheetin"></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* The business: Fernhill Home, an online shop for bedding, lamps and tableware. */
+
+/* ---- this option ---- */
+const STEPS = [
+  { id: 'a', i: 'mail', t: '“Welcome, here is 10% off”', d: 'Email, at once', in: 312, left: 3 }, { id: 'b', i: 'clock', t: 'Wait 3 days', d: 'Then the check', in: 309, left: 0 },
+  { path: 'Ordered already' }, { id: 'c', i: 'mail', t: '“Thanks for your first order”', d: 'Email', in: 84, left: 0, in2: 1 },
+  { path: 'Not ordered yet' }, { id: 'd', i: 'phone', t: '“Your 10% ends on Friday”', d: 'Text message', in: 187, left: 2, in2: 1 }, { id: 'e', i: 'clock', t: 'Wait 2 days', d: 'Then both paths meet', in: 185, left: 0, in2: 1 },
+  { path: 'Everybody', flat: true }, { id: 'f', i: 'clock', t: 'Wait 14 days', d: 'Then the last email', in: 248, left: 2 }, { id: 'g', i: 'mail', t: '“How is everything at home?”', d: 'Email, the last step', in: 190, left: 0 }];
+const N = ['Priya Raghunathan', 'Marcus Oyelaran-Whitfield', 'Ailsa McKinnon', 'Tomasz Wierzbicki', 'Jo Lim', 'Hana Sato', 'Diego Ferreira', 'Bridget O’Shaughnessy', 'Samir Haddad', 'Lena Vogt', 'Kofi Mensah', 'Ruth Abernathy', 'Noor Al-Khalili', 'Pieter van den Berg', 'Grace Tran', 'Elliot Marsh', 'Imogen Kaur', 'Malik Osei', 'Chloe Papadopoulos', 'Yusuf Demir'];
+const first = N.map((n) => n.split(' ')[0]), last = N.map((n) => n.split(' ').slice(1).join(' ')), PEOPLE = []; const today = ui.date.today(), day = (d) => ui.date.text(ui.date.addDays(today, d)).replace(/ 20\d\d$/, '');
+[['b', 38, 3], ['e', 21, 2], ['f', 56, 14]].forEach(([at, count, span]) => { for (let i = 0; i < count; i++) { const k = PEOPLE.length, since = -Math.floor(i * span / count); PEOPLE.push({ id: k, name: k < 20 ? N[k] : `${first[k % 20]} ${last[(k + 7 * Math.floor(k / 20)) % 20]}`, at, since, on: Math.max(1, since + span) }); } });
+let sel = 'b', person = null, q = '', shown = 6, failed = ui.state === 'failed', paused = ui.state === 'paused'; if (failed) sel = 'd'; if (ui.state === 'step-open') sel = 'f'; if (ui.state === 'person') { person = 1; }
+const waiting = (id) => PEOPLE.filter((p) => p.at === id), step = (id) => STEPS.find((s) => s.id === id), when = (d) => d === 0 ? 'today' : d === -1 ? 'yesterday' : d === 1 ? 'tomorrow' : day(d);
+const draw = () => {
+  const now = PEOPLE.filter((p) => p.at !== 'out' && p.at !== 'g').length;
+  $('#figs').innerHTML = ui.state === 'empty' ? '<div class="ui-stat"><dt>In it now</dt><dd>0</dd></div><div class="ui-stat"><dt>Started</dt><dd>0</dd></div><div class="ui-stat"><dt>First order</dt><dd>0</dd></div>' : `<div class="ui-stat"><dt>In it now</dt><dd>${now}</dd></div><div class="ui-stat"><dt>Started</dt><dd>312 <span class="ui-delta">last 30 days</span></dd></div><div class="ui-stat"><dt>First order</dt><dd>84 <span class="ui-delta">27% of all who started</span></dd></div><div class="ui-stat"><dt>Left early</dt><dd>7 <span class="ui-delta">5 unsubscribed, 2 bounced</span></dd></div>`;
+  $('#rows').innerHTML = STEPS.map((s) => { if (s.path) return `<tr class="is-path"><td colspan="5">${s.path}</td></tr>`; const w = waiting(s.id).length + (failed && s.id === 'd' ? 12 : 0); return `<tr class="is-row" style="--in:${s.in2 ? 1 : 0}"${s.id === sel && !person ? ' aria-current="true"' : ''}><td><button class="st" data-step="${s.id}">${icon(s.i)}<span><b>${s.t}</b><small>${failed && s.id === 'd' ? '<span class="bad">12 texts could not be sent</span>' : s.d}</small></span></button></td><td class="${w ? 'wait' : 'zero'}">${w} <span class="lbl">waiting</span></td><td>${s.in} <span class="lbl">reached</span></td><td class="${s.left ? '' : 'zero'}">${s.left} <span class="lbl">left</span></td><td class="is-bar"><span class="bar"><i style="width:${s.in / 3.12}%"></i></span></td></tr>`; }).join('');
+  $('#onoff').textContent = paused ? 'Paused' : 'On'; $('#onoff').className = 'ui-badge ' + (paused ? 'ui-badge--warn' : 'ui-badge--good'); $('#pause').innerHTML = `${icon(paused ? 'play' : 'pause')}<span>${paused ? 'Go on' : 'Pause'}</span>`;
+  $('#note').innerHTML = failed ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">12 texts could not be sent</p><p>The text message credit ran out at 9:40 am. These 12 people wait at that step.</p></div><button class="ui-btn ui-btn--sm" id="retry">Add credit and send</button></div>` : paused ? `<div class="ui-alert ui-alert--warn">${icon('pause')}<div class="ui-alert__body"><p class="ui-alert__title">Paused today at 9:02 am</p><p>${now} people stay where they are. New subscribers are not let in, and join when it goes on.</p></div></div>` : '';
+};
+const row = (p) => `<div class="p"><button class="nm" data-person="${p.id}"><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${failed && p.fail ? 'Text not sent' : paused ? 'Paused here' : `Goes on ${when(p.on)}`}</small></span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${p.id}" aria-label="Actions for ${esc(p.name)}">${icon('more')}</button></div>`;
+const PATH = { b: ['a'], e: ['a', 'b', 'd'], f: ['a', 'b', 'd', 'e'], g: ['a', 'b', 'd', 'e', 'f'] };
+const pane = () => { let h; if (person != null) { const p = PEOPLE[person], past = PATH[p.at] || ['a', 'b'], s = step(p.at); let d = p.since - (past.length > 1 ? past.length : 0);
+    h = `<div class="hd"><div><h2 tabindex="-1">${esc(p.name)}</h2><p class="fine">${esc(p.name.toLowerCase().replace(/[^a-z]+/g, '.'))}@mail.example</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back>${icon('arrow-left', 'sm')}Back</button></div><ol class="ui-timeline"><li class="is-done"><span>Joined the email list</span><time>${when(d)}</time></li>${past.map((x) => { d = Math.min(p.since, x === 'b' ? d + 3 : x === 'e' ? d + 2 : d); return `<li class="is-done"><span>${step(x).t}</span><time>${x === 'a' ? 'Opened, ' : ''}${when(d)}</time></li>`; }).join('')}${p.at === 'out' ? '<li class="is-now"><b>Taken out by you</b><time>today</time></li>' : p.at === 'g' ? '<li class="is-now"><b>“How is everything at home?”</b><time>Sent just now. The end.</time></li>' : `<li class="is-now"><b>${s.t}</b><time>Here since ${when(p.since)}${paused ? ', paused' : `, goes on ${when(p.on)}`}</time></li>`}</ol>${['out', 'g'].includes(p.at) ? '' : `<div class="btns"><button class="ui-btn" data-skip="${p.id}">Send on now</button><button class="ui-btn ui-btn--danger-quiet" data-out="${p.id}">Take out</button></div>`}`; }
+  else { const s = step(sel), w = waiting(sel), all = failed && sel === 'd' ? PEOPLE.slice(60, 72).map((p) => ({ ...p, fail: true })) : w; h = `<div class="hd"><div><h2 tabindex="-1">${s.t}</h2><p class="fine">${all.length ? `${all.length} ${all.length === 1 ? 'person waits' : 'people wait'} here now${sel === 'd' ? '' : ', next one first'}` : `Nobody waits here. ${s.in} people went straight on.`}</p></div></div><div>${all.slice().sort((a, b) => a.on - b.on).slice(0, shown).map(row).join('')}</div>${all.length > shown ? `<button class="ui-btn ui-btn--sm" data-all>Show all ${all.length}</button>` : ''}`; }
+  $('#who').innerHTML = narrow() ? '' : h; $('#sheetin').innerHTML = narrow() ? h : ''; };
+const narrow = () => matchMedia('(max-width: 1080px)').matches;
+const show = (focus) => { draw(); pane(); if (narrow()) { if (!$('#sheet').open) ui.open('sheet'); } if (focus) $((narrow() ? '#sheetin' : '#who') + ' h2')?.focus(); };
+$('#rows').addEventListener('click', (e) => { const r = e.target.closest('tr.is-row'); if (!r) return; sel = $('.st', r).dataset.step; person = null; shown = 6; const k = sel; show(); $(`.st[data-step=${k}]`)?.focus(); });
+$('#rows').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const all = $$('.st'); all[all.indexOf(e.target.closest('.st')) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); });
+const act = (id, to, text) => { const p = PEOPLE[id], was = { ...p }; Object.assign(p, to); draw(); pane(); ui.toast(text, { action: 'Undo', onAction() { Object.assign(p, was); draw(); pane(); } }); };
+const skip = (id) => { const p = PEOPLE[id]; act(id, p.at === 'f' ? { at: 'g', since: 0 } : p.at === 'b' ? { at: 'e', since: 0, on: 2 } : { at: 'f', since: 0, on: 14 }, p.at === 'b' ? `${p.name} was sent the text and waits 2 days` : p.at === 'e' ? `${p.name} went on to Wait 14 days` : `${p.name} was sent the last email`); };
+const out = (id) => act(id, { at: 'out' }, `${PEOPLE[id].name} was taken out. Nothing more is sent.`);
+const menu = document.createElement('div'); menu.className = 'ui-menu'; menu.popover = 'auto'; menu.id = 'pm'; document.body.append(menu); let mid = 0;
+for (const r of [$('#who'), $('#sheetin')]) r.addEventListener('click', (e) => { const t = (a) => e.target.closest(`[data-${a}]`)?.dataset[a]; const p = t('person'), m = e.target.closest('[data-more]'); if (p != null) { person = +p; show(true); } else if (t('back') != null) { person = null; show(true); } else if (t('all') != null) { shown = 999; pane(); } else if (t('skip')) skip(+t('skip')); else if (t('out')) out(+t('out')); else if (m) { mid = +m.dataset.more; menu.innerHTML = `<button class="ui-menu__item" data-a="see">${icon('user')}<span>See their path</span></button><button class="ui-menu__item" data-a="skip">${icon('arrow-right')}<span>Send on now</span></button><button class="ui-menu__item ui-menu__item--danger" data-a="out">${icon('x')}<span>Take out of the journey</span></button>`; (r.id === 'sheetin' ? $('#sheet') : document.body).append(menu); ui.show(menu, m, { align: 'end' }); } });
+menu.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide(menu); if (a === 'see') { person = mid; show(true); } else if (a === 'skip') skip(mid); else out(mid); });
+/* find a person anywhere in the journey */
+const nav = ui.listbox($('#find'), $('#hits'), { first: true, pick(o) { person = +o.dataset.id; ui.hide($('#hits')); $('#find').value = ''; $('#find').dispatchEvent(new Event('input', { bubbles: true })); show(true); } });
+$('#find').addEventListener('input', () => { q = $('#find').value.trim(); const hit = q ? PEOPLE.filter((p) => ui.matches(p.name, q)) : []; if (!q) return ui.hide($('#hits')); $('#hits').innerHTML = hit.slice(0, 6).map((p) => `<div class="ui-option" role="option" data-id="${p.id}"><span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${p.at === 'out' ? 'Taken out' : step(p.at).t}</small></span></div>`).join('') || `<p class="fine" style="padding:8px 12px">No “${esc(q)}” in this journey now</p>`; ui.show($('#hits'), $('.find'), { width: Math.max(260, $('.find').offsetWidth), manual: true }); nav.refresh(); });
+$('#find').addEventListener('blur', () => setTimeout(() => ui.hide($('#hits')), 150)); $('#find').addEventListener('keydown', (e) => { if (e.key === 'Escape') ui.hide($('#hits')); });
+$('#pause').onclick = () => { paused = !paused; draw(); pane(); ui.toast(paused ? 'Paused. Nobody is sent anything.' : 'On again. People go on from where they were.'); };
+$('#note').addEventListener('click', (e) => { if (e.target.id !== 'retry') return; failed = false; sel = 'e'; draw(); pane(); ui.toast('Credit added. 12 texts sent.', { kind: 'good' }); });
+$('#edit').onclick = () => ui.toast('This opens the journey builder'); $('#testme').onclick = (e) => { e.target.setAttribute('aria-disabled', 'true'); e.target.innerHTML = icon('check') + 'You are in it'; ui.toast('You are at the first step. All waits take 1 minute for you.'); };
+draw(); pane(); matchMedia('(max-width: 1080px)').addEventListener('change', pane); addEventListener('load', () => { if (narrow() && ['step-open', 'person'].includes(ui.state)) ui.open('sheet'); });
+</script>
+</body>
+</html>

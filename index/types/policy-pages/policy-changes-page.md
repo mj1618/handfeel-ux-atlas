@@ -3,7 +3,7 @@
 
 Shows only what changed, old wording beside new, and asks you to agree.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Existing customers when terms change, above all when a change needs a new yes
@@ -91,7 +91,7 @@ Old wording above new in one box. The switch takes the full width; one marked te
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
 - [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - Alternative to [Updated terms prompt](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/terms-have-changed.md) in Terms and consent checkboxes: At your next visit it shows what changed, old beside new, and until when you can wait.
 - Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.

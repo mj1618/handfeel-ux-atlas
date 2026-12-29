@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New sender screener</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 860px; }
+  .mode { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .mode b { font-weight: var(--fw-medium); } .mode .note { flex: 1 1 100%; }
+  .who { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 14px; padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .who h2 { font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; } .who .addr { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .who blockquote { margin: 8px 0 0; line-height: 21px; max-width: 60ch; text-wrap: pretty; } .who blockquote b { font-weight: var(--fw-medium); display: block; } .who .hint { display: flex; gap: 6px; margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); } .hint .ui-icon { flex: none; margin-top: 2px; } .hint--warn .ui-icon { color: var(--warn); }
+  .ans { display: flex; gap: 8px; } .ans .ui-btn { min-width: 64px; } .ans .ui-btn--icon { min-width: 0; }
+  .old { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); } .old .ui-two { flex: 1; } .old .ui-select { flex: none; }
+  .hist { margin-top: var(--sp-8); } .hist h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .f { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .f > * { min-width: 0; overflow-wrap: anywhere; } .f b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .who { grid-template-columns: 40px minmax(0, 1fr); } .ans { grid-column: 1 / -1; margin-top: 12px; } .ans > .ui-btn, .ans > .ui-btn-group { flex: 1; } .ans .ui-btn-group > :first-child { flex: 1; } .mode .ui-segment { width: 100%; } .mode .ui-segment > button { flex: 1 0 auto; padding-inline: 8px; } .f { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; } .f > span { grid-column: 1; grid-row: 2; } .f > .ui-btn { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1 id="h"></h1></div>
+  <div class="mode"><b id="mode-l">People who write for the first time</b><span class="ui-segment" id="mode" role="group" aria-labelledby="mode-l"><button data-value="ask" aria-pressed="true">Ask me</button><button data-value="folder" aria-pressed="false">Separate folder</button><button data-value="in" aria-pressed="false">Let in</button></span><p class="note" id="mode-t"></p></div>
+  <div id="list"></div>
+  <section class="hist" id="hist"><h2>Decided before</h2><div id="old"></div></section>
+</main>
+<div class="ui-menu" id="where" popover aria-label="Let in, and put mail in"><div class="ui-menu__label">Yes, and put their mail in</div><button class="ui-menu__item" data-to="Inbox"><i data-ui-icon="inbox"></i><span>Inbox</span></button><button class="ui-menu__item" data-to="Reading"><i data-ui-icon="bookmark"></i><span>Reading</span></button><button class="ui-menu__item" data-to="Receipts"><i data-ui-icon="receipt"></i><span>Receipts</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="all"><i data-ui-icon="users"></i><span id="all-l"></span></button></div>
+<script>
+(() => {
+  // the same mailbox in every option: Nora Whitfield, office manager at Harlow Supplies
+  const MAIL = [
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Order #4182: when will the chairs arrive?', '9:12 am', 0],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Invoice TP-3381 for December', '8:40 am', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delivered: 4 parcels to Geelong', '8:05 am', 0],
+    ['Officemart', 'offers@officemart.example', 'Up to 40% off desks until Thursday', '7:30 am', 0],
+    ['Priya Raman', 'priya@harlow.example', 'Roster for January', 'Sun', 1],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Reminder: invoice TP-3290 is due on 4 January', 'Sun', 0],
+    ['Brightwater Energy', 'accounts@brightwater.example', 'Your invoice for November', 'Sat', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Out for delivery: 4 parcels to Geelong', 'Sat', 0],
+    ['Tom Ashdown', 'tom@kingsleyrowe.example', 'Quote for 24 sit-stand desks', 'Fri', 1],
+    ['Telford Paper', 'orders@telfordpaper.example', 'We have packed your order TP-9914', 'Thu', 0],
+    ['Officemart', 'offers@officemart.example', 'Last chance: free delivery on chairs', 'Thu', 0],
+    ['Cleanline Services', 'office@cleanline.example', 'Invoice 7715, window cleaning', 'Wed', 1],
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Re: Invoice INV-2046, wrong company name', 'Wed', 0],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delayed: 1 parcel to Ballarat', 'Tue', 0],
+  ].map(([name, addr, subject, when, file], id) => ({ id, name, addr, subject, when, file: !!file }));
+  const esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const $ = (id) => document.getElementById(id);
+  const NEW = () => [
+    ['Lena Forsythe', 'lena@forsythevets.example', 'Desks for our new clinic', 'We open a second clinic in March and need 12 desks and chairs. Tom Ashdown gave me your name. Could we talk this week?', 1, 'Mentions Tom Ashdown, whom you know', '9:20 am'],
+    ['Studio Weekly', 'hello@studioweekly.example', 'Welcome to Studio Weekly', 'Thank you for signing up. Every Friday you get five offices worth looking at.', 2, 'Sent to a list you signed up for on 24 December', 'Sun'],
+    ['Marcus Bell', 'marcus@growfast-leads.example', '500 new customers for Harlow Supplies', 'I help companies like yours find buyers. Do you have 15 minutes on Tuesday?', 3, 'Sent the same words to many people', 'Sat'],
+  ].map(([name, addr, sub, text, kind, hint, when], i) => ({ id: i, name, addr, sub, text, kind, hint, when }));
+  const OLD = [['Cleanline Services', 'office@cleanline.example', 'Inbox'], ['Officemart', 'offers@officemart.example', 'Reading'], ['Rank You First', 'vince@rank-you-first.example', 'Out']].map(([name, addr, to]) => ({ name, addr, to }));
+  let waiting = NEW(), old = OLD, mode = 'ask', at = null;
+  const ini = (n) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
+  const TEXT = { ask: 'Their mail waits here, without a sound, until you answer once. They are not told.', folder: 'Their mail goes to Unknown senders without a sound. Answering somebody lets them in.', in: 'All mail goes straight to the inbox. Only spam is held back.' };
+  function draw() {
+    $('mode-t').textContent = TEXT[mode]; $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode));
+    $('h').textContent = mode === 'folder' ? 'Unknown senders' : mode === 'in' ? 'New senders' : waiting.length ? `${plural(waiting.length, 'new sender')}: do you want their mail?` : 'New senders';
+    $('list').innerHTML = mode === 'in' ? '<div class="ui-empty"><h3>Nobody waits</h3><p>New senders reach your inbox directly. Choose “Ask me” to decide about each one.</p></div>'
+      : !waiting.length ? '<div class="ui-empty"><i data-ui-art="done"></i><h3>Nobody is waiting</h3><p>The next person who writes for the first time turns up here.</p></div>'
+      : mode === 'folder' ? waiting.map((m) => `<div class="f" data-id="${m.id}"><b>${esc(m.name)}</b><span>${esc(m.sub)} <span class="ui-muted">${m.when}</span></span><button class="ui-btn ui-btn--sm" data-yes>I know them</button></div>`).join('')
+      : waiting.map((m) => `<article class="who" data-id="${m.id}"><span class="ui-avatar ui-avatar--lg ui-avatar--${m.id + 2}" aria-hidden="true">${ini(m.name)}</span><div><h2>${esc(m.name)}</h2><div class="addr">${esc(m.addr)}, ${m.when}</div><blockquote><b>${esc(m.sub)}</b>${esc(m.text)}</blockquote><div class="hint${m.kind === 3 ? ' hint--warn' : ''}">${ui.icon(m.kind === 1 ? 'users' : m.kind === 2 ? 'mail' : 'alert', 'sm')}<span>${esc(m.hint)}</span></div></div>
+        <div class="ans"><button class="ui-btn" data-no aria-label="No, keep out ${esc(m.name)}">No</button><span class="ui-btn-group" id="g${m.id}"><button class="ui-btn" data-yes aria-label="Yes, let in ${esc(m.name)}">Yes</button><button class="ui-btn ui-btn--icon" data-ui-menu="where" data-ui-align="end" data-ui-anchor="g${m.id}" data-more aria-label="Yes, and choose where"><i data-ui-icon="chevron-down sm"></i></button></span></div></article>`).join('');
+    $('hist').hidden = !old.length || mode === 'in';
+    $('old').innerHTML = old.map((o, i) => `<div class="old"><span class="ui-avatar" aria-hidden="true">${ini(o.name)}</span><span class="ui-two"><span>${esc(o.name)}</span><small>${esc(o.addr)}</small></span><span class="ui-select ui-select--sm"><select data-i="${i}" aria-label="Mail from ${esc(o.name)}">${['Inbox', 'Reading', 'Receipts', 'Out'].map((t) => `<option value="${t}"${t === o.to ? ' selected' : ''}>${t === 'Out' ? 'Kept out' : t}</option>`).join('')}</select></span></div>`).join('');
+  }
+  function decide(m, to, domain) {
+    const w = waiting, o = old, i = waiting.indexOf(m); waiting = waiting.filter((x) => x !== m); old = [{ name: domain ? `Everybody at ${m.addr.split('@')[1]}` : m.name, addr: domain ? `@${m.addr.split('@')[1]}` : m.addr, to }, ...old]; draw();
+    const next = $('list').querySelectorAll('article, .f')[Math.min(i, waiting.length - 1)]; if (next) { ui.settle(next); next.querySelector('button').focus(); } else $('mode').querySelector('[aria-pressed="true"]').focus();
+    ui.toast(to === 'Out' ? `You will not see mail from ${m.name}. They are not told.` : `${domain ? 'Everybody there' : m.name} can write to you. Mail goes to ${to}.`, { action: 'Undo', onAction() { waiting = w; old = o; draw(); } });
+  }
+  $('list').onclick = (e) => { const c = e.target.closest('[data-id]'); if (!c) return; const m = waiting.find((x) => x.id === +c.dataset.id); if (e.target.closest('[data-more]')) { at = m; $('all-l').textContent = `Everybody at ${m.addr.split('@')[1]}`; } else if (e.target.closest('[data-no]')) decide(m, 'Out'); else if (e.target.closest('[data-yes]')) decide(m, m.kind === 2 ? 'Reading' : 'Inbox'); };
+  $('where').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) decide(at, b.dataset.to === 'all' ? 'Inbox' : b.dataset.to, b.dataset.to === 'all'); };
+  $('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); });
+  $('old').onchange = (e) => { const o = old[e.target.dataset.i]; o.to = e.target.value; ui.toast(o.to === 'Out' ? `${o.name} is kept out from now on` : `Mail from ${o.name} goes to ${o.to}. What they sent in the last 90 days is there too.`); };
+  document.addEventListener('ui:state', () => { if (ui.state === 'folder') mode = 'folder'; if (ui.state === 'nobody') waiting = []; if (ui.state === 'off') mode = 'in'; draw(); });
+})();
+</script>
+</body>
+</html>

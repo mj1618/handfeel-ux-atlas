@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form and code side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { height: 100vh; height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.bar h1 { margin: 0 auto 0 0; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.main { flex: 1; min-height: 0; display: flex; }
+@media (max-width: 640px) { .bar { padding: 8px 12px; } }
+/* code editor: a real text area with a coloured copy of its text underneath */
+.ed { --lh: 20px; background: var(--surface); font: 13px/var(--lh) var(--font-mono); overflow: auto; overscroll-behavior: contain; }
+.ed-row { display: flex; min-width: max-content; min-height: 100%; }
+.ed-gutter { position: sticky; left: 0; z-index: 2; flex: none; min-width: 44px; padding: 10px 10px 10px 8px; text-align: right; color: var(--text-muted); background: var(--surface); border-right: 1px solid var(--line); user-select: none; }
+.ed-gutter span { display: block; height: var(--lh); border-radius: 4px; padding: 0 4px; margin: 0 -4px; }
+.ed-gutter .is-now { color: var(--text); font-weight: 600; }
+.ed-gutter .is-bad { background: var(--bad); color: var(--surface); font-weight: 600; }
+.ed-gutter .is-warn { background: var(--warn); color: var(--surface); font-weight: 600; }
+.ed-in { position: relative; flex: 1; display: grid; }
+.ed-in > pre, .ed-in > textarea { grid-area: 1 / 1; margin: 0; padding: 10px 14px; border: 0; font: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.ed-in > pre { pointer-events: none; }
+.ed-in > textarea { position: relative; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: none; }
+.ed-in > textarea::placeholder { color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); }
+.ed-in > textarea::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.ed-marks { position: absolute; left: 14px; top: 10px; pointer-events: none; }
+.ed-marks i { position: absolute; height: var(--lh); border-bottom: 2px dotted var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); border-radius: 2px; }
+.ed-marks i.is-warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.ed-marks i.is-glow { border: 0; background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--info); font-weight: 600; } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); font-style: italic; } .t-f { color: var(--accent); } .t-v { color: var(--accent); }
+.ed-pop { position: fixed; margin: 0; inset: auto; padding: 4px; border: 0; width: min(380px, calc(100vw - 16px)); border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font: 13px/18px var(--font-ui); }
+.ed-pop [role=listbox] { max-height: 212px; overflow: auto; }
+.ed-pop [role=option] { display: flex; align-items: center; gap: 12px; min-height: 30px; padding: 4px 8px; border-radius: 6px; cursor: default; }
+.ed-pop [role=option] b { font: 500 13px/18px var(--font-mono); } .ed-pop [role=option] small { margin-left: auto; color: var(--text-muted); font-size: 12px; text-align: right; }
+.ed-pop [aria-selected=true] { background: var(--wash-accent); }
+.ed-pop p { margin: 4px 0 0; padding: 8px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 12px; } .ed-pop p code { display: block; color: var(--text); font: 12px/18px var(--font-mono); }
+@media (max-width: 640px) { .ed { --lh: 24px; font-size: 16px; } .ed-pop [role=option] { min-height: 44px; } }
+.main > section { flex: 1; min-width: 0; overflow: auto; } .main > section + section { border-left: 1px solid var(--line); display: flex; flex-direction: column; } .cd .ed { flex: 1; min-height: 160px; }
+.form { max-width: 480px; padding: 20px 24px 32px; margin: 0 auto; display: grid; gap: 20px; } .form .pr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .form .ui-field { min-width: 0; } .form [data-f] { border-radius: var(--r-md); } .is-lit { box-shadow: 0 0 0 6px var(--wash-accent); background: var(--wash-accent); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .extra { margin: 0; padding: 12px 14px; background: var(--bg); border-radius: var(--r-md); font-size: 13px; line-height: 20px; } .extra code { background: none; padding: 0; } .form[inert] { color: var(--text-muted); }
+.wait { margin: 16px 24px 0; } .foot { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; min-height: 37px; } #view { display: none; }
+.dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--bad); }
+@media (max-width: 640px) { #st { display: none; } }
+@media (max-width: 860px) { #view { display: inline-flex; order: 3; width: 100%; } #view button { flex: 1; } .app { height: auto; min-height: 100dvh; } .main > section + section { border-left: 0; } .main[data-view=form] .cd, .main[data-view=code] .fm { display: none; } .form { padding: 20px 16px; } .wait { margin: 16px 16px 0; } }
+button.ui-link { min-height: 24px; min-width: 24px; }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1>Express delivery</h1><span class="ui-small ui-muted" id="st">Saved</span><button class="ui-btn" id="undo" hidden>Undo all</button><button class="ui-btn ui-btn--primary" id="save">Save</button><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="form">Form</button><button aria-pressed="false" data-value="code">Code<i class="dot" id="dot" hidden></i></button></span></header>
+  <div class="main" data-view="form">
+    <section class="fm" aria-label="Form"><div class="ui-alert ui-alert--warn wait" id="wait" hidden role="status"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The form waits for the code</p><p id="waitt"></p></div><button class="ui-btn ui-btn--sm" id="goto">Show me</button></div><form class="form" id="form"></form></section>
+    <section class="cd" aria-label="Code"><div id="ed"></div><div class="foot" id="foot" aria-live="polite"></div></section>
+  </div>
+</main>
+<script>
+/* ---- code editor: colours, suggestions, marks; the browser's own undo keeps working ---- */
+const LANG = {
+  js: /(\/\/.*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`[^`]*`?)|\b(function|const|let|if|else|return|for|of|true|false|null|new|async|await)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\()/g,
+  json: /(\/\/.*)|("(?:[^"\\\n]|\\.)*(?:"(?!\s*:)|(?=\n|$)))|\b(true|false|null)\b|(-?\b\d[\d.]*)\b|($^)|("(?:[^"\\\n]|\\.)*")/g,
+  sql: /(--.*)|('(?:[^']|'')*'?)|\b(select|from|where|and|or|not|in|is|null|like|between|join|left|on|group|by|order|asc|desc|limit|as|update|set|delete|insert|into|values|having|distinct)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\()|(:\w+)/gi,
+  fx: /($^)|("[^"]*"?|'[^']*'?)|\b(and|or|not)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)(?=\s*\()|(\[[^\]]*\]?)/gi,
+  yaml: /(#.*)|("(?:[^"\\\n])*"?)|\b(true|false|null)\b|\b(\d[\d.]*)\b|($^)|([\w-]+)(?=:)/g
+};
+const colour = (text, lang) => {
+  let out = '', at = 0;
+  for (const m of text.matchAll(LANG[lang])) {
+    const i = [1, 2, 3, 4, 5, 6].find((n) => m[n] !== undefined);
+    out += ui.escape(text.slice(at, m.index)) + `<span class="t-${'csknfv'[[1, 2, 3, 4, 5, 6].indexOf(i)]}">${ui.escape(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return out + ui.escape(text.slice(at));
+};
+let edCount = 0;
+function codeEditor(host, o) {
+  const id = 'ed' + (++edCount);
+  host.classList.add('ed');
+  host.innerHTML = `<div class="ed-row">${o.lines === false ? '' : '<div class="ed-gutter" aria-hidden="true"></div>'}<div class="ed-in"><pre aria-hidden="true"></pre><div class="ed-marks" aria-hidden="true"></div><textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const $ = (s) => host.querySelector(s), ta = $('textarea'), pre = $('pre'), gut = $('.ed-gutter'), marks = $('.ed-marks');
+  ta.id = o.id || id; ta.setAttribute('aria-label', o.label); ta.value = o.value || ''; ta.readOnly = !!o.readOnly;
+  if (o.placeholder) ta.placeholder = o.placeholder;
+  if (o.describedby) ta.setAttribute('aria-describedby', o.describedby);
+  const pop = document.createElement('div');
+  pop.className = 'ed-pop'; pop.popover = 'manual'; pop.innerHTML = `<div role="listbox" id="${id}l" aria-label="Suggestions"></div><p hidden></p>`;
+  document.body.append(pop);
+  const list = pop.firstChild, info = pop.lastChild;
+  let issues = [], glow = [], items = [], from = 0, at = 0, free = false, timer, cw = 0;
+  const lineOf = (p) => ta.value.slice(0, p).split('\n').length - 1;
+  const place = (p) => { const l = ta.value.slice(0, p).split('\n'); return { l: l.length - 1, c: l.at(-1).length }; };
+  const lh = () => parseFloat(getComputedStyle(pre).lineHeight);
+  const wide = () => { const s = document.createElement('span'); s.textContent = '0'.repeat(50); pre.append(s); cw = s.getBoundingClientRect().width / 50; s.remove(); return cw; };
+  const paint = () => {
+    pre.innerHTML = colour(ta.value, o.lang) + (o.one ? ' ' : '\n');
+    const now = document.activeElement === ta ? lineOf(ta.selectionStart) : -1, bad = {};
+    for (const i of issues) bad[lineOf(i.a)] = i.kind || 'bad';
+    if (gut) gut.innerHTML = ta.value.split('\n').map((_, n) => `<span class="${bad[n] ? 'is-' + bad[n] : n === now ? 'is-now' : ''}">${n + 1}</span>`).join('');
+    wide(); const h = lh();
+    marks.innerHTML = [...glow.map((g) => ({ ...g, kind: 'glow' })), ...issues].map((i) => { const p = place(i.a); return `<i class="is-${i.kind || 'bad'}" style="left:${p.c * cw}px;top:${p.l * h}px;width:${Math.max(1, i.b - i.a) * cw}px"></i>`; }).join('');
+    ta.toggleAttribute('aria-invalid', issues.some((i) => i.kind !== 'warn')); if (ta.hasAttribute('aria-invalid')) ta.setAttribute('aria-invalid', 'true');
+  };
+  const lint = () => { issues = o.lint ? o.lint(ta.value) : []; paint(); o.onIssues && o.onIssues(issues); };
+  const shut = () => { if (pop.matches(':popover-open')) pop.hidePopover(); ta.removeAttribute('aria-activedescendant'); ta.setAttribute('aria-expanded', 'false'); };
+  const isOpen = () => pop.matches(':popover-open');
+  const pick = (n) => {
+    at = (n + items.length) % items.length;
+    [...list.children].forEach((x, i) => x.setAttribute('aria-selected', i === at));
+    list.children[at].scrollIntoView({ block: 'nearest' }); ta.setAttribute('aria-activedescendant', id + 'o' + at);
+    const t = items[at]; info.hidden = !t.info; info.innerHTML = t.info ? (t.sig ? `<code>${ui.escape(t.sig)}</code>` : '') + ui.escape(t.info) : '';
+  };
+  const suggest = (asked) => {
+    const r = !ta.readOnly && o.complete && ta.selectionStart === ta.selectionEnd && o.complete(ta.value, ta.selectionStart, asked);
+    if (!r || !r.items.length) return shut();
+    items = r.items.slice(0, 40); from = r.from;
+    list.innerHTML = items.map((t, i) => `<div role="option" id="${id}o${i}" aria-selected="false"><b>${ui.escape(t.label)}</b><small>${ui.escape(t.detail || '')}</small></div>`).join('');
+    if (!isOpen()) pop.showPopover();
+    ta.setAttribute('aria-expanded', 'true'); pick(0); stand();
+  };
+  const stand = () => {
+    if (!isOpen()) return;
+    const p = place(from), b = pre.getBoundingClientRect(), y = b.top + 10 + (p.l + 1) * lh() + 4, h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(b.left + 14 + p.c * cw - 12, innerWidth - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (y + h > innerHeight - 8 && y - h - lh() > 8 ? y - h - lh() - 8 : y) + 'px';
+  };
+  const insert = (text, a = ta.selectionStart, b = ta.selectionEnd) => {
+    ta.focus(); ta.setSelectionRange(a, b);
+    if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { ta.setRangeText(text, a, b, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+  };
+  const take = (n) => { const t = items[n], text = t.insert ?? t.label; shut(); insert(text, from, ta.selectionStart); if (t.back) { const p = ta.selectionStart - t.back; ta.setSelectionRange(p, p); } shut(); if (t.again) suggest(true); };
+  list.addEventListener('pointerdown', (e) => { e.preventDefault(); const x = e.target.closest('[role=option]'); if (x) take([...list.children].indexOf(x)); });
+  ta.setAttribute('aria-haspopup', 'listbox'); ta.setAttribute('aria-controls', id + 'l');
+  ta.addEventListener('input', (e) => { free = false; glow = []; if (o.keepIssues !== true) issues = []; paint(); o.onInput && o.onInput(ta.value); clearTimeout(timer); timer = setTimeout(lint, 350); if (e.inputType && e.inputType.startsWith('insert') && !/Paste|LineBreak/.test(e.inputType) || isOpen()) suggest(); });
+  ta.addEventListener('keydown', (e) => {
+    if (isOpen()) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return pick(at + (e.key === 'ArrowDown' ? 1 : -1)); }
+      if ((e.key === 'Enter' && !e.metaKey && !e.ctrlKey) || e.key === 'Tab') { e.preventDefault(); return take(at); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return shut(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') shut();
+    }
+    if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); shut(); return o.onRun && o.onRun(); }
+    if (e.key === ' ' && e.ctrlKey) { e.preventDefault(); return suggest(true); }
+    if (e.key === 'Escape') { free = true; ui.say('Tab now leaves the editor'); return; }
+    if (ta.readOnly) return;
+    const v = ta.value, a = ta.selectionStart, start = v.lastIndexOf('\n', a - 1) + 1;
+    if (e.key === 'Tab' && o.tab && !free) {
+      if (!e.shiftKey) { e.preventDefault(); insert('  '); }
+      else if (v.startsWith('  ', start)) { e.preventDefault(); insert('', start, start + 2); }
+    } else if (e.key === 'Enter' && !e.shiftKey && o.lang !== 'fx') {
+      const pad = v.slice(start).match(/^ */)[0].slice(0, a - start), open = /[{[(]\s*$/.test(v.slice(start, a));
+      e.preventDefault(); insert('\n' + pad + (open ? '  ' : ''));
+      host.scrollTop = Math.max(host.scrollTop, (lineOf(ta.selectionStart) + 2) * lh() - host.clientHeight + 14);
+    }
+  });
+  ta.addEventListener('blur', () => { setTimeout(() => document.activeElement !== ta && shut(), 0); free = false; paint(); o.onBlur && o.onBlur(); });
+  ta.addEventListener('focus', paint);
+  for (const k of ['keyup', 'pointerup']) ta.addEventListener(k, () => { if (gut) [...gut.children].forEach((s, n) => s.classList.toggle('is-now', n === lineOf(ta.selectionStart))); });
+  host.addEventListener('pointerdown', (e) => { if (e.target !== ta && !e.target.closest('textarea')) { e.preventDefault(); ta.focus(); } });
+  addEventListener('resize', () => { shut(); paint(); });
+  host.addEventListener('scroll', stand);
+  lint();
+  return {
+    ta, lint, insert, shut, place,
+    get value() { return ta.value; }, get issues() { return issues; },
+    set(v) { ta.value = v; shut(); lint(); },
+    replaceAll(v) { insert(v, 0, ta.value.length); },
+    issue(l) { issues = l; paint(); },
+    glow(l) { glow = l; paint(); },
+    go(a, b = a) { ta.focus(); ta.setSelectionRange(a, b); const p = place(a); host.scrollTop = Math.max(0, p.l * lh() - host.clientHeight / 2); host.scrollLeft = Math.max(0, p.c * cw - host.clientWidth + 120); paint(); }
+  };
+}
+/* reads JSON and says in words what is wrong and where */
+const readJson = (s) => {
+  let i = 0; const end = s.trimEnd().length; let last = 0;
+  const stop = (text, a, b, fix) => { throw { text, a, b: b || a + 1, fix }; };
+  const ws = () => { while (/\s/.test(s[i] || '')) i++; };
+  const str = () => { const a = i; i++; while (i < s.length && s[i] !== '"' && s[i] !== '\n') i += s[i] === '\\' ? 2 : 1; if (s[i] !== '"') stop('This text has no closing quote mark.', a, i, { at: i, put: '"', say: 'Add “"”' }); i++; last = i; return s.slice(a + 1, i - 1); };
+  const word = () => { const m = s.slice(i).match(/^[^\s,:{}[\]"]+/); return m ? m[0] : ''; };
+  const val = () => {
+    ws(); const a = i, c = s[i];
+    if (i >= s.length) stop('A value is missing at the end.', Math.max(0, end - 1), end);
+    if (c === '"') return str();
+    if (c === "'") { const b = s.indexOf("'", i + 1); stop('JSON needs double quote marks.', i, b < 0 ? i + 1 : b + 1, b < 0 ? null : { at: i, to: b + 1, put: '"' + s.slice(i + 1, b) + '"', say: 'Change them' }); }
+    if (c === '{') {
+      i++; const o = {}; ws(); if (s[i] === '}') { last = ++i; return o; }
+      for (;;) {
+        ws(); if (s[i] === '}') stop('There is a comma too many before “}”.', last - 1, last, { at: last - 1, to: last, put: '', say: 'Remove it' });
+        if (s[i] !== '"') { const w = word(); if (i >= s.length) stop('“{” is never closed.', a, a + 1, { at: end, put: '\n}', say: 'Add “}”' }); stop(`Names need double quote marks: "${w || '…'}".`, i, i + (w.length || 1), w && { at: i, to: i + w.length, put: `"${w}"`, say: 'Add them' }); }
+        const ka = i, k = str(); if (k in o) stop(`“${k}” is here twice. Only the last one would count.`, ka, i);
+        ws(); if (s[i] !== ':') stop(`A colon is missing after “${k}”.`, ka, last, { at: last, put: ':', say: 'Add “:”' }); i++; o[k] = val(); ws();
+        if (s[i] === ',') { last = ++i; continue; } if (s[i] === '}') { last = ++i; return o; }
+        if (i >= s.length) stop('“{” is never closed.', a, a + 1, { at: end, put: '\n}', say: 'Add “}”' });
+        stop('A comma is missing at the end of this line.', last - 1, last, { at: last, put: ',', say: 'Add the comma' });
+      }
+    }
+    if (c === '[') {
+      i++; const l = []; ws(); if (s[i] === ']') { last = ++i; return l; }
+      for (;;) { l.push(val()); ws(); if (s[i] === ',') { last = ++i; ws(); if (s[i] === ']') stop('There is a comma too many before “]”.', last - 1, last, { at: last - 1, to: last, put: '', say: 'Remove it' }); continue; } if (s[i] === ']') { last = ++i; return l; } if (i >= s.length) stop('“[” is never closed.', a, a + 1, { at: end, put: ']', say: 'Add “]”' }); stop('A comma is missing in this list.', last - 1, last, { at: last, put: ',', say: 'Add the comma' }); }
+    }
+    const w = word(); if (!w) stop('A value is missing here.', i, i + 1); i += w.length; last = i;
+    if (/^-?\d+(\.\d+)?$/.test(w)) return +w; if (/^(true|false|null)$/.test(w)) return JSON.parse(w);
+    const low = w.toLowerCase(); if (/^(true|false)$/.test(low)) stop(`Write ${low} in small letters.`, a, i, { at: a, to: i, put: low, say: 'Change it' });
+    stop('Text needs double quote marks.', a, i, { at: a, to: i, put: `"${w}"`, say: 'Add them' });
+  };
+  const v = val(); ws(); if (i < s.length) stop('This stands after the end. Remove it.', i, s.length); return v;
+};
+const $ = (s) => document.querySelector(s);
+const START = `{
+  "name": "Express delivery",
+  "active": true,
+  "price": 24,
+  "free_above": 300,
+  "carrier": "own-van",
+  "days": 1,
+  "order_before": "14:00",
+  "regions": ["VIC", "NSW"],
+  "label_template": "A6-express",
+  "retry": { "times": 3, "wait_minutes": 20 }
+}`;
+const F = [{ k: 'name', n: 'Name', t: 'text' }, { k: 'active', n: 'Offer it at checkout', t: 'switch' }, { k: 'price', n: 'Price', t: 'money', half: 1 }, { k: 'free_above', n: 'Free for orders over', t: 'money', half: 1, opt: 1 }, { k: 'carrier', n: 'Carrier', t: 'pick', of: [['own-van', 'Our own van'], ['post', 'Post'], ['courier', 'Courier']], half: 1 }, { k: 'days', n: 'Days to arrive', t: 'number', half: 1 }, { k: 'order_before', n: 'Same-day packing if ordered before', t: 'pick', of: ['12:00', '13:00', '14:00', '15:00', '16:00'].map((x) => [x, x]) }, { k: 'regions', n: 'Where', t: 'many', of: [['VIC', 'Victoria'], ['NSW', 'New South Wales'], ['QLD', 'Queensland'], ['TAS', 'Tasmania']] }];
+let saved = START, bad = null, obj = {};
+/* where the value of a name stands in the text, so that only it is replaced and the rest stays as typed */
+const spot = (t, key) => { let d = 0, i = 0; const str = () => { const a = i++; while (i < t.length && t[i] !== '"') i += t[i] === '\\' ? 2 : 1; i++; return a; }; while (i < t.length) { const c = t[i]; if (c === '"') { const a = str(), k = t.slice(a + 1, i - 1); if (d === 1 && /^\s*:/.test(t.slice(i)) && k === key) { i += t.slice(i).match(/^\s*:\s*/)[0].length; const v = i; let e = 0; while (i < t.length) { const x = t[i]; if (x === '"') { str(); continue; } if ('[{'.includes(x)) e++; if (']}'.includes(x) && --e < 0) break; if (x === ',' && !e) break; i++; } return { a, v, b: v + t.slice(v, i).trimEnd().length }; } continue; } if ('[{'.includes(c)) d++; if (']}'.includes(c)) d--; i++; } return null; };
+const wrongKind = (o) => { for (const f of F) { const v = o[f.k], n = f.n; if (v === undefined) { if (f.opt) continue; return { k: '', text: `“${f.k}” is missing. The form calls it ${n}.` }; } const s = f.t === 'switch' ? typeof v !== 'boolean' && 'has to be true or false' : ['money', 'number'].includes(f.t) ? (typeof v !== 'number' && !(f.opt && v === null)) && 'has to be a number, without quote marks' : f.t === 'text' ? typeof v !== 'string' && 'has to be text in quote marks' : f.t === 'pick' ? !f.of.some((x) => x[0] === v) && `can be ${f.of.map((x) => x[0]).join(', ')}` : (!Array.isArray(v) || v.some((x) => !f.of.some((y) => y[0] === x))) && `is a list of ${f.of.map((x) => x[0]).join(', ')}`; if (s) return { k: f.k, text: `“${f.k}” ${s}.` }; } return null; };
+const check = (t) => { try { const o = readJson(t); if (!o || typeof o !== 'object' || Array.isArray(o)) throw { text: 'The whole thing stands between { and }.', a: 0, b: 1 }; obj = o; const w = wrongKind(o); if (w) { const s = w.k && spot(t, w.k); return { text: w.text, a: s ? s.v : t.trimEnd().length - 1, b: s ? s.b : t.trimEnd().length }; } return null; } catch (e) { if (!('text' in e)) throw e; return e; } };
+$('#form').innerHTML = (() => { let h = '', open = false; for (const f of F) { const id = 'f-' + f.k, lab = `<label class="ui-label" for="${id}">${f.n}${f.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>`; if (f.half && !open) { h += '<div class="pr">'; open = true; } if (!f.half && open) { h += '</div>'; open = false; }
+  h += f.t === 'switch' ? `<label class="ui-choice" data-f="${f.k}"><input class="ui-switch" type="checkbox" role="switch" id="${id}"><span>${f.n}</span></label>` : f.t === 'many' ? `<fieldset class="ui-choices" data-f="${f.k}"><legend>${f.n}</legend>${f.of.map(([v, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${v}"><span>${t}</span></label>`).join('')}</fieldset>` : `<div class="ui-field" data-f="${f.k}">${lab}${f.t === 'pick' ? `<span class="ui-select"><select id="${id}">${f.of.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></span>` : f.t === 'money' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${id}" inputmode="decimal"></div>` : `<input class="ui-input" id="${id}" ${f.t === 'number' ? 'inputmode="numeric"' : ''}>`}</div>`; } return h + '<p class="extra" id="extra"></p>'; })();
+const fill = () => { for (const f of F) { const v = obj[f.k], el = $('#f-' + f.k); if (f.t === 'many') document.querySelectorAll(`[data-f="${f.k}"] input`).forEach((c) => { c.checked = (v || []).includes(c.value); }); else if (f.t === 'switch') el.checked = !!v; else if (document.activeElement !== el) el.value = v ?? ''; } const more = Object.keys(obj).filter((k) => !F.some((f) => f.k === k)); $('#extra').hidden = !more.length; $('#extra').innerHTML = `${more.length} setting${more.length > 1 ? 's are' : ' is'} only in the code and stay${more.length > 1 ? '' : 's'} as ${more.length > 1 ? 'they are' : 'it is'}: ${more.map((k) => `<button type="button" class="ui-link" data-more="${ui.escape(k)}">${ui.escape(k)}</button>`).join(', ')}`; };
+const after = () => { const line = bad && 'Line ' + (ed.place(bad.a).l + 1); $('#wait').hidden = !bad; $('#form').inert = !!bad; $('#dot').hidden = !bad; $('#waitt').textContent = bad ? `${line}: ${bad.text}` : ''; $('#foot').innerHTML = bad ? `<span class="ui-error"><i data-ui-icon="alert sm"></i><span>${ui.escape(`${line}: ${bad.text}`)} ${bad.fix ? `<button type="button" class="ui-link" id="fix">${ui.escape(bad.fix.say)}</button>` : ''}</span></span>` : '<span class="ui-muted">JSON. Change either side, the other follows.</span>'; if ($('#fix')) $('#fix').onclick = () => { const x = bad.fix; ed.insert(x.put, x.at, x.to ?? x.at); ed.lint(); }; if (!bad) fill(); const ch = ed.value !== saved; $('#st').textContent = ch ? 'Not saved yet' : 'Saved'; $('#undo').hidden = !ch; };
+let ed = null; ed = codeEditor($('#ed'), { lang: 'json', label: 'Settings as JSON', value: START, tab: true, lint: (t) => { bad = check(t); return bad ? [bad] : []; }, onIssues: () => ed && after() });
+ed.lint();
+const put = (k, v) => { const t = ed.value, s = spot(t, k), j = Array.isArray(v) ? `[${v.map((x) => JSON.stringify(x)).join(', ')}]` : JSON.stringify(v); let n; if (s) n = t.slice(0, s.v) + j + t.slice(s.b); else { const e = t.lastIndexOf('}'), h = t.slice(0, e).trimEnd(); n = `${h}${h.endsWith('{') ? '' : ','}\n  "${k}": ${j}\n${t.slice(e)}`; } ed.set(n); lit(k); };
+const lit = (k) => { const s = spot(ed.value, k); ed.glow(s ? [{ a: s.a, b: ed.value.slice(s.a, s.b).includes('\n') ? s.v : s.b }] : []); if (s) { const l = ed.place(s.a).l, h = $('#ed'); h.scrollTop = Math.max(0, l * 20 - h.clientHeight / 2); } };
+$('#form').addEventListener('input', (e) => { const f = F.find((x) => x.k === e.target.closest('[data-f]').dataset.f), el = e.target; if (f.t === 'many') put(f.k, f.of.map((x) => x[0]).filter((v) => $(`[data-f="${f.k}"] [value="${v}"]`).checked)); else if (f.t === 'switch') put(f.k, el.checked); else if (['money', 'number'].includes(f.t)) { const v = el.value.trim(), n = Number(v); const no = v === '' ? !f.opt : isNaN(n) || n < 0; el.toggleAttribute('aria-invalid', no); if (no) { el.setAttribute('aria-invalid', 'true'); return; } put(f.k, v === '' ? null : n); } else put(f.k, el.value); });
+$('#form').addEventListener('focusin', (e) => { const f = e.target.closest('[data-f]'); if (f) lit(f.dataset.f); }); $('#form').addEventListener('focusout', (e) => { ed.glow([]); if (e.target.getAttribute('aria-invalid')) { const f = F.find((x) => x.k === e.target.closest('[data-f]').dataset.f); e.target.removeAttribute('aria-invalid'); e.target.value = obj[f.k] ?? ''; ui.toast(`${f.n} needs a number, so it went back to ${obj[f.k] ?? 'empty'}.`, { kind: 'warn' }); } });
+$('#form').onsubmit = (e) => e.preventDefault();
+const view = (v) => { $('.main').dataset.view = v; document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); if (v === 'code') ed.lint(); };
+$('#view').addEventListener('ui:change', (e) => view(e.detail.value)); $('#goto').onclick = () => { view('code'); ed.go(bad.a, bad.b); };
+$('#extra').onclick = (e) => { const b = e.target.closest('[data-more]'); if (b) { view('code'); const s = spot(ed.value, b.dataset.more); ed.go(s.a, s.b); } };
+document.addEventListener('selectionchange', () => { if (document.activeElement !== ed.ta || bad) return; const p = ed.ta.selectionStart, k = F.find((f) => { const s = spot(ed.value, f.k); return s && p >= s.a && p <= s.b; }); document.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('is-lit', !!k && x.dataset.f === k.k)); }); ed.ta.addEventListener('blur', () => document.querySelectorAll('.is-lit').forEach((x) => x.classList.remove('is-lit')));
+$('#save').onclick = () => { if (bad) { view('code'); ed.go(bad.a, bad.b); ui.toast('Not saved. Fix the marked line first.', { kind: 'warn' }); return; } saved = ed.value; after(); $('#st').textContent = 'Saved just now'; };
+$('#undo').onclick = () => { const was = ed.value; ed.set(saved); ui.toast('Back to the last saved version', { action: 'Undo', onAction: () => ed.set(was) }); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'broken-code') ed.set(START.replace('"free_above": 300,', '"free_above": 300')); if (s === 'code') { view('code'); ed.set(START); const p = START.indexOf('"price"') + 3; ed.go(p); } if (s === 'wrong-value') ed.set(START.replace('"price": 24', '"price": "24 dollars"')); });
+</script>
+</body>
+</html>

@@ -4,18 +4,19 @@
 Know that your work is safe and that nobody else is changing the same thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: offline indicator, connection lost, reconnecting banner, sync status, offline queue, outbox, collision detection, presence, edit lock, record locking, collaboration cursors, multiplayer cursors, live updates, new version available, reload to update, real-time updates.
+8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: offline indicator, connection lost, reconnecting banner, sync status, offline queue, outbox, collision detection, presence, edit lock, record locking, collaboration cursors, multiplayer cursors, live updates, new version available, reload to update, real-time updates, offline drafts, unsent reports, offline forms, offline mode, saved on this device, offline work queue.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If any web app, and changes cannot be made offline: **Offline banner** (`offline-banner`). It says what still works and stops people from typing into nothing.
-- If people work where the signal is poor, on site or on the road: **Offline queue indicator** (`waiting-to-send`). Work goes on, and everybody can see what has not left the device.
+- If people change shared records where the signal is poor, on site or on the road: **Offline queue indicator** (`waiting-to-send`). Work goes on, and everybody can see what has not left the device.
 - If you release often and people keep the tab open for days: **New version available prompt** (`newer-version-waiting`). They reload when it suits them, without losing text.
 - If a list changes while people read it or press things in it: **Show new updates button** (`show-new-updates`). Rows never move under the pointer, and nothing new is missed.
 - If two people could answer the same message or handle the same case: **Collision warning** (`colleague-is-on-it`). A warning is enough: most people step back when they see a name.
 - If two versions of one record would do harm, and they cannot be merged: **Edit lock with take over** (`edit-lock`). Only one person can type, so there is nothing to merge.
 - If people arrange or draw something together at the same moment: **Live cursors** (`pointers-and-people`). The pointer shows what somebody means, faster than words.
+- If people write whole reports or forms without a signal and check them before they go: **Offline drafts** (`work-made-offline`). They keep half-finished work and decide when it is sent. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Collision warning | Is somebody answering this? | A name above your reply | Only if they sent first | Live presence, check on send | Same, faces in the list | Medium |
 | Show new updates button | What did others change? | A button with a count | No | Live changes, held back | Same, one full-width strip | Medium |
 | Offline queue indicator | Has my work arrived? | A count that opens a list | No | Storage on device, ordered sending | Made for it | High |
+| Offline drafts | What have I not sent? | A list of your drafts | No | Storage on device, a form | Made for it | Medium to high |
 | Edit lock with take over | May I edit this now? | A read-only form with a name | Yes, until it is free | Locks that expire by themselves | Same, buttons side by side | Medium |
 | Live cursors | Where are the others? | Named pointers that move | No | Live positions, many per second | Look and follow, few pointers | High |
 
@@ -56,12 +58,17 @@ The list stays still. “Show 7 updates” brings in what others changed, and ma
 “4 changes waiting” opens to show what has not been sent, and counts down when it goes. Best for: Work on the move: site visits, stock counts, deliveries, tills, notes on a phone. Avoid when: A change must be checked at once, such as the last seat or a bank balance.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/waiting-to-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/waiting-to-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/waiting-to-send.html)
 
-### 6. Edit lock with take over (`edit-lock`)
+### 6. Offline drafts (`work-made-offline`)
+
+Reports written without a signal wait in a list on the device; finish and send them later. Best for: Whole things made on the move and checked before they go: site reports, inspections, visit notes, orders, meter readings. Avoid when: People make small changes to records that already exist. They should go by themselves: use the queue indicator.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/work-made-offline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/work-made-offline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/work-made-offline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/work-made-offline.html)
+
+### 7. Edit lock with take over (`edit-lock`)
 
 One person edits; the others see the form as read-only and can ask or take over. Best for: Contracts, articles, price lists, case notes: records one person should finish before the next. Avoid when: Edits are short and many: people would wait for each other all day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/edit-lock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/edit-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/edit-lock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/edit-lock.html)
 
-### 7. Live cursors (`pointers-and-people`)
+### 8. Live cursors (`pointers-and-people`)
 
 Everybody’s pointer moves over the page with a name; press a face to follow it. Best for: Plans, boards, slides and drawings that a few people arrange at the same moment. Avoid when: Forms, tables and records, where a frame round the field says more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/pointers-and-people.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/pointers-and-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/previews/pointers-and-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/sync-presence/pointers-and-people.html)
@@ -77,9 +84,10 @@ Everybody’s pointer moves over the page with a name; press a face to follow it
 - Warning only at the start. The check that counts is the one when you press Send or Save.
 - Turning everything grey when offline without saying what still works.
 - Reading every small movement of others out to screen reader users.
+- Keeping work on the device without saying that it is only there. A lost phone then loses a week of reports.
 
 ## Often used with it
 
-[Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md)
+[Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [File and document lists](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists.md), [Read-only and disabled forms](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sync-presence. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.json

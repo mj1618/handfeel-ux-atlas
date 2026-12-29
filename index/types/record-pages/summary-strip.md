@@ -88,6 +88,7 @@ Two columns and three rows, all visible under the name and the two buttons, with
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - Alternative to [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
 - Alternative to [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md) in Project home pages: Four big figures: done, late, launch date, budget. Press one to see what is behind it.
+- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
 
 ## Tested by agents, not by people
 

@@ -4,7 +4,7 @@
 Show people what is wrong in a form and how to fix it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors, duplicate detection, possible duplicates, similar records, save as draft, incomplete record, required to publish, stage required fields.
+8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors, duplicate detection, possible duplicates, similar records, save as draft, incomplete record, required to publish, stage required fields, non-blocking warning, validation warning, warning you may ignore, warning that lets you go on, validation vs warning, overridable error, address warning.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the form is longer than one screen, folds, or is public: **Error summary with links** (`list-that-jumps`). One list names every problem and links to it. Keep the inline messages too.
 - If staff create customers, contacts or tickets that may already be on file: **Duplicate check while creating** (`duplicate-check`). They see the match before the rest is typed, not after Save.
 - If one value must meet three or more rules, such as a password: **Requirements checklist** (`rules-that-tick-off`). The rules are readable before the first try.
-- If the value is unusual but could be right: **Non-blocking warning** (`warn-but-allow`). A hard error would block the rare true case.
+- If the value is unusual but could be right: **Warning you may ignore (non-blocking)** (`warn-but-allow`). A hard error would block the rare true case.
 - If answers come in over days, but one step needs them all: **Save as draft, required to send** (`save-now-send-later`). A gap holds back Send, never the work done so far.
 - If two answers must agree, such as start and end date: **Cross-field validation** (`rules-between-fields`). Neither is wrong alone, so one message belongs to both.
 - If many rows are sent at once and a few look wrong: **Partial submit with held rows** (`hold-only-the-doubtful`). The good rows go through and nobody waits for the odd ones.
@@ -26,7 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Error summary with links | After Save | Top list, plus each field | No | Yes, best choice | Medium |
 | Duplicate check while creating | After a pause in typing | Beside the form | Yes, unless the email matches | Yes | High: needs a matching search |
 | Requirements checklist | While typing | Checklist under the field | No | One field only | Low |
-| Non-blocking warning | On leaving the field | Under the field | Yes, after pressing Keep | Yes | Medium: needs usual values |
+| Warning you may ignore (non-blocking) | On leaving the field | Under the field | Yes, after pressing Keep | Yes | Medium: needs usual values |
 | Save as draft, required to send | Tags at once, errors on Send | On labels and beside Send | Yes, Save works with gaps | Yes | Medium: rules per step |
 | Cross-field validation | When both are filled in | Between the two fields | No | Yes | Medium: repairs per rule |
 | Partial submit with held rows | While the batch runs | List above the table | Yes, for all others | For batches, not forms | High: status per row |
@@ -53,7 +53,7 @@ Existing records that match appear beside the form as you type. Pick one instead
 The rules stand under the field and tick themselves off as you type. Best for: New passwords, and any single value that must meet three or more rules. Avoid when: One or two simple limits: a line of help under the field does it. In the test: You know the rules before you start and watch them get done as you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html)
 
-### 5. Non-blocking warning (`warn-but-allow`)
+### 5. Warning you may ignore (non-blocking) (`warn-but-allow`)
 
 An unusual value gets a warning with two buttons: change it or keep it. Best for: Values that are odd but possible: amounts, prices, dates, quantities. Avoid when: The rule is absolute, or most values would set it off. A warning that is always there is not read. In the test: It asks a fair question, shows the usual figure, and takes yes for an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html)
@@ -97,7 +97,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for An ordinary form that fits on one or two screens: **Inline validation on blur**. The fault was read without a press and repaired with one. An own mistake was named on leaving the field, where the summary said nothing until Save.
 - Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared and saved in five presses at both widths, and none was missed. The list and Next one do the searching that inline messages leave to you.
 - Best for A new password, or one value with several rules: **Requirements checklist**. Every goal was reached with at most two presses and an ease of 7. Two missed rules were solved with one new value, because each said what was missing.
-- Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and letters or a value over the limit had no way past.
+- Best for An amount, date or quantity that is odd but possible: **Warning you may ignore (non-blocking)**. One press to change it or to keep it, and letters or a value over the limit had no way past.
 - Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press. Three clashes took four presses at both widths, Create included.
 - Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent all but the odd ones. The three odd ones needed four more presses and stopped nobody else.
 - Best for Staff adding customers, contacts or tickets that may exist already: **Duplicate check while creating**. Two presses ended with one record instead of two, and a match that came too late was named after saving. No other option here notices that a well-formed entry is already on file.
@@ -116,7 +116,7 @@ Goals:
 | Error summary with links | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.6 | 0 |
 | Duplicate check while creating | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.6 | 0 |
 | Requirements checklist | 5/5 | 1.2 | 5/5 | 7 | 5/5 | 1.2 | 5/5 | 7 | 0 |
-| Non-blocking warning | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
+| Warning you may ignore (non-blocking) | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
 | Save as draft, required to send | 5/5 | 2.4 | 5/5 | 7 | 5/5 | 2.4 | 5/5 | 7 | 0 |
 | Cross-field validation | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.8 | 0 |
 | Partial submit with held rows | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |

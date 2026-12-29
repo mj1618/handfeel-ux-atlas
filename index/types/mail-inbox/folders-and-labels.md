@@ -3,7 +3,7 @@
 
 Put a mail in one folder, give it any number of labels, and find it by either in the side menu.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work mail that belongs to jobs, customers or cases and is looked for again weeks later

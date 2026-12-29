@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online waiting room before a sale</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.count { font: var(--fw-strong) 72px/80px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .say { font-size: 18px; line-height: 26px; } .ui-progress { width: 100%; margin: 20px 0 8px; } .facts { margin: 24px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .left { margin-top: 24px; } .left li > :first-child { color: var(--text); } .gone { color: var(--text-muted); }
+@media (max-width: 480px) { .count { font-size: 56px; line-height: 64px; } }
+</style>
+</head>
+<body>
+<main class="page is-slim"><p class="fine" style="margin-bottom:20px">Winter Proms at Harbour Hall, Sat 27 February 2027</p><div id="v"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const every = (ms, fn) => setInterval(() => { if (!hf.paused) fn(); }, ms);
+let wait = 252, pos = s === 'nearly' ? 34 : 2418, first = 2418, hold = 600, view = { queue: 'queue', nearly: 'queue', paused: 'queue', 'your-turn': 'turn', 'sold-out': 'out', 'too-late': 'lost' }[s] || 'before', mail = false;
+const stay = (t) => `<ul class="facts">${t.map(([i, x]) => `<li>${ui.icon(i)}<span>${x}</span></li>`).join('')}</ul>`, ring = () => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="mail" ${mail ? 'checked' : ''}><span class="ui-choice__text"><span>Also text me when it is my turn</span><span class="ui-small ui-muted">To the phone ending in 418. You then have 10 minutes.</span></span></label>`;
+const left = () => `<div class="left"><h2>Still available</h2><ul class="pairs" style="margin-top:8px"><li><span>Stalls, $85.00</span><span>Few left</span></li><li><span>Circle, $60.00</span><span>Many</span></li><li><span>Gallery, $35.00</span><span class="gone">Sold out</span></li></ul></div>`;
+const V = {
+  before: () => `<h1 class="say"><b>The sale opens at 10:00 am</b></h1><p class="count" role="timer" id="t">${mmss(wait)}</p><p class="say">You are in the waiting room. There is nothing to press.</p>${stay([['users', 'At 10:00 everybody here gets a place by chance. Being early does not help, being late does.'], ['refresh', 'Keep this page open. It moves on by itself, so do not reload it.'], ['card', 'Have your card ready. You can buy up to 6 tickets.']])}${ring()}`,
+  queue: () => `<h1 class="say"><b>${s === 'paused' ? 'The queue stands still for a moment' : 'You are in the queue'}</b></h1><p class="count" id="t">${pos.toLocaleString('en-AU')}</p><p class="say">people are before you. ${s === 'paused' ? 'The payment service has a fault. You keep your place, and we start again as soon as it works.' : `<b id="m">${mins()}</b>`}</p><progress class="ui-progress ui-progress--thick" id="p" max="${first}" value="${first - pos}" aria-label="Way through the queue"></progress><p class="fine">Your place: ${first.toLocaleString('en-AU')}. Checked just now. Reloading or a second tab does not change it.</p>${left()}<div style="margin-top:24px">${ring()}</div>`,
+  turn: () => `<h1 class="count" style="font-size:40px;line-height:48px" tabindex="-1">It is your turn</h1><p class="say" style="margin-top:8px">Go in within <b class="ui-num" id="t">${mmss(hold)}</b>. After that the next person gets your turn.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="in" type="button">Choose tickets</button><button class="ui-btn ui-btn--xl" id="give" type="button">Give up my turn</button></div>${left()}`,
+  out: () => `<h1 class="count" style="font-size:32px;line-height:40px" tabindex="-1">All tickets are sold</h1><p class="say" style="margin-top:8px">There were 312 people before you. You can stop waiting.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="list">Tell me if tickets come back</button></div><p class="fine" style="margin-top:16px">Tickets that people return go to this list first. There is no other date.</p>`,
+  lost: () => `<h1 class="count" style="font-size:32px;line-height:40px" tabindex="-1">Your turn has passed</h1><p class="say" style="margin-top:8px">It was yours from 10:14 to 10:24 am. You can queue again, with 1,120 people before you.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="again" type="button">Queue again</button></div>`,
+  in: () => `<h1 class="count" style="font-size:32px;line-height:40px" tabindex="-1">You are in</h1><p class="say" style="margin-top:8px">Now the ticket page opens. Your 10 minutes to choose start there.</p>`,
+};
+function mins() { const m = Math.ceil(pos / 170); return m > 1 ? `About ${m} minutes.` : 'Less than a minute.'; }
+function go(v) { view = v; $('#v').innerHTML = V[v](); const h = $('h1[tabindex]'); if (h) { h.focus(); ui.settle($('#v')); } ui.say($('h1').textContent); }
+$('#v').addEventListener('change', (e) => { if (e.target.id === 'mail') mail = e.target.checked; });
+$('#v').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'in') go('in'); if (b.id === 'give') go('lost'); if (b.id === 'again') { first = pos = 1120; go('queue'); } if (b.id === 'list') { b.outerHTML = `<span class="ui-btn ui-btn--done ui-btn--xl">${ui.icon('check')}We text you</span>`; } });
+$('#v').innerHTML = V[view]();
+every(1000, () => { if (view === 'before') { if (--wait < 1) return go('queue'); $('#t').textContent = mmss(wait); } if (view === 'turn') { if (--hold < 1) return go('lost'); $('#t').textContent = mmss(hold); } });
+every(3000, () => { if (view !== 'queue' || s === 'paused') return; pos -= s === 'nearly' ? 6 : 9 + pos % 7; if (pos < 1) return go('turn'); $('#t').textContent = pos.toLocaleString('en-AU'); $('#m').textContent = mins(); $('#p').value = first - pos; });
+</script>
+</body>
+</html>

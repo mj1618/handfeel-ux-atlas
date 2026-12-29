@@ -95,6 +95,7 @@ The steps come first, with what was asked and Ask for a change below them. Answe
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
+- Alternative to [Rule written in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/rule-in-plain-words.md) in Mail rules, spam and away replies: Write what should happen in one sentence, then press the messages it got wrong.
 
 ## Tested by agents, not by people
 

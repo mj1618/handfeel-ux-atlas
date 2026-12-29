@@ -81,6 +81,7 @@ The cards become rows with the picture on the left. Choosing a file opens the fi
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
 - [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- Alternative to [Create first project wizard](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/first-project-with-help.md) in First-run questions and templates: Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic svg { width: 32px; height: 32px; fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  /* ---- this option ---- */
+  .headrow { display: grid; grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr); gap: 16px; margin-bottom: 20px; } .headrow > * { min-width: 0; }
+  .sheet { width: 100%; border-collapse: collapse; } .sheet th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line-press); }
+  .sheet td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); height: 52px; } .sheet .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .sheet th:last-child, .sheet td:last-child { padding-right: 0; }
+  .sheet .g th { padding-top: 24px; font-size: var(--fs-14); font-weight: var(--fw-strong); color: var(--text); border-bottom-color: var(--line); }
+  .sheet tr.on td { background: var(--wash-accent); } .amt { width: 76px; text-align: right; } .p { display: flex; gap: 12px; align-items: center; } .p .pic { width: 36px; height: 36px; } .p > div { min-width: 0; }
+  .sizes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .sizes label { display: grid; gap: 2px; text-align: center; font-size: var(--fs-12); color: var(--text-muted); } .sizes .amt { width: 60px; text-align: center; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 12px 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot__t { margin-left: auto; text-align: right; } .foot__t b { display: block; font-size: var(--fs-20); line-height: 28px; }
+  html { --bar-bottom: 84px; } .foot[hidden] { display: none; }
+  @media (max-width: 720px) { .headrow { grid-template-columns: 1fr 1fr; } .headrow > :first-child { grid-column: 1 / -1; } .sheet thead, .sheet .price, .sheet .last, .sheet .sum { display: none; } .sheet, .sheet tbody { display: block; } .sheet tr { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); } .sheet td { border: 0; height: auto; padding: 10px 0; } .sheet .name { flex: 1; min-width: 0; } .sheet tr.on td { background: none; } .sheet tr.mx { flex-wrap: wrap; } .sheet tr.mx .in { flex-basis: 100%; padding-top: 0; } .sizes { justify-content: flex-start; } .foot { gap: 12px; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); margin-bottom: calc(var(--sp-10) * -1); } .foot__t { margin-left: 0; margin-right: auto; order: -1; text-align: left; } .foot .only { position: absolute; bottom: 100%; left: 0; right: 0; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+  @media (min-width: 721px) { .only-m { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#orders" aria-label="Back to orders"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">Order sheet</h1></header>
+<main class="wrap">
+  <div id="form">
+    <div class="headrow">
+      <div class="ui-field"><label class="ui-label" for="cust">Customer</label><span class="ui-select"><select id="cust"></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="when">Deliver on</label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="find">Jump to a product</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name or code" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    </div>
+    <table class="sheet"><thead><tr><th>Product</th><th class="n">Last time</th><th class="n">Price</th><th class="n">Amount</th><th class="n" style="width:96px">Total</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="ui-muted" id="none" hidden style="padding:24px 0"></p>
+  </div>
+  <div class="foot" id="foot"><label class="ui-choice only"><input class="ui-check" type="checkbox" id="only"><span id="only-t"></span></label><div class="foot__t"><b class="ui-num" id="sum"></b><small class="ui-small ui-muted">With GST, delivery free</small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go">Place order</button></div>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the shop: Northside Supplies sells to cafes, schools and offices */
+  const ART = { cup: '<path d="M11 13h18l-3 20H14z"/><path d="M9 9h22v4H9z"/><path d="M12 19h16l-1 7H13z" fill="none"/>', lid: '<ellipse cx="20" cy="22" rx="14" ry="6"/><path d="M10 18c0-3 4-5 10-5s10 2 10 5"/>', apron: '<path d="M15 8h10l2 9 5 2v15H8V19l5-2z"/><path d="M15 8c0-4 10-4 10 0M14 25h12v6H14z" fill="none"/>', shirt: '<path d="M14 8l-9 5 4 7 4-2v15h14V18l4 2 4-7-9-5c-1 4-11 4-12 0z"/>', bag: '<path d="M11 11h18v23H11z"/><path d="M11 11l2-5h14l2 5M15 18h10v8H15z"/>', carton: '<path d="M12 14h16v20H12z"/><path d="M12 14l4-7h8l4 7M12 14h16" /><path d="M16 21h8" />', box: '<path d="M6 15l14-6 14 6v14l-14 6-14-6z"/><path d="M6 15l14 6 14-6M20 21v14" fill="none"/>', bottle: '<path d="M16 5h8v5l3 5v19H13V15l3-5z"/><path d="M13 20h14v8H13z"/>', towel: '<path d="M9 9h22v23H9z"/><path d="M9 26h22M9 29h22M16 9v17" fill="none"/>', glass: '<path d="M12 8h16l-2 26H14z"/><path d="M13 18h14" fill="none"/>' };
+  const pic = (k) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 40 40">${ART[k] ?? ART.box}</svg></span>`;
+  /* id, name, group, picture, words people use, versions: [code, version, price, in stock] */
+  const PRODUCTS = [
+    ['cup', 'Paper cup, sleeve of 50', 'Cups and packaging', 'cup', 'cups coffee takeaway', [['CUP-08', '8 oz', 9.5, 140], ['CUP-12', '12 oz', 11, 96], ['CUP-16', '16 oz', 12.5, 0]]],
+    ['lid', 'Lid for paper cups, sleeve of 50', 'Cups and packaging', 'lid', 'lids', [['LID-S', '8 oz size', 6, 120], ['LID-L', '12 and 16 oz size', 6.5, 88]]],
+    ['box', 'Takeaway box, pack of 100', 'Cups and packaging', 'box', 'boxes food container', [['BOX-100', '', 27.5, 64]]],
+    ['bean', 'House blend coffee beans, 1 kg', 'Coffee and milk', 'bag', 'espresso bean bags', [['BEAN-1', '', 38, 52]]],
+    ['oat', 'Oat milk, carton of 6', 'Coffee and milk', 'carton', 'oatmilk milk cartons', [['OAT-6', '', 21, 40]]],
+    ['filt', 'Filter papers, pack of 100', 'Coffee and milk', 'towel', 'filters paper', [['FILT-100', '', 12, 35]]],
+    ['apron', 'Canvas apron', 'Staff wear', 'apron', 'aprons', [['APR-BLK', 'Black', 32, 22], ['APR-NVY', 'Navy', 32, 9]]],
+    ['shirt', 'Staff T-shirt, black', 'Staff wear', 'shirt', 't-shirts tshirts tee tees shirts', [['TEE-S', 'S', 18, 30], ['TEE-M', 'M', 18, 41], ['TEE-L', 'L', 18, 26], ['TEE-XL', 'XL', 18, 4]]],
+    ['dish', 'Dish liquid, 5 litres', 'Cleaning', 'bottle', 'detergent soap washing', [['DISH-5', '', 18.9, 27]]],
+    ['towel', 'Cotton tea towels, pack of 10', 'Cleaning', 'towel', 'teatowels cloths', [['TOW-10', '', 24, 33]]],
+    ['glass', 'Water glass 300 ml, box of 12', 'Tableware', 'glass', 'glasses tumblers tumbler', [['GLS-12', '', 44, 14]]]
+  ].map(([id, name, group, art, words, v]) => ({ id, name, group, art, words, versions: v.map(([sku, version, price, stock], i) => ({ sku, version, price, stock, code: '93001' + String(48210 + id.length * 731 + sku.charCodeAt(0) * 97 + i * 13).padStart(8, '0') })) }));
+  const SKU = new Map(PRODUCTS.flatMap((p) => p.versions.map((v) => [v.sku, { ...v, p, name: p.name, art: p.art, full: p.name + (v.version ? ', ' + v.version : '') }])));
+  const stockText = (v) => v.stock ? `${v.stock} in stock` : 'None in stock, more on 11 Jan';
+  const CUSTOMERS = [
+    { id: 'juniper', name: 'Juniper Lane Cafe', person: 'Amara Okafor', mail: 'amara@juniperlane.example', phone: '03 5550 0171', at: '18 Juniper Lane, Brunswick 3056', terms: '30 days', owes: 0 },
+    { id: 'bell', name: 'Bellbird Primary School', person: 'Tom Hadley', mail: 'office@bellbird.example', phone: '03 5550 0126', at: '2 Orchard Road, Preston 3072', terms: '30 days', owes: 412.5 },
+    { id: 'hart', name: 'Hartwell Dental', person: 'Priya Nair', mail: 'reception@hartwell.example', phone: '03 5550 0188', at: 'Level 2, 40 Station Street, Fairfield 3078', terms: 'Pays by card', owes: 0 },
+    { id: 'river', name: 'Riverside Community Centre and Function Rooms Incorporated', person: 'Marguerite Delacroix-Whitfield', mail: 'bookings@riversidecentre.example', phone: '03 5550 0140', at: '101 Esplanade, Warrandyte 3113', terms: '14 days', owes: 1864, late: 1240 }
+  ];
+
+  /* ---- this option ---- */
+  const LAST = { juniper: { 'CUP-12': 6, 'LID-L': 6, 'BEAN-1': 4, 'OAT-6': 3, 'DISH-5': 1 }, bell: { 'CUP-08': 10, 'TOW-10': 1, 'TEE-S': 6, 'TEE-M': 8, 'TEE-L': 4 }, hart: { 'BEAN-1': 1 }, river: { 'GLS-12': 4, 'BOX-100': 5 } };
+  let who = 'juniper', q = {}, no = 4183;
+  by('cust').innerHTML = CUSTOMERS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  const box = (v, lab) => `<input class="ui-input amt" inputmode="numeric" maxlength="4" autocomplete="off" data-sku="${v.sku}" value="${q[v.sku] || ''}" aria-label="Amount of ${esc(lab)}">`;
+  const groups = [...new Set(PRODUCTS.map((p) => p.group))], total = () => Object.entries(q).reduce((a, [s, n]) => a + SKU.get(s).price * n, 0) * 1.1, count = () => Object.values(q).filter(Boolean).length;
+  function draw() {
+    by('rows').innerHTML = groups.map((g) => `<tr class="g" data-g="${g}"><th colspan="5" scope="colgroup">${g}</th></tr>` + PRODUCTS.filter((p) => p.group === g).map((p) => p.id === 'shirt'
+      ? `<tr class="mx" data-row="${p.versions.map((v) => v.sku).join(' ')}" data-find="${esc(p.name + ' ' + p.words + ' ' + p.versions.map((v) => v.sku).join(' '))}"><td class="name"><div class="p">${pic(p.art)}<div>${esc(p.name)}<div class="ui-small ui-muted">By size, ${money(18)} each</div></div></div></td><td class="in" colspan="3"><div class="sizes">${p.versions.map((v) => `<label>${v.version}${box(v, p.name + ', size ' + v.version)}</label>`).join('')}</div><div class="ui-small warn n" data-w></div></td><td class="n sum" data-t></td></tr>`
+      : p.versions.map((v) => { const f = SKU.get(v.sku); return `<tr data-row="${v.sku}" data-find="${esc(f.full + ' ' + p.words + ' ' + v.sku)}"><td class="name"><div class="p">${pic(p.art)}<div>${esc(f.full)}<div class="ui-small ui-muted"><span class="only-m">${money(v.price)}, </span><span data-w>${v.sku}</span></div></div></div></td><td class="n last ui-muted">${LAST[who][v.sku] ?? ''}</td><td class="n price">${cash(v.price)}</td><td class="n in">${box(v, f.full)}</td><td class="n sum" data-t></td></tr>`; }).join('')).join('')).join('');
+    $$('[data-row]').forEach(row); sums();
+  }
+  function row(r) {
+    const s = r.dataset.row.split(' '), t = s.reduce((a, k) => a + (q[k] || 0) * SKU.get(k).price, 0), over = s.filter((k) => (q[k] || 0) > SKU.get(k).stock); r.classList.toggle('on', t > 0); $('[data-t]', r).textContent = t ? cash(t) : '';
+    const w = $('[data-w]', r), txt = over.map((k) => { const v = SKU.get(k); return `${s.length > 1 ? v.version + ': ' : ''}${v.stock ? `only ${v.stock} in stock, the rest` : 'none in stock, comes'} on 11 Jan`; }).join('. '); w.textContent = txt ? txt[0].toUpperCase() + txt.slice(1) : s.length > 1 ? '' : s[0]; w.classList.toggle('warn', !!txt);
+  }
+  function sums() { by('sum').textContent = money(total()); by('only-t').textContent = `Show only the ${plural(count(), 'line')} with an amount`; }
+  function filter() {
+    const t = by('find').value, only = by('only').checked; let n = 0;
+    $$('[data-row]').forEach((r) => { const ok = (!t || ui.matches(r.dataset.find, t)) && (!only || r.dataset.row.split(' ').some((k) => q[k])); r.hidden = !ok; n += ok; });
+    $$('.g').forEach((g) => { let r = g.nextElementSibling, any = false; while (r && !r.matches('.g')) { any ||= !r.hidden; r = r.nextElementSibling; } g.hidden = !any; });
+    by('none').hidden = n > 0; by('none').textContent = only && !t ? 'No amounts yet. Untick the box below to see all products.' : `No product called “${t}”.`; $('.sheet').hidden = !n;
+  }
+  by('rows').addEventListener('input', (e) => { const n = parseInt(e.target.value, 10); if (n > 0) q[e.target.dataset.sku] = n; else delete q[e.target.dataset.sku]; row(e.target.closest('tr')); sums(); });
+  by('rows').addEventListener('change', (e) => { const n = q[e.target.dataset.sku]; if (e.target.value !== String(n ?? '')) ui.write(e.target, String(n ?? '')); });
+  by('rows').addEventListener('keydown', (e) => { const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !e.target.matches('.amt')) return; e.preventDefault(); const all = $$('.amt', by('rows')).filter((x) => x.offsetParent), n = all[all.indexOf(e.target) + d]; if (n) { n.focus(); n.select(); } else if (d > 0) by('go').focus(); });
+  by('find').addEventListener('input', filter); by('find').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { const f = $$('.amt', by('rows')).find((x) => x.offsetParent); if (f) { e.preventDefault(); f.focus(); f.select(); } } });
+  by('only').addEventListener('change', filter);
+  by('cust').addEventListener('change', (e) => { who = e.target.value; draw(); filter(); });
+  function placed() { const c = CUSTOMERS.find((x) => x.id === who), d = by('done'); by('form').hidden = by('foot').hidden = true; d.hidden = false; scrollTo(0, 0); d.innerHTML = `<div class="done__t">${ui.icon('check-circle')}<h2 class="ui-title">Order #${no} placed</h2></div><p>${plural(count(), 'line')} for ${esc(c.name)}, ${money(total())}. It leaves on ${D.text(D.fromIso(by('when').closest('[data-ui-date]').uiValue || plus(2)), false)}, and ${esc(c.person)} gets a copy by email.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="again">Next order</button><button class="ui-btn" type="button" id="undo">Change this order</button></div>`; ui.settle(d); focusOn($('h2', d)); }
+  by('go').addEventListener('click', () => { if (count()) return placed(); by('only').checked = false; by('find').value = ''; filter(); ui.toast('Type an amount next to at least one product.', { kind: 'warn' }); $('.amt', by('rows')).focus(); });
+  by('done').addEventListener('click', (e) => { const n = e.target.closest('#again'), u = e.target.closest('#undo'); if (!n && !u) return; if (n) { q = {}; no++; } by('done').hidden = true; by('form').hidden = by('foot').hidden = false; by('only').checked = false; draw(); filter(); (n ? by('cust') : $('.amt')).focus(); });
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; q = s === 'empty' ? {} : { 'CUP-12': 6, 'LID-L': 6, 'BEAN-1': 4, 'TEE-M': 3, 'TEE-L': 2 }; if (s === 'too-many') { q = { 'CUP-12': 6, 'CUP-16': 4, 'APR-NVY': 12, 'TEE-XL': 6 }; } draw(); if (s === 'only-ordered') by('only').checked = true; filter(); if (s === 'placed') placed(); }));
+}
+</script>
+</body>
+</html>

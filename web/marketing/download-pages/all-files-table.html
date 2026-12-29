@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table of all files</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+/* This option */
+.tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; } .tools .ui-field { min-width: 260px; } .sha { display: inline-flex; align-items: center; gap: 4px; } td .ui-badge { margin-inline-start: 8px; } .ui-table a { overflow-wrap: anywhere; display: inline-block; padding-block: 4px; } #old { margin-bottom: 16px; }
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 40px; } .how h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .how p + .ui-code, .how .ui-code + p { margin-top: 12px; } .how section { min-width: 0; } .how pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .how { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .tools .ui-field, .tools .ui-segment { width: 100%; } .tools .ui-segment { display: flex; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Help</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>All downloads</h1><p>Every installer for Pennyline on a computer, with its size and checksum.</p></div>
+  <div class="tools"><div class="ui-field"><label class="ui-label" for="v">Version</label><span class="ui-select"><select id="v"><option value="8.4.2">8.4.2, latest, 14 Dec 2026</option><option value="8.3.6">8.3.6, 2 Oct 2026</option><option value="7.9.4">7.9.4, 11 Mar 2025, no more updates</option></select></span></div>
+    <span class="ui-segment" role="group" aria-label="Show files for" id="s"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="Mac">Mac</button><button type="button" aria-pressed="false" data-value="Windows">Windows</button><button type="button" aria-pressed="false" data-value="Linux">Linux</button></span></div>
+  <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">7.9.4 gets no more security updates</p><p>Take it only for a computer that cannot run version 8.</p></div><button class="ui-btn ui-btn--sm" type="button" id="new">Show the latest</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><caption class="ui-sr" id="cap" aria-live="polite"></caption><thead><tr><th>For</th><th>File</th><th>Kind</th><th class="is-num">Size</th><th>SHA-256</th><th><span class="ui-sr">Download</span></th></tr></thead><tbody id="b"></tbody></table></div>
+  <div class="how"><section><h2>Check a file</h2><p>Work out the checksum yourself and compare it with the one in the table. They must be the same.</p><div class="ui-code"><div class="ui-code__head">Mac and Linux<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#c1">Copy</button></div><pre id="c1" tabindex="0"><code>shasum -a 256 Pennyline-8.4.2-apple-silicon.dmg</code></pre></div></section><section><h2>Install on many computers</h2><p>Use the .msi for Windows and the .pkg for Mac. Both install without questions.</p><p style="margin-top:8px"><a class="ui-link" href="#x">What changed in this version</a></p></section></div>
+</main>
+<script>
+const $ = id => document.getElementById(id); let sys = 'all';
+const F = [['Mac', 'Apple chip', 'Pennyline-{}-apple-silicon.dmg', 'Installer', 96], ['Mac', 'Intel chip', 'Pennyline-{}-intel.dmg', 'Installer', 101], ['Mac', 'Any chip, for IT', 'Pennyline-{}.pkg', 'Package', 188], ['Windows', '64-bit', 'Pennyline-{}-setup.exe', 'Installer', 88], ['Windows', 'ARM', 'Pennyline-{}-arm64-setup.exe', 'Installer', 85], ['Windows', '64-bit, for IT', 'Pennyline-{}-x64.msi', 'Package', 90], ['Linux', 'Ubuntu and Debian', 'pennyline_{}_amd64.deb', 'Package', 91], ['Linux', 'Fedora and Red Hat', 'pennyline-{}.x86_64.rpm', 'Package', 92], ['Linux', 'Any, no install', 'Pennyline-{}-x86_64.AppImage', 'App', 104]];
+const hash = t => { let o = ''; for (let k = 0; k < 8; k++) { let h = 2166136261 + k * 7919; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; o += h.toString(16).padStart(8, '0'); } return o; };
+function draw() { const v = $('v').value, mine = innerWidth <= 640 ? '' : 'Pennyline-{}-apple-silicon.dmg', L = F.filter(f => (sys === 'all' || f[0] === sys) && !(v === '7.9.4' && /ARM|Any, no/.test(f[1]))); $('old').hidden = v !== '7.9.4'; $('cap').textContent = `${L.length} files for version ${v}`;
+  $('b').innerHTML = L.map(f => { const n = f[2].replace('{}', v), h = hash(n); return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span><b>${f[0]}</b>${f[2] === mine ? '<span class="ui-badge ui-badge--accent">This computer</span>' : ''}</span><small>${f[1]}</small></span></td><td data-m="meta"><a class="ui-link" href="#x" data-f="${n}">${n}</a></td><td>${f[3]}</td><td class="is-num" data-m="end">${f[4] - (v[0] === '7' ? 14 : v === '8.3.6' ? 2 : 0)} MB</td><td><span class="sha"><code class="ui-mono" title="${h}">${h.slice(0, 8)}…${h.slice(-4)}</code><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-ui-copy="${h}" aria-label="Copy the checksum of ${n}"><i data-ui-icon="copy sm"></i></button></span></td><td data-m="status-end"><button class="ui-btn ui-btn--sm" type="button" data-f="${n}" aria-label="Download ${n}">Download</button></td></tr>`; }).join(''); $('c1').firstElementChild.textContent = `shasum -a 256 ${(L[0] ? L[0][2] : F[0][2]).replace('{}', v)}`; }
+$('v').onchange = draw; $('s').addEventListener('ui:change', e => { sys = e.detail.value; draw(); }); $('new').onclick = () => { $('v').value = '8.4.2'; draw(); $('v').focus(); };
+$('b').addEventListener('click', e => { const f = e.target.closest('[data-f]'); if (f) { e.preventDefault(); ui.toast(f.dataset.f + ' is downloading'); } });
+document.addEventListener('ui:state', () => { $('v').value = ui.state === 'old-version' ? '7.9.4' : '8.4.2'; draw(); if (ui.state === 'one-system') queueMicrotask(() => $('s').children[2].click()); }); draw();
+</script>
+</body>
+</html>

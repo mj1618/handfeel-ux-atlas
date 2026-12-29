@@ -82,6 +82,7 @@ The answer comes first as one sentence, then the reading, then the chart, so a w
 - phone: Dictate it; reading and answer on one screen.
 - car: Only the sentence, spoken, with no chart.
 - terminal: Type the question after a command and get the query and a table back.
+- Equivalent to [Write SQL from words](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/text-to-sql.md) in Code, query and formula editors: Ask in a sentence, check how it was read, then run the query it became.
 
 ## Also consider
 
@@ -89,6 +90,7 @@ The answer comes first as one sentence, then the reading, then the chart, so a w
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [Saved query with fields](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/saved-query.md) in Code, query and formula editors: Somebody writes the query once. Everybody else fills in two fields and gets the rows.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
 
 ## Tested by agents, not by people

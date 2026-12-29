@@ -3,7 +3,7 @@
 
 See which kinds sent the most last week, how many you opened, and turn those down.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Settings ask people to guess: nobody knows how much a switch will send, or what they would miss without it. This page starts from what was sent, turns the loudest kinds down in one press, and replays last week under the new choice before saving. Closest: Gmail’s list of senders by how often they write, without summaries, opened counts or a before and after. It could fail when last week was unusual, or when people read notifications without opening them.

@@ -89,6 +89,7 @@ There is no hover, and a tap acts at once. So print the name under the icon, or 
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
 - Alternative to [Icon-only button](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-only.md) in Icons, logos and illustrations: An icon without a word; its name appears when you point at it or tab to it.
 - Alternative to [Truncated text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/truncated-text.md) in Text styles and lists: Long text ends in dots; point at it or press Show more to see all of it.
+- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/keyboard-shortcuts.md) in Settings pages: Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
 ## Tested by agents, not by people
 

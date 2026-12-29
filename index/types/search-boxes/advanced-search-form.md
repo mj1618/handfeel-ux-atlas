@@ -89,3 +89,4 @@ One column in the same order. The button with the number stays at the bottom of 
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
 - [Query language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- Alternative to [Patient search box](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.

@@ -75,3 +75,4 @@ First the list, then the thread. In a product they are two pages: Settings, and 
 - [Report dialog](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/report-dialog.md): Report in the post’s menu: choose a reason, send, and hide or block at once.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - [Dismiss with scope](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/no-with-a-scope.md) in Work queues and triage: Press No thanks, then choose how far it goes: this time, until October, or always.
+- Alternative to [Mute or leave a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/conversation-tools/mute-or-leave.md) in Search, pins and files of a conversation: The bell in the chat: every message, only mentions, mute for a time, or leave.

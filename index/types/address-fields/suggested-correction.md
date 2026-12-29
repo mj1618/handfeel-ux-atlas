@@ -84,7 +84,7 @@ The cards stack, suggestion first, each with its button at full width. Both fit 
 
 ## Also consider
 
-- [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - Alternative to [Billing details form](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/billing-details.md) in Billing, payment methods and cancelling: Company, tax number, address and billing emails, with the next invoice beside them.

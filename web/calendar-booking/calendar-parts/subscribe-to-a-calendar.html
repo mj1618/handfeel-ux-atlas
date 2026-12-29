@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar sync and feed address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .wrap > h1 { margin: 0 0 var(--sp-5); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .way { display: grid; gap: var(--sp-4); min-width: 0; }
+  .way__h { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px var(--sp-3); align-items: center; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line-press); }
+  .way__h svg { grid-row: 1 / 3; width: 40px; height: 40px; }
+  .way__h h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .way__h p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .acc { border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+  .acc__h { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4); } .acc__h > .ui-two { flex: 1; min-width: 0; }
+  .acc__h small.is-bad { color: var(--bad); }
+  .acc__b { display: grid; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4) var(--sp-4); border-top: 1px solid var(--line); }
+  .acc__b fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .acc__b legend { margin-bottom: var(--sp-1); padding: 0; font-weight: var(--fw-medium); }
+  .cal { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; cursor: pointer; } .cal span:last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .cal > span:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
+  .cal > i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--k); }
+  .sum { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sum b { color: var(--text); font-weight: var(--fw-medium); }
+  .r { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .addr { display: flex; gap: var(--sp-2); } .addr .ui-control { flex: 1; min-width: 0; } .addr input { font-family: var(--font-mono); font-size: var(--fs-13); text-overflow: ellipsis; }
+  .warn { display: flex; gap: var(--sp-2); margin: 0; font-size: var(--fs-13); line-height: 20px; } .warn .ui-icon { flex: none; margin-top: 2px; color: var(--warn); }
+  .seg { display: flex; } .seg button { flex: 1; min-width: 0; }
+  .who { margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .who li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .who span:last-child { color: var(--text-muted); white-space: nowrap; }
+  .sub { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  .pick { display: grid; gap: var(--sp-2); } .pick button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-2) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick button:hover { background: var(--wash-1); } .pick .ui-two { min-width: 0; }
+  .can { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .can li { display: flex; gap: var(--sp-2); } .can .ui-icon { flex: none; margin-top: 1px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .cal { min-height: 44px; } .addr { flex-wrap: wrap; } .addr .ui-control { flex: 1 0 100%; } .addr > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-title">Calendar sync</h1>
+  <div class="two">
+    <section class="way" aria-labelledby="in-t">
+      <header class="way__h"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="9" width="20" height="22" rx="3"/><path d="M16 15h20M22 6v5M30 6v5"/><path stroke="var(--accent)" stroke-width="2.2" d="M3 23h20m-6-6 6 6-6 6"/></svg><h2 id="in-t">Bring other calendars in</h2><p>Connect an account. Changes go both ways.</p></header>
+      <div id="accounts" class="way"></div>
+      <div class="r"><button class="ui-btn" id="connect"><i data-ui-icon="plus"></i>Connect an account</button><button class="ui-btn ui-btn--ghost" data-ui-dialog="follow">Follow by address</button></div>
+    </section>
+    <section class="way" aria-labelledby="out-t">
+      <header class="way__h"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="20" height="22" rx="3"/><path d="M4 15h20M10 6v5M18 6v5"/><path stroke="var(--accent)" stroke-width="2.2" d="M15 23h21m-6-6 6 6-6 6"/></svg><h2 id="out-t">See this calendar elsewhere</h2><p>Copy a feed address. It is for reading only.</p></header>
+      <div class="ui-field"><span class="ui-label" id="k-l">What the feed holds</span><span class="ui-segment seg" role="group" aria-labelledby="k-l" id="kind"><button data-value="all" aria-pressed="true">All events</button><button data-value="job" aria-pressed="false">Client work</button><button data-value="away" aria-pressed="false">Time off</button></span><p class="ui-help" id="holds"></p></div>
+      <div class="ui-field"><label class="ui-label" for="addr">Feed address</label><div class="addr"><div class="ui-control"><input class="ui-input" id="addr" readonly aria-describedby="addr-w"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy" data-ui-copy="#addr"><i data-ui-icon="copy"></i>Copy address</button></div></div>
+      <p class="warn" id="addr-w"><i data-ui-icon="lock sm"></i><span>Anyone with this address can read these events, without signing in. Give it only to yourself or people you trust.</span></p>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="busy"><span class="ui-choice__text"><span>Show only “Busy”</span><span class="ui-small ui-muted">Leaves out titles, places and guests</span></span></label>
+      <div><h3 class="sub">Read by</h3><ul class="who" id="who"></ul></div>
+      <div class="r"><button class="ui-btn" id="renew"><i data-ui-icon="refresh"></i>Make a new address</button><button class="ui-btn ui-btn--ghost" id="once">Download once</button></div>
+    </section>
+  </div>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Account"><button class="ui-menu__item" data-do="check"><i data-ui-icon="refresh"></i><span>Check now</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="off"><i data-ui-icon="plug"></i><span>Disconnect</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="conn" aria-labelledby="conn-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="conn-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="conn-b"></div><div class="ui-dialog__foot" id="conn-f"></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="follow" aria-labelledby="fo-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fo-t">Follow a calendar by address</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body" id="fo-f" novalidate><div class="ui-field"><label class="ui-label" for="fo-a">Address of the calendar</label><input class="ui-input" id="fo-a" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://school.example/terms.ics" aria-describedby="fo-h" autofocus><p class="ui-help" id="fo-h">It often ends in .ics. You will see its events, but cannot change them.</p><p class="ui-error" id="fo-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="fo-f">Follow</button></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Make a new address?</h2></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><p id="new-p"></p><ul class="who" id="new-w"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the old one</button><button class="ui-btn ui-btn--primary" data-ui-close="new">Make a new address</button></div></dialog>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, st = ui.state;
+  const some = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const PROVIDERS = [['mail', 'Office mail', 'The account you use for work email'], ['phone', 'Phone calendar', 'The account your phone keeps its calendar in'], ['laptop', 'Another calendar server', 'Needs a server address and a user name']];
+  let next = 1;
+  const account = (icon, name, kind, cals, o = {}) => ({ id: next++, icon, name, kind, cals: cals.map(([t, n, on, k]) => ({ t, n, on, k })), to: cals[0]?.[0], ok: true, when: 'Checked 2 minutes ago', ...o });
+  let accounts = st === 'nothing-connected' ? [] : [
+    account('mail', 'imogen@harrowstreet.example', 'Office mail', [['Work', 11, true, 'c1'], ['Personal', 3, true, 'c3'], ['Birthdays', 1, false, 'c6'], ['Public holidays, Victoria', 1, false, 'c5']], st === 'sign-in-again' ? { ok: false, when: 'Stopped yesterday, 4:12 pm' } : {})];
+
+  const drawAccounts = () => {
+    $('#accounts').innerHTML = accounts.length ? accounts.map((a) => {
+      const block = a.cals.filter((c) => c.on), n = block.reduce((s, c) => s + c.n, 0);
+      return `<article class="acc" data-id="${a.id}" aria-label="${esc(a.name)}"><div class="acc__h"><i data-ui-icon="${a.icon}"></i><span class="ui-two"><span>${esc(a.name)}</span><small class="${a.ok ? '' : 'is-bad'}">${a.kind}. ${a.when}</small></span>${a.busy ? '<span class="ui-spinner" role="img" aria-label="Checking"></span>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${a.id}" aria-label="More for ${esc(a.name)}"><i data-ui-icon="more"></i></button></div>
+        <div class="acc__b">${a.ok ? '' : `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Sign in again to keep both calendars in step</p><p>The password was changed. New events from there do not block your time.</p></div><button class="ui-btn ui-btn--sm" data-again="${a.id}">Sign in</button></div>`}
+        ${a.read ? `<p class="sum">You see its events and cannot change them. Checked every few hours.</p>` : ''}
+        <fieldset><legend>Block my time with</legend>${a.cals.map((c, i) => `<label class="cal"><input class="ui-check" type="checkbox" data-cal="${i}" ${c.on ? 'checked' : ''}><i style="--k:var(--${c.k})"></i><span>${esc(c.t)}</span><span>${some(c.n, 'event', 'events')} this week</span></label>`).join('')}</fieldset>
+        <p class="sum" data-sum>${sum(n)}</p>
+        ${a.read ? '' : `<div class="ui-field"><label class="ui-label" for="to${a.id}">Put my new events in</label><span class="ui-select"><select id="to${a.id}" data-to>${a.cals.slice(0, 2).map((c) => `<option ${c.t === a.to ? 'selected' : ''}>${esc(c.t)}</option>`).join('')}<option value="">Nowhere, keep them here only</option></select></span></div>`}</div></article>`;
+    }).join('') : `<div class="ui-empty">${ui.art('calendar')}<h3>No other calendar yet</h3><p>Connect the calendar you already use, and nobody can book you while you are busy there.</p></div>`;
+    $('#connect').classList.toggle('ui-btn--primary', !accounts.length); $('#copy').classList.toggle('ui-btn--primary', !!accounts.length);
+  };
+  const sum = (n) => (n ? `<b>${some(n, 'event', 'events')}</b> this week make you busy. Nobody can book you then.` : 'Nothing from here makes you busy. People can book over these events.');
+  const acc = (id) => accounts.find((a) => a.id === +id);
+  $('#accounts').addEventListener('change', (x) => {
+    const a = acc(x.target.closest('.acc').dataset.id);
+    if (x.target.matches('[data-cal]')) { a.cals[x.target.dataset.cal].on = x.target.checked; const t = sum(a.cals.filter((c) => c.on).reduce((s, c) => s + c.n, 0)); $('[data-sum]', x.target.closest('.acc')).innerHTML = t; ui.say(t.replace(/<[^>]+>/g, '')); }
+    if (x.target.matches('[data-to]')) { a.to = x.target.value; ui.toast(a.to ? `New events now go to “${a.to}”` : 'New events stay in this calendar', { replace: true }); }
+  });
+
+  /* connecting: which kind, what we may do, then the sign-in of the other side */
+  function connect(step, p) {
+    if (step === 1) { $('#conn-t').textContent = 'Connect an account'; $('#conn-b').innerHTML = `<div class="pick">${PROVIDERS.map(([i, t, s], n) => `<button type="button" data-p="${n}" ${n ? '' : 'autofocus'}><i data-ui-icon="${i}"></i><span class="ui-two ui-two--wrap"><span>${t}</span><small>${s}</small></span></button>`).join('')}</div>`; $('#conn-f').innerHTML = '<button class="ui-btn" data-ui-close>Cancel</button>'; }
+    else { const [, t] = PROVIDERS[p]; $('#conn-t').textContent = `Connect ${t.toLowerCase()}`;
+      $('#conn-b').innerHTML = `<div class="ui-stack"><p>You sign in on their page. We never see your password.</p><ul class="can"><li>${ui.icon('check', 'sm')}<span>Read when you are busy, and the titles of your events</span></li><li>${ui.icon('check', 'sm')}<span>Add, move and delete the events you make here</span></li><li>${ui.icon('x', 'sm')}<span>No access to email, contacts or files</span></li></ul></div>`;
+      $('#conn-f').innerHTML = `<button class="ui-btn" id="c-back">Back</button><button class="ui-btn ui-btn--primary ui-btn--spin" id="c-go" data-p="${p}">Continue to sign in</button>`; $('#c-go').focus(); ui.settle($('#conn-f')); }
+  }
+  $('#connect').onclick = () => { connect(1); ui.open('conn', $('#connect')); };
+  $('#conn').addEventListener('click', (x) => {
+    const p = x.target.closest('[data-p]'); if (x.target.closest('#c-back')) { connect(1); $('#conn-b button').focus(); return; } if (!p) return; if (p.id !== 'c-go') return connect(2, +p.dataset.p);
+    if (p.getAttribute('aria-busy')) return; p.setAttribute('aria-busy', 'true'); p.textContent = 'Waiting for your sign-in';
+    setTimeout(() => { if (!$('#conn').open) return; const [i, k] = PROVIDERS[p.dataset.p]; const a = account(i, i === 'mail' ? 'accounts@harrowstreet.example' : 'imogen.kerr@orbitphone.example', k, [['Home', 5, true, 'c2'], ['Family', 2, true, 'c4'], ['Reminders', 4, false, 'c6']], { when: 'Checked just now' }); accounts.push(a); ui.close('conn'); drawAccounts();
+      $(`[data-id="${a.id}"] [data-cal]`).focus(); ui.toast(`Connected. ${a.cals.filter((c) => c.on).length} calendars block your time`, { kind: 'good' }); }, 1100);
+  });
+  $('#accounts').addEventListener('click', (x) => { const b = x.target.closest('[data-again]'); if (!b) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { const a = acc(b.dataset.again); a.ok = true; a.when = 'Checked just now'; drawAccounts(); $(`[data-more="${a.id}"]`).focus(); ui.toast('In step again. 2 new events came in', { kind: 'good' }); }, 900); });
+  let menuFor; document.addEventListener('click', (x) => { const b = x.target.closest('[data-more]'); if (b) menuFor = +b.dataset.more; }, true);
+  $('#more').addEventListener('click', (x) => {
+    const d = x.target.closest('[data-do]')?.dataset.do, a = acc(menuFor); if (!d || !a) return;
+    if (d === 'check') { a.busy = true; drawAccounts(); setTimeout(() => { a.busy = false; if (a.ok) a.when = 'Checked just now'; drawAccounts(); ui.say(a.when); }, 900); }
+    else { const at = accounts.indexOf(a); accounts.splice(at, 1); drawAccounts(); $('#connect').focus(); ui.toast(`${a.name} disconnected. Its events are gone from here`, { action: 'Undo', ms: 10000, onAction() { accounts.splice(at, 0, a); drawAccounts(); } }); }
+  });
+  $('#fo-f').addEventListener('submit', (x) => {
+    x.preventDefault(); const i = $('#fo-a'), v = i.value.trim().replace(/^webcal:/i, 'https:'), bad = !/^https?:\/\/[^\s/]+\.[^\s]+/i.test(v), e = $('#fo-e');
+    e.hidden = !bad; i.toggleAttribute('aria-invalid', bad); if (bad) { i.setAttribute('aria-invalid', 'true'); $('span', e).textContent = v ? 'Write the whole address, starting with https://' : 'Paste the address of the calendar'; i.setAttribute('aria-describedby', 'fo-e'); i.focus(); return; }
+    const a = account('globe', new URL(v).hostname, 'Followed by address', [[decodeURIComponent(v.split('/').pop().replace(/\.ics.*$/i, '').replace(/[-_]/g, ' ')) || 'Calendar', 2, false, 'c5']], { when: 'Checked just now', read: true }); a.cals[0].t = a.cals[0].t[0].toUpperCase() + a.cals[0].t.slice(1);
+    accounts.push(a); i.value = ''; ui.close('follow'); drawAccounts(); $(`[data-id="${a.id}"] [data-cal]`).focus(); ui.toast(`Following “${a.cals[0].t}”`, { kind: 'good' });
+  });
+  $('#follow').addEventListener('ui:open', () => { $('#fo-e').hidden = true; $('#fo-a').removeAttribute('aria-invalid'); });
+
+  /* the feed: one address for each kind, so one can be stopped without the others */
+  const FEED = { all: { key: 'q7m2-xk94-tz6d', says: 'All your events, also private ones.', who: [['Phone calendar', 'Today, 9:12 am'], ['Unknown reader, Sydney', 'Yesterday, 11:40 pm']] }, job: { key: 'b3vh-81rn-w5kc', says: 'Site visits, reviews and supplier calls.', who: [['Rosa’s calendar', 'Today, 6:03 am']] }, away: { key: 'e9pd-4gtu-n2ya', says: 'Leave and days off, without the reason.', who: [] } };
+  let kind = 'all'; const url = () => `https://feeds.harrowstreet.example/${{ all: 'all', job: 'client-work', away: 'time-off' }[kind]}/${FEED[kind].key}.ics`;
+  const readers = (f) => f.who.length ? f.who.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('') : '<li><span class="ui-muted">Nobody has read it yet</span></li>';
+  function drawFeed() { const f = FEED[kind]; $('#addr').value = url(); $('#holds').textContent = $('#busy').checked ? 'Only when you are busy, with no titles.' : f.says; $('#who').innerHTML = readers(f); }
+  $('#kind').addEventListener('ui:change', (x) => { kind = x.detail.value; drawFeed(); }); $('#busy').onchange = drawFeed; $('#addr').onfocus = () => $('#addr').select();
+  $('#renew').onclick = () => { const f = FEED[kind]; $('#new-p').textContent = f.who.length ? 'The old address stops working at once. These lose the calendar until you give them the new one:' : 'The old address stops working at once. Nobody has read it yet.'; $('#new-w').innerHTML = f.who.length ? readers(f) : ''; ui.open('new', $('#renew')); };
+  $('#new').addEventListener('close', () => { if ($('#new').returnValue !== 'new') return; const c = 'abcdefghjkmnpqrstuvwxyz23456789', bit = () => Array.from({ length: 4 }, () => c[Math.floor(Math.random() * c.length)]).join(''); FEED[kind].key = `${bit()}-${bit()}-${bit()}`; FEED[kind].who = []; drawFeed(); $('#copy').focus(); ui.toast('New address made. The old one no longer works', { kind: 'good' }); });
+  $('#once').onclick = () => ui.toast('Saved as calendar.ics. This copy does not update');
+
+  drawAccounts(); drawFeed();
+  if (st === 'connecting') { addEventListener('load', () => { connect(1); ui.open('conn', $('#connect')); connect(2, 0); }); }
+  if (st === 'new-address') addEventListener('load', () => $('#renew').click());
+}
+</script>
+</body>
+</html>

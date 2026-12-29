@@ -3,7 +3,7 @@
 
 One line per task, grouped by status, with every field changed in the row.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that sort and hand out many tasks every day.
@@ -94,7 +94,7 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 - [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Task card](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/task-card.md) in Task cards, due dates and priority: A small box with title, date, person and priority. Tick it or change date and person right there.
 - Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
-- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/column-with-its-own-menu.md) in Kanban boards: The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
 
 ## Tested by agents, not by people
 

@@ -12,24 +12,24 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Photo library `photo-library` | page | 48 | reviewed | `media-library-pages` | 1 of 5 | All pictures by time, from years to days |
 | Map marker `map-marker` | component | 47 | built | `map-parts` | 2 of 6 | Marks a place |
 | Editor tool palette `editor-tool-palette` | component | 46 | reviewed | `toolbars` | 2 of 6 | Column or bar of tools where one is active |
-| Infinite canvas `infinite-canvas` | component | 45 | mapped |  | 0 of 6 | A surface without edges to pan and zoom over |
+| Infinite canvas `infinite-canvas` | component | 45 | built | `canvas-editors` | 1 of 7 | A surface without edges to pan and zoom over |
 | Automatic photo backup `automatic-photo-backup` | flow | 44 | mapped |  | 0 of 4 | Sends new photos from the phone to the cloud by itself, with what, when and how far |
 | Camera capture `camera-capture` | screen | 44 | built | `picture-fields` | 4 of 6 | Live view, shutter, then keep or take again |
-| Canvas workspace `canvas-workspace` | component | 44 | mapped |  | 0 of 3 | The surface where the work is drawn, with edges, empty space and what is chosen |
+| Canvas workspace `canvas-workspace` | component | 44 | built | `canvas-editors` | 1 of 4 | The surface where the work is drawn, with edges, empty space and what is chosen |
 | Directions planner `directions-planner` | screen | 44 | reviewed | `maps` `team-schedulers` | 2 of 12 | From, to, way of travel and choices |
 | Map controls `map-controls` | component | 44 | built | `map-parts` | 1 of 1 | Zoom, turn north, find me |
-| Drawing canvas `drawing-canvas` | component | 42 | mapped |  | 0 of 3 | Draw freely by hand |
+| Drawing canvas `drawing-canvas` | component | 42 | built | `canvas-editors` | 1 of 4 | Draw freely by hand |
 | Film strip `film-strip` | component | 42 | reviewed | `file-viewers` | 1 of 1 | Row of small pictures to move between |
 | Map pop-up `map-pop-up` | component | 42 | built | `map-parts` | 2 of 5 | Facts on a pressed place |
 | Place card `place-card` | component | 42 | reviewed | `detent-place-sheet` | 0 of 3 | Name, photo, hours and what to do at a place |
 | Place search box `place-search-box` | component | 42 | reviewed | `address-fields` | 1 of 3 | Suggests addresses and places |
 | Print preview and options `print-preview` | screen | 42 | reviewed | `printed-documents` | 1 of 5 | See the pages before paper is used |
-| Smart guides `smart-guides` | component | 42 | mapped |  | 0 of 3 | Lines and gaps that appear when things line up while dragging |
+| Smart guides `smart-guides` | component | 42 | built | `canvas-editors` | 1 of 4 | Lines and gaps that appear when things line up while dragging |
 | Stock media search `stock-media-search` | component | 42 | mapped |  | 0 of 3 | Find licensed photos, video or sounds from inside the editor |
 | Font picker `font-picker` | component | 41 | mapped |  | 0 of 7 | Find a font by name, look or use |
 | Screenshot markup `screenshot-markup` | component | 41 | built | `image-editors` | 1 of 2 | Arrows, boxes, numbers and blur on a picture |
 | Turn-by-turn navigation `turn-by-turn-navigation` | screen | 41 | mapped |  | 0 of 6 | The next turn, large, and when you arrive |
-| Whiteboard `whiteboard` | screen | 41 | mapped |  | 0 of 3 | Think together on an endless board |
+| Whiteboard `whiteboard` | screen | 41 | built | `canvas-editors` | 2 of 4 | Think together on an endless board |
 | Background remover `background-remover` | component | 40 | built | `image-editors` | 1 of 3 | Cut out the main thing and drop the rest |
 | Live cursors `live-cursors` | component | 40 | reviewed | `sync-presence` `live-cursor-chat` | 1 of 3 | See the named pointers of others on the same surface |
 | Map marker clustering `map-marker-clustering` | component | 40 | built | `map-parts` | 1 of 1 | Near pins join into a number |

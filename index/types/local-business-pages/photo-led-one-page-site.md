@@ -83,7 +83,7 @@ The picture takes a little under half of the screen, the panel becomes plain tex
 ## Also consider
 
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
-- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
+- [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md): The headline says open or closed. Address, directions and phone are right under it.
 - Alternative to [Full-screen slideshow portfolio](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md) in Portfolio pages: One project fills the window; go on with arrows, keys or a swipe.
 

@@ -3,7 +3,7 @@
 
 Two stay on screen; swipe or press a name to change either one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, and a last decision between two when there are many others in the list
@@ -79,7 +79,6 @@ This is the phone form. Name of the fact above, two values below it side by side
 - tv: Left and right change the right side, up and down move through the facts.
 - Equivalent to [Compare with similar products](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
 - Equivalent to [Compare two scenarios](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
-- Equivalent to [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
 
 ## Also consider
 
@@ -87,6 +86,7 @@ This is the phone form. Name of the fact above, two values below it side by side
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- Alternative to [Pros and cons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/pros-and-cons.md): Good points in one list, bad points in the other, for one thing at a time.
 
 ## Tested by agents, not by people
 

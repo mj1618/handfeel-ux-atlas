@@ -4,7 +4,7 @@
 Send news or an offer that can be read in the inbox and leads to one page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: marketing email, newsletter, email newsletter, newsletter template, promotional email, promo email, sale email, discount email, coupon email, abandoned cart email, abandoned checkout email, cart recovery email, cart reminder, product update email, feature announcement email, release email, what’s new email, new arrivals email, product launch email, back in stock email, product recommendation email, plain text newsletter, founder letter, email blast, email marketing template, unsubscribe page, win-back email.
+8 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: marketing email, newsletter, email newsletter, newsletter template, promotional email, promo email, sale email, discount email, coupon email, abandoned cart email, abandoned checkout email, cart recovery email, cart reminder, product update email, feature announcement email, release email, what’s new email, new arrivals email, product launch email, back in stock email, product recommendation email, plain text newsletter, founder letter, email blast, email marketing template, unsubscribe page, win-back email, win-back message, winback email, re-engagement email, we miss you email, goodbye email, sunset email, event invitation email, event email, RSVP email, webinar invitation email, save the date email, event reminder email.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,8 +12,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have three or four pieces of news a month for the same readers: **Newsletter with several stories** (`newsletter-with-stories`). One lead and short stories give most readers something, and the frame stays the same.
 - If you have one offer that ends on a certain day: **Promotion with an end date** (`promotion-with-an-end`). Offer, last day and one button are all people need to decide.
 - If somebody put things in the cart and left: **Abandoned cart email** (`left-cart-reminder`). It shows exactly what they chose and brings them back to it on any device.
+- If somebody bought before and has been silent for months, or has just left: **Win-back email** (`win-back-email`). It starts from their own last order, asks why once, and then stops by itself.
 - If your software can do something new: **Product update email** (`product-update-email`). A picture of the screen and a link into the feature get people to try it.
 - If new things have arrived, and pictures sell them: **New products email with a product grid** (`new-products-email`). A grid lets people look at six things in seconds, with prices.
+- If you want people to come to something on a certain day: **Event invitation email** (`event-invitation-email`). Day, place and the three answers are in sight, and a yes puts it in their calendar.
 - If one person writes well, and answers are welcome: **Letter-style newsletter** (`letter-newsletter`). People read and answer a person. It needs no design at all.
 
 ## Compare
@@ -23,8 +25,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Newsletter with several stories | One large story, three small | Read one of four | Still complete | Monthly, same day | High: write four stories |
 | Promotion with an end date | One offer and its terms | Buy before the last day | Still complete | Start, then last morning | Low, after the price decision |
 | Abandoned cart email | What this person chose | Finish the order | Still complete | 2 to 4 hours, then a day | None: sent by itself |
+| Win-back email | Their last order and an offer | Order again, or say why | Still complete | Later than they usually reorder | None: sent by itself |
 | Product update email | One to three new features | Try one of them | Loses half its point | Every second month | Medium: pictures of screens |
 | New products email with a product grid | Two to eight products | Look at one | Becomes a price list | When things arrive | Low: from the catalogue |
+| Event invitation email | Day, place, programme | Yes, maybe or no | Still complete | 5 weeks before, then once | Medium: answers and places |
 | Letter-style newsletter | One thought in plain text | Read, and perhaps reply | There are none | Monthly, same weekday | Medium: one good letter |
 
 ## Options
@@ -44,17 +48,27 @@ A large headline with the offer, the last day right below it, one button and the
 Shows the things left in the cart with the total, and one button back to it. Best for: Shops, bookings and sign-ups that were begun and not finished, when the person has given an address. Avoid when: The person was not signed in and never agreed to emails, or the thing is private: then the reminder is a shock.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/left-cart-reminder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/left-cart-reminder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/left-cart-reminder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/left-cart-reminder.html)
 
-### 4. Product update email (`product-update-email`)
+### 4. Win-back email (`win-back-email`)
+
+Shows people who stopped buying their last order, with money off and one button to repeat it. Best for: Shops and services people use again and again: supplies, food, bookings, plans. Also the goodbye after somebody cancels. Avoid when: Things bought once in years. People with an open complaint. Anybody who has unsubscribed: that is not silence, it is an answer.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/win-back-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/win-back-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/win-back-email.html)
+
+### 5. Product update email (`product-update-email`)
 
 Each new feature gets a picture of the screen, two sentences and a link that opens it. Best for: Software and accounts that people use often: what is new since last time, and how to start with it. Avoid when: The change is small, or only a few people have it. A note in the product reaches them at the right moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/product-update-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/product-update-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/product-update-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/product-update-email.html)
 
-### 5. New products email with a product grid (`new-products-email`)
+### 6. New products email with a product grid (`new-products-email`)
 
 Six products in two columns, each with a picture, one line and its price. Best for: Shops with new things every few weeks: arrivals, a season, a theme, or what goes with an earlier order. Avoid when: The products look alike in a small picture, or people choose by data. Then send one product with its reasons.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/new-products-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/new-products-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/new-products-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/new-products-email.html)
 
-### 6. Letter-style newsletter (`letter-newsletter`)
+### 7. Event invitation email (`event-invitation-email`)
+
+What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar. Best for: Open days, trainings, customer evenings, online talks and anything with a day and a number of places. Avoid when: A meeting of a few people at work: send a calendar invitation. Tickets that cost money need an event page with payment.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/event-invitation-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/event-invitation-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/event-invitation-email.html)
+
+### 8. Letter-style newsletter (`letter-newsletter`)
 
 Plain text from one person, without logo or pictures. One link, and you can reply. Best for: Consultants, small firms, founders and experts, whose readers want one voice and one thought. Avoid when: Nobody will write it each month and read the replies, or readers want to see products.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/letter-newsletter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/letter-newsletter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/previews/letter-newsletter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/marketing-emails/letter-newsletter.html)
@@ -73,9 +87,11 @@ Plain text from one person, without logo or pictures. One link, and you can repl
 - A dead page after the offer has ended. The email stays in the inbox for years.
 - Black logos on a see-through ground, which vanish when the reader forces dark colours.
 - Several equal buttons. Then none is the main one.
+- Writing to silent people for years. After two emails without an answer, stop: they press “Report spam”, and then nobody gets your mail.
+- An invitation without the weekday, or with the day only in the picture.
 
 ## Often used with it
 
-[Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Message and email templates](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md)
+[Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ui-library/index/types/discounts.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Subscription changes: pause, renew, reactivate, redeem](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes.md), [Message and email templates](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md), [Customer journey builders](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ui-library/index/types/post-composers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=marketing-emails. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.json

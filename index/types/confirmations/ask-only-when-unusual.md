@@ -100,9 +100,11 @@ The table becomes a two-line list with a 40 px bin. The question is a sheet from
 
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
-- [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Interruption page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/interruption-page.md): A full page in another colour says one thing. One button goes on, a link goes back.
+- Alternative to [Approve a payment: full screen](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/approve-payment-full-screen.md) in Company cards: An online purchase opens one full screen: amount, shop, Approve, or I am not buying this.
+- Alternative to [Approve a payment: notification](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/approve-payment-notification.md) in Company cards: A notification with amount and shop, answered right there: Approve or Not me.
 
 ## Tested by agents, not by people
 

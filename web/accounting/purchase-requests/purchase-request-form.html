@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase request form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .bud { display: grid; gap: 8px; } .meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter span { flex: none; width: var(--v); } .meter .m1 { background: var(--text-muted); } .meter .m2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .meter .m3 { background: var(--primary); } .meter .m3.is-over { background: var(--bad); }
+  /* ---- this option ---- */
+  .form { display: grid; gap: 20px; max-width: 620px; } .side { position: sticky; top: 84px; display: grid; gap: 28px; } .path { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; } .path li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; } .path i, .path .n { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: 50%; font-size: var(--fs-12); font-style: normal; font-variant-numeric: tabular-nums; } .path li.is-done .n { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .same { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); } .amt { display: grid; grid-template-columns: 120px 150px minmax(0, 1fr); gap: 16px; align-items: end; } .amt > * { min-width: 0; } .amt output { padding-bottom: 6px; text-align: right; } .amt output b { font-size: var(--fs-20); line-height: 28px; display: block; }
+  .file { display: flex; align-items: center; gap: 8px; } .side .ui-btn { margin-top: 0; } .sent { max-width: 620px; display: grid; gap: 24px; margin: 0 auto; }
+  @media (max-width: 860px) { .side { position: static; } .side #go { display: none; } } @media (max-width: 480px) { .amt { grid-template-columns: 1fr 1fr; } .amt output { grid-column: 1 / -1; text-align: left; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#requests" aria-label="Back to my requests"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">Ask to buy something</h1></header>
+<main class="wrap">
+  <form class="grid" id="form" novalidate autocomplete="off">
+    <div class="form">
+      <div class="ui-field"><label class="ui-label" for="what">What do you need?</label><input class="ui-input" id="what" placeholder="Such as: Monitor, 27 inch" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say what should be bought.</span></p></div>
+      <div class="same ui-small" id="same" hidden></div>
+      <div class="amt"><div class="ui-field"><label class="ui-label" for="q">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="q" type="number" min="1" max="999" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="p">Price each</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p" inputmode="decimal" aria-describedby="p-e"></div></div><output id="tot"></output></div>
+      <p class="ui-error" id="p-e" hidden style="margin-top:-12px"><i data-ui-icon="alert sm"></i><span>Write a price. A guess is fine, you can say so below.</span></p>
+      <div class="ui-field"><label class="ui-label" for="sup">Supplier <span class="ui-label__hint">Optional</span></label><div class="ui-combo" data-ui-combo data-ui-create="Use “{}”, a new supplier" id="supc"><div class="ui-control"><input class="ui-input" id="sup" placeholder="Find one, or type a new name"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show suppliers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Suppliers" id="supl"></div></div><p class="ui-help" id="sup-h"></p></div>
+      <div class="ui-field"><label class="ui-label" for="why">Why is it needed?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>One sentence is enough. It is the first thing the approver reads.</span></p></div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="when">Needed by</label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="2027-01-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="bud">Budget</label><span class="ui-select"><select id="bud"></select></span></div></div>
+      <div><label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="paperclip"></i><b>Add a quote or a photo</b><input type="file" multiple aria-label="Add a quote or a photo"></label><div id="files"></div></div>
+    </div>
+    <aside class="side" aria-label="Budget and approval"><section><h2 class="h" id="b-t"></h2><div class="bud" id="b" style="margin-top:12px" aria-live="polite"></div></section><section><h2 class="h">Who says yes</h2><ol class="path" id="path"></ol></section><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit" id="go"></button></aside>
+    <div class="bar"><div><b class="ui-num" id="bar-t"></b><small class="ui-muted" id="bar-n"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">Send request</button></div>
+  </form>
+  <section class="sent" id="sent" hidden></section>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the company: Fieldhouse IT, 34 people. Imogen Kerr looks after the money, Ludmila Novak runs it, Theo Brandt leads support */
+  const SUPPLIERS = [
+    { id: 'kestrel', name: 'Kestrel Components', does: 'Computers and parts', person: 'Dana Whitlock', mail: 'orders@kestrel.example', phone: '03 5550 0177', terms: '14 days', spent: 48230, open: 3, onTime: 71, of: 24, last: '2026-12-14', buys: [['Laptop, 14 inch', 1890], ['Laptop dock', 289], ['Memory, 32 GB', 164], ['Monitor, 27 inch', 449]], since: 2021 },
+    { id: 'paper', name: 'Paperbark Office Supplies', does: 'Office supplies', person: 'Sunil Rao', mail: 'hello@paperbark.example', phone: '03 5550 0121', terms: '30 days', spent: 6114, open: 1, onTime: 96, of: 25, last: '2026-12-18', buys: [['Printer toner', 128], ['Paper, box of 5', 42], ['Desk chair', 389], ['Standing desk', 720]], since: 2019 },
+    { id: 'vicfreight', name: 'Victorian Metropolitan Freight and Courier Cooperative Limited', does: 'Couriers', person: 'Bernadette Fitzsimmons-Lau', mail: 'bookings@vmfreight.example', phone: '03 5550 0164', terms: '7 days', spent: 9870, open: 0, onTime: 88, of: 112, last: '2026-12-22', buys: [['Same-day parcel', 34], ['Pallet, metro', 145]], since: 2020 },
+    { id: 'ash', name: 'Ashgrove Electrical', does: 'Cabling and electricians', person: 'Milo Pasternak', mail: '', phone: '03 5550 0109', terms: 'On receipt', spent: 13420, open: 1, onTime: 83, of: 6, last: '2026-12-02', paper: ['Insurance certificate', '2026-12-12'], buys: [['Electrician, per hour', 118], ['Network cabinet, 12 units', 640]], since: 2023 },
+    { id: 'stack', name: 'Stackline Software', does: 'Software', person: 'Support desk', mail: 'billing@stackline.example', phone: '', terms: 'Card, monthly', spent: 27600, open: 0, onTime: null, of: 0, last: '2026-12-10', buys: [['Remote support licence, per seat', 31], ['Backup, per server', 58]], since: 2022 },
+    { id: 'harbour', name: 'Harbour Cleaning', does: 'Cleaning', person: 'Rosa Lindqvist', mail: 'office@harbourclean.example', phone: '03 5550 0142', terms: '14 days', spent: 7920, open: 0, onTime: 100, of: 12, last: '2026-12-04', buys: [['Office clean, per week', 152]], since: 2024 },
+    { id: 'blue', name: 'Bluegum Insurance', does: 'Insurance', person: 'Hugh Tran', mail: 'accounts@bluegum.example', phone: '03 5550 0190', terms: '30 days', spent: 14880, open: 0, onTime: null, of: 0, last: '2026-12-01', buys: [['Business insurance, per month', 1240]], since: 2018 }
+  ];
+  const plain = (n) => Number.isInteger(n) ? money(n).replace('.00', '') : money(n);
+
+  /* ---- this option ---- */
+  const BUDGETS = { equip: { name: 'Support team equipment', all: 12000, used: 7480 }, office: { name: 'Office and furniture', all: 5000, used: 4610 }, train: { name: 'Training', all: 8000, used: 2150 } };
+  const EARLIER = [{ re: /monitor|screen/i, t: 'Malik asked for 2 monitors, 27 inch, on 14 December. They were ordered from Kestrel Components for $449 each.', fill: { p: 449, sup: 'kestrel' } }, { re: /laptop(?! dock)/i, t: 'Three spare laptops are in the store room. Ask Imogen before you order a new one.' }];
+  let q = 1, sup = null, files = [];
+  by('bud').innerHTML = Object.entries(BUDGETS).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); by('supl').innerHTML = SUPPLIERS.map((s) => `<div class="ui-option" role="option" data-value="${s.id}" data-label="${esc(s.name)}"><span class="ui-two"><span>${esc(s.name)}</span><small>${s.does}</small></span></div>`).join('');
+  const price = () => parseFloat(by('p').value.replace(/[$,\s]/g, '')) || 0, total = () => q * price(), bud = () => BUDGETS[by('bud').value];
+  /* who has to agree: by amount, and one step more when the budget is not enough or the supplier is new */
+  function steps() { const t = total(), over = t > bud().all - bud().used, s = []; if (!t) return [['Imogen Kerr', 'Depends on the amount']]; if (t < 500 && !over && !sup?.fresh) return [['Nobody', 'Under $500 and in budget, so it is ordered at once']]; s.push(['Imogen Kerr', over ? 'Because it goes over the budget' : sup?.fresh ? 'Because the supplier is new' : 'From $500. Usually answers the same day']); if (t >= 2000 || over) s.push(['Ludmila Novak', t >= 2000 ? 'From $2,000' : 'Every time a budget is not enough']); return s; }
+  function draw() {
+    const b = bud(), t = total(), left = b.all - b.used - t, pc = (n) => Math.max(0, n / b.all * 100) + '%'; by('tot').innerHTML = `<span class="ui-small ui-muted">Total without GST</span><b class="ui-num">${money(t)}</b>`; by('b-t').textContent = b.name;
+    by('b').innerHTML = `<div class="meter" role="img" aria-label="${plain(b.used)} of ${plain(b.all)} used, this request ${plain(t)}"><span class="m1" style="--v:${pc(b.used)}"></span><span class="m3${left < 0 ? ' is-over' : ''}" style="--v:${pc(Math.min(t, b.all - b.used))}"></span></div><dl class="ui-dl"><dt>Left until 31 March</dt><dd class="ui-num">${cash(b.all - b.used)}</dd><dt>This request</dt><dd class="ui-num">${cash(t)}</dd><dt><b>${left < 0 ? 'Over budget by' : 'Left after it'}</b></dt><dd class="ui-num${left < 0 ? ' bad' : ''}"><b>${cash(Math.abs(left))}</b></dd></dl>${left < 0 ? '<p class="ui-small">You can still ask. Say in the reason why it cannot wait.</p>' : ''}`;
+    by('path').innerHTML = steps().map(([n, w], i) => `<li><span class="n">${n === 'Nobody' ? ui.icon('check', 'sm') : i + 1}</span><span class="ui-two ui-two--wrap"><span>${n === 'Nobody' ? 'No approval needed' : n}</span><small>${w}</small></span></li>`).join(''); by('go').textContent = steps()[0][0] === 'Nobody' ? `Order for ${money(t)}` : t ? `Ask for ${money(t)}` : 'Send request'; by('bar-t').textContent = money(t); by('bar-n').textContent = left < 0 ? `${plain(-left)} over budget` : `${plain(left)} left after it`;
+  }
+  function same() { const e = EARLIER.find((x) => x.re.test(by('what').value)); by('same').hidden = !e; by('same').innerHTML = e ? `${esc(e.t)}${e.fill && !(price() === e.fill.p && sup?.id === e.fill.sup) ? ' <button class="ui-link" type="button" id="use">Use that price and supplier</button>' : ''}` : ''; }
+  const setSup = (s) => { sup = s; by('sup-h').textContent = s?.fresh ? 'New supplier: Imogen checks the business number and bank account first.' : s ? `${s.terms}, ${s.onTime ? `${s.onTime}% of orders on time` : 'no deliveries'}` : 'Leave it empty if you do not mind who supplies it.'; };
+  by('what').addEventListener('change', same); by('same').addEventListener('click', (e) => { if (e.target.closest('#use')) { ui.write(by('p'), '449.00'); by('supc').uiSet('kestrel'); setSup(SUPPLIERS[0]); test(['p']); draw(); same(); by('why').focus(); } });
+  by('q').addEventListener('input', (e) => { q = Math.max(1, parseInt(e.target.value, 10) || 1); draw(); }); by('p').addEventListener('input', draw); by('p').addEventListener('change', () => { if (price()) ui.write(by('p'), cash(price())); same(); }); by('bud').addEventListener('change', draw);
+  by('supc').addEventListener('ui:change', (e) => { const c = e.detail.chosen?.[0]; setSup(c?.created ? { name: c.label, fresh: true } : SUPPLIERS.find((s) => s.id === e.detail.value) ?? null); draw(); same(); });
+  const drawFiles = () => { by('files').innerHTML = files.map((f, i) => `<div class="file" style="margin-top:8px">${ui.icon('file')}<span class="ui-truncate" style="flex:1;min-width:0">${esc(f)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-f="${i}" aria-label="Remove ${esc(f)}">Remove</button></div>`).join(''); };
+  by('drop').addEventListener('ui:files', (e) => { files.push(...[...e.detail.files].map((f) => f.name)); drawFiles(); }); by('files').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { files.splice(b.dataset.f, 1); drawFiles(); } });
+  const OK = { what: () => by('what').value.trim().length > 1, p: () => price() > 0, why: () => by('why').value.trim().length > 4 };
+  const test = (ids) => ids.filter((id) => { const ok = OK[id](); by(id + '-e').hidden = ok; if (ok) by(id).removeAttribute('aria-invalid'); else by(id).setAttribute('aria-invalid', 'true'); return !ok; });
+  for (const id in OK) by(id).addEventListener('input', () => { if (by(id).hasAttribute('aria-invalid') && OK[id]()) test([id]); });
+  function sent() {
+    const s = steps(), auto = s[0][0] === 'Nobody'; by('form').hidden = true; by('h1').textContent = 'Request 118'; const d = by('sent'); d.hidden = false; scrollTo(0, 0);
+    d.innerHTML = `<div><h2 class="ui-title">${auto ? 'Being ordered' : `Waiting for ${s[0][0].split(' ')[0]}`}</h2><p>${q} × ${esc(by('what').value.trim())}, ${money(total())}${sup ? `, from ${esc(sup.name)}` : ''}</p></div><ol class="path" style="margin:0"><li class="is-done"><span class="n">${ui.icon('check', 'sm')}</span><span class="ui-two ui-two--wrap"><span>You asked</span><small>Today, 10:24 am. “${esc(by('why').value.trim())}”</small></span></li>${auto ? '' : s.map(([n], i) => `<li><span class="n">${i + 2}</span><span class="ui-two ui-two--wrap"><span>${n} says yes or no</span><small>${i ? 'After ' + s[i - 1][0].split(' ')[0] : 'Got it by email just now'}</small></span></li>`).join('')}<li><span class="n">${auto ? 2 : s.length + 2}</span><span class="ui-two ui-two--wrap"><span>Order goes to the supplier</span><small>You get the expected day by email</small></span></li></ol><div class="ui-row ui-row--wrap">${auto ? '' : '<button class="ui-btn" type="button" id="back">Take it back and change it</button>'}<button class="ui-btn" type="button" id="more">Ask for something else</button></div>`; ui.settle(d); focusOn($('h2', d));
+  }
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); const bad = test(Object.keys(OK)); if (bad[0]) by(bad[0]).focus(); else sent(); });
+  const fill = (w, n, p, s, y, b) => { by('what').value = w; q = n; by('q').value = n; by('p').value = p ? cash(p) : ''; setSup(SUPPLIERS.find((x) => x.id === s) ?? null); by('supc').uiSet(s ?? ''); by('why').value = y; if (b) by('bud').value = b; draw(); same(); };
+  by('sent').addEventListener('click', (e) => { const m = e.target.closest('#more'), b = e.target.closest('#back'); if (!m && !b) return; by('sent').hidden = true; by('form').hidden = false; by('h1').textContent = 'Ask to buy something'; if (m) { files = []; drawFiles(); fill('', 1, 0, null, '', 'equip'); } by('what').focus(); });
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if (s === 'empty' || s === 'missing') fill('', 1, 0, null, ''); else if (s === 'over-budget') fill('Standing desk', 2, 720, 'paper', 'Two people start on 11 January and have no desk.', 'office'); else if (s === 'no-approval') fill('Laptop dock', 1, 289, 'kestrel', 'The dock at desk 14 no longer charges.'); else fill('Monitor, 27 inch', 3, 449, 'kestrel', 'Three people in support work on laptop screens only.'); if (s === 'missing') test(Object.keys(OK)); if (s === 'sent') sent(); }));
+}
+</script>
+</body>
+</html>

@@ -80,3 +80,4 @@ The page fills the screen, the facts stand one below the other, and the saved li
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
 - [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md): One New button on every page opens a list of everything you can create.
 - Alternative to [Create project, name first](https://mj1618.github.io/handfeel-ui-library/index/types/task-project-creation/create-project-name-first.md) in Create task and create project forms: One field for the name; people, dates and tasks are added inside the new, empty project.
+- Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/work-made-offline.md) in Offline, sync and live presence: Reports written without a signal wait in a list on the device; finish and send them later.

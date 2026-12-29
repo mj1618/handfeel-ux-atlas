@@ -85,7 +85,7 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 ## Also consider
 
 - [Requirements checklist](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
-- [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 - Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.

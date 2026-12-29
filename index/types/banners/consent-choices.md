@@ -84,6 +84,7 @@ The two equal buttons share one row, Choose is below them. With the choices open
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
 - Alternative to [Separate consent for each purpose](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/one-choice-per-purpose.md) in Terms and consent checkboxes: Needed terms come first. News, calls and sharing are separate boxes you may leave empty.
+- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/cookies-page.md) in Legal and policy pages: Names every cookie by kind, with a Yes or No beside each kind and one Save button.
 
 ## Tested by agents, not by people
 

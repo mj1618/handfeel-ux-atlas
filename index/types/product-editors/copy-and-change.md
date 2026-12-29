@@ -89,9 +89,9 @@ One column. The original value stands small above each field, and long texts of 
 - [Two-column product editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
 - [Quick add product](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
 - [Variant matrix editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
+- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 - Alternative to [Duplicate with leftover check](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/duplicate-with-leftover-check.md) in Template gallery pages: Copy your last project and get a list of what still belongs to the old customer.
 - Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
-- Alternative to [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 
 ## Tested by agents, not by people
 

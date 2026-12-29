@@ -3,7 +3,7 @@
 
 Topics at the side, one page of fields each, and a save bar when something changed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products with 15 to 100 settings, set up on a computer by an admin.

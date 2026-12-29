@@ -77,3 +77,4 @@ Both photos stay side by side, small. The button comes right after them, before 
 - [Verification pending](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/verification-pending.md): Shows since when we check, until when, what you can do now and what waits.
 - [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+- Alternative to [Business verification checklist](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/business-verification-checklist.md) in Selling something: What is due now and by when, what can wait, and what you can already do.

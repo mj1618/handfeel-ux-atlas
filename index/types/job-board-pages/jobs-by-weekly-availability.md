@@ -3,7 +3,7 @@
 
 Tick when you are free, and see each job’s shifts against your week.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Job sites filter by words such as "part time" or "evenings", so people open job after job to find out which days are meant. Here the days are the search, and each job is drawn on the same week. Closest: shift tags that are highlighted when they match a preference, and temp apps that offer single shifts by availability. Neither shows the week of a lasting job, or the one day that does not fit. It fails when employers write any shifts just to be found.

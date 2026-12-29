@@ -3,7 +3,7 @@
 
 “Priya is writing a reply” stands above your own reply, before you answer twice.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared inboxes, tickets, orders and cases that several people pick from.

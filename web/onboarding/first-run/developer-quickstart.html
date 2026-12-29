@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer quickstart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pg { max-width: 1200px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-5); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: start; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; } .head p { margin: 0; color: var(--text-muted); grid-column: 1; text-wrap: pretty; } .head .ui-btn { grid-column: 2; grid-row: 1; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8); align-items: start; }
+  .how { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-6); } .how > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); }
+  .num { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--line-field); border-radius: 50%; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .num .ui-icon { width: 14px; height: 14px; stroke-width: 2.5; } .is-in .num { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
+  .how h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .how p { margin: 2px 0 var(--sp-3); color: var(--text-muted); text-wrap: pretty; } .how .ui-code + p { margin: var(--sp-2) 0 0; font-size: var(--fs-13); line-height: var(--lh-13); }
+  .lang { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .k { border-radius: 3px; background: var(--wash-accent); box-shadow: 0 0 0 2px var(--wash-accent); }
+  .ui-code pre { max-height: 420px; } .ui-code__head > span { min-width: 0; overflow-wrap: anywhere; } .is-wrap pre { white-space: pre-wrap; overflow-wrap: anywhere; } .panel h2:focus { outline: 0; }
+  .panel { position: sticky; top: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); background: var(--surface); } .panel h2 { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-16); line-height: 24px; } .panel h2 .ui-icon { flex: none; } .panel > p { margin: 4px 0 var(--sp-4); color: var(--text-muted); text-wrap: pretty; }
+  .panel .ui-alert { margin-bottom: var(--sp-4); } .panel ul { margin: 0 0 var(--sp-4); padding-left: 18px; } .panel li + li { margin-top: 4px; } .panel .ui-dl { margin: var(--sp-3) 0 var(--sp-4); } .panel .ui-dl > div { gap: var(--sp-3); } .panel details { margin-bottom: var(--sp-4); } .panel summary { cursor: pointer; font-weight: var(--fw-medium); min-height: 32px; display: list-item; align-content: center; }
+  .panel code, .how code:not(pre code) { font-family: var(--font-mono); font-size: .92em; overflow-wrap: anywhere; } .good { color: var(--good); } .acts { display: grid; gap: var(--sp-2); }
+  .demo { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .panel { position: static; } }
+  @media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .head { grid-template-columns: minmax(0, 1fr); } .head .ui-btn { grid-column: 1; grid-row: auto; margin-top: var(--sp-2); justify-self: start; } .how > li { grid-template-columns: minmax(0, 1fr); } .how > li > .num { grid-row: 1; } .how > li > div { grid-row: 1; padding: 0; } .how > li > div h2 { padding-left: 34px; } .how > li > * { grid-column: 1; } .how .num { z-index: 1; } .how .ui-code pre { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="head"><h1>Send your first booking from your code</h1><p>About three minutes. Your test key is already filled in.</p><button class="ui-btn" id="dev" data-ui-dialog="send"><i data-ui-icon="send"></i>Send to a developer</button></header>
+  <div id="sent" class="ui-alert ui-alert--info" hidden><i data-ui-icon="mail"></i><div class="ui-alert__body"><p class="ui-alert__title" id="sent-t"></p><p>They get a page with these steps and the same test key. We email you when the first booking arrives.</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="unsent" aria-label="Close"><i data-ui-icon="x sm"></i></button></div>
+  <div class="ui-tabs" role="tablist" aria-label="How you want to do it" id="ways">
+    <button class="ui-tab" role="tab" aria-controls="p-steps" data-value="steps">Step by step</button><button class="ui-tab" role="tab" aria-controls="p-one" data-value="one">One command</button><button class="ui-tab" role="tab" aria-controls="p-agent" data-value="agent">Coding agent</button></div>
+  <div class="cols">
+    <div>
+      <div id="p-steps" class="ui-stack ui-stack--lg"><div class="lang"><span class="ui-segment" role="group" aria-label="Language" id="lang"><button aria-pressed="true" data-value="node">Node</button><button aria-pressed="false" data-value="python">Python</button><button aria-pressed="false" data-value="php">PHP</button></span></div><ol class="how" id="how"></ol></div>
+      <div id="p-one"><ol class="how"><li><span class="num">1</span><div><h2>Paste this into a terminal</h2><p>It makes one test booking. Nothing is installed.</p><div class="ui-code"><div class="ui-code__head"><span>Terminal, macOS or Linux</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#c-one" data-run>Copy</button></div><pre id="c-one" tabindex="0"><code></code></pre></div></div></li></ol></div>
+      <div id="p-agent"><ol class="how"><li><span class="num">1</span><div><h2>Give this to your coding agent</h2><p>Open it in your own project. It says what to build and how to check it.</p><div class="ui-code is-wrap"><div class="ui-code__head"><span>Prompt</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#c-agent" data-run>Copy</button></div><pre id="c-agent" tabindex="0"><code></code></pre></div></div></li></ol></div>
+    </div>
+    <section class="panel" id="panel" aria-labelledby="pn-t"></section>
+  </div>
+  <p class="demo">In this demo the booking arrives a few seconds after you copy the last command.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="sd-t"><button class="ui-sheet__grip" type="button"></button><form id="sf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sd-t">Send to a developer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">Their email</label><input class="ui-input" id="to" type="email" autocomplete="off" aria-describedby="to-h to-e" autofocus><p class="ui-help" id="to-h">They need no account. The link works for 7 days and only with the test key.</p><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as tom@oakline.example</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send the steps</button></div></form></dialog>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon;
+  const KEY = 'dr_test_4mTq8ZxW2nKc', URL_ = 'https://api.dayround.example/v1/bookings', code = (t) => E(t).replaceAll(KEY, `<span class="k">${KEY}</span>`);
+  const L = {
+    node: { n: 'Node', file: 'first-booking.mjs', run: 'node first-booking.mjs', h: 'Check your version', p: 'Node 20 or newer. There is nothing to install.', cmd: 'node --version',
+      src: `const res = await fetch("${URL_}", {\n  method: "POST",\n  headers: {\n    "Authorization": "Bearer ${KEY}",\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify({\n    client: "Karen Doyle",\n    service: "Weekly home clean",\n    starts_at: "2026-12-29T09:00",\n  }),\n});\n\nconsole.log(res.status, await res.json());` },
+    python: { n: 'Python', file: 'first_booking.py', run: 'python first_booking.py', h: 'Install the requests package', p: 'Python 3.9 or newer.', cmd: 'pip install requests',
+      src: `import requests\n\nres = requests.post(\n    "${URL_}",\n    headers={"Authorization": "Bearer ${KEY}"},\n    json={\n        "client": "Karen Doyle",\n        "service": "Weekly home clean",\n        "starts_at": "2026-12-29T09:00",\n    },\n)\n\nprint(res.status_code, res.json())` },
+    php: { n: 'PHP', file: 'first-booking.php', run: 'php first-booking.php', h: 'Install Guzzle', p: 'PHP 8.1 or newer, with Composer.', cmd: 'composer require guzzlehttp/guzzle',
+      src: `<?php\nrequire "vendor/autoload.php";\n\n$http = new GuzzleHttp\\Client();\n$res = $http->post("${URL_}", [\n    "headers" => ["Authorization" => "Bearer ${KEY}"],\n    "json" => [\n        "client" => "Karen Doyle",\n        "service" => "Weekly home clean",\n        "starts_at" => "2026-12-29T09:00",\n    ],\n]);\n\necho $res->getStatusCode(), " ", $res->getBody();` } };
+  const ONE = `curl ${URL_} \\\n  -H "Authorization: Bearer ${KEY}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"client":"Karen Doyle","service":"Weekly home clean","starts_at":"2026-12-29T09:00"}'`;
+  const AGENT = `Send bookings from my website to Dayround.\n\n1. Read this project first and use its language and style.\n2. When the booking form is sent, POST to ${URL_} from the server, never from the browser.\n3. Send JSON with client, service and starts_at (local time, such as 2026-12-29T09:00). All three are required.\n4. Read the key from DAYROUND_KEY. For testing it is ${KEY}. Keep it out of the repository.\n5. Status 201 means it worked. On 422 show the person which field is wrong.\n6. Send one test booking and tell me its id.`;
+  const REPLY = `{\n  "id": "bk_test_1042",\n  "client": "Karen Doyle",\n  "service": "Weekly home clean",\n  "starts_at": "2026-12-29T09:00",\n  "test": true\n}`;
+  let lang = 'node', st = 'waiting', from = '', way = 'steps', timer, slow;
+  const block = (head, id, text, label, run) => `<div class="ui-code"><div class="ui-code__head"><span>${head}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#${id}" aria-label="Copy ${label}" ${run ? 'data-run' : ''}>Copy</button></div><pre id="${id}" tabindex="0" aria-label="${label}"><code>${code(text)}</code></pre></div>`;
+  const num = (n) => `<span class="num" aria-hidden="true">${st === 'in' ? I('check') : n}</span>`;
+  function steps() {
+    const x = L[lang]; $('how').classList.toggle('is-in', st === 'in');
+    $('how').innerHTML = `<li>${num(1)}<div><h2>${x.h}</h2><p>${x.p}</p>${block('Terminal', 'c1', x.cmd, 'the first command')}</div></li>
+      <li>${num(2)}<div><h2>Save this as <code>${x.file}</code></h2><p>Your test key is marked. Test bookings never reach a client.</p>${block(x.file, 'c2', x.src, 'the code')}<p>In your real project keep the key in an environment variable, on the server.</p></div></li>
+      <li>${num(3)}<div><h2>Run it</h2><p>You should see <code>201</code> and the booking.</p>${block('Terminal', 'c3', x.run, 'the run command', true)}</div></li>`;
+    for (const li of document.querySelectorAll('#p-one .how, #p-agent .how')) { li.classList.toggle('is-in', st === 'in'); li.querySelector('.num').innerHTML = st === 'in' ? I('check') : '1'; }
+  }
+  const here = '<button class="ui-btn ui-btn--block" id="here">Send one from this page</button>';
+  function panel(focus) {
+    $('panel').innerHTML = st === 'in' ? `<h2 id="pn-t" tabindex="-1"><span class="good">${I('check-circle')}</span>Your first booking is in</h2><p>Received today at 10:46 am, ${from}.</p>
+        <dl class="ui-dl ui-dl--rows"><div><dt>Client</dt><dd>Karen Doyle</dd></div><div><dt>Service</dt><dd>Weekly home clean</dd></div><div><dt>Starts</dt><dd>Tue 29 Dec, 9:00 am</dd></div></dl>
+        <details><summary>What your code got back</summary><div class="ui-code"><div class="ui-code__head"><span>201 Created</span></div><pre tabindex="0"><code>${E(REPLY)}</code></pre></div></details>
+        <div class="acts"><button class="ui-btn ui-btn--primary" id="live">Get a live key</button><button class="ui-btn" id="book">Open bookings</button></div>`
+      : st === 'refused' ? `<h2 id="pn-t" tabindex="-1">Almost there</h2><p>A request came in, but no booking was made.</p><div class="ui-alert ui-alert--bad">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title"><code>starts_at</code> is missing</p><p>Status 422, today at 10:44 am. Add it as <code>2026-12-29T09:00</code> and run it again.</p></div></div><p style="margin-bottom:16px"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span> Still listening.</p>${here}`
+      : st === 'slow' ? `<h2 id="pn-t" tabindex="-1"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Nothing has arrived yet</h2><p>Still listening. If you ran the code, check these:</p><ul><li>Does the terminal show an error?</li><li>Is the whole key there, from <code>dr_test_</code> to <code>nKc</code>?</li><li>Does a company network block <code>api.dayround.example</code>?</li></ul>${here}`
+      : `<h2 id="pn-t" tabindex="-1"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>${st === 'coming' ? 'Sending a test booking' : 'Waiting for your first booking'}</h2><p>It shows up here by itself, a second after your code runs.</p>${here}`;
+    if (st === 'coming') { $('here').setAttribute('aria-busy', 'true'); } if (focus) $('pn-t').focus({ preventScroll: true });
+  }
+  function set(s, focus) { st = s; clearTimeout(slow); steps(); panel(focus); if (s === 'waiting') slow = setTimeout(() => { st === 'waiting' && set('slow'); }, 120000); }
+  function arrive(text, ms, focus) { clearTimeout(timer); timer = setTimeout(() => { from = text; const f = document.activeElement?.dataset?.uiCopy; st = 'in'; clearTimeout(slow); steps(); panel(focus); if (f) document.querySelector(`[data-ui-copy="${f}"]`)?.focus({ preventScroll: true }); ui.say('Your first booking is in'); if (!focus && $('panel').getBoundingClientRect().top > innerHeight - 80) ui.toast('Your first booking is in', { kind: 'good', action: 'See it', onAction() { $('panel').scrollIntoView({ block: 'center' }); $('pn-t').focus({ preventScroll: true }); } }); }, ms); }
+  $('lang').addEventListener('ui:change', (e) => { lang = e.detail.value; steps(); });
+  $('ways').addEventListener('ui:change', (e) => { way = e.detail.value; });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-run]') && st !== 'in') arrive(way === 'one' ? 'from curl' : way === 'agent' ? 'from your project' : `from ${L[lang].n}`, 4000);
+    const b = e.target.closest('#here, #live, #book'); if (!b) return;
+    if (b.id === 'here') { if (st === 'coming') return; set('coming'); $('here').focus(); arrive('sent from this page', 900, true); }
+    if (b.id === 'live') ui.toast('API keys opens here. A live key is shown once.'); if (b.id === 'book') ui.toast('The list of bookings opens here, on test data');
+  });
+  const wrong = (w) => { $('to').setAttribute('aria-invalid', w); $('to-e').hidden = !w; };
+  $('to').oninput = () => { if (!$('to-e').hidden) wrong(false); };
+  const sentTo = (m) => { $('sent-t').textContent = `Sent to ${m}`; $('sent').hidden = false; }; $('unsent').onclick = () => { $('sent').hidden = true; $('dev').focus(); };
+  $('sf').onsubmit = (e) => { e.preventDefault(); const v = $('to').value.trim(), w = !/^\S+@\S+\.\S+$/.test(v); wrong(w); if (w) return $('to').focus(); sentTo(v); $('to').value = ''; ui.close('send', 'ok'); ui.say(`Sent to ${v}`); };
+  $('c-one').firstChild.innerHTML = code(ONE); $('c-agent').firstChild.innerHTML = code(AGENT);
+  function start(s) { clearTimeout(timer); $('sent').hidden = true; from = 'from Node'; set({ refused: 'refused', 'nothing-yet': 'slow', arrived: 'in' }[s] ?? 'waiting'); if (s === 'sent') sentTo('tom@oakline.example'); setTimeout(() => $('ways').querySelector(`[data-value="${s === 'agent' ? 'agent' : 'steps'}"]`).getAttribute('aria-selected') !== 'true' && $('ways').querySelector(`[data-value="${s === 'agent' ? 'agent' : 'steps'}"]`).click()); }
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state); addEventListener('load', () => start(ui.state));
+</script>
+</body>
+</html>

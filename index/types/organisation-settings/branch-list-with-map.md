@@ -3,7 +3,7 @@
 
 All branches in a table beside a map. Press one to edit or close it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clinics, depots and offices: 2 to 100 places with their own address, hours and manager.

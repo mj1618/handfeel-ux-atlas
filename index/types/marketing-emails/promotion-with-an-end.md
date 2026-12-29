@@ -3,7 +3,7 @@
 
 A large headline with the offer, the last day right below it, one button and the terms.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A sale, a seasonal offer, a code for a group of customers, an early-bird price: one offer for a limited time.
@@ -95,3 +95,6 @@ Headline 29 px, on two lines at most. The button goes across and is in sight wit
 - [New products email with a product grid](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/new-products-email.md): Six products in two columns, each with a picture, one line and its price.
 - [Promo code banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
 - [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md) in Discounts and gift cards: All promotions as bars on a time line; days where two add up are marked.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.
+- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md): What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
+- Alternative to [Price change email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/price-change-email.md) in Transactional emails: Old and new price side by side, from which day, why, and what you can do about it.

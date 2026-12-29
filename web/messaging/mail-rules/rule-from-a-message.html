@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a rule from a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 1040px; }
+  .bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); margin-bottom: var(--sp-5); } .bar #make { margin-left: auto; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-8); align-items: start; } .two:not(.is-open) { grid-template-columns: minmax(0, 720px); }
+  .msg h1 { margin: 0 0 var(--sp-4); font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .by { display: flex; gap: 12px; align-items: center; margin-bottom: var(--sp-4); } .by time { margin-left: auto; flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+  .msg p { margin: 0 0 12px; font-size: 15px; line-height: 23px; max-width: 58ch; }
+  .file { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); }
+  .panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .panel__head { display: flex; align-items: center; justify-content: space-between; margin: -6px -8px -8px 0; } .panel__head h2 { font-size: var(--fs-16); }
+  .pick { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; } .pick legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+  .pick label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; margin-inline: -10px; border-radius: var(--r-md); cursor: pointer; } .pick label:hover { background: var(--wash-1); } .pick label:has(:checked) { background: var(--wash-accent); }
+  .pick b { font-weight: var(--fw-regular); overflow-wrap: anywhere; } .pick small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; line-height: 20px; }
+  .act { display: grid; gap: 8px; } .act__move { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; } .act__move .ui-select > select { width: 100%; }
+  .ask { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .ask p { margin: 0; flex: 1 1 300px; }
+  @media (max-width: 860px) { .two, .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); } .two.is-open .msg { display: none; } .is-open .panel { border: 0; padding: 0; } .bar .ui-btn { flex: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar" role="toolbar" aria-label="Message">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="arch" data-ui-tip="Archive"><i data-ui-icon="archive"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="bin" data-ui-tip="Delete"><i data-ui-icon="trash"></i></button>
+    <button class="ui-btn ui-btn--ghost" data-ui-menu="move"><i data-ui-icon="folder"></i>Move to</button>
+    <button class="ui-btn" id="make" aria-expanded="true" aria-controls="panel"><i data-ui-icon="filter"></i>Make a rule</button>
+  </div>
+  <div class="ui-menu" id="move" popover aria-label="Move to"></div>
+  <div class="ask" id="ask" hidden><p><b>Moved to Invoices.</b> That is the third one from Telford Paper. Do it by itself from now on?</p><button class="ui-btn" id="ask-yes">Always move these</button><button class="ui-btn ui-btn--ghost" id="ask-no">No</button></div>
+  <div class="two is-open" id="two">
+    <article class="msg">
+      <h1>Invoice TP-3381 for December</h1>
+      <div class="by"><span class="ui-avatar ui-avatar--3 ui-avatar--square" aria-hidden="true">TP</span><span class="ui-two"><span>Telford Paper</span><small>billing@telfordpaper.example</small></span><time>8:40 am</time></div>
+      <p>Hello Nora,</p><p>Here is your invoice for December: 40 boxes of A4 and 12 of A3, together $1,184.40. It is due on 27 January.</p><p>Thank you for ordering with us this year.<br>Telford Paper accounts</p>
+      <span class="file"><i data-ui-icon="file sm"></i>TP-3381.pdf <span class="ui-muted">62 KB</span></span>
+    </article>
+    <form class="panel" id="panel" aria-label="Make a rule">
+      <div class="panel__head"><h2>Next time, by itself</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+      <div class="ui-alert ui-alert--info" id="has" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">“Supplier invoices” already sorts this sender</p><p>It moves them to Invoices. Saving changes that rule and makes no second one.</p></div></div>
+      <fieldset class="pick" id="who"><legend>Which messages?</legend></fieldset>
+      <div class="act"><b style="font-weight:var(--fw-medium)">What should happen?</b>
+        <div class="act__move"><label for="to">Move to</label><span class="ui-select"><select id="to"><option>Invoices</option><option>Suppliers</option><option>Reading</option><option>Archive</option><option>Deleted</option><option>Stay in the inbox</option></select></span></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="read"><span>Mark as read</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="past" checked><span id="past-t"></span></label>
+      </div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="save">Make rule</button><button class="ui-btn ui-btn--ghost" type="button" id="full">More conditions</button></div>
+    </form>
+  </div>
+</main>
+<script>
+(() => {
+  // the same mailbox in every option: Nora Whitfield, office manager at Harlow Supplies
+  const MAIL = [
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Order #4182: when will the chairs arrive?', '9:12 am', 0],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Invoice TP-3381 for December', '8:40 am', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delivered: 4 parcels to Geelong', '8:05 am', 0],
+    ['Officemart', 'offers@officemart.example', 'Up to 40% off desks until Thursday', '7:30 am', 0],
+    ['Priya Raman', 'priya@harlow.example', 'Roster for January', 'Sun', 1],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Reminder: invoice TP-3290 is due on 4 January', 'Sun', 0],
+    ['Brightwater Energy', 'accounts@brightwater.example', 'Your invoice for November', 'Sat', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Out for delivery: 4 parcels to Geelong', 'Sat', 0],
+    ['Tom Ashdown', 'tom@kingsleyrowe.example', 'Quote for 24 sit-stand desks', 'Fri', 1],
+    ['Telford Paper', 'orders@telfordpaper.example', 'We have packed your order TP-9914', 'Thu', 0],
+    ['Officemart', 'offers@officemart.example', 'Last chance: free delivery on chairs', 'Thu', 0],
+    ['Cleanline Services', 'office@cleanline.example', 'Invoice 7715, window cleaning', 'Wed', 1],
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Re: Invoice INV-2046, wrong company name', 'Wed', 0],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delayed: 1 parcel to Ballarat', 'Tue', 0],
+  ].map(([name, addr, subject, when, file], id) => ({ id, name, addr, subject, when, file: !!file }));
+  const esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const $ = (id) => document.getElementById(id), two = $('two');
+  const KINDS = [
+    ['Everything from <b class="ui-strong">billing@telfordpaper.example</b>', (m) => m.addr === 'billing@telfordpaper.example', 'mail from billing@telfordpaper.example'],
+    ['Everything from anybody at <b class="ui-strong">telfordpaper.example</b>', (m) => m.addr.endsWith('@telfordpaper.example'), 'mail from telfordpaper.example'],
+    ['From Telford Paper, with <b class="ui-strong">invoice</b> in the subject and a file', (m) => m.name === 'Telford Paper' && /invoice/i.test(m.subject) && m.file, 'invoices from Telford Paper'],
+    ['From anyone, with <b class="ui-strong">invoice</b> in the subject', (m) => /invoice/i.test(m.subject), 'mail with “invoice” in the subject'],
+  ];
+  const count = (i) => MAIL.filter(KINDS[i][1]).length;
+  $('who').insertAdjacentHTML('beforeend', KINDS.map((k, i) => `<label><input class="ui-radio" type="radio" name="who" value="${i}"${i ? '' : ' checked'}><b>${k[0]}</b><small>${count(i)} here</small></label>`).join(''));
+  const kind = () => +new FormData($('panel')).get('who');
+  const past = () => { $('past-t').textContent = `Also the ${plural(count(kind()), 'message')} already here`; };
+  $('who').onchange = past; past();
+  function show(on, focus) { two.classList.toggle('is-open', on); $('panel').hidden = !on; $('make').setAttribute('aria-expanded', on); if (focus) (on ? $('who').querySelector(':checked') : $('make')).focus(); }
+  $('make').onclick = () => { $('ask').hidden = true; show($('panel').hidden, true); };
+  $('x').onclick = () => show(false, true);
+  $('panel').onkeydown = (e) => { if (e.key === 'Escape') show(false, true); };
+  $('full').onclick = () => ui.toast('Opens the rules editor with this filled in');
+  $('arch').onclick = () => ui.toast('Archived', { action: 'Undo', onAction() {} });
+  $('bin').onclick = () => ui.toast('Deleted', { action: 'Undo', onAction() {} });
+  $('move').innerHTML = ['Invoices', 'Suppliers', 'Reading', 'Archive'].map((f) => `<button class="ui-menu__item"><i data-ui-icon="folder"></i><span>${f}</span></button>`).join('');
+  $('move').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const f = b.innerText.trim(); show(false); $('to').value = f; $('ask').querySelector('b').textContent = `Moved to ${f}.`; $('ask').hidden = false; ui.say(`Moved to ${f}`); };
+  $('ask-no').onclick = () => { $('ask').hidden = true; $('make').focus(); ui.toast('I will not ask again for Telford Paper'); };
+  const done = (i, to) => { const n = $('past').checked ? count(i) : 0; ui.toast(`Rule made for ${KINDS[i][2]}${n ? `. ${plural(n, 'message')} ${to === 'Stay in the inbox' ? 'marked' : `moved to ${to}`}` : ''}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { show(true, true); ui.toast('Rule removed and mail put back'); } }); };
+  $('ask-yes').onclick = () => { $('ask').hidden = true; $('make').focus(); done(0, $('to').value); };
+  $('panel').onsubmit = (e) => { e.preventDefault(); const i = kind(), to = $('to').value; show(false, true); done(i, to); };
+  document.addEventListener('ui:state', () => {
+    $('has').hidden = ui.state !== 'rule-exists'; if (ui.state === 'rule-exists') { $('save').textContent = 'Change rule'; $('who').querySelector('[value="3"]').checked = true; past(); }
+    if (ui.state === 'closed' || ui.state === 'after-moving') show(false); $('ask').hidden = ui.state !== 'after-moving';
+  });
+})();
+</script>
+</body>
+</html>

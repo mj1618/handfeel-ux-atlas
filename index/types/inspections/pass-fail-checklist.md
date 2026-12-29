@@ -3,7 +3,7 @@
 
 All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any list of 5 to 60 checks that one person does in one go.
@@ -86,4 +86,5 @@ The three answers take the full width under the text, 48 px high. Note and photo
 - [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
 - [Form and field builders](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
+- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
 - Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/room-by-room.md): Pick a room on the plan; each check shows last time's answer and photo beside today's.

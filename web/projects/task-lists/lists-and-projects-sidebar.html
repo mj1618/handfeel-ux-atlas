@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists and projects sidebar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, p { margin: 0; } h1:focus { outline: 0; } ul { margin: 0; padding: 0; list-style: none; }
+  .app { display: grid; grid-template-columns: 288px minmax(0, 1fr); min-height: 100dvh; }
+  .side { display: flex; flex-direction: column; gap: var(--sp-1); height: 100dvh; position: sticky; top: 0; padding: var(--sp-4) var(--sp-3) var(--sp-3); border-right: 1px solid var(--line); background: var(--bg); }
+  .side__top { display: none; } .side nav { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 0 -4px; padding: 0 4px; }
+  .side .ui-control { margin-bottom: var(--sp-3); }
+  .lab { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: var(--sp-4); padding-left: var(--sp-2); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .li { position: relative; display: flex; align-items: center; border-radius: var(--r-md); }
+  .li__go { flex: 1; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; min-height: 34px; padding: 6px 10px 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+  .li__go:hover { background: var(--wash-1); } .li__go[aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); } .li__go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .li__go > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .li__go .n { min-width: 20px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); text-align: right; font-variant-numeric: tabular-nums; } .li__go .n.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  .li__go > .ui-icon { flex: none; color: var(--text-muted); } .li__go[aria-current] > .ui-icon { color: var(--accent); }
+  .dot { flex: none; width: 10px; height: 10px; margin: 0 5px; border-radius: 50%; background: var(--k); }
+  .in .li__go { padding-left: 28px; }
+  .li .more.ui-btn { position: absolute; right: 3px; opacity: 0; } .li:hover .more, .li .more:focus-visible, .li .more[aria-expanded="true"] { opacity: 1; } .li:has(.more):hover .n, .li:has(.more:focus-visible) .n, .li:has(.more[aria-expanded="true"]) .n { visibility: hidden; }
+  .fold .ui-icon:first-child { transition: rotate var(--dur-2) var(--ease-out); } .fold[aria-expanded="true"] .ui-icon:first-child { rotate: 90deg; }
+  .li.is-drop { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash-accent); } .is-carry .li.is-no { color: var(--text-muted); }
+  .edit { flex: 1; padding: 2px 0; } .in .edit { padding-left: 20px; } .side__end { padding-top: var(--sp-2); border-top: 1px solid var(--line); } .side__end .ui-btn { justify-content: flex-start; width: 100%; }
+
+  .main { min-width: 0; padding: var(--sp-6) var(--sp-8) var(--sp-16); } .page { max-width: 760px; margin: 0 auto; }
+  .head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); white-space: nowrap; } .head .dot { width: 14px; height: 14px; margin: 0; } .back.ui-btn { display: none; }
+  .t { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: var(--sp-1) 0; border-bottom: 1px solid var(--line); background: var(--surface); } .t__x { flex: 1; min-width: 0; } .t__x span { display: block; overflow-wrap: anywhere; } .t__x small { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .t__x small .dot { width: 8px; height: 8px; margin: 0; }
+  .t.is-done .t__x > span { text-decoration: line-through; color: var(--text-muted); } .due { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .due.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  .add { margin-bottom: var(--sp-3); }
+  .chip { position: fixed; z-index: 50; top: 0; left: 0; max-width: 260px; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-dot { flex: none; width: 14px; height: 14px; margin: 0 3px; border-radius: 50%; background: var(--k); }
+  @media (max-width: 860px) {
+    .app { display: block; } .side { position: static; height: auto; min-height: 100dvh; border: 0; background: var(--surface); padding: var(--sp-4) var(--sp-3) 84px; } .side__top { display: block; margin: 0 var(--sp-2) var(--sp-3); font: var(--fw-strong) var(--fs-24)/32px var(--font-display); }
+    .side nav { overflow: visible; } .li__go { min-height: 48px; font-size: var(--fs-16); padding-right: 44px; } .li:not(:has(.more)) .li__go { padding-right: 14px; } .li .more.ui-btn { opacity: 1; right: 0; } .li:has(.more) .n, .li:has(.more):hover .n { visibility: visible !important; } .li__go[aria-current] { background: none; font-weight: inherit; }
+    .side__end { position: fixed; left: 0; right: 0; bottom: 0; padding: var(--sp-2) var(--sp-4); background: var(--surface); } .main { padding: var(--sp-3) var(--sp-4) var(--sp-12); } .back.ui-btn { display: inline-flex; margin-left: -8px; }
+    .app[data-show="lists"] .main, .app[data-show="tasks"] .side { display: none; } .head { flex-wrap: wrap; } .back.ui-btn { flex: none; } .head h1 { flex: 0 1 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-show="lists">
+  <aside class="side"><p class="side__top" id="side-h">My lists</p><div class="ui-control ui-control--sm" id="find-c" hidden><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a list" aria-label="Find a list"></div><nav id="nav" aria-label="Lists"></nav><div class="side__end"><button class="ui-btn ui-btn--ghost" id="new" data-k="new"><i data-ui-icon="plus"></i>New list</button></div></aside>
+  <main class="main"><div class="page"><header class="head" id="head"></header><form class="add" id="add"><div class="ui-control"><i data-ui-icon="plus"></i><input class="ui-input" id="add-i" autocomplete="off"></div></form><div id="list"></div></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="lm" popover aria-label="List"></div><div class="ui-menu ui-menu--sheet" id="colours" popover aria-label="Colour"></div><div class="ui-menu ui-menu--sheet" id="folders" popover aria-label="Put in a folder"></div><div class="ui-menu ui-menu--sheet" id="tm" popover aria-label="Move to list"></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, st = ui.state, NOW = D.iso(D.today()), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const gap = (d) => Math.round((D.fromIso(d) - D.today()) / 864e5), day = (d) => { const x = D.fromIso(d); return `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`; }, due = (d) => { const g = gap(d); return g < 0 ? `Late, ${day(d).slice(4)}` : g === 0 ? 'Today' : g === 1 ? 'Tomorrow' : day(d); };
+  const COL = [['c1', 'Blue'], ['c2', 'Orange'], ['c3', 'Violet'], ['c4', 'Yellow'], ['c5', 'Pink'], ['c6', 'Green']];
+  let folders = [{ id: 'f1', name: 'Relaunch', open: st !== 'folded' }, { id: 'f2', name: 'Running the office', open: true }];
+  let lists = [['web', 'New website', 'c1', 'f1'], ['cat', 'Spring catalogue', 'c3', 'f1'], ['photo', 'Product photos', 'c5', 'f1'], ['off', 'Office', 'c6', 'f2'], ['sup', 'Supplier orders for the first quarter', 'c2', 'f2'], ['me', 'Personal', 'c4', '']].map(([id, name, k, f]) => ({ id, name, k, f }));
+  let n = 0; const T = (title, d, l, o = {}) => ({ id: ++n, title, due: d, l, ...o });
+  let tasks = [T('Approve the photo budget', plus(-10), 'web'), T('Answer the accessibility report', plus(-5), 'web'), T('Send the product list to the translators', NOW, 'web'), T('Try the checkout on a phone', NOW, 'web'), T('Choose the cover photo', NOW, 'cat'), T('Sign the parcel for Aisha', NOW, 'off'),
+    T('Check the delivery prices for Tasmania and New Zealand', plus(1), 'web'), T('Call the printer about paper prices', plus(2), 'cat'), T('Renew the website address', plus(4), 'web'), T('Prepare the team meeting', plus(7), 'off'), T('Choose five customers to try the new website first', plus(11), 'web'), T('Read the catalogue from start to finish, and compare every price with the price list', plus(15), 'cat'),
+    T('Ask for quotes for new meeting room chairs', '', 'off'), T('Write down what we learned from the last catalogue', '', 'cat'), T('Order packing tape and labels', plus(3), 'sup'), T('Compare the two quotes for cardboard boxes', plus(9), 'sup'), T('Book the dentist', plus(8), 'me'), T('Ask Marcus about the discount codes', '', ''), T('Look at the new label printer', '', '')];
+  if (st === 'many') { ['Aldgate Dental', 'Bellbird Primary School', 'Carver and Sons', 'Dawes Street Clinic', 'Eastgate Library', 'Fernside Hotel', 'Gable Architects', 'Harbour Taxis', 'Ivory Lane Bakery', 'Juniper Yoga', 'Kestrel Fire Services', 'Larkin Legal'].forEach((name, i) => { const id = `x${i}`; lists.push({ id, name, k: COL[i % 6][0], f: 'f3' }); for (let j = 0; j <= i % 5; j++) tasks.push(T(['Send the quote', 'Call about the delivery', 'Check the drawings', 'Plan the visit', 'Send the invoice'][j], plus(8 + i + j), id)); }); folders.push({ id: 'f3', name: 'Customers', open: true }); }
+  const SMART = [['in', 'inbox', 'Inbox', (t) => !t.l, 'Tasks without a list'], ['today', 'calendar-check', 'Today', (t) => t.due && t.due <= NOW, 'Late and due today, from every list'], ['week', 'calendar', 'Next 7 days', (t) => t.due && gap(t.due) >= 0 && gap(t.due) < 7, 'From every list'], ['all', 'list', 'All tasks', () => true, 'From every list']];
+  let at = { 'in-a-list': 'web', 'empty-list': 'photo' }[st] ?? 'today', editing = null, want = '', menuFor = null;
+  const list = (id) => lists.find((l) => l.id === id), smart = (id) => SMART.find((s) => s[0] === id), open = (f) => tasks.filter((t) => !t.done && f(t)), dot = (k) => `<i class="dot" style="--k:var(--${k})"></i>`, cnt = (x, late) => (x ? `<span class="n${late ? ' is-late' : ''}">${x}</span>` : '<span class="n"></span>');
+
+  const item = (l) => editing === l.id ? `<li class="li${l.f ? ' in' : ''}"><form class="edit"><input class="ui-input ui-input--sm" data-k="name" value="${esc(l.name)}" placeholder="Name of the list" aria-label="Name of the list" maxlength="60" autocomplete="off"></form></li>`
+    : `<li class="li${l.f ? ' in' : ''}" data-list="${l.id}"><button class="li__go" data-go="${l.id}" data-k="${l.id}" tabindex="-1"${at === l.id ? ' aria-current="page"' : ''} aria-label="${esc(l.name)}, ${open((t) => t.l === l.id).length} open">${dot(l.k)}<span title="${esc(l.name)}">${ui.mark(l.name, want)}</span>${cnt(open((t) => t.l === l.id).length)}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm more" data-lm="${l.id}" data-k="m-${l.id}" data-ui-menu="lm" data-ui-align="end" aria-label="More for ${esc(l.name)}">${ui.icon('more')}</button></li>`;
+  function side() {
+    const hit = (l) => !want || ui.matches(l.name, want); $('#find-c').hidden = lists.length < 13;
+    const fold = folders.map((f) => { const own = lists.filter((l) => l.f === f.id), inn = own.filter(hit), o = f.open || !!want, total = open((t) => own.some((l) => l.id === t.l)).length; if (want && !inn.length) return ''; return `<li>${editing === f.id ? `<div class="li"><form class="edit"><input class="ui-input ui-input--sm" data-k="name" value="${esc(f.name)}" aria-label="Name of the folder" maxlength="60" autocomplete="off"></form></div>` : `<div class="li"><button class="li__go fold" data-fold="${f.id}" data-k="${f.id}" tabindex="-1" aria-expanded="${o}" aria-label="${esc(f.name)}, folder, ${total} open">${ui.icon('chevron-right', 'sm')}<span>${esc(f.name)}</span>${o ? '' : cnt(total)}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm more" data-fm="${f.id}" data-k="m-${f.id}" data-ui-menu="lm" data-ui-align="end" aria-label="More for the folder ${esc(f.name)}">${ui.icon('more')}</button></div>`}${o ? `<ul>${inn.map(item).join('')}</ul>` : ''}</li>`; }).join(''), loose = lists.filter((l) => !l.f && hit(l)).map(item).join('');
+    const k = document.activeElement?.dataset?.k;
+    $('#nav').innerHTML = `${want ? '' : `<ul>${SMART.map(([id, icon, name, f]) => { const x = open(f).length, late = id === 'today' ? tasks.filter((t) => !t.done && t.due && t.due < NOW).length : 0; return `<li class="li" data-smart="${id}"><button class="li__go" data-go="${id}" data-k="${id}" tabindex="-1"${at === id ? ' aria-current="page"' : ''} aria-label="${name}, ${x} open${late ? `, ${late} late` : ''}">${ui.icon(icon)}<span>${name}</span>${late ? `<span class="n is-late" title="${late} late">${late} late</span>` : ''}${cnt(x)}</button></li>`; }).join('')}</ul>`}<h2 class="lab">Lists</h2><ul>${fold}${loose}</ul>${want && !fold && !loose ? `<p class="ui-small ui-muted" style="padding:8px">No list called “${esc(want)}”</p>` : ''}`;
+    const go = $$('.li__go', $('#nav')), cur = go.find((b) => b.dataset.k === k) ?? go.find((b) => b.getAttribute('aria-current')) ?? go[0]; if (cur) cur.tabIndex = 0; if (k) $(`#nav [data-k="${k}"]`)?.focus({ preventScroll: true });
+  }
+  function page() {
+    const l = list(at), s = smart(at), rows = tasks.filter((t) => (l ? t.l === at : s[3](t)) && (!t.done || t.just)).sort((a, b) => (a.due || '9').localeCompare(b.due || '9') || a.id - b.id), left = rows.filter((t) => !t.done).length;
+    $('#head').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon back" id="back" aria-label="All lists">${ui.icon('chevron-left')}</button>${l ? dot(l.k) : ''}<h1 tabindex="-1" id="h">${esc(l?.name ?? s[2])}</h1><p>${left} ${left === 1 ? 'task' : 'tasks'}</p>`;
+    $('#add-i').placeholder = l ? `Add a task to ${l.name}` : at === 'today' ? 'Add a task for today' : 'Add a task to the inbox'; $('#add-i').setAttribute('aria-label', $('#add-i').placeholder);
+    $('#list').innerHTML = rows.length ? `<ul>${rows.map((t) => `<li class="t${t.done ? ' is-done' : ''}" data-t="${t.id}"><input class="ui-check" type="checkbox" ${t.done ? 'checked' : ''} aria-label="${esc(t.title)}"><div class="t__x"><span>${esc(t.title)}</span>${l ? '' : t.l ? `<small>${dot(list(t.l).k)}${esc(list(t.l).name)}</small>` : ''}</div>${t.due ? `<span class="due${t.due < NOW && !t.done ? ' is-late' : ''}">${due(t.due)}</span>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-tm="${t.id}" data-ui-menu="tm" data-ui-align="end" aria-label="Move ${esc(t.title)}">${ui.icon('more')}</button></li>`).join('')}</ul>` : `<div class="ui-empty">${ui.art(l ? 'files' : 'done')}<h3>${l ? 'Nothing in this list' : 'Nothing here'}</h3><p>${l ? 'Add the first task above, or drag one here from another list.' : 'You are up to date.'}</p></div>`;
+  }
+  const draw = () => { side(); page(); };
+  function go(id) { tasks.forEach((t) => { delete t.just; }); at = id; $('#app').dataset.show = 'tasks'; draw(); scrollTo(0, 0); if (matchMedia('(max-width: 860px)').matches) $('#h').focus(); }
+  const snap = () => { const a = JSON.stringify([folders, lists, tasks, at]); return () => { [folders, lists, tasks, at] = JSON.parse(a); draw(); }; };
+
+  $('#nav').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'), f = e.target.closest('[data-fold]'); if (b) go(b.dataset.go); if (f && !want) { const x = folders.find((k) => k.id === f.dataset.fold); x.open = !x.open; f.focus(); side(); } });
+  $('#nav').addEventListener('keydown', (e) => {
+    const b = e.target.closest('.li__go'); if (!b) return; const all = $$('.li__go', $('#nav')), i = all.indexOf(b), l = list(b.dataset.go), f = folders.find((x) => x.id === b.dataset.fold), to = (x) => { if (!x) return; b.tabIndex = -1; x.tabIndex = 0; x.focus(); };
+    if (e.altKey && l && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); order(l, e.key === 'ArrowUp' ? -1 : 1); return; }
+    const k = { ArrowDown: () => to(all[i + 1]), ArrowUp: () => to(all[i - 1]), Home: () => to(all[0]), End: () => to(all.at(-1)), ArrowRight: () => { if (f && !f.open) { f.open = true; side(); } else if (f) to(all[i + 1]); }, ArrowLeft: () => { if (f?.open) { f.open = false; side(); } else if (l?.f) to(all.find((x) => x.dataset.fold === l.f)); }, F2: () => rename(l?.id ?? f?.id) }[e.key]; if (k) { e.preventDefault(); k(); }
+  });
+  function order(l, by) { const peers = lists.filter((x) => x.f === l.f), o = peers[peers.indexOf(l) + by]; if (!o) return; const a = lists.indexOf(l), b = lists.indexOf(o); [lists[a], lists[b]] = [o, l]; side(); $(`[data-k="${l.id}"]`).focus(); ui.say(`${l.name}, ${peers.indexOf(l) + by + 1} of ${peers.length}`); }
+  function rename(id) { if (!id) return; editing = id; side(); const i = $('[data-k="name"]'); i.focus(); i.select(); i.scrollIntoView({ block: 'nearest' }); }
+  let over = false; function save(v, esc_) { const l = list(editing) ?? folders.find((f) => f.id === editing), t = v.trim(), was = l.name; editing = null; if (!esc_ && t) { l.name = t; const fresh = l.fresh; delete l.fresh; if (fresh) { go(l.id); $('#add-i').focus(); ui.toast(`“${t}” made. Add its first task`); return; } } else if (l.fresh) { lists.splice(lists.indexOf(l), 1); draw(); $('#new').focus(); return; } draw(); $(`[data-k="${l.id}"]`)?.focus(); if (l.name !== was) ui.say(`Renamed to ${l.name}`); }
+  $('#nav').addEventListener('submit', (e) => { e.preventDefault(); over = true; save($('[data-k="name"]').value); over = false; }); $('#nav').addEventListener('focusout', (e) => { if (e.target.dataset.k === 'name' && !over && editing) { const v = e.target.value; setTimeout(() => { if (editing && document.activeElement?.dataset?.k !== 'name') save(v); }); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.dataset?.k === 'name') { over = true; save('', true); over = false; } });
+  $('#new').onclick = () => { want = ''; $('#find').value = ''; const id = `n${Date.now()}`, near = list(at)?.f ?? ''; if (near) folders.find((f) => f.id === near).open = true; lists.push({ id, name: '', k: COL[lists.length % 6][0], f: near, fresh: true }); rename(id); };
+  $('#find').oninput = () => { want = $('#find').value.trim(); side(); };
+
+  document.addEventListener('click', (e) => { // fill a menu just before the kit opens it
+    const a = e.target.closest('[data-lm]'), f = e.target.closest('[data-fm]'), t = e.target.closest('[data-tm]');
+    if (a) { menuFor = a.dataset.lm; const l = list(menuFor), peers = lists.filter((x) => x.f === l.f), i = peers.indexOf(l);
+      $('#lm').innerHTML = `<div class="ui-menu__label ui-truncate" style="max-width:240px">${esc(l.name)}</div><button class="ui-menu__item" data-do="rename">${ui.icon('edit')}<span>Rename</span></button><button class="ui-menu__item" data-ui-menu="colours">${ui.icon('tag')}<span>Colour</span></button><button class="ui-menu__item" data-ui-menu="folders">${ui.icon('folder')}<span>Put in a folder</span></button><button class="ui-menu__item" data-do="up" aria-disabled="${i === 0}">${ui.icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-do="down" aria-disabled="${i === peers.length - 1}">${ui.icon('arrow-down')}<span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="archive">${ui.icon('archive')}<span>Archive</span></button>`;
+      $('#colours').innerHTML = COL.map(([k, c]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === l.k}" data-colour="${k}"><i class="menu-dot" style="--k:var(--${k})"></i><span>${c}</span></button>`).join('');
+      $('#folders').innerHTML = [...folders, { id: '', name: 'No folder' }].map((f) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f.id === l.f}" data-folder="${f.id}">${ui.icon('check')}<span>${esc(f.name)}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-folder="new">${ui.icon('folder-plus')}<span>New folder</span></button>`; }
+    if (f) { menuFor = f.dataset.fm; $('#lm').innerHTML = `<button class="ui-menu__item" data-do="rename">${ui.icon('edit')}<span>Rename</span></button><button class="ui-menu__item" data-do="loose">${ui.icon('folder')}<span>Remove folder, keep its lists</span></button>`; }
+    if (t) { const x = tasks.find((k) => k.id === +t.dataset.tm); $('#tm').innerHTML = `<div class="ui-menu__label">Move to</div>${[{ id: '', name: 'Inbox' }, ...lists].map((l) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${l.id === x.l}" data-put="${l.id}" data-id="${x.id}">${l.id ? `<i class="menu-dot" style="--k:var(--${l.k})"></i>` : ui.icon('inbox')}<span>${esc(l.name)}</span></button>`).join('')}`; }
+  }, true);
+  const shut = () => ['lm', 'colours', 'folders', 'tm'].forEach((m) => { if ($(`#${m}`).matches(':popover-open')) ui.hide($(`#${m}`)); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.ui-menu__item'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset, l = list(menuFor), back = () => $(`[data-k="m-${menuFor}"]`)?.focus();
+    if (d.do) { shut(); if (d.do === 'rename') rename(menuFor); if (d.do === 'up' || d.do === 'down') { order(l, d.do === 'up' ? -1 : 1); }
+      if (d.do === 'loose') { const u = snap(), f = folders.find((x) => x.id === menuFor); folders.splice(folders.indexOf(f), 1); lists.forEach((x) => { if (x.f === f.id) x.f = ''; }); draw(); $('#nav [tabindex="0"]').focus(); ui.toast(`“${f.name}” removed. Its lists are still here`, { action: 'Undo', onAction: u }); }
+      if (d.do === 'archive') { const u = snap(); lists.splice(lists.indexOf(l), 1); const x = tasks.filter((t) => t.l === l.id).length; tasks = tasks.filter((t) => t.l !== l.id); if (at === l.id) at = 'today'; draw(); $('#nav [tabindex="0"]').focus(); ui.toast(`“${l.name}” archived${x ? ` with ${x} ${x === 1 ? 'task' : 'tasks'}` : ''}`, { action: 'Undo', onAction: u }); } }
+    if (d.colour) { shut(); l.k = d.colour; draw(); back(); }
+    if ('folder' in d) { shut(); let id = d.folder; if (id === 'new') { id = `f${Date.now()}`; folders.push({ id, name: 'New folder', open: true }); } l.f = id; if (id) folders.find((f) => f.id === id).open = true; draw(); if (d.folder === 'new') { rename(id); return; } back(); ui.say(id ? `In folder ${folders.find((f) => f.id === id).name}` : 'Not in a folder'); }
+    if ('put' in d) { shut(); put(+d.id, d.put); }
+  });
+  function put(id, l, today) { const t = tasks.find((x) => x.id === id), u = snap(); if (today) t.due = NOW; else t.l = l; draw(); ($('#list .ui-check') ?? $('#h')).focus({ preventScroll: true }); ui.toast(today ? 'Due today now' : `Moved to “${l ? list(l).name : 'Inbox'}”`, { action: 'Undo', onAction: u }); }
+  $('#list').addEventListener('change', (e) => { const li = e.target.closest('[data-t]'); if (!li) return; const t = tasks.find((x) => x.id === +li.dataset.t); t.done = e.target.checked; t.just = true; li.classList.toggle('is-done', t.done); side(); const n = $$('#list .t:not(.is-done)').length; $('#head p').textContent = `${n} ${n === 1 ? 'task' : 'tasks'}`; });
+  $('#add').onsubmit = (e) => { e.preventDefault(); const i = $('#add-i'), v = i.value.trim(); if (!v) return; tasks.push(T(v, at === 'today' ? NOW : '', list(at) ? at : '')); i.value = ''; draw(); ui.say(`Added to ${list(at)?.name ?? smart(at)[2]}`); };
+  $('#head').addEventListener('click', (e) => { if (e.target.closest('#back')) { $('#app').dataset.show = 'lists'; $(`[data-k="${at}"]`)?.focus(); } });
+
+  /* carry a task to a list with the mouse. With a finger and with keys: the menu of the task */
+  let c = null; const drop = (x) => { const li = document.elementFromPoint(x.clientX, x.clientY)?.closest?.('.li'); return li && (li.dataset.list || ['today', 'in'].includes(li.dataset.smart)) ? li : null; };
+  $('#list').addEventListener('pointerdown', (e) => { const li = e.target.closest('[data-t]'); if (!li || e.button || e.pointerType === 'touch' || e.target.closest('button, input')) return; c = { id: +li.dataset.t, x: e.clientX, y: e.clientY }; e.preventDefault(); });
+  addEventListener('pointermove', (e) => { if (!c) return; if (!c.el) { if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 5) return; c.el = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'chip', textContent: tasks.find((t) => t.id === c.id).title })); document.body.classList.add('is-carry'); } c.el.style.translate = `${e.clientX + 12}px ${e.clientY + 8}px`; const o = drop(e); $$('.is-drop').forEach((x) => x !== o && x.classList.remove('is-drop')); o?.classList.add('is-drop'); });
+  const end = (e) => { if (!c) return; const k = c, o = k.el && e.type === 'pointerup' ? drop(e) : null; c = null; k.el?.remove(); document.body.classList.remove('is-carry'); $$('.is-drop').forEach((x) => x.classList.remove('is-drop')); if (!o) return; if (o.dataset.smart === 'today') put(k.id, null, true); else put(k.id, o.dataset.list ?? ''); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', (e) => { if (e.key === 'Escape' && c) end(e); });
+
+  if (['in-a-list', 'empty-list'].includes(st)) $('#app').dataset.show = 'tasks'; draw(); if (st === 'new-list') { at = 'web'; draw(); $('#new').click(); }
+}
+</script>
+</body>
+</html>

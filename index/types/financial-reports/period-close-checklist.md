@@ -91,6 +91,7 @@ One column. The button stands full width under the title. Person and day are lef
 - [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md): Bars lead from last year’s profit to this one; you write why each large change happened.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Tax returns and due dates](https://mj1618.github.io/handfeel-ui-library/index/types/tax-returns/returns-and-due-dates.md) in Tax returns: Every return by due date: what to do next, what is lodged, what is paid, and what to set aside.
 - Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
 ## Tested by agents, not by people

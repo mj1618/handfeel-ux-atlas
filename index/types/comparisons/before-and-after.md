@@ -3,7 +3,7 @@
 
 One place at two moments; drag the divider or read the list of changes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed

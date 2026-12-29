@@ -3,7 +3,7 @@
 
 Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planners who change times all day: receptions, dispatch, their own week.

@@ -3,7 +3,7 @@
 
 Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A reception that greets people: clinics, garages, salons, service counters.

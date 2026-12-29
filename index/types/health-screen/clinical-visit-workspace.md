@@ -89,6 +89,7 @@ Patient bar and allergy stay on top. Under them three buttons: Patient, Note, Ne
 - phone: One part at a time, for a quick look or a phone consultation. See [Record page on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/component.json): One job with its next step in a button under the thumb. After a call, one tap says what the customer answered. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/record-pages-on-phone/)
 - voice: “What is she allergic to?” is answered at once. Text can be dictated into the field that has the focus.
 - print: Note, plan and signature on one page, with the name and birthday on every sheet.
+- Equivalent to [Visit note in sections (SOAP note)](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/sectioned-visit-note.md) in Patient records and visit notes: Four fixed parts: what the patient says, what you find, what you think, the plan.
 
 ## Also consider
 
@@ -97,3 +98,4 @@ Patient bar and allergy stay on top. Under them three buttons: Patient, Note, Ne
 - [Health summary by topic](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/record-by-topic.md) in Health record and test result pages: Allergies on top, then a block each for medicines, conditions, results and more.
 - [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - [Account record page](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/account-record-page.md) in CRM screens: One company on one page: what is open, everyone involved and what each of them said.
+- Alternative to [Video visit with notes beside](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.

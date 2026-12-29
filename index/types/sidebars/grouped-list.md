@@ -89,7 +89,7 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
 - Alternative to [Icon with label](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/icon-beside-a-word.md) in Icons, logos and illustrations: The word says it, and the icon beside it helps you find it again.
-- Alternative to [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
+- Alternative to [Lists and projects sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/lists-and-projects-sidebar.md) in Task lists and task pages: All your lists down the side with open counts: Today on top, then folders and projects with a colour.
 
 ## Tested by agents, not by people
 

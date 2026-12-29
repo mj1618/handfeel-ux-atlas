@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hours against the estimate, by project</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 3px; } .key u { width: 3px; height: 14px; border-radius: 2px; background: var(--text); }
+.x { background: var(--primary); } .y { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--primary) 60%, var(--surface)) 0 2px, color-mix(in oklab, var(--primary) 14%, var(--surface)) 2px 7px); } .w { background: var(--bad); }
+.ls { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .ls > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.r { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 160px; gap: 0 var(--sp-6); align-items: center; } .r__n { display: grid; } .r__n .plainbtn { font-weight: var(--fw-strong); } .r small, .op small { color: var(--text-muted); font-size: var(--fs-13); } .r__s { display: grid; text-align: right; } .r__s b { font-weight: var(--fw-strong); }
+.b { position: relative; padding: 20px 0 0; } .b > div { display: flex; height: 22px; border-radius: 5px; background: linear-gradient(var(--surface-2), var(--surface-2)) 0 0 / var(--e) 100% no-repeat; overflow: hidden; } .b i { display: block; height: 100%; flex: none; border-right: 1px solid var(--surface); } .b u { position: absolute; top: 15px; bottom: -5px; left: var(--e); width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .b em { position: absolute; top: -3px; left: var(--e); transform: translateX(-50%); font-style: normal; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); white-space: nowrap; }
+.op { margin-top: 12px; } .op table { width: 100%; border-collapse: collapse; } .op :is(th, td) { height: 44px; padding: 0 0 0 16px; text-align: right; border-top: 1px solid var(--line); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .op :is(th, td):first-child { text-align: left; padding-left: 0; white-space: normal; } .op thead th { height: 30px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .op .ui-input { width: 84px; } .op .m { display: none; }
+@media (max-width: 860px) { .r { grid-template-columns: minmax(0, 1fr); gap: 4px; } .r__s { text-align: left; } .b { margin: 6px 0; } .r__n .plainbtn { min-height: 0; } .op table, .op tbody { display: block; } .op thead { display: none; } .op tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding: 8px 0; } .op :is(th, td), .op :is(th, td):first-child { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: auto; min-height: 28px; padding: 0; border: 0; } .op th:first-child { grid-column: 1 / -1; } .op td:nth-child(odd) { padding-left: 16px !important; } .op .m { display: inline; color: var(--text-muted); font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Hours against the estimate</h1><p id="sum" aria-live="polite"></p></div></header>
+  <div class="key"><span><i class="x"></i>Logged</span><span><i class="y"></i>Still needed</span><span><i class="w"></i>More than estimated</span><span><u></u>Estimate</span></div>
+  <ul class="ls" id="ls"></ul><p class="ui-small ui-muted">Still needed is what the person doing the work thinks. Open a project to change it.</p>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`, hrs = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const words = m => { const a = Math.floor(m / 60), b = Math.round(m % 60); return [a && `${a} h`, (b || !a) && `${b} min`].filter(Boolean).join(' '); };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+// 1:30, 1.5, 1h 30m, 90m
+function readTime(t) { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d+):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\s*(?:(\d+)\s*(?:m\w*)?)?$/))) return Math.round(m[1] * 60) + +(m[2] || 0); if ((m = t.match(/^(\d+)\s*m\w*$/))) return +m[1]; if ((m = t.match(/^\d+(?:\.\d+)?$/))) return Math.round(+t * 60); return null; }
+let J = [['Website redesign', 'Bellbird Primary School', 'by the hour', [['Design', 40, 46.5, 0], ['Templates', 60, 52.25, 10], ['Enrolment form', 24, 22, 14], ['Move the content', 20, 8, 12], ['Launch', 16, 0, 8]]], ['Online shop', 'Okafor and Daughters', 'by the hour', [['Product pages', 70, 58.5, 8], ['Delivery prices', 30, 34.25, 6], ['Payments', 60, 31, 30], ['Import of products', 60, 20, 16]]], ['Booking site', 'Northside Dental Group', 'fixed price', [['Calendar', 50, 61.25, 4], ['Reminders', 30, 27, 6], ['Old appointments', 20, 20, 2], ['Test with the reception', 10, 0, 10]]], ['Care plan, December', 'Harbour Bakery', '40 hours a month', [['Updates', 25, 21.5, 1], ['Changes the customer asks for', 15, 18.25, 1]]], ['Product photos', 'Okafor and Daughters', 'by the hour', [['Photos and retouching', null, 19.5, null]]]].map(([n, c, k, t], i) => ({ i, n, c, k, t: t.map(([n, e, l, s]) => ({ n, e, l, s })) }));
+if (state === 'all-within') J = J.filter(j => j.i === 1 || j.i === 3).map(j => { j.t.forEach(t => { if (j.i === 3) t.l -= 3; }); return j; }); let open = state === 'opened' ? 2 : null;
+const add = (j, k) => j.t.reduce((s, t) => s + (t[k] || 0), 0), over = j => add(j, 'l') + add(j, 's') - add(j, 'e'), has = j => j.t.some(t => t.e !== null), r1 = n => Number.isInteger(n) ? n : n.toFixed(n * 2 % 1 ? 2 : 1);
+const say = j => !has(j) ? ['No estimate', `${r1(add(j, 'l'))} h logged`] : over(j) > .5 ? [`${r1(over(j))} h over`, `${r1(add(j, 'l') + add(j, 's'))} at the end, not ${add(j, 'e')}`] : [over(j) < -.5 ? `${r1(-over(j))} h to spare` : 'As estimated', `${r1(add(j, 'l') + add(j, 's'))} at the end, of ${add(j, 'e')}`];
+function inner(j) { // every estimate line stands at the same place, so projects of any size compare
+  const e = add(j, 'e'), l = add(j, 'l'), s = add(j, 's'), K = 72, w = n => n / e * K; if (!has(j)) return '<small>Nothing to compare with. Add an estimate to a task.</small>'; const a = Math.min(l, e), lo = Math.max(0, l - e), b = Math.min(s, Math.max(0, e - l)), bo = s - b;
+  return `<div class="b" style="--e:${K}%" role="img" aria-label="${r1(l)} logged, ${r1(s)} still needed, estimate ${e}"><em class="num">Estimate ${e} h</em><div><i class="x" style="width:${w(a)}%"></i>${b ? `<i class="y" style="width:${w(b)}%"></i>` : ''}${lo + bo > 0 ? `<i class="w" style="width:${Math.min(28, w(lo + bo))}%"></i>` : ''}</div><u></u></div>`;
+}
+const head = () => { const b = J.filter(j => has(j) && over(j) > .5); $('#sum').innerHTML = b.length ? `<b>${b.length} of ${J.length}</b> projects will take longer than estimated, by ${r1(b.reduce((s, j) => s + over(j), 0))} hours together.` : 'Every project stays within its estimate.'; };
+function draw() {
+  head(); $('#ls').innerHTML = [...J].sort((a, b) => has(b) - has(a) || over(b) / (add(b, 'e') || 1) - over(a) / (add(a, 'e') || 1)).map(j => { const o = open === j.i, [a, c] = say(j); return `<li data-j="${j.i}"><div class="r"><div class="r__n"><button class="plainbtn" data-o="${j.i}" data-k="${j.i}" aria-expanded="${o}">${j.n}</button><small>${j.c}, ${j.k}</small></div><div data-bar>${inner(j)}</div><div class="r__s"><b class="${has(j) && over(j) > .5 ? 'is-bad' : ''}" data-a>${a}</b><small data-c>${c}</small></div></div>
+    ${o ? `<div class="op"><table><thead><tr><th>Task</th><th>Estimate</th><th>Logged</th><th>Still needed</th><th>Over or under</th></tr></thead><tbody>${j.t.map((t, i) => `<tr data-t="${i}"><th scope="row">${t.n}</th><td><span class="m">Estimate</span>${t.e ?? `<button class="ui-btn ui-btn--sm" data-est="${i}">Add</button>`}</td><td><span class="m">Logged</span>${hrs(t.l)}</td><td><span class="m">Needed</span><input class="ui-input ui-input--sm ui-input--num" inputmode="decimal" aria-label="Still needed for ${t.n}, in hours" value="${t.s ?? ''}" placeholder="${t.e === null ? '?' : ''}"></td><td data-d>${diff(t)}</td></tr>`).join('')}</tbody></table></div>` : ''}</li>`; }).join('');
+}
+const diff = t => { if (t.e === null) return ''; const d = t.l + (t.s || 0) - t.e; return d > .1 ? `<span class="is-bad">${r1(d)} over</span>` : d < -.1 ? `${r1(-d)} under` : 'As estimated'; };
+function patch(j) { head(); const li = $(`[data-j="${j.i}"]`), [a, c] = say(j); $('[data-bar]', li).innerHTML = inner(j); $('[data-a]', li).textContent = a; $('[data-a]', li).className = has(j) && over(j) > .5 ? 'is-bad' : ''; $('[data-c]', li).textContent = c; $$('[data-t]', li).forEach(r => { $('[data-d]', r).innerHTML = diff(j.t[r.dataset.t]); }); }
+$('#ls').addEventListener('click', e => { const o = e.target.closest('[data-o]'), n = e.target.closest('[data-est]'); if (o) { open = open === +o.dataset.o ? null : +o.dataset.o; keep(draw); }
+  if (n) { const j = J.find(x => x.i === +n.closest('[data-j]').dataset.j), t = j.t[n.dataset.est], td = n.parentElement; td.innerHTML = `<input class="ui-input ui-input--sm ui-input--num" data-new inputmode="decimal" aria-label="Estimate for ${t.n}, in hours">`; const i = $('input', td); i.focus(); i.addEventListener('change', ev => { ev.stopPropagation(); const v = readTime(i.value); if (!v) return i.setAttribute('aria-invalid', 'true'); t.e = v / 60; t.s = Math.max(0, t.e - t.l); draw(); ui.toast(`Estimate for ${t.n}: ${r1(t.e)} hours`, { action: 'Undo', onAction() { t.e = null; t.s = null; draw(); } }); }); } });
+$('#ls').addEventListener('change', e => { const row = e.target.closest('[data-t]'); if (!row || 'new' in e.target.dataset) return; const j = J.find(x => x.i === +row.closest('[data-j]').dataset.j), t = j.t[row.dataset.t], v = readTime(e.target.value), old = t.s, el = e.target; if (v === null) { el.setAttribute('aria-invalid', 'true'); ui.toast('Type hours, such as 6 or 1:30', { kind: 'bad' }); return; } el.removeAttribute('aria-invalid'); t.s = v / 60; ui.write(el, String(r1(t.s))); patch(j); ui.toast(`${t.n}: ${r1(t.s)} hours still needed`, { action: 'Undo', onAction() { t.s = old; draw(); } }); });
+$('#ls').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+draw();
+</script>
+</body>
+</html>

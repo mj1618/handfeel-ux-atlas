@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suppliers list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .bud { display: grid; gap: 8px; } .meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter span { flex: none; width: var(--v); } .meter .m1 { background: var(--text-muted); } .meter .m2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .meter .m3 { background: var(--primary); } .meter .m3.is-over { background: var(--bad); }
+  /* ---- this option ---- */
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; } .tools .ui-control { flex: 1 1 260px; max-width: 380px; } .tools .ui-select { flex: 0 1 220px; } tr[data-s] { cursor: pointer; } .nm { padding: 3px 0; text-align: left; font-weight: var(--fw-medium); color: var(--text); overflow-wrap: anywhere; } .m { display: none; }
+  #dr .ui-dialog__body { display: grid; gap: 24px; align-content: start; } .con { display: grid; gap: 8px; } .con > div { display: flex; gap: 10px; align-items: center; min-width: 0; } .con a { overflow-wrap: anywhere; } .buy { width: 100%; border-collapse: collapse; } .buy td { padding: 8px 0; border-top: 1px solid var(--line); } .buy td:last-child { text-align: right; } .hit { display: block; }
+  @media (max-width: 760px) { .m { display: inline; } .tools .ui-select { flex: 1 1 100%; } .tools .ui-control { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Suppliers</h1><div class="top__end"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add supplier</button></div></header>
+<main class="wrap"><div id="full"><div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a supplier" placeholder="Name, or what you want to buy"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="kind" aria-label="What they supply"></select></span></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="tab" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Supplier<i data-ui-icon="arrow-down"></i></button></th><th>Supplies</th><th class="is-num" aria-sort="none"><button class="ui-sort">On time<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Open orders<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Last order<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="descending"><button class="ui-sort">Spent in 12 months<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div><p id="none" class="ui-muted" hidden style="padding:28px 0"></p></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No suppliers yet</h3><p>Add the companies you buy from. They also appear here by themselves with their first bill.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="add">Add supplier</button></div></div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dr-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dr-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="order">New purchase order</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add supplier</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><form id="add-f" class="ui-stack" novalidate autocomplete="off"><div class="ui-field"><label class="ui-label" for="a-n">Company</label><input class="ui-input" id="a-n" aria-describedby="a-e" autofocus><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="a-w">What they supply</label><input class="ui-input" id="a-w"></div><div class="ui-field"><label class="ui-label" for="a-m">Email for orders <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="a-m" type="email"></div><p class="ui-small ui-muted">Bank details come later: they are checked by phone before the first payment.</p></form></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="add-f">Add supplier</button></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the company: Fieldhouse IT, 34 people. Imogen Kerr looks after the money, Ludmila Novak runs it, Theo Brandt leads support */
+  const SUPPLIERS = [
+    { id: 'kestrel', name: 'Kestrel Components', does: 'Computers and parts', person: 'Dana Whitlock', mail: 'orders@kestrel.example', phone: '03 5550 0177', terms: '14 days', spent: 48230, open: 3, onTime: 71, of: 24, last: '2026-12-14', buys: [['Laptop, 14 inch', 1890], ['Laptop dock', 289], ['Memory, 32 GB', 164], ['Monitor, 27 inch', 449]], since: 2021 },
+    { id: 'paper', name: 'Paperbark Office Supplies', does: 'Office supplies', person: 'Sunil Rao', mail: 'hello@paperbark.example', phone: '03 5550 0121', terms: '30 days', spent: 6114, open: 1, onTime: 96, of: 25, last: '2026-12-18', buys: [['Printer toner', 128], ['Paper, box of 5', 42], ['Desk chair', 389], ['Standing desk', 720]], since: 2019 },
+    { id: 'vicfreight', name: 'Victorian Metropolitan Freight and Courier Cooperative Limited', does: 'Couriers', person: 'Bernadette Fitzsimmons-Lau', mail: 'bookings@vmfreight.example', phone: '03 5550 0164', terms: '7 days', spent: 9870, open: 0, onTime: 88, of: 112, last: '2026-12-22', buys: [['Same-day parcel', 34], ['Pallet, metro', 145]], since: 2020 },
+    { id: 'ash', name: 'Ashgrove Electrical', does: 'Cabling and electricians', person: 'Milo Pasternak', mail: '', phone: '03 5550 0109', terms: 'On receipt', spent: 13420, open: 1, onTime: 83, of: 6, last: '2026-12-02', paper: ['Insurance certificate', '2026-12-12'], buys: [['Electrician, per hour', 118], ['Network cabinet, 12 units', 640]], since: 2023 },
+    { id: 'stack', name: 'Stackline Software', does: 'Software', person: 'Support desk', mail: 'billing@stackline.example', phone: '', terms: 'Card, monthly', spent: 27600, open: 0, onTime: null, of: 0, last: '2026-12-10', buys: [['Remote support licence, per seat', 31], ['Backup, per server', 58]], since: 2022 },
+    { id: 'harbour', name: 'Harbour Cleaning', does: 'Cleaning', person: 'Rosa Lindqvist', mail: 'office@harbourclean.example', phone: '03 5550 0142', terms: '14 days', spent: 7920, open: 0, onTime: 100, of: 12, last: '2026-12-04', buys: [['Office clean, per week', 152]], since: 2024 },
+    { id: 'blue', name: 'Bluegum Insurance', does: 'Insurance', person: 'Hugh Tran', mail: 'accounts@bluegum.example', phone: '03 5550 0190', terms: '30 days', spent: 14880, open: 0, onTime: null, of: 0, last: '2026-12-01', buys: [['Business insurance, per month', 1240]], since: 2018 }
+  ];
+  const plain = (n) => Number.isInteger(n) ? money(n).replace('.00', '') : money(n);
+
+  /* ---- this option ---- */
+  let all = SUPPLIERS.map((s) => ({ ...s })), cur = null;
+  const kinds = () => { const k = by('kind').value; by('kind').innerHTML = '<option value="">Everything they supply</option>' + [...new Set(all.map((s) => s.does))].sort().map((k) => `<option>${esc(k)}</option>`).join(''); by('kind').value = k; };
+  const bought = (s, t) => t ? s.buys.find(([n]) => ui.matches(n, t)) : null, expired = (s) => s.paper && s.paper[1] < '2026-12-28';
+  function draw() {
+    const t = by('find').value.trim(), k = by('kind').value, r = all.filter((s) => (!k || s.does === k) && (!t || ui.matches(`${s.name} ${s.does} ${s.person}`, t) || bought(s, t))).sort((a, b) => b.spent - a.spent);
+    by('rows').innerHTML = r.map((s) => { const b = bought(s, t); return `<tr data-s="${s.id}"><td data-m="title" data-value="${esc(s.name)}"><span class="ui-two ui-two--wrap"><button class="ui-link ui-link--quiet nm" type="button">${ui.mark(s.name, t)}</button>${b ? `<small>${ui.mark(b[0], t)}, ${plain(b[1])} last time</small>` : expired(s) ? `<small class="warn">${s.paper[0]} ended ${day(s.paper[1])}</small>` : ''}</span></td><td data-m="meta">${esc(s.does)}</td><td class="is-num" data-m="status" data-value="${s.onTime ?? -1}">${s.of ? `<span class="${s.onTime < 80 ? 'bad' : ''}">${s.onTime}%</span><span class="m"> on time</span>` : '<span class="ui-muted">No deliveries</span>'}</td><td class="is-num" data-m="status-end" data-value="${s.open}">${s.open || '<span class="ui-muted">0</span>'}<span class="m"> open</span></td><td data-value="${s.last}" class="ui-num">${s.last ? day(s.last) : 'Never'}</td><td class="is-num" data-m="end" data-value="${s.spent}">${cash(s.spent)}</td></tr>`; }).join('');
+    by('tab').hidden = !r.length; by('none').hidden = r.length > 0; by('none').textContent = `Nobody called “${t}”, and nobody sold you that before.`;
+  }
+  function see(s, from) { cur = s; by('dr-t').textContent = s.name; by('dr-b').innerHTML = `${expired(s) ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${s.paper[0]} ended ${day(s.paper[1])}</p><p>Ask for the new one before they work on site again.</p></div><button class="ui-btn ui-btn--sm" type="button" id="askp">Ask</button></div>` : ''}<div class="con"><p><b>${esc(s.person)}</b></p>${s.phone ? `<div>${ui.icon('phone', 'sm')}<a class="ui-link" href="tel:${s.phone.replace(/ /g, '')}">${s.phone}</a></div>` : ''}<div>${ui.icon('mail', 'sm')}${s.mail ? `<a class="ui-link" href="mailto:${s.mail}">${s.mail}</a>` : '<span class="ui-muted">No email, call them</span>'}</div></div><dl class="ui-dl"><dt>Pay within</dt><dd>${s.terms}</dd><dt>On time</dt><dd>${s.of ? `${Math.round(s.of * s.onTime / 100)} of ${s.of} orders` : 'No deliveries'}</dd><dt>Open orders</dt><dd>${s.open}</dd><dt>Spent in 12 months</dt><dd class="ui-num">${money(s.spent)}</dd><dt>Bought from since</dt><dd>${s.since}</dd></dl><div><h3 class="h">What you buy here</h3>${s.buys.length ? `<table class="buy" style="margin-top:8px"><tbody>${s.buys.map(([n, p]) => `<tr><td>${esc(n)}</td><td class="ui-num">${plain(p)}</td></tr>`).join('')}</tbody></table><p class="ui-small ui-muted" style="margin-top:8px">Price paid last time, without GST</p>` : '<p class="ui-muted">Nothing yet.</p>'}</div>`; ui.open('dr', from); }
+  by('rows').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r) see(all.find((s) => s.id === r.dataset.s), $('.nm', r)); });
+  by('find').addEventListener('input', draw); by('kind').addEventListener('change', draw); by('order').addEventListener('click', () => { ui.close('dr'); ui.toast(`Draft order to ${cur.name} started`); });
+  by('dr-b').addEventListener('click', (e) => { const b = e.target.closest('#askp'); if (b) { b.outerHTML = '<span class="ui-small">Asked today</span>'; ui.say('Asked for a new certificate'); $('[data-ui-close]', by('dr')).focus(); } });
+  by('add').addEventListener('ui:open', () => { by('add-f').reset(); by('a-e').hidden = true; by('a-n').removeAttribute('aria-invalid'); });
+  const key = (t) => t.toLowerCase().replace(/\b(pty|ltd|limited|the|co|inc)\b|[^a-z0-9 ]/g, '').trim().split(' ')[0];
+  by('add-f').addEventListener('submit', (e) => { e.preventDefault(); const n = by('a-n').value.trim(), twin = n && all.find((s) => key(s.name) === key(n)), again = by('a-n').dataset.sure === n; const err = !n ? 'Write the name of the company.' : twin && !again ? `You already have ${twin.name}. Press Add supplier again if this is another company.` : ''; by('a-e').hidden = !err; $('#a-e span').textContent = err; if (err) { by('a-n').setAttribute('aria-invalid', 'true'); by('a-n').dataset.sure = n; return by('a-n').focus(); } const s = { id: 'n' + all.length, name: n, does: by('a-w').value.trim() || 'Not said', person: 'No contact yet', mail: by('a-m').value.trim(), phone: '', terms: '30 days', spent: 0, open: 0, onTime: null, of: 0, last: '', buys: [], since: 2026 }; all.push(s); by('full').hidden = false; by('empty').hidden = true; by('find').value = ''; by('kind').value = ''; kinds(); draw(); ui.close('add'); ui.toast(`${n} added`, { action: 'Undo', onAction() { all = all.filter((x) => x !== s); kinds(); draw(); } }); });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') all = []; by('full').hidden = s === 'empty'; by('empty').hidden = s !== 'empty'; if (s === 'by-item') by('find').value = 'monitor'; if (s === 'nothing-found') by('find').value = 'forklift'; kinds(); draw(); if (s === 'supplier-open') queueMicrotask(() => see(all.find((x) => x.id === 'ash'), $('[data-s=ash] .nm'))); });
+}
+</script>
+</body>
+</html>

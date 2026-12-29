@@ -3,7 +3,7 @@
 
 Say how much each point matters, and the list sorts itself by score.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice

@@ -81,6 +81,7 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - tablet: Two columns; topics on one or two rows.
 - tv: One quote at a time in large type in a shop or at a stand, changed every fifteen seconds.
 - voice: "What do people say about missed appointments?" One quote with its name, then "Another one?".
+- Equivalent to [Reviews-first profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/reviews-first-profile.md) in Staff profile pages: Score, how it was made and what clients wrote; filter to cases like yours, then book.
 
 ## Also consider
 

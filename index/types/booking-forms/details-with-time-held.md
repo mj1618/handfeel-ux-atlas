@@ -85,3 +85,4 @@ The time comes first in a block of its own, then the form in one column with a f
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns.md): Show how long is left, and what happens then.
 - Alternative to [Booking for someone else](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/for-somebody-else.md): Who comes and who books are asked apart, and you choose who gets the reminder.
+- Alternative to [Main guest only](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/main-guest-only.md) in Traveller details and places: One name, an email and a phone. The other guests are counted, not named.

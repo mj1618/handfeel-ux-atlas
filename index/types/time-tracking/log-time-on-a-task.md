@@ -79,6 +79,7 @@ The same block. Time and day share a row, the note and the button take the full 
 - watch: On the task of the moment: turn to the length, press to log. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
 - terminal: A short command such as "spend 1h30m" beside the commit.
 - voice: "Log an hour and a half on the shelving drawings".
+- Equivalent to [Hours against the estimate](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/hours-against-estimate.md) in Hours reports and unbilled work: Logged hours plus hours still needed, on one bar with a line at the estimate.
 
 ## Also consider
 

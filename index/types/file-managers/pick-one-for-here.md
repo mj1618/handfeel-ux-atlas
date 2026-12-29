@@ -3,7 +3,7 @@
 
 A dialog over your form that puts the files that fit this field first.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Any field that takes a file already in the product: a banner, a product photo, a PDF to attach
@@ -91,7 +91,7 @@ The dialog fills the screen. Pictures stand two in a row, the button to use one 
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
-- Alternative to [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
+- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/picture-in-the-text.md) in Text and block editors: Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
 
 ## Tested by agents, not by people
 

@@ -88,3 +88,4 @@ Six rows with mark, name and line, then "Show all 26". The kinds scroll sideways
 - [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
 - [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
 - [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
+- Alternative to [Partners section with a line each](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/partners-section.md) in Partner, sponsor and referral pages: Partner logos, each with one line on what it does for you, and a call to join below.

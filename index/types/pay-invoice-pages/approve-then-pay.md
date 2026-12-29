@@ -96,6 +96,7 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Dispute a line and pay the rest](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/dispute-line-pay-rest.md): Mark the line that is wrong, say why, and pay the rest now.
+- Alternative to [Card request and approval](https://mj1618.github.io/handfeel-ui-library/index/types/company-cards/request-and-approve.md) in Company cards: Staff ask for a card or more money with a reason. The boss approves, changes or declines.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "Text fields",
   "section": "inputs",
   "job": "Let someone type text, with help and clear errors.",
-  "summary": "Ten ways: plain, textarea, attached button or menu, clear button, inline edit, auto-format, phone, live check and more.",
+  "summary": "Eleven ways: plain, textarea, attached button or menu, clear button, inline edit, phone, several languages and more.",
   "usefulness": 99,
   "aka": [
     "input",
@@ -35,7 +35,15 @@
     "clearable input",
     "clear button",
     "reset input",
-    "x in input"
+    "x in input",
+    "translated field",
+    "localized input",
+    "localised text field",
+    "translatable field",
+    "multilingual field",
+    "field in several languages",
+    "language tabs",
+    "i18n field"
   ],
   "tags": [
     "form",
@@ -92,6 +100,11 @@
       "if": "Your design system already uses floating labels, and the form is short with well-known fields",
       "use": "floating-label",
       "because": "In the test it matched the plain field on four goals. Reading back was worse: labels are small, and long ones are cut off."
+    },
+    {
+      "if": "The same text is needed in several languages, such as a product description",
+      "use": "one-text-per-language",
+      "because": "Missing and outdated translations are seen where the text is written."
     }
   ],
   "compare": {
@@ -172,6 +185,13 @@
         "Emptied by cross, undo works",
         "Filters, lookups, tries",
         "Low"
+      ],
+      "one-text-per-language": [
+        "Above, languages on the box",
+        "At once, marks per language",
+        "Kept, one for each language",
+        "Names and descriptions, 2 to 10 languages",
+        "Medium: remembers the original"
       ]
     }
   },
@@ -202,7 +222,8 @@
     "A flag as the only sign of the country: many look alike, and Windows shows letters instead of flag emoji",
     "Emptying the phone number when the country is changed",
     "A button beside a field that Enter does not press: Enter sends the whole form instead",
-    "A cross that takes the focus with it, so the keyboard of a phone closes"
+    "A cross that takes the focus with it, so the keyboard of a phone closes",
+    "A translation that is out of date and looks finished, because nobody noted which original it was made from"
   ],
   "usedIn": [
     "form-layouts",
@@ -218,7 +239,8 @@
     "comboboxes",
     "saving-changes",
     "buttons",
-    "search-boxes"
+    "search-boxes",
+    "language-region-pickers"
   ],
   "sources": [
     {
@@ -410,6 +432,22 @@
       "url": "https://mantine.dev/core/input/",
       "publisher": "Mantine",
       "howUsed": "A clear button at the end of an input that shows only while there is a value, with its own name.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Localized Input",
+      "url": "https://clayui.com/docs/components/localized-input.html",
+      "publisher": "Clay (Liferay)",
+      "howUsed": "A text field with a language button at its end, for titles in several languages.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Localizing content",
+      "url": "https://www.sanity.io/docs/studio/localization",
+      "publisher": "Sanity",
+      "howUsed": "Texts per language inside one record, or a copy of the record for each language, and when each is right.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -1542,6 +1580,128 @@
         "crm",
         "support",
         "commerce"
+      ]
+    },
+    {
+      "id": "one-text-per-language",
+      "name": "Field in several languages",
+      "usefulness": 44,
+      "idea": "One field keeps a text for each language, and marks what is missing or out of date.",
+      "bestFor": "Product names and descriptions, categories, emails and page titles in a shop or site with 2 to 10 languages.",
+      "avoidWhen": "Whole pages are translated by a team: give them a page with both columns. Or the interface itself is translated: that belongs in files.",
+      "tradeoffs": {
+        "gains": [
+          "The translation stands where the original is written",
+          "Gaps and old translations are seen while editing",
+          "What does not change with the language, such as the price, is entered once"
+        ],
+        "costs": [
+          "Every text field in the form gets heavier",
+          "Tabs hide the other languages, a stack makes the form long",
+          "Somebody has to decide what visitors see when a text is missing"
+        ]
+      },
+      "seenIn": [
+        "Liferay (language button in the field)",
+        "Sanity (a field for each language in one document)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label above, once",
+          "Four forms. Tabs on the field: languages in a row on the top edge of the box, for 2 to 5 languages. All below each other: a box per language with its name at the left, for short texts and 2 to 4 languages. Original beside it: English at the left, a language menu and the box at the right, for translating. One line with a language menu at its end: for names, and for more than 5 languages",
+          "Each language is written in its own name: Deutsch, not German. No flags",
+          "Mark beside the name: dashed ring for missing, amber triangle for to check, nothing when it is fine",
+          "One line under the box: what the mark means and what can be done",
+          "In a form with several texts: one row of languages above all of them, with “1 to do”, and the English text above each box"
+        ],
+        "flow": [
+          "Press Español: its box comes up, empty, with “Missing. Visitors see the English text.”",
+          "“Start from English” puts the original in the box with everything marked, so typing replaces it",
+          "Change the English text: every translation made from the old one is marked at once",
+          "Open Deutsch: “English has changed since this was written.” “What changed” shows the old and the new original",
+          "Rewrite the text, or press “Still right”. The mark goes, with Undo for the second",
+          "Save works with gaps, and says which languages are still to do"
+        ],
+        "behaviour": [
+          "The original comes first, then the others in a fixed order. The original is needed, no other language is",
+          "Each translation stores the original it was made from. It is out of date when the two differ, so putting the original back takes the mark away",
+          "Any change to a translation counts as checking it",
+          "An empty text falls back to the original. Say so in the field",
+          "A text that is the same as the original gets the quiet line “Still the same as English.”, not a mark: names often stay",
+          "Every language keeps its own box while you switch, with cursor, undo and scroll position",
+          "One row of languages for the whole form moves all fields together, and the last language is kept for the next record",
+          "Hints, limits and errors count for each language. German is often a third longer than English",
+          "An error in a hidden language marks its tab and is opened by Save"
+        ],
+        "states": [
+          "All four forms",
+          "Missing",
+          "Out of date, with what changed",
+          "Original changed, others to check",
+          "Right to left",
+          "In a form with several texts",
+          "Saved with gaps"
+        ],
+        "keyboard": [
+          "Tab: into the row of languages, then the box, then the actions under it",
+          "Left and Right, Home and End: another language",
+          "Ctrl or Cmd Z: undoes in this language only",
+          "After “Start from English” and “Still right” the focus is in the box"
+        ],
+        "phone": "Tabs are 44 px high and go on to a second row. Original beside it becomes original above it. In the stack the name stands above its box.",
+        "a11y": [
+          "Tabs with panels; each box is named “Description, German”",
+          "lang and dir on every box, so it is read and written in its own language and direction",
+          "“missing” and “to check” as words for screen readers, not only a mark",
+          "The line under the box is its description"
+        ],
+        "copy": [
+          "“Missing. Visitors see the English text.” Say the effect, not only the gap",
+          "“English has changed since this was written.”",
+          "“Still right”, not “Ignore”",
+          "“Saved. Still to do: German and Spanish.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same tabs, or a language menu above the form"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "page-builders/translation-editor",
+          "how": "Original and translation side by side"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "page-builders/translation-editor",
+          "how": "All texts of a page in two columns, for somebody who translates for an hour"
+        }
+      ],
+      "alternatives": [
+        "page-builders/translation-editor",
+        "message-templates/several-languages",
+        "text-fields/grows-and-counts",
+        "text-fields/field-with-attached-button"
+      ],
+      "states": [
+        "forms-and-states",
+        "missing",
+        "out-of-date",
+        "original-changed",
+        "right-to-left",
+        "in-a-form",
+        "saved"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "content",
+        "education",
+        "booking"
       ]
     }
   ],

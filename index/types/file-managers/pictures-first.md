@@ -3,7 +3,7 @@
 
 Rows of whole pictures, as large as you like. Press one to see it big.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Folders that are mostly pictures, where people choose by eye: product photos, artwork, building sites
@@ -92,6 +92,7 @@ One to three pictures in a row, 4 px apart, and no slider. A Select button turns
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - Alternative to [File cards with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/file-cards-with-preview.md) in File and document lists: A small picture of the first page or photo, with the name below.
+- Alternative to [Folder and file grid](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
 
 ## Tested by agents, not by people
 

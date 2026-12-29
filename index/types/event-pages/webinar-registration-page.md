@@ -99,8 +99,9 @@ Title, date and city first, then the form; the still picture is left out, becaus
 - [Live class page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md) in Lesson pages: The teacher’s screen large, questions and people beside it, the recording there later.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+- Alternative to [Event invitation email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 - Alternative to [Event invitation page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-invitation-page.md): Somebody invites you by name; answer Yes, Maybe or No with one press.
-- Alternative to [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
+- Alternative to [Free ticket in one step](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/free-ticket-in-one-step.md) in Traveller details and places: Name, email, one button, and the ticket is there. No basket, no card, no clock.
 
 ## Tested by agents, not by people
 

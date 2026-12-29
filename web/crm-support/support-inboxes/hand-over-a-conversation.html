@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand over a conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { min-width: 0; } h1, h2, h3, p { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+  .ui-navbar, .ui-topbar { flex: none; }
+  .two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 440px; } .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
+  .two > * { min-width: 0; min-height: 0; }
+
+  .talk { display: flex; flex-direction: column; }
+  .talkhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .talkhead h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; outline: 0; }
+  .talkhead > div { flex: 1 1 260px; min-width: 0; } .talkhead p { color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; }
+  .talkbody { flex: 1; overflow-y: auto; padding: var(--sp-6); } .talkbody:focus-visible { outline-offset: -3px; }
+  .thread { display: grid; gap: var(--sp-5); max-width: 720px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; } .msg > .ui-avatar { grid-row: span 2; }
+  .msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 22px; } .msg header b { font-weight: var(--fw-strong); } .msg header time, .msg header span { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { overflow-wrap: anywhere; white-space: pre-line; } .msg--ours .msg__text, .msg--note .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); margin-top: 4px; }
+  .msg--note .msg__text { border: 1px dashed color-mix(in oklab, var(--warn) 50%, var(--surface)); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+  .msg--note header .notetag { color: var(--text); font-weight: var(--fw-medium); display: inline-flex; gap: 4px; align-items: center; }
+  .event { margin-left: 44px; color: var(--text-muted); font-size: var(--fs-13); }
+  .talkfoot { padding: var(--sp-3) var(--sp-6) var(--sp-4); }
+  .cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; max-width: 720px; padding: 8px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .cmp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cmp textarea { min-height: 44px; max-height: 160px; field-sizing: content; padding: 11px 8px; border: 0; background: none; color: var(--text); font: inherit; resize: none; outline: 0; } .cmp textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .strip { max-width: 720px; }  .strip .ui-alert__body { min-width: 0; flex: 1 1 220px; } .strip .acts { display: flex; flex-wrap: wrap; gap: 8px; } .strip.ui-alert { flex-wrap: wrap; }
+
+  /* the hand-over */
+  .hand { display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--surface); }
+  .hand__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: var(--sp-4) var(--sp-5) var(--sp-2); } .hand__head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .hand__body { flex: 1; overflow-y: auto; padding: var(--sp-2) var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; }
+  .hand__foot { display: grid; gap: 8px; padding: var(--sp-3) var(--sp-5) var(--sp-4); border-top: 1px solid var(--line); }
+  .to { display: grid; gap: var(--sp-2); } .to .bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .to .ui-choices { gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .pick { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 4px 12px; border-bottom: 1px solid var(--line); cursor: pointer; } .pick:last-of-type { border-bottom: 0; } .pick:hover { background: var(--wash-1); } .pick:has(:checked) { background: var(--wash-accent); } .pick:has(:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+  .pick .end { font-size: var(--fs-13); color: var(--text-muted); text-align: right; } .pick .end b { font-weight: var(--fw-medium); color: var(--text); } .pick:has(:disabled) { cursor: default; background: none; color: var(--text-muted); }
+  .free { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--good); }
+  .none { padding: 14px 12px; color: var(--text-muted); }
+  .note .ui-textarea { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); border-style: dashed; field-sizing: content; min-height: 108px; }
+  @media (max-width: 1000px) and (min-width: 861px) { .two { grid-template-columns: minmax(0, 1fr) 380px; } }
+  @media (max-width: 860px) {
+    .two, .two:not(.is-open) { grid-template-columns: minmax(0, 1fr); } .two.is-open .talk { display: none; } .hand { border: 0; } .hand__head, .hand__body, .hand__foot { padding-inline: var(--sp-4); }
+    .talkhead { padding: 12px var(--sp-4); } .talkbody { padding: var(--sp-4); } .talkfoot { padding: 8px var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .cmp textarea { font-size: 16px; }
+    .msg { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .msg > .ui-avatar { width: 28px; height: 28px; } .event { margin-left: 38px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets" aria-current="page">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#answers">Help articles</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm" id="me" role="img"></span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#tickets" aria-label="Back to tickets"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Aisha Rahman</span></div>
+<main class="two" id="two">
+  <section class="talk" aria-label="Conversation">
+    <header class="talkhead"><div><h1 id="title" tabindex="-1">Can the delivery come on Thursday instead?</h1><p>#4824, live chat with Aisha Rahman, order #20433</p></div><button class="ui-btn" type="button" id="start" aria-expanded="false" aria-controls="hand" data-ui-key="h" data-ui-tip="Hand over" data-ui-tip-key="h"><i data-ui-icon="users"></i>Hand over</button></header>
+    <div class="talkbody" id="body" tabindex="0" role="region" aria-label="Messages"><div class="thread" id="thread" role="log"></div></div>
+    <div class="talkfoot" id="foot" data-ui-foot></div>
+  </section>
+  <form class="hand" id="hand" aria-labelledby="hand-t" hidden novalidate>
+    <div class="hand__head"><h2 id="hand-t">Hand over this chat</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="hand__body">
+      <div id="said"></div>
+      <section class="to" aria-labelledby="to-t"><h3 class="ui-label" id="to-t">To</h3>
+        <div class="bar"><span class="ui-segment" role="group" aria-label="Person or team" id="kind"><button type="button" aria-pressed="true" data-value="person">Person</button><button type="button" aria-pressed="false" data-value="team">Team</button></span>
+          <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name or skill" aria-label="Find a person or team"></div></div>
+        <div class="ui-choices" role="radiogroup" aria-labelledby="to-t" id="list"></div><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who takes over</span></p></section>
+      <div class="ui-field note"><label class="ui-label" for="note">Note for them <span class="ui-label__hint">Aisha does not see it</span></label><textarea class="ui-textarea" id="note" rows="5"></textarea></div>
+      <div class="ui-choices" role="radiogroup" aria-label="How" id="how">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="leave" checked><span class="ui-choice__text"><span>Hand over and leave</span><span class="ui-small ui-muted">You stay until they accept</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="invite"><span class="ui-choice__text"><span>Invite, and stay for now</span><span class="ui-small ui-muted">Both of you can write. You leave when you like</span></span></label></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span class="ui-choice__text"><span>Tell Aisha</span><span class="ui-small ui-muted" id="tell-w"></span></span></label>
+    </div>
+    <div class="hand__foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go">Hand over</button></div>
+  </form>
+</main>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon;
+const TEAM = {
+  pn: { name: 'Priya Nair', short: 'Priya', in: 'PN', c: 3 },
+  mo: { name: 'Malik Osei', short: 'Malik', in: 'MO', c: 4, skill: 'Deliveries', chats: 0 },
+  er: { name: 'Elena Rossi', short: 'Elena', in: 'ER', c: 2, skill: 'Payments, business orders', chats: 2 },
+  jh: { name: 'Jasper Holloway-Brandt', short: 'Jasper', in: 'JH', c: 6, skill: 'Furniture, spare parts', chats: 4, full: true },
+  tb: { name: 'Tom Becker', short: 'Tom', in: 'TB', c: 5, skill: 'Refunds, deliveries', away: 'Back Wed' } };
+const TEAMS = { del: { name: 'Deliveries', free: 1, of: 3, wait: 'under 1 min' }, pay: { name: 'Payments', free: 2, of: 4, wait: 'under 1 min' }, biz: { name: 'Business orders', free: 0, of: 2, wait: 'about 12 min' } };
+const NOTE = 'Aisha wants order #20433 (2 bar stools) on Thursday 31 December, after 2 pm. It is booked for tomorrow.\nNot done yet: ask the courier for the time. The day can be changed until 6 pm today.';
+let me = ui.state === 'receiver' ? 'mo' : 'pn', kind = 'person', to = null, step = 'mine', timer, how = 'leave';
+const msgs = [['c', '10:11 am', 'hi, can i move my delivery to thursday'], ['bot', '10:11 am', 'Your order #20433 is booked for Tuesday 29 December. I can change the day until 6 pm the day before. Which day suits you?'],
+  ['c', '10:13 am', 'thursday but only after 2, i am at work before that'], ['bot', '10:14 am', 'I cannot promise a time of day. I am passing you to a colleague who can ask the courier.'], ['c', '10:17 am', 'ok thank you. thursday 31st after 2 pm if possible']];
+const face = (k, s = '') => k === 'c' ? '<span class="ui-avatar ui-avatar--6" aria-hidden="true">AR</span>' : k === 'bot' ? `<span class="ui-avatar" aria-hidden="true">${ic('bolt', 'sm')}</span>` : `<span class="ui-avatar ${s} ui-avatar--${TEAM[k].c}" aria-hidden="true">${TEAM[k].in}</span>`;
+function thread() {
+  $('#thread').innerHTML = msgs.map(([w, at, text]) => { if (w === 'event') return `<p class="event">${esc(text)}, ${at}</p>`; const note = w.startsWith('note:'), k = note ? w.slice(5) : w, ours = k in TEAM;
+    return `<article class="msg ${note ? 'msg--note' : ours ? 'msg--ours' : ''}">${face(k)}<header><b>${k === 'c' ? 'Aisha Rahman' : k === 'bot' ? 'Chat assistant' : TEAM[k].name}</b>${note ? `<span class="notetag">${ic('lock', 'sm')}Note, only the team sees it</span>` : ''}<time>${at}</time></header><div class="msg__text">${esc(text)}</div></article>`; }).join('');
+  requestAnimationFrame(() => { $('#body').scrollTop = 1e5; });
+}
+const label = () => to ? (kind === 'team' ? TEAMS[to].name : TEAM[to].short) : '';
+const strip = (cls, icon, title, text, acts) => `<div class="ui-alert strip ${cls}">${icon}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div><div class="acts">${acts}</div></div>`;
+const box = (hint) => `<form class="cmp" id="cmp"><textarea id="msg" rows="1" aria-label="Write to Aisha" placeholder="${hint}"></textarea><button class="ui-btn ${$('#hand').hidden ? 'ui-btn--primary' : ''}">Send</button></form>`;
+const btn = (act, words, cls = '') => `<button class="ui-btn ${cls}" type="button" data-act="${act}">${words}</button>`;
+function foot() {
+  const f = $('#foot'), kept = $('#msg')?.value || '', n = esc(label());
+  f.innerHTML = step === 'waiting' ? `<div role="status">${strip('ui-alert--info', '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>', `Waiting for ${n} to accept`, 'The chat is still yours. You can go on writing.', btn('back', 'Take it back'))}</div><div style="height:8px"></div>${box('Write to Aisha')}`
+    : step === 'given' ? strip('ui-alert--good', ic('check-circle'), `${n} has the chat now`, 'You can read along. New messages go to them.', btn('next', 'Next ticket', 'ui-btn--primary'))
+    : step === 'both' ? `${strip('', ic('users'), `You and ${n} are both in this chat`, 'Aisha sees both names.', btn('leave', 'Leave the chat'))}<div style="height:8px"></div>${box('Write to Aisha')}`
+    : step === 'offer' ? strip('ui-alert--info', face('pn', 'ui-avatar--sm'), 'Priya hands this chat to you', 'Read her note above first. It goes to somebody else in 40 seconds.', btn('no', 'Not now') + btn('yes', 'Accept', 'ui-btn--primary'))
+    : step === 'refused' ? strip('', ic('info'), 'It went on to Deliveries', 'Priya sees that you had no time.', '') : box('Write to Aisha');
+  if ($('#msg')) $('#msg').value = kept;
+  $('#start').hidden = !['mine', 'both'].includes(step) && !(step === 'given' && me === 'mo');
+}
+function people() {
+  const q = $('#find').value, one = (k, face, name, sub, end, off) => `<label class="pick"><input class="ui-radio" type="radio" name="to" value="${k}" ${to === k ? 'checked' : ''} ${off ? 'disabled' : ''}>${face}<span class="ui-two ui-two--wrap"><span>${ui.mark(name, q)}</span><small>${sub ? ui.mark(sub, q) : ''}</small></span><span class="end">${end}</span></label>`;
+  const a = kind === 'person' ? Object.entries(TEAM).filter(([k, p]) => k !== me && ui.matches(`${p.name} ${p.skill}`, q)).map(([k, p]) => one(k, face(k, 'ui-avatar--sm'), p.name, p.skill, p.away ? `Away<br>${p.away}` : p.full ? `Full<br>${p.chats} chats` : p.chats ? `${p.chats} chats` : '<b><span class="free"></span>Free</b>', p.away || p.full))
+    : Object.entries(TEAMS).filter(([, t]) => ui.matches(t.name, q)).map(([k, t]) => one(k, `<span class="ui-avatar ui-avatar--sm" aria-hidden="true">${ic('users', 'sm')}</span>`, t.name, `${t.free} of ${t.of} free`, t.free ? `<b><span class="free"></span>${t.wait}</b>` : t.wait));
+  $('#list').innerHTML = a.join('') || `<p class="none">Nobody called “${esc(q)}”</p>`;
+}
+function words() {
+  how = $('[name="how"]:checked').value; const inv = how === 'invite', n = label();
+  $('#tell-w').textContent = `“${n && kind === 'person' ? n : n ? `A colleague from ${n}` : 'A colleague'} ${inv ? 'joins us now' : 'takes over from here'} and has read our chat.”`;
+  $('#go').textContent = `${inv ? 'Invite' : 'Hand over to'}${n ? ' ' + n : inv ? ' them' : ' …'}`; $('#to-e').hidden = true;
+}
+function open(on, focus = true) {
+  $('#hand').hidden = !on; $('#two').classList.toggle('is-open', on); $('#start').setAttribute('aria-expanded', on);
+  $('#cmp button')?.classList.toggle('ui-btn--primary', !on); if (on) { people(); words(); if (focus) $('#find').focus(); } else if (focus) $('#start').focus();
+}
+function send() {
+  if (!to) { $('#to-e').hidden = false; ($('[name="to"]:not(:disabled)') || $('#find')).focus(); return; }
+  const note = $('#note').value.trim(); if (note) msgs.push([`note:${me}`, '10:20 am', note]);
+  step = 'waiting'; $('#said').innerHTML = ''; open(false, false); thread(); foot(); $('#title').focus({ preventScroll: true }); ui.say(`Waiting for ${label()} to accept`);
+  timer = setTimeout(() => accept(), 6000);
+}
+const line = () => $('#tell-w').textContent.slice(1, -1);
+function accept() {
+  const n = kind === 'team' ? `Malik from ${label()}` : label(); if ($('#tell').checked) msgs.push([me, '10:21 am', line()]);
+  const inv = how === 'invite'; msgs.push(['event', '10:21 am', inv ? `${n} joined the chat` : `${n} took over from Priya`]); if (kind === 'team') { kind = 'person'; to = 'mo'; }
+  step = inv ? 'both' : 'given'; thread(); foot(); ui.say(inv ? `${n} joined` : `${n} has the chat now`);
+}
+function refused() { const n = label(); msgs.pop(); step = 'mine'; to = null; thread(); foot(); $('#said').innerHTML = `<div class="ui-alert ui-alert--warn" role="alert">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(n)} has no time right now</p><p>The chat is still yours, and your note is kept. Choose somebody else.</p></div></div>`; open(true, false); }
+$('#start').addEventListener('click', () => open($('#hand').hidden));
+$('#shut').addEventListener('click', () => open(false));
+$('#hand').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); open(false); } if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); send(); } });
+$('#hand').addEventListener('submit', (e) => { e.preventDefault(); if (document.activeElement === $('#find')) { const first = $('[name="to"]:not(:disabled)'); if (first) { first.checked = true; to = first.value; words(); first.focus(); } return; } send(); });
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; to = null; $('#find').value = ''; people(); words(); });
+$('#find').addEventListener('input', people);
+$('#hand').addEventListener('change', (e) => { if (e.target.name === 'to') to = e.target.value; if (e.target.type === 'radio') words(); });
+$('#foot').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
+  if (a === 'back') { clearTimeout(timer); if (msgs.at(-1)[0].startsWith('note:')) msgs.pop(); step = 'mine'; thread(); foot(); $('#start').focus(); ui.toast('You keep the chat. Aisha saw nothing.'); }
+  if (a === 'leave') { msgs.push(['event', '10:24 am', 'Priya left the chat']); step = 'given'; thread(); foot(); ui.toast('You left the chat', { action: 'Undo', onAction() { msgs.pop(); step = 'both'; thread(); foot(); } }); }
+  if (a === 'next') ui.toast('The next ticket opens here');
+  if (a === 'yes') { msgs.push(['mo', '10:21 am', 'Malik takes over from here and has read our chat.'], ['event', '10:21 am', 'You took over from Priya']); step = 'mine'; thread(); foot(); $('#msg').focus(); }
+  if (a === 'no') { step = 'refused'; foot(); } });
+$('#foot').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#msg'), t = i.value.trim(); if (!t) return; msgs.push([me, '10:22 am', t]); i.value = ''; thread(); });
+$('#foot').addEventListener('keydown', (e) => { if (e.target.id === 'msg' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#cmp').requestSubmit(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+/* states */
+$('#me').className += ` ui-avatar--${TEAM[me].c}`; $('#me').textContent = TEAM[me].in; $('#me').setAttribute('aria-label', `${TEAM[me].name}, you`);
+$('#note').value = NOTE; to = 'mo';
+const s = ui.state, note = () => msgs.push(['note:pn', '10:20 am', NOTE]);
+if (s === 'team') { kind = 'team'; to = 'del'; $('#kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'team')); }
+if (s === 'invited') { $('[value="invite"]').checked = true; }
+words();
+if (s === 'waiting') { note(); step = 'waiting'; } if (s === 'handed-over') { note(); accept(); } if (s === 'invited') { note(); accept(); }
+if (s === 'receiver') { note(); step = 'offer'; } 
+thread(); foot();
+if (s === 'refused') { note(); refused(); } if (s === 'default' || s === 'team') open(true, false);
+</script>
+</body>
+</html>

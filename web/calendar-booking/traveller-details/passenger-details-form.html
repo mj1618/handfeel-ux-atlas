@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passenger details form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.who { border-top: 1px solid var(--line); } .who:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 24px; } .who__head { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 68px; } .who__head h2 small { display: block; font: 13px/18px var(--font-ui); color: var(--text-muted); letter-spacing: 0; } .mark { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border); font-size: 12px; } .is-ok .mark { border: 0; background: var(--good); color: var(--surface); }
+.who form { padding: 4px 0 28px; } .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .wide { grid-column: 1 / -1; } .dob { display: grid; grid-template-columns: 64px 64px 88px; gap: 8px; } .dob label { display: block; font-size: 12px; line-height: 18px; color: var(--text-muted); } .tick { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .tick b { font: 15px/22px var(--font-mono); overflow-wrap: anywhere; } h3 { font-size: 14px; }
+@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top"><h1>Who is flying?</h1><p>Type every name exactly as in the passport. A wrong letter costs $45.00 to change later.</p></header>
+<div class="sides"><div><div id="all"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="next" type="button" hidden>Continue to seats</button></div>
+<aside class="sum"><h2>Sydney to Auckland</h2><ul class="pairs" style="margin-top:8px"><li><span>Out</span><span>Fri 12 March, 9:15 am</span></li><li><span>Back</span><span>Fri 19 March, 4:40 pm</span></li><li><span>2 adults</span><span class="ui-num">$1,196.00</span></li><li><span>1 child</span><span class="ui-num">$448.00</span></li><li class="is-sum"><span>Total</span><span class="ui-num" id="tot">$1,644.00</span></li></ul></aside></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const W = [{ kind: 'Adult 1' }, { kind: 'Adult 2' }, { kind: 'Child', note: '2 to 11 years on the day of the flight back' }], TESS = { given: 'Tess Elizabeth', last: 'Moran', d: '14', m: '3', y: '1988', sex: 'F', pass: 'PB4471902', land: 'Australia', em: '3', ey: '2031' }, DAN = { given: 'Daniel', last: 'O’Rourke Moran', d: '2', m: '9', y: '1986', sex: 'M', pass: 'PA8820147', land: 'Australia', em: '1', ey: '2030' }, IVY = { given: 'Ivy', last: 'Moran', d: '20', m: '6', y: '2018', sex: 'F', pass: 'PB5513370', land: 'Australia', em: '6', ey: '2029' };
+if (['second', 'child-too-old', 'all-done'].includes(s)) Object.assign(W[0], TESS, { ok: 1 }); if (['child-too-old', 'all-done'].includes(s)) Object.assign(W[1], DAN, { ok: 1 }); if (s === 'all-done') Object.assign(W[2], IVY, { ok: 1 }); if (s === 'child-too-old') Object.assign(W[2], IVY, { d: '1', m: '3', y: '2015' }); if (s === 'errors') Object.assign(W[0], TESS, { given: 'T.', em: '5', ey: '2027' });
+let open = W.findIndex((w) => !w.ok); const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const f = (id, label, v, x = '', help = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(v || '')}" ${x} ${help ? `aria-describedby="${id}-h"` : ''}>${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}</div>`;
+const form = (w) => `<form novalidate><div class="grid">${f('given', 'Given names', w.given, 'autocomplete="off" autocapitalize="words" spellcheck="false"', 'All of them, also middle names')}${f('last', 'Last name', w.last, 'autocomplete="off" spellcheck="false"', '')}
+<label class="ui-choice wide" style="margin-top:-8px"><input class="ui-check" type="checkbox" id="single" ${w.single ? 'checked' : ''}><span>The passport shows only one name</span></label>
+<div class="tick wide" aria-live="polite"><span class="fine">On the ticket</span><br><b id="ticket"></b></div>
+<fieldset class="ui-field" id="dob"><legend class="ui-label">Birth date</legend><div class="dob"><div><label for="d">Day</label><input class="ui-input" id="d" inputmode="numeric" maxlength="2" value="${w.d || ''}"></div><div><label for="m">Month</label><input class="ui-input" id="m" inputmode="numeric" maxlength="2" value="${w.m || ''}"></div><div><label for="y">Year</label><input class="ui-input" id="y" inputmode="numeric" maxlength="4" value="${w.y || ''}"></div></div></fieldset>
+<div class="ui-field"><label class="ui-label" for="sex">Sex, as in the passport</label><span class="ui-select"><select id="sex"><option value="">Choose</option>${[['F', 'F'], ['M', 'M'], ['X', 'X']].map(([v, t]) => `<option value="${v}" ${w.sex === v ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
+<h3 class="wide">Passport <span class="fine">New Zealand asks for it</span></h3>${f('pass', 'Number', w.pass, 'autocomplete="off" spellcheck="false" autocapitalize="characters"')}<div class="ui-field"><label class="ui-label" for="land">Issued by</label><span class="ui-select"><select id="land">${['Australia', 'New Zealand', 'United Kingdom', 'India', 'China'].map((x) => `<option ${x === w.land ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div>
+<fieldset class="ui-field" id="exp"><legend class="ui-label">Valid until</legend><div class="dob"><div><label for="em">Month</label><input class="ui-input" id="em" inputmode="numeric" maxlength="2" value="${w.em || ''}"></div><div style="grid-column:span 2;max-width:88px"><label for="ey">Year</label><input class="ui-input" id="ey" inputmode="numeric" maxlength="4" value="${w.ey || ''}"></div></div></fieldset></div>
+<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Save ${w.kind.toLowerCase()}</button></div></form>`;
+const flat = (t) => t.normalize('NFD').replace(/[^A-Za-z ]/g, '').toUpperCase().trim();
+const name = () => { const g = flat($('#given').value), l = flat($('#last').value); $('#ticket').textContent = $('#single').checked ? (g ? `${g} / ${g}` : 'Name') : g || l ? `${l || '…'} / ${g || '…'}` : 'LAST NAME / GIVEN NAMES'; $('#last').disabled = $('#single').checked; };
+function draw(focus) { $('#all').innerHTML = W.map((w, i) => `<section class="who ${w.ok ? 'is-ok' : ''}"><div class="who__head"><span class="mark" aria-hidden="true">${w.ok ? ui.icon('check', 'sm') : i + 1}</span><h2 tabindex="-1">${w.ok ? esc(`${w.given} ${w.single ? '' : w.last}`) : w.kind}<small>${w.ok ? `${w.kind}, born ${+w.d} ${M[w.m - 1]} ${w.y}, passport ${esc(w.pass)}` : w.note || (i === open ? 'Over 12 years' : 'Next')}</small></h2>${i !== open && w.ok ? `<button class="ui-btn" data-i="${i}" type="button" aria-label="Change ${esc(w.given)}">Change</button>` : ''}</div>${i === open ? form(w) : ''}</section>`).join(''); $('#next').hidden = open > -1; if (open > -1) name(); if (focus) { const h = $$('.who h2')[open] || $('#next'); h.focus(); ui.settle(h.closest('.who') || h); } }
+const bad = (el, t) => { const g = $('#' + el), i = $('input', g) || g; if (g.tagName === 'FIELDSET') { $('.ui-error', g)?.remove(); $$('input', g).forEach((x) => x.setAttribute('aria-invalid', !!t)); if (t) g.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${t}</span></p>`); } else fault(i, t); return !!t; };
+const v = (id) => $('#' + id).value.trim(), age = () => { const b = new Date(+v('y'), v('m') - 1, +v('d')), t = new Date(2027, 2, 19); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+const C = {
+  given: () => !v('given') ? 'Type the given names' : /\.|^.$/.test(v('given')) ? 'Write the names in full, no initials' : '', last: () => $('#single').checked || v('last') ? '' : 'Type the last name, or tick the box below',
+  dob: () => { const d = +v('d'), m = +v('m'), y = +v('y'); return !d || !m || !y ? 'Type day, month and year' : m > 12 || d > new Date(y, m, 0).getDate() || y < 1905 || new Date(y, m - 1, d) > new Date(2026, 11, 28) ? 'This date does not exist or is in the future' : open === 2 && age() > 11 ? `${age()} years old on 19 March, so this is an adult ticket: $150.00 more. <button class="ui-link" id="adult" type="button">Change to adult</button>` : open < 2 && !W[open].adult && age() < 12 ? 'Under 12 years: this is a child ticket. Check the year' : ''; },
+  sex: () => v('sex') ? '' : 'Choose what the passport says', pass: () => /^[A-Z]{1,2}\d{7}$/i.test(v('pass')) ? '' : 'One or two letters and 7 digits, top right in the passport', exp: () => !+v('em') || !+v('ey') || +v('em') > 12 ? 'Type month and year' : +v('ey') * 12 + +v('em') < 2027 * 12 + 9 ? 'Must be valid 6 months after the trip, until September 2027 or later' : '',
+};
+const all = () => Object.keys(C).filter((k) => bad(k, C[k]()));
+$('#all').addEventListener('input', (e) => { if (e.target.matches('#given, #last, #single')) name(); });
+$('#all').addEventListener('focusout', (e) => { const k = { given: 'given', last: 'last', y: 'dob', pass: 'pass', ey: 'exp' }[e.target.id]; if (k && e.target.value && !e.relatedTarget?.closest('button')) bad(k, C[k]()); });
+$('#all').addEventListener('submit', (e) => { e.preventDefault(); const no = all(); if (no.length) { const g = $('#' + no[0]); return ($('input', g) || g).focus(); } Object.assign(W[open], Object.fromEntries(['given', 'last', 'd', 'm', 'y', 'sex', 'pass', 'land', 'em', 'ey'].map((k) => [k, v(k)])), { single: $('#single').checked, ok: 1 }); open = W.findIndex((w) => !w.ok); draw(true); });
+$('#all').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { open = +b.dataset.i; draw(true); } if (e.target.closest('#adult')) { W[2].kind = 'Adult 3'; W[2].note = 'Over 12 years'; $$('.pairs li')[2].innerHTML = '<span>3 adults</span><span class="ui-num">$1,794.00</span>'; $$('.pairs li')[3].remove(); $('#tot').textContent = '$1,794.00'; C.dob = ((o) => () => { const t = o(); return t.includes('adult ticket') ? '' : t; })(C.dob); bad('dob', ''); $('.who form .ui-btn--primary').textContent = 'Save adult 3'; $('#y').focus(); ui.toast('Now an adult ticket. New total $1,794.00'); } });
+$('#next').addEventListener('click', () => ui.toast('Saved. Next: seats'));
+draw(); if (s === 'errors' || s === 'child-too-old') all();
+</script>
+</body>
+</html>

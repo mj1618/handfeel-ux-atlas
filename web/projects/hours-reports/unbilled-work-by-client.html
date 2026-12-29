@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbilled work by client: tick it and make the invoice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-8); align-items: start; }
+.cl { border-top: 1px solid var(--line-press); } .cl:last-child { border-bottom: 1px solid var(--line); } .cl__h { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 32px; gap: 0 var(--sp-2); align-items: center; min-height: 60px; } .cl__h > .plainbtn { display: grid; text-decoration: none !important; padding: 8px 0; } .cl__h .plainbtn b { font-weight: var(--fw-strong); } .cl small { color: var(--text-muted); font-size: var(--fs-13); } .cl__h > b { font-variant-numeric: tabular-nums; font-size: var(--fs-16); } .cl__h .ui-icon { transition: transform var(--dur-1); } .cl.is-open .cl__h > .ui-btn .ui-icon { transform: rotate(180deg); }
+.cl ul { margin: 0 0 12px; padding: 0; list-style: none; } .cl li { border-top: 1px solid var(--line); } .cl li label { display: grid; grid-template-columns: 24px 56px minmax(0, 1fr) 64px 92px; gap: 0 var(--sp-2); align-items: center; min-height: 44px; padding: 4px 32px 4px 0; cursor: pointer; } .cl li label:hover { background: var(--wash-1); } .cl li time { color: var(--text-muted); font-size: var(--fs-13); } .cl li span.d { display: grid; } .cl li .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .cl li .n:nth-of-type(2) { color: var(--text-muted); }
+.pv { position: sticky; top: 24px; display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pv h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .pv h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .pv table { width: 100%; border-collapse: collapse; } .pv td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .pv td:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; } .pv td small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .pv .sum { display: flex; justify-content: space-between; font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .pv .inv { display: grid; gap: var(--sp-2); }
+.bar { display: none; }
+@media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .pv { position: static; } }
+@media (max-width: 640px) { .cl li label { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 8px 0; } .cl li time { grid-column: 2; grid-row: 2; } .cl li .n:nth-of-type(2) { display: none; } .cl li .n:last-child { grid-column: 3; grid-row: 1; } .cl__h { grid-template-columns: 28px minmax(0, 1fr) auto 40px; } .bar { display: flex; position: fixed; inset: auto 0 0; z-index: 5; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } .bar[hidden] { display: none; } .pg { padding-bottom: 88px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Work that is not billed yet</h1><p id="sum"></p></div></header>
+  <div class="two" id="two"><div id="cls"></div><aside class="pv" id="pv" aria-label="Invoice as it will look"></aside></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Everything is billed</h3><p>New hours and costs show up here as soon as they are logged as billable.</p></div>
+</main>
+<div class="bar" id="bar" data-ui-foot hidden><span><b id="bt" class="num"></b></span><a class="ui-btn ui-btn--primary" href="#pv" id="bg">See the invoice</a></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`, hrs = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const words = m => { const a = Math.floor(m / 60), b = Math.round(m % 60); return [a && `${a} h`, (b || !a) && `${b} min`].filter(Boolean).join(' '); };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+// 1:30, 1.5, 1h 30m, 90m
+function readTime(t) { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d+):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\s*(?:(\d+)\s*(?:m\w*)?)?$/))) return Math.round(m[1] * 60) + +(m[2] || 0); if ((m = t.match(/^(\d+)\s*m\w*$/))) return +m[1]; if ((m = t.match(/^\d+(?:\.\d+)?$/))) return Math.round(+t * 60); return null; }
+let nid = 0; const W = (d, w, p, what, h, r) => ({ id: nid++, d, w, p, what, h, amt: h * r }), C = (d, what, amt) => ({ id: nid++, d, w: 'Costs', p: 'Costs', what, amt });
+let CL = [{ id: 'okaf', n: 'Okafor and Daughters', old: 52, l: [W('6 Nov', 'Jonah Weiss', 'Product photos', 'Photos of 40 products', 9.5, 110), W('9 Nov', 'Jonah Weiss', 'Product photos', 'Retouching', 10, 110), W('21 Dec', 'Imogen Kerr', 'Online shop', 'Product pages', 6.25, 140), W('22 Dec', 'Ailsa McKinnon', 'Online shop', 'Payments by card', 7.5, 140), W('23 Dec', 'Imogen Kerr', 'Online shop', 'Import of 340 products', 1.75, 140), W('23 Dec', 'Imogen Kerr', 'Online shop', 'Delivery prices by postcode', 1.58, 140), C('12 Nov', 'Hire of a photo studio, one day', 280)] },
+  { id: 'bell', n: 'Bellbird Primary School', old: 14, l: [W('14 Dec', 'Jonah Weiss', 'Website redesign', 'Templates for news and events', 12, 140), W('16 Dec', 'Imogen Kerr', 'Website redesign', 'Templates, first part', 7.25, 140), W('22 Dec', 'Imogen Kerr', 'Website redesign', 'Enrolment form', 4.83, 140), W('28 Dec', 'Imogen Kerr', 'Website redesign', 'Enrolment form: fix the errors from testing', 2.25, 140), C('15 Dec', 'Stock photos, 12 pieces', 96), C('18 Dec', 'Web address for one year', 24)] },
+  { id: 'north', n: 'Northside Dental Group', old: 10, fixed: true, l: [{ id: nid++, d: '18 Dec', w: 'Stage', p: 'Booking site', what: 'Stage 2 of 3: patients can book online', amt: 6200 }] },
+  { id: 'harb', n: 'Harbour Bakery', old: 5, l: [W('23 Dec', 'Malik Osei', 'Care plan', 'Menu for the new year', 1.5, 120)] }];
+const on = new Set(), open = new Set(['okaf']); let by = 'p'; const M = n => ui.money(n), tot = l => l.reduce((s, x) => s + x.amt, 0);
+if (state === 'default' || state === 'part-of-a-client') { CL[0].l.forEach(x => on.add(x.id)); if (state === 'part-of-a-client') { on.delete(CL[0].l[4].id); on.delete(CL[0].l[5].id); } } if (state === 'two-clients') { CL[0].l.concat(CL[1].l).forEach(x => on.add(x.id)); open.clear(); } if (state === 'all-billed') CL = [];
+function left() {
+  $('#sum').innerHTML = CL.length ? `<b>${M(tot(CL.flatMap(c => c.l)))}</b> for ${CL.length} ${CL.length === 1 ? 'client' : 'clients'}. The oldest work is ${Math.max(...CL.map(c => c.old))} days old.` : 'Nothing is waiting.'; $('#two').hidden = !CL.length; $('#none').hidden = !!CL.length;
+  $('#cls').innerHTML = CL.map(c => { const n = c.l.filter(x => on.has(x.id)).length, o = open.has(c.id), hh = c.l.reduce((s, x) => s + (x.h || 0), 0); return `<section class="cl ${o ? 'is-open' : ''}" data-c="${c.id}"><div class="cl__h"><input class="ui-check" type="checkbox" data-all data-k="a${c.id}" aria-label="All of ${h(c.n)}" ${n === c.l.length ? 'checked' : ''}><button class="plainbtn" data-o data-k="o${c.id}" aria-expanded="${o}"><b>${h(c.n)}</b><small class="${c.old > 30 ? 'is-warn' : ''}">${c.fixed ? 'Fixed price, stage finished' : `${hrs(hh)} hours${c.l.some(x => !x.h) ? ' and costs' : ''}`}, oldest ${c.old} days</small></button><b>${M(tot(c.l))}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-o tabindex="-1" aria-label="${o ? 'Close' : 'Open'} ${h(c.n)}">${icon('chevron-down', 'sm')}</button></div>
+    ${o ? `<ul>${c.l.map(x => `<li><label><input class="ui-check" type="checkbox" data-i="${x.id}" ${on.has(x.id) ? 'checked' : ''}><time>${x.d}</time><span class="d"><span>${h(x.what)}</span><small>${x.w === 'Costs' || x.w === 'Stage' ? x.w : `${x.w}, ${x.p}`}</small></span><span class="n">${x.h ? hrs(x.h) + ' h' : ''}</span><span class="n">${M(x.amt)}</span></label></li>`).join('')}</ul>` : ''}</section>`; }).join('');
+  mark();
+}
+const mark = () => CL.forEach(c => { const b = $(`[data-c="${c.id}"] [data-all]`), n = c.l.filter(x => on.has(x.id)).length; b.checked = n === c.l.length; b.indeterminate = n > 0 && n < c.l.length; });
+function right() {
+  const ch = CL.map(c => ({ c, l: c.l.filter(x => on.has(x.id)) })).filter(x => x.l.length), sum = tot(ch.flatMap(x => x.l)); $('#bar').hidden = !ch.length; $('#bt').textContent = M(sum); $('#bg').textContent = ch.length > 1 ? `See ${ch.length} invoices` : 'See the invoice';
+  const lines = l => { const key = x => x.w === 'Costs' || x.w === 'Stage' || by === 'e' ? 'x' + x.id : x[by], m = new Map(); l.forEach(x => m.set(key(x), [...(m.get(key(x)) || []), x])); return [...m.values()].map(g => { const x = g[0], hh = g.reduce((s, y) => s + (y.h || 0), 0); return `<tr><td>${h(x.w === 'Costs' || x.w === 'Stage' || by === 'e' ? x.what : x[by])}${x.h ? `<small>${hrs(hh)} hours${by === 'w' && new Set(g.map(y => y.amt / y.h)).size > 1 ? '' : ` at ${M(x.amt / x.h).replace('.00', '')}`}</small>` : ''}</td><td>${M(tot(g))}</td></tr>`; }).join(''); };
+  $('#pv').innerHTML = !ch.length ? '<h2>Invoice</h2><p class="ui-muted">Tick work on the left. The invoice builds up here.</p>' : `<div class="ui-field"><label class="ui-label" for="by">One line on the invoice for each</label><span class="ui-select"><select id="by"><option value="p">Project</option><option value="w">Person</option><option value="e">Entry</option></select></span></div>${ch.map(x => `<div class="inv"><h3>${h(x.c.n)}</h3><table><tbody>${lines(x.l)}</tbody></table><div class="sum"><span>Before tax</span><span>${M(tot(x.l))}</span></div></div>`).join('')}<button class="ui-btn ui-btn--primary" id="mk">${ch.length > 1 ? `Create ${ch.length} draft invoices` : 'Create draft invoice'}</button><p class="ui-small ui-muted">Nothing is sent yet. What you leave out stays in this list.</p>`;
+  if (ch.length) $('#by').value = by;
+}
+$('#cls').addEventListener('change', e => { const b = e.target; if ('all' in b.dataset) { const c = CL.find(c => c.id === b.closest('[data-c]').dataset.c); c.l.forEach(x => b.checked ? on.add(x.id) : on.delete(x.id)); $$('[data-i]', b.closest('.cl')).forEach(i => { i.checked = b.checked; }); } else b.checked ? on.add(+b.dataset.i) : on.delete(+b.dataset.i); mark(); right(); });
+$('#cls').addEventListener('click', e => { const o = e.target.closest('[data-o]'); if (o) { const id = o.closest('[data-c]').dataset.c; open.has(id) ? open.delete(id) : open.add(id); keep(left); } });
+$('#pv').addEventListener('change', e => { if (e.target.id === 'by') { by = e.target.value; right(); $('#by').focus(); } });
+$('#pv').addEventListener('click', e => { if (!e.target.closest('#mk')) return; const old = CL, was = [...on], n = CL.filter(c => c.l.some(x => on.has(x.id))), s = tot(CL.flatMap(c => c.l).filter(x => on.has(x.id))); CL = CL.map(c => ({ ...c, l: c.l.filter(x => !on.has(x.id)), old: c.l.some(x => on.has(x.id)) ? 5 : c.old })).filter(c => c.l.length); on.clear(); left(); right(); ui.toast(`${n.length === 1 ? `Draft invoice for ${n[0].n}` : `${n.length} draft invoices`}: ${M(s)}`, { action: 'Undo', ms: 10000, onAction() { CL = old; was.forEach(i => on.add(i)); left(); right(); } }); ($('#cls [data-all]') || $('#none')).focus(); });
+$('#bg').addEventListener('click', e => { e.preventDefault(); $('#pv').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#by')?.focus({ preventScroll: true }); });
+left(); right();
+</script>
+</body>
+</html>

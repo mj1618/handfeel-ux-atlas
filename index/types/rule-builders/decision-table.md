@@ -87,8 +87,8 @@ Each rule is a block: number, what happens and the count in the first line, then
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.
 - Alternative to [Feature flag with targeting rules](https://mj1618.github.io/handfeel-ui-library/index/types/experiments-rollouts/feature-flag-rules.md) in A/B tests and feature rollouts: Switch a feature on for chosen people with rules in order, and try one person beside them.
-- Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.
 
 ## Tested by agents, not by people
 

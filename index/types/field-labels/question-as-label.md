@@ -79,3 +79,4 @@ The same form at full width. Two or three questions fill the screen. For more th
 - [Label and hint above](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/label-and-hint-above.md): Label, one line of help, then the field. Both stay visible while you type.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - Alternative to [Required and optional marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels/required-and-optional-marks.md): A star, the word “optional”, both in words, or one line for the whole form.
+- Alternative to [Form that says why it asks](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/why-we-ask.md) in Form layouts: A line under a field says why you ask. More shows who sees it and how long it is kept.

@@ -92,6 +92,7 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 - email: The invitation itself: host, when, where and three links that open this page with the answer ready.
 - watch: A notice with Yes, Maybe and No, and the date above them.
 - chat: Three quick replies under the message; the answer can be changed by pressing another.
+- Equivalent to [Event invitation email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/event-invitation-email.md) in Newsletters and promotion emails: What, when and where, with Yes, Maybe and No in the email. A yes goes in your calendar.
 
 ## Also consider
 
@@ -99,6 +100,7 @@ The sheet fills the screen. Picture, host, title, when, where and the three answ
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md): One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
 ## Tested by agents, not by people
 

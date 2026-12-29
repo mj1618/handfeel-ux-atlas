@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital business card with a save button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Shared by the options of this type */
+  html { scroll-padding-top: 24px; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, address { margin: 0; } ul, ol { padding: 0; list-style: none; } address { font-style: normal; } p, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 34px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-16); line-height: 24px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; } .page { padding-block: 32px 72px; }
+  .muted { color: var(--text-muted); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 60px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; }
+  .site a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; } .site a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .face { --hair: light-dark(var(--text), var(--bg)); --skin: color-mix(in oklab, var(--c2) 56%, color-mix(in oklab, var(--c4) 50%, light-dark(var(--text), var(--bg)))); display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .times .ui-btn { padding-inline: 4px; font-variant-numeric: tabular-nums; }
+  .day { display: grid; gap: 8px; } .day h3 { font-size: var(--fs-14); line-height: 20px; }
+  .bk { display: grid; gap: 20px; } .bk .ui-segment { justify-self: start; } .bk .tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  .chosen { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); } .chosen p { line-height: 20px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .page { padding-block: 20px 56px; } h1 { font-size: 26px; line-height: 32px; } }
+  /* This option */
+  .board { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 64px; width: min(1000px, 100% - 64px); margin-inline: auto; padding-block: 40px; align-items: start; }
+  .lab { margin-bottom: 10px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-family: inherit; font-weight: var(--fw-regular); letter-spacing: 0; }
+  .card { border: 1px solid var(--line-press); border-radius: 20px; overflow: hidden; background: var(--surface); } .band { height: 88px; background: var(--accent); color: var(--on-accent); padding: 16px 20px; font-weight: var(--fw-strong); font-size: var(--fs-16); } .in { padding: 0 20px 20px; }
+  .pic { width: 104px; height: 104px; margin-top: -48px; border: 4px solid var(--surface); border-radius: 50%; overflow: hidden; } .in h1 { margin-top: 10px; font-size: 28px; line-height: 34px; } .in > p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .acts { display: grid; gap: 8px; margin-top: 18px; } .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rows { margin-top: 16px; border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); } .rows a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; } .rows a:hover { text-decoration: underline; text-underline-offset: 3px; } .rows small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .rows li:last-child { border: 0; }
+  .said { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .said b { color: var(--good); }
+  .also:not([hidden]) { display: grid; gap: 40px; } .block { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 20px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .block .p2 { width: 72px; height: 72px; border-radius: var(--r-md); overflow: hidden; } .block address { display: grid; gap: 2px; margin-top: 10px; line-height: 24px; } .block .ui-row { margin-top: 12px; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-block: 1px solid var(--line); } .sig { padding-inline-start: 0; line-height: 22px; } .p3 { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; } .foot { line-height: 24px; }
+  @media (max-width: 860px) { .board { grid-template-columns: minmax(0, 1fr); gap: 40px; width: calc(100% - 32px); padding-block: 16px 48px; } .board > :first-child { max-width: 440px; width: 100%; margin-inline: auto; } .block { grid-template-columns: 56px minmax(0, 1fr); padding: 16px; gap: 4px 14px; } .block .p2 { width: 56px; height: 56px; } }
+</style>
+</head>
+<body>
+<main class="board"><section aria-label="The card"><p class="lab">The card, opened from a link</p><article class="card" id="card"></article></section>
+<div class="also"><section><h2 class="lab">As a contact block inside a page</h2><div class="block"><div class="p2"><svg class="face" viewBox="0 0 120 120" role="img" aria-label="Portrait of Helen Adeyemi"><path d="M60 10c22 0 36 14 36 33 0 14-6 26-16 31H40c-10-5-16-17-16-31 0-19 14-33 36-33z" fill="var(--hair)"/><path d="M50 74h20v20c0 9-20 9-20 0z" fill="color-mix(in oklab, var(--skin) 76%, var(--hair))"/><path d="M10 122c2-22 17-31 39-35 3 10 19 10 22 0 22 4 37 13 39 35z" fill="var(--accent)"/><path d="M49 86l11 21 11-21 5 3-10 33H54l-10-33z" fill="light-dark(var(--surface), var(--text))"/><path d="M41 49c0-13 8-20 19-20s19 7 19 20c0 18-8 32-19 32S41 67 41 49z" fill="var(--skin)"/><path d="M39 50c0-14 8-24 21-24s21 10 21 24c-3-7-6-11-11-13-6 2-14 2-20 0-5 2-8 6-11 13z" fill="var(--hair)"/><g fill="none" stroke="var(--hair)" stroke-width="2" stroke-linecap="round"><path d="M48 47c2-2 5-2 7 0M65 47c2-2 5-2 7 0"/><path d="M52 53h.1M68 53h.1" stroke-width="3.6"/><path d="M60 54v7l-2 1" stroke-width="1.6"/><path d="M53 68c4 4 10 4 14 0"/></g><path d="M40 60v5M80 60v5" stroke="var(--c4)" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><h3>Helen Adeyemi</h3><p class="muted">Employment lawyer</p><address><a class="ui-link" href="tel:+61370102461">(03) 7010 2461</a><a class="ui-link" href="mailto:helen.adeyemi@marlowfinch.example" style="overflow-wrap:anywhere">helen.adeyemi@marlowfinch.example</a><span>Level 4, 210 Queen Street<br>Melbourne VIC 3000</span></address><div class="ui-row"><button type="button" class="ui-btn ui-btn--sm" data-save><i data-ui-icon="user-plus sm"></i>Save contact</button></div></div></div></section>
+<section><h2 class="lab">As one line, under an article or on an invoice</h2><div class="line"><span class="ui-row"><span class="p3"><svg class="face" viewBox="0 0 120 120" role="img" aria-label="Portrait of Helen Adeyemi"><path d="M60 10c22 0 36 14 36 33 0 14-6 26-16 31H40c-10-5-16-17-16-31 0-19 14-33 36-33z" fill="var(--hair)"/><path d="M50 74h20v20c0 9-20 9-20 0z" fill="color-mix(in oklab, var(--skin) 76%, var(--hair))"/><path d="M10 122c2-22 17-31 39-35 3 10 19 10 22 0 22 4 37 13 39 35z" fill="var(--accent)"/><path d="M49 86l11 21 11-21 5 3-10 33H54l-10-33z" fill="light-dark(var(--surface), var(--text))"/><path d="M41 49c0-13 8-20 19-20s19 7 19 20c0 18-8 32-19 32S41 67 41 49z" fill="var(--skin)"/><path d="M39 50c0-14 8-24 21-24s21 10 21 24c-3-7-6-11-11-13-6 2-14 2-20 0-5 2-8 6-11 13z" fill="var(--hair)"/><g fill="none" stroke="var(--hair)" stroke-width="2" stroke-linecap="round"><path d="M48 47c2-2 5-2 7 0M65 47c2-2 5-2 7 0"/><path d="M52 53h.1M68 53h.1" stroke-width="3.6"/><path d="M60 54v7l-2 1" stroke-width="1.6"/><path d="M53 68c4 4 10 4 14 0"/></g><path d="M40 60v5M80 60v5" stroke="var(--c4)" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="ui-two ui-two--wrap"><span>Helen Adeyemi</span><small>Questions about this letter</small></span></span><span class="ui-row"><a class="ui-btn ui-btn--icon" href="tel:+61370102461" aria-label="Call Helen"><i data-ui-icon="phone"></i></a><a class="ui-btn ui-btn--icon" href="mailto:helen.adeyemi@marlowfinch.example" aria-label="Email Helen"><i data-ui-icon="mail"></i></a><button type="button" class="ui-btn ui-btn--icon" data-save aria-label="Save Helen as a contact"><i data-ui-icon="user-plus"></i></button></span></div></section>
+<section><h2 class="lab">Address only, for a footer</h2><address class="foot">Marlow &amp; Finch Lawyers<br>Level 4, 210 Queen Street, Melbourne VIC 3000<br><a class="ui-link" href="tel:+61370102460">(03) 7010 2460</a>, weekdays 9 to 5</address></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const on = (n) => ui.date.addDays(ui.date.today(), n), dayText = (n) => { const d = on(n); return (n === 0 ? 'Today, ' : n === 1 ? 'Tomorrow, ' : '') + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+const save = (name, type, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+/* An error stands under its field, says the fix, and leaves as soon as the field is right */
+function wrong(input, text) {
+  const id = input.id + '-e'; let note = document.getElementById(id);
+  if (!text) { input.removeAttribute('aria-invalid'); if (note) { note.remove(); input.removeAttribute('aria-describedby'); } return true; }
+  if (!note) { note = document.createElement('p'); note.className = 'ui-error'; note.id = id; input.closest('.ui-field').append(note); }
+  note.innerHTML = ui.icon('alert', 'sm') + '<span>' + esc(text) + '</span>'; input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); return false;
+}
+const RULE = {
+  name: (v) => v.trim() ? '' : 'Write your name, so we know who to ask for',
+  phone: (v) => v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number with at least 8 digits',
+  reach: (v) => v.includes('@') ? (/^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Write the whole address, such as name@company.example') : v.replace(/\D/g, '').length >= 8 ? '' : 'Write a phone number or an email address',
+};
+function guard(form, rules, done) {
+  form.noValidate = true;
+  for (const [id, rule] of Object.entries(rules)) { const i = $('#' + id, form); i.addEventListener('change', () => { if (i.value.trim()) wrong(i, rule(i.value)); }); i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !rule(i.value)) wrong(i); }); }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = Object.keys(rules).filter((id) => { const i = $('#' + id, form); return !wrong(i, rules[id](i.value)); }); if (bad.length) { $('#' + bad[0], form).focus(); return; }
+    const b = $('.ui-btn--primary', form); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); done(); }, 600); });
+}
+const HELEN = { first: 'Helen', last: 'Adeyemi', role: 'Employment lawyer', firm: 'Marlow & Finch Lawyers', tel: '+61 3 7010 2461', mobile: '+61 491 570 156', mail: 'helen.adeyemi@marlowfinch.example', web: 'marlowfinch.example/helen', street: 'Level 4, 210 Queen Street', city: 'Melbourne', state: 'VIC', code: '3000' };
+const vc = (s) => s.replace(/([,;\\])/g, '\\$1');
+/* The contact file every phone and mail program opens. The short form fits into a code people can still scan. */
+const vcard = (p, short) => ['BEGIN:VCARD', 'VERSION:3.0', `N:${vc(p.last)};${vc(p.first)}`, `FN:${vc(p.first)} ${vc(p.last)}`, p.firm && `ORG:${vc(p.firm)}`, !short && p.role && `TITLE:${vc(p.role)}`, p.mobile && `TEL${short ? '' : ';TYPE=CELL'}:${p.mobile.replace(/ /g, '')}`, !short && p.tel && `TEL;TYPE=WORK:${p.tel.replace(/ /g, '')}`, p.mail && `EMAIL:${p.mail}`, !short && p.web && `URL:https://${p.web}`, !short && p.street && `ADR;TYPE=WORK:;;${vc(p.street)};${p.city};${p.state};${p.code};Australia`, 'END:VCARD'].filter(Boolean).join('\r\n');
+const keep = () => save('helen-adeyemi.vcf', 'text/vcard', vcard(HELEN));
+const FACE = $('.face').outerHTML, card = $('#card');
+function draw() {
+  card.innerHTML = `<div class="band">Marlow &amp; Finch</div><div class="in"><div class="pic">${FACE}</div><h1>Helen Adeyemi</h1><p>Employment lawyer</p>
+    <div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-save data-main>${ui.icon('user-plus')}Save contact</button><p class="said" id="said" role="status" hidden></p>
+    <div class="quick"><a class="ui-btn ui-btn--lg" href="tel:+61491570156">${ui.icon('phone')}Call</a><a class="ui-btn ui-btn--lg" href="sms:+61491570156">${ui.icon('chat')}Text</a><a class="ui-btn ui-btn--lg" href="mailto:${HELEN.mail}">${ui.icon('mail')}Email</a></div></div>
+    <ul class="rows">${[['Mobile', '0491 570 156', 'tel:+61491570156'], ['Office', '(03) 7010 2461', 'tel:+61370102461'], ['Email', HELEN.mail, 'mailto:' + HELEN.mail], ['Address', 'Level 4, 210 Queen Street, Melbourne', '#map']].map(([k, v, h]) => `<li><a href="${h}"><small>${k}</small>${v}</a><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${v}" aria-label="Copy ${k.toLowerCase()}">${ui.icon('copy')}</button></li>`).join('')}</ul></div>`;
+}
+/* She has left the firm: an old link must not lead to a dead number */
+function moved() {
+  $('.also').hidden = true; $('.board').style.gridTemplateColumns = 'minmax(0, 440px)'; $('.board').style.justifyContent = 'center';
+  card.innerHTML = `<div class="band">Marlow &amp; Finch</div><div class="in" style="padding-top:20px"><h1 style="margin:0">Helen Adeyemi no longer works here</h1><p style="margin-top:8px">Since 30 November. Her clients are now with Sofia Marchetti.</p><div class="acts"><div class="ui-row" style="padding-block:8px"><span class="ui-avatar ui-avatar--lg ui-avatar--3">SM</span><span class="ui-two ui-two--wrap"><span>Sofia Marchetti</span><small>Employment lawyer</small></span></div><button type="button" class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-sofia>${ui.icon('user-plus')}Save Sofia’s contact</button><a class="ui-btn ui-btn--lg" href="tel:+61370102464">${ui.icon('phone')}Call (03) 7010 2464</a></div></div>`;
+  $('[data-sofia]').onclick = () => { save('sofia-marchetti.vcf', 'text/vcard', vcard({ first: 'Sofia', last: 'Marchetti', role: HELEN.role, firm: HELEN.firm, tel: '+61 3 7010 2464' })); ui.toast('Contact file downloaded. Open it to add Sofia.'); };
+}
+function said() { const s = $('#said'); s.hidden = false; s.innerHTML = '<b>Contact file downloaded.</b> Open it, and your phone or mail program asks whether to add Helen.'; }
+/* Say what is known: the file is here. Whether it was added happens in another program */
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-save]'); if (!b) return; keep(); 'main' in b.dataset ? said() : ui.toast('Contact file downloaded. Open it to add Helen.'); });
+if (ui.state === 'moved') moved(); else { draw(); if (ui.state === 'saved') said(); }
+</script>
+</body>
+</html>

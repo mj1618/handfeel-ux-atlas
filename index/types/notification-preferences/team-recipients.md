@@ -3,7 +3,7 @@
 
 Each work event with the people who are really told about it, and a warning when it is nobody.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of about 4 to 50 people where failed payments, outages or new enquiries must not go unnoticed

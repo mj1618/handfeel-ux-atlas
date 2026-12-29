@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam folder with reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 980px; }
+  .ui-tabs { margin-bottom: var(--sp-4); }
+  .top { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: var(--sp-3); } .top .note { flex: 1 1 260px; }
+  .grp { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: var(--sp-4) 0 8px; } .grp span { color: var(--text-muted); font-size: var(--fs-13); }
+  .rows { border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: center; padding: 10px 8px; border-bottom: 1px solid var(--line); } .row:hover { background: var(--wash-1); }
+  .row > input { position: relative; z-index: 1; } .row > .ui-btn { position: relative; z-index: 1; }
+  .go { display: grid; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; outline: 0; } .go::after { content: ""; position: absolute; inset: 0; } .go:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+  .go b { font-weight: var(--fw-medium); } .go span, .go small { overflow-wrap: anywhere; } .go small { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); display: flex; gap: 6px; margin-top: 2px; } .go small .ui-icon { flex: none; margin-top: 1px; }
+  .row time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .bulk { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+  .mail h2 { font-size: var(--fs-20); line-height: 28px; margin: var(--sp-3) 0 var(--sp-3); overflow-wrap: anywhere; } .mail .ui-alert { margin-bottom: var(--sp-5); } .mail p.b { font-size: 15px; line-height: 23px; max-width: 62ch; margin: 0 0 12px; } .off { color: var(--text-muted); text-decoration: line-through; }
+  .pic { display: grid; place-items: center; width: min(320px, 100%); height: 84px; border: 1px dashed var(--line-press); border-radius: var(--r-md); color: var(--text-muted); font-size: var(--fs-13); margin-bottom: 12px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; padding-inline: 0; } .row time { grid-column: 3; grid-row: 1; } .row > .ui-btn { grid-column: 2; justify-self: start; } .row > input { margin-top: 2px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="list">
+    <div class="ui-tabs" role="tablist" aria-label="Folder"><button class="ui-tab" role="tab" aria-controls="pane" data-value="spam" id="t-spam">Spam <span class="ui-tab__n" id="n"></span></button><button class="ui-tab" role="tab" aria-controls="pane" data-value="inbox" id="t-inbox">Inbox</button></div>
+    <div id="pane"></div>
+  </div>
+  <article class="mail" id="mail" hidden></article>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="wipe"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete all spam now?</h2></div><div class="ui-dialog__body"><p id="wipe-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete all</button></div></dialog>
+<script>
+(() => {
+  // the same mailbox in every option: Nora Whitfield, office manager at Harlow Supplies
+  const MAIL = [
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Order #4182: when will the chairs arrive?', '9:12 am', 0],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Invoice TP-3381 for December', '8:40 am', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delivered: 4 parcels to Geelong', '8:05 am', 0],
+    ['Officemart', 'offers@officemart.example', 'Up to 40% off desks until Thursday', '7:30 am', 0],
+    ['Priya Raman', 'priya@harlow.example', 'Roster for January', 'Sun', 1],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Reminder: invoice TP-3290 is due on 4 January', 'Sun', 0],
+    ['Brightwater Energy', 'accounts@brightwater.example', 'Your invoice for November', 'Sat', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Out for delivery: 4 parcels to Geelong', 'Sat', 0],
+    ['Tom Ashdown', 'tom@kingsleyrowe.example', 'Quote for 24 sit-stand desks', 'Fri', 1],
+    ['Telford Paper', 'orders@telfordpaper.example', 'We have packed your order TP-9914', 'Thu', 0],
+    ['Officemart', 'offers@officemart.example', 'Last chance: free delivery on chairs', 'Thu', 0],
+    ['Cleanline Services', 'office@cleanline.example', 'Invoice 7715, window cleaning', 'Wed', 1],
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Re: Invoice INV-2046, wrong company name', 'Wed', 0],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delayed: 1 parcel to Ballarat', 'Tue', 0],
+  ].map(([name, addr, subject, when, file], id) => ({ id, name, addr, subject, when, file: !!file }));
+  const esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const $ = (id) => document.getElementById(id), pane = $('pane');
+  // maybe: 1 = something speaks for it, so it stands on top
+  const S = () => [
+    [1, 'Grace Hollis', 'grace@hollisfitouts.example', 'Site visit on 6 January', '8:51 am', 'You wrote to this address in October. The mail came from a new server.', 30, ['Hi Nora, can we move the site visit to 6 January at 10? The keys are with reception.', 'Grace']],
+    [1, 'Brightwater Energy', 'news@mail.brightwater.example', 'Your meter reading is due', 'Sun', 'You get other mail from this company. This one came from a different address.', 29, ['Please send us your meter reading by 5 January, so the next bill is not an estimate.']],
+    [0, 'Account Team', 'no-reply@secure-billing-check.example', 'Your mailbox will be closed today', '6:14 am', 'Asks for your password, and the link goes to another site than it shows.', 30, ['Your mailbox is full and will be closed today. Confirm your password to keep it.'], 1],
+    [0, 'Parcel Desk', 'track@parcel-fee-now.example', 'Pay $2.99 to release your parcel', 'Sun', 'Many people reported the same message this week.', 29, ['Your parcel is waiting. Pay the fee to release it.'], 1],
+    [0, 'Officemart', 'offers@officemart.example', 'Chairs from $79, today only', 'Sun', 'You reported the last one from this sender.', 29, ['Chairs from $79. Today only.']],
+    [0, 'Vince Karlow', 'vince@rank-you-first.example', 'Quick question about your website', 'Fri', 'Sent to thousands of addresses in the same minute.', 27, ['I had a look at your website and found 14 mistakes. Do you have ten minutes?']],
+    [0, 'Prize Office', 'win@prize-office.example', 'You have been chosen', '23 Dec', 'The sender hides where the mail comes from.', 25, ['You have been chosen. Answer within 24 hours.']],
+  ].map(([maybe, name, addr, subject, when, why, left, body, danger], i) => ({ id: `s${i}`, maybe, name, addr, subject, when, why, left, body, danger }));
+  let spam = S(), inbox = MAIL.slice(0, 6).map((m) => ({ ...m, id: `i${m.id}`, body: ['Hello Nora,', 'The full message stands here.'] })), tab = 'spam', picked = new Set();
+  const rowS = (m) => `<li class="row" data-id="${m.id}"><input class="ui-check" type="checkbox" aria-label="Select ${esc(m.subject)}"${picked.has(m.id) ? ' checked' : ''}><button class="go"><span><b>${esc(m.name)}</b> <span class="ui-muted">${esc(m.addr)}</span></span><span>${esc(m.subject)}</span><small>${ui.icon(m.danger ? 'alert' : 'info', 'sm')}<span>${esc(m.why)}</span></small></button><time data-ui-tip="Deleted in ${m.left} days">${m.when}</time><button class="ui-btn ui-btn--sm" data-do="ok">Not spam</button></li>`;
+  function draw() {
+    $('n').textContent = spam.length || '';
+    if (tab === 'inbox') {
+      pane.innerHTML = `<ul class="plain rows">${inbox.map((m) => `<li class="row" data-id="${m.id}"><span></span><button class="go"><b>${esc(m.name)}</b><span>${esc(m.subject)}</span></button><time>${m.when}</time><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="report">${ui.icon('flag', 'sm')}Report spam</button></li>`).join('')}</ul>`; return;
+    }
+    if (!spam.length) { pane.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No spam</h3><p>What looks like spam waits here for 30 days before it is deleted.</p></div>`; return; }
+    const a = spam.filter((m) => m.maybe), b = spam.filter((m) => !m.maybe);
+    pane.innerHTML = `<div class="top" id="top"></div>
+      ${a.length ? `<div class="grp"><h2>Look at these</h2><span>${plural(a.length, 'message')} may be real</span></div><ul class="plain rows">${a.map(rowS).join('')}</ul>` : ''}
+      ${b.length ? `<div class="grp"><h2>Almost certainly spam</h2><span>${plural(b.length, 'message')}</span></div><ul class="plain rows">${b.map(rowS).join('')}</ul>` : ''}`;
+    top();
+  }
+  function top() {
+    $('top').innerHTML = picked.size ? `<b>${picked.size} selected</b><button class="ui-btn ui-btn--sm" data-do="ok-all">Not spam</button><button class="ui-btn ui-btn--sm" data-do="del-all">Delete</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="none">Clear</button>`
+      : '<p class="note">Deleted by itself after 30 days. Links and pictures are off in here.</p><button class="ui-btn ui-btn--sm" data-do="wipe">Delete all now</button>';
+  }
+  function rescue(ids) {
+    const list = spam.filter((m) => ids.includes(m.id)), old = spam, was = inbox; spam = spam.filter((m) => !ids.includes(m.id)); inbox = [...list, ...inbox]; picked.clear(); back();
+    ui.toast(list.length === 1 ? `Moved to the inbox. Mail from ${list[0].name} stays out of spam from now on.` : `${list.length} moved to the inbox. Their senders stay out of spam from now on.`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { spam = old; inbox = was; draw(); } });
+  }
+  function remove(ids) { const old = spam; spam = spam.filter((m) => !ids.includes(m.id)); picked.clear(); back(); ui.toast(`${plural(ids.length, 'message')} deleted`, { action: 'Undo', onAction() { spam = old; draw(); } }); }
+  function report(id) {
+    const m = inbox.find((x) => x.id === id), old = spam, was = inbox, news = /offers/.test(m.addr);
+    inbox = inbox.filter((x) => x !== m); spam = [{ ...m, maybe: 0, why: 'You reported this message.', left: 30 }, ...spam]; back();
+    ui.toast(news ? `Moved to spam. You signed up for ${m.name}: unsubscribing also stops it.` : 'Moved to spam. The next ones from this sender go there too.', { ms: 10000, action: news ? 'Unsubscribe' : 'Undo', onAction() { if (news) ui.toast(`${m.name} was asked to stop writing`); else { spam = old; inbox = was; draw(); } } });
+  }
+  let last = null;
+  function read(id) {
+    const m = [...spam, ...inbox].find((x) => x.id === id), isSpam = id[0] === 's' || spam.includes(m); last = id;
+    $('mail').innerHTML = `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--ghost" data-do="back">${ui.icon('chevron-left')}${isSpam ? 'Spam' : 'Inbox'}</button><span style="flex:1"></span>${isSpam ? '<button class="ui-btn" data-do="del">Delete</button><button class="ui-btn" data-do="ok">Not spam</button>' : `<button class="ui-btn" data-do="report">${ui.icon('flag')}Report spam</button>`}</div>
+      <h2>${esc(m.subject)}</h2><p class="note" style="margin-bottom:16px"><b class="ui-strong" style="color:var(--text)">${esc(m.name)}</b> ${esc(m.addr)}, ${m.when}</p>
+      ${isSpam ? `<div class="ui-alert ${m.danger ? 'ui-alert--bad' : ''}">${ui.icon(m.danger ? 'alert' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${m.danger ? 'Do not answer or type a password' : 'Why it is in spam'}</p><p>${esc(m.why)}${m.danger ? '' : ' Links and pictures are off.'}</p></div></div>` : ''}
+      ${m.body.map((p) => `<p class="b">${esc(p)}</p>`).join('')}${m.danger ? '<p class="b"><span class="off">Confirm now</span> <span class="note">Link switched off</span></p>' : ''}`;
+    $('mail').dataset.id = id; $('list').hidden = true; $('mail').hidden = false; $('mail').querySelector('[data-do="back"]').focus();
+  }
+  function back() { $('mail').hidden = true; $('list').hidden = false; draw(); const b = pane.querySelector(`[data-id="${last}"] .go`) || pane.querySelector('.go') || $(`t-${tab}`); if (b) b.focus(); }
+  document.querySelector('.ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; picked.clear(); draw(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), row = e.target.closest('.row'), id = row ? row.dataset.id : $('mail').dataset.id;
+    if (e.target.closest('.go')) return read(id);
+    if (e.target.matches('.row .ui-check')) { picked[e.target.checked ? 'add' : 'delete'](id); return top(); }
+    if (!b) return; const d = b.dataset.do; if (row) last = id;
+    if (d === 'ok') rescue([id]); if (d === 'del') remove([id]); if (d === 'back') back(); if (d === 'report') report(id);
+    if (d === 'ok-all') rescue([...picked]); if (d === 'del-all') remove([...picked]); if (d === 'none') { picked.clear(); draw(); }
+    if (d === 'wipe') { const n = spam.filter((m) => m.maybe).length; $('wipe-t').textContent = `${plural(spam.length, 'message')} will be gone for good.${n ? ` ${n} of them may be real: look at those first.` : ''}`; ui.open('wipe', b); }
+  });
+  $('wipe').addEventListener('close', () => { if ($('wipe').returnValue === 'yes') { spam = []; draw(); ui.toast('Spam is empty'); } });
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'empty') spam = []; draw(); if (ui.state === 'open') read('s2'); if (ui.state === 'report') $('t-inbox').click(); }));
+})();
+</script>
+</body>
+</html>

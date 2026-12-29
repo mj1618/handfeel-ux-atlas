@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company card list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { gap: var(--sp-5); } .ui-toolbar .ui-control { flex: 1 1 240px; }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: var(--sp-8); align-items: start; } .two > * { min-width: 0; }
+  .panel { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .panel > * { min-width: 0; } .panel h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .panel p { margin: 0; }
+  .plastic { display: grid; align-content: space-between; min-height: 156px; padding: 16px 18px; border-radius: 12px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; } .plastic div { display: flex; justify-content: space-between; gap: var(--sp-3); } .plastic b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .plastic .no { font-size: var(--fs-16); letter-spacing: 1.5px; }
+  .plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .left { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; }
+  .bar { display: grid; gap: 6px; } .bar .ui-progress { width: 100%; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .who { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; } .who .ui-two > span { font-weight: var(--fw-medium); }
+  tbody tr { cursor: pointer; } @media (min-width: 861px) { tbody tr[aria-current] > td { background: var(--wash-accent); } } .spent { min-width: 168px; display: grid; gap: 6px; } .spent .ui-progress { width: 100%; } .nob { white-space: nowrap; }
+  .buys { margin: 0; padding: 0; list-style: none; } .buys li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 8px 0; border-top: 1px solid var(--line); } .buys li > :first-child { min-width: 0; }
+  .lim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); } .lim .ui-row, .lim .ui-error, .lim .ui-help { grid-column: 1 / -1; margin: 0; }
+  .back { display: none; justify-self: start; margin-left: -10px; } .stops { margin: 8px 0 0; padding-left: 20px; } .none { padding: var(--sp-6) 0; }
+  @media (max-width: 1080px) { .two { grid-template-columns: minmax(0, 1fr) 328px; gap: var(--sp-5); } .spent { min-width: 128px; } }
+  @media (max-width: 860px) { .two { display: block; } .two[data-show="list"] .panel, .two[data-show="card"] .list, .page:has([data-show="card"]) > .ui-pagehead { display: none; } .panel { padding: 0; border: 0; } .back { display: inline-flex; } .spent { min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Company cards</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="issue"><i data-ui-icon="plus"></i>Issue a card</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p></header>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No company cards yet</h3><p>Give somebody a card with a limit. A virtual card works at once, plastic comes in 5 working days.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="issue">Issue the first card</button></div></div></div>
+  <div class="two" id="two" data-show="list">
+    <section class="list ui-stack" aria-label="All cards">
+      <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Name or last 4 digits" aria-label="Find a card"></div>
+        <span class="ui-segment" id="seg" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="near">Near limit</button><button aria-pressed="false" data-value="frozen">Frozen</button></span></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Card</th><th>Spent this period</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="ui-muted none" id="none" hidden></p>
+    </section>
+    <section class="panel" id="panel" aria-labelledby="who"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="issue" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="new" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Issue a card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="n-who">For whom</label><span class="ui-select"><select id="n-who" autofocus><option value="">Choose a person</option><option>Aisha Rahman</option><option>Elena Petrova-Vandenberg</option><option>Jonas Lindqvist</option><option>Marcus Okoye</option><option>Priya Nair</option><option>Tom Whitlock</option></select></span><p class="ui-error" id="n-who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who will hold the card</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="n-for">What it is for</label><input class="ui-input" id="n-for" placeholder="Travel, software, office"></div>
+    <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="n-lim">Limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n-lim" inputmode="decimal" value="500"></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n-per">Starts again</label><span class="ui-select"><select id="n-per"><option value="month">Every month</option><option value="week">Every week</option><option value="once">Never, one time</option></select></span></div></div>
+    <p class="ui-error" id="n-lim-e" hidden><i data-ui-icon="alert sm"></i><span>Write a limit between $1 and $20,000</span></p>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Kind of card"><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="virtual" checked><span class="ui-choice__text"><span>Virtual</span><span class="ui-small ui-muted">Works at once, online and on a phone</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="plastic"><span class="ui-choice__text"><span>Plastic and virtual</span><span class="ui-small ui-muted">The plastic comes by Mon 4 January</span></span></label></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Issue card</button></div></form></dialog>
+<dialog class="ui-dialog" id="kill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="kill-t"></h2></div><div class="ui-dialog__body" id="kill-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-close="freeze" id="kill-f">Freeze instead</button><button class="ui-btn" data-ui-close autofocus>Keep card</button><button class="ui-btn ui-btn--danger" data-ui-close="cancel">Cancel card for good</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, m = n => ui.money(n), whole = n => m(n).replace(/\.00$/, '');
+const PER = { month: 'a month', week: 'a week', once: 'one time' }, AGAIN = { month: 'Starts again on 1 January', week: 'Starts again on Mon 4 January', once: 'Does not start again' };
+const KINDS = ['Travel', 'Meals', 'Software', 'Advertising', 'Office'];
+let cards = [
+  { id: 'tom', who: 'Tom Whitlock', use: 'Site travel', no: '7702', spent: 1912.4, lim: 2000, per: 'month', on: ['Travel', 'Meals'], buys: [['Skyhop Air', '27 Dec', 418], ['Harbour Rail', '23 Dec', 64.4], ['Corner Bean Cafe', '22 Dec', 23.5]], subs: [] },
+  { id: 'aisha', who: 'Aisha Rahman', use: 'Advertising', no: '1153', spent: 3180, lim: 5000, per: 'month', on: ['Advertising'], buys: [['Pinboard Ads', '26 Dec', 640], ['Pinboard Ads', '19 Dec', 640]], subs: [['Pinboard Ads', 'charges again Sat 2 January']] },
+  { id: 'soft', who: 'Priya Nair', use: 'Software subscriptions', no: '6610', spent: 864.9, lim: 1200, per: 'month', virtual: true, on: ['Software'], buys: [['Cloudline Hosting', '21 Dec', 412], ['Sketchroom', '15 Dec', 180]], subs: [['Cloudline Hosting', 'charges again 21 January'], ['Sketchroom', 'charges again 15 January'], ['Tallybook', 'charges again 3 January']] },
+  { id: 'elena', who: 'Elena Petrova-Vandenberg', use: 'Office and client lunches', no: '2284', spent: 312.75, lim: 1500, per: 'month', on: ['Meals', 'Office'], buys: [['Paper & Pine', '22 Dec', 86.2]], subs: [] },
+  { id: 'marcus', who: 'Marcus Okoye', use: 'Conference in March', no: '9036', spent: 0, lim: 2400, per: 'once', off: 'Frozen by Priya on 18 Dec', on: ['Travel', 'Meals'], buys: [], subs: [] },
+  { id: 'jonas', who: 'Jonas Lindqvist', use: 'General', no: '3347', spent: 48, lim: 800, per: 'month', post: true, on: KINDS.slice(), buys: [['Paper & Pine', '24 Dec', 48]], subs: [] }];
+let at = 'tom', view = 'all', edit = false, bad = '', kindsOpen = false;
+const card = () => cards.find(c => c.id === at), near = c => !c.off && c.spent / c.lim >= .9;
+const state = c => c.off ? '<span class="ui-badge">Frozen</span>' : near(c) ? '<span class="ui-badge ui-badge--warn">' + whole(c.lim - c.spent) + ' left</span>' : c.post ? '<span class="ui-muted">Plastic in the post</span>' : '<span class="ui-muted">Active</span>';
+const bar = c => `<progress class="ui-progress ${near(c) ? 'ui-progress--warn' : ''}" max="${c.lim}" value="${Math.min(c.spent, c.lim)}" aria-label="Spent of the limit"></progress>`;
+function rows() {
+  const q = $('#find').value, l = cards.filter(c => ui.matches(c.who + ' ' + c.use + ' ' + c.no, q) && (view === 'all' || (view === 'near' ? near(c) : c.off)));
+  $('#rows').innerHTML = l.map(c => `<tr data-id="${c.id}" ${c.id === at ? 'aria-current="true"' : ''}><td data-m="title"><button class="who" data-open="${c.id}"><span class="ui-two ui-two--wrap"><span>${ui.mark(c.who, q)}</span><small>${ui.mark(c.use, q)}, card ${ui.mark(c.no, q)}</small></span></button></td><td data-m="meta"><span class="spent"><span class="ui-num">${m(c.spent)} <span class="ui-muted">of ${whole(c.lim)} ${PER[c.per]}</span></span>${bar(c)}</span></td><td data-m="status" class="nob">${state(c)}</td></tr>`).join('');
+  $('#rows').closest('.ui-tablewrap').hidden = !l.length; $('#none').hidden = !!l.length;
+  $('#none').textContent = q ? `No card matches “${q}”.` : view === 'near' ? 'No card is close to its limit.' : 'No card is frozen.';
+  const live = cards.filter(c => !c.off); $('#lead').textContent = cards.length ? `${cards.length} cards. ${m(cards.reduce((a, c) => a + c.spent, 0))} spent in December.` : '';
+}
+function panel() {
+  const c = card(); $('#panel').hidden = !c; if (!c) return;
+  $('#panel').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-back>${ui.icon('chevron-left')}All cards</button>
+  <div class="plastic ${c.off ? 'is-off' : ''}"><div><b id="who" tabindex="-1">${esc(c.who)}</b><span class="nob">${c.off ? 'Frozen' : c.virtual ? 'Virtual' : ''}</span></div><span>${esc(c.use)}</span><div><span class="no">•••• ${c.no}</span><span>09/29</span></div></div>
+  ${c.fail ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The card is not frozen</p><p>The card network did not answer. Try again, or call 1800 555 014 if it was stolen.</p></div></div>` : ''}
+  <div class="bar"><span class="left">${m(c.lim - c.spent)} <span class="ui-small ui-muted" style="font-weight:400;letter-spacing:0">left to spend</span></span>${bar(c)}<p class="ui-small ui-muted">${m(c.spent)} of ${whole(c.lim)} ${PER[c.per]}. ${AGAIN[c.per]}.</p></div>
+  <div class="acts"><button class="ui-btn" data-freeze>${ui.icon(c.off ? 'play' : 'pause')}${c.off ? 'Unfreeze' : 'Freeze card'}</button><button class="ui-btn" data-edit aria-expanded="${edit}">${ui.icon('edit')}Change limit</button></div>
+  ${c.off ? `<p class="ui-small">${esc(c.off)}. New payments are declined. Refunds still arrive.</p>` : ''}
+  ${edit ? `<form class="lim" id="lim" novalidate><div class="ui-field"><label class="ui-label" for="l-n">New limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="l-n" inputmode="decimal" value="${c.lim}" aria-describedby="l-h" ${bad ? 'aria-invalid="true"' : ''}></div></div><div class="ui-field"><label class="ui-label" for="l-p">Starts again</label><span class="ui-select"><select id="l-p">${Object.entries({ month: 'Every month', week: 'Every week', once: 'Never' }).map(([k, t]) => `<option value="${k}" ${k === c.per ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>${bad ? `<p class="ui-error" id="l-h">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : `<p class="ui-help" id="l-h">Works from the next payment. ${esc(c.who.split(' ')[0])} gets a message.</p>`}<div class="ui-row"><button class="ui-btn ui-btn--soft">Save limit</button><button class="ui-btn ui-btn--ghost" type="button" data-edit>Leave as it is</button></div></form>` : ''}
+  <div><h3>Can be used for</h3><div class="ui-choices">${KINDS.map(k => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-kind="${k}" ${c.on.includes(k) ? 'checked' : ''}><span>${k}</span></label>`).join('')}</div></div>
+  <div><h3>Last purchases</h3>${c.buys.length ? `<ul class="buys">${c.buys.map(b => `<li><span class="ui-two"><span>${esc(b[0])}</span><small>${b[1]}</small></span><span class="ui-num">${m(b[2])}</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing bought yet.</p>'}</div>
+  <button class="ui-btn ui-btn--danger-quiet" data-kill style="justify-self:start">Cancel this card</button>`;
+}
+const all = () => { rows(); panel(); };
+const phone = () => matchMedia('(max-width: 860px)').matches;
+function show(id, focus) { at = id; edit = false; bad = ''; all(); $('#two').dataset.show = 'card'; if (focus) { if (phone()) { scrollTo(0, 0); $('#who').focus({ preventScroll: true }); } else document.querySelector(`[data-open="${id}"]`)?.focus(); } }
+const say = (t, back) => ui.toast(t, back ? { action: 'Undo', onAction: back } : {});
+function freeze() { const c = card(), was = c.off; c.fail = false; c.off = was ? '' : 'Frozen by you just now'; all(); $('[data-freeze]').focus(); say(was ? `${c.who}'s card works again` : `${c.who}'s card is frozen`, () => { c.off = was; all(); }); }
+$('#rows').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) show(r.dataset.id, true); });
+$('#find').oninput = rows; $('#seg').addEventListener('ui:change', e => { view = e.detail.value; rows(); });
+$('#panel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if ('back' in b.dataset) { $('#two').dataset.show = 'list'; document.querySelector(`[data-open="${at}"]`)?.focus(); }
+  if ('freeze' in b.dataset) freeze();
+  if ('edit' in b.dataset) { edit = !edit; bad = ''; panel(); edit ? $('#l-n').select() : $('[data-edit]').focus(); }
+  if ('kill' in b.dataset) kill(); });
+$('#panel').addEventListener('change', e => { const k = e.target.dataset.kind; if (!k) return; const c = card(); c.on = e.target.checked ? [...c.on, k] : c.on.filter(x => x !== k);
+  if (!c.on.length) { c.on = [k]; e.target.checked = true; return ui.toast('A card needs at least one kind. Freeze it to stop everything.', { kind: 'warn' }); }
+  ui.toast(`${k} ${e.target.checked ? 'allowed' : 'is declined from now on'}`); });
+$('#panel').addEventListener('submit', e => { e.preventDefault(); const c = card(), n = parseFloat($('#l-n').value.replace(/[$,\s]/g, '')), was = [c.lim, c.per], per = $('#l-p').value;
+  if (!(n >= 1 && n <= 20000)) bad = 'Write a limit between $1 and $20,000'; else if (n < c.spent) bad = `${m(c.spent)} is spent already. Write more than that, or freeze the card`; else bad = '';
+  if (bad) { const v = $('#l-n').value; panel(); $('#l-n').value = v; $('#l-n').focus(); return; }
+  c.lim = n; c.per = per; edit = false; all(); $('[data-edit]').focus(); say(`Limit is now ${whole(n)} ${PER[per]}`, () => { [c.lim, c.per] = was; all(); }); });
+$('#panel').addEventListener('keydown', e => { if (e.key === 'Escape' && edit) { edit = false; bad = ''; panel(); $('[data-edit]').focus(); } });
+function kill() { const c = card(); $('#kill-t').textContent = `Cancel ${c.who}'s card ${c.no}?`; $('#kill-f').hidden = !!c.off;
+  $('#kill-b').innerHTML = `<p style="margin:0">The number stops working today and cannot come back.</p>` + (c.subs.length ? `<p style="margin:12px 0 0"><b>These will fail unless you give them another card:</b></p><ul class="stops">${c.subs.map(s => `<li>${esc(s[0])}, ${s[1]}</li>`).join('')}</ul>` : '<p style="margin:12px 0 0">No subscription is paid with it.</p>'); ui.open('kill'); }
+$('#kill').addEventListener('close', () => { const v = $('#kill').returnValue; $('#kill').returnValue = ''; if (v === 'freeze') return freeze(); if (v !== 'cancel') return; const c = card(); cards = cards.filter(x => x !== c); at = cards[0]?.id; edit = false; $('#two').dataset.show = 'list'; all(); ui.toast(`Card ${c.no} is cancelled`); $('#find').focus(); });
+$('#new').addEventListener('submit', e => { e.preventDefault(); const w = $('#n-who').value, n = parseFloat($('#n-lim').value.replace(/[$,\s]/g, '')), okN = n >= 1 && n <= 20000;
+  $('#n-who-e').hidden = !!w; $('#n-who').setAttribute('aria-invalid', !w); $('#n-lim-e').hidden = okN; $('#n-lim').setAttribute('aria-invalid', !okN); if (!w || !okN) return (w ? $('#n-lim') : $('#n-who')).focus();
+  const v = $('input[name=kind]:checked').value, no = String(5120 + cards.length * 137); cards.unshift({ id: 'n' + no, who: w, use: $('#n-for').value.trim() || 'General', no, spent: 0, lim: n, per: $('#n-per').value, virtual: v === 'virtual', post: v === 'plastic', on: KINDS.slice(), buys: [], subs: [] });
+  ui.close('issue'); $('#new').reset(); if (ui.state === 'empty') ui.setState('default'); $('#find').value = ''; view = 'all'; document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'all')); show('n' + no, true); ui.toast(`${w} has a card with ${whole(n)}`, { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('#two').hidden = s === 'empty'; if (s === 'empty') { cards = []; at = ''; }
+  if (s === 'frozen-card') { cards[0].off = 'Frozen by you just now'; $('#two').dataset.show = 'card'; } if (s === 'freeze-failed') { cards[0].fail = true; $('#two').dataset.show = 'card'; }
+  if (s === 'change-limit') { edit = true; $('#two').dataset.show = 'card'; }
+  all(); if (s === 'issue-card') queueMicrotask(() => ui.open('issue')); if (s === 'cancel-card') { at = 'soft'; $('#two').dataset.show = 'card'; all(); queueMicrotask(kill); } });
+</script>
+</body>
+</html>

@@ -88,5 +88,5 @@ Each line takes two rows: name and field, then “Paid 2 h” and the difference
 
 - [Explained payslip](https://mj1618.github.io/handfeel-ui-library/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
 - [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.

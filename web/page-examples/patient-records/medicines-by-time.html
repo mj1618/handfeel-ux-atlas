@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicines by time of day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:680px;margin:0 auto;padding:var(--sp-8) var(--sp-4) var(--sp-10);display:grid;gap:var(--sp-6)}
+.page>*{min-width:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-1)}
+.week button{border:1px solid transparent;border-radius:var(--r-md);background:none;font:inherit;color:var(--text);padding:var(--sp-2) 0;display:grid;gap:2px;justify-items:center;cursor:pointer;min-height:64px}
+.week button:hover{background:var(--wash-1)}.week button[aria-pressed=true]{border-color:var(--accent);background:var(--wash-accent)}
+.week button:disabled{color:var(--text-muted);cursor:default;background:none}
+.week small{font-size:var(--fs-12)}
+.t h2{display:flex;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-16);margin:0 0 var(--sp-1)}
+.t h2 span{font-weight:var(--fw-regular);font-size:var(--fs-13);color:var(--text-muted)}
+.t ul{list-style:none;margin:0;padding:0}
+.t li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);align-items:center;border-top:1px solid var(--line);padding:var(--sp-3) 0}
+.t li .ui-btn{min-width:112px}
+.late{color:var(--warn)}
+.t li p{margin:0}
+@media(max-width:640px){.page{padding-top:var(--sp-5)}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div><h1 class="ui-title" id="h" style="font-size:var(--fs-24);line-height:1.2"></h1><p class="ui-muted" id="sub" style="margin:var(--sp-1) 0 0"></p></div>
+  <div class="week" id="week" role="group" aria-label="Day"></div>
+  <div id="day" style="display:grid;gap:var(--sp-6)"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s)
+const T = [['Morning', '8 am', [['per', 'Perindopril 5 mg', '1 tablet'], ['aml', 'Amlodipine 5 mg', '1 tablet'], ['me1', 'Metformin 500 mg', '1 tablet, with food']]], ['Evening', '6 pm', [['me2', 'Metformin 500 mg', '1 tablet, with food']]], ['Bedtime', '10 pm', [['ato', 'Atorvastatin 40 mg', '1 tablet']]]]
+const SHORT = { per: 'Perindopril: 6 days left' }, N = 5, D = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'], F = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday']
+const all = { per: '8:05 am', aml: '8:05 am', me1: '8:05 am', me2: '6:20 pm', ato: '10:10 pm' }
+const log = [0, 1, 2, 3, 4, 5].map(i => i === 3 ? { per: '8:10 am', aml: '8:10 am', me1: '8:10 am', ato: '10:15 pm' } : { ...all }); log.push({ per: '8:05 am', aml: '8:05 am' })
+let day = 6, need = [{ at: '7:30 am' }], none = false
+if (ui.state === 'all-done') log[6] = { ...all, me1: '8:40 am' }
+if (ui.state === 'missed') day = 3
+const n = i => Object.values(log[i]).filter(v => v !== 'skip').length
+function draw(keep) {
+  const left = N - Object.keys(log[day]).length, today = day === 6
+  $('#h').textContent = none ? 'No medicines to take' : today ? (left ? `${left} still to take today` : 'All taken today') : `${F[day]}: ${n(day)} of ${N} taken`
+  $('#sub').textContent = none ? 'When your doctor prescribes something, it shows here by time of day.' : `Rosalind, ${['Tuesday 22', 'Wednesday 23', 'Thursday 24', 'Friday 25', 'Saturday 26', 'Sunday 27', 'Monday 28'][day]} December`
+  $('#week').hidden = none; if (none) { $('#day').innerHTML = ''; return }
+  $('#week').innerHTML = D.map((d, i) => `<button aria-pressed="${i === day}" data-day="${i}" aria-label="${F[i]} ${22 + i} December, ${n(i)} of ${N} taken"><small>${d}</small><b class="ui-num">${22 + i}</b><small class="${i < 6 && n(i) < N ? 'late' : 'ui-muted'} ui-num">${n(i) === N ? ui.icon('check', 'sm') : `${n(i)}/${N}`}</small></button>`).join('')
+  $('#day').innerHTML = T.map(([name, at, l]) => `<section class="t"><h2>${name}<span>${at}</span></h2><ul>${l.map(m => { const v = log[day][m[0]], late = !v && (!today || name === 'Morning')
+    return `<li><span class="ui-two ui-two--wrap"><span>${m[1]}</span><small class="${late ? 'late' : ''}">${v === 'skip' ? 'Skipped' : late ? (today ? `${m[2]}. Late: it is 11:05 am` : 'Not marked as taken') : m[2]}${SHORT[m[0]] && today ? `. ${SHORT[m[0]].split(': ')[1]}` : ''}</small></span>${v ? `<button class="ui-btn ui-btn--ghost" data-un="${m[0]}" aria-label="${m[1]}, ${v === 'skip' ? 'skipped' : 'taken ' + v}. Undo">${v === 'skip' ? 'Undo' : ui.icon('check') + v}</button>` : `<button class="ui-btn" data-take="${m[0]}" aria-label="Taken: ${m[1]}">Taken</button>`}</li>` }).join('')}</ul></section>`).join('') +
+    (today ? `<section class="t"><h2>When you need it<span>At most 4 times a day</span></h2><ul><li><span class="ui-two ui-two--wrap"><span>Paracetamol 500 mg</span><small>2 tablets. ${need.length ? `Last ${need.at(-1).at}. ${need.at(-1).at === '11:05 am' ? 'Next from 3:05 pm' : 'You can take it again now'}` : 'Not taken today'}. ${need.length} of 4</small></span><button class="ui-btn" id="need" ${need.at(-1)?.at === '11:05 am' ? 'aria-disabled="true"' : ''}>${need.at(-1)?.at === '11:05 am' ? 'Wait' : 'Take now'}</button></li></ul></section>` : '')
+  if (keep) (document.querySelector(keep) || $('#h')).focus()
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) { if (b?.id === 'need') ui.toast('Wait until 3:05 pm. Four hours between doses.'); return }
+  const d = b.dataset
+  if (d.day) { day = +d.day; draw(`[data-day="${day}"]`) }
+  if (d.take) { log[day][d.take] = day === 6 ? '11:05 am' : 'marked'; draw(`[data-un=${d.take}]`); ui.say('Marked as taken') }
+  if (d.un) { const was = log[day][d.un]; delete log[day][d.un]; draw(`[data-take=${d.un}]`); ui.toast('No longer marked as taken', { action: 'Undo', onAction() { log[day][d.un] = was; draw() } }) }
+  if (b.id === 'need') { need.push({ at: '11:05 am' }); draw('#need'); ui.toast('Paracetamol at 11:05 am noted', { action: 'Undo', onAction() { need.pop(); draw() } }) }
+})
+if (ui.state === 'none') none = true
+draw()
+</script>
+</body>
+</html>

@@ -82,6 +82,7 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - phone: A list of the parts with switches, and the page behind a Preview button.
 - tablet: The page fills the screen; settings slide over it from the left.
 - desktop: The page in a second window, or a real test print beside the keyboard.
+- Equivalent to [Artboard with pages](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
 
 ## Also consider
 

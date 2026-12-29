@@ -3,7 +3,7 @@
 
 Copy cells, paste them into a box, and see them as rows right below.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to a few hundred rows that are open in a spreadsheet, a table or an email.
@@ -92,7 +92,7 @@ The box stays. Fields come first as a short list, then each row is a card. The f
 - [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - Alternative to [Paste box with highlighted source](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/paste-and-review.md) in Paste text and fill the form: The pasted text stays on the left; every word that was used is marked with its field.
-- Alternative to [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
+- Alternative to [Two-pane converter, input left, result right](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/two-pane-converter.md) in Free tool pages: Paste on the left and the converted result stands on the right as you type.
 
 ## Tested by agents, not by people
 

@@ -93,9 +93,9 @@ Each row has the name with Skip on the first line and the field under it at full
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Import result page](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/what-came-in.md) in Imports and exports: See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 - Alternative to [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
 ## Tested by agents, not by people
 

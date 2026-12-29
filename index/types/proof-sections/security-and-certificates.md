@@ -83,6 +83,6 @@ Marks two by two; details open under the row of the pressed mark. Answers in one
 ## Also consider
 
 - [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md): The five worries people have, each with a short answer and its proof in the same row.
-- [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md): Understand what I agree to, find one clause, and see what changed.
+- [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md): Read what applies to me, find one point, and see what changed.
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md): Four large figures in a row; press "How we count" to see what each one is based on.
 - [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.

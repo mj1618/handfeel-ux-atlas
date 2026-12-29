@@ -3,7 +3,7 @@
   "name": "Integrations, API keys and webhooks",
   "section": "settings",
   "job": "Connect other systems, see that they work, and repair them when they do not.",
-  "summary": "Directory, status, settings of a connection, sales channels, ways to pay, sync errors, API keys, webhooks.",
+  "summary": "Directory, status, reconnecting, settings of a connection, sales channels, ways to pay, API keys, webhooks.",
   "usefulness": 67,
   "aka": [
     "app directory",
@@ -26,7 +26,13 @@
     "channel setup",
     "payment methods settings",
     "payment provider setup",
-    "accept payments"
+    "accept payments",
+    "reconnect",
+    "re-authorise",
+    "connection expired",
+    "token expired",
+    "sign in again",
+    "reauthentication"
   ],
   "tags": [
     "settings",
@@ -89,6 +95,11 @@
       "if": "Developers ask why a message did not arrive",
       "use": "what-was-sent",
       "because": "Only the message and the answer to it show which side has the problem."
+    },
+    {
+      "if": "A sign-in at another system ends, and people notice it by missing data",
+      "use": "connection-expired",
+      "because": "It stands where the data is missing and goes to the person who can repair it. Keep the status list beside it."
     }
   ],
   "compare": {
@@ -180,6 +191,14 @@
         "No, only left-out products",
         "By completing a product",
         "High: other side reviews"
+      ],
+      "connection-expired": [
+        "Why is this not there?",
+        "One connection and what waits",
+        "Everybody, repair by one",
+        "No",
+        "On the page itself, or by email",
+        "Low"
       ]
     }
   },
@@ -195,10 +214,6 @@
     "Limits by network address or country for keys",
     "The preview of the first run as a dialog, or as a page with every record",
     "The webhook log as a table with a side panel",
-    "Fees as a percentage, or as the amount on a sample order",
-    "The set-up of a channel as steps on one page, or one step per screen",
-    "Fees as a percentage, or as the amount on a sample order",
-    "The set-up of a channel as steps on one page, or one step per screen",
     "Fees as a percentage, or as the amount on a sample order",
     "The set-up of a channel as steps on one page, or one step per screen"
   ],
@@ -217,12 +232,7 @@
     "Changing the direction of a sync without saying what will be overwritten. Give the number of records first.",
     "Saying \"Published\" when the other side still has to look at it. Say sent, then on sale.",
     "A payment method that can be switched on but does not work yet. Show what is missing in its row.",
-    "Changing the direction of a sync without saying what will be overwritten. Give the number of records first.",
-    "Saying \"Published\" when the other side still has to look at it. Say sent, then on sale.",
-    "A payment method that can be switched on but does not work yet. Show what is missing in its row.",
-    "Changing the direction of a sync without saying what will be overwritten. Give the number of records first.",
-    "Saying \"Published\" when the other side still has to look at it. Say sent, then on sale.",
-    "A payment method that can be switched on but does not work yet. Show what is missing in its row."
+    "Asking for the whole set-up again after a sign-in ended. Keep directions, fields and rules, and only sign in."
   ],
   "usedIn": [
     "settings-pages",
@@ -248,7 +258,8 @@
     "bank-reconciliation",
     "payouts",
     "payment-fields",
-    "saving-changes"
+    "saving-changes",
+    "banners"
   ],
   "sources": [
     {
@@ -449,6 +460,22 @@
       "url": "https://woocommerce.com/document/woocommerce-payments/startup-guide/",
       "publisher": "WooCommerce",
       "howUsed": "Cards are on from the start, others are ticked in the settings, and a notice says that the account is under review.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Updating Items via Link (update mode)",
+      "url": "https://plaid.com/docs/link/update-mode/",
+      "publisher": "Plaid",
+      "howUsed": "An existing connection whose sign-in ended is repaired in a short flow of its own, also before it ends, without making a new one. Basis of “Your set-up stays” and of the early notice.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Fix connection failures in cloud flows",
+      "url": "https://learn.microsoft.com/en-us/power-automate/fix-connection-failures",
+      "publisher": "Microsoft",
+      "howUsed": "Names an expired sign-in or a changed password as the reason for a stopped flow, and sends people to the page of connections. Informed the reason in plain words.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -1658,6 +1685,128 @@
         "projects",
         "accounting",
         "analytics"
+      ]
+    },
+    {
+      "id": "connection-expired",
+      "name": "Reconnect prompt",
+      "usefulness": 47,
+      "idea": "A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.",
+      "bestFor": "Every product with connections that end by themselves: accounting, banks, mail, calendars, shops.",
+      "avoidWhen": "The other side is only down for a while. Then try again by yourself, and tell nobody to sign in.",
+      "tradeoffs": {
+        "gains": [
+          "People meet it where they work, not on a settings page they never open",
+          "Shows that nothing is lost and nothing has to be set up again",
+          "Reaches the one person who can repair it"
+        ],
+        "costs": [
+          "A notice on a working page takes room every day until it is repaired",
+          "Needs a reason in plain words for every kind of ending"
+        ]
+      },
+      "seenIn": [
+        "Zapier",
+        "Plaid",
+        "Power Automate"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page people work on, here the invoices, with a notice under its title",
+          "Notice: who signed us out and since when, why, how many records wait and what they are worth, “Nothing is lost.”, then Sign in again and Show the 14 invoices",
+          "In the table a column for the other system: Sent or Waiting on each row",
+          "Dialog: “You sign in there. We never see the password.”, then “Your set-up stays” with three lines (company, how often and which way, matched fields), and a ticked box to send what waits",
+          "The question of the other system, with the company used before already chosen",
+          "An email to the person who connected it, with the same reason and the same button"
+        ],
+        "flow": [
+          "See the notice on the page, or open the email",
+          "Press Sign in again, read what stays, press Go to Bramble Books",
+          "Sign in there and allow access. Another company than before is refused, with the right one named",
+          "Back on the page: “5 of 14 invoices sent.” with a bar, and the rows change from Waiting to Sent, oldest first",
+          "“Bramble Books works again. All 14 invoices, $4,816.20, are there.” can be closed"
+        ],
+        "behaviour": [
+          "Only an ending that a person must repair shows the notice. A short outage is tried again without a word to everybody",
+          "The set-up belongs to the connection, not to the sign-in. Direction, matched fields and rules are never asked again",
+          "Work goes on: new records are written as always and wait",
+          "When the end is known (every 90 days), the notice comes 5 days before in the colour of a warning, with Remind me on Thursday",
+          "Somebody who may not sign in gets “Ask Amira” instead of the button, and sees that she was asked",
+          "The email goes to whoever connected it, once at once and once after 3 days, then to the admins. It can be passed on",
+          "Records are sent with the dates they were written. Whoever unticks the box finds a button to send them later"
+        ],
+        "states": [
+          "Default: signed out on Tuesday, 14 invoices wait",
+          "Another company: refused, with the right one named",
+          "Not allowed: no button to sign in, but one to ask the person who can",
+          "Expires soon: five days before the end, nothing waits yet",
+          "Reconnected: the line that it works again",
+          "Email: what the person who connected it receives"
+        ],
+        "keyboard": [
+          "Tab: Sign in again is the first button after the title of the page",
+          "In the dialog Enter on Go to Bramble Books goes on; Escape leaves everything as it was",
+          "After signing in the focus is on the title of the page, and the end of sending is read out"
+        ],
+        "phone": "The notice stands above the list, its two buttons side by side. The dialog comes up from the bottom. Each invoice is a card with Waiting or Sent under the amount.",
+        "a11y": [
+          "The notice is a named region, so it can be found and left out",
+          "Waiting is a word on each row, not only a mark",
+          "A refused company is an alert",
+          "Progress is a real progress bar with its count in words"
+        ],
+        "copy": [
+          "Who, since when, why: “Bramble Books signed us out on Tuesday. Its password was changed.”",
+          "“Sign in again”, not “Re-authenticate” or “Token expired”",
+          "Say what is safe: “Your set-up stays”, “Nothing is lost”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification to the person who connected it. It opens the sign-in directly and says afterwards how many records went through"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The email shown in this option: reason, what waits, one button"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the news which connection stopped. The repair is handed to the phone"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The next command stops with one line and the command to sign in again. It then goes on where it stopped"
+        }
+      ],
+      "alternatives": [
+        "integrations/health-of-connections",
+        "integrations/connection-settings",
+        "billing-pages/payment-failed",
+        "sync-presence/offline-banner"
+      ],
+      "states": [
+        "default",
+        "another-company",
+        "not-allowed",
+        "expires-soon",
+        "reconnected",
+        "email"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "crm",
+        "banking",
+        "support",
+        "any"
       ]
     }
   ],

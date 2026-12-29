@@ -71,6 +71,7 @@ One card fills the screen, with the buttons at the bottom. In the picture on a p
 - watch: Known, unknown or suspected spam as one word above the number; only decline.
 - voice: The speaker says "unknown number from Geelong" and asks whether to find out who it is.
 - car: Unknown numbers are asked by themselves; the result is read aloud.
+- Equivalent to [New sender screener](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/new-sender-screener.md) in Mail rules, spam and away replies: The first time somebody writes, you say yes or no. After that they get in, or never again.
 
 ## Also consider
 

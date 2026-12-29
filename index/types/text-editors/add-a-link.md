@@ -3,7 +3,7 @@
 
 Mark words, then find a page by name or paste an address. A small bubble shows where a link goes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every editor whose texts link to other pages: help articles, shop pages, wikis, emails, announcements.
@@ -95,3 +95,4 @@ The bubble is a bar at the bottom, on top of the keyboard, as wide as the screen
 - [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
 - [Links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- Alternative to [Embed a video, map or page](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/embed-from-elsewhere.md): Paste an address, and it becomes a player, a map, a card or a plain link.

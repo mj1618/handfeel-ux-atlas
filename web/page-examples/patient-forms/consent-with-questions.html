@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent with questions to check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:600px;margin:0 auto;padding:var(--sp-6) var(--sp-4) var(--sp-12);display:grid;gap:var(--sp-6)}
+.page>*{min-width:0}.page p{margin:0}h1{font-size:var(--fs-24);line-height:1.25;margin:0}
+.top{display:flex;align-items:center;gap:var(--sp-3);min-height:44px}.top progress{flex:1;min-width:0}
+.big{font-size:var(--fs-16);line-height:1.6}
+.pic{width:120px;height:96px;color:var(--accent)}.pic *{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ans{display:grid;gap:var(--sp-2)}
+.ans button{display:flex;gap:var(--sp-3);align-items:center;text-align:left;min-height:56px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-press);border-radius:var(--r-lg);background:var(--surface);font:inherit;font-size:var(--fs-16);color:var(--text);cursor:pointer}
+.ans button:hover:not(:disabled){background:var(--wash-1)}.ans button:disabled{cursor:default;color:var(--text)}
+.ans .is-ok{border-color:var(--good)}.ans .is-no{border-color:var(--warn)}
+.ans svg{flex:none}
+</style>
+</head>
+<body>
+<main class="page" id="p"></main>
+<script>
+const $ = s => document.querySelector(s), E = ui.escape
+const PIC = { knee: '<path d="M44 6v34c0 8 32 8 32 0V6M48 90V58c0-9 24-9 24 0v32M96 26 76 46M104 18l-8 8M98 14l12 12"/>', sun: '<circle cx="60" cy="48" r="16"/><path d="M60 14v8M60 74v8M26 48h8M86 48h8M36 24l6 6M78 66l6 6M84 24l-6 6M42 66l-6 6"/>', alert: '<path d="M60 14 24 78h72zM60 38v18M60 66v1"/>', fork: '<path d="M60 88V52M60 52 34 26M60 52l26-26M34 40V26h14M86 40V26H72"/>' }
+const S = [
+  { t: 'What we do', p: 'We inject a steroid into your left knee. It takes about 5 minutes and you go home the same day.', i: 'knee' },
+  { t: 'What it can do', p: 'You may have less pain for some weeks to months. It does not repair the knee, and it does not help everybody.', i: 'sun' },
+  { q: 'What can you expect from the injection?', a: ['It repairs the knee', 'Less pain for a while, but not for everybody', 'The pain never comes back'], ok: 1, why: 'It eases pain for a while. The knee itself stays as it is.', back: 1 },
+  { t: 'What can go wrong', p: 'Often it hurts more for a day or two. Your blood sugar can be higher for some days. Rarely, the joint gets infected.', i: 'alert' },
+  { q: 'Three days later your knee is hot, red and very painful. What do you do?', a: ['Wait a week', 'Call the clinic the same day', 'Take another tablet and rest'], ok: 1, why: 'Hot, red and very painful can be an infection. Call the same day: 03 5550 1234.', back: 3 },
+  { t: 'What else you can do', p: 'Exercises with a physiotherapist, pain tablets or gel, or nothing for now. You can still have the injection later.', i: 'fork' },
+  { q: 'What happens if you say no?', a: ['I lose my doctor', 'We look for another way together', 'I cannot ask for it again'], ok: 1, why: 'Saying no changes nothing else in your care.', back: 5 }]
+let at = 0, miss = {}, pick = null, dec = '', ret = null
+function draw(focus = true) {
+  const p = $('#p'), s = S[at]
+  const top = at <= S.length ? `<div class="top">${at ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" id="bk" aria-label="Back">${ui.icon('arrow-left')}</button>` : ''}<progress class="ui-progress" max="${S.length + 1}" value="${at + .5}" aria-label="Progress"></progress><span class="ui-small ui-num">${at + 1} of ${S.length + 1}</span></div>` : ''
+  if (at < S.length && s.t) p.innerHTML = top + `<svg class="pic" viewBox="0 0 120 96" aria-hidden="true">${PIC[s.i]}</svg><h1 tabindex="-1">${s.t}</h1><p class="big">${s.p}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="nx">${ret !== null ? 'Back to the question' : 'Next'}</button><button class="ui-btn ui-btn--ghost ui-btn--xl" id="say">Read it to me</button></div>`
+  else if (at < S.length) { const good = pick === s.ok
+    p.innerHTML = top + `<p class="ui-muted">A question to see if we explained it well</p><h1 tabindex="-1" id="qh">${s.q}</h1><div class="ans" role="group" aria-labelledby="qh">${s.a.map((a, i) => `<button data-a="${i}" class="${pick === i ? (good ? 'is-ok' : 'is-no') : ''}" ${good || pick === i ? 'disabled' : ''}>${ui.icon(pick === i ? (good ? 'check-circle' : 'info') : 'circle')}<span>${a}</span></button>`).join('')}</div>` +
+      (pick === null ? '' : `<div class="ui-alert ${good ? 'ui-alert--good' : 'ui-alert--warn'}" role="status">${ui.icon(good ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${good ? 'Yes' : 'Not quite'}</p><p>${s.why}</p></div></div>`) + (good ? `<div><button class="ui-btn ui-btn--primary ui-btn--xl" id="nx">Next</button></div>` : pick !== null ? `<div class="ui-row ui-row--wrap"><button class="ui-btn" id="again">Read that page again</button><button class="ui-btn ui-btn--ghost" id="talk">Go on, and talk about it with the doctor</button></div>` : '') }
+  else if (at === S.length) p.innerHTML = top + `<h1 tabindex="-1">What do you want to do?</h1>${Object.keys(miss).length ? `<div class="ui-alert">${ui.icon('chat')}<div class="ui-alert__body"><p>Dr Nwosu goes over this with you first: ${Object.values(miss).map(x => x.toLowerCase()).join(', ')}</p></div></div>` : ''}<div class="ans"><button data-d="yes">${ui.icon('check')}<span>I want the injection on Wednesday</span></button><button data-d="talk">${ui.icon('chat')}<span>I want to talk with the doctor first</span></button><button data-d="no">${ui.icon('x')}<span>I do not want it</span></button></div>`
+  else if (dec === 'yes') p.innerHTML = `<h1 tabindex="-1">Sign with your name</h1><p>I agree to a steroid injection in my left knee on 30 December. I can still change my mind.</p><form id="f" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input ui-input--xl" id="nm" autocomplete="name" aria-describedby="ne"><p class="ui-error" id="ne" hidden>${ui.icon('alert', 'sm')}<span>Write your full name</span></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl">Give consent</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--xl" id="bk">Back</button></div></form>`
+  else { const [t, x] = { signed: ['You gave your consent', 'See you on Wednesday 30 December at 9:40 am. A copy went to rosalind@achterberg.example.'], talk: ['Dr Nwosu will call you', 'Tomorrow between 12 and 2 pm, on 0491 570 156. Nothing is decided yet.'], no: ['You said no to the injection', 'That is fine. Your visit on Wednesday stays, to talk about other ways.'] }[dec]
+    p.innerHTML = `<h1 tabindex="-1">${t}</h1><p class="big">${x}</p>${dec === 'signed' ? `<dl class="ui-dl ui-dl--rows"><div><dt>Questions</dt><dd>${3 - Object.keys(miss).length} of 3 answered right</dd></div><div><dt>Signed</dt><dd>Today, 28 Dec 2026, 6:12 pm</dd></div></dl>` : ''}<div><button class="ui-btn" id="chg">Change my answer</button></div>` }
+  if (focus) { (pick === null ? $('h1') : $('#nx') || $('#again')).focus({ preventScroll: true }); ui.settle(p) }
+  if (focus && pick === null) scrollTo(0, 0)
+}
+$('#p').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = S[at]
+  if (b.dataset.a) { pick = +b.dataset.a; if (pick !== s.ok) miss[at] = S[s.back].t; draw() }
+  if (b.dataset.d) { dec = b.dataset.d; at = S.length + 1; draw() }
+  if (b.id === 'nx') { if (ret !== null) { at = ret; ret = null } else at++; pick = null; draw() } if (b.id === 'talk') { at++; pick = null; draw() }
+  if (b.id === 'again') { ret = at; at = s.back; pick = null; draw() } if (b.id === 'bk') { at = at > S.length ? S.length : at - 1; ret = null; pick = null; draw() } if (b.id === 'chg') { at = S.length; draw() }
+  if (b.id === 'say') { b.textContent = 'Reading'; b.setAttribute('aria-pressed', 'true'); setTimeout(() => { b.textContent = 'Read it to me'; b.removeAttribute('aria-pressed') }, 2500) } })
+$('#p').addEventListener('submit', e => { e.preventDefault(); if ($('#nm').value.trim().length < 2) { $('#ne').hidden = false; $('#nm').setAttribute('aria-invalid', 'true'); return $('#nm').focus() } dec = 'signed'; draw() })
+if (ui.state === 'default') at = 2; if (ui.state === 'explain') at = 1; if (ui.state === 'wrong') { at = 2; pick = 0; miss[2] = S[1].t } if (ui.state === 'decide') { at = S.length; miss = { 4: S[3].t } } if (ui.state === 'signed') { at = S.length + 1; dec = 'signed' }
+draw(false)
+</script>
+</body>
+</html>

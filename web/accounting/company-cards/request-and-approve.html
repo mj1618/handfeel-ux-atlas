@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card request and approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { gap: var(--sp-5); max-width: 1120px; margin-inline: auto; }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .two > section { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .two h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .cap { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); margin: 0; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .req { padding: 0 0 var(--sp-5); border-bottom: 1px solid var(--line); display: grid; gap: var(--sp-4); } .req:last-child { border: 0; padding-bottom: 0; } .req p { margin: 0; } .req h3 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; outline: 0; } .top { display: flex; gap: var(--sp-3); align-items: flex-start; } .top > div { min-width: 0; }
+  .why { padding: 10px 14px; border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .other { display: grid; gap: var(--sp-3); } .other .ui-field { max-width: 360px; } .ok { display: flex; gap: var(--sp-2); align-items: flex-start; } .ok .ui-icon { flex: none; color: var(--good); } .ok.is-no .ui-icon { color: var(--text-muted); }
+  .sw { display: none; } .mine { display: grid; gap: var(--sp-3); } .mine p { margin: 0; }
+  @media (max-width: 860px) { .sw { display: flex; } .sw button { flex: 1; } .two { display: block; } .two > section { border: 0; padding: 0; } .two[data-show="ask"] > #b, .two[data-show="decide"] > #a { display: none; } .cap { display: none; } .facts { grid-template-columns: 1fr 1fr; } .acts .ui-btn { flex: 1 1 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Card requests</h1></div></header>
+  <span class="ui-segment sw" id="sw" role="group" aria-label="Show"><button aria-pressed="false" data-value="ask">Tom asks</button><button aria-pressed="true" data-value="decide">Priya decides</button></span>
+  <div class="two" id="two" data-show="decide">
+    <section id="a" aria-labelledby="a-h"><p class="cap"><span class="ui-avatar ui-avatar--sm ui-avatar--2">TW</span>What Tom sees</p><div id="mine"></div>
+      <form class="ui-stack" id="form" novalidate><h2 id="a-h">Ask for card money</h2>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What do you need"><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="once" checked><span class="ui-choice__text"><span>More this month</span><span class="ui-small ui-muted">$87.60 left on card 7702</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="always"><span class="ui-choice__text"><span>A higher limit every month</span><span class="ui-small ui-muted">Now $2,000 a month</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="new"><span class="ui-choice__text"><span>A new card</span><span class="ui-small ui-muted">For one purchase or subscription</span></span></label></div>
+        <div class="ui-field"><label class="ui-label" for="n" id="n-l">How much more</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n" inputmode="decimal"></div></div>
+        <div class="ui-field"><label class="ui-label" for="w">What for</label><input class="ui-input" id="w" placeholder="Hotel in Hobart, two nights" aria-describedby="w-h"><p class="ui-help" id="w-h">Priya reads this to decide.</p></div>
+        <p class="ui-error" id="e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount and what it is for</span></p>
+        <button class="ui-btn ui-btn--block" style="min-height:40px">Send to Priya</button></form></section>
+    <section id="b" aria-labelledby="b-h"><p class="cap"><span class="ui-avatar ui-avatar--sm ui-avatar--5">PN</span>What Priya sees</p><h2 id="b-h" tabindex="-1" style="outline:0"></h2><div id="queue" style="display:grid;gap:20px"></div></section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, m = n => ui.money(n), w0 = n => m(n).replace(/\.00$/, '');
+let reqs = [
+  { id: 1, who: 'Tom Whitlock', av: 'TW', c: 2, k: 'once', n: 600, why: 'Hotel in Hobart for the Bellbird site visit, 29 and 30 December.', at: '9:14 am', facts: [['Left now', '$87.60 of $2,000'], ['Travel budget left', '$3,140 this quarter'], ['Last time', '$400 more in October, $371 used']] },
+  { id: 2, who: 'Elena Petrova-Vandenberg', av: 'EP', c: 4, k: 'new', n: 49, per: 'a month', why: 'Subscription for the font library. The trial ends on Thursday.', at: 'yesterday', facts: [['Would be', 'Virtual card, $49 a month'], ['Software budget left', '$335 this month'], ['Same kind', 'Sketchroom, paid by Priya']] }];
+let mode = '', busy = 0;
+const name = r => r.who.split(' ')[0], title = (r, n = r.n) => r.k === 'once' ? `${w0(n)} more until 31 December` : r.k === 'always' ? `${w0(n)} more every month` : `A new card with ${w0(n)}${r.per ? ' ' + r.per : ''}`;
+function queue() {
+  const open = reqs.filter(r => !r.ans).length; $('#b-h').textContent = open ? `${open} request${open > 1 ? 's' : ''} to decide` : 'Nothing to decide';
+  $('#sw').lastElementChild.textContent = open ? `Priya decides (${open})` : 'Priya decides';
+  $('#queue').innerHTML = reqs.map((r, i) => r.ans ? `<article class="req"><p class="ok ${r.ans === 'no' ? 'is-no' : ''}" role="status">${ui.icon(r.ans === 'no' ? 'x-circle' : 'check-circle')}<span>${r.ans === 'no' ? `Declined ${esc(name(r))}: ${esc(r.said)}` : `${esc(name(r))} has ${title(r, r.got).replace(/^A/, 'a')}. It works now.`} <button class="ui-link" data-undo="${r.id}" style="border:0;background:none;padding:0;font:inherit;cursor:pointer">Undo</button></span></p></article>`
+    : `<article class="req" data-id="${r.id}" aria-labelledby="r${r.id}"><div class="top"><span class="ui-avatar ui-avatar--${r.c}">${r.av}</span><div><h3 id="r${r.id}" tabindex="-1">${title(r)}</h3><p class="ui-muted">${esc(r.who)}, ${r.at}</p></div></div><p class="why">${esc(r.why)}</p>
+      <dl class="facts">${r.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+      ${mode === 'o' + r.id ? `<form class="other" data-form="o"><div class="ui-field"><label class="ui-label" for="o">Approve this much instead</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="o" inputmode="decimal" value="${r.n}"></div><p class="ui-error" id="o-e" hidden>${ui.icon('alert', 'sm')}<span>Write an amount up to $10,000</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Approve this amount</button><button class="ui-btn ui-btn--ghost" type="button" data-shut>Back</button></div></form>`
+      : mode === 'd' + r.id ? `<form class="other" data-form="d"><div class="ui-field"><label class="ui-label" for="d">Why not? ${esc(name(r))} reads this</label><input class="ui-input" id="d" placeholder="Use the studio account at the hotel"><p class="ui-error" id="d-e" hidden>${ui.icon('alert', 'sm')}<span>Write a reason, so ${esc(name(r))} knows what to do</span></p></div><div class="acts"><button class="ui-btn ui-btn--danger-quiet">Decline request</button><button class="ui-btn ui-btn--ghost" type="button" data-shut>Back</button></div></form>`
+      : `<div class="acts"><button class="ui-btn ${reqs.find(x => !x.ans) === r ? 'ui-btn--primary' : ''}" data-yes>Approve ${w0(r.n)}</button><button class="ui-btn" data-other>Another amount</button><button class="ui-btn" data-no>Decline</button></div>`}</article>`).join('');
+  const t = reqs.filter(r => r.who === 'Tom Whitlock').at(-1);
+  $('#mine').innerHTML = !t ? '' : `<div class="mine"><h2>${t.ans === 'yes' ? 'You have ' + title(t, t.got).replace(/^A/, 'a') : t.ans === 'no' ? 'Priya said no' : 'Waiting for Priya'}</h2><p class="ui-muted">${t.ans === 'yes' ? (t.got !== t.n ? `You asked for ${w0(t.n)}. ` : '') + 'You can use it now.' : t.ans === 'no' ? '“' + esc(t.said) + '”' : `${title(t)}. Sent ${t.at}. Your card keeps working up to $87.60.`}</p>${t.ans ? '' : '<button class="ui-btn ui-btn--sm" data-take style="justify-self:start">Take it back</button>'}</div>`;
+  $('#mine').hidden = !t; $('#form').hidden = !!t && !t.ans;
+}
+const find = e => reqs.find(r => r.id == e.target.closest('[data-id]')?.dataset.id);
+function answer(r, a, x) { r.ans = a; r[a === 'yes' ? 'got' : 'said'] = x; mode = ''; queue(); const next = $('#queue [data-id]'); if (next) ui.settle(next); $('#b-h').focus({ preventScroll: true }); }
+$('#queue').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.undo) { const r = reqs.find(x => x.id == b.dataset.undo); r.ans = ''; queue(); return $('#r' + r.id).focus(); }
+  const r = find(e); if ('yes' in b.dataset) answer(r, 'yes', r.n); if ('other' in b.dataset) { mode = 'o' + r.id; queue(); $('#o').select(); } if ('no' in b.dataset) { mode = 'd' + r.id; queue(); $('#d').focus(); } if ('shut' in b.dataset) { mode = ''; queue(); $(`[data-id="${r.id}"] [data-yes]`).focus(); } };
+$('#queue').onsubmit = e => { e.preventDefault(); const r = find(e); if (e.target.dataset.form === 'o') { const n = parseFloat($('#o').value.replace(/[$,\s]/g, '')); if (!(n > 0 && n <= 10000)) { $('#o-e').hidden = false; $('#o').setAttribute('aria-invalid', 'true'); return $('#o').focus(); } answer(r, 'yes', n); } else { const t = $('#d').value.trim(); if (!t) { $('#d-e').hidden = false; $('#d').setAttribute('aria-invalid', 'true'); return $('#d').focus(); } answer(r, 'no', t); } };
+$('#queue').onkeydown = e => { if (e.key === 'Escape' && mode) { const r = find(e); mode = ''; queue(); $(`[data-id="${r.id}"] [data-yes]`).focus(); } };
+$('#mine').onclick = e => { if ('take' in e.target.dataset) { const i = reqs.findIndex(r => r.who === 'Tom Whitlock' && !r.ans), r = reqs[i]; reqs.splice(i, 1); queue(); $('#n').focus(); ui.toast('Request taken back', { action: 'Undo', onAction() { reqs.splice(i, 0, r); queue(); } }); } };
+$('#form').addEventListener('change', e => { if (e.target.name === 'k') $('#n-l').textContent = { once: 'How much more', always: 'How much more a month', new: 'Limit of the new card' }[e.target.value]; });
+$('#form').onsubmit = e => { e.preventDefault(); const n = parseFloat($('#n').value.replace(/[$,\s]/g, '')), w = $('#w').value.trim(), k = $('input[name=k]:checked').value; $('#n').setAttribute('aria-invalid', !(n > 0)); $('#w').setAttribute('aria-invalid', !w); $('#e').hidden = n > 0 && !!w; if (!(n > 0) || !w) return (n > 0 ? $('#w') : $('#n')).focus();
+  reqs = reqs.filter(r => r.who !== 'Tom Whitlock'); reqs.push({ id: Date.now(), who: 'Tom Whitlock', av: 'TW', c: 2, k, n, why: w, at: 'just now', facts: [['Left now', '$87.60 of $2,000'], ['Travel budget left', '$3,140 this quarter'], ['Last time', '$400 more in October, $371 used']] }); $('#form').reset(); queue(); ui.toast('Priya has your request'); $('[data-take]').focus(); };
+$('#sw').addEventListener('ui:change', e => { $('#two').dataset.show = e.detail.value; });
+document.addEventListener('ui:state', () => { const s = ui.state, show = v => { $('#two').dataset.show = v; document.querySelectorAll('#sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  if (s === 'ask') { reqs.shift(); show('ask'); } if (s === 'another-amount') mode = 'o1'; if (s === 'decline') mode = 'd1'; if (s === 'approved') { reqs[0].ans = 'yes'; reqs[0].got = 600; } if (s === 'declined') { reqs[0].ans = 'no'; reqs[0].said = 'Use the studio account at the hotel'; } if (s === 'nothing-waiting') reqs = []; queue(); if (s === 'nothing-waiting') $('#queue').innerHTML = '<p class="ui-muted" style="margin:0">New requests turn up here, and in a message to you.</p>'; });
+</script>
+</body>
+</html>

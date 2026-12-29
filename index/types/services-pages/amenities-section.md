@@ -76,7 +76,7 @@ One column of rows with the sign at the left. The full list is a sheet with the 
 
 ## Also consider
 
-- [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md) in Property and rental listing pages: One long page; a bar that stays on top jumps to pictures, facts, costs and place.
-- [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md) in Property and rental listing pages: Starts with your own list: what fits, what does not, and what is not stated.
+- [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md) in Property and rental listings: search and pages: One long page; a bar that stays on top jumps to pictures, facts, costs and place.
+- [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md) in Property and rental listings: search and pages: Starts with your own list: what fits, what does not, and what is not stated.
 - [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.

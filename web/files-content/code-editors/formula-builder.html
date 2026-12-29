@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-bottom: 20px; } .top .ui-field { flex: 0 1 260px; } .top > :last-child { margin-left: auto; }
+.two { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: start; } h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+.ready { list-style: none; margin: 0 -10px; padding: 0; } .ready button { width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 500 14px/20px var(--font-ui); text-align: left; cursor: pointer; } .ready button:hover { background: var(--wash-1); } .ready [aria-pressed=true] { background: var(--wash-accent); } .ready small { display: block; color: var(--text-muted); font: 12px/18px var(--font-ui); }
+.steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .steps li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); } .steps li:first-child { border-top: 0; }
+.steps .ui-select { flex: 0 1 auto; min-width: 0; } .steps .op { width: 148px; } .steps .val { width: 176px; } .steps .ui-input { width: 112px; } .steps .word { width: 132px; padding-left: 12px; color: var(--text-muted); font-size: 14px; }
+.run { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; white-space: nowrap; } .steps li .ui-btn--icon { flex: none; } .steps li .ghost { width: 32px; }
+.add { padding: 8px 0 20px; } .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 16px; background: var(--bg); border-radius: var(--r-lg); } .sum b { font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; margin-left: auto; overflow-wrap: anywhere; } .sum p { margin: 0; flex: 1 1 260px; min-width: 0; } .sum code { background: none; padding: 0; font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.who { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; } .who h2 { margin: 0 auto 0 0; } .who span { font-size: 13px; color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; }
+.acts { display: flex; gap: 8px; margin-top: 20px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .ready { display: flex; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; gap: 8px; } .ready button { width: 168px; height: 100%; border: 1px solid var(--line-press); } .top > :last-child { margin-left: 0; } }
+@media (max-width: 560px) { .steps .op, .steps .val, .steps .word { flex: 1 1 40%; width: auto; } .steps li .ghost { display: none; } .steps li .ui-btn--icon { order: 9; } .run { flex: 1; text-align: right; } .who span { flex: 1; } .who h2 { flex-basis: 100%; } .who { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="ui-field"><label class="ui-label" for="cn">Column name</label><input class="ui-input" id="cn"></div><span class="ui-segment" role="group" aria-label="What the column gives" id="kind"><button data-value="number" aria-pressed="true">Work out a number</button><button data-value="label" aria-pressed="false">Choose a label</button></span></div>
+  <div class="two">
+    <section><h2>Ready-made</h2><ul class="ready" id="ready"></ul></section>
+    <section>
+      <div class="who"><h2 id="sh">Steps</h2><span id="who" aria-live="polite"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="prev" aria-label="Try the invoice before"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="next" aria-label="Try the next invoice"><i data-ui-icon="chevron-right sm"></i></button></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="add"><button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus"></i><span>Add a step</span></button></div>
+      <div class="sum"><p><span class="ui-small ui-muted">As a formula</span><br><code id="fx"></code></p><b id="out" aria-live="polite"></b></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="save">Add column</button><button class="ui-btn" data-ui-copy="#fx">Copy formula</button></div>
+    </section>
+  </div>
+</main>
+<script>
+/* ---- reads and works out expressions: used for formulas and for SQL ---- */
+class Oops extends Error { constructor(text, a, b, fix) { super(text); Object.assign(this, { a, b: Math.max(b, a + 1), fix }); } }
+const nearest = (word, words) => {
+  const far = (x, y) => { const d = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = t; } } return d[y.length]; };
+  const w = word.toLowerCase(), best = words.map((x) => [far(w, x.toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0];
+  return best && (best[0] <= Math.max(1, Math.round(w.length / 3)) || best[1].toLowerCase().startsWith(w)) ? best[1] : '';
+};
+const lexer = (s) => {
+  const out = [], re = /(\s+|--[^\n]*)|('(?:[^']|'')*'|"[^"]*")|(\[[^\]\n]*\])|(:\w+)|(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(<=|>=|<>|!=|[-+*/=<>(),.&;])|([\s\S])/g;
+  for (const m of s.matchAll(re)) {
+    if (m[1]) continue;
+    const a = m.index, b = a + m[0].length;
+    if (m[8]) throw /['"]/.test(m[8]) ? new Oops('This text has no closing quote mark.', a, s.length) : m[8] === '[' ? new Oops('This field name has no closing bracket.', a, s.length) : new Oops(`“${m[8]}” does not belong here.`, a, b);
+    out.push(m[2] ? { t: 'str', v: m[2].slice(1, -1).replace(/''/g, "'"), a, b } : m[3] ? { t: 'col', v: m[3].slice(1, -1), a, b } : m[4] ? { t: 'par', v: m[4].slice(1), a, b } : m[5] ? { t: 'num', v: +m[5], a, b } : m[6] ? { t: 'id', v: m[6], low: m[6].toLowerCase(), a, b } : { t: 'op', v: m[7], a, b });
+  }
+  return out;
+};
+const STOP = /^(from|where|group|order|limit|join|on|as|asc|desc|and|or|set|by|left|having)$/;
+class Reader {
+  constructor(s) { this.s = s; this.k = lexer(s); this.i = 0; }
+  get p() { return this.k[this.i]; }
+  is(v) { const p = this.p; return !!p && (p.t === 'op' ? p.v === v : p.t === 'id' && p.low === v); }
+  eat(v) { return this.is(v) ? this.k[this.i++] : null; }
+  need(v, why) { return this.eat(v) || this.fail(why || `Expected “${v}”`); }
+  fail(why) { const p = this.p, n = this.s.trimEnd().length; throw p ? new Oops(`${why || 'Did not expect this'} before “${this.s.slice(p.a, p.b)}”.`, p.a, p.b) : new Oops(`${why || 'Something is missing'} at the end.`, Math.max(0, n - 1), n); }
+  expr() { let l = this.and(); while (this.eat('or')) l = { k: 'or', l, r: this.and(), a: l.a }; return l; }
+  and() { let l = this.not(); while (this.eat('and')) l = { k: 'and', l, r: this.not(), a: l.a }; return l; }
+  not() { const t = this.eat('not'); return t ? { k: 'not', l: this.not(), a: t.a } : this.cmp(); }
+  cmp() {
+    const l = this.add(), a = l.a;
+    for (const o of ['<=', '>=', '<>', '!=', '=', '<', '>']) if (this.eat(o)) return { k: 'bin', o: o === '!=' ? '<>' : o, l, r: this.add(), a };
+    if (this.eat('is')) { const no = this.eat('not'); this.need('null', 'After IS comes NULL or NOT NULL, not something else,'); return { k: 'isnull', l, no: !!no, a }; }
+    const no = this.eat('not');
+    if (this.eat('in')) { this.need('('); const r = [this.expr()]; while (this.eat(',')) r.push(this.expr()); this.need(')'); return { k: 'in', l, r, no: !!no, a }; }
+    if (this.eat('like')) return { k: 'like', l, r: this.add(), no: !!no, a };
+    if (this.eat('between')) { const x = this.add(); this.need('and'); return { k: 'between', l, r: x, z: this.add(), no: !!no, a }; }
+    return no ? this.fail() : l;
+  }
+  add() { let l = this.mul(), t; while ((t = this.eat('+') || this.eat('-') || this.eat('&'))) l = { k: 'bin', o: t.v, l, r: this.mul(), a: l.a }; return l; }
+  mul() { let l = this.un(), t; while ((t = this.eat('*') || this.eat('/'))) l = { k: 'bin', o: t.v, l, r: this.un(), a: l.a }; return l; }
+  un() { const t = this.eat('-'); return t ? { k: 'neg', l: this.un(), a: t.a } : this.one(); }
+  one() {
+    const t = this.p;
+    if (!t || (t.t === 'op' && t.v !== '(') || (t.t === 'id' && STOP.test(t.low))) this.fail('A value is missing');
+    this.i++;
+    if (t.t === 'op') { const e = this.expr(); this.need(')', 'A closing bracket is missing'); return { ...e, a: t.a }; }
+    if (t.t !== 'id') return { k: t.t, v: t.v, a: t.a, b: t.b };
+    if (t.low === 'null') return { k: 'null', a: t.a, b: t.b };
+    if (t.low === 'true' || t.low === 'false') return { k: 'num', v: t.low === 'true', a: t.a, b: t.b };
+    if (this.eat('(')) {
+      const args = [];
+      if (this.is('*') ) { this.i++; args.push({ k: 'star' }); } else if (!this.is(')')) { args.push(this.expr()); while (this.eat(',')) args.push(this.expr()); }
+      const e = this.need(')', `A closing bracket is missing for ${t.v}(`);
+      return { k: 'fn', v: t.low, args, a: t.a, b: t.b, end: e.b };
+    }
+    if (this.is('.')) { this.i++; const c = this.p; if (!c || (c.t !== 'id' && c.v !== '*')) this.fail('A column name is missing'); this.i++; return { k: 'col', t: t.v, v: c.v, a: t.a, b: c.b, ca: c.a }; }
+    return { k: 'col', v: t.v, bare: true, a: t.a, b: t.b };
+  }
+}
+const isDay = (x) => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x), dayNo = (x) => Date.parse(x + 'T00:00:00Z') / 864e5, dayOf = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
+const walk = (n, f) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach((x) => walk(x, f)); if (n.k) f(n); for (const x of [n.l, n.r, n.z, n.args]) if (x) walk(x, f); };
+const work = (n, c) => {
+  const v = (x) => work(x, c);
+  switch (n.k) {
+    case 'num': case 'str': return n.v;
+    case 'null': return null;
+    case 'col': return c.col(n);
+    case 'par': return c.par(n);
+    case 'fn': return c.fn(n, v);
+    case 'neg': return -v(n.l);
+    case 'and': return !!v(n.l) && !!v(n.r);
+    case 'or': return !!v(n.l) || !!v(n.r);
+    case 'not': return !v(n.l);
+    case 'isnull': return (v(n.l) == null) !== n.no;
+    case 'in': { const x = v(n.l); return n.r.some((y) => v(y) === x) !== n.no; }
+    case 'between': { const x = v(n.l); return (x >= v(n.r) && x <= v(n.z)) !== n.no; }
+    case 'like': return new RegExp('^' + String(v(n.r)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i').test(String(v(n.l) ?? '')) !== n.no;
+  }
+  const x = v(n.l), y = v(n.r);
+  if (n.o === '=') return x === y; if (n.o === '<>') return x !== y;
+  if (n.o === '&') return String(x ?? '') + String(y ?? '');
+  if (x == null || y == null) return /[<>]/.test(n.o) ? false : null;
+  switch (n.o) {
+    case '<': return x < y; case '>': return x > y; case '<=': return x <= y; case '>=': return x >= y;
+    case '+': return isDay(x) ? dayOf(dayNo(x) + y) : x + y;
+    case '-': return isDay(x) ? (isDay(y) ? dayNo(x) - dayNo(y) : dayOf(dayNo(x) - y)) : x - y;
+    case '*': return x * y;
+    case '/': if (y === 0) return null; return x / y;
+  }
+};
+/* ---- invoices, and the functions a formula may use ---- */
+const FIELDS = { Number: 'text', Customer: 'text', City: 'text', Total: 'money', Paid: 'money', Balance: 'money', Issued: 'date', 'Due date': 'date', 'Trade customer': 'yes or no' };
+const INVOICES = [['INV-2046', 'Hartwell Property Management', 'Melbourne', 1284.5, 0, '2026-11-24', '2026-12-08', true], ['INV-2051', 'Kestrel Coffee Roasters', 'Geelong', 486, 486, '2026-12-01', '2026-12-31', false], ['INV-2053', 'Brightwater Early Learning Centre', 'Sydney', 2310, 1000, '2026-12-04', '2026-12-18', false], ['INV-2058', 'Alder & Finch Interiors', 'Melbourne', 3948.2, 0, '2026-12-19', '2027-01-18', true], ['INV-2061', 'Orchard Street Pharmacy', 'Hobart', 129, 0, '2026-12-27', '2026-12-28', false]].map((r) => ({ Number: r[0], Customer: r[1], City: r[2], Total: r[3], Paid: r[4], Balance: Math.round((r[3] - r[4]) * 100) / 100, Issued: r[5], 'Due date': r[6], 'Trade customer': r[7] }));
+const FUN = {
+  if: { sig: 'if(test, then, otherwise)', info: 'Gives one of two answers.', eg: 'if([Balance] > 0, "Open", "Paid")', n: [3, 3], parts: 'a test, an answer when it is true, and one when it is not' },
+  today: { sig: 'today()', info: 'The date of today.', eg: 'today() - [Issued]', n: [0, 0], parts: 'nothing between its brackets' },
+  round: { sig: 'round(number, places)', info: 'Rounds to so many places after the point.', eg: 'round([Total] / 11, 2)', n: [1, 2], parts: 'a number, and how many places' },
+  min: { sig: 'min(a, b, …)', info: 'The smallest of them.', eg: 'min([Balance], 500)', n: [2, 9], parts: 'at least two values' },
+  max: { sig: 'max(a, b, …)', info: 'The largest of them.', eg: 'max([Balance], 0)', n: [2, 9], parts: 'at least two values' },
+  upper: { sig: 'upper(text)', info: 'In capital letters.', eg: 'upper([City])', n: [1, 1], parts: 'one text' },
+  left: { sig: 'left(text, count)', info: 'The first letters of a text.', eg: 'left([City], 3)', n: [2, 2], parts: 'a text, and how many letters' },
+  month: { sig: 'month(date)', info: 'The month as a number from 1 to 12.', eg: 'month([Issued])', n: [1, 1], parts: 'one date' },
+  is_empty: { sig: 'is_empty(value)', info: 'True when nothing is there.', eg: 'is_empty([Paid])', n: [1, 1], parts: 'one value' }
+};
+const kindOf = (v) => typeof v === 'boolean' ? 'yes or no' : typeof v === 'number' ? 'number' : isDay(v) ? 'date' : v == null ? 'empty' : 'text';
+const readFx = (s) => {
+  const R = new Reader(s); if (!R.p) throw new Oops('', 0, 1); const e = R.expr(); if (R.p) R.fail('An operator such as + or & is missing');
+  walk(e, (n) => {
+    if (n.k === 'col') { const f = Object.keys(FIELDS).find((x) => x.toLowerCase() === n.v.toLowerCase() || (n.bare && x.toLowerCase().replace(/ /g, '_') === n.v.toLowerCase())); if (!f || n.bare) { const g = f || nearest(n.v, Object.keys(FIELDS)); throw new Oops(n.bare ? `“${n.v}” is not a function or a field.${g ? ` Fields stand in brackets: [${g}].` : ''}` : `There is no field “${n.v}”.${g ? ` Did you mean ${g}?` : ''}`, n.a, n.b, g && `[${g}]`); } n.v = f; }
+    if (n.k === 'fn') { const f = FUN[n.v]; if (!f) { const g = nearest(n.v, Object.keys(FUN)); throw new Oops(`There is no function “${n.v}”.${g ? ` Did you mean ${g}?` : ''}`, n.a, n.b, g); } if (n.args.length < f.n[0] || n.args.length > f.n[1]) throw new Oops(`${n.v}() needs ${f.parts}. ${n.args.length < f.n[0] ? `It has ${n.args.length || 'none'} so far.` : 'It has too many.'}`, n.a, n.end); }
+    if (n.k === 'bin' && '-*/'.includes(n.o) && [n.l, n.r].some((x) => x.k === 'str' || (x.k === 'col' && FIELDS[x.v] === 'text'))) throw new Oops(`Text cannot be used with ${n.o === '-' ? 'a minus sign' : n.o}. To join texts, use &.`, n.a, n.r.b || s.length);
+  });
+  return e;
+};
+const doFx = (e, row) => work(e, { col: (n) => row[n.v], fn: (n, v) => { const x = (i) => v(n.args[i]); switch (n.v) { case 'if': return x(0) ? x(1) : x(2); case 'today': return '2026-12-28'; case 'round': { const p = 10 ** (n.args[1] ? x(1) : 0), y = x(0); return y == null ? null : Math.round(y * p + 1e-7) / p; } case 'min': return Math.min(...n.args.map(v)); case 'max': return Math.max(...n.args.map(v)); case 'upper': return String(x(0)).toUpperCase(); case 'left': return String(x(0)).slice(0, x(1)); case 'month': return +String(x(0)).slice(5, 7); case 'is_empty': return x(0) == null || x(0) === ''; } } });
+const moneyish = (e) => { let m = false, d = false; walk(e, (n) => { if (n.k === 'col' && FIELDS[n.v] === 'money') m = true; if (n.k === 'bin' && n.o === '/' && n.r.k === 'col') d = true; }); return m && !d; };
+const day = (v) => ui.date.text(ui.date.fromIso(v));
+const say = (v, money) => v == null ? 'empty' : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : typeof v === 'number' ? (money ? ui.money(v) : String(Math.round(v * 1e4) / 1e4)) : isDay(v) ? day(v) : v;
+/* the formula read back in words */
+const words = (n) => {
+  const w = words, op = { '<': 'is less than', '>': 'is more than', '<=': 'is at most', '>=': 'is at least', '=': 'is', '<>': 'is not', '+': 'plus', '-': 'minus', '*': 'times', '/': 'divided by', '&': 'followed by' }, dayish = (x) => x.k === 'fn' && x.v === 'today' || x.k === 'col' && FIELDS[x.v] === 'date';
+  switch (n.k) { case 'num': return String(n.v); case 'str': return `“${n.v.trim()}”`; case 'col': return n.v; case 'null': return 'nothing'; case 'neg': return 'minus ' + w(n.l); case 'and': return `${w(n.l)} and ${w(n.r)}`; case 'or': return `${w(n.l)} or ${w(n.r)}`; case 'not': return `not (${w(n.l)})`; case 'bin': return n.o === '-' && dayish(n.l) && dayish(n.r) ? `the days from ${w(n.r)} to ${w(n.l)}` : `${w(n.l)} ${dayish(n.l) && '<>'.includes(n.o) ? (n.o === '<' ? 'is before' : 'is after') : op[n.o]} ${w(n.r)}`; case 'fn': return n.v === 'if' ? `if ${w(n.args[0])}, then ${w(n.args[1])}, otherwise ${w(n.args[2])}` : n.v === 'today' ? 'today' : n.v === 'round' ? `${w(n.args[0])}, rounded${n.args[1] ? ` to ${w(n.args[1])} places` : ''}` : n.v === 'max' ? `the largest of ${n.args.map(w).join(' and ')}` : n.v === 'min' ? `the smallest of ${n.args.map(w).join(' and ')}` : `${n.v.replace('_', ' ')} of ${n.args.map(w).join(', ')}`; }
+  return '…';
+};
+const $ = (s) => document.querySelector(s);
+const NUM = ['Total', 'Paid', 'Balance'], OPS = { '+': 'plus', '-': 'minus', '*': 'times', '/': 'divided by', round: 'rounded to' };
+const READY = [
+  { name: 'Balance due', say: 'Total minus Paid', kind: 'number', steps: [{ v: 'Total' }, { op: '-', v: 'Paid' }] },
+  { name: 'Price without GST', say: 'Total divided by 1.1', kind: 'number', steps: [{ v: 'Total' }, { op: '/', v: '', n: '1.1' }, { op: 'round', n: '2' }] },
+  { name: 'Share paid', say: 'Paid divided by Total, in percent', kind: 'number', steps: [{ v: 'Paid' }, { op: '/', v: 'Total' }, { op: '*', v: '', n: '100' }, { op: 'round', n: '0' }] },
+  { name: 'Days late', say: 'Today minus Due date', kind: 'number', steps: [{ v: 'Today' }, { op: '-', v: 'Due date' }] },
+  { name: 'Payment label', say: 'Late, Open or Paid', kind: 'label', rows: [{ f: 'Balance', c: '=', v: '0', t: 'Paid' }, { f: 'Due date', c: '<', v: 'today', t: 'Late' }], other: 'Open' },
+  { name: 'Order size', say: 'Large, Medium or Small', kind: 'label', rows: [{ f: 'Total', c: '>', v: '2000', t: 'Large' }, { f: 'Total', c: '>', v: '500', t: 'Medium' }], other: 'Small' }
+];
+const copy = (x) => JSON.parse(JSON.stringify(x));
+let now, at = 0;
+const val = (s) => s.v === 'Today' ? 'today()' : s.v ? `[${s.v}]` : String(parseFloat(s.n) || 0);
+const upTo = (n) => { let t = val(now.steps[0]), p = 9; for (const s of now.steps.slice(1, n + 1)) { if (s.op === 'round') { t = `round(${t}, ${parseInt(s.n) || 0})`; p = 9; } else { const q = '+-'.includes(s.op) ? 1 : 2; t = `${p < q ? `(${t})` : t} ${s.op} ${val(s)}`; p = q; } } return t; };
+const quote = (t) => `"${t.replace(/"/g, "'")}"`;
+const label = (i = 0) => i >= now.rows.length ? quote(now.other) : `if(${test(now.rows[i])}, ${quote(now.rows[i].t)}, ${label(i + 1)})`;
+const test = (r) => `[${r.f}] ${r.c} ${FIELDS[r.f] === 'date' ? 'today()' : FIELDS[r.f] === 'text' ? quote(r.v) : parseFloat(r.v) || 0}`;
+const get = (f) => { try { const e = readFx(f), v = doFx(e, INVOICES[at]); return typeof v === 'number' && !isFinite(v) ? null : v; } catch { return null; } };
+const isMoney = () => { let m = false; for (const s of now.steps) { if (s.op === '/' && s.v) m = false; else if (NUM.includes(s.v) && (!s.op || '+-'.includes(s.op))) m = true; } return m; };
+const opts = (l, v) => l.map(([k, t]) => `<option value="${ui.escape(k)}" ${k === v ? 'selected' : ''}>${ui.escape(t)}</option>`).join('');
+const sel = (k, cls, name, l, v) => `<span class="ui-select ${cls}"><select data-k="${k}" aria-label="${name}">${opts(l, v)}</select></span>`;
+const things = () => [...NUM.map((x) => [x, x]), ['Today', 'Today'], ['Due date', 'Due date'], ['Issued', 'Issued'], ['', 'A number']];
+const CMP = { money: [['>', 'is more than'], ['<', 'is less than'], ['=', 'is exactly']], date: [['<', 'is before'], ['>', 'is after'], ['=', 'is']], text: [['=', 'is'], ['<>', 'is not']] };
+/* build the rows only when the set of rows changes; typing only refreshes the answers */
+const build = () => {
+  const n = now.kind === 'number'; $('#sh').textContent = n ? 'Steps' : 'First rule that fits wins'; $('#add span').textContent = n ? 'Add a step' : 'Add a rule'; $('#steps').innerHTML = n
+    ? now.steps.map((s, i) => `<li data-i="${i}">${i ? sel('op', 'op', 'Step ' + (i + 1), Object.entries(OPS), s.op) : '<span class="word">Start with</span>'}${s.op === 'round' ? `<input class="ui-input" data-k="n" inputmode="numeric" aria-label="Places after the point" value="${ui.escape(s.n || '0')}"><span class="ui-small ui-muted">places</span>` : sel('v', 'val', 'Value of step ' + (i + 1), things(), s.v) + (s.v ? '' : `<input class="ui-input" data-k="n" inputmode="decimal" aria-label="Number" value="${ui.escape(s.n || '')}">`)}<span class="run"></span>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del aria-label="Remove step ${i + 1}"><i data-ui-icon="x sm"></i></button>` : '<span class="ghost"></span>'}</li>`).join('')
+    : now.rows.map((r, i) => { const k = FIELDS[r.f]; return `<li data-i="${i}"><span>If</span>${sel('f', 'op', 'Field of rule ' + (i + 1), ['Total', 'Paid', 'Balance', 'Due date', 'City', 'Customer'].map((x) => [x, x]), r.f)}${sel('c', 'op', 'Comparison', CMP[k], r.c)}${k === 'date' ? '<span>today</span>' : `<input class="ui-input" data-k="v" aria-label="Value" ${k === 'money' ? 'inputmode="decimal"' : ''} value="${ui.escape(r.v)}">`}<span>show</span><input class="ui-input" data-k="t" aria-label="Label" value="${ui.escape(r.t)}"><span class="run"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del aria-label="Remove rule ${i + 1}"><i data-ui-icon="x sm"></i></button></li>`; }).join('') + `<li data-i="other"><span>Otherwise show</span><input class="ui-input" data-k="other" aria-label="Label when no rule fits" value="${ui.escape(now.other)}"><span class="run"></span><span class="ghost"></span></li>`;
+  answer();
+};
+const answer = () => {
+  const inv = INVOICES[at]; $('#who').textContent = `Tried on ${inv.Number}, ${inv.Customer}`; let f;
+  if (now.kind === 'number') { const m = isMoney(); [...$('#steps').children].forEach((li, i) => { const v = get(upTo(i)); li.querySelector('.run').textContent = v == null || (typeof v === 'number' && isNaN(v)) ? 'Does not work' : (i ? '= ' : '') + say(v, m && typeof v === 'number'); li.querySelector('.run').style.color = v == null ? 'var(--bad)' : ''; }); f = upTo(now.steps.length - 1); }
+  else { let hit = false; [...$('#steps').children].forEach((li, i) => { const y = !hit && (i >= now.rows.length || get(test(now.rows[i])) === true); li.querySelector('.run').innerHTML = y ? ui.icon('check', 'sm') + ' Fits' : ''; hit = hit || y; }); f = label(); }
+  const v = get(f); $('#fx').textContent = f; $('#out').textContent = v == null || (typeof v === 'number' && isNaN(v)) ? 'No answer' : say(v, now.kind === 'number' && isMoney() && typeof v === 'number') + (now.name === 'Share paid' ? ' %' : now.kind === 'number' && typeof v === 'number' && now.steps.some((s) => ['Due date', 'Issued'].includes(s.v)) ? ' days' : '');
+};
+const load = (r) => { now = copy(r); $('#cn').value = r.name; document.querySelectorAll('#ready button').forEach((b, i) => b.setAttribute('aria-pressed', READY[i].name === r.name)); document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === r.kind)); build(); };
+$('#ready').innerHTML = READY.map((r, i) => `<li><button type="button" data-r="${i}" aria-pressed="false">${r.name}<small>${r.say}</small></button></li>`).join('');
+$('#ready').onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) load(READY[b.dataset.r]); };
+$('#kind').addEventListener('ui:change', (e) => load(e.detail.value === 'number' ? { name: '', kind: 'number', steps: [{ v: 'Total' }] } : { name: '', kind: 'label', rows: [{ f: 'Balance', c: '>', v: '0', t: 'Open' }], other: 'Paid' }));
+$('#steps').addEventListener('input', (e) => { const k = e.target.dataset.k, li = e.target.closest('li'), i = li.dataset.i, sl = e.target.matches('select'); if (k === 'other') now.other = e.target.value; else { const s = (now.steps || now.rows)[i]; s[k] = e.target.value; if (k === 'f') { const t = FIELDS[s.f]; s.c = CMP[t][0][0]; s.v = t === 'date' ? 'today' : t === 'text' ? INVOICES[0][s.f] : '0'; } if (k === 'op' && s.op === 'round') { s.n = '2'; } } if (sl && k !== 'c') { build(); $(`#steps [data-i="${i}"] [data-k="${k}"]`).focus(); } else answer(); });
+$('#steps').onclick = (e) => { const d = e.target.closest('[data-del]'); if (!d) return; const l = now.steps || now.rows, i = +d.closest('li').dataset.i, [was] = l.splice(i, 1); build(); ($(`#steps li:nth-child(${i + 1}) select`) || $('#add')).focus(); ui.toast('Removed', { action: 'Undo', onAction: () => { l.splice(i, 0, was); build(); } }); };
+$('#add').onclick = () => { if (now.kind === 'number') now.steps.push({ op: '+', v: '', n: '10' }); else now.rows.push({ f: 'Total', c: '>', v: '1000', t: 'New label' }); build(); const li = $('#steps').children[(now.steps || now.rows).length - 1]; li.querySelector('select').focus(); };
+$('#prev').onclick = () => { at = (at + INVOICES.length - 1) % INVOICES.length; answer(); }; $('#next').onclick = () => { at = (at + 1) % INVOICES.length; answer(); };
+$('#save').onclick = () => { if (!$('#cn').value.trim()) { $('#cn').focus(); ui.toast('Give the column a name first', { kind: 'warn' }); return; } ui.toast(`Column “${$('#cn').value}” added to 312 invoices`, { action: 'Undo', onAction() {} }); };
+document.addEventListener('ui:state', () => { load(READY[ui.state === 'label' ? 4 : 1]); if (ui.state === 'does-not-work') { now.steps = [{ v: 'Total' }, { op: '/', v: '', n: '0' }]; $('#cn').value = 'Per item'; build(); } });
+</script>
+</body>
+</html>

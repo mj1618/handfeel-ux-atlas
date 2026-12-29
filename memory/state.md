@@ -20,6 +20,9 @@ Nobody has fixed these, because every demo depends on `kit/`. Do it as its own c
 - **No fixed content colours:** `--c1` to `--c8` change hue between themes, so water turns brown and "Navy" is not navy.
 - **Date field without a calendar button** throws and leaves the later pickers on the page dead.
 - **`ui-pagehead`** with three buttons covers its title at 390 px; no check sees it.
+- **Reported by several builders in the last waves, not fixed:** two cells with `data-m="meta"` in one `ui-table--reflow` row are drawn on top of each other on a phone; `ui.show()` from script leaves the focus where it was and its `side` only knows "beside"; `ui.icon()` is a block, so it breaks a line of text; a toast can cover a save bar or the last button of a page; `ui-sr` text in a sideways scrolling row widens the page unless the row has `position: relative`; the kit throws when a demo redraws its own tabs or tree inside its key handler.
+- **Icons missing in the kit**, drawn inline each time: camera, fingerprint, sound on and off, plain play and pause, skip 10 seconds, captions, hang up, raised hand, unlock, bell off, swap, leave full screen, places (Wi-Fi, parking, lift).
+- **`check.mjs` warns without reason** about fixed colours for skin, drawn photos and scan codes (they must not turn in dark themes), and about `fetch(` and addresses in code that is only shown as text.
 - **Dialogs** do not close with the browser's Back button.
 
 Met while building wave 2 (2026-12-29), each by two or more builders:

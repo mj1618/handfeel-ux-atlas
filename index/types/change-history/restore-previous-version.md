@@ -3,7 +3,7 @@
 
 Pick a version from a list, see the record as it was, and restore all or some fields.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages, documents, products, templates and set-ups that are edited often.
@@ -84,6 +84,7 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - Alternative to [List of backups](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/backup-list-and-restore.md) in Storage, backups and deletion: When the last good backup was made and tried out, and every earlier one to restore.
+- Alternative to [Undo history](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
 - Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people

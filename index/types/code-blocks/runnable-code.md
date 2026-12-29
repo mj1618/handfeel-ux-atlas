@@ -79,3 +79,4 @@ Code above, result below. The code is 16 px so the page does not zoom, and scrol
 - [Annotated code](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/annotated-code.md): Numbered notes stand right beside the lines they explain.
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 - [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- Alternative to [Code editor](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.

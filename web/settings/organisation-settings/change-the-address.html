@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the workspace address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 900px; margin-inline: auto; width: 100%; }
+.addr { max-width: 560px; display: grid; gap: 6px; } .addr .ui-control { min-width: 0; } .addr .ui-control input { min-width: 0; } .addr .ui-control__addon { flex-shrink: 1; min-width: 0; }
+.say { margin: 0; min-height: 20px; display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .say.is-ok { color: var(--good); } .say.is-bad { color: var(--bad); } .say .ui-icon, .say .ui-spinner { flex: none; margin-top: 1px; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+.fromto { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 12px; align-items: center; border-block: 1px solid var(--line); padding: 16px 0; } .fromto small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .fromto b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .fromto .ui-icon { color: var(--text-muted); }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; } .sides > * { min-width: 0; } .sides h2 { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .sides section > p { margin: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; } .list li > .ui-icon { color: var(--text-muted); } .list small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-wrap: pretty; } .list .ui-check { margin-top: 1px; } .list label { cursor: pointer; }
+.go { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .go p { margin: 0; flex: 1 1 260px; }
+.stop { max-width: 560px; } #note:empty { display: none; }
+@media (max-width: 720px) { .sides.is-done > :last-child { order: -1; } .sides { grid-template-columns: minmax(0, 1fr); } .fromto { grid-template-columns: minmax(0, 1fr); gap: 6px; } .fromto > .ui-icon { transform: rotate(90deg); } .go .ui-btn { width: 100%; } .list li { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Workspace address</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 tabindex="-1" id="h1">Workspace address</h1></div>
+    <p class="ui-pagehead__lead">Where your team signs in, and the start of every link you share.</p>
+  </header>
+  <div id="note" role="status"></div>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <div class="addr">
+      <label class="ui-label" for="slug">Address</label>
+      <div class="ui-control"><span class="ui-control__addon">https://</span><input class="ui-input" id="slug" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="say"><span class="ui-control__addon ui-control__addon--end">.tallyroom.example</span></div>
+      <p class="say" id="say" role="status"></p>
+      <div class="ideas" id="ideas" hidden></div>
+    </div>
+    <div class="fromto" id="fromto"></div>
+    <div class="sides">
+      <section aria-labelledby="h-a"><h2 id="h-a">Follows by itself</h2><p id="p-a"></p><ul class="list" id="auto"></ul></section>
+      <section aria-labelledby="h-b"><h2 id="h-b">You have to change</h2><p id="p-b"></p><ul class="list" id="hand"></ul></section>
+    </div>
+    <div class="go" id="go"><button class="ui-btn ui-btn--primary" id="b-go">Change address</button><p class="ui-small ui-muted" id="go-p"></p></div>
+  </form>
+</main>
+<script>
+/* Marlowe Office Supplies again: 23 people sign in to an invented accounting product called Tallyroom. Nothing here is sent anywhere. */
+const $ = (id) => document.getElementById(id), esc = ui.escape, END = '.tallyroom.example';
+const TAKEN = ['marlowe-group', 'marlowe-supplies', 'marlowe-office', 'northfield', 'larkfield'], OURS = ['admin', 'api', 'www', 'help', 'login', 'mail', 'support', 'billing'];
+const AUTO = [['link', 'Links in old emails and bookmarks', 'They lead to the new address until 28 December 2027.'], ['users', '23 people who are signed in', 'They stay signed in, and get an email with the new address.'], ['receipt', 'Payment links on 212 open invoices', 'They keep working. New invoices show the new address.'], ['mobile', 'The phone app', 'It finds the new address when it is opened next.']];
+const HAND = [['sso', 'Company sign-in', 'The address is entered at your sign-in provider. Until it is changed there, 23 people sign in with a password.'], ['api', '2 scripts that use an API key', '“Nightly stock” and “Price list”. Requests to the old address are refused, not led on.'], ['shop', 'The order message from your online shop', 'Paste the new address there, or new orders do not arrive.'], ['qr', 'Printed QR codes', 'They work until 28 December 2027. Print new ones before.']];
+let now, was, state, timer, ok, ticks, locked, wait;
+const clean = (v) => v.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/\.tallyroom\.example.*$/, '').replace(/[\s_]+/g, '-');
+
+function say(kind, text) { $('say').className = `say ${kind ? `is-${kind}` : ''}`; $('say').innerHTML = kind === 'wait' ? `<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span>${text}</span>` : `${kind === 'ok' ? ui.icon('check', 'sm') : kind === 'bad' ? ui.icon('alert', 'sm') : ''}<span>${text}</span>`; if (kind === 'bad') $('slug').setAttribute('aria-invalid', 'true'); else $('slug').removeAttribute('aria-invalid'); }
+function check(quick) {
+  clearTimeout(timer); ok = false; $('ideas').hidden = true; const v = clean($('slug').value); preview();
+  if (v === now) return say('', 'This is your address now.');
+  if (!v) return say('', 'Write 3 to 40 letters, numbers or hyphens.');
+  if (/[^a-z0-9-]/.test(v)) return say('bad', `“${esc(v.match(/[^a-z0-9-]/)[0])}” cannot be in an address. Use letters, numbers and hyphens.`);
+  if (/^-|-$/.test(v)) return say('', 'It has to start and end with a letter or number.');
+  if (v.length < 3) return say('', `${3 - v.length} more, please. It needs at least 3.`);
+  say('wait', 'Checking');
+  const answer = () => {
+    if (v === was) { ok = true; say('ok', 'This is your old address, still kept for you. You can go back to it.'); }
+    else if (OURS.includes(v)) say('bad', 'We use this one ourselves. Choose another.');
+    else if (TAKEN.includes(v)) { say('bad', `${esc(v)}${END} belongs to another workspace.`); const root = v.replace(/-(group|supplies|office)$/, ''); $('ideas').innerHTML = [`${v}-au`, `${root}-team`, `${root}-melbourne`].map((i) => `<button class="ui-btn ui-btn--sm" type="button" data-idea="${i}">${i}</button>`).join(''); $('ideas').hidden = false; }
+    else { ok = true; say('ok', `${esc(v)}${END} is free.`); }
+    preview();
+  };
+  if (quick) answer(); else timer = setTimeout(answer, 450);
+}
+function preview() {
+  const v = clean($('slug').value) || '...', same = v === now;
+  $('fromto').hidden = same && !was || !!was && same;
+  $('fromto').innerHTML = `<div><small>Now</small><b>${now}${END}</b></div>${ui.icon('arrow-right')}<div><small>${ok ? 'New' : 'New, not possible yet'}</small><b>${esc(v)}${END}</b></div>`;
+}
+function draw() {
+  document.querySelector('.sides').classList.toggle('is-done', !!was); const changed = !!was, left = HAND.filter((h) => !ticks.has(h[0])).length;
+  $('note').innerHTML = locked ? `<div class="ui-alert ui-alert--info stop">${ui.icon('lock')}<div class="ui-alert__body"><p>Only owners can change the address. Priya Nair is the owner.</p></div></div>` : changed ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your address is now ${now}${END}</p><p>${was}${END} leads here until 28 December 2027. Nobody else can take it before then.</p></div><button class="ui-btn ui-btn--sm" id="b-back">Change back</button></div>` : '';
+  $('p-a').textContent = changed ? 'Done, nothing to do here.' : 'You do nothing for these.';
+  $('p-b').textContent = changed ? left ? `${left} of ${HAND.length} still to do. Tick them off as you go.` : 'All done.' : 'These know only the old address. You get this list to tick off.';
+  $('auto').innerHTML = AUTO.map(([i, t, s]) => `<li>${ui.icon(i)}<span>${t}<small>${s}</small></span></li>`).join('');
+  $('hand').innerHTML = HAND.map(([id, t, s]) => `<li>${changed && !locked ? `<input class="ui-check" type="checkbox" id="t-${id}" data-tick="${id}"${ticks.has(id) ? ' checked' : ''}><label for="t-${id}">${t}<small>${s}</small></label>` : `${ui.icon({ sso: 'key', api: 'code', shop: 'store', qr: 'grid' }[id])}<span>${t}<small>${s}</small></span>`}</li>`).join('');
+  $('slug').readOnly = locked; $('go').hidden = locked; $('go-p').textContent = changed ? 'You can change it once more before 27 January 2027.' : 'It counts at once. You can change back for a year.';
+  $('b-go').classList.toggle('ui-btn--primary', !changed);
+}
+$('slug').addEventListener('input', () => check());
+$('slug').addEventListener('change', () => { const v = clean($('slug').value); if (v !== $('slug').value) ui.write($('slug'), v); });
+$('ideas').addEventListener('click', (e) => { const b = e.target.closest('[data-idea]'); if (!b) return; ui.write($('slug'), b.dataset.idea); check(true); $('slug').focus(); });
+function change(to) { const old = now; now = to; was = old; ticks = new Set(); $('slug').value = now; $('b-go').removeAttribute('aria-busy'); draw(); check(true); }
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault(); if ($('b-go').getAttribute('aria-busy')) return; check(true);
+  if (!ok) { if (clean($('slug').value) === now) say('bad', 'Write a new address first.'); return $('slug').focus(); }
+  const mine = wait, to = clean($('slug').value); $('b-go').setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 700)); if (mine !== wait) return;
+  change(to); $('h1').focus(); scrollTo(0, 0);
+});
+$('note').addEventListener('click', (e) => { if (!e.target.closest('#b-back')) return; const from = now; change(was); was = ''; draw(); check(true); $('h1').focus(); ui.toast(`Back to ${now}${END}. ${from} is free again`); });
+$('hand').addEventListener('change', (e) => { const k = e.target.dataset.tick; if (!k) return; if (e.target.checked) ticks.add(k); else ticks.delete(k); const left = HAND.length - ticks.size; $('p-b').textContent = left ? `${left} of ${HAND.length} still to do. Tick them off as you go.` : 'All done.'; });
+function start(s) {
+  wait = {}; clearTimeout(timer); now = 'marlowe-old-depot'; was = ''; ticks = new Set(); locked = s === 'view-only'; $('b-go').removeAttribute('aria-busy');
+  $('slug').value = { default: 'marlowe', taken: 'marlowe-group', wrong: 'marlowe&co' }[s] ?? now;
+  if (s === 'changed') { now = 'marlowe'; was = 'marlowe-old-depot'; $('slug').value = now; ticks.add('sso'); }
+  draw(); check(true);
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

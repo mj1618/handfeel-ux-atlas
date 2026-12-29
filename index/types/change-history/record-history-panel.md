@@ -3,7 +3,7 @@
 
 A panel beside the record lists each save: who, when, and every old and new value.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, staff, products, orders and invoices that several people edit.

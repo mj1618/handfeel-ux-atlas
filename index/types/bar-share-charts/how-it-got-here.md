@@ -3,7 +3,7 @@
 
 Steps up and down lead from the old total to the new one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Explaining why a total changed: profit, sales, cash, headcount, a price.
@@ -91,8 +91,8 @@ The picture turns: one row per step with name and amount on top and the floating
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
 - Alternative to [Drill-down chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/press-a-bar-to-go-deeper.md): Press a bar to see what is inside it, level by level, down to the single orders.
+- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/money-in-and-out.md): Two bars a month, money in and money out, with what is left written under them.
 - Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
-- Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
 
 ## Tested by agents, not by people
 

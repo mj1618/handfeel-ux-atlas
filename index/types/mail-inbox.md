@@ -3,8 +3,8 @@
 
 See what is new, read it, and answer or put away each message without losing your place.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: mail-inbox/folders-and-labels.
-9 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban, mail layouts, split view inbox, manage subscriptions, unsubscribe page, newsletter manager, clean up inbox, email folders, email labels, move to folder, file email, label emails, mail rules.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: mail-inbox/folders-and-labels, mail-inbox/invitation-with-answers.
+10 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: email inbox, mail client, message centre, messages page, inbox layout, unified inbox, shared inbox, customer messages, triage inbox, inbox zero, priority inbox, reading pane, email triage, focus and reply, chat inbox, AI inbox, inbox board, email kanban, mail layouts, split view inbox, manage subscriptions, unsubscribe page, newsletter manager, clean up inbox, email folders, email labels, move to folder, file email, label emails, mail rules, meeting invitation, calendar invite, meeting invite, meeting request, event invitation email, invite preview, accept or decline meeting, RSVP in the inbox, propose new time.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If mail has to be found again by job, customer or subject months later: **Folders and labels** (`folders-and-labels`). One folder says where it belongs, labels say what it is about, and both stand in the side menu. Add it to three panes or a full-width list.
 - If there is a lot, and much of it is cleared without reading: **Full-width list** (`full-width-list`). 16 messages in view against 7 in three panes, with a tick on every row. The price is a page change for each message you read.
 - If short messages with customers or colleagues you write to again and again: **Conversation inbox** (`chat-style`). The whole history with a person is in one place, and the box to answer is always open.
+- If invitations to meetings arrive in this inbox, and people have a calendar in the same product: **Meeting invitation in the inbox** (`invitation-with-answers`). You see what it clashes with and answer in one press, without opening the calendar. Add it to any of the layouts.
 - If automatic mail buries the messages from people: **Split inbox** (`split-by-kind`). People come first, and 6 newsletters went with 2 presses, against 7 in a list with ticks.
 - If people get more than they can read, and you can run a language model on it: **AI summary inbox** (`summary-first`). Who needs an answer today was on top with no press at all. Keep a plain inbox one press away for what it misses.
 - If the same shops and newsletters fill the inbox again every week: **Manage subscriptions by sender** (`manage-by-sender`). One press stopped a shop for good and kept its receipts, which no inbox layout tested could do. It is a second page beside an inbox, not instead of one.
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Conversation inbox | 9 people | Open them, rows show no subject | 13 presses, or all notices together | 2 presses, the list stays | Best known: like a messenger | Answering under the wrong subject |
 | Folders and labels | About 6 messages, more with labels | A label, if somebody set it | With ticks, then archive | Best: its folder or label | Folders in a menu | Too many folders, nothing filed |
 | Split inbox | 9 of one kind | Two text lines help: 3 presses | 2 presses, the whole tab | 4 presses, same tab | Same tabs, one column | Urgent mail in another tab |
+| Meeting invitation in the inbox | About 7 messages | A clash is named in the row | As in three panes | Your day needs no looking up | Facts, answer, then your day | The calendar is not complete |
 | Manage subscriptions by sender | 9 senders | Under Messages: 10 presses | 12 presses, but gone for good | 4 presses, same place | One sheet per sender | Asked is not yet stopped |
 | One message at a time | 1 message | Worst: step through, no dates | Only the 2 unread ones | 3 presses, the queue waits | Best: four buttons for the thumb | Urgent one far down the queue |
 | AI summary inbox | 5 things to do | Best: on top, no press | 1 press, far down the page | Search is under Messages | One long page | Wrong, or leaves something out |
@@ -60,22 +62,27 @@ Put a mail in one folder, give it any number of labels, and find it by either in
 Tabs for People, Updates, Receipts and Reading, each shown its own way. Best for: Inboxes where automatic mail outnumbers people, or where kinds need different handling. Avoid when: There are fewer than about 20 messages, or the product cannot sort them reliably. In the test: Calm. People alone on the first page, and the newsletters were gone in two presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/split-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/split-by-kind.html)
 
-### 6. Manage subscriptions by sender (`manage-by-sender`)
+### 6. Meeting invitation in the inbox (`invitation-with-answers`)
+
+The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash. Best for: Any inbox that also has a calendar: work mail, client portals, booking and project tools. Avoid when: You cannot see the person’s calendar: show the facts and the three buttons only. Bookings by customers are not invitations, they need confirming.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/invitation-with-answers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/invitation-with-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/invitation-with-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/invitation-with-answers.html)
+
+### 7. Manage subscriptions by sender (`manage-by-sender`)
 
 One row per sender with how much they send. Unsubscribe or clear all their mail in one press. Best for: Mail products whose people get many newsletters and offers, as a second page beside the inbox. Avoid when: Your product only holds messages from people or from your own system. For your own emails, build a preferences page. In the test: It shows who fills the inbox, and one press ends it. For the mail of today you are back in a plain list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/manage-by-sender.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/manage-by-sender.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/manage-by-sender-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/manage-by-sender.html)
 
-### 7. One message at a time (`one-at-a-time`)
+### 8. One message at a time (`one-at-a-time`)
 
 Shows one new message with four large buttons, then the next. Best for: Clearing 5 to 30 new messages in one go, as a mode started from an ordinary inbox. Avoid when: People look for a certain message, or urgent ones must be picked out first. In the test: Restful in order, slow for anything else. A mode, not an inbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/one-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/one-at-a-time.html)
 
-### 8. AI summary inbox (`summary-first`)
+### 9. AI summary inbox (`summary-first`)
 
 A page of things to do and to know, each linked to its message. Best for: People who get far more than they can read and open the inbox to find out what to do. Avoid when: A missed message has serious results, or messages may not be sent to a language model. In the test: The page answers the question before you ask it. You decide more than you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/summary-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/summary-first.html)
 
-### 9. Kanban inbox (`board-by-stage`)
+### 10. Kanban inbox (`board-by-stage`)
 
 Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few messages that each take days, such as quotes, applications or press requests. Avoid when: There are more than about 50 open messages, or most need no answer. In the test: Good at who owes whom an answer. Tiring for everything that needs no answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/previews/board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/messaging/mail-inbox/board-by-stage.html)
@@ -100,6 +107,8 @@ Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few mess
 - A label menu that closes after each tick, when people set two or three at once.
 - Deleting a folder together with its mail. Say where the mail goes.
 - A rule that files new mail unseen. Show it on the folder, with the number of unread mails beside the name.
+- An invitation that says only when, not what it clashes with. People say yes, then find out.
+- A changed invitation that looks like the first one. Strike the old time through, and ask again.
 
 ## Test results
 
@@ -139,6 +148,6 @@ Goals:
 
 ## Often used with it
 
-[Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md)
+[Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Status badges and tags](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=mail-inbox. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.json

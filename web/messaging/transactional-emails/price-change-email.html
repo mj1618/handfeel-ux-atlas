@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price change email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The mail program. Not part of the option: any reader looks about like this. */
+  body { background: var(--bg); padding: var(--sp-6) var(--sp-4); }
+  h1, h2, h3, p { margin: 0; }
+  h1:focus, h2:focus { outline: 0; }
+  .win { max-width: 780px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .bar__title { padding-left: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar__end { display: flex; gap: var(--sp-1); margin-left: auto; }
+  .head { padding: var(--sp-5) var(--sp-6) var(--sp-4); }
+  .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: pretty; overflow-wrap: anywhere; }
+  .from { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; margin-top: var(--sp-4); }
+  .from__who { min-width: 0; overflow-wrap: anywhere; } .from__who b { font-weight: var(--fw-strong); } .from__who small, .from time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .from__who small { display: block; } .from time { align-self: start; padding-top: 1px; white-space: nowrap; }
+  .files { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0 var(--sp-6) var(--sp-4); }
+
+  /* The mail itself: one column, 600 px, nothing a mail program would drop. */
+  .area { --o-text: var(--text); --o-surface: var(--surface); --o-accent: var(--accent); --o-primary: var(--primary); --o-on: var(--on-primary); --o-bad: var(--bad); --o-warn: var(--warn); --o-good: var(--good); border-top: 1px solid var(--line); }
+  .mail { padding: var(--sp-6) var(--sp-4); background: var(--bg); color: var(--text); font-size: 16px; line-height: 25px; }
+  .mail.is-dark { --surface: color-mix(in oklab, var(--o-text) 90%, var(--o-surface)); --bg: color-mix(in oklab, var(--o-text) 97%, var(--o-surface)); --surface-2: color-mix(in oklab, var(--o-text) 82%, var(--o-surface));
+    --text: color-mix(in oklab, var(--o-surface) 94%, var(--o-text)); --text-muted: color-mix(in oklab, var(--o-surface) 72%, var(--o-text)); --line: color-mix(in oklab, var(--o-surface) 24%, var(--o-text)); --line-press: color-mix(in oklab, var(--o-surface) 42%, var(--o-text));
+    --accent: color-mix(in oklab, var(--o-accent) 34%, var(--o-surface)); --bad: color-mix(in oklab, var(--o-bad) 40%, var(--o-surface)); --warn: color-mix(in oklab, var(--o-warn) 40%, var(--o-surface)); --good: color-mix(in oklab, var(--o-good) 40%, var(--o-surface)); }
+  .sheet { max-width: 600px; margin: 0 auto; padding: 28px 40px 32px; background: var(--surface); border-radius: var(--r-md); overflow-wrap: anywhere; }
+  .sheet > * + * { margin-top: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; font-size: 15px; line-height: 20px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 5px; background: var(--primary); color: var(--on-primary); }
+  .no-pics .brand svg { background: none; outline: 1px dashed var(--line-press); outline-offset: -1px; } .no-pics .brand svg * { display: none; }
+  .mail h2 { font-size: 24px; line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; }
+  .mail h3 { font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .mail p { text-wrap: pretty; } .mail b { font-weight: var(--fw-strong); }
+  .mail a:not(.mbtn) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .mail p a:not(.mbtn) { padding-block: 3px; } .mail .soft { color: var(--text-muted); font-size: 14px; line-height: 21px; }
+  .mail .rule { padding-top: 16px; border-top: 1px solid var(--line); }
+  .mbtn { display: inline-block; padding: 12px 22px; border: 1px solid var(--primary); border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); line-height: 22px; text-align: center; text-decoration: none; }
+  .mbtn:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); }
+  .mbtn--plain { border-color: var(--line-press); background: var(--surface); color: var(--text); } .mbtn--plain:hover { background: var(--surface-2); }
+  .mbtns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px !important; }
+  .foot { max-width: 600px; margin: 0 auto; padding: 18px 40px 4px; color: var(--text-muted); font-size: 13px; line-height: 20px; } .foot p + p { margin-top: 6px; } .foot a { display: inline-block; padding-block: 3px; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; } .facts th, .facts td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .facts tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .facts th { width: 34%; padding-right: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .plain { margin: 0 auto; max-width: 680px; padding: var(--sp-2) 0; font-family: var(--font-mono); font-size: 14px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* The list of mails */
+  .inbox { margin: 0; padding: 0; list-style: none; } .inbox li + li { border-top: 1px solid var(--line); }
+  .line { display: grid; grid-template-columns: 8px minmax(0, 190px) minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: baseline; width: 100%; padding: 13px var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .line:hover { background: var(--wash-1); } .line:focus-visible { outline-offset: -3px; }
+  .line > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .line__dot { align-self: center; height: 8px; border-radius: 50%; } .is-new .line__dot { background: var(--primary); }
+  .is-new .line__from, .is-new .line__sub b { font-weight: var(--fw-strong); } .line__sub b { font-weight: var(--fw-regular); } .line__sub span, .line time { color: var(--text-muted); } .line time { font-size: var(--fs-13); }
+
+  /* The page a link opens */
+  .addr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .addr span { min-width: 0; overflow-wrap: anywhere; color: var(--text); } .addr svg { flex: none; }
+  .site { max-width: 520px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-12); min-height: 440px; } .site > * + * { margin-top: var(--sp-4); }
+  .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
+  .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
+  .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .sent { white-space: pre-line; overflow-wrap: anywhere; }
+
+  @media (max-width: 640px) {
+    body { padding: 0; background: var(--surface); } .win { border: 0; border-radius: 0; overflow: visible; }
+    .bar { padding: 4px 6px; } .head { padding: var(--sp-4) var(--sp-4) var(--sp-3); } .files { padding: 0 var(--sp-4) var(--sp-3); }
+    .from { grid-template-columns: auto minmax(0, 1fr); } .from time { grid-column: 2; padding: 0; white-space: normal; }
+    .mail { padding: 0 0 var(--sp-5); } .sheet { padding: 20px 20px 28px; border-radius: 0; } .foot { padding: 18px 20px 4px; } .mail h2 { font-size: 22px; line-height: 29px; }
+    .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
+    .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
+    .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+
+  /* Only this option */
+  .mail .from-day { margin-top: 8px; font-size: 18px; line-height: 27px; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+  .cmp th, .cmp td { padding: 10px 0 10px 16px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); }
+  .cmp th:first-child { padding-left: 0; color: var(--text-muted); } .cmp thead th { padding-block: 0 8px; border-top: 0; color: var(--text-muted); font-size: 14px; } .cmp thead th:last-child { color: var(--text); font-weight: var(--fw-strong); }
+  .cmp tr:last-child > * { border-bottom: 1px solid var(--line); } .cmp .is-new { font-weight: var(--fw-strong); }
+  .cmp .is-price td { padding-block: 12px; font-size: 24px; line-height: 30px; letter-spacing: -.016em; white-space: nowrap; } .cmp .is-price th { padding-top: 17px; } .cmp .is-price td:nth-child(2) { color: var(--text-muted); }
+  .cmp--sums th:first-child { color: var(--text); } .cmp--sums td, .cmp--sums thead th + th { text-align: right; white-space: nowrap; }
+  .ways { margin: 0; padding: 0; list-style: none; } .ways li { padding: 10px 0; border-top: 1px solid var(--line); } .ways li:last-child { border-bottom: 1px solid var(--line); } .ways b, .ways span { display: block; } .ways span { color: var(--text-muted); font-size: 15px; line-height: 22px; }
+  .mail h3 { margin-top: 24px !important; } .mail h3 + * { margin-top: 8px !important; }
+  @media (max-width: 640px) { .cmp th, .cmp td { padding-left: 12px; } .cmp .is-price td { font-size: 21px; } }
+</style>
+</head>
+<body>
+<main class="win" id="win"></main>
+<div class="ui-menu" id="looks" popover aria-label="How the reader shows it"></div>
+<script>
+/* ---- Parts every email here is made of ---- */
+const $ = (s, el = document) => el.querySelector(s), esc = ui.escape, win = $('#win');
+const MARK = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V8l12 12V8"/></svg>';
+const BRAND = `<div class="brand">${MARK}<span>Northside Office Supplies</span></div>`;
+const foot = (why) => `<div class="foot"><p>${why}</p><p>Northside Office Supplies, 14 Ferrier Lane, Geelong VIC 3220. Reply to this email or call 03 5550 0142.</p></div>`;
+const sheet = (body, why) => `<div class="sheet">${BRAND}${body}</div>${foot(why)}`;
+const link = (page, words) => `<a href="#${page}" data-go="${page}">${words}</a>`;
+const button = (page, words, plain) => `<a class="mbtn${plain ? ' mbtn--plain' : ''}" href="#${page}" data-go="${page}">${words}</a>`;
+const facts = (rows) => `<table class="facts"><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
+const END = '\n\n--\nNorthside Office Supplies\n14 Ferrier Lane, Geelong VIC 3220\n03 5550 0142';
+
+/* ---- The option: its emails, and the pages they lead to ---- */
+const US = { from: 'Northside Office Supplies', addr: 'prices@northside.example' };
+const strip = (t) => t.replace(/<[^>]+>/g, '');
+/* Old and new stand side by side. The first row is the price, then only what else is different, or stays on purpose. */
+const compare = (t) => `<table class="cmp${t.sums ? ' cmp--sums' : ''}"><thead><tr>${t.head.map((h) => `<th scope="col">${h || '<span class="ui-sr">What</span>'}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, n) => `<tr${!n && !t.sums ? ' class="is-price"' : ''}><th scope="row">${r[0]}</th><td>${r[1]}</td><td${r[1] === r[2] || /as before/.test(r[2]) ? '' : ' class="is-new"'}>${r[2]}</td></tr>`).join('')}</tbody></table>`;
+const ways = (list) => `<ul class="ways">${list.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`;
+const mail = (o) => ({ ...US, ...o,
+  html: sheet(`<h2>${o.title}</h2><p class="from-day">${o.day}</p>${compare(o.table)}${o.sum ? `<p>${o.sum}</p>` : ''}${o.reason ? `<h3>Why</h3><p>${o.reason}</p>` : ''}${o.ways ? `<h3>What you can do</h3>${ways(o.ways)}` : ''}<div class="mbtns">${button(o.page, o.button, o.quiet)}${o.button2 ? button(o.page2, o.button2, true) : ''}</div>${o.other ? `<p class="soft">${o.other}</p>` : ''}`, o.why),
+  text: `${o.title.toUpperCase()}\n${strip(o.day)}\n\n${o.table.rows.map((r) => `${r[0]}\n  ${o.table.head[1]}: ${strip(r[1])}\n  ${o.table.head[2]}: ${strip(r[2])}`).join('\n')}\n${o.sum ? `\n${strip(o.sum)}\n` : ''}${o.reason ? `\nWHY\n${strip(o.reason)}\n` : ''}${o.ways ? `\nWHAT YOU CAN DO\n${o.ways.map(([a, b]) => `- ${a}: ${b}`).join('\n')}\n` : ''}\n${o.button}:\nhttps://northside.example/${o.page}\n${o.button2 ? `\n${o.button2}:\nhttps://northside.example/${o.page2}\n` : ''}${o.other ? `\n${strip(o.other)}` : ''}${END}` });
+const ALWAYS = 'It goes out whatever you chose for other emails.';
+const COFFEE = { head: ['', 'Now', 'From 1 February'], rows: [['A month, with GST', '$58.00', '$64.00'], ['Service visit', 'Every second month', 'Every month'], ['Discount on beans', '10%', '10%, as before']] };
+const WAYS = [['Keep it: do nothing', 'You pay $64.00 a month from Monday 1 February.'], ['Keep the old price for a year', 'Pay 12 months at once, $696.00. That is $58.00 a month until 31 January 2028.'], ['Take the smaller machine', '$46.00 a month, for up to 40 cups a day.'], ['Cancel until Sunday 31 January', 'You pay $58.00 for January and nothing after it.']];
+const MAILS = [
+  mail({ id: 'up', time: 'Today, 9:00 am', subject: 'Coffee machine rental: $58.00 to $64.00 from 1 February', preview: 'To keep it, do nothing. You can also keep the old price for a year, or cancel.',
+    title: 'Your coffee machine rental goes from $58.00 to $64.00 a month', day: 'From <b>Monday 1 February 2027</b>. The payment on 1 January is still $58.00.', table: COFFEE, sum: 'For you that is <b>$72.00 more a year</b>.',
+    reason: 'We now check and clean the machine every month, because most repairs came from machines that waited longer. The last change of this price was in March 2024.', ways: WAYS, page: 'coffee', button: 'See your choices', other: 'Questions? Reply to this email. Our service team answers.', why: `You get this because the price of something you pay for changes. ${ALWAYS}` }),
+  mail({ id: 'list', time: 'Mon 21 Dec, 9:00 am', short: '21 Dec', subject: 'New prices from 18 January for 3 things you order', preview: 'An order like your last one costs $7.00 more. Today’s prices hold until 17 January.',
+    title: 'New prices for 3 things you order often', day: 'From <b>Monday 18 January 2027</b>. Orders placed before then keep today’s prices.', table: { sums: true, head: ['', 'Now', 'From 18 January'], rows: [['Copy paper A4, 5 reams', '$34.90', '$36.90'], ['Toner 117A, black', '$89.00', '$94.50'], ['Paper towels, 16 rolls', '$42.00', '$39.50']] },
+    sum: 'An order like your last one, on 2 December, goes from $200.80 to <b>$207.80</b>. Nothing else on your lists changes.', reason: 'Paper and toner cost us more since December. The new towels come from nearer by and cost less.', page: 'list', button: 'Order at today’s prices', other: `${link('all', 'All 214 new prices')} are on one page. This email shows only what you ordered in the last 6 months.`, why: `You get this because you order from us with an account. ${ALWAYS}` }),
+  mail({ id: 'agree', time: 'Fri 18 Dec, 9:00 am', short: '18 Dec', subject: 'Please answer by 28 February: document storage, $29.00', preview: 'The new price needs your yes. Without an answer the storage ends, and we bring your boxes back.',
+    title: 'Document storage: do you agree to $29.00 a month?', day: 'It is $24.00 now. Please answer by <b>Sunday 28 February 2027</b>.', table: { head: ['', 'Now', 'From 1 March'], rows: [['A month, with GST', '$24.00', '$29.00'], ['Boxes', 'Up to 20', 'Up to 20'], ['Getting a box back', '2 working days', 'Next working day']] },
+    reason: 'We moved the boxes to a building with fire protection, and the rent there is higher.', ways: [['You agree', 'It goes on without a break. The first payment of $29.00 is on Monday 1 March.'], ['You say no, or do not answer', 'The storage ends on Sunday 28 February. We bring your 14 boxes back for free.']], page: 'agree', button: 'Agree to $29.00 a month', page2: 'end', button2: 'No, end it', why: `You get this because your contract asks for your yes when the price changes. ${ALWAYS}` }),
+  mail({ id: 'down', time: 'Thu 17 Dec, 9:00 am', short: '17 Dec', subject: 'Shredding bin: $27.50 a month from 1 February, was $31.00', preview: 'You do not have to do anything. The lower price comes by itself.',
+    title: 'Your shredding bin gets cheaper: $27.50 a month', day: 'From <b>Monday 1 February 2027</b>. You do not have to do anything.', table: { head: ['', 'Now', 'From 1 February'], rows: [['A month, with GST', '$31.00', '$27.50'], ['Collected', 'Every 4 weeks', 'Every 4 weeks']] }, sum: 'For you that is $42.00 less a year.', page: 'bin', button: 'See your rentals', quiet: true, why: `You get this because the price of something you pay for changes. ${ALWAYS}` }),
+  mail({ id: 'soon', later: true, time: 'Mon 25 Jan, 9:00 am', subject: 'From next Monday: coffee machine rental $64.00', preview: 'Last days to keep the old price for a year, or to cancel.',
+    title: 'From Monday your coffee machine rental costs $64.00 a month', day: 'We wrote about this on 28 December. You can still change or cancel it until <b>Sunday 31 January</b>.', table: COFFEE, ways: WAYS, page: 'coffee', button: 'See your choices', other: 'This is the second and last email about this price.', why: `You get this because the price of something you pay for changes, and you have not chosen anything yet. ${ALWAYS}` }),
+];
+/* What is true now. Every page starts from here, so an old email never offers something that is over. */
+const NOW = { coffee: 'on', storage: '' };
+const BACK = '<button class="ui-btn" type="button" data-inbox>Back to the inbox</button>';
+const CHOICE = {
+  on: { label: 'Keep it, $64.00 a month', more: 'With a service visit every month', words: 'Keep it at $64.00', done: 'You keep the machine', p: 'It costs $64.00 a month from Monday 1 February.' },
+  year: { label: 'Keep the old price for a year, $696.00', more: '$58.00 a month until 31 January 2028, paid once on 1 February', words: 'Keep the old price', done: 'You keep $58.00 a month until 31 January 2028', p: '$696.00 are taken once, on Monday 1 February, from the card ending 4471. We write to you before the year ends.' },
+  small: { label: 'Take the smaller machine, $46.00 a month', more: 'Up to 40 cups a day. We swap it on Monday 1 February', words: 'Take the smaller machine', done: 'You get the smaller machine', p: 'We swap it on Monday 1 February between 8 am and noon. From then on it costs $46.00 a month.' },
+  off: { label: 'Cancel it', more: 'It works until Sunday 31 January. You pay nothing after January', words: 'Cancel the rental', done: 'The rental is cancelled', p: 'It works until Sunday 31 January. The last payment is $58.00 on Friday 1 January. We collect the machine on Monday 1 February.' },
+};
+const proof = (c) => arriveMail({ ...US, id: 'proof', time: 'Today, 2:33 pm', subject: `Your choice: ${c.done.replace(/^You/, 'you').replace(/^The/, 'the')}`, preview: c.p, html: sheet(`<h2>${c.done}</h2><p>${c.p}</p><p>You chose this today. ${link('coffee', 'Change it')} until Sunday 31 January.</p>`, 'You get this because you changed something you pay for. Keep it as your proof.'), text: `${c.done.toUpperCase()}\n\n${c.p}\n\nChange it until Sunday 31 January:\nhttps://northside.example/coffee${END}` });
+const coffee = () => (NOW.made ? `<h2>${CHOICE[NOW.coffee].done}</h2><p>${CHOICE[NOW.coffee].p}</p><p>You can change this until Sunday 31 January.</p><button class="ui-btn ui-btn--lg" type="button" id="again">Change it</button>`
+  : `<h2>Your coffee machine rental</h2><p>The price goes from $58.00 to $64.00 a month on Monday 1 February.</p><form novalidate><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What do you want to do">${Object.entries(CHOICE).map(([v, c]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${v}"${v === NOW.coffee ? ' checked' : ''}><span class="ui-choice__text"><span>${c.label}</span><span class="ui-small ui-muted">${c.more}</span></span></label>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--xl">${CHOICE[NOW.coffee].words}</button></form>`);
+const coffeeReady = (s) => { const f = $('form', s), a = $('#again', s); if (a) a.onclick = () => { NOW.made = false; paint(coffee(), coffeeReady, true); }; if (!f) return; const v = () => new FormData(f).get('w'); f.onchange = () => { $('.ui-btn--primary', f).textContent = CHOICE[v()].words; };
+  f.onsubmit = (e) => { e.preventDefault(); NOW.coffee = v(); NOW.made = true; proof(CHOICE[v()]); paint(done(CHOICE[NOW.coffee].done, `${CHOICE[NOW.coffee].p} We sent you an email that says so.`, BACK), null, true); }; };
+/* A link never agrees by itself, because mail scanners open links. The press on the page does. */
+const answer = (yes) => ({ url: 'storage', html: () => (NOW.storage ? done(NOW.storage === 'yes' ? 'You agreed to $29.00 a month' : 'Your document storage ends on Sunday 28 February', NOW.storage === 'yes' ? 'The first payment is on Monday 1 March 2027.' : 'We bring your 14 boxes back in the week before. You can change your mind until then: call 03 5550 0142.', BACK) : yes ? '<h2>Agree to $29.00 a month?</h2><p>For up to 20 boxes, from Monday 1 March 2027. You can end it any month.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="k">I agree to $29.00 a month</button>' : '<h2>End the document storage?</h2><p>It works until Sunday 28 February 2027. We bring your 14 boxes back for free, in the week before.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="k">End the storage</button>'),
+  ready: (s) => { const b = $('#k', s); if (b) b.onclick = () => { NOW.storage = yes ? 'yes' : 'no'; paint(PAGES.agree.html(), null, true); }; } });
+const PAGES = { coffee: { url: 'rentals/coffee-machine', html: coffee, ready: coffeeReady }, agree: answer(true), end: answer(false),
+  list: { url: 'order/usual', html: () => `<h2>Your usual order, at today’s prices</h2><p>These prices hold for orders until Sunday 17 January.</p>${facts([['2 x copy paper A4', '$69.80'], ['1 x toner 117A, black', '$89.00'], ['1 x paper towels', '$42.00'], ['<b>Total with GST</b>', '<b>$200.80</b>']])}<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="k">Order for $200.80</button>`, ready: (s) => { $('#k', s).onclick = () => paint(done('Ordered', 'It comes on Tuesday 29 December. The confirmation is on its way to your inbox.', BACK), null, true); } },
+  all: { url: 'prices/january-2027', html: () => `<h2>New prices from 18 January 2027</h2><p>214 of 3,860 things change. The ones you order come first.</p>${compare({ sums: true, head: ['', 'Now', 'From 18 January'], rows: [['Copy paper A4, 5 reams', '$34.90', '$36.90'], ['Toner 117A, black', '$89.00', '$94.50'], ['Paper towels, 16 rolls', '$42.00', '$39.50'], ['Copy paper A3, 3 reams', '$38.50', '$41.00'], ['Envelopes C5, box of 500', '$46.00', '$48.50']] })}<p class="ui-small ui-muted">5 of 214</p>` },
+  bin: { url: 'rentals', html: () => done('Your rentals', 'Shredding bin, $31.00 a month, $27.50 from Monday 1 February. Coffee machine, $58.00 a month, $64.00 from Monday 1 February.', BACK) } };
+const DEMO = { states: { default: {}, 'several-prices': { mail: 'list' }, 'needs-your-yes': { mail: 'agree' }, 'price-goes-down': { mail: 'down' }, reminder: { mail: 'soon' }, page: { page: 'coffee' }, 'old-email-opened': { before() { NOW.coffee = 'year'; NOW.made = true; }, page: 'coffee' } } };
+
+/* ---- The mail program and the browser around it. A real product builds none of this. ---- */
+const OTHERS = [
+  { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
+  { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
+];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
+const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
+const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
+const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
+const isDark = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface'); c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return d[0] + d[1] + d[2] < 330; };
+/* A plain-text mail: addresses become links, as every reader does. */
+const linked = (text) => esc(text).replace(/https:\/\/northside\.example\/([a-z0-9-]+)/g, (all, p) => (PAGES[p] ? `<a href="#${p}" data-go="${p}">${all}</a>` : all));
+
+function show(view, html) { now.view = view; win.innerHTML = html; }
+function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: true }); }
+
+/* Newest first, as the times on the emails say. */
+const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
+const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
+function inbox(quiet) {
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
+  if (!quiet) arrive();
+}
+
+function body(m) {
+  const plain = now.look === 'text' || !m.html;
+  return `<div class="mail${now.look === 'dark' && !isDark() ? ' is-dark' : ''}${now.look === 'no-pics' ? ' no-pics' : ''}"${plain && !m.html ? ' style="background:var(--surface)"' : ''}>${plain ? `<div class="${m.html ? 'plain' : 'letter'}">${m.html ? linked(m.text) : linked(m.text)}</div>` : m.html}</div>`;
+}
+function open(id, quiet) {
+  const m = byId(id); now.mail = m; seen.add(id);
+  if (!m.html && OTHERS.includes(m)) now.look = 'sent';
+  const menu = m.html && LOOKS.length > 1;
+  show('mail', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-inbox><i data-ui-icon="arrow-left"></i>Inbox</button><div class="bar__end">
+    ${menu ? `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="looks" data-ui-align="end"><span>View</span><i data-ui-icon="chevron-down sm"></i></button>` : ''}
+    <button class="ui-btn ui-btn--ghost" type="button" data-reply><i data-ui-icon="undo"></i>Reply</button></div></div>
+    <header class="head"><h1 tabindex="-1">${esc(m.subject)}</h1><div class="from"><span class="ui-avatar ui-avatar--${m.colour || 'mark'}">${m.av || 'N'}</span><div class="from__who"><b>${esc(m.from)}</b><small>${esc(m.addr)}</small></div><time>${m.time}</time></div></header>
+    ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
+    <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
+  document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
+  if (!quiet) arrive();
+}
+function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
+
+function go(id, quiet) {
+  const p = PAGES[id]; now.page = id;
+  show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
+}
+/* Draws the page again after an answer, and puts the focus on its title. */
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
+const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
+const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
+const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
+
+function reply(text, quiet) {
+  const m = now.mail, box = $('#answer');
+  box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
+}
+function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
+  const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
+  box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
+  if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
+}
+
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
+  if (t.matches('a')) e.preventDefault();
+  if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+});
+document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, first = MAILS[0].id, set = DEMO.states[s] || {};
+  now.look = { 'plain-text': 'text', 'dark-mode': 'dark', 'pictures-off': 'no-pics' }[s] || 'sent';
+  if (s === 'inbox') { open(first, true); seen.clear(); return inbox(true); }
+  open(set.mail || first, true); set.before?.();
+  if (set.page) go(set.page, true); if (set.reply !== undefined) reply(set.reply, true); if (set.replied) replied(set.replied, true); set.after?.();
+});
+</script>
+</body>
+</html>

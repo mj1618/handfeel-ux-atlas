@@ -3,7 +3,7 @@
 
 First choose a type from a short page. The next page asks only what that type needs.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Requests, projects, issues and documents that come in three to about eight types with different fields

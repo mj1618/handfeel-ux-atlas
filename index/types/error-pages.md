@@ -3,8 +3,8 @@
 
 See why a page did not open, and carry on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: error-pages/page-gone, error-pages/unsupported-browser.
+8 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: 404 page, page not found, 500 page, server error page, 403 page, access denied, permission denied, request access, forbidden, 503 page, maintenance page, service unavailable, error boundary, partial page error, something went wrong, offline page, 410 page, page gone, withdrawn page, content no longer available, this item was deleted, unpublished page, unsupported browser, browser not supported page, outdated browser, update your browser, old browser banner, device not supported, best on desktop, noscript message.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one block of a page with several sources failed: **Section error with retry** (`one-part-failed`). Everything else stays usable, and an older copy can fill the gap.
 - If the page exists but this person may not open it: **No-access page with request** (`not-allowed-ask`). They can switch account or ask a named person on the spot. If the page is secret, answer as not found.
 - If the whole app is closed for planned work: **Maintenance page with return time** (`down-for-work`). It says until when and opens by itself.
+- If people open links to things that somebody deleted, withdrew or replaced: **Removed content page** (`page-gone`). It says that the link is right and the thing is gone, and why. Not tested yet.
+- If the browser, device or screen cannot do what the page needs: **Unsupported browser notice** (`unsupported-browser`). It names what is missing and closes no more than that. Not tested yet.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Section error with retry | One source of several | All but one block | Try again, or older data | Yes, every minute | Not touched | Medium, for each block |
 | No-access page with request | No right to this page | Menu, account, request form | Switch account, or ask | When the owner answers | Only the note | Medium: needs a named owner |
 | Maintenance page with return time | Whole app closed | Return time and updates | Wait, or use the copy | Yes, checks every minute | Draft kept, saved later | High: runs elsewhere |
+| Removed content page | Deleted, withdrawn or replaced page | Menu, what it was, the reason | Open the replacement, or restore | Yes, once it is restored | Nothing typed yet | Medium: record each deletion |
+| Unsupported browser notice | Old browser, small screen, no camera | All, some or none of it | Update, or go on elsewhere | Yes, after the update | Nothing typed yet | Low: plain page, version list |
 
 ## Options
 
@@ -59,6 +63,16 @@ Shows who can let you in, and lets you ask or switch account right there. Best f
 Says until when, what still works, and opens by itself when it is over. Best for: Planned work and long overload of the whole service. Avoid when: It lasts a few seconds: retry in silence. Or only one part is down: say it there. In the test: You get a time and can plan. When the time slips, it says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/down-for-work.html)
 
+### 7. Removed content page (`page-gone`)
+
+Says what was here, who removed it, when and why, and opens what replaced it. Best for: Products where people share links to records, files and posts that somebody can delete, and sites that withdraw pages. Avoid when: You do not know whether it ever existed: answer as not found. If the content was private, do not name it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/page-gone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/page-gone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/page-gone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/page-gone.html)
+
+### 8. Unsupported browser notice (`unsupported-browser`)
+
+Says what this browser or screen lacks, how to update, and how to go on elsewhere. Best for: Web apps that need a recent browser, a camera, a big screen or another feature that not everybody has. Avoid when: The page only looks a little different. Then say nothing and let it work.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/unsupported-browser.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/unsupported-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/unsupported-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/unsupported-browser.html)
+
 ## Pitfalls
 
 - A joke, a big 404 or "Oops" where the reason should be.
@@ -75,6 +89,8 @@ Says until when, what still works, and opens by itself when it is over. Best for
 - A status or toast that covers the button people need next, above all on a phone.
 - A failed block with no way to report it. After the second failure, offer support in the block.
 - A message about the last failure that still stands beside "saved". Clear it when it works.
+- “Page not found” for something that somebody deleted on purpose. People then think their link is wrong and look for it.
+- Blocking a browser by its name. Test for the feature that is missing, or a newer browser is turned away.
 
 ## Test results
 
@@ -105,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Need help blocks and help menus](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md), [Results, celebrations and error details](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=error-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.json

@@ -89,6 +89,7 @@ Two screens. The quote comes first: “Add from the product list” at the top, 
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md): Paste or scan many codes at once, then fix only the rows it could not match.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+- Alternative to [Product picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/order-entry/product-picker.md) in Order entry by staff: A dialog to search, tick products and versions, or scan them, then add all at once.
 
 ## Tested by agents, not by people
 

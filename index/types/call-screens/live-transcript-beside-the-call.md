@@ -75,6 +75,7 @@ Faces in one row on top with the buttons, 250 px in all; the transcript fills th
 - phone: The words fill the screen, faces shrink to a row.
 - tablet: Side by side in landscape, below each other in portrait.
 - tv: On a room screen: only the last lines, the record stays with each person.
+- Equivalent to [Video visit with notes beside](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-with-notes.md) in Patient registration and requests: The patient on the left, your note, the record and messages on the right.
 
 ## Also consider
 

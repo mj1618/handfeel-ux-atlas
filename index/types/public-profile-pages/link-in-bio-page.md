@@ -92,6 +92,7 @@ This is a phone page. The column fills the width with 16 px at the sides. The fi
 - [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md): A page full of work pictures, with the person in one slim line on top.
 - [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Digital business card with save button](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/digital-business-card.md) in Staff profile pages: Name, role and ways to reach; one press downloads the contact for your phone.
 
 ## Tested by agents, not by people
 

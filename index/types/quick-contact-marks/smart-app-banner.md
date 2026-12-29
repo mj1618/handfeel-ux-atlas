@@ -68,9 +68,11 @@ This is the phone form. In the demo three phones stand side by side on a wide sc
 - desktop: No strip. Badges and a QR code in the footer or on the app page. See [App store badges](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
 - phone: For a link in a message: ask once before the page. See [Open in app or continue in browser](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
 - tablet: The same strip, only when the app has a tablet form.
+- Equivalent to [Download button for this device](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.
 
 ## Also consider
 
 - [Open in app or continue in browser](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-in-app-page.md): A link asks once: open this booking in the app, or continue here in the browser?
 - [App store badges](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/app-store-badges.md): Two known buttons lead to the stores; on a computer a QR code brings you to your phone.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Install box with pictures (PWA)](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-box-with-pictures.md) in Download pages: The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe.

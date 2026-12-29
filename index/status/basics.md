@@ -174,7 +174,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | National ID or passport number field `national-id-field` | component | 46 | built | `id-number-fields` | 5 of 6 | Type a government number that is checked and kept hidden |
 | Add button that becomes a counter `quantity-add-button` | component | 46 | built | `cart-pay-buttons` | 1 of 2 | Add once, then change the amount in the same place |
 | Search in one place `scoped-search` | component | 46 | built | `search-boxes` | 1 of 5 | Choose where to look before searching |
-| Sensitive personal question `sensitive-question` | component | 46 | mapped |  | 0 of 6 | Ask about gender, origin or health with a reason and a way out |
+| Sensitive personal question `sensitive-question` | component | 46 | built | `surveys` | 1 of 6 | Ask about gender, origin or health with a reason and a way out |
 | Signature field `signature-fields` | component | 46 | built | `signature-fields` | 7 of 7 | Sign with a drawing, a typed name or a picture |
 | Team or group picker `team-picker` | component | 46 | built | `comboboxes` | 1 of 3 | Choose a whole team or group instead of one person |
 | On, off or default `three-state-switch` | component | 46 | built | `checkboxes-switches` | 1 of 3 | A third state for inherited or not answered yet |
@@ -199,8 +199,8 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Slider with stops `snap-slider` | component | 44 | built | `number-fields` | 1 of 3 | A slider that settles on marked values |
 | Colour theme picker `theme-colours` | component | 44 | reviewed | `colour-pickers` | 2 of 3 | Choose a finished set of colours |
 | Timed switch `timed-switch` | component | 44 | reviewed | `checkboxes-switches` | 1 of 1 | Turns a thing on for a while, then off by itself |
-| Field in several languages `translated-field` | component | 44 | mapped |  | 0 of 3 | Keep one text in each language |
-| Formula field `formula-field` | component | 43 | mapped |  | 0 of 10 | Write a formula from fields and functions |
+| Field in several languages `translated-field` | component | 44 | built | `text-fields` | 1 of 3 | Keep one text in each language |
+| Formula field `formula-field` | component | 43 | built | `code-editors` | 2 of 12 | Write a formula from fields and functions |
 | Icon picker `icon-picker` | component | 43 | built | `emoji-icon-pickers` | 2 of 3 | Choose an icon for a thing you made |
 | Question grid `matrix-question` | component | 43 | reviewed | `choice-lists` | 1 of 3 | Same answers for many questions |
 | Contrast checker `contrast-check` | component | 42 | reviewed | `colour-pickers` | 1 of 3 | Says whether text can be read on its colour |
@@ -211,7 +211,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Week picker `week-picker` | component | 42 | reviewed | `date-ranges` | 0 of 2 | Pick a whole week |
 | Up and down vote `vote-control` | component | 41 | built | `social-posts` | 3 of 4 | Push good things up and poor ones down |
 | Approximate date field `approximate-date-field` | component | 40 | built | `date-time-fields` | 1 of 3 | Give only a year or month when the day is unknown |
-| Code field `code-field` | component | 40 | mapped |  | 0 of 3 | Type a few lines of code or settings with checks |
+| Code field `code-field` | component | 40 | built | `code-editors` | 3 of 3 | Type a few lines of code or settings with checks |
 | Location question `location-question` | component | 40 | mapped |  | 0 of 3 | Say where something happened |
 | Job, school or employer field `occupation-field` | component | 40 | mapped |  | 0 of 1 | Pick from a huge list that never has everything |
 | Paste many values `paste-many-values` | component | 40 | mapped |  | 0 of 1 | Paste lines and see each one parsed |
@@ -222,7 +222,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Slide to confirm `slide-to-confirm` | component | 40 | reviewed | `confirmations-on-phone` | 0 of 2 | Drag a handle all the way to commit |
 | State label for issues `state-label-for-issues` | element | 40 | built | `status-labels` | 0 of 0 | Colour and icon of a state |
 | Swap button `swap-button` | element | 40 | built | `single-job-buttons` | 1 of 1 | Exchanges two values, such as from and to |
-| Title and pronouns field `title-pronouns-field` | component | 40 | mapped |  | 0 of 2 | Ask how somebody wants to be addressed |
+| Title and pronouns field `title-pronouns-field` | component | 40 | built | `personal-details-fields` | 1 of 2 | Ask how somebody wants to be addressed |
 | Show and hide toggle `visibility-toggle` | element | 40 | built | `single-job-buttons` | 1 of 3 | Keeps a thing but takes it out of view |
 | Picture with hotspots `image-hotspots` | component | 39 | built | `product-zoom` | 3 of 9 | Points on a picture that open details |
 | Ranking question `ranking-question` | component | 39 | reviewed | `choice-lists` | 1 of 4 | Put things in order of liking |

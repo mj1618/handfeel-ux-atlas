@@ -3,7 +3,7 @@
 
 A few very large numbers that update by themselves, for a screen on the wall.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen

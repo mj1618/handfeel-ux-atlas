@@ -78,5 +78,5 @@ Tabs in one row that scrolls and fades at the side, picture edge to edge, line w
 ## Also consider
 
 - [Grid of pictures](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/grid-of-pictures.md): Large pictures in two columns; scroll to see them while price and button stay beside.
-- [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
+- [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.

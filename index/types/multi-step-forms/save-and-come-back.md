@@ -93,3 +93,4 @@ One column. The button on top stays, the saved time goes. Way out: email, code, 
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md): A list of tasks with a status each; do them in any order and come back later.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.

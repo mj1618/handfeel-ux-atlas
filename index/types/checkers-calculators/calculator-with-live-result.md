@@ -92,6 +92,7 @@ One column, inputs first. The figure sits in a bar at the bottom with See detail
 - [Instant quote form](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/instant-quote-form.md) in Quotes and approvals by customers: Answer a few questions and watch a price range get narrower beside them.
 - [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Estimate while you answer](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms/estimate-while-you-answer.md) in Enquiry and quote request forms: A price range narrows with each answer. Your email comes last, only to keep it.
+- Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
 
 ## Tested by agents, not by people

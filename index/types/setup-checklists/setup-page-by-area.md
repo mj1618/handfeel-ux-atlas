@@ -3,7 +3,7 @@
 
 Areas on the left with their progress, the tasks of one area on the right.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
 Rebuild it with the product's own components. 
 
 - Best for: Larger setups of 8 to 20 tasks, done over days or by different people.

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel online check-in with door code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.lock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 24px; margin-bottom: 24px; border-radius: var(--r-lg); background: var(--surface-2); } .lock > * { grid-column: 1; } .digits { grid-column: 2; grid-row: 1 / 4; display: flex; gap: 6px; font: var(--fw-strong) 32px/52px var(--font-mono); } .digits span { width: 42px; text-align: center; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); } .is-open { background: color-mix(in oklab, var(--good) 10%, var(--surface)); }
+.lock h2 { font-size: 20px; line-height: 28px; } .jobs details { border-top: 1px solid var(--line); } .jobs details:last-child { border-bottom: 1px solid var(--line); } .jobs summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 8px 4px; cursor: pointer; list-style: none; } .jobs summary::-webkit-details-marker { display: none; } .jobs summary small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; } .mark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border); } .is-ok .mark { border: 0; background: var(--good); color: var(--surface); } .in { padding: 4px 4px 24px 40px; } .ids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .lock { grid-template-columns: minmax(0, 1fr); padding: 20px; } .digits { grid-column: 1; grid-row: auto; margin-top: 12px; } .in { padding-left: 4px; } .ids { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page" style="max-width:760px"><header class="top"><h1>Your stay at Harbour View Hotel</h1><p>Mon 4 to Wed 6 January, 2 nights, double room for Tess and Daniel Moran</p></header>
+<section class="lock" id="lock" aria-live="polite"></section>
+<div class="jobs" id="jobs"></div><p class="fine" id="note" style="margin-top:16px">Do them in any order. Each is saved as soon as it is done. Rather not? Check in at the desk, 7 am to 10 pm.</p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const all = ['ready', 'door-code', 'room-not-ready'].includes(s), ok = { time: all || s === 'one-left', id: all, rules: all || s === 'one-left' }; let time = '4:00 pm', ids = all ? 2 : s === 'one-left' ? 1 : 0;
+const JOB = {
+  time: ['When will you arrive?', () => `Around ${time}`, 'The room is ready from 2 pm', () => `<div class="ui-field" style="max-width:280px"><label class="ui-label" for="arr">Arrival</label><span class="ui-select"><select id="arr">${['2:00 pm', '4:00 pm', '6:00 pm', '8:00 pm', 'After 10 pm'].map((x) => `<option ${x === time ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div><div class="acts"><button class="ui-btn ui-btn--primary" data-ok="time" type="button">Save arrival time</button></div>`],
+  id: ['Picture of an ID for each guest', () => '2 of 2 added. We delete them when you leave', () => s === 'picture-refused' && ids < 2 ? '<span style="color:var(--bad)">Tess: the picture is blurred. Please take it again</span>' : `Passport or driving licence, ${ids} of 2 added`, () => `<div class="ids">${['Tess Moran', 'Daniel Moran'].map((n, i) => i < ids ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${n}</p><p>Readable, valid until 2031</p></div></div>` : `<label class="ui-drop">${ui.icon('image')}<b>${n}</b><span>Take or choose a picture</span><input type="file" accept="image/*" aria-label="ID of ${n}" data-id></label>`).join('')}</div><p class="fine" style="margin-top:12px">The law asks hotels to see an ID. Only the front desk sees it. <button class="ui-link" type="button" data-sample>Use a sample picture</button></p>`],
+  rules: ['House rules and signature', () => 'Signed by Tess Moran', 'Quiet from 10 pm, no smoking, leave by 11 am', () => `<label class="ui-choice"><input class="ui-check" type="checkbox" id="agree"><span>I have read the house rules. If I smoke in the room, I pay $250.00.</span></label><div class="ui-field" style="margin-top:16px;max-width:360px"><label class="ui-label" for="sig">Your full name</label><input class="ui-input" id="sig" autocomplete="name"></div><div class="acts"><button class="ui-btn ui-btn--primary" data-ok="rules" type="button">Sign</button></div>`],
+};
+function lock() { const n = Object.values(ok).filter((x) => !x).length, L = $('#lock'), open = s === 'door-code' && !n; L.classList.toggle('is-open', open);
+  L.innerHTML = open ? `<h2>Room 214, second floor</h2><p>Type this at the main door and at your room. It works until Wed 6 January, 11 am.</p><p class="fine">Wi-Fi: HarbourGuest, no password. Lift to the right of the door.</p><div class="digits" aria-label="Door code 4 7 1 9">${[...'4719'].map((c) => `<span>${c}</span>`).join('')}</div>` : `<h2>${s === 'room-not-ready' ? 'Your room is still being cleaned' : n ? `${many(n, 'thing')} to do, then you get your door code` : 'All done. Go straight to your room'}</h2><p>${s === 'room-not-ready' ? 'We expect it at about 3:15 pm and text you the code then. You can leave your bags at the desk.' : n ? 'No waiting at the desk.' : 'Your room number and code appear here and come by text on <b>Monday 4 January, 2 pm</b>.'}</p><div class="digits" role="img" aria-label="Door code, not shown yet">${'<span>•</span>'.repeat(4)}</div>`; }
+function draw(open) { $('#jobs').innerHTML = Object.entries(JOB).map(([k, [t, yes, no, body]]) => `<details name="job" data-k="${k}" class="${ok[k] ? 'is-ok' : ''}" ${open === k ? 'open' : ''}><summary><span class="mark">${ok[k] ? ui.icon('check', 'sm') : ''}</span><span><b>${t}</b><small>${ok[k] ? yes() : typeof no === 'function' ? no() : no}</small></span>${ui.icon('chevron-down', 'sm')}</summary><div class="in">${body()}</div></details>`).join(''); lock(); }
+const finish = (k) => { ok[k] = true; const next = Object.keys(ok).find((x) => !ok[x]); draw(next); const el = $(`[data-k="${next || k}"] summary`); el.focus(); ui.settle($('#jobs')); ui.say(next ? `Saved. ${JOB[next][0]}` : 'All done'); };
+const addId = () => { ids++; if (ids > 1) finish('id'); else { draw('id'); $('[data-id]').focus(); ui.toast('Tess: picture is readable'); } };
+$('#jobs').addEventListener('change', (e) => { if (e.target.matches('[data-id]')) addId(); if (e.target.id === 'arr') time = e.target.value; });
+$('#jobs').addEventListener('click', (e) => { if (e.target.closest('[data-sample]')) { if (ids < 2) addId(); return; } const b = e.target.closest('[data-ok]'); if (!b) return; if (b.dataset.ok === 'rules') { if (!$('#agree').checked) { $('#agree').focus(); return ui.toast('Tick that you have read the rules', { kind: 'warn' }); } if (!fault($('#sig'), $('#sig').value.trim().includes(' ') ? '' : 'Type your first and last name')) return $('#sig').focus(); } finish(b.dataset.ok); });
+draw({ default: 'time', 'one-left': 'id', 'picture-refused': 'id' }[s]); if (all) $('#note').textContent = 'You can still change your arrival time.';
+</script>
+</body>
+</html>

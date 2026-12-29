@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project budget: spent, promised, still to come and left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.ans { display: grid; gap: var(--sp-3); } .ans__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .ans__t b { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.bb { position: relative; margin: 26px 0 0; } .bb__b { display: flex; height: 28px; border-radius: 8px; overflow: hidden; background: color-mix(in oklab, var(--text) 8%, var(--surface)); } .bb__b i { flex: none; height: 100%; border-right: 2px solid var(--surface); } .bb__b i:last-child { border: 0; }
+.s { background: var(--primary); } .p { background: color-mix(in oklab, var(--primary) 50%, var(--surface)); } .c { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--primary) 60%, var(--surface)) 0 2px, color-mix(in oklab, var(--primary) 14%, var(--surface)) 2px 7px); } .l { background: color-mix(in oklab, var(--text) 8%, var(--surface)); } .o { background: var(--bad); }
+.mk { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); } .mk span { position: absolute; bottom: 100%; right: -1px; padding-bottom: 1px; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-weight: var(--fw-medium); } .mk--w { background: none; border-left: 2px dashed var(--text-muted); box-shadow: none; } .mk--w span { color: var(--text-muted); font-weight: var(--fw-regular); right: auto; left: -2px; transform: translateX(-50%); }
+.lg { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); margin: var(--sp-2) 0 0; } .lg div { display: grid; grid-template-columns: 12px auto; gap: 0 8px; align-items: center; } .lg i { width: 12px; height: 12px; border-radius: 3px; } .lg dt { color: var(--text-muted); font-size: var(--fs-13); } .lg dd { grid-column: 2; margin: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.bt { width: 100%; border-collapse: collapse; } .bt :is(th, td) { padding: 0 0 0 16px; height: 44px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); white-space: nowrap; } .bt :is(th, td):first-child { text-align: left; padding-left: 0; white-space: normal; } .bt thead th { height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-color: var(--line-press); }
+.bt tfoot :is(th, td) { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 0; } .bt .sub th { padding-left: 28px; color: var(--text-muted); } .bt .sub td { color: var(--text-muted); } .bt .end { font-weight: var(--fw-strong); } .bt .is-bad { color: var(--bad); }
+.op { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 6px 6px 0; margin: 0; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; border-radius: var(--r-sm); } .op svg { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } .op[aria-expanded=true] svg { transform: rotate(90deg); }
+.bt .ui-input { width: 92px; text-align: right; } .bt .m { display: none; }
+@media (max-width: 760px) {
+  .bt, .bt tbody, .bt tfoot { display: block; } .bt thead { display: none; } .bt tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 0; border-bottom: 1px solid var(--line); } .bt :is(th, td), .bt :is(th, td):first-child { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: auto; min-height: 28px; padding: 2px 0; border: 0 !important; } .bt th { grid-column: 1 / -1; } .bt td:nth-child(odd) { padding-left: 14px; } .bt .m { display: inline; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .bt .sub th { padding-left: 0; } .bt .sub { padding-left: 22px; } .bt .e .m { display: none; } .bt .e { justify-content: flex-end; } .op { min-height: 40px; } .bt .ui-input { width: 110px; } .lg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .mk--w span { transform: translateX(-88%); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Budget: New customer portal</h1><p>2 November to 26 January. Counted this morning, from hours, bills and orders.</p></div><div class="do" id="acts"><button class="ui-btn" data-ui-popover="warn"><i data-ui-icon="bell"></i><span id="warnl"></span></button><button class="ui-btn" id="change" data-ui-dialog="lim">Change the budget</button></div></header>
+  <div id="when" hidden class="ui-empty"><i data-ui-art="money"></i><h3>No budget yet</h3><p>Set one amount to start. You can share it out over phases later. Costs so far: $48,800.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="lim">Set a budget</button></div></div>
+  <div class="ui-stack ui-stack--lg" id="main"><section class="ans" id="ans" aria-live="polite"></section>
+  <section class="ui-stack"><span class="ui-segment" role="group" aria-label="Show the costs" id="seg" style="justify-self:start;align-self:start"><button aria-pressed="true" data-value="ph">By phase</button><button aria-pressed="false" data-value="who">By person or supplier</button></span>
+    <table class="bt"><thead><tr><th>Part</th><th>Budget</th><th>Spent</th><th>Promised</th><th>Still to come</th><th>At the end</th><th>Over or under</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+    <p class="ui-small ui-muted">Promised is ordered or agreed, but not billed. Still to come is an estimate: open a part to change it.</p></section></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="warn" popover><form class="ui-stack" id="wf"><div class="ui-field"><label class="ui-label" for="wp">Tell me when spent and promised reach</label><div class="ui-control" style="max-width:140px"><input class="ui-input ui-input--num" id="wp" inputmode="numeric"><span class="ui-control__affix">%</span></div><p class="ui-help" id="wh"></p></div><button class="ui-btn ui-btn--primary">Save</button></form></div>
+<dialog class="ui-dialog ui-dialog--sm" id="lim"><form method="dialog" id="lf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Budget for the whole project</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="lv">Amount without tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lv" inputmode="decimal" autofocus></div><p class="ui-help">More than the parts add up to is kept aside.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save budget</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const m = n => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const F = ['Research and design', 'Build', 'Move the customer data', 'Test and launch'];
+// phase, who, budget, spent, promised, still to come
+let L = [[0, 'Jonah Weiss', 12000, 13900, 0, 0], [0, 'Ailsa McKinnon', 6000, 5500, 0, 0], [1, 'Ailsa McKinnon', 14000, 9600, 0, 7100], [1, 'Dev Anand, contractor', 22000, 12300, 9800, 3700], [1, 'Jonah Weiss', 2000, 1500, 0, 1200], [1, 'Hosting and licences', 4000, 2900, 0, 1500], [2, 'Ferrow Data', 12000, 3100, 4800, 4000], [3, 'Ailsa McKinnon', 5000, 0, 0, 4600], [3, 'Jonah Weiss', 3000, 0, 0, 2800], [3, 'Hosting and licences', 2000, 0, 0, 2000]].map(([p, w, b, s, o, c], i) => ({ i, p: F[p], w, b, s, o, c }));
+let budget = 86000, warn = 80, by = 'ph', open = new Set(state === 'part-open' ? ['Build'] : []);
+if (state === 'within') L[3].c = 0, L[2].c = 2900; if (state === 'over') L.forEach(l => { l.s = Math.round(l.s * 1.35 + (l.p === F[3] ? l.c : l.o)); l.o = 0; l.c = l.p === F[3] ? 1200 : 0; });
+if (state === 'by-person') by = 'who';
+const add = (l, k) => l.reduce((s, x) => s + x[k], 0), end = l => add(l, 's') + add(l, 'o') + add(l, 'c');
+const diff = (b, e) => e > b ? `<span class="is-bad">${m(e - b)} over</span>` : e < b ? `${m(b - e)} under` : 'As planned';
+function head() {
+  const s = add(L, 's'), o = add(L, 'o'), c = add(L, 'c'), e = s + o + c, over = e - budget, full = Math.max(e, budget), pc = v => v / full * 100, used = Math.round((s + o) / budget * 100), at = budget * warn / 100, past = s > budget;
+  let room = budget; const cut = v => { const a = Math.min(v, Math.max(0, room)); room -= v; return a; }, S = cut(s), O = cut(o), C = cut(c);
+  $('#ans').innerHTML = `<div class="ans__t"><b class="${over > 0 ? 'is-bad' : ''}">${over > 0 ? `${m(over)} over` : over < 0 ? `${m(-over)} left` : 'Exactly on budget'}</b><span>${past ? `already spent over the budget of ${m(budget)}` : `expected at the end, of a budget of ${m(budget)}`}</span></div>
+    <div class="bb" role="img" aria-label="Spent ${m(s)}, promised ${m(o)}, still to come ${m(c)}, budget ${m(budget)}"><div class="bb__b"><i class="s" style="width:${pc(S)}%"></i>${O ? `<i class="p" style="width:${pc(O)}%"></i>` : ''}${C ? `<i class="c" style="width:${pc(C)}%"></i>` : ''}${over > 0 ? `<i class="o" style="width:${pc(over)}%"></i>` : ''}</div><div class="mk" style="left:${pc(budget)}%"><span>Budget</span></div>${warn < 100 ? `<div class="mk mk--w" style="left:${pc(at)}%"><span>Warning at ${warn}%</span></div>` : ''}</div>
+    <dl class="lg"><div><i class="s"></i><dt>Spent</dt><dd>${m(s)}</dd></div><div><i class="p"></i><dt>Promised</dt><dd>${m(o)}</dd></div><div><i class="c"></i><dt>Still to come</dt><dd>${m(c)}</dd></div>${over > 0 ? `<div><i class="o"></i><dt>Over the budget</dt><dd>${m(over)}</dd></div>` : `<div><i class="l"></i><dt>Left</dt><dd>${m(-over)}</dd></div>`}</dl>
+    <p class="ui-muted">${used}% is spent or promised. ${s + o >= at ? `You were told when it passed ${warn}%.` : `You get a message at ${warn}%, in ${m(at - s - o)}.`}</p>`;
+  $('#warnl').textContent = `Warning at ${warn}%`;
+  $('#foot').innerHTML = `${budget > add(L, 'b') ? `<tr style="font-weight:400"><th style="font-weight:400">Kept aside</th><td style="font-weight:400"><span class="m">Budget</span>${m(budget - add(L, 'b'))}</td><td></td><td></td><td></td><td></td><td></td></tr>` : ''}<tr><th>Whole project</th>${cells(L, budget)}</tr>`;
+}
+const cells = (l, b = add(l, 'b')) => `<td><span class="m">Budget</span>${m(b)}</td><td><span class="m">Spent</span>${m(add(l, 's'))}</td><td><span class="m">Promised</span>${m(add(l, 'o'))}</td><td><span class="m">To come</span>${m(add(l, 'c'))}</td><td class="end"><span class="m">At the end</span>${m(end(l))}</td><td class="e"><span class="m">Over or under</span><span>${diff(b, end(l))}</span></td>`;
+function rows() {
+  const k = by === 'ph' ? 'p' : 'w', sub = by === 'ph' ? 'w' : 'p', g = [...new Set(L.map(x => x[k]))];
+  $('#rows').innerHTML = g.map(n => { const l = L.filter(x => x[k] === n), o = open.has(n); return `<tr data-g="${h(n)}"><th scope="row"><button class="op" data-o="${h(n)}" data-k="${h(n)}" aria-expanded="${o}">${icon('chevron-right', 'sm')}${h(n)}</button></th>${cells(l)}</tr>${o ? l.map(x => `<tr class="sub" data-i="${x.i}"><th scope="row">${h(x[sub])}</th><td><span class="m">Budget</span>${m(x.b)}</td><td><span class="m">Spent</span>${m(x.s)}</td><td><span class="m">Promised</span>${m(x.o)}</td><td><span class="m">To come</span><input class="ui-input ui-input--sm ui-input--num" inputmode="decimal" aria-label="Still to come, ${h(x.p)}, ${h(x.w)}" value="${x.c.toLocaleString('en-AU')}"></td><td class="end"><span class="m">At the end</span>${m(end([x]))}</td><td class="e"><span class="m">Over or under</span><span>${diff(x.b, end([x]))}</span></td></tr>`).join('') : ''}`; }).join('');
+}
+// after a change only the figures are written again, so the field keeps its cursor
+function figures() { head(); const k = by === 'ph' ? 'p' : 'w', put = (tr, html, skip) => { const t = document.createElement('tr'); t.innerHTML = html; [...t.children].forEach((c, i) => { if (i !== skip) tr.children[i + 1].innerHTML = c.innerHTML; }); }; $$('#rows [data-g]').forEach(tr => put(tr, cells(L.filter(x => x[k] === tr.dataset.g)))); $$('#rows [data-i]').forEach(tr => put(tr, cells([L[tr.dataset.i]]), 3)); }
+$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) { open.has(b.dataset.o) ? open.delete(b.dataset.o) : open.add(b.dataset.o); keep(rows); } });
+$('#rows').addEventListener('change', e => { const x = L[e.target.closest('[data-i]').dataset.i], v = +e.target.value.replace(/[$,\s]/g, ''), old = x.c, el = e.target; if (!isFinite(v) || v < 0 || el.value.trim() === '') { ui.write(el, old.toLocaleString('en-AU')); ui.toast('Type an amount, such as 3,700', { kind: 'bad' }); return; } if (v === old) return; x.c = v; ui.write(el, v.toLocaleString('en-AU')); figures(); ui.toast(`${x.w}: ${m(v)} still to come`, { action: 'Undo', onAction() { x.c = old; rows(); head(); } }); });
+$('#rows').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+$('#seg').addEventListener('ui:change', e => { by = e.detail.value; open.clear(); rows(); });
+$('#warn').addEventListener('toggle', () => { $('#wp').value = warn; help(); }); const help = () => { const v = +$('#wp').value; $('#wh').textContent = v > 0 && v <= 150 ? `That is ${m(budget * v / 100)}. Imogen Kerr gets it too.` : 'A whole number from 1 to 150'; }; $('#wp').addEventListener('input', help);
+$('#wf').addEventListener('submit', e => { e.preventDefault(); const v = +$('#wp').value; if (!(v > 0 && v <= 150)) return $('#wp').focus(); warn = Math.round(v); ui.hide($('#warn')); head(); });
+$('#lim').addEventListener('ui:open', () => { $('#lv').value = budget ? budget.toLocaleString('en-AU') : ''; });
+$('#lf').addEventListener('submit', e => { const v = +$('#lv').value.replace(/[$,\s]/g, ''); if (!(v > 0)) { e.preventDefault(); $('#lv').setAttribute('aria-invalid', 'true'); return $('#lv').focus(); } const old = budget; budget = v; empty(false); head(); ui.toast(`Budget is now ${m(v)}`, { action: 'Undo', onAction() { budget = old; head(); } }); });
+const empty = on => { $('#when').hidden = !on; $('#main').hidden = $('#acts').hidden = on; };
+rows(); head(); $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); empty(state === 'no-budget');
+</script>
+</body>
+</html>

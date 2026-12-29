@@ -96,3 +96,4 @@ The paperclip opens a sheet from the bottom with camera, photos and files. The t
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
 - Alternative to [Attachment strip](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/attachment-strip.md) in File and document lists: Small chips under a message or record; the rest waits behind +5.
+- Alternative to [Video message in the chat](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/video-message.md) in Special messages in a chat: Record yourself or the screen in the chat, look at it, send it; it plays in place.

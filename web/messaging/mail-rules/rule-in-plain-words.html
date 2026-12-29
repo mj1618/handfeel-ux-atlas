@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule written in plain words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 820px; }
+  #say { min-height: 76px; field-sizing: content; font-size: var(--fs-16); line-height: 24px; resize: none; }
+  .tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .tries .ui-btn { height: auto; min-height: 32px; padding-block: 5px; white-space: normal; text-align: left; }
+  .got { margin-top: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .got dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px 12px; margin: 0; padding: var(--sp-4) var(--sp-5); align-items: baseline; }
+  .got dt { color: var(--text-muted); } .got dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .got dd .ui-token { white-space: normal; height: auto; min-height: 28px; } .got .ui-select { width: auto; }
+  .q { display: grid; gap: 10px; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); } .q p { margin: 0; font-weight: var(--fw-medium); } .q div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .try__head { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; padding: 10px var(--sp-5); background: var(--surface-2); border-top: 1px solid var(--line); }
+  .m { display: grid; grid-template-columns: 20px 140px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 44px; padding: 6px var(--sp-3) 6px var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 19px; }
+  .m > * { min-width: 0; overflow-wrap: anywhere; } .m .ui-icon { color: var(--text-muted); } .m.is-in .ui-icon { color: var(--accent); } .m:not(.is-in) > span { color: var(--text-muted); } .m.is-in > span:nth-of-type(1) { font-weight: var(--fw-medium); }
+  .foot { display: flex; gap: var(--sp-2) var(--sp-3); align-items: center; flex-wrap: wrap; position: sticky; bottom: 0; margin-top: var(--sp-3); padding: 12px 0; background: var(--surface); } .foot .ui-choice { flex: 1 1 260px; }
+  @media (max-width: 640px) { .got dl { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: var(--sp-4); } .got dd { margin-bottom: 8px; } .m { grid-template-columns: 20px minmax(0, 1fr) auto; padding-left: var(--sp-4); } .m > span:nth-of-type(2) { grid-column: 2; grid-row: 2; } .m > .ui-btn { grid-row: 1 / 3; grid-column: 3; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-field"><label class="ui-label" for="say" style="font-size:var(--fs-16)">What should happen to which mail?</label>
+    <textarea class="ui-textarea" id="say" rows="2" aria-describedby="say-h" placeholder="Put invoices in Invoices and mark them as read"></textarea>
+    <p class="ui-help" id="say-h">Write it as you would tell a colleague. Nothing happens until you turn it on.</p></div>
+  <div class="tries" id="tries" aria-label="Examples"></div>
+  <section class="got" id="got" aria-label="How it was understood"></section>
+  <div class="foot" id="foot" data-ui-foot><label class="ui-choice"><input class="ui-check" type="checkbox" id="past" checked><span id="past-t"></span></label><button class="ui-btn ui-btn--primary" id="on">Turn on this rule</button></div>
+</main>
+<script>
+(() => {
+  // the same mailbox in every option: Nora Whitfield, office manager at Harlow Supplies
+  const MAIL = [
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Order #4182: when will the chairs arrive?', '9:12 am', 0],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Invoice TP-3381 for December', '8:40 am', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delivered: 4 parcels to Geelong', '8:05 am', 0],
+    ['Officemart', 'offers@officemart.example', 'Up to 40% off desks until Thursday', '7:30 am', 0],
+    ['Priya Raman', 'priya@harlow.example', 'Roster for January', 'Sun', 1],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Reminder: invoice TP-3290 is due on 4 January', 'Sun', 0],
+    ['Brightwater Energy', 'accounts@brightwater.example', 'Your invoice for November', 'Sat', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Out for delivery: 4 parcels to Geelong', 'Sat', 0],
+    ['Tom Ashdown', 'tom@kingsleyrowe.example', 'Quote for 24 sit-stand desks', 'Fri', 1],
+    ['Telford Paper', 'orders@telfordpaper.example', 'We have packed your order TP-9914', 'Thu', 0],
+    ['Officemart', 'offers@officemart.example', 'Last chance: free delivery on chairs', 'Thu', 0],
+    ['Cleanline Services', 'office@cleanline.example', 'Invoice 7715, window cleaning', 'Wed', 1],
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Re: Invoice INV-2046, wrong company name', 'Wed', 0],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delayed: 1 parcel to Ballarat', 'Tue', 0],
+  ].map(([name, addr, subject, when, file], id) => ({ id, name, addr, subject, when, file: !!file }));
+  const esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const $ = (id) => document.getElementById(id), say = $('say');
+  const START = 'Put invoices from suppliers in Invoices and mark them as read, but not reminders';
+  const TRIES = [START, 'Move deliveries to Deliveries', 'Delete offers from Officemart', 'Star everything from customers'];
+  const has = (re) => (m) => re.test(m.subject), from = (re) => (m) => re.test(`${m.name} ${m.addr}`);
+  const WHO = [
+    [/\bsuppliers?\b/i, 'from suppliers', from(/telford|brightwater|cleanline|northline|officemart/i), 'Telford Paper, Brightwater Energy, Cleanline and 2 more'],
+    [/\b(customers?|clients?)\b/i, 'from customers', from(/banksia|kingsley/i), 'Banksia Dental, Kingsley Rowe'],
+    [/\b(colleagues?|my team|staff)\b/i, 'from colleagues', from(/@harlow\./i)],
+    ...[...new Set(MAIL.map((m) => m.name))].map((n) => [new RegExp(`\\b${n.split(' ')[0]}\\b`, 'i'), `from ${n}`, (m) => m.name === n])];
+  const WHAT = [
+    [/\b(invoices?|bills?)\b/i, '“invoice” in the subject', has(/invoice/i)], [/\breminders?\b/i, 'reminders', has(/reminder/i)],
+    [/\b(offers?|deals?|sales|adverts?|promotions?)\b/i, 'offers', has(/% off|last chance|free delivery/i)], [/\b(deliver(y|ies)|parcels?)\b/i, 'deliveries', has(/deliver(ed|y:)|parcel|packed/i)],
+    [/\bquotes?\b/i, '“quote” in the subject', has(/quote/i)], [/\brosters?\b/i, '“roster” in the subject', has(/roster/i)], [/\b(attachments?|files?|pdfs?)\b(?! )?/i, 'with a file', (m) => m.file]];
+  const FOLDERS = ['Invoices', 'Deliveries', 'Reading', 'Suppliers', 'Archive'];
+  const find = (list, text) => list.filter((x) => x[0].test(text));
+
+  function read(text) {
+    const cut = text.split(/\b(?:but not|except(?: for)?|apart from|unless)\b/i), main = cut[0], not = cut.slice(1).join(' , ');
+    // the folder is not a condition: "in Invoices" must not count as "invoices"
+    let folder = null, rest = main.replace(/\b(?:in|into|to)\s+(?:the\s+|my\s+|a folder called\s+)?["“]?([A-Z][\w-]+)["”]?(?:\s+folder)?/, (all, f) => { folder = f; return ' '; });
+    const acts = [];
+    if (/\b(delete|bin|throw away)\b/i.test(rest)) acts.push(['bin', 'delete']);
+    else if (folder) acts.push(['move', folder]); else if (/\barchive\b/i.test(rest)) acts.push(['move', 'Archive']);
+    if (/\bas read\b|\bmark\b.*\bread\b/i.test(rest)) acts.push(['read', 'mark as read']);
+    if (/\bstar\b/i.test(rest)) acts.push(['star', 'add a star']);
+    const mail = (rest.match(/\bforward\b.*?(\S+@\S+\.\w+)/i) || [])[1]; if (mail) acts.push(['forward', `forward to ${mail}`]);
+    const groups = rest.split(/\balso\b/i).map((g) => ({ who: find(WHO, g), what: find(WHAT, g) })).filter((g) => g.who.length || g.what.length);
+    if (!groups.length && /\b(everything|all (my )?mail)\b/i.test(rest)) groups.push({ who: [[0, 'every message', () => true]], what: [] });
+    const nots = [...find(WHO, not), ...find(WHAT, not)];
+    return { groups, nots, acts, fits: (m) => groups.some((g) => (!g.who.length || g.who.some((w) => w[2](m))) && (!g.what.length || g.what.some((w) => w[2](m)))) && !nots.some((n) => n[2](m)) };
+  }
+  let now, shown = 6;
+  function draw() {
+    const text = say.value.trim(); now = read(text); const { groups, nots, acts } = now, hits = MAIL.filter(now.fits), ready = groups.length && acts.length;
+    $('tries').hidden = !!text; $('got').hidden = !text; $('foot').hidden = !ready || !hits.length && !ready;
+    if (!text) return;
+    const move = acts.find((a) => a[0] === 'move'), go = move ? move[1] : acts[0] ? acts[0][1] : '';
+    const list = [...MAIL].sort((a, b) => now.fits(b) - now.fits(a) || a.id - b.id), near = list.slice(0, Math.max(shown, hits.length + 2));
+    $('got').innerHTML = `<dl><dt>When</dt><dd>${groups.map((g) => [...g.what, ...g.who].map((x) => `<span class="ui-token"${x[3] ? ` data-ui-tip="${esc(x[3])}"` : ''}>${esc(x[1])}</span>`).join('')).join('<span>or</span>') || '<span class="ui-muted">not clear yet</span>'}</dd>
+      ${nots.length ? `<dt>But not</dt><dd>${nots.map((x) => `<span class="ui-token">${esc(x[1])}</span>`).join('')}</dd>` : ''}
+      <dt>Do</dt><dd>${acts.map((a) => a[0] === 'move' ? `<label for="to">move to</label><span class="ui-select ui-select--sm"><select id="to">${[...new Set([...FOLDERS, a[1]])].map((f) => `<option value="${esc(f)}"${f === a[1] ? ' selected' : ''}>${esc(f)}${FOLDERS.includes(f) ? '' : ' (new)'}</option>`).join('')}</select></span>` : `<span class="ui-token">${esc(a[1])}</span>`).join('') || '<span class="ui-muted">not clear yet</span>'}</dd></dl>
+      ${!groups.length ? '<div class="q"><p>Which messages do you mean?</p><div><button class="ui-btn ui-btn--sm" data-add="invoices">Invoices</button><button class="ui-btn ui-btn--sm" data-add="offers">Offers</button><button class="ui-btn ui-btn--sm" data-add="deliveries">Deliveries</button><button class="ui-btn ui-btn--sm" data-add="everything from suppliers">Everything from suppliers</button></div></div>'
+        : !acts.length ? '<div class="q"><p>What should happen to them?</p><div><button class="ui-btn ui-btn--sm" data-act="Move">Move to a folder</button><button class="ui-btn ui-btn--sm" data-act="read">Mark as read</button><button class="ui-btn ui-btn--sm" data-act="star">Star</button><button class="ui-btn ui-btn--sm" data-act="delete">Delete</button></div></div>'
+        : `<div class="try__head"><b>${hits.length ? `Would sort ${hits.length} of your last ${MAIL.length} messages` : `Fits none of your last ${MAIL.length} messages`}</b><span class="note">Press one that is wrong and the sentence changes</span></div>
+        ${near.map((m) => { const y = now.fits(m); return `<div class="m${y ? ' is-in' : ''}">${ui.icon(y ? 'check' : 'minus', 'sm')}<span>${esc(m.name)}</span><span>${esc(m.subject)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fix="${m.id}" aria-label="${y ? 'Leave this one alone' : 'Sort this one too'}: ${esc(m.subject)}">${y ? 'Not this' : 'This too'}</button></div>`; }).join('')}
+        ${near.length < MAIL.length ? `<div class="m"><button class="ui-btn ui-btn--ghost ui-btn--sm" style="grid-column:1/-1;justify-self:start" id="all">Show all ${MAIL.length}</button></div>` : ''}`}`;
+    $('past-t').textContent = hits.length ? `Also do this to the ${plural(hits.length, 'message')} already here` : 'Also do this to messages already here'; $('past').disabled = !hits.length;
+    ui.say(ready ? `Would sort ${hits.length} messages` : 'Something is not clear yet');
+  }
+  let t; say.oninput = () => { clearTimeout(t); t = setTimeout(draw, 350); };
+  const put = (text) => { ui.write(say, text); clearTimeout(t); draw(); };
+  $('tries').innerHTML = TRIES.map((x) => `<button class="ui-btn ui-btn--soft ui-btn--sm">${esc(x)}</button>`).join('');
+  $('tries').onclick = (e) => { const b = e.target.closest('button'); if (b) { put(b.textContent); say.focus(); } };
+  $('got').onchange = (e) => { if (e.target.id === 'to') { put(say.value.replace(/(\b(?:in|into|to)\s+(?:the\s+|my\s+)?)([A-Z][\w-]+)/, `$1${e.target.value}`)); $('to').focus(); } };
+  $('got').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'all') { shown = 99; draw(); return; }
+    if (b.dataset.add) { put(`${say.value.trim().replace(/[.,]$/, '')} ${b.dataset.add}`); say.focus(); return; }
+    if (b.dataset.act) { const v = say.value.trim(), low = v[0].toLowerCase() + v.slice(1); put({ Move: `Move ${low} to Invoices`, read: `Mark ${low} as read`, star: `Star ${low}`, delete: `Delete ${low}` }[b.dataset.act]); say.focus(); return; }
+    if (b.dataset.fix) {
+      const m = MAIL[b.dataset.fix], base = say.value.trim().replace(/[.,]$/, ''), y = now.fits(m), cut = base.split(/,?\s*\b(?:but not|except)\b/i);
+      if (y) put(cut.length > 1 ? `${base} or ${m.name}` : `${base}, but not from ${m.name}`);
+      else { // it was left out by an exception, or never included
+        const kept = cut.slice(1).join(' but not'), blocked = now.nots.some((n) => n[2](m)); 
+        const what = WHAT.find((w) => w[2](m) && !(blocked && now.nots.includes(w)));
+        const word = { '“invoice” in the subject': 'invoices', reminders: 'reminders', offers: 'offers', deliveries: 'deliveries', '“quote” in the subject': 'quotes', '“roster” in the subject': 'the roster', 'with a file': 'files' }[what && what[1]] || 'mail';
+        put(blocked ? cut[0] : `${cut[0]}, also ${word} from ${m.name}${kept ? `, but not${kept}` : ''}`);
+      }
+      const again = $('got').querySelector(`[data-fix="${m.id}"]`); (again || say).focus(); ui.toast(y ? `Changed: not from ${m.name}` : 'Changed the sentence to include it', { action: 'Undo', onAction() { put(base); } });
+    }
+  };
+  $('on').onclick = () => { const n = $('past').checked ? MAIL.filter(now.fits).length : 0; ui.toast(`Rule is on${n ? `, and ${plural(n, 'message')} sorted` : ''}`, { kind: 'good', action: 'Undo', onAction() {} }); $('on').textContent = 'Rule is on'; $('on').setAttribute('aria-disabled', 'true'); $('on').classList.add('ui-btn--done'); say.addEventListener('input', () => { $('on').textContent = 'Turn on this rule'; $('on').removeAttribute('aria-disabled'); $('on').classList.remove('ui-btn--done'); }, { once: true }); };
+  document.addEventListener('ui:state', () => { say.value = { start: '', unclear: 'Mail from Telford Paper', none: 'Move quotes from Officemart to Reading' }[ui.state] ?? START; draw(); });
+})();
+</script>
+</body>
+</html>

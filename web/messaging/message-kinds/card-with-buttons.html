@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card with facts and buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+.card { display: grid; gap: var(--sp-3); max-width: 440px; margin-top: 6px; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .card h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .card .ui-dl { margin: 0; } #end { display: grid; gap: var(--sp-3); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .acts:empty { display: none; }
+  .done { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); margin: 0; } .done svg { flex: none; } .done span { flex: 1 1 200px; min-width: 0; } .is-good svg { color: var(--good); } .is-bad svg { color: var(--bad); } .no { display: grid; gap: var(--sp-3); }
+  .rail { position: relative; margin: 6px calc(var(--sp-4) * -1) 0 0; } .strip { display: flex; gap: var(--sp-3); overflow-x: auto; margin: 0; padding: 2px var(--sp-4) var(--sp-2) 2px; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; } .strip li { display: flex; flex: 0 0 196px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); scroll-snap-align: start; } .strip li.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .strip .pic { display: block; width: 100%; aspect-ratio: 4 / 3; } .strip div { display: flex; flex: 1; flex-direction: column; gap: 2px; padding: var(--sp-3); } .strip b { overflow-wrap: anywhere; } .strip small { color: var(--text-muted); font-size: var(--fs-13); } .strip .ui-btn { margin-top: auto; } .strip small:last-of-type { margin-bottom: var(--sp-2); }
+  .move { display: flex; align-items: center; gap: var(--sp-2); margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .try { padding: 0 var(--sp-4) var(--sp-4); }
+</style>
+</head>
+<body>
+<main class="two">
+  <section><h1 class="cap">Facts and buttons</h1><p>One question, the facts to answer it, and the answer in the card</p><div class="stage"><header class="top"><i data-ui-icon="hash"></i><span class="ui-two"><h2>orders</h2><small>9 people</small></span></header><div class="feed" id="one" role="region" aria-label="Messages in orders"></div><div class="try"><button class="ui-btn ui-btn--sm" id="reset">Show the question again</button></div></div></section>
+  <section><h1 class="cap">Carousel of cards</h1><p>A few things to choose from, side by side in one message</p><div class="stage"><header class="top"><span class="ui-avatar ui-avatar--3" aria-hidden="true">RL</span><span class="ui-two"><h2>Rosa Lind</h2><small>Fieldhouse Supply</small></span></header><div class="feed" id="two" role="region" aria-label="Messages with Rosa Lind"></div></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5], camille: ['Camille Durand', 'CD', 6] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', globe: '<circle class="c" cx="60" cy="38" r="19"/><path class="c" d="M54 57h12v7H54zM46 64h28v4H46z"/>', arc: '<path class="l" d="M42 66V34c0-18 34-18 34 0"/><path class="c" d="M64 34h24l-5 13H69zM32 64h22v4H32z"/>',
+  drum: '<rect class="c" x="38" y="22" width="44" height="24" rx="2"/><path class="c" d="M58 46h4v18h-4zM48 64h24v4H48z"/>', cone: '<path class="c" d="M60 16 84 46H36z"/><path class="c" d="M58 46h4v18h-4zM50 64h20v4H50z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const msg = (p, t, inner, extra = '') => `<article class="msg" ${extra}>${p === 'app' ? `<span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>` : face(p)}<div><div class="who"><b>${p === 'app' ? 'Orders' : P[p][0]}</b>${p === 'app' ? '<small>App</small>' : ''}<time>${t}</time></div>${inner}</div></article>`;
+const text = (x) => `<p class="txt">${esc(x)}</p>`;
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+let st = 'open', reason = '', pick = -1, busy = false; const one = $('#one'), two = $('#two');
+const LAMPS = [['Linen table lamp', 'lamp', 4, '$89.00', '14 in stock'], ['Globe lamp, opal glass', 'globe', 1, '$96.00', '6 in stock'], ['Arc lamp, brushed steel', 'arc', 3, '$132.00', '3 in stock'], ['Drum lamp, oat', 'drum', 2, '$84.00', '20 in stock'], ['Cone lamp, black', 'cone', 5, '$79.00', 'From 11 January']];
+function first(focus) {
+  const line = (k, i, w, undo) => `<p class="done is-${k}">${ui.icon(i)}<span>${w}</span>${undo ? '<button class="ui-btn ui-btn--sm" data-a="undo">Undo</button>' : ''}</p>`;
+  const end = { open: '<div class="acts"><button class="ui-btn ui-btn--primary" data-a="yes">Approve $184.00</button><button class="ui-btn" data-a="no">Decline</button></div>',
+    no: `<form class="no"><div class="ui-field"><label class="ui-label" for="why">Why not? Tom will read this</label><input class="ui-input" id="why" autocomplete="off" aria-describedby="why-e"><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>Write a few words, so Tom can answer the customer</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Decline refund</button><button class="ui-btn" type="button" data-a="back">Back</button></div></form>`,
+    failed: `<p class="done is-bad" role="alert">${ui.icon('alert')}<span>Not saved: no connection. Nothing was refunded.</span></p><div class="acts"><button class="ui-btn ui-btn--primary" data-a="yes">Try again</button></div>`,
+    yes: line('good', 'check-circle', 'You approved $184.00 at 9:20 am', true), declined: line('plain', 'x-circle', `You declined at 9:20 am: “${esc(reason)}”`, true), other: line('good', 'check-circle', 'Priya Raman approved this at 9:18 am. You have nothing to do.'), ended: line('plain', 'clock', 'This question ended on 24 December. Nobody answered.') }[st];
+  one.innerHTML = msg('tom', '9:10 am', text('Two of the twelve lamps for Bellwether Cafe came broken. I sent the photos to the courier.')) + msg('app', '9:12 am', `<div class="card"><h3>Refund Bellwether Cafe $184.00?</h3><dl class="ui-dl ui-dl--start"><dt>Order</dt><dd><a class="ui-link" href="#o">4182</a>, 12 lamps</dd><dt>Reason</dt><dd>2 lamps broken on arrival</dd><dt>Paid</dt><dd>Card, 21 December</dd><dt>Asked by</dt><dd>Tom Whitaker</dd></dl><div id="end">${end}</div></div>`);
+  if (focus) (typeof focus === 'string' ? $(focus) : $('#end button'))?.focus();
+}
+function second(keep) {
+  const l = $('.strip')?.scrollLeft ?? 0;
+  two.innerHTML = `<div class="bub"><div class="ui-bubble">Hello Imogen, the brass lamp is sold out until March. These five are close in size and price. Which one shall I send?</div><small>9:02 am</small></div>
+    <div class="bub" style="max-width:none;margin-right:0"><div class="rail" style="margin-right:0"><ul class="strip" id="strip" tabindex="0" aria-label="Lamps to choose from">${LAMPS.map((x, i) => `<li class="${pick === i ? 'is-on' : ''}">${pic(x[1], x[2])}<div><b>${x[0]}</b><small class="ui-num">${x[3]}</small><small>${x[4]}</small>${pick < 0 ? `<button class="ui-btn ui-btn--sm" data-pick="${i}" aria-label="Choose ${x[0]}">Choose</button>` : pick === i ? `<span class="ui-row ui-strong">${ui.icon('check', 'sm')}Chosen</span>` : ''}</div></li>`).join('')}</ul></div>
+      <div class="move"><button class="ui-btn ui-btn--sm ui-btn--icon" data-m="-1" aria-label="Cards before">${ui.icon('chevron-left', 'sm')}</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-m="1" aria-label="More cards">${ui.icon('chevron-right', 'sm')}</button><span id="pos"></span></div></div>
+    ${pick >= 0 ? `<div class="bub bub--me"><div class="ui-bubble ui-bubble--me">${LAMPS[pick][0]}, ${LAMPS[pick][3]}</div><small>9:20 am. <button class="ui-link" data-pick="-1" style="border:0;background:none;font:inherit;padding:0;cursor:pointer">Choose another</button></small></div>` : ''}`;
+  const s = $('#strip'); s.scrollLeft = keep ? l : 0; s.addEventListener('scroll', where); where();
+}
+function where() { const s = $('#strip'), w = 208, a = Math.round(s.scrollLeft / w) + 1, n = Math.max(1, Math.floor((s.clientWidth + 12) / w)), end = s.scrollLeft + s.clientWidth >= s.scrollWidth - 4; const lo = end ? LAMPS.length - n + 1 : a; $('#pos').textContent = `${n > 1 ? `${lo} to ${lo + n - 1}` : lo} of ${LAMPS.length}`; $('[data-m="-1"]').setAttribute('aria-disabled', s.scrollLeft < 4); $('[data-m="1"]').setAttribute('aria-disabled', end); }
+one.addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); return ui.toast('Opens order 4182'); } const b = e.target.closest('[data-a]'), a = b?.dataset.a; if (!a || busy) return;
+  if (a === 'yes') { busy = true; b.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; st = 'yes'; first(true); ui.settle($('#end')); ui.say('Approved'); }, 700); } if (a === 'no') { st = 'no'; first('#why'); } if (a === 'back' || a === 'undo') { st = 'open'; first(true); ui.settle($('#end')); if (a === 'undo') ui.say('Taken back'); } });
+one.addEventListener('submit', (e) => { e.preventDefault(); reason = $('#why').value.trim(); if (!reason) { $('#why').setAttribute('aria-invalid', 'true'); $('#why-e').hidden = false; return $('#why').focus(); } st = 'declined'; first(true); });
+two.addEventListener('click', (e) => { const m = e.target.closest('[data-m]'), c = e.target.closest('[data-pick]'); if (m) $('#strip').scrollBy({ left: 208 * +m.dataset.m, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (c) { pick = +c.dataset.pick; second(true); (pick < 0 ? $('[data-pick]') : $('[data-pick="-1"]')).focus(); } });
+$('#reset').onclick = () => { st = 'open'; first(true); };
+document.addEventListener('ui:state', () => { const s = ui.state; st = { approved: 'yes', declining: 'no', 'answered-by-somebody-else': 'other', ended: 'ended', failed: 'failed' }[s] ?? 'open'; pick = s === 'approved' ? 0 : -1; first(); second(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One heading, one line of help and a button back to the dashboard.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product as the first version, and as the fallback for all errors
@@ -79,6 +79,7 @@ The same page. Both buttons take the full width, one under the other. Contact su
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 - Alternative to [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md): Shows who can let you in, and lets you ask or switch account right there.
 - Alternative to [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
+- Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/unsupported-browser.md): Says what this browser or screen lacks, how to update, and how to go on elsewhere.
 
 ## Tested by agents, not by people
 

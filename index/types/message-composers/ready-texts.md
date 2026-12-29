@@ -92,7 +92,7 @@ The list takes the full width under the text; the preview becomes one line under
 - [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
 - Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
-- Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
+- Alternative to [Quick reply buttons](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/quick-replies.md) in Special messages in a chat: Ready answers as buttons under the last message; tap one instead of typing.
 
 ## Tested by agents, not by people
 

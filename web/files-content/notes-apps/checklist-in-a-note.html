@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist in a note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+.n-title, .n-body { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: var(--text); font: inherit; resize: none; field-sizing: content; overflow: hidden; outline: none; overflow-wrap: anywhere; }
+.n-title { font-size: var(--fs-24); line-height: 1.3; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.n-body { font-size: 16px; line-height: 1.6; min-height: 8em; }
+.n-title::placeholder, .n-body::placeholder { color: var(--text-muted); opacity: 1; }
+.n-row { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; }
+.n-row:hover { background: var(--wash-1); }
+.n-row[aria-current="true"] { background: var(--wash-accent); }
+.n-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.n-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.n-row small { display: flex; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); margin-top: 2px; }
+.n-row small > span:last-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-row time { white-space: nowrap; color: var(--text); }
+body { background: var(--bg); padding: 24px 16px 120px; box-sizing: border-box; height: auto; }
+.note { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 28px 28px; }
+.bar { display: flex; align-items: center; gap: 4px; margin: 0 -14px 8px; min-height: 44px; }
+.bar .ui-small { flex: 1; padding-left: 14px; }
+.n-title { font-size: 26px; }
+#intro { min-height: 0; margin: 8px 0 14px; }
+.items { list-style: none; margin: 0 -14px; padding: 0; }
+.item { display: grid; grid-template-columns: 24px 28px minmax(0, 1fr) 36px; align-items: start; border-radius: var(--r-md); position: relative; }
+.item:hover, .item:focus-within { background: var(--wash-1); }
+.item .hold { all: unset; cursor: grab; height: 40px; display: grid; place-items: center; color: var(--text-muted); border-radius: var(--r-sm); touch-action: none; opacity: 0; }
+.item:hover .hold, .item:focus-within .hold, .hold:focus-visible { opacity: 1; }
+.hold:focus-visible { outline: 2px solid var(--accent); }
+.item .tick { height: 40px; display: grid; place-items: center; cursor: pointer; }
+.item textarea { border: 0; background: none; font: inherit; font-size: 16px; line-height: 24px; padding: 8px 6px; resize: none; width: 100%; box-sizing: border-box; color: var(--text); outline: none; field-sizing: content; overflow: hidden; overflow-wrap: anywhere; display: block; }
+.item textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.item .x { visibility: hidden; margin-top: 2px; color: var(--text-muted); }
+.item:hover .x, .item:focus-within .x { visibility: visible; }
+.item.done textarea { color: var(--text-muted); text-decoration: line-through; }
+.item.is-drag { background: var(--surface-float); box-shadow: var(--shadow); z-index: 2; }
+.item.is-drag .hold { opacity: 1; cursor: grabbing; }
+.add { margin: 2px 0 0 -4px; color: var(--text-muted); }
+.donehead { display: flex; align-items: center; margin: 14px -14px 0 -4px; }
+.alldone { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+.alldone p { margin: 0; flex: 1; min-width: 160px; }
+#plain { min-height: 12em; line-height: 2; }
+@media (max-width: 640px) {
+  body { padding: 0; background: var(--surface); }
+  .note { border: 0; border-radius: 0; padding: 8px 16px 120px; }
+  .bar { margin: 0 -8px 8px; } .bar .ui-small { padding-left: 8px; }
+  .items { margin: 0 -10px; }
+  .item { grid-template-columns: 26px 36px minmax(0, 1fr) 44px; }
+  .item .hold { opacity: 1; height: 44px; } .item .tick { height: 44px; } .item textarea { padding: 10px 4px; } .item .x { margin-top: 0; }
+  .item:not(:focus-within) .x { visibility: hidden; }
+}
+</style>
+</head>
+<body>
+<article class="note" aria-label="Note">
+  <div class="bar"><span class="ui-small ui-muted" id="count" role="status"></span><button class="ui-btn ui-btn--ghost" id="mode" aria-pressed="true"><i data-ui-icon="list-check"></i>Checklist</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button></div>
+  <textarea class="n-title" id="title" rows="1" aria-label="Title" placeholder="Title">Stocktake on Saturday 2 January</textarea>
+  <textarea class="n-body" id="intro" rows="1" aria-label="Text above the list" placeholder="Write here">Shop closes at 1 pm, we start at 1.30. Count the back room first.</textarea>
+  <div id="listview">
+    <ul class="items" id="open" aria-label="To do"></ul>
+    <div class="alldone" id="alldone" hidden><p><b>All done.</b> Need the list again?</p><button class="ui-btn" id="again"><i data-ui-icon="undo"></i>Untick all</button></div>
+    <button class="ui-btn ui-btn--ghost add" id="add"><i data-ui-icon="plus"></i>Add item</button>
+    <div class="donehead" id="donehead"><button class="ui-btn ui-btn--ghost ui-btn--fold" id="fold" aria-expanded="true" aria-controls="done"><i data-ui-icon="chevron-down sm"></i><span id="donen"></span></button></div>
+    <ul class="items" id="done" aria-label="Done"></ul>
+  </div>
+  <textarea class="n-body" id="plain" aria-label="Note text" placeholder="Write one thing on each line" hidden></textarea>
+</article>
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <button class="ui-menu__item" id="m-untick"><i data-ui-icon="undo"></i><span>Untick all</span></button>
+  <button class="ui-menu__item" role="menuitemcheckbox" id="m-stay" aria-checked="false"><i data-ui-icon="check"></i><span>Leave ticked items where they are</span></button>
+  <button class="ui-menu__item" id="m-copy"><i data-ui-icon="copy"></i><span>Copy as text</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" id="m-clear"><i data-ui-icon="trash"></i><span>Delete ticked items</span></button>
+</div>
+<script>
+// ---- the same notes in every option ----
+const TODAY = ui.date.today();
+const NOTES = [
+  ['Stocktake on Saturday 2 January', 'Shop closes at 1 pm, we start at 1.30. Count the back room first.', 'How-tos', 'stock team', '2026-12-28 08:40', { pin: 1, tint: 1, list: [['Print the count sheets, one per shelf', 1], ['Charge both scanners overnight', 1], ['Move the returned lamps off shelf C', 0], ['Ask Malik to bring the second ladder', 0], ['Put a note on the door: closed from 1 pm', 0], ['Order lunch for five, one without nuts', 0]] }],
+  ['Card machine: when it says “No connection”', 'Hold the green and yellow keys for five seconds. It restarts by itself and takes about a minute.\n\nStill nothing? Plug the white cable into the lower socket behind the till. The upper one is only for the phone.\n\nLast resort: take the order by payment link and send it to the customer from the counter.', 'How-tos', 'how-to shop', '2026-11-30 16:05', { pin: 1 }],
+  ['Bellbird Primary School, deliveries', 'Goods go in through the Wattle Street gate, not the front office. Ask for Dermot. The gate is locked from 12.30 to 1.30.\n\nThey pay on the 20th of the month after the invoice. Send it to accounts@bellbird.example, not to the principal.\n\nNext order: 40 lunch bowls, wanted before term starts on 27 January.', 'Customers', 'customer delivery', '2026-12-28 09:12'],
+  ['Ring Priya back about Thursday', '', 'Personal', '', '2026-12-28 08:15'],
+  ['Freight prices compared', 'For a 12 kg box to the city:\nCourier we use now $18.40, next day\nParcel post $14.10, three to five days\nPallet share $62 for up to 20 boxes, Tuesdays only\n\nPallet share wins from five boxes on.', 'Suppliers', 'supplier delivery prices', '2026-12-27 11:20'],
+  ['Orana Ceramics: new prices from February', 'Call with Tomas. Bowls go up 6%, plates stay as they are. Orders placed before 31 January keep the old price.\n\nHe can hold stock for us until March if we pay a third now. Ask for that in writing.', 'Suppliers', 'supplier prices', '2026-12-24 15:32', { tint: 2 }],
+  ['Penrose Lane Café, trial order', '24 mugs and 12 side plates, all in chalk white. Wants them stacked, no single boxes.\n\nDeliver before 7.30 am or after 3 pm. If the mugs survive a month of the dishwasher they order 120.', 'Customers', 'customer delivery', '2026-12-23 10:48'],
+  ['Team meeting, Monday 21 December', 'Imogen takes the shop on 2 January, Malik the back room.\nReturns: we refund without asking when it is under $50.\nThe new roster starts on 11 January. Everybody checks their Saturdays by Friday.', 'Meetings', 'team', '2026-12-21 17:10'],
+  ['Everything Marlow & Finch Interiors asked for before they place the spring order, with the answers so far', 'Can we match a paint sample? Yes, from 50 pieces.\nCan we store their stock? Up to two pallets.\nTrade discount on lamps? Not decided. Imogen wants to see volumes first.', 'Customers', 'customer prices', '2026-12-18 14:02', { tint: 4 }],
+  ['Photos to take again', '', 'Ideas', 'website', '2026-12-17 09:30', { list: [['Linen lamp, too yellow', 1], ['Large bowl beside a hand, for size', 0], ['Side plates, stacked', 0], ['Gift boxes, open', 0]] }],
+  ['What customers call our sizes', '“Cereal bowl” is our Medium. “Pasta bowl” is our Wide 24. Nobody has ever asked for a “Wide 24”.\n\nPut their words in the product names.', 'Ideas', 'website customer', '2026-12-16 12:25', { tint: 3 }],
+  ['Returned lamps, batch 0388', 'Nine back so far, all with a loose switch. Supplier sends 30 new switches and pays for the postage.\n\nDo not sell the last 14 from this batch. They are on shelf C with a red sticker.', 'Suppliers', 'supplier returns stock', '2026-12-14 16:44'],
+  ['Packing fragile orders', 'Two layers of paper, then the corner pieces, then the box. If it moves when you shake it, add paper.\n\nPlates stand on their edge, never flat.', 'How-tos', 'how-to delivery', '2026-12-10 10:05'],
+  ['Questions for the accountant', 'Can we claim the van for the days it is at my place?\nDoes the workshop rent go under Rent or Production?\nWhat do we do with gift cards nobody has used for three years?', 'Meetings', 'money', '2026-12-09 19:20'],
+  ['Meeting with the landlord, 3 December', 'New gutter before March, he pays. Rent stays the same until July.\nHe wants a date for the sign over the door. Told him February.', 'Meetings', 'shop money', '2026-12-03 13:15'],
+  ['Okafor and Daughters, trade terms', '15% off from $500, 20% from $2,000. Thirty days to pay.\nAlways talk to Chidera about orders and to Ngozi about money.', 'Customers', 'customer prices', '2026-12-02 11:40'],
+  ['Gift wrapping: what it costs us', 'Paper $0.60, ribbon $0.35, card $0.20, four minutes of work. We charge $5 and that is about right.', 'Ideas', 'prices shop', '2026-11-26 15:00'],
+  ['Alarm: what to do when it goes off', 'Type the code within 30 seconds. The company rings the shop first, then my mobile.\n\nIf it was us, tell them the word on the card in the till drawer.', 'How-tos', 'how-to shop', '2026-11-19 18:30'],
+  ['Saturday assistant, what we need', 'From 9 to 5, every second Saturday. Can lift 15 kg and likes talking to people. Till experience is a bonus.', 'Ideas', 'team', '2026-11-12 08:50'],
+  ['Window for autumn', 'One table laid for six, warm light, nothing hanging. Borrow the oak table from Marlow & Finch.', 'Ideas', 'shop', '2026-11-05 17:45', { tint: 5 }],
+  ['Books people told me to read', 'The one about small shops, from Imogen. The one with the red cover, ask Dad.', 'Personal', '', '2026-10-22 21:10']
+].map(([title, body, folder, tags, at, x = {}], i) => ({ id: 'n' + (i + 1), title, body, folder, tags: tags ? tags.split(' ') : [], at, pin: !!x.pin, tint: x.tint || 0, list: x.list ? x.list.map(([t, done]) => ({ t, done: !!done })) : null }));
+let nextId = 100;
+const esc = ui.escape, $ = (id) => document.getElementById(id);
+const CLOCK = '2026-12-28 09:41';                       // the time in the demo
+const dayOf = (n) => ui.date.fromIso(n.at.slice(0, 10));
+const daysAgo = (n) => Math.round((TODAY - dayOf(n)) / 864e5);
+const clock = (at) => { const [h, m] = at.slice(11).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayMonth = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+const when = (n) => { const a = daysAgo(n); return a === 0 ? clock(n.at) : a === 1 ? 'Yesterday' : `${dayOf(n).getDate()} ${ui.date.MONTHS[dayOf(n).getMonth()].slice(0, 3)}`; };
+const whenLong = (n) => { const a = daysAgo(n); return `${a === 0 ? 'today' : a === 1 ? 'yesterday' : 'on ' + dayMonth(dayOf(n))}, ${clock(n.at)}`; };
+const group = (n) => { const a = daysAgo(n); return a === 0 ? 'Today' : a === 1 ? 'Yesterday' : a <= 7 ? 'Last 7 days' : ui.date.MONTHS[dayOf(n).getMonth()]; };
+const textOf = (n) => [n.body, ...(n.list || []).map((i) => i.t)].filter(Boolean).join('\n');
+const nameOf = (n) => n.title.trim() || textOf(n).split('\n')[0].slice(0, 80) || 'New note';
+const newest = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/** The words around the first hit, so a result shows why it is there. */
+function snippet(n, q) {
+  let s = textOf(n).replace(/\s*\n+\s*/g, ' ');
+  if (q) { const w = q.trim().toLowerCase().split(/\s+/)[0], i = s.toLowerCase().indexOf(w); if (i > 40) s = '…' + s.slice(s.lastIndexOf(' ', i - 24) + 1); }
+  return s.slice(0, 160);
+}
+/** A text box as high as its text. */
+const fits = CSS.supports('field-sizing', 'content');
+const grow = (t) => { if (!fits) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
+const phone = matchMedia('(max-width: 859px)');
+// ---- this option ----
+let uid = 0;
+const make = (t, done = false) => ({ id: 'i' + uid++, t, done });
+let items = NOTES[0].list.map((i) => make(i.t, i.done)), folded = false, stay = false, asText = false;
+items.splice(4, 0, make('Count the glasses twice: last year two boxes of the tall ones were behind the heater and nobody wrote them down'));
+const el = (id) => document.querySelector(`[data-i="${id}"]`), box = (id) => el(id)?.querySelector('textarea');
+
+// ---- undo for the whole list: typing in one go is one step, everything else is its own step ----
+const past = [], future = []; let typing = '', typeTimer;
+const snap = () => ({ items: items.map((i) => ({ ...i })), at: document.activeElement?.closest?.('[data-i]')?.dataset.i, pos: document.activeElement?.selectionStart });
+function mark(kind = '') { if (kind && kind === typing) { clearTimeout(typeTimer); } else past.push(before || snap()); future.length = 0; typing = kind; clearTimeout(typeTimer); if (kind) typeTimer = setTimeout(() => { typing = ''; }, 900); }
+let before = null;
+function back(from, to) { const s = from.pop(); if (!s) return ui.say('Nothing to undo'); to.push(snap()); items = s.items; typing = ''; draw(); if (s.at) put(s.at, s.pos); }
+
+function rowHtml(i, k, n) {
+  return `<li class="item ${i.done ? 'done' : ''}" data-i="${i.id}"><button class="hold" aria-label="Move ${esc(i.t || 'empty item')}, ${k + 1} of ${n}. Arrow up and down" title="Drag, or press the arrow keys">${ui.icon('grip', 'sm')}</button><label class="tick"><input class="ui-check" type="checkbox" ${i.done ? 'checked' : ''} aria-label="${esc(i.t || 'Empty item')}"></label><textarea rows="1" aria-label="Item ${k + 1}" placeholder="New item" enterkeyhint="next">${esc(i.t)}</textarea><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm x" tabindex="-1" aria-label="Delete ${esc(i.t || 'empty item')}">${ui.icon('x', 'sm')}</button></li>`;
+}
+function counts() {
+  const d = items.filter((i) => i.done).length, n = items.filter((i) => i.t.trim()).length;
+  $('count').textContent = asText ? '' : n ? `${d} of ${n} done` : 'Nothing on the list yet';
+  $('donen').textContent = `${d} done`;
+}
+function draw() {
+  const list = stay ? items : items.filter((i) => !i.done), done = stay ? [] : items.filter((i) => i.done);
+  $('open').innerHTML = list.map((i, k) => rowHtml(i, k, list.length)).join('');
+  $('done').innerHTML = done.map((i, k) => rowHtml(i, k, done.length)).join('');
+  $('donehead').hidden = !done.length; $('done').hidden = folded; $('fold').setAttribute('aria-expanded', !folded);
+  $('fold').firstElementChild.style.transform = folded ? 'rotate(-90deg)' : '';
+  $('alldone').hidden = !(items.length && items.every((i) => i.done));
+  $('m-stay').setAttribute('aria-checked', stay);
+  $('m-untick').hidden = $('m-clear').hidden = !items.some((i) => i.done);
+  $('listview').hidden = asText; $('plain').hidden = !asText; $('mode').setAttribute('aria-pressed', !asText);
+  counts(); document.querySelectorAll('.item textarea').forEach(grow);
+}
+function put(id, pos) { const b = box(id); if (!b) return; b.focus(); const p = pos ?? b.value.length; b.setSelectionRange(p, p); }
+
+// ---- typing ----
+$('listview').addEventListener('beforeinput', () => { before = snap(); });
+$('listview').addEventListener('input', (e) => { const r = e.target.closest('[data-i]'); if (!r || e.target.type === 'checkbox') return; mark('type' + r.dataset.i); before = null; items.find((i) => i.id === r.dataset.i).t = e.target.value; grow(e.target); counts(); });
+$('listview').addEventListener('paste', (e) => {
+  const r = e.target.closest('[data-i]'), text = e.clipboardData.getData('text/plain'); if (!r || !text.includes('\n')) return;
+  e.preventDefault(); before = null; mark();
+  const lines = text.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|\[[ x]?\])\s*/i, '').trim()).filter(Boolean), it = items.find((i) => i.id === r.dataset.i), b = e.target, a = b.value.slice(0, b.selectionStart), z = b.value.slice(b.selectionEnd);
+  it.t = a + lines[0]; const rest = lines.slice(1).map((l) => make(l)); items.splice(items.indexOf(it) + 1, 0, ...rest);
+  const last = rest.at(-1) || it, pos = last.t.length; last.t += z; draw(); put(last.id, pos); ui.say(`${lines.length} items added`);
+});
+document.addEventListener('keydown', (e) => {
+  if (ui.isKey(e, 'mod+z') || ui.isKey(e, 'mod+shift+z')) { if (!e.target.closest('#listview') && document.activeElement !== document.body) return; e.preventDefault(); return e.shiftKey ? back(future, past) : back(past, future); }
+  const r = e.target.closest?.('[data-i]'); if (!r) return;
+  const it = items.find((i) => i.id === r.dataset.i), rows = [...document.querySelectorAll('.item')].filter((x) => x.offsetParent), k = rows.indexOf(r), b = e.target;
+  if (b.classList.contains('hold')) { if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); shift(it, e.key === 'ArrowUp' ? -1 : 1); el(it.id).querySelector('.hold').focus(); } return; }
+  if (b.type === 'checkbox') { if (e.key === 'Enter') { e.preventDefault(); b.click(); } const to = rows[k + (e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : NaN)]; if (to) { e.preventDefault(); to.querySelector('.ui-check').focus(); } return; }
+  if (b.tagName !== 'TEXTAREA' || e.isComposing) return;
+  const s = b.selectionStart, end = b.selectionEnd;
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); return tick(it, !it.done); }
+  if (e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); shift(it, e.key === 'ArrowUp' ? -1 : 1); return put(it.id, s); }
+  if (e.key === 'Enter') {
+    e.preventDefault(); if (!it.t.trim()) return;
+    before = null; mark(); const n = make(it.t.slice(end), it.done); it.t = it.t.slice(0, s);
+    if (s === 0 && n.t) { it.t = ''; } items.splice(items.indexOf(it) + 1, 0, n); draw(); put(s === 0 && n.t ? it.id : n.id, 0);
+  }
+  if (e.key === 'Backspace' && s === 0 && end === 0) {
+    e.preventDefault(); const p = rows[k - 1]; if (!p) { if (!it.t && rows.length > 1) removeItem(it, rows[k + 1]?.dataset.i, 0); return; }
+    const prev = items.find((i) => i.id === p.dataset.i), pos = prev.t.length; before = null; mark(); prev.t += it.t; items = items.filter((i) => i !== it); draw(); put(prev.id, pos);
+  }
+  if (e.key === 'ArrowUp' && s === 0) { e.preventDefault(); rows[k - 1] ? put(rows[k - 1].dataset.i) : $('intro').focus(); }
+  if (e.key === 'ArrowDown' && end === b.value.length && rows[k + 1]) { e.preventDefault(); put(rows[k + 1].dataset.i, 0); }
+});
+function removeItem(it, next, pos) { before = null; mark(); items = items.filter((i) => i !== it); draw(); next ? put(next, pos) : $('add').focus(); }
+$('add').onclick = () => { const last = items.filter((i) => !i.done).at(-1); if (last && !last.t.trim()) return put(last.id); before = null; mark(); const n = make(''); items.splice(last ? items.indexOf(last) + 1 : 0, 0, n); draw(); put(n.id); };
+
+// ---- ticking: the row is crossed out at once and moves down a moment later, so nothing slides under the finger ----
+let moving;
+function tick(it, on) {
+  before = null; mark(); it.done = on; const r = el(it.id); r.classList.toggle('done', on); r.querySelector('.ui-check').checked = on; counts();
+  const left = items.filter((i) => !i.done && i.t.trim()).length; ui.say(on ? (left ? `Done. ${left} left` : 'All done') : 'Back on the list');
+  clearTimeout(moving); if (stay) return draw2(); moving = setTimeout(draw2, 1000);
+}
+/** Redraw without losing the place of somebody who works with the keyboard. */
+function draw2() {
+  const a = document.activeElement, r = a?.closest?.('[data-i]'), id = r?.dataset.i, kind = a?.type === 'checkbox', pos = a?.selectionStart;
+  const rows = [...$('open').children], next = rows.slice(rows.indexOf(r)).find((x) => !x.classList.contains('done')) || rows.find((x) => !x.classList.contains('done'));
+  const it = items.find((i) => i.id === id), goes = it?.done && !stay && r.closest('#open'); draw();
+  if (!id) return; const to = goes ? next?.dataset.i : id;
+  if (!to || !el(to)) return ($('alldone').hidden ? $('add') : $('again')).focus();
+  kind ? el(to).querySelector('.ui-check').focus() : a.tagName === 'TEXTAREA' && put(to, goes ? undefined : pos);
+}
+$('listview').addEventListener('change', (e) => { if (e.target.type === 'checkbox') tick(items.find((i) => i.id === e.target.closest('[data-i]').dataset.i), e.target.checked); });
+$('listview').addEventListener('click', (e) => { const x = e.target.closest('.x'); if (x) { const it = items.find((i) => i.id === x.closest('[data-i]').dataset.i); removeItem(it); ui.toast('Item deleted', { action: 'Undo', onAction: () => back(past, future) }); } });
+
+// ---- order ----
+function shift(it, d) { const same = stay ? items : items.filter((i) => i.done === it.done), k = same.indexOf(it), o = same[k + d]; if (!o) return; before = null; mark('move'); items.splice(items.indexOf(it), 1); items.splice(items.indexOf(o) + (d > 0 ? 1 : 0), 0, it); draw(); ui.say(`${k + d + 1} of ${same.length}`); }
+$('listview').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('.hold'); if (!h || e.button) return; const r = h.closest('.item'), ul = r.parentElement; let y0 = e.clientY, moved = false; const s = snap();
+  h.setPointerCapture(e.pointerId); r.classList.add('is-drag');
+  const move = (ev) => { let dy = ev.clientY - y0; if (Math.abs(dy) > 3) moved = true; const p = r.previousElementSibling, n = r.nextElementSibling;
+    if (n && dy > n.offsetHeight / 2) { y0 += n.offsetHeight; n.after(r); h.setPointerCapture(ev.pointerId); } else if (p && dy < -p.offsetHeight / 2) { y0 -= p.offsetHeight; p.before(r); h.setPointerCapture(ev.pointerId); }
+    r.style.transform = `translateY(${ev.clientY - y0}px)`; if (ev.clientY < 60) scrollBy(0, -8); if (ev.clientY > innerHeight - 60) scrollBy(0, 8); };
+  let over = false; const up = () => { if (over) return; over = true; h.removeEventListener('pointermove', move); r.classList.remove('is-drag'); r.style.transform = ''; if (moved) { past.push(s); future.length = 0; const ids = [...ul.children].map((x) => x.dataset.i), set = ids.map((id) => items.find((i) => i.id === id)); let k = 0; items = items.map((i) => (ids.includes(i.id) ? set[k++] : i)); } };
+  h.addEventListener('pointermove', move); h.addEventListener('pointerup', up, { once: true }); h.addEventListener('pointercancel', up, { once: true });
+});
+
+// ---- whole list ----
+function bulk(fn, text) { before = null; mark(); fn(); draw(); ui.toast(text, { action: 'Undo', onAction: () => back(past, future) }); }
+const untick = () => { bulk(() => items.forEach((i) => { i.done = false; }), 'All items are open again'); el(items[0].id)?.querySelector('.ui-check').focus(); };
+$('again').onclick = $('m-untick').onclick = untick;
+$('m-clear').onclick = () => { const n = items.filter((i) => i.done).length; bulk(() => { items = items.filter((i) => !i.done); }, `${plural(n, 'item')} deleted`); };
+$('m-stay').onclick = () => { stay = !stay; draw(); };
+$('m-copy').onclick = () => { navigator.clipboard?.writeText(items.map((i) => (i.done ? '[x] ' : '[ ] ') + i.t).join('\n')).catch(() => {}); ui.toast('List copied'); };
+$('fold').onclick = () => { folded = !folded; draw(); };
+$('mode').onclick = () => {
+  if (!asText) { $('plain').value = items.map((i) => i.t).join('\n'); asText = true; draw(); grow($('plain')); $('plain').focus(); }
+  else { const old = [...items]; before = null; items = $('plain').value.split('\n').map((l) => l.trim()).filter(Boolean).map((t) => { const k = old.findIndex((i) => i.t.trim() === t); return k < 0 ? make(t) : old.splice(k, 1)[0]; }); asText = false; past.length = future.length = 0; draw(); $('mode').focus(); }
+};
+$('plain').oninput = $('title').oninput = $('intro').oninput = (e) => grow(e.target);
+$('title').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('intro').focus(); } };
+
+const s = ui.state || 'default';
+if (s === 'new-list') { items = [make('')]; $('title').value = ''; $('intro').value = ''; $('intro').hidden = true; }
+if (s === 'plain-text') { asText = true; $('plain').value = items.map((i) => i.t).join('\n'); }
+if (s === 'all-done') items.forEach((i) => { i.done = true; });
+if (s === 'long') for (let i = 1; i <= 48; i++) items.push(make(`Shelf ${String.fromCharCode(65 + (i - 1) % 6)}${Math.ceil(i / 6)}: count, write down, second person checks`, i % 5 === 0));
+draw(); [$('title'), $('intro'), $('plain')].forEach(grow);
+if (s === 'new-list') addEventListener('load', () => $('title').focus());
+</script>
+</body>
+</html>

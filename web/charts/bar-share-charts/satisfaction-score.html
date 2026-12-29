@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Promoter Score chart: one score and its parts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  /* A chart made of rows: a real table, so the numbers are the chart. */
+  .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
+  .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
+  @media (hover: hover) { .bars tbody tr:hover { background: var(--wash-1); } } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
+  .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .zero { width: 1px; background: var(--line-field); top: -8px !important; height: calc(100% + 16px) !important; }
+  @media (max-width: 640px) { .bars tr { padding: var(--sp-2); row-gap: 6px; align-items: start; } .bars thead { display: none; } .track { height: 12px; } .zero { top: -4px !important; height: calc(100% + 8px) !important; } }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .form { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .form figcaption { font-weight: var(--fw-medium); line-height: 20px; } .form figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .mini { height: 116px; } .mini--msg { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); text-align: center; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); padding: var(--sp-2); } .mini--msg p { margin: 0; }
+  .mini--rows { --m: 62%; display: grid; align-content: space-between; font-size: 12px; line-height: 16px; } .mini--rows > div { display: grid; grid-template-columns: var(--mc, 76px 1fr); gap: var(--sp-2); align-items: center; } .mini--rows .track { height: 12px; } .mini--rows .track > .v { font-variant-numeric: tabular-nums; white-space: nowrap; top: -2px; height: auto; } .mini .ui-skel { height: 12px; }
+  @media (max-width: 860px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); } }
+  @media (max-width: 640px) { .mini--rows { --mc: 60px 1fr; --m: 52%; } .mini--rows > div { gap: 6px; } }
+
+
+  /* this option */
+  .p { background: var(--c1); } .d { background: var(--c2); } .z { background: color-mix(in oklab, var(--text-muted) 42%, var(--surface)); }
+  .now { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: var(--sp-6) var(--sp-8); align-items: center; padding-top: var(--sp-2); }
+  .score b { display: block; font-size: 64px; line-height: 68px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .score p { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .score .sum { color: var(--text); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  .parts { display: flex; gap: 2px; } .part { flex: var(--v) 1 0; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .part > span { display: block; padding: 0 4px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .part > b { display: block; font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .part > i { display: block; height: 36px; margin-top: 6px; border-radius: 2px; } .part:first-child > i { border-radius: 4px 2px 2px 4px; } .part:last-child > i { border-radius: 2px 4px 4px 2px; }
+  .part:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; } .part[aria-expanded="true"] > i { box-shadow: 0 5px 0 -2px var(--surface), 0 7px 0 -2px var(--text); }
+  .truebar.truebar { display: none; }
+  .spread { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; align-items: end; border-top: 1px solid var(--line); padding-top: var(--sp-4); } .spread > div { text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .spread i { display: block; min-height: 2px; border-radius: 3px 3px 0 0; margin: 2px 0 4px; } .spread b { font-size: var(--fs-13); color: var(--text); font-weight: var(--fw-medium); } .spread p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: var(--fs-13); display: flex; justify-content: space-between; gap: 12px; }
+  .why { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .why header { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .why h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .why ul { margin: 0; padding: 0; list-style: none; } .why .reasons { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); color: var(--text-muted); } .why .reasons b { color: var(--text); font-weight: var(--fw-medium); } .why .said li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); } .why .said li > b { font-variant-numeric: tabular-nums; grid-row: span 2; } .why .said small { color: var(--text-muted); font-size: var(--fs-13); }
+  .time { --h: 268px; position: relative; padding-left: 40px; } .time .grid { position: absolute; inset: 0 0 auto 40px; height: var(--h); } .time .grid i { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); } .time .grid i.zero0 { background: var(--line-field); } .time .grid span { position: absolute; right: calc(100% + 8px); translate: 0 50%; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+  .ms { display: flex; } .m1 { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-sm); } .m1:hover { background: var(--wash-1); } .m1[aria-pressed="true"] { background: var(--wash-accent); } .m1:focus-visible { outline-offset: -2px; } .m1 > span { display: block; position: relative; height: var(--h); } .m1 > span > i { position: absolute; left: 22%; right: 22%; } .m1 .p { border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--c1) 42%, var(--surface)); } .m1 .d { border-radius: 0 0 3px 3px; background: color-mix(in oklab, var(--c2) 48%, var(--surface)); } .m1 > b { display: block; padding: 6px 0; font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .m1 .dot { left: 50%; right: auto; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .m1 em { position: absolute; left: 50%; translate: -50% 0; margin-bottom: 9px; font-style: normal; font-size: 12px; line-height: 16px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .time svg { position: absolute; left: 40px; top: 0; width: calc(100% - 40px); height: var(--h); pointer-events: none; } .time path { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 3px; } .key i.n { border-radius: 50%; background: var(--text); }
+  .bars { --cols: 176px minmax(0, 1fr) 64px 96px; } .bars tbody tr { min-height: 48px; } .stack { display: flex; gap: 2px; height: 20px; } .stack i { flex: var(--v) 0 0; border-radius: 2px; } .bars .sc { font-weight: var(--fw-strong); } .few { color: var(--text-muted); font-size: var(--fs-13); }
+  .none { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-10) var(--sp-4); }
+  .b5 { display: flex; align-items: end; gap: 6px; height: 72px; } .b5 i { flex: 1; border-radius: 3px 3px 0 0; } .tile { display: grid; gap: 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); align-content: start; } .tile b { color: var(--text); font-size: var(--fs-24); line-height: 30px; font-variant-numeric: tabular-nums; } .gauge { width: 100%; max-width: 168px; display: block; } .gauge path { fill: none; stroke-width: 10; } .gauge text { fill: var(--text); font-size: 24px; font-weight: 600; } .gauge .e { font-size: 12px; font-weight: 400; fill: var(--text-muted); }
+  @media (max-width: 640px) {
+    .now { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-4); align-items: center; } .score b { grid-row: span 3; font-size: 56px; } .score p { margin: 0; } .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .truebar.truebar { display: flex; height: 32px; margin-bottom: 10px; } .part { min-height: 44px; } .part > i { height: 4px; } .part[aria-expanded="true"] > i { height: 8px; box-shadow: none; } .spread { gap: 3px; } .spread i { max-height: 90px; } .spread b { font-size: 12px; font-weight: var(--fw-regular); }
+    .m1 b span { display: none; } .m1 em:not(.show) { display: none; } .bars { --cols: minmax(0, 1fr) auto auto; } .bars tr > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars tr > :nth-child(3) { grid-column: 3; min-width: 44px; } .bars tr > :nth-child(4) { grid-row: 1; grid-column: 2; font-size: var(--fs-13); } .stack { height: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools" id="tools">
+        <span class="ui-select ui-select--sm" id="by-l" hidden><select id="by" aria-label="Group by"><option value="channel">By channel</option><option value="who">New and returning</option></select></span>
+        <span class="ui-segment" id="how" role="group" aria-label="Show the score"><button type="button" data-value="now">Now</button><button type="button" data-value="time">Over time</button><button type="button" data-value="group">By group</button></span>
+      </div></header>
+    <div id="chart"></div>
+    <div class="why" id="why" hidden></div>
+    <p class="foot" id="foot"></p>
+    <div class="none" id="none" hidden><div class="ui-empty"><h3>No answers yet</h3><p>The question goes out a week after delivery. The first ones were sent this morning to 64 customers.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="see">See the question</button></div></div></div>
+  </section>
+  <section class="forms" id="forms" aria-label="The same score in other forms and states"></section>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+  /* The homewares shop of this type asks a week after delivery: "How likely are you to recommend us, from 0 to 10?" Answers per score, October to December. */
+  const G = { channel: [['Online store', [6, 3, 5, 6, 7, 14, 16, 58, 104, 132, 178]], ['Fitzroy shop', [1, 0, 1, 1, 1, 4, 4, 22, 41, 58, 103]], ['Marketplaces', [11, 6, 8, 9, 9, 19, 17, 43, 46, 41, 43]], ['Trade customers', [1, 1, 2, 1, 2, 5, 6, 17, 24, 18, 14]], ['Phone orders', [1, 0, 0, 0, 1, 1, 1, 3, 4, 4, 4]]] };
+  const add = (l) => l.reduce((a, b) => a + b, 0), ALL = G.channel[0][1].map((_, i) => add(G.channel.map((g) => g[1][i]))), NEW = [13, 6, 10, 10, 12, 24, 23, 68, 92, 88, 104]; G.who = [['New customers', NEW], ['Returning customers', ALL.map((n, i) => n - NEW[i])]];
+  const calc = (s) => { const n = add(s), d = add(s.slice(0, 7)) / n, p = add(s.slice(9)) / n; return { n, d, p, z: 1 - d - p, score: Math.round(p * 100) - Math.round(d * 100), off: Math.ceil(196 * Math.sqrt((p + d - (p - d) ** 2) / n)) }; };
+  const sign = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`, pc = (x) => `${Math.round(x * 100)}%`, num = (n) => n.toLocaleString('en-AU');
+  const MONTHS = [['January', 55, 12, 262], ['February', 54, 13, 238], ['March', 56, 12, 271], ['April', 57, 11, 280], ['May', 58, 11, 301], ['June', 57, 12, 296], ['July', 56, 12, 307], ['August', 55, 13, 312], ['September', 54, 14, 318], ['October', 53, 15, 341], ['November', 54, 14, 402], ['December', 52, 16, 384]].map(([name, p, d, n]) => ({ name, p, d, n, s: p - d }));
+  const PART = { d: ['Detractors', '0 to 6'], z: ['Passives', '7 or 8'], p: ['Promoters', '9 or 10'] };
+  const WHY = {
+    d: [[['Late delivery', 61], ['Arrived damaged', 34], ['Not like the picture', 22], ['No reason given', 53]], [[3, 'Nine days late, and nobody told me. The lamp itself is lovely.', 'Marketplace order, 12 December'], [5, 'Two of the four plates were broken. The refund was quick.', 'Online store, 4 December'], [2, 'The rug is a different green from the photos.', 'Marketplace order, 27 November']]],
+    z: [[['Delivery took a while', 74], ['Price', 58], ['Packaging', 41], ['No reason given', 189]], [[8, 'Good pan. More plastic around it than I would like.', 'Online store, 15 December'], [7, 'Fine, but I found it cheaper a week later.', 'Marketplace order, 2 December']]],
+    p: [[['Quality', 214], ['Staff in the shop', 97], ['Quick delivery', 88], ['No reason given', 196]], [[10, 'The sheets get better with every wash. Ordered a second set.', 'Online store, 18 December'], [9, 'They wrapped it for me and carried it to the car.', 'Fitzroy shop, 9 December']]],
+  };
+  const view = { how: 'now', open: null, by: 'channel', month: 11 }, now = calc(ALL);
+  const partBar = (c) => `<span class="stack" aria-hidden="true">${['d', 'z', 'p'].map((k) => `<i class="${k}" style="--v:${c[k]}"></i>`).join('')}</span>`;
+  function nowView() {
+    const hi = Math.max(...ALL), cls = (i) => (i < 7 ? 'd' : i < 9 ? 'z' : 'p');
+    $('#chart').innerHTML = `<div class="now"><div class="score"><b>${sign(now.score)}</b><p class="sum">${pc(now.p)} promoters − ${pc(now.d)} detractors</p><p>4 less than the 3 months before</p></div>
+      <div><span class="stack truebar" aria-hidden="true">${['d', 'z', 'p'].map((k) => `<i class="${k}" style="--v:${now[k]}"></i>`).join('')}</span><div class="parts" role="group" aria-label="Press a part to read its answers">${['d', 'z', 'p'].map((k) => `<button type="button" class="part" data-k="${k}" style="--v:${now[k]}" aria-expanded="${view.open === k}"><span>${PART[k][0]}</span><b>${pc(now[k])}</b><span>${PART[k][1]}</span><i class="${k}"></i></button>`).join('')}</div></div>
+      <div class="spread" role="img" aria-label="Answers per score. ${ALL.map((n, i) => `${i}: ${n}`).join(', ')}">${ALL.map((n, i) => `<div>${n}<i class="${cls(i)}" style="height:${n / hi * 104}px"></i><b>${i}</b></div>`).join('')}<p><span>Not at all likely</span><span>Extremely likely</span></p></div></div>`;
+  }
+  function timeView() {
+    const lo = -30, hi = 70, at = (v) => (v - lo) / (hi - lo) * 100, low = MONTHS.reduce((a, m, i) => (m.s < MONTHS[a].s ? i : a), 0), top = MONTHS.reduce((a, m, i) => (m.s > MONTHS[a].s ? i : a), 0);
+    $('#chart').innerHTML = `<p class="key" style="margin-bottom:16px"><span><i class="n"></i>Score</span><span><i class="p" style="background:color-mix(in oklab, var(--c1) 42%, var(--surface))"></i>Promoters, %</span><span><i class="d" style="background:color-mix(in oklab, var(--c2) 48%, var(--surface))"></i>Detractors, %</span></p><div class="time"><div class="grid" aria-hidden="true">${[-20, 0, 20, 40, 60].map((v) => `<i class="${v ? '' : 'zero0'}" style="bottom:${at(v)}%"></i><span style="bottom:${at(v)}%">${sign(v)}</span>`).join('')}</div>
+      <div class="ms" role="group" aria-label="Months">${MONTHS.map((m, i) => `<button type="button" class="m1" data-i="${i}" aria-pressed="${i === view.month}" tabindex="${i === view.month ? 0 : -1}" aria-label="${m.name}: score ${sign(m.s)}, ${m.p}% promoters, ${m.d}% detractors, ${m.n} answers"><span><i class="p" style="bottom:${at(0)}%;height:${m.p}%"></i><i class="d" style="bottom:${at(-m.d)}%;height:${m.d}%"></i><i class="dot" style="bottom:${at(m.s)}%"></i><em class="${[0, low, top, 11].includes(i) ? 'show' : ''}" style="bottom:${at(m.s)}%">${sign(m.s)}</em></span><b>${m.name[0]}<span>${m.name.slice(1, 3)}</span></b></button>`).join('')}</div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${MONTHS.map((m, i) => `${(i + .5) / 12 * 100} ${100 - at(m.s)}`).join('L')}"/></svg></div><p id="told" style="margin:8px 0 0"></p>`; tell();
+  }
+  const tell = () => { const m = MONTHS[view.month]; $('#told').innerHTML = `<b>${m.name}: ${sign(m.s)}</b> from ${m.p}% promoters and ${m.d}% detractors, ${m.n} answers`; };
+  function groupView() {
+    const rows = G[view.by].map(([name, s]) => ({ name, ...calc(s) })).sort((a, b) => (a.n < 30) - (b.n < 30) || a.score - b.score);
+    $('#chart').innerHTML = `<p class="key" style="margin-bottom:8px"><span><i class="d"></i>Detractors</span><span><i class="z"></i>Passives</span><span><i class="p"></i>Promoters</span></p><table class="bars" role="table" aria-labelledby="t"><thead role="rowgroup"><tr role="row"><th role="columnheader">Group</th><th role="columnheader">Answers, from detractors to promoters</th><th role="columnheader" class="is-num">Score</th><th role="columnheader" class="is-num">Answers</th></tr></thead><tbody role="rowgroup">${rows.map((c) => `<tr role="row"><th role="rowheader" scope="row">${c.name}</th><td role="cell">${c.n < 30 ? '<span class="few">Too few answers for a score. It shows from 30 on.</span>' : `${partBar(c)}<span class="ui-sr">${pc(c.d)} detractors, ${pc(c.z)} passives, ${pc(c.p)} promoters</span>`}</td><td role="cell" class="is-num sc">${c.n < 30 ? '–' : sign(c.score)}</td><td role="cell" class="is-num soft">${num(c.n)}</td></tr>`).join('')}</tbody><tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Everybody</th><td role="cell">${partBar(now)}</td><td role="cell" class="is-num">${sign(now.score)}</td><td role="cell" class="is-num soft">${num(now.n)}</td></tr></tfoot></table>`;
+  }
+  function why() {
+    const k = view.how === 'now' ? view.open : null; $('#why').hidden = !k; $$('.part').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.k === k))); if (!k) return; const [reasons, said] = WHY[k];
+    $('#why').innerHTML = `<header><h2>What ${PART[k][0].toLowerCase()} wrote</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="shut" aria-label="Close">${ui.icon('x')}</button></header><ul class="reasons">${reasons.map(([r, n]) => `<li>${r} <b>${n}</b></li>`).join('')}</ul><ul class="said">${said.map(([s, w, f]) => `<li><b>${s}</b><span>${w}</span><small>${f}</small></li>`).join('')}</ul>`;
+    $('#shut').addEventListener('click', () => { const b = $(`.part[data-k="${k}"]`); view.open = null; why(); b.focus(); });
+  }
+  const TEXT = {
+    now: ['The score is +38, held down by 170 detractors', 'Would you recommend us? 1,127 answers from 5,480 customers asked, October to December 2026', `Score: share of promoters minus share of detractors, from −100 to +100. With this many answers it can be off by about ${now.off} either way.`],
+    time: ['The score has slipped by 11 since May', 'Would you recommend us? 12 months to 28 December 2026', 'The dot is the length of the upper bar minus the length of the lower bar. Passives count in the total but are not drawn.'],
+    group: ['', 'Would you recommend us? October to December 2026, lowest score first', 'With fewer than 30 answers one person moves the score by 3 or more, so no score is shown.'],
+  };
+  function draw() { ({ now: nowView, time: timeView, group: groupView })[view.how](); const x = TEXT[view.how]; $('#t').textContent = x[0] || (view.by === 'channel' ? 'Marketplace customers are the least happy' : 'New customers are much less happy than returning ones'); $('#sub').textContent = x[1]; $('#foot').textContent = x[2]; $('#by-l').hidden = view.how !== 'group'; press('how', view.how); $('#by').value = view.by; why(); }
+  onPick('how', (v) => { view.how = v; draw(); ui.say($('#t').textContent); }); $('#by').addEventListener('change', (e) => { view.by = e.target.value; draw(); });
+  $('#chart').addEventListener('click', (e) => { const b = e.target.closest('.part, .m1'); if (!b) return; if (b.dataset.k) { view.open = view.open === b.dataset.k ? null : b.dataset.k; why(); if (view.open) { $('#why').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); ui.say(`What ${PART[view.open][0].toLowerCase()} wrote is open below`); } } else pickMonth(+b.dataset.i); });
+  const pickMonth = (i) => { view.month = i; $$('.m1').forEach((x, k) => { x.setAttribute('aria-pressed', String(k === i)); x.tabIndex = k === i ? 0 : -1; }); tell(); };
+  $('#chart').addEventListener('keydown', (e) => { const b = e.target.closest('.m1'), to = b && { ArrowRight: +b.dataset.i + 1, ArrowLeft: +b.dataset.i - 1, Home: 0, End: 11 }[e.key]; if (to === undefined || to === null || to < 0 || to > 11) return; e.preventDefault(); pickMonth(to); $$('.m1')[to].focus(); });
+  if (ui.state === 'detractors-open') view.open = 'd'; if (ui.state === 'over-time') view.how = 'time'; if (ui.state === 'by-group') view.how = 'group';
+  if (ui.state === 'no-answers') { ['tools', 'chart', 'foot', 'forms'].forEach((id) => { document.getElementById(id).hidden = true; }); $('#none').hidden = false; $('#t').textContent = 'Would you recommend us?'; $('#sub').textContent = 'Asked a week after delivery'; $('#see').addEventListener('click', () => ui.toast('"How likely are you to recommend us, from 0 to 10?" and one line for the reason.', { kind: 'info' })); } else draw();
+
+  const arc = (a, b, c) => { const P = (t) => `${84 - 70 * Math.cos(t * Math.PI)} ${80 - 70 * Math.sin(t * Math.PI)}`; return `<path d="M${P(a)}A70 70 0 0 1 ${P(b)}" style="stroke:${c}"/>`; }, small = (d, z, p) => `<span class="stack" style="height:12px"><i class="d" style="--v:${d}"></i><i class="z" style="--v:${z}"></i><i class="p" style="--v:${p}"></i></span>`, skel = '<div class="tile" role="status" aria-label="Loading"><span class="ui-skel" style="width:84px;height:28px"></span><span class="ui-skel" style="height:12px;margin-top:6px"></span><span class="ui-skel" style="width:60%"></span></div>';
+  $('#forms').innerHTML = [
+    ['Satisfied customers (CSAT)', 'Share of 4 and 5 on a scale to 5', `<div class="tile"><b>86%</b><div class="b5" style="height:52px">${[4, 5, 9, 31, 52].map((h, i) => `<i class="${i < 3 ? 'z' : 'p'}" style="height:${h}px"></i>`).join('')}</div><span style="display:flex;justify-content:space-around">${[1, 2, 3, 4, 5].map((n) => `<span>${n}</span>`).join('')}</span></div>`],
+    ['Gauge', 'For one score with room around it', `<svg class="gauge" viewBox="0 0 168 100" role="img" aria-label="Score +38 on a scale from −100 to +100">${arc(0, .68, 'var(--c1)')}${arc(.7, 1, 'color-mix(in oklab, var(--text-muted) 24%, var(--surface))')}<text x="84" y="78" text-anchor="middle">+38</text><text class="e" x="14" y="97" text-anchor="middle">−100</text><text class="e" x="150" y="97" text-anchor="middle">+100</text></svg>`],
+    ['In a tile', 'Score, change, and the three parts', `<div class="tile"><b>+38</b><span>4 less than before</span>${small(15, 32, 53)}<span>1,127 answers</span></div>`],
+    ['Below zero', 'A minus sign and words, no red', `<div class="tile"><b>−12</b><span>More detractors than promoters</span>${small(41, 30, 29)}<span>206 answers</span></div>`],
+    ['Too few answers', 'The answers one by one, no score', '<div class="tile"><b>7 answers</b><span>10, 9, 9, 8, 8, 6, 3</span><span>A score shows from 30 answers on.</span></div>'],
+    ['Same score, other people', 'Why the parts must stay in view', `<div class="tile"><span>+30 with half in the middle</span>${small(10, 50, 40)}<span>+30 with hardly a middle</span>${small(32, 6, 62)}</div>`],
+    ['Loading', 'After a second, in the same shape', skel],
+    ['Could not load', 'Never a zero', '<div class="mini mini--msg"><p>The answers did not load</p><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>'],
+  ].map(([n, note, html]) => `<figure class="form"><figcaption>${n}<small>${note}</small></figcaption>${html}</figure>`).join('');
+  $('[data-again]').addEventListener('click', (e) => { const f = e.currentTarget.closest('.form'); f.lastElementChild.outerHTML = skel; ui.say('Loading the answers'); setTimeout(() => { f.lastElementChild.outerHTML = `<div class="tile"><b>+38</b><span>4 less than before</span>${small(15, 32, 53)}</div>`; ui.say('The score is here'); }, 900); });
+</script>
+</body>
+</html>

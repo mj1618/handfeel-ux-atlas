@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue number and now serving screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.duo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 40px; align-items: start; } .cap { margin-bottom: 8px; font-size: 13px; color: var(--text-muted); }
+.board { border-radius: var(--r-lg); overflow: hidden; background: var(--text); color: var(--surface); } .board table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .board th { padding: 16px 24px 8px; text-align: start; font-weight: 400; font-size: 14px; } .board td { padding: 10px 24px; font: var(--fw-strong) 40px/52px var(--font-display); border-top: 1px solid color-mix(in oklab, var(--surface) 22%, var(--text)); } .board td:last-child, .board th:last-child { text-align: end; } .board .is-new td { background: var(--surface); color: var(--text); } .board p { padding: 14px 24px; font-size: 16px; border-top: 1px solid color-mix(in oklab, var(--surface) 22%, var(--text)); }
+.slip { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .no { font: var(--fw-strong) 64px/72px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .slip h1 { font-size: 16px; line-height: 24px; font-weight: 400; } .slip .ahead { font-size: 18px; line-height: 26px; margin-top: 4px; } .slip.is-called { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); border-color: transparent; }
+.kinds { display: grid; gap: 8px; margin-top: 16px; } .kinds .ui-btn { justify-content: space-between; height: auto; min-height: 64px; padding-inline: 16px; text-align: start; }
+@media (max-width: 800px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .duo > :last-child { order: -1; } .board td { font-size: 28px; line-height: 36px; padding: 8px 16px; } .board th { padding: 12px 16px 6px; } .board p { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="page"><div class="duo"><section aria-label="Screen on the wall"><p class="cap">Screen in the waiting area</p><div class="board"><table><thead><tr><th>Number</th><th>Go to</th></tr></thead><tbody id="b"></tbody></table><p id="mean"></p></div></section>
+<section aria-label="Your number"><p class="cap">Your number, on your phone or a paper slip</p><div class="slip" id="slip"></div></section></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const every = (ms, fn) => setInterval(() => { if (!hf.paused) fn(); }, ms);
+const KIND = { B: ['Blood test', 5, 6], P: ['Prescription', 1, 4], D: ['Reception desk', 3, 5] }, q = (k, n) => `${k} ${String(n).padStart(3, '0')}`;
+let list = [['B', 42, 'Desk 3'], ['P', 18, 'Desk 1'], ['D', 107, 'Desk 2'], ['B', 41, 'Desk 4']], me = ['choose', 'closed'].includes(s) ? null : ['B', 47], fresh = false, mode = s === 'missed' ? 'missed' : 'wait', since = 0;
+if (s === 'called') { list = [['B', 47, 'Desk 3'], ['P', 19, 'Desk 1'], ['B', 46, 'Desk 4'], ['D', 107, 'Desk 2']]; fresh = true; } if (s === 'missed') list = [['B', 49, 'Desk 3'], ['P', 20, 'Desk 1'], ['B', 48, 'Desk 4'], ['D', 108, 'Desk 2']];
+const now = (k) => Math.max(...list.filter((x) => x[0] === k).map((x) => x[1])), called = () => me && list.find((x) => x[0] === me[0] && x[1] === me[1]);
+function board() { $('#b').innerHTML = list.map(([k, n, d], i) => `<tr class="${i === 0 && fresh ? 'is-new' : ''}"><td>${q(k, n)}</td><td>${d}</td></tr>`).join(''); $('#mean').textContent = 'B blood tests, P prescriptions, D desk. The letters have their own order.'; }
+function slip() { const el = $('#slip'), c = called(); el.classList.toggle('is-called', !!c && mode !== 'missed');
+  if (s === 'closed' && !me) el.innerHTML = '<h1><b>No more numbers today</b></h1><p style="margin-top:8px">All 80 blood tests are taken. New numbers from tomorrow, 7:30 am.</p>';
+  else if (!me) el.innerHTML = `<h1><b>What do you need?</b></h1><div class="kinds">${Object.entries(KIND).map(([k, [t, w, m]]) => `<button class="ui-btn" data-k="${k}" type="button"><span>${t}<br><span class="fine">${w ? `${many(w, 'person', 'people')} waiting` : 'Nobody waiting'}</span></span><span class="ui-num">${w * m} min</span></button>`).join('')}</div>`;
+  else if (mode === 'missed') el.innerHTML = `<h1>Your number was called at 10:41 am</h1><p class="no">${q(...me)}</p><p class="ahead">It still counts until 10:56. Go to <b>desk 3</b> and show it. You are next there.</p><div class="acts"><button class="ui-btn" id="new" type="button">Take a new number</button></div>`;
+  else if (c) el.innerHTML = `<h1>${KIND[me[0]][0]}</h1><p class="no">${q(...me)}</p><p class="ahead"><b>Your turn. Go to ${c[2].toLowerCase()}.</b></p><p class="fine" style="margin-top:8px">We wait 2 minutes, then call the next number.</p>`;
+  else { const n = me[1] - now(me[0]) - 1; el.innerHTML = `<h1>${KIND[me[0]][0]}</h1><p class="no">${q(...me)}</p><p class="ahead"><b>${n ? `${many(n, 'number')} before you` : 'You are next'}</b>, about ${(n + 1) * KIND[me[0]][2]} minutes</p><p class="fine" style="margin-top:8px">Now serving ${q(me[0], now(me[0]))}. Your phone rings when it is your turn, so you can step outside.</p><div class="acts"><button class="ui-btn ui-btn--ghost" id="give" type="button">Give my number back</button></div>`; } }
+function next() { const k = me && Math.random() < .75 ? me[0] : ['B', 'P', 'D'][since % 3], n = now(k) + 1, desk = { B: ['Desk 3', 'Desk 4'][n % 2], P: 'Desk 1', D: 'Desk 2' }[k]; if (k === 'P' && n > 24 || k === 'D' && n > 112) return; list = [[k, n, desk], ...list].slice(0, 4); fresh = true; board(); slip(); if (called()?.[1] === n && k === me[0]) ui.say(`Number ${q(k, n)}, go to ${desk}`); setTimeout(() => { fresh = !!called() && list[0][1] === me?.[1]; board(); }, 3000); }
+$('#slip').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { const k = b.dataset.k; me = [k, now(k) + KIND[k][1] + 1]; mode = 'wait'; slip(); ui.settle($('#slip')); } else { const was = me; me = null; slip(); $('#slip button')?.focus(); ui.settle($('#slip')); if (b.id === 'give') ui.toast(`${q(...was)} given back`, { action: 'Undo', onAction() { me = was; slip(); } }); } });
+board(); slip(); every(7000, () => { since++; if (s !== 'called' && mode !== 'missed' && !called()) next(); });
+</script>
+</body>
+</html>

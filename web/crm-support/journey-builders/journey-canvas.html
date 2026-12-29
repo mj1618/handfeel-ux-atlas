@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journey builder canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .head > .btns { margin-left: auto; } .head > div:first-child { min-width: 0; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+@media (max-width: 860px) { .head { padding: 12px 16px; } .head > .btns { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+html, body { height: 100%; } body { display: flex; flex-direction: column; }
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: 172px minmax(0, 1fr) 328px; }
+.kinds { border-right: 1px solid var(--line); padding: 16px 12px; overflow-y: auto; display: grid; gap: 4px; align-content: start; } .kinds h2 { font-size: var(--fs-13); line-height: 20px; margin: 8px 4px 2px; } .kinds h2:first-child { margin-top: 0; }
+.kind { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: grab; } .kind:hover { background: var(--wash-1); } .kind svg { color: var(--text-muted); flex: none; }
+.pane { position: relative; min-width: 0; min-height: 0; background: var(--surface-2); } .scroll { position: absolute; inset: 0; overflow: auto; cursor: grab; } .scroll.is-pan { cursor: grabbing; user-select: none; }
+.flow { width: max-content; min-width: 100%; padding: 24px 40px 72px; display: flex; flex-direction: column; align-items: center; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1.5px) 0 0 / 20px 20px; }
+.seq { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.card { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; align-items: center; width: 248px; min-height: 60px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.card:hover { border-color: var(--line-field); } .card[aria-current] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .card.is-bad { border-color: var(--bad); } .card.is-lift { opacity: .5; }
+.ic { width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); } .card b { display: block; font-weight: var(--fw-medium); line-height: 20px; overflow-wrap: anywhere; } .card small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .card small.bad { color: var(--bad); }
+.card.is-start .ic { background: var(--strong); color: var(--on-strong); } .card.is-split { border-style: solid; border-radius: 28px; padding-inline: 16px; }
+.now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .now b { display: inline; color: var(--text); font-weight: var(--fw-strong); } .flow:not(.is-live) .now { display: none; }
+.wire { position: relative; width: 1px; min-height: 40px; background: var(--line-field); display: grid; place-items: center; } .wire.is-tail { flex: 1; min-height: 16px; } .is-live .wire { min-height: 24px; }
+.plus { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-field); border-radius: 50%; background: var(--surface); color: var(--text-muted); cursor: pointer; } .plus::after { content: ''; position: absolute; inset: -10px; } .plus:hover, .plus[aria-expanded=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .is-live .plus { display: none; }
+.is-drag .plus { width: 200px; height: 30px; border-radius: var(--r-md); border-style: dashed; background: var(--surface); } .is-drag .plus.is-over { background: var(--wash-accent); border: 1px solid var(--accent); color: var(--accent); }
+.paths { display: flex; align-items: stretch; } .path { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 14px; } .path::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line-field); } .path:first-child::before { left: 50%; } .path:last-child::before { right: 50%; }
+.paths.is-join .path::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--line-field); } .paths.is-join .path:first-child::after { left: 50%; } .paths.is-join .path:last-child::after { right: 50%; }
+.lab { padding: 2px 10px; border-radius: 12px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; } .stem { width: 1px; height: 14px; background: var(--line-field); } .path > .stem:first-child { height: 12px; }
+.end { padding: 4px 12px; border-radius: 14px; border: 1px solid var(--line-press); background: var(--surface); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.zoom { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); } .zoom output { min-width: 44px; text-align: center; font-size: var(--fs-13); }
+.side { border-left: 1px solid var(--line); overflow-y: auto; padding: 16px 20px 24px; display: grid; gap: 16px; align-content: start; background: var(--surface); } .side .top, #sheetin .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .side .ui-list { margin-inline: -16px; } .work.is-live { grid-template-columns: minmax(0, 1fr) 328px; } .work.is-live .kinds { display: none; }
+.addbar { display: none; }
+#ghost { position: fixed; z-index: 90; pointer-events: none; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); }
+@media (max-width: 1000px) { .work, .work.is-live { grid-template-columns: minmax(0, 1fr); } .kinds, .work > .side { display: none; } }
+@media (max-width: 640px) { .flow { min-width: 0; width: auto; padding: 16px 16px 96px; align-items: stretch; zoom: 1 !important; } .scroll { cursor: auto; } .seq { align-items: stretch; } .card { width: 100%; } .wire { margin-left: 26px; min-height: 44px; } .plus { width: 30px; height: 30px; } .plus::after { inset: -7px; }
+  .paths { flex-direction: column; gap: 12px; margin-left: 26px; border-left: 1px solid var(--line-field); } .path { align-items: stretch; padding: 0 0 0 16px; } .path::before { left: 0 !important; right: auto !important; width: 16px; top: 23px; } .path:first-child .lab { } .paths.is-join .path::after { display: none; } .stem { margin-left: 26px; } .lab, .end { align-self: flex-start; } .path > .stem:first-child { display: none; } .wire.is-tail { display: none; } .zoom { display: none; } .head h1 { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header class="head"><div><div class="name"><h1>Welcome new subscribers</h1><span class="ui-badge" id="onoff">Draft</span></div><p class="fine" id="sub"></p></div>
+  <div class="ui-segment" id="view" role="group" aria-label="View"><button aria-pressed="true" data-value="build">Build</button><button aria-pressed="false" data-value="live">People now</button></div>
+  <div class="btns"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" aria-disabled="true"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="fix" hidden></button><button class="ui-btn ui-btn--primary" id="turn">Turn on</button></div></header>
+<div class="work"><aside class="kinds" id="kinds" aria-label="Steps to add"></aside>
+  <main class="pane"><div class="scroll" id="scroll" tabindex="-1"><div class="flow" id="flow"></div></div><div class="zoom" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="zo" aria-label="Zoom out"><i data-ui-icon="minus sm"></i></button><output id="zn">100%</output><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="zi" aria-label="Zoom in"><i data-ui-icon="plus sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="zf">Fit</button></div></main>
+  <aside class="side" id="side" aria-label="Settings of the step"></aside></div>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="Add a step"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Settings of the step"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body ui-stack" id="sheetin"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, n0 = (n) => Math.round(n).toLocaleString('en-AU');
+/* The business: Fernhill Home, an online shop for bedding, lamps and tableware. */
+
+/* ---- this option ---- */
+const KINDS = [
+  ['email', 'Email', 'mail', 'Send'], ['sms', 'Text message', 'phone', 'Send'], ['wait', 'Wait', 'clock', 'Time and paths'], ['split', 'Yes or no split', 'filter', 'Time and paths'], ['test', 'A/B split', 'percent', 'Time and paths'], ['tag', 'Add a tag', 'tag', 'Customer'], ['end', 'End here', 'flag', 'Customer']];
+const kind = (k) => KINDS.find((x) => x[0] === k) || ['start', 'Start', 'bolt'];
+const CHECKS = ['', 'Have they ordered?', 'Did they open the last email?', 'Did they press a link?', 'Do they live in Australia?', 'Is their cart over $100?'];
+const STARTS = ['Someone joins the email list', 'Someone leaves a full cart', 'Someone places a first order', 'No order for 90 days'];
+let uid = 20; const id = () => 's' + uid++;
+/* how many went through and how many wait there now */
+const demo = () => ({ start: { id: 's0', k: 'start', text: STARTS[0], again: 'once', in: 312 }, seq: [
+  { id: 's1', k: 'email', text: 'Welcome, here is 10% off', in: 312, now: 0, open: 61 },
+  { id: 's2', k: 'wait', n: 3, unit: 'days', in: 309, now: 38 },
+  { id: 's3', k: 'split', text: 'Have they ordered?', in: 271, now: 0, paths: [
+    { name: 'Yes', seq: [{ id: 's4', k: 'email', text: 'Thanks for your first order', in: 84, now: 0, open: 72 }, { id: 's5', k: 'tag', text: 'Customer', in: 84, now: 0 }] },
+    { name: 'No', seq: [{ id: 's6', k: 'sms', text: 'Your 10% ends on Friday', in: 187, now: 0 }, { id: 's7', k: 'wait', n: 2, unit: 'days', in: 185, now: 21 }] }] },
+  { id: 's8', k: 'wait', n: 14, unit: 'days', in: 248, now: 56 },
+  { id: 's9', k: 'email', text: 'How is everything at home?', in: 190, now: 0, open: 44 }] });
+let J = ui.state === 'empty' ? { start: { id: 's0', k: 'start', text: '', again: 'once' }, seq: [] } : demo(), on = ui.state === 'people-now', sel = ui.state === 'empty' ? 's0' : ui.state === 'step-open' ? 's6' : on ? 's2' : 's1', past = [], live = on, est = !on, z = 1, slot = null, checked = false;
+if (ui.state === 'missing') { J.seq[2].paths[1].seq[0].text = ''; J.seq.splice(4, 0, { id: 's11', k: 'split', text: '', paths: [{ name: 'Yes', seq: [] }, { name: 'No', seq: [{ id: 's12', k: 'end' }] }] }); sel = 's6'; checked = true; }
+const walk = (seq, fn) => seq.some((s, i) => fn(s, seq, i) || (s.paths || []).some((p) => walk(p.seq, fn)));
+const at = (i) => { let hit = i === 's0' ? { s: J.start } : null; walk(J.seq, (s, seq, n) => { if (s.id === i) return hit = { s, seq, n }; }); return hit; };
+const title = (s) => s.k === 'start' ? s.text || 'Choose what starts it' : s.k === 'wait' ? `Wait ${s.n} ${s.n === 1 ? s.unit.slice(0, -1) : s.unit}` : s.k === 'end' ? 'End here' : s.k === 'tag' ? `Add the tag ${s.text ? `“${s.text}”` : ''}` : s.k === 'test' ? 'A/B split' : s.k === 'split' ? s.text || 'Yes or no split' : s.text ? `“${s.text}”` : kind(s.k)[1];
+const miss = (s) => s.k === 'start' && !s.text ? 'Such as: joins the email list' : s.k === 'email' && !s.text ? 'Write a subject' : s.k === 'sms' && !s.text ? 'Write the message' : s.k === 'split' && !s.text ? 'Choose what to check' : s.k === 'tag' && !s.text ? 'Name the tag' : '';
+const line2 = (s) => miss(s) || { start: { once: 'Each person once', again: 'Every time it happens' }[s.again], email: 'Email', sms: 'Text message, to those who agreed', wait: s.day ? `Then until ${s.day}` : 'From the step before', split: 'Splits into yes and no', test: `${100 - (s.share || 50)}% A, ${s.share || 50}% B, at random`, tag: 'On the customer', end: 'They leave the journey' }[s.k];
+const problems = () => { const p = []; if (miss(J.start)) p.push(J.start); walk(J.seq, (s) => { if (miss(s)) p.push(s); }); return p; };
+const nums = (s) => s.in == null ? '<span>Nobody yet</span>' : s.k === 'wait' ? `<span><b>${s.now}</b> ${est ? 'would wait here' : 'waiting now'}</span><span>${n0(s.in)} came by</span>` : `<span><b>${n0(s.in)}</b> ${s.k === 'start' ? 'came in' : s.k === 'email' || s.k === 'sms' ? 'sent' : 'came by'}</span>${s.open ? `<span>${s.open}% opened</span>` : ''}`;
+const card = (s) => `<button class="card${s.k === 'start' ? ' is-start' : s.paths ? ' is-split' : ''}${checked && miss(s) ? ' is-bad' : ''}" data-id="${s.id}"${s.id === sel ? ' aria-current="true"' : ''}><span class="ic">${icon(kind(s.k)[2], 'sm')}</span><span><b>${esc(title(s))}</b><small${miss(s) && checked ? ' class="bad"' : ''}>${esc(line2(s))}</small></span><span class="now">${nums(s)}</span></button>`;
+const plus = (where, name) => `<div class="wire"><button class="plus" data-at="${where}" aria-label="Add a step ${esc(name)}">${icon('plus', 'sm')}</button></div>`;
+const ends = (seq) => { const l = seq.at(-1); return !!l && (l.k === 'end' || !!l.paths && l.paths.every((p) => ends(p.seq))); };
+const seqHtml = (seq, key, first) => first + seq.map((s, i) => { const next = ends([s]) ? '' : plus(`${key}|${i + 1}`, 'after ' + title(s));
+  if (!s.paths) return s.k === 'end' ? `<button class="end card-end card" data-id="${s.id}" style="min-height:0;width:auto;display:inline-block"${s.id === sel ? ' aria-current="true"' : ''}>Ends here</button>` : card(s) + next;
+  return card(s) + `<div class="stem"></div><div class="paths${ends([s]) ? '' : ' is-join'}">${s.paths.map((p, n) => `<div class="path" role="group" aria-label="${esc(title(s))} ${esc(p.name)}"><span class="stem"></span><span class="lab">${esc(p.name)}</span><div class="seq">${seqHtml(p.seq, `${s.id}.${n}`, plus(`${s.id}.${n}|0`, `at the top of ${p.name}`))}${ends(p.seq) ? '' : '<div class="wire is-tail"></div>'}</div></div>`).join('')}</div>` + next; }).join('');
+const draw = () => {
+  $('#flow').classList.toggle('is-live', live); $('.work').classList.toggle('is-live', live);
+  $('#flow').innerHTML = card(J.start) + (J.start.text ? seqHtml(J.seq, 'root', plus('root|0', 'at the start')) + (ends(J.seq) ? '' : '<span class="end">End of the journey</span>') : '');
+  const p = problems(), f = $('#fix'); f.hidden = !(checked && p.length); f.textContent = `${p.length} to finish`;
+  $('#onoff').textContent = on ? 'On' : 'Draft'; $('#onoff').className = 'ui-badge' + (on ? ' ui-badge--good' : '');
+  $('#sub').textContent = live && est ? 'Estimate: the 312 people who joined in the last 30 days, sent through these steps.' : on && est ? 'On since a moment ago. Nobody has joined yet.' : on ? '115 people are in it now. 84 of 312 have placed a first order.' : 'Goal: a first order. People leave when they unsubscribe.';
+  $('#turn').textContent = on ? 'Turn off' : 'Turn on'; $('#turn').className = 'ui-btn' + (on ? '' : ' ui-btn--primary'); $('#undo').setAttribute('aria-disabled', !past.length);
+};
+const seqOf = (key) => { if (key === 'root') return J.seq; const [s, n] = key.split('.'); return at(s).s.paths[n].seq; };
+const save = () => { past.push(JSON.stringify(J)); if (past.length > 50) past.shift(); };
+const change = (fn, say) => { save(); fn(); draw(); side(); if (say) ui.say(say); };
+const make = (k) => ({ id: id(), k, text: '', ...(k === 'wait' ? { n: 1, unit: 'days' } : k === 'split' ? { paths: [{ name: 'Yes', seq: [] }, { name: 'No', seq: [] }] } : k === 'test' ? { share: 50, paths: [{ name: 'Path A', seq: [] }, { name: 'Path B', seq: [] }] } : {}) });
+const put = (k, where) => { const [key, i] = where.split('|'); const s = make(k); change(() => { seqOf(key).splice(+i, 0, s); sel = s.id; }, `${kind(k)[1]} added`); open(s.id, true); };
+const move = (sid, where) => { const [key, i] = where.split('|'), from = at(sid), seq = seqOf(key); if (from.s.paths && key.startsWith(sid)) return; let inside = false; if (from.s.paths) from.s.paths.forEach((p) => walk(p.seq, (x) => { if (x.paths && key.startsWith(x.id + '.')) inside = true; })); if (inside) return ui.toast('A split cannot go into its own path'); change(() => { let n = +i; if (seq === from.seq && from.n < n) n--; from.seq.splice(from.n, 1); seq.splice(n, 0, from.s); sel = sid; }, 'Moved'); };
+const narrow = () => matchMedia('(max-width: 1000px)').matches;
+const field = (label, html, help = '') => `<div class="ui-field"><label class="ui-label" for="f1">${label}</label>${html}${help ? `<p class="ui-help">${help}</p>` : ''}</div>`;
+const PEOPLE = [['Priya Raghunathan', 'Joined Sun 27 Dec'], ['Marcus Oyelaran-Whitfield', 'Joined Sun 27 Dec'], ['Ailsa McKinnon', 'Joined Sat 26 Dec'], ['Tomasz Wierzbicki', 'Joined Sat 26 Dec'], ['Jo Lim', 'Joined Fri 25 Dec']];
+const settings = (s) => { const k = kind(s.k), opts = (list, v, none) => list.map((o) => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(o || none)}</option>`).join('');
+  if (live) return `<div class="top"><h2>${esc(title(s))}</h2></div><dl class="ui-dl"><dt>${s.k === 'email' || s.k === 'sms' ? 'Sent' : 'Came by'}</dt><dd class="ui-num">${s.in == null ? 0 : n0(s.in)}</dd>${s.now != null ? `<dt>${est ? 'Would wait at one time' : 'Waiting now'}</dt><dd class="ui-num">${s.now}</dd>` : ''}${s.open ? `<dt>Opened</dt><dd class="ui-num">${s.open}%</dd>` : ''}</dl>${est ? '<p class="fine">Names appear here once the journey is on.</p>' : s.now ? `<h3>Waiting here now</h3><ul class="ui-list">${PEOPLE.map((p) => `<li class="ui-list__row"><span class="ui-two"><span>${p[0]}</span><small>${p[1]}</small></span></li>`).join('')}</ul><p class="fine">and ${s.now - 5} more</p>` : '<p class="fine">Nobody waits at this step. People go straight on.</p>'}`;
+  const body = s.k === 'start' ? field('It starts when', `<span class="ui-select"><select id="f1" data-f="text"><option value="">Choose</option>${opts(STARTS, s.text)}</select></span>`, s.text ? 'Happened 312 times in the last 30 days.' : '') + `<fieldset class="ui-choices"><legend>For the same person</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="ag" data-f="again" value="once"${s.again === 'once' ? ' checked' : ''}><span>Only once</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ag" data-f="again" value="again"${s.again !== 'once' ? ' checked' : ''}><span>Every time it happens</span></label></fieldset>`
+    : s.k === 'email' ? field('Subject', `<input class="ui-input" id="f1" data-f="text" value="${esc(s.text)}">`) + `<div class="ui-field"><label class="ui-label" for="f2">Email</label><textarea class="ui-textarea" id="f2" rows="6" data-f="body">${esc(s.body ?? 'Hi {first name},\n\nThanks for joining. Use WELCOME10 for 10% off your first order.')}</textarea></div>`
+    : s.k === 'sms' ? field('Message', `<textarea class="ui-textarea" id="f1" rows="4" maxlength="160" data-f="text">${esc(s.text)}</textarea>`, 'Up to 160 characters. Goes only to people who agreed to texts, 9 am to 8 pm.')
+    : s.k === 'wait' ? `<div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="f1">Wait</label><input class="ui-input" type="number" min="1" max="90" id="f1" data-f="n" value="${s.n}"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="f2">Unit</label><span class="ui-select"><select id="f2" data-f="unit">${opts(['hours', 'days', 'weeks'], s.unit)}</select></span></div></div>` + `<div class="ui-field"><label class="ui-label" for="f3">Then until <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="f3" data-f="day">${opts(['', 'a weekday', 'Tuesday 10 am', 'Friday 10 am'], s.day || '', 'Go on at once')}</select></span></div>`
+    : s.k === 'split' ? field('Check', `<span class="ui-select"><select id="f1" data-f="text">${opts(CHECKS, s.text, 'Choose')}</select></span>`, 'Checked at the moment somebody gets here. The paths meet again below, unless one ends.')
+    : s.k === 'test' ? `<div class="ui-field"><label class="ui-label" for="f1">Go to path B <output for="f1" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="f1" min="10" max="90" step="10" data-f="share" value="${s.share}"></div><p class="fine">Chosen at random, once for each person.</p>`
+    : s.k === 'tag' ? field('Tag', `<input class="ui-input" id="f1" data-f="text" value="${esc(s.text)}">`) : '<p class="fine">People who get here leave the journey.</p>';
+  return `<div class="top"><h2>${s.k === 'start' ? 'Start' : k[1]}</h2>${s.k === 'start' ? '' : `<button class="ui-btn ui-btn--danger-quiet ui-btn--sm" data-del="${s.id}">Remove</button>`}</div>${body}`; };
+const side = () => { const h = at(sel); if (!h) sel = 's0'; const html = settings(at(sel).s); $('#sheetin').innerHTML = narrow() ? html : ''; $('#side').innerHTML = narrow() ? '' : html; };
+const open = (i, focus) => { sel = i; $$('.card').forEach((c) => c.dataset.id === i ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')); side(); if (narrow()) ui.open('sheet'); if (focus) setTimeout(() => $('#f1')?.focus(), 60); };
+/* settings write into the card at every key; one undo step per field */
+let editing = null; const edit = (e) => { const f = e.target.dataset?.f; if (!f) return; const s = at(sel).s; if (editing !== sel + f) { save(); editing = sel + f; } s[f] = f === 'n' || f === 'share' ? Math.max(1, +e.target.value || 1) : e.target.value; draw(); };
+for (const r of [$('#side'), $('#sheetin')]) { r.addEventListener('input', edit); r.addEventListener('focusout', () => editing = null); r.addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { ui.close('sheet'); remove(d.dataset.del); } }); }
+const remove = (i) => { const h = at(i); if (!h || i === 's0') return; const was = JSON.stringify(J); let n = 0; (h.s.paths || []).forEach((p) => walk(p.seq, () => { n++; })); change(() => { h.seq.splice(h.n, 1); sel = h.seq[h.n - 1]?.id || 's0'; }); $(`.card[data-id="${sel}"]`)?.focus(); ui.toast(n ? `Split and ${n} steps in it removed` : 'Step removed', { action: 'Undo', onAction() { J = JSON.parse(was); sel = i; draw(); side(); } }); };
+const group = (item) => { let g = ''; return KINDS.map((k) => (k[3] !== g ? ((g = k[3]), item.head(g)) : '') + item.row(k)).join(''); };
+$('#kinds').innerHTML = group({ head: (g) => `<h2>${g}</h2>`, row: (k) => `<button class="kind" data-k="${k[0]}">${icon(k[2], 'sm')}<span>${k[1]}</span></button>` });
+$('#add').innerHTML = group({ head: (g) => `<div class="ui-menu__label">${g}</div>`, row: (k) => `<button class="ui-menu__item" data-k="${k[0]}">${icon(k[2])}<span>${k[1]}</span></button>` });
+$('#add').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { ui.hide($('#add')); put(b.dataset.k, slot); } });
+$('#flow').addEventListener('click', (e) => { if (dragged) return; const p = e.target.closest('.plus'), c = e.target.closest('.card'); if (p) { slot = p.dataset.at; ui.show($('#add'), p); } else if (c) open(c.dataset.id); });
+/* press a kind: it goes after the chosen step. Drag it: the plus buttons open into places */
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('.kind'); if (!b || dragged) return; const h = at(sel); let key = 'root', i = J.seq.length; if (sel === 's0') i = 0; else if (h) { const w = $$('.plus').find((p) => seqOf(p.dataset.at.split('|')[0]) === h.seq && +p.dataset.at.split('|')[1] === h.n + 1); if (w) return put(b.dataset.k, w.dataset.at); } if (J.start.text) put(b.dataset.k, `${key}|${i}`); else ui.toast('First choose what starts the journey'); });
+let dragged = false;
+const drag = (e, what) => { if (e.button || e.pointerType === 'touch' || live) return; const x0 = e.clientX, y0 = e.clientY; let g = null, over = null;
+  const mv = (m) => { if (!g) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; g = document.createElement('div'); g.id = 'ghost'; g.textContent = what.label; document.body.append(g); $('#flow').classList.add('is-drag'); dragged = true; what.el.classList.add('is-lift'); } g.style.translate = `${m.clientX + 12}px ${m.clientY + 12}px`; g.style.left = g.style.top = 0;
+    const r = $('#scroll').getBoundingClientRect(); if (m.clientY > r.bottom - 40) $('#scroll').scrollTop += 12; if (m.clientY < r.top + 40) $('#scroll').scrollTop -= 12; const b = document.elementFromPoint(m.clientX, m.clientY)?.closest('.plus'); if (b !== over) { over?.classList.remove('is-over'); over = b; over?.classList.add('is-over'); } };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!g) return; g.remove(); $('#flow').classList.remove('is-drag'); what.el.classList.remove('is-lift'); if (over) what.drop(over.dataset.at); setTimeout(() => dragged = false); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); };
+$('#kinds').addEventListener('pointerdown', (e) => { const b = e.target.closest('.kind'); if (b) drag(e, { el: b, label: b.textContent, drop: (w) => put(b.dataset.k, w) }); });
+$('#flow').addEventListener('pointerdown', (e) => { const c = e.target.closest('.card'); if (c && c.dataset.id !== 's0') drag(e, { el: c, label: 'Move ' + title(at(c.dataset.id).s), drop: (w) => move(c.dataset.id, w) }); });
+$('#flow').addEventListener('keydown', (e) => { const c = e.target.closest('.card'); if (!c) return; const all = $$('.card'), i = all.indexOf(c); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const h = at(c.dataset.id); if (e.altKey && h.seq) { const n = h.n + (e.key === 'ArrowDown' ? 1 : -1); if (n >= 0 && n < h.seq.length) { change(() => { h.seq.splice(h.n, 1); h.seq.splice(n, 0, h.s); sel = h.s.id; }, 'Moved'); $(`.card[data-id="${h.s.id}"]`).focus(); } } else all[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(c.dataset.id); } });
+/* move the canvas by its empty part */
+$('#scroll').addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.pointerType === 'touch' || e.button) return; const s = $('#scroll'), x = e.clientX + s.scrollLeft, y = e.clientY + s.scrollTop; s.classList.add('is-pan'); const mv = (m) => { s.scrollLeft = x - m.clientX; s.scrollTop = y - m.clientY; }; addEventListener('pointermove', mv); addEventListener('pointerup', () => { removeEventListener('pointermove', mv); s.classList.remove('is-pan'); }, { once: true }); });
+const zoom = (v) => { z = Math.min(1.25, Math.max(.4, Math.round(v * 20) / 20)); $('#flow').style.zoom = z; $('#zn').textContent = Math.round(z * 100) + '%'; };
+$('#zo').onclick = () => zoom(z - .1); $('#zi').onclick = () => zoom(z + .1); $('#zf').onclick = () => { const s = $('#scroll'); zoom(1); zoom(Math.floor(Math.min(s.clientWidth / s.scrollWidth, s.clientHeight / s.scrollHeight, 1) * 20) / 20); };
+$('#undo').onclick = () => { if (!past.length) return; J = JSON.parse(past.pop()); editing = null; draw(); side(); ui.say('Undone'); };
+$('#view').addEventListener('ui:change', (e) => { live = e.detail.value === 'live'; draw(); side(); });
+$('#fix').onclick = () => open(problems()[0].id, true);
+$('#turn').onclick = () => { if (on) { on = false; draw(); ui.toast(est ? 'Off. Nobody was in it.' : 'Off. 115 people stay where they are.', { action: 'Undo', onAction() { on = true; draw(); } }); return; } checked = true; const p = problems(); draw(); if (p.length || !J.seq.length) { if (p.length) open(p[0].id, true); ui.toast(p.length ? `${p.length} ${p.length === 1 ? 'step is' : 'steps are'} not finished` : 'Add at least one step first', { kind: 'bad' }); return; } on = true; draw(); ui.toast('On. It starts with the next person who joins.', { action: 'Undo', onAction() { on = false; draw(); } }); };
+draw(); side(); if (live) $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'live'));
+matchMedia('(max-width: 1000px)').addEventListener('change', side);
+addEventListener('load', () => { const s = $('#scroll'); s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; if (ui.state === 'step-open') { $('.card[aria-current]').scrollIntoView({ block: 'center' }); if (narrow()) ui.open('sheet'); } });
+</script>
+</body>
+</html>

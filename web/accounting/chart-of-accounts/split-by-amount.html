@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a transaction by amount</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  body { min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); } main { width: 100%; max-width: 760px; } .pay { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding-bottom: var(--sp-5); } .pay h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .pay p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); } .pay b { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .ln, .hd { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 132px 36px; gap: var(--sp-2) var(--sp-3); } .hd { padding-bottom: var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-medium); } .hd :nth-child(3) { text-align: right; padding-right: 12px; } .ln { padding: var(--sp-1) 0; align-items: center; } .ln .ui-error { grid-column: 1 / -1; margin: 0; }
+  .under { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) 0 var(--sp-4); } .left { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line-press); } .left strong { font-size: var(--fs-20); } .left.is-off strong { color: var(--bad); } .left.is-ok strong { color: var(--good); } .left p { margin: 0; grid-column: 1; } .left .ui-btn { grid-column: 2; }
+  .acts { display: flex; gap: var(--sp-2); justify-content: flex-end; } .acts .err { margin: 0 auto 0 0; align-self: center; } .done { list-style: none; margin: 0; padding: 0; } .done li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .done small { color: var(--text-muted); font-size: var(--fs-13); display: block; } .done + .acts { padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { body { place-items: start stretch; } .hd { display: none; } .ln { grid-template-columns: minmax(0, 1fr) 44px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .ln .ui-combo { grid-column: 1 / 3; } .ln .nt { grid-column: 1 / 3; } .ln .am { grid-column: 1; } .ln .rm { grid-column: 2; grid-row: 3; } .acts { flex-wrap: wrap; } .acts .ui-btn { flex: 1; } .acts .err { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main><header class="pay"><div><h1>Harbour Supplies</h1><p>Card ending 8830, Friday 27 November</p></div><b class="num" id="tot"></b></header>
+  <form id="ed" novalidate><div class="hd" aria-hidden="true"><span>Account</span><span>What for</span><span>Amount</span></div><div id="lines"></div>
+    <div class="under"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><button class="ui-btn ui-btn--ghost" type="button" id="even">Split evenly</button></div>
+    <div class="left" id="left" role="status"><strong></strong><p class="ui-small ui-muted"></p><button class="ui-btn" type="button" id="rest" hidden></button></div>
+    <div class="acts"><p class="ui-error err" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary">Save split</button></div></form>
+  <div id="view" hidden><ul class="done" id="dl"></ul><div class="acts"><p class="ui-small ui-muted" style="margin:0 auto 0 0;align-self:center" id="why"></p><button class="ui-btn" id="one">Put in one account</button><button class="ui-btn" id="again">Change split</button></div></div>
+</main>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+let total = 286.4, sign = -1, L = [], saved = null, id = 0; const ACCS = ACC.filter((a) => 'CIAQ'.includes(a.t) && !a.own).sort((a, b) => 'CIAQ'.indexOf(a.t) - 'CIAQ'.indexOf(b.t) || byCode(a, b));
+const cents = (t) => { const v = String(t).replace(/[$,\s]/g, ''); if (!v) return null; const n = /^[-+*/.\d()]+$/.test(v) ? Function(`return (${v.replace(/[^-+*/.\d()]/g, '')})`) : null; try { const x = n && n(); return Number.isFinite(x) ? Math.round(x * 100) : NaN; } catch { return NaN; } };
+const T = () => Math.round(total * 100), used = () => L.reduce((n, l) => n + (cents(l.amt) || 0), 0), left = () => T() - used();
+const row = (l) => `<div class="ln" data-id="${l.id}"><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input ac" placeholder="Name or number" aria-label="Account" value="${l.code ? E(`${l.code} ${acc(l.code).name}`) : ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show accounts">${ui.icon('up-down', 'sm')}</button></div><div class="ui-listbox" role="listbox" aria-label="Accounts">${ACCS.map((a) => `<div class="ui-option" role="option" data-value="${a.code}" data-label="${a.code} ${E(a.name)}" aria-selected="${a.code === l.code}"><span><span class="code">${a.code}</span> ${E(a.name)}</span></div>`).join('')}</div></div>
+  <input class="ui-input nt" placeholder="Optional" aria-label="What for" value="${E(l.note)}"><div class="ui-control am"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num v" inputmode="decimal" aria-label="Amount" value="${l.amt}"></div><button class="ui-btn ui-btn--ghost ui-btn--icon rm" type="button" aria-label="Remove this line">${ui.icon('x', 'sm')}</button></div>`;
+function addLine(l = {}) { const n = { id: ++id, code: '', note: '', amt: '', ...l }; L.push(n); $('#lines').insertAdjacentHTML('beforeend', row(n)); trim(); return $(`[data-id="${n.id}"]`); }
+const trim = () => $$('.rm').forEach((b) => { b.style.visibility = L.length > 2 ? '' : 'hidden'; }), rowOf = (el) => L.find((l) => l.id === +el.closest('.ln')?.dataset.id);
+function foot() { const r = left(), box = $('#left'), empty = L.filter((l) => !String(l.amt).trim()); box.classList.toggle('is-off', r < 0); box.classList.toggle('is-ok', r === 0); $('strong', box).textContent = r === 0 ? 'All of it is split' : r > 0 ? `${M(r / 100)} left to split` : `${M(-r / 100)} too much`; $('p', box).textContent = `${M(used() / 100)} of ${M(total)}`; const b = $('#rest'), to = r > 0 ? empty[0] || L[L.length - 1] : L[L.length - 1]; b.hidden = r === 0 || (r < 0 && (cents(to.amt) || 0) + r <= 0); const k = L.indexOf(to) + 1; b.textContent = r > 0 ? `Put it on line ${k}` : `Take it off line ${k}`; b.onclick = () => { const v = $(`[data-id="${to.id}"] .v`); ui.write(v, N(((cents(to.amt) || 0) + left()) / 100)); to.amt = v.value; foot(); v.focus(); }; $('#err').hidden = true; }
+$('#lines').addEventListener('ui:change', (e) => { const l = rowOf(e.target); l.code = e.detail.value || ''; e.target.querySelector('.ac').removeAttribute('aria-invalid'); $('#err').hidden = true; });
+$('#lines').oninput = (e) => { const l = rowOf(e.target); if (e.target.matches('.v')) { l.amt = e.target.value; e.target.removeAttribute('aria-invalid'); foot(); } if (e.target.matches('.nt')) l.note = e.target.value; };
+$('#lines').onchange = (e) => { if (!e.target.matches('.v')) return; const c = cents(e.target.value), l = rowOf(e.target); if (c === null) return; if (Number.isNaN(c)) return e.target.setAttribute('aria-invalid', 'true'); ui.write(e.target, N(c / 100)); l.amt = e.target.value; foot(); };
+$('#lines').onkeydown = (e) => { if (e.key !== 'Enter' || !e.target.matches('.v, .nt')) return; e.preventDefault(); if (e.target.matches('.nt')) return $('.v', e.target.closest('.ln')).focus(); e.target.dispatchEvent(new Event('change', { bubbles: true })); const n = e.target.closest('.ln').nextElementSibling; if (n) return $('.ac', n).focus(); left() > 0 ? $('#add').click() : $('#ed .ui-btn--primary').focus(); };
+$('#lines').onclick = (e) => { const b = e.target.closest('.rm'); if (!b) return; const el = b.closest('.ln'), i = L.indexOf(rowOf(el)); L.splice(i, 1); el.remove(); trim(); foot(); $$('.ln .v')[Math.max(0, i - 1)].focus(); };
+$('#add').onclick = () => { const r = left(), el = addLine({ amt: r > 0 ? N(r / 100) : '' }); foot(); $('.ac', el).focus(); };
+$('#even').onclick = () => { const each = Math.floor(T() / L.length), more = T() - each * L.length; L.forEach((l, i) => { const v = $(`[data-id="${l.id}"] .v`); ui.write(v, N((each + (i < more ? 1 : 0)) / 100)); l.amt = v.value; }); foot(); };
+$('#ed').onsubmit = (e) => { e.preventDefault(); let bad = null, why = ''; L.forEach((l) => { const el = $(`[data-id="${l.id}"]`), a = $('.ac', el), v = $('.v', el); if (!l.code) { a.setAttribute('aria-invalid', 'true'); bad ||= a; why ||= 'Choose an account for every line'; } if (!cents(l.amt)) { v.setAttribute('aria-invalid', 'true'); bad ||= v; why ||= 'Every line needs an amount'; } }); if (!bad && left()) { bad = $('#rest').hidden ? $('.v') : $('#rest'); why = left() > 0 ? `${M(left() / 100)} is still left` : `The lines are ${M(-left() / 100)} more than was paid`; } if (bad) { $('#err').hidden = false; $('#err span').textContent = why; ui.say(why); return bad.focus(); } saved = structuredClone(L); view(); $('#again').focus(); ui.toast(`Split over ${L.length} accounts`); };
+function view(locked) { $('#ed').hidden = true; $('#view').hidden = false; $('#dl').innerHTML = saved.map((l) => `<li><span><span class="code">${l.code}</span> ${E(acc(l.code).name)}<small>${E(l.note)}</small></span><span class="num">${N(cents(l.amt) / 100)}</span></li>`).join(''); $('#again').hidden = $('#one').hidden = !!locked; $('#why').textContent = locked ? 'November is closed. Open the month again to change this.' : ''; }
+function fill(list) { L = []; $('#lines').innerHTML = ''; list.forEach((l) => addLine(l)); foot(); $('#ed').hidden = false; $('#view').hidden = true; }
+$('#again').onclick = () => { fill(saved); $('.v').focus(); }; $('#cancel').onclick = () => { if (saved) { view(); $('#again').focus(); } else { fill(FULL); ui.toast('Nothing is saved'); } };
+$('#one').onclick = () => { const was = saved, big = [...saved].sort((a, b) => cents(b.amt) - cents(a.amt))[0]; saved = [{ ...big, amt: N(total), note: '' }]; view(); ui.toast(`All ${M(total)} is in ${acc(big.code).name}`, { action: 'Undo', onAction() { saved = was; view(); } }); };
+const FULL = [{ code: '5200', note: 'Cake boxes and ribbon', amt: '172.00' }, { code: '6240', note: 'Dish soap, gloves', amt: '68.45' }, { code: '6430', note: 'Printer paper', amt: '45.95' }];
+document.addEventListener('ui:state', () => { const s = ui.state; $('#tot').textContent = M(total); saved = null; queueMicrotask(() => { fill(s === 'just-opened' ? [{ code: '5200', note: '', amt: '286.40' }, {}] : s === 'left-over' ? [FULL[0], { ...FULL[1] }, { ...FULL[2], amt: '' }] : s === 'too-much' ? [FULL[0], { ...FULL[1], amt: '86.45' }, FULL[2]] : FULL); if (s === 'saved' || s === 'closed-month') { saved = structuredClone(L); view(s === 'closed-month'); } if (s === 'missing') { L[1].code = ''; fill(L.map((l) => ({ ...l }))); $('#ed').requestSubmit(); } }); });
+</script>
+</body>
+</html>

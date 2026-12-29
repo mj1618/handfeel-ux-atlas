@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-day row, now line and closed hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  /* ---- an event, as in every option of this type ---- */
+  .is-meet { --k: var(--c1); } .is-job { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .e { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-width: 0; overflow: hidden; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); color: var(--text); font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; }
+  .e:hover { background: color-mix(in oklab, var(--k) 28%, var(--surface)); } .e:focus-visible { z-index: 3; outline-offset: 0; }
+  .e b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 1); flex: none; overflow: hidden; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .e time, .e small { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+  .e .ui-icon { flex: none; width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+  .e.is-short { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; } .e.is-short b { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; text-overflow: ellipsis; } .e.is-thin { font-size: var(--fs-12); line-height: 14px; } .e.is-thin time, .e.is-narrow time { display: none; }
+  .e.is-wait { background: var(--surface); border: 1.5px dashed color-mix(in oklab, var(--k) 80%, var(--text)); } .e.is-wait:hover { background: color-mix(in oklab, var(--k) 10%, var(--surface)); }
+  .e.is-maybe { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--k) 24%, var(--surface)) 0 5px, color-mix(in oklab, var(--k) 9%, var(--surface)) 5px 10px); }
+  .e.is-off, .e.is-no { background: var(--surface); border-color: var(--line-press); color: var(--text-muted); } .e.is-off b, .e.is-no b { text-decoration: line-through; } .e.is-off:hover, .e.is-no:hover { background: var(--wash-1); }
+  .e.is-past { background: color-mix(in oklab, var(--k) 9%, var(--surface)); color: var(--text-muted); }
+  .e.is-on { z-index: 4; color: var(--text); border-color: var(--k); box-shadow: 0 0 0 1px var(--k); background: color-mix(in oklab, var(--k) 30%, var(--surface)); }
+  .wrap { display: grid; gap: var(--sp-4); max-width: 1180px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-8); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .key b { font-weight: var(--fw-medium); color: var(--text); }
+  .key li { display: flex; align-items: center; gap: var(--sp-2); }
+  .sw { flex: none; width: 28px; height: 14px; border-radius: 3px; } .sw--all { background: color-mix(in oklab, var(--c6) 30%, var(--surface)); } .sw--now { height: 2px; background: var(--bad); }
+  .sw--shut { border: 1px solid var(--line-press); background: var(--shut); }
+  :root { --shut: color-mix(in oklab, var(--text) 7%, var(--surface)); }
+  [data-closed="hatched"] { --shut: repeating-linear-gradient(135deg, color-mix(in oklab, var(--text) 17%, var(--surface)) 0 1.5px, color-mix(in oklab, var(--text) 4%, var(--surface)) 1.5px 8px); }
+
+  .cal { --gut: 62px; --hour: 52px; position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .row { display: grid; grid-template-columns: var(--gut) repeat(var(--n), minmax(0, 1fr)); }
+  .top { position: relative; z-index: 5; background: var(--surface); padding-right: var(--sbar, 0px); }
+  .hd { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; font-size: var(--fs-13); color: var(--text-muted); }
+  .hd b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; border-radius: 13px; font-size: var(--fs-16); font-weight: var(--fw-regular); color: var(--text); }
+  .hd[aria-current] b { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  /* the all-day row: bars lie on a grid of days, so a bar can span several */
+  .all { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-press); }
+  .all__name { grid-row: 1 / span 40; grid-column: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); text-align: center; }
+  .all__day { grid-row: 1 / span 40; padding: 0; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer; }
+  .all__day:hover { background-color: var(--wash-1); } .all__day:focus-visible, .slot:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .all .e { position: relative; z-index: 1; height: 24px; margin: 2px 4px 2px 5px; padding: 0 8px; flex-direction: row; align-items: center; font-size: var(--fs-13); line-height: 20px; }
+  .all .e b { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .all .e.is-from { margin-left: 1px; border-top-left-radius: 0; border-bottom-left-radius: 0; } .all .e.is-on-and { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .all .e .ui-icon { margin: 0; }
+  .all .e.is-hol { background: var(--surface); border-color: var(--line-press); }
+  .hid { position: relative; z-index: 1; margin: 0 4px 0 5px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); line-height: 24px; font-weight: var(--fw-medium); text-align: left; white-space: nowrap; overflow: hidden; cursor: pointer; }
+  .hid:hover { background: var(--wash-2); color: var(--text); }
+  .all__end { height: 6px; grid-column: 1; }
+
+  .body { position: relative; height: 480px; overflow-y: scroll; overscroll-behavior: contain; scrollbar-width: thin; }
+  .gut { position: relative; } .gut span { position: absolute; right: 10px; translate: 0 -50%; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .col { position: relative; border-left: 1px solid var(--line); }
+  .slot { display: block; width: 100%; height: var(--hour); padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; }
+  .slot:hover { background-color: var(--wash-1); } .slot.is-shut { background: var(--shut); } .slot.is-shut:hover { background: color-mix(in oklab, var(--text) 10%, var(--surface)); }
+  [data-closed="hatched"] .slot.is-shut, [data-closed="hatched"] .slot.is-shut:hover { background: var(--shut); cursor: not-allowed; border-bottom-color: transparent; }
+  .col > .e { position: absolute; margin: 1px 4px 1px 3px; }
+  .early { position: absolute; z-index: 2; top: 4px; left: 4px; right: 4px; }
+  .early.ui-btn { justify-content: center; padding: 0 4px; overflow: hidden; }
+  .now { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
+  .now::before { content: ""; position: absolute; left: var(--gut); right: 0; top: -.5px; height: 1px; background: color-mix(in oklab, var(--bad) 40%, transparent); }
+  .now i, .now b { z-index: 4; } .now i { position: absolute; top: -1px; height: 2px; left: calc(var(--gut) + (100% - var(--gut)) / var(--n) * var(--d)); width: calc((100% - var(--gut)) / var(--n)); background: var(--bad); }
+  .now i::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+  .now b { position: absolute; right: calc(100% - var(--gut) + 6px); top: 0; translate: 0 -50%; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--surface); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .back.ui-btn { position: absolute; z-index: 6; left: calc(50% + var(--gut) / 2); translate: -50% 0; box-shadow: var(--shadow); background: var(--surface-float); }
+  .left { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  #pop { width: 292px; } #pop h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } #pop p { margin: 0; } #pop form, #pop > div { display: grid; gap: var(--sp-3); } #pop .r { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) { .bar__end { margin-left: 0; width: 100%; } .bar__end .ui-segment { flex: 1; } .bar__end .ui-segment button { flex: 1; } }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--sp-3) var(--sp-3) var(--sp-6); gap: var(--sp-3); } .cal { --gut: 52px; } .bar h1 { order: -1; flex: 1 0 100%; }
+    .key { display: none; } .bar__end > span:first-child { display: none; } .bar__end .ui-segment { display: flex; }
+    .hd { height: 52px; flex-direction: column; gap: 0; line-height: 18px; } .gut span { right: 6px; } .now b { right: calc(100% - var(--gut) + 3px); padding: 0 4px; }
+    .all .e { height: 32px; } .hid { line-height: 32px; } .body { height: 440px; } #pop { width: 100vw; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <h1 id="title" aria-live="polite"></h1>
+    <button class="ui-btn" id="today">Today</button>
+    <span class="ui-btn-group" role="group" aria-label="Move"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Later"><i data-ui-icon="chevron-right"></i></button></span>
+    <div class="bar__end"><span id="cl">Closed hours</span><span class="ui-segment" role="group" aria-labelledby="cl" id="closed"><button data-value="shaded">Shaded</button><button data-value="hatched">Not bookable</button><button data-value="out">Left out</button></span></div>
+  </header>
+  <ul class="key"><li><span class="sw sw--all"></span><span><b>All day:</b> a row above the hours</span></li><li><span class="sw sw--now"></span><span><b>Now:</b> a line with the time</span></li><li><span class="sw sw--shut"></span><span id="shut-says"></span></li></ul>
+  <div class="cal" id="cal"></div>
+  <p class="left" id="left" hidden></p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Event"></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, esc = ui.escape, TODAY = '2026-12-28', HOUR = 52; // one hour in px, as in --hour
+  const at = (m) => { const h = Math.floor(m / 60) % 24; return `${(h + 11) % 12 + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const span = (a, b) => { const [x, y] = [at(a), at(b)]; return x.slice(-2) === y.slice(-2) ? `${x.slice(0, -3)} – ${y}` : `${x} – ${y}`; };
+  const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), gap = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+  const mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3), short = (iso) => { const x = D.fromIso(iso); return `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`; }, long = (iso) => { const x = D.fromIso(iso); return `${D.DAYS[x.getDay()]} ${x.getDate()} ${D.MONTHS[x.getMonth()]}`; };
+
+  /* The clock of the demo starts at 10:40 am and runs. */
+  const began = performance.now(), clock = () => 640 + Math.floor((performance.now() - began) / 6e4);
+  const OPEN = [8 * 60, 18 * 60], HOLIDAY = { '2027-01-01': 'New Year’s Day' };
+  const dayShut = (d) => HOLIDAY[d] ? 'holiday' : [0, 6].includes(D.fromIso(d).getDay()) ? 'weekend' : '';
+  const isShut = (d, m) => !!dayShut(d) || m < OPEN[0] || m >= OPEN[1];
+
+  let n = 0;
+  const E = (t, k, d, a, b, st = 'yes') => ({ id: ++n, t, k, d, a, b, st });
+  const hours = [
+    E('Team meeting', 'meet', '2026-12-28', 540, 570), E('Site visit, Shearwater Clinic', 'job', '2026-12-28', 660, 750), E('Invoice review', 'meet', '2026-12-28', 840, 885),
+    E('Airport pick-up', 'job', '2026-12-29', 380, 440), E('Project review with Bellbird Primary School', 'job', '2026-12-29', 600, 690, 'wait'), E('Lunch with Rosa', 'meet', '2026-12-29', 750, 810), E('Budget planning 2027', 'meet', '2026-12-29', 870, 960),
+    E('Supplier call, Okafor and Daughters', 'job', '2026-12-30', 660, 720), E('Design review', 'job', '2026-12-30', 810, 900, 'maybe'),
+    E('Stocktake', 'job', '2026-12-31', 540, 690), E('Call with the bank', 'meet', '2026-12-31', 780, 810), E('Year-end drinks', 'meet', '2026-12-31', 1020, 1140),
+    E('Team meeting', 'meet', '2027-01-04', 540, 570), E('Shelf fitting, Bellbird Primary School', 'job', '2027-01-06', 480, 720)];
+  const L = (t, k, from, to) => ({ id: ++n, t, k, from, to });
+  const whole = [
+    L('Dele on leave', 'away', '2026-12-24', '2026-12-30'), L('Trade fair, Sydney', 'job', '2026-12-29', '2026-12-31'), L('Priya’s birthday', 'meet', '2026-12-30', '2026-12-30'),
+    L('Shelves arrive, Bellbird Primary School', 'job', '2026-12-30', '2027-01-05'), L('Rent due', 'meet', '2026-12-31', '2026-12-31'), L('Van at the garage', 'job', '2026-12-30', '2026-12-30'), L('Insurance ends', 'meet', '2026-12-31', '2026-12-31'), L('Malik on leave', 'away', '2026-12-31', '2027-01-08'),
+    Object.assign(L('New Year’s Day', 'meet', '2027-01-01', '2027-01-01'), { hol: true })];
+  const byId = (id) => hours.find((e) => e.id === +id) ?? whole.find((e) => e.id === +id);
+
+  const phone = matchMedia('(max-width: 640px)'), S = { start: TODAY, open: ui.state === 'all-shown', closed: ui.state === 'not-bookable' ? 'hatched' : ui.state === 'left-out' ? 'out' : 'shaded', focus: null };
+  if (ui.state === 'next-week') S.start = '2027-01-04';
+  const step = () => (phone.matches ? 3 : 7), MAX = 3;
+  const days = () => { const all = Array.from({ length: step() }, (_, i) => plus(S.start, i)); return S.closed === 'out' ? all.filter((d) => dayShut(d) !== 'weekend') : all; };
+
+  /** Longest first, then the first free line: a bar keeps its line across all its days. */
+  function lines(ds) {
+    const used = [];
+    return whole.filter((e) => e.to >= ds[0] && e.from <= ds.at(-1)).map((e) => ({ e, a: ds.findIndex((d) => d >= e.from), b: ds.findLastIndex((d) => d <= e.to) })).filter((x) => x.a >= 0 && x.b >= x.a)
+      .sort((x, y) => x.a - y.a || (y.b - y.a) - (x.b - x.a) || x.e.id - y.e.id)
+      .map((x) => { let l = 0; while (used[l]?.some((u) => u.a <= x.b && u.b >= x.a)) l++; (used[l] ??= []).push(x); return { ...x, l }; });
+  }
+  /** Events that touch share the width of the day. */
+  function lanes(list) {
+    let group = [], end = -1; const close = () => { const w = Math.max(1, ...group.map((g) => g.l + 1)); group.forEach((g) => { g.w = 1 / w; g.x = g.l / w; }); group = []; };
+    list.sort((a, b) => a.a - b.a || b.b - a.b).forEach((e) => { if (e.a >= end) { close(); end = -1; } let l = 0; while (group.some((g) => g.l === l && g.b > e.a)) l++; e.l = l; group.push(e); end = Math.max(end, e.b); }); close(); return list;
+  }
+  function drawAll(ds) {
+    const bars = lines(ds), fold = !S.open && bars.some((x) => x.l > MAX), more = ds.map((_, i) => bars.filter((x) => x.l >= MAX && x.a <= i && x.b >= i).length), many = bars.some((x) => x.l > MAX); /* one more would take the line that "+1 more" takes: show it */
+    const days = (x) => (x.e.from === x.e.to ? long(x.e.from) : `${long(x.e.from)} to ${long(x.e.to)}`);
+    return `<div class="row all" role="group" aria-label="All day"><div class="all__name"><span>All day</span>${many ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="fold" aria-expanded="${S.open}" aria-label="${S.open ? 'Show three lines' : 'Show all'}"><i data-ui-icon="chevron-${S.open ? 'up' : 'down'} sm"></i></button>` : ''}</div>
+      ${ds.map((d, i) => `<button class="all__day" style="grid-column:${i + 2}" data-allday="${d}" tabindex="-1" aria-label="New all-day event, ${long(d)}"></button>`).join('')}
+      ${bars.filter((x) => !fold || x.l < MAX).map((x) => { const from = x.e.from < ds[x.a] && x.a === 0, on = x.e.to > ds[x.b] && x.b === ds.length - 1; return `<button class="e is-${x.e.k}${x.e.hol ? ' is-hol' : ''}${from ? ' is-from' : ''}${on ? ' is-on-and' : ''}" data-e="${x.e.id}" style="grid-row:${x.l + 1};grid-column:${x.a + 2} / ${x.b + 3}" aria-label="${esc(x.e.t)}, all day, ${days(x)}">${from ? ui.icon('chevron-left', 'sm') : ''}<b>${esc(x.e.t)}</b>${on ? ui.icon('chevron-right', 'sm') : ''}</button>`; }).join('')}
+      ${fold ? more.map((m, i) => (m ? `<button class="hid" style="grid-row:${MAX + 1};grid-column:${i + 2}" data-more="${i}" aria-label="${m} more on ${long(ds[i])}. Show all">+${m} more</button>` : '')).join('') : ''}
+      <span class="all__end" style="grid-row:41"></span></div>`;
+  }
+  function draw({ to } = {}) {
+    const ds = days(), out = S.closed === 'out', from = out ? OPEN[0] / 60 : 0, end = out ? OPEN[1] / 60 : 24, hour = HOUR, seen = $('.body')?.scrollTop, x = D.fromIso(ds[0]), y = D.fromIso(ds.at(-1)), i = ds.indexOf(TODAY), now = clock();
+    const cal = $('#cal'); cal.style.setProperty('--n', ds.length); document.documentElement.dataset.closed = S.closed;
+    $('#title').textContent = `${x.getDate()}${x.getMonth() === y.getMonth() ? '' : ` ${mon(x)}`}${x.getFullYear() === y.getFullYear() ? '' : ` ${x.getFullYear()}`} – ${y.getDate()} ${mon(y)} ${y.getFullYear()}`;
+    $$('#closed button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === S.closed));
+    $('#shut-says').innerHTML = { shaded: '<b>Closed:</b> grey, you can still use it', hatched: '<b>Closed:</b> hatched, cannot be booked', out: '<b>Closed:</b> not shown at all' }[S.closed];
+    cal.innerHTML = `<div class="top"><div class="row"><span></span>${ds.map((d) => `<div class="hd"${d === TODAY ? ' aria-current="date"' : ''}>${D.DAYS[D.fromIso(d).getDay()].slice(0, 3)} <b>${D.fromIso(d).getDate()}</b></div>`).join('')}</div>${drawAll(ds)}</div>
+      <div class="body" id="body"><div class="row" style="position:relative">${i >= 0 ? `<div class="now" id="now" style="--d:${i}"><b></b><i></i></div>` : ''}<div class="gut" aria-hidden="true">${Array.from({ length: end - from - 1 }, (_, k) => `<span data-h="${from + k + 1}" style="top:${(k + 1) * hour}px">${at((from + k + 1) * 60)}</span>`).join('')}</div>
+      ${ds.map((d) => { const list = hours.filter((e) => e.d === d), shown = lanes(list.filter((e) => e.b > from * 60 && e.a < end * 60)), lost = list.length - shown.length;
+        return `<div class="col" role="group" aria-label="${long(d)}${dayShut(d) ? ', closed' : ''}">${Array.from({ length: end - from }, (_, k) => { const m = (from + k) * 60, shut = isShut(d, m); return `<button class="slot${shut ? ' is-shut' : ''}" data-d="${d}" data-m="${m}" tabindex="-1" aria-label="${short(d)}, ${at(m)}${shut ? ', closed' : ''}"${shut && S.closed === 'hatched' ? ' aria-disabled="true"' : ''}></button>`; }).join('')}
+        ${lost ? `<button class="ui-btn ui-btn--sm early" data-lost="${list.find((e) => !shown.includes(e)).a}">${ui.icon('arrow-up', 'sm')}${lost} earlier</button>` : ''}
+        ${shown.map((e) => { const h = (e.b - e.a) / 60 * hour, past = d < TODAY || (d === TODAY && e.b <= now); return `<button class="e is-${e.k}${e.st !== 'yes' ? ` is-${e.st}` : ''}${past ? ' is-past' : ''}${h < 40 ? ' is-short' : ''}" data-e="${e.id}" style="top:${(e.a / 60 - from) * hour}px;height:${h - 2}px;left:${e.x * 100}%;right:${(1 - e.x - e.w) * 100}%" aria-label="${esc(e.t)}, ${long(d)}, ${span(e.a, e.b)}${past ? ', over' : ''}"><b style="--l:${Math.max(1, Math.floor((h - 26) / 17))}">${esc(e.t)}</b>${ds.length < 7 && !phone.matches || h >= 40 ? `<time>${span(e.a, e.b)}</time>` : ''}</button>`; }).join('')}</div>`; }).join('')}
+      </div></div>
+      <button class="ui-btn ui-btn--sm back" id="back" hidden></button>`;
+    const b = $('#body'); cal.style.setProperty('--sbar', `${b.offsetWidth - b.clientWidth}px`);
+    b.scrollTop = to ?? seen ?? (out ? 0 : 7.6 * hour); b.onscroll = watch; tick();
+    const c = $(`.slot[data-d="${S.focus?.d}"][data-m="${S.focus?.m}"]`) ?? $(`.slot[data-d="${ds.includes(TODAY) ? TODAY : ds[0]}"][data-m="660"]`); if (c) c.tabIndex = 0;
+    const lost = days().length < step(); $('#left').hidden = !lost; if (lost) $('#left').innerHTML = 'Weekends and hours outside 8 am to 6 pm are left out. <button class="ui-link" id="put-back">Show them</button>';
+  }
+  /* Moves the line without drawing the calendar again, and asks if it is still in view. */
+  function tick() {
+    const line = $('#now'); if (line) { const m = clock(), from = S.closed === 'out' ? OPEN[0] : 0; line.style.top = `${(m - from) / 60 * HOUR}px`; $('b', line).textContent = at(m).slice(0, -3); $$('.gut span').forEach((s) => { s.hidden = Math.abs(s.dataset.h * 60 - m) < 24; }); }
+    watch();
+  }
+  function watch() {
+    const b = $('#body'), k = $('#back'), line = $('#now'); if (!line) { k.hidden = true; return; }
+    const y = line.offsetTop - b.scrollTop, up = y < 6, down = y > b.clientHeight - 6; if (!up && !down) { k.hidden = true; return; }
+    k.hidden = false; const says = `Now, ${at(clock())}`; if (k.dataset.s !== says + up) { k.dataset.s = says + up; k.innerHTML = ui.icon(up ? 'arrow-up' : 'arrow-down', 'sm') + says; }
+    if (up) { k.style.top = `${b.offsetTop + 10}px`; k.style.bottom = ''; } else { k.style.bottom = '12px'; k.style.top = ''; }
+  }
+  setInterval(tick, 5000); addEventListener('resize', () => watch()); phone.addEventListener('change', () => draw());
+  const toNow = (smooth = true) => $('#body').scrollTo({ top: Math.max(0, $('#now').offsetTop - 140), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+  const setClosed = (v, to) => { const b = $('#body').scrollTop / HOUR, was = S.closed === 'out' ? 8 : 0; S.closed = v; draw({ to: to ?? Math.max(0, (b + was - (v === 'out' ? 8 : 0)) * HOUR) }); };
+
+  const pop = $('#pop');
+  function show(e, by) { pop.innerHTML = `<div><h2>${esc(e.t)}</h2><p>${e.from ? `${e.from === e.to ? `${long(e.from)}, all day` : `${short(e.from)} to ${short(e.to)}, ${gap(e.from, e.to) + 1} days`}` : `${long(e.d)}, ${span(e.a, e.b)}`}</p>${e.hol ? '<p class="ui-muted">Public holiday. The office is closed.</p>' : ''}<div class="r"><button class="ui-btn" data-ui-close>Close</button></div></div>`; ui.show(pop, by); $('input, button', pop).focus(); }
+  function create(by, d, m) {
+    const closed = m == null ? dayShut(d) : isShut(d, m), when = m == null ? `${long(d)}, all day` : `${long(d)}, ${span(m, m + 60)}`;
+    pop.innerHTML = `<form><div class="ui-field"><label class="ui-label" for="q">New event</label><input class="ui-input" id="q" placeholder="Team lunch" autocomplete="off" aria-describedby="q-w"><p class="ui-help" id="q-w">${when}${closed ? '. This is outside opening hours. You can still save it.' : ''}</p></div><div class="r"><button class="ui-btn ui-btn--primary">Save event</button><button class="ui-btn" type="button" data-ui-close>Cancel</button></div></form>`;
+    $('form', pop).onsubmit = (x) => { x.preventDefault(); const t = $('#q').value.trim() || 'No title', e = m == null ? L(t, 'meet', d, d) : E(t, 'meet', d, m, m + 60); (m == null ? whole : hours).push(e); ui.hide(pop); draw(); $(`[data-e="${e.id}"]`)?.focus({ preventScroll: true });
+      ui.toast(`“${t}” saved, ${when}`, { action: 'Undo', onAction() { const l = m == null ? whole : hours; l.splice(l.indexOf(e), 1); draw(); } }); };
+    ui.show(pop, by); $('input, button', pop).focus();
+  }
+  document.addEventListener('click', (x) => {
+    const t = x.target, e = t.closest('[data-e]'), s = t.closest('.slot'), a = t.closest('[data-allday]');
+    if (e) return show(byId(e.dataset.e), e);
+    if (s) { S.focus = { d: s.dataset.d, m: +s.dataset.m }; $$('.slot[tabindex="0"]').forEach((o) => { o.tabIndex = -1; }); s.tabIndex = 0;
+      if (s.getAttribute('aria-disabled')) return ui.toast(HOLIDAY[s.dataset.d] ? `Closed for ${HOLIDAY[s.dataset.d]}` : dayShut(s.dataset.d) ? 'Closed at weekends' : 'Closed. Open from 8 am to 6 pm', { replace: true });
+      return create(s, s.dataset.d, +s.dataset.m); }
+    if (a) return create(a, a.dataset.allday);
+    if (t.closest('#fold') || t.closest('[data-more]')) { S.open = !S.open; draw(); $('#fold')?.focus({ preventScroll: true }); ui.say(S.open ? 'All shown' : 'Three lines shown'); return; }
+    const go = t.closest('[data-go]'); if (go) { S.start = plus(S.start, +go.dataset.go * step()); draw(); return; }
+    if (t.closest('#today')) { S.start = TODAY; draw(); toNow(); return; }
+    if (t.closest('#back')) { toNow(); $('.slot[tabindex="0"]')?.focus({ preventScroll: true }); return; }
+    if (t.closest('#put-back')) { setClosed('shaded'); $('#closed [data-value="shaded"]').focus(); return; }
+    const lost = t.closest('[data-lost]'); if (lost) setClosed('shaded', Math.max(0, lost.dataset.lost / 60 * HOUR - 30));
+  });
+  $('#closed').addEventListener('ui:change', (x) => { if (x.detail.value !== S.closed) setClosed(x.detail.value); });
+  $('#cal').addEventListener('keydown', (x) => {
+    const s = x.target.closest('.slot'); if (!s) return; const cols = $$('.col'), c = s.parentElement, i = $$('.slot', c).indexOf(s), j = cols.indexOf(c);
+    const to = { ArrowUp: [i - 1, j], ArrowDown: [i + 1, j], ArrowLeft: [i, j - 1], ArrowRight: [i, j + 1], Home: [i, 0], End: [i, cols.length - 1] }[x.key]; if (!to) return; x.preventDefault();
+    const n = cols[to[1]] && $$('.slot', cols[to[1]])[to[0]]; if (n) { s.tabIndex = -1; n.tabIndex = 0; n.focus(); S.focus = { d: n.dataset.d, m: +n.dataset.m }; }
+  });
+  draw(ui.state === 'scrolled-away' ? { to: HOUR * 13.5 } : {});
+}
+</script>
+</body>
+</html>

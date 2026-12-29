@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro carousel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .intro { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100dvh; } .intro[hidden] { display: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-6); } .top b { flex: 1; min-width: 0; }
+  .track { --w: min(720px, 100vw - 64px); display: flex; gap: var(--sp-6); align-items: stretch; margin: 0; padding: var(--sp-3) calc((100% - var(--w)) / 2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; } .track::-webkit-scrollbar { display: none; } .track:focus-visible { outline-offset: -4px; }
+  .slide { flex: 0 0 var(--w); min-width: 0; display: flex; flex-direction: column; scroll-snap-align: center; scroll-snap-stop: always; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; cursor: default; } .slide:not(.is-here) { cursor: pointer; }
+  .pic { flex: 1; display: grid; place-items: center; min-height: 280px; padding: var(--sp-6); background: var(--surface-2); }
+  .say { padding: var(--sp-6) var(--sp-8) var(--sp-8); text-align: center; } .say h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; } .say p { margin: 6px auto 0; max-width: 44ch; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+  .shot { width: min(400px, 100%); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .shot h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; } .shot ul { margin: 0; padding: 0; list-style: none; }
+  .shot li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .shot li > :first-child { color: var(--text-muted); white-space: nowrap; } .shot small { display: block; color: var(--text-muted); font-size: inherit; }
+  .sum { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); } .sum b { font-size: var(--fs-16); } .shot .ui-btn { width: 100%; margin-top: var(--sp-2); }
+  .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); width: min(784px, 100%); margin: 0 auto; padding: var(--sp-4) var(--sp-8) var(--sp-8); } .foot > :last-child { justify-self: end; } .foot > :first-child { justify-self: start; }
+  .dots { display: flex; justify-content: center; } .dots button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; } .dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--line-field); transition: width var(--dur-2) var(--ease-out); } .dots [aria-current] i { width: 24px; background: var(--primary); }
+  .home { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); } .home h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .home h1:focus { outline: 0; } .home .ui-empty { margin-top: var(--sp-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .home .ui-spread { margin-bottom: 0; }
+  @media (max-width: 640px) {
+    .intro { background: var(--surface); } .top { padding: 8px var(--sp-2) 8px var(--sp-4); } .track { --w: 100vw; gap: 0; padding: 0; } .slide { border: 0; border-radius: 0; } .pic { padding: var(--sp-5) var(--sp-4); min-height: 240px; } .say { padding: var(--sp-6) var(--sp-5) var(--sp-3); }
+    .foot { grid-template-columns: 1fr 1fr; padding: var(--sp-2) var(--sp-4) var(--sp-5); gap: var(--sp-2); } .dots { grid-column: 1 / -1; grid-row: 1; } .dots button { width: 44px; height: 44px; } .foot > .ui-btn { width: 100%; } .foot.is-first .ui-btn--primary { grid-column: 1 / -1; } .foot.is-first #prev { display: none; } .home { padding: var(--sp-5) var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="intro" id="intro" aria-label="What Dayround does">
+  <header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">D</span><b>Dayround</b><button class="ui-btn ui-btn--ghost" id="skip">Skip</button></header>
+  <ol class="track" id="track" tabindex="0" aria-label="Introduction, 3 pages"></ol>
+  <footer class="foot is-first" id="foot" data-ui-foot><button class="ui-btn ui-btn--lg" id="prev">Back</button><nav class="dots" id="dots" aria-label="Pages"></nav><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next</button></footer>
+</main>
+<main class="home" id="home" hidden><div class="ui-spread"><h1 tabindex="-1" id="hh">Monday 28 December</h1><button class="ui-btn" id="again">See the intro again</button></div>
+  <div class="ui-empty"><i data-ui-art="calendar"></i><h3>No jobs yet</h3><p>Add your first job and it shows up here, with its time and address.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="job">Add your first job</button></div></div></main>
+<script>
+  const $ = (s) => document.getElementById(s), I = ui.icon;
+  const job = (t, w, a, end) => `<li><span class="ui-num">${t}</span><span>${w}<small>${a}</small></span>${end}</li>`;
+  const SLIDES = [
+    { h: 'See today’s jobs in order', p: 'Every job with its time, address and who goes there.', pic: `<div class="shot"><h3>Monday 28 December</h3><ul>${job('9:00 am', 'Weekly home clean', 'Karen Doyle, 14 Alder Street', '<span class="ui-avatar ui-avatar--sm ui-avatar--1">SM</span>')}${job('11:30 am', 'Office clean', 'Harbour Dental, 2 Quay Road', '<span class="ui-avatar ui-avatar--sm ui-avatar--3">TB</span>')}${job('2:00 pm', 'End of lease clean', 'Hugh Pemberton, 8/41 Mill Lane', '<span class="ui-avatar ui-avatar--sm ui-avatar--1">SM</span>')}</ul></div>` },
+    { h: 'Finish a job, and the invoice is written', p: 'Hours, price and client are filled in. You read it and send it.', pic: `<div class="shot"><h3>Invoice INV-1042</h3><ul>${job('28 Dec', 'Weekly home clean', 'Karen Doyle, 2 hours', '<span class="ui-num">$140.00</span>')}${job('28 Dec', 'Oven clean', 'Added on the day', '<span class="ui-num">$95.00</span>')}</ul><div class="sum"><span>Total</span><b class="ui-num">$235.00</b></div></div>` },
+    { h: 'See who has paid', p: 'Clients pay by card or bank transfer. Late ones get a friendly reminder.', pic: `<div class="shot"><h3>Paid this week</h3><ul>${job('Today', 'Harbour Dental', 'Paid by card', '<span class="ui-num">$180.00</span>')}${job('Sun', 'Amara Singh', 'Bank transfer', '<span class="ui-num">$140.00</span>')}${job('14 Dec', 'Bellbird Primary School', 'Reminder sent today', '<span class="ui-badge ui-badge--bad">Late</span>')}</ul></div>` }];
+  const track = $('track'), LAST = SLIDES.length - 1, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  track.innerHTML = SLIDES.map((s, i) => `<li class="slide" data-i="${i}" aria-label="Page ${i + 1} of ${SLIDES.length}"><div class="pic" aria-hidden="true">${s.pic}</div><div class="say"><h2>${s.h}</h2><p>${s.p}</p></div></li>`).join('');
+  $('dots').innerHTML = SLIDES.map((s, i) => `<button type="button" data-dot="${i}" aria-label="Page ${i + 1}: ${s.h}"><i></i></button>`).join('');
+  let at = 0, aim = null, idle;
+  function mark(i) { at = i; [...track.children].forEach((x, n) => x.classList.toggle('is-here', n === i)); [...$('dots').children].forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    $('next').textContent = i === LAST ? 'Get started' : 'Next'; $('prev').style.visibility = i ? '' : 'hidden'; $('foot').classList.toggle('is-first', !i); }
+  function to(i, jump, tell) { i = Math.max(0, Math.min(LAST, i)); aim = i; mark(i); const s = track.children[i]; track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: jump || calm.matches ? 'instant' : 'smooth' }); if (tell) ui.say(`Page ${i + 1} of ${SLIDES.length}. ${SLIDES[i].h}. ${SLIDES[i].p}`); clearTimeout(idle); idle = setTimeout(() => { aim = null; }, 700); }
+  /* The dots follow the finger; a press on Next names its goal at once and is not overruled on the way there */
+  track.addEventListener('scroll', () => { if (aim !== null) return; const mid = track.scrollLeft + track.clientWidth / 2, best = [...track.children].map((s, i) => [Math.abs(s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - mid), i]).sort((a, b) => a[0] - b[0])[0][1]; if (best !== at) mark(best); }, { passive: true });
+  for (const n of ['pointerdown', 'wheel', 'touchstart']) track.addEventListener(n, () => { aim = null; }, { passive: true });
+  track.addEventListener('click', (e) => { const i = e.target.closest('.slide')?.dataset.i; if (i != null && +i !== at) to(+i, false, true); });
+  addEventListener('resize', () => !$('intro').hidden && to(at, true));
+  const leave = () => { $('intro').hidden = true; $('home').hidden = false; $('hh').focus(); scrollTo(0, 0); ui.settle($('home')); };
+  const show = (i, focus) => { $('home').hidden = true; $('intro').hidden = false; to(i, true); if (focus) track.focus({ preventScroll: true }); };
+  $('next').onclick = () => (at === LAST ? leave() : (to(at + 1, false, true), at === LAST && ui.settle($('foot'), 350))); $('prev').onclick = () => { to(at - 1, false, true); if (!at) $('next').focus(); }; $('skip').onclick = leave; $('again').onclick = () => show(0, true); $('job').onclick = () => ui.toast('The form for a new job opens here');
+  $('dots').onclick = (e) => { const b = e.target.closest('[data-dot]'); if (b) to(+b.dataset.dot, false, true); };
+  addEventListener('keydown', (e) => { if ($('intro').hidden || e.altKey || e.metaKey || e.ctrlKey) return; const m = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: LAST }[e.key]; if (m !== undefined) { e.preventDefault(); to(m, false, true); } else if (e.key === 'Escape') leave(); });
+  const start = (s) => (s === 'after' ? (mark(0), $('intro').hidden = true, $('home').hidden = false) : show({ second: 1, last: 2 }[s] ?? 0));
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state); addEventListener('load', () => start(ui.state));
+</script>
+</body>
+</html>

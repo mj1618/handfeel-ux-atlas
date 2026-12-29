@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several airports in one field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.ui-control.tokens { flex-wrap: wrap; height: auto; min-height: 52px; padding: 6px 10px; gap: 6px; } .ui-control.tokens > .ui-input.ui-input { flex: 1 1 120px; min-width: 100px; height: 36px; min-height: 0; align-self: auto; } .panel { margin-top: 8px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .panel__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.air { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; } .air small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); } .air .end { text-align: end; font-size: 13px; line-height: 18px; color: var(--text-muted); } .air .end b { display: block; color: var(--text); font-size: 14px; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-top: 16px; }
+.sug { position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 3; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 8px 24px color-mix(in oklab, var(--text) 14%, transparent); } .hold { position: relative; }
+@media (max-width: 480px) { .panel { padding: 16px; } .foot .ui-btn { flex: 1 1 100%; } .panel .ui-segment { width: 100%; } .panel .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page" style="max-width:680px"><div class="ui-field hold"><label class="ui-label" for="q">Flying from <span class="ui-label__hint">Up to 6 airports</span></label><div class="ui-control tokens" id="tok"><input class="ui-input" id="q" role="combobox" aria-expanded="false" aria-controls="sug" autocomplete="off" placeholder="Add a city"></div><div class="sug" id="sug-b" hidden><div class="ui-listbox" id="sug" role="listbox" aria-label="Cities"></div></div></div>
+<section class="panel" aria-labelledby="ph"><div class="panel__top"><h2 id="ph"></h2><span class="ui-segment" role="group" aria-label="How far from the city" id="far"><button type="button" data-value="30">30 km</button><button type="button" data-value="80">80 km</button><button type="button" data-value="200">200 km</button></span></div><div id="rows"></div><div class="foot"><p class="fine" id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="use" type="button"></button></div></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const A = { London: [['LCY', 'London City', 11, '35 min', 40], ['LHR', 'Heathrow', 24, '45 min', 0], ['LGW', 'Gatwick', 45, '50 min', -60], ['LTN', 'Luton', 51, '55 min', -90], ['STN', 'Stansted', 62, '60 min', -110], ['SEN', 'Southend', 66, '65 min', -70], ['SOU', 'Southampton', 128, '1 h 40', 20], ['BHX', 'Birmingham', 163, '1 h 45', -30]], Paris: [['ORY', 'Orly', 14, '35 min', -20], ['CDG', 'Charles de Gaulle', 25, '40 min', 0], ['BVA', 'Beauvais', 82, '1 h 30', -80]], Brussels: [['BRU', 'Brussels', 12, '25 min', 0], ['CRL', 'Charleroi', 46, '1 h 5', -70]], Amsterdam: [['AMS', 'Schiphol', 15, '20 min', 0], ['RTM', 'Rotterdam', 60, '1 h 10', -10]] };
+let city = 'London', km = 80; const on = new Set(s === 'none' ? [] : s === 'limit' ? ['LHR', 'LGW', 'LTN', 'STN', 'LCY', 'CDG'] : ['LHR', 'LGW', 'STN']), all = Object.entries(A).flatMap(([c, x]) => x.map((a) => [...a, c])), find = (k) => all.find((a) => a[0] === k), q = $('#q');
+function tokens() { $$('.ui-token', $('#tok')).forEach((t) => t.remove()); q.insertAdjacentHTML('beforebegin', [...on].map((k) => `<span class="ui-token">${find(k)[1]} ${k}<button type="button" data-x="${k}" aria-label="Remove ${find(k)[1]}">${ui.icon('x', 'sm')}</button></span>`).join('')); q.placeholder = on.size ? 'Add a city' : 'City or airport'; }
+function rows() { const near = A[city].filter((a) => a[2] <= km), full = on.size > 5; $('#ph').textContent = `Airports near ${city}`; $$('#far button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === km));
+  $('#rows').innerHTML = near.map(([k, n, d, t, p]) => `<label class="air"><input class="ui-check ui-check--lg" type="checkbox" value="${k}" ${on.has(k) ? 'checked' : full ? 'disabled' : ''}><span><b>${n}</b> <span class="ui-muted">${k}</span><small>${d} km from the centre, ${t} by train</small></span><span class="end">${p ? `<b class="ui-num">${p < 0 ? '−' : '+'}$${Math.abs(p)}</b>usually` : '<b>Compared<br>with this</b>'}</span></label>`).join(''); }
+function sum() { const n = on.size, cs = new Set([...on].map((k) => find(k)[5])); $('#sum').textContent = n > 5 ? '6 airports are the most. Take one away to add another.' : n ? `${many(n, 'airport')} in ${many(cs.size, 'city', 'cities')}. We show the flights together.` : 'Choose at least one airport.'; $('#use').textContent = n ? `Use ${many(n, 'airport')}` : 'Use these airports'; }
+const draw = () => { tokens(); rows(); sum(); };
+$('#rows').addEventListener('change', (e) => { const k = e.target.value; e.target.checked ? on.add(k) : on.delete(k); draw(); $(`#rows [value="${k}"]`).focus(); });
+$('#far').addEventListener('ui:change', (e) => { km = +e.detail.value; rows(); });
+$('#tok').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (b) { on.delete(b.dataset.x); draw(); q.focus(); hide(); } else q.focus(); });
+$('#use').addEventListener('click', () => { if (!on.size) { fault(q, 'Choose at least one airport'); return q.focus(); } ui.toast(`Flights from ${[...on].join(', ')}`); });
+const list = $('#sug'), hide = () => { $('#sug-b').hidden = true; q.setAttribute('aria-expanded', false); }, nav = ui.listbox(q, list, { first: true, pick(o) { const [c, k] = o.dataset.v.split('|'); city = c; if (k) { if (on.size < 6) on.add(k); km = Math.max(km, find(k)[2] > 80 ? 200 : 80); } ui.write(q, ''); draw(); hide(); fault(q, ''); ui.say(`Airports near ${c}`); } });
+q.addEventListener('input', () => { const t = q.value.trim(); if (!t) return hide(); const cs = Object.keys(A).filter((c) => ui.matches(c, t)), as = all.filter((a) => ui.matches(`${a[1]} ${a[0]}`, t)); list.innerHTML = cs.map((c) => `<div class="ui-option" role="option" data-v="${c}"><span class="ui-two"><span>${ui.mark(c, t)}</span><small>Choose from ${A[c].length} airports</small></span></div>`).join('') + as.slice(0, 5).map((a) => `<div class="ui-option" role="option" data-v="${a[5]}|${a[0]}"><span class="ui-two"><span>${ui.mark(a[1], t)}</span><small>Near ${a[5]}</small></span><span class="ui-option__end">${a[0]}</span></div>`).join('') || `<p class="fine" style="padding:10px">No city called “${esc(t)}”. Try London, Paris, Brussels or Amsterdam.</p>`; $('#sug-b').hidden = false; q.setAttribute('aria-expanded', true); nav.refresh(); });
+q.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !q.value && on.size) { on.delete([...on].pop()); draw(); q.focus(); } if (e.key === 'Escape') hide(); }); q.addEventListener('blur', () => setTimeout(hide, 150)); list.addEventListener('mousedown', (e) => e.preventDefault());
+if (s === 'far') { km = 200; } draw(); if (s === 'none') fault(q, 'Choose at least one airport');
+</script>
+</body>
+</html>

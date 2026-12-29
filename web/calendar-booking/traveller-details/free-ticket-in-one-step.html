@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ticket in one step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.box { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .box h1 { font: var(--fw-strong) 24px/32px var(--font-display); } .qty { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .tick { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; } .code { width: 100%; background: white; border-radius: var(--r-md); } .code path { fill: black; } .ui-btn--xl { margin-top: 4px; }
+@media (max-width: 480px) { .box { padding: 20px 16px; } .tick { grid-template-columns: minmax(0, 1fr); } .tick .code { max-width: 200px; margin: auto; } }
+</style>
+</head>
+<body>
+<main class="page is-slim"><section class="box" id="b"></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const code = (seed) => { let x = seed, c = ''; const r = () => (x = (x * 16807) % 2147483647) / 2147483647, eye = (a, b) => (a < 7 && b < 7) || (a > 13 && b < 7) || (a < 7 && b > 13); for (let i = 0; i < 21; i++) for (let j = 0; j < 21; j++) if (!eye(i, j) && r() > .5) c += `M${i} ${j}h1v1h-1z`; for (const [a, b] of [[0, 0], [14, 0], [0, 14]]) c += `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`; return `<svg class="code" viewBox="-2 -2 25 25" role="img" aria-label="Code to scan"><path d="${c}"/></svg>`; };
+let n = 1, who = ['signed-in', 'have-it'].includes(s) ? ['Tess Moran', 'tess.moran@mail.example'] : null; const full = s === 'full', head = `<h1>Open rehearsal at Harbour Hall</h1><p class="ui-muted" style="margin-top:4px">Thu 25 February, 5:00 pm, about 1 hour</p><p style="margin:12px 0 20px"><b>Free.</b> ${full ? 'All 120 places are taken.' : '38 of 120 places left.'}</p>`;
+const steps = `<div class="qty"><b id="ql">Places</b><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="q" type="number" min="1" max="4" value="1" aria-labelledby="ql"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div></div>`;
+function form() { $('#b').innerHTML = `${head}<form class="stack" novalidate>${full ? '' : steps}${who ? `<p>For <b>${who[0]}</b>, sent to ${who[1]}. <button class="ui-link" type="button" id="not">Somebody else?</button></p>` : `<div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="name"></div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email"></div>`}<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">${full ? 'Tell me if a place is free' : 'Get 1 free ticket'}</button><p class="fine">${full ? 'We write to one person at a time. You then have 24 hours.' : 'No card, no account. Can you not come? Give it back with one press.'}</p></form>`; }
+function done(focus) { $('#b').innerHTML = full ? `<h1 tabindex="-1">You are on the list</h1><p style="margin-top:8px">7 people are before you. We write to ${esc(who[1])} when it is your turn.</p>` : `<div class="tick">${code(2502)}<div><h1 tabindex="-1">${many(n, 'ticket')} for you</h1><p style="margin-top:4px">Thu 25 February, 5:00 pm. Doors open at 4:30.</p><p class="fine" style="margin-top:8px">Sent to ${esc(who[1])}. ${n > 1 ? `The code lets ${n} people in together.` : ''}</p></div></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="cal">${ui.icon('calendar')}Add to calendar</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" id="give">I cannot come</button></div>`; if (focus) { $('#b h1').focus(); ui.settle($('#b')); } }
+$('#b').addEventListener('input', (e) => { if (e.target.id === 'q') { n = Math.min(4, Math.max(1, +e.target.value || 1)); $('#go').textContent = `Get ${many(n, 'free ticket')}`; } });
+$('#b').addEventListener('change', (e) => { if (e.target.id === 'q') { n = Math.min(4, Math.max(1, +e.target.value || 1)); $('#go').textContent = `Get ${many(n, 'free ticket')}`; } });
+$('#b').addEventListener('submit', (e) => { e.preventDefault(); if ($('#name')) { const a = fault($('#name'), $('#name').value.trim() ? '' : 'Type your name'), b = fault($('#mail'), /^\S+@\S+\.\S+$/.test($('#mail').value.trim()) ? '' : 'Type an email address, such as tess@mail.example'); if (!a) return $('#name').focus(); if (!b) return $('#mail').focus(); who = [$('#name').value.trim(), $('#mail').value.trim()]; } $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => done(true), 600); });
+$('#b').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.id === 'not') { who = null; form(); $('#name').focus(); } if (b?.id === 'cal') ui.toast('Added to your calendar'); if (b?.id === 'give') { const was = n; n = 1; $('#b').innerHTML = `<h1 tabindex="-1">Your place is free for somebody else</h1><p style="margin-top:8px">Thank you for telling us.</p>`; $('#b h1').focus(); ui.toast('Given back', { action: 'Undo', onAction() { n = was; done(true); } }); } });
+s === 'have-it' ? done() : form();
+</script>
+</body>
+</html>

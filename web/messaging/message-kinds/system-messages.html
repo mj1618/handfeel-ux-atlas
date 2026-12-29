@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System messages in a chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(760px, 100%); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .stage--fit { position: relative; height: min(720px, calc(100dvh - 48px)); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); width: min(1160px, 100%); } .two > section { display: flex; flex-direction: column; min-width: 0; } .two .stage { flex: 1; width: 100%; } .cap { margin: 0 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); } .cap + p { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .top > .ui-two { flex: 1; min-width: 0; } .top h1, .top h2 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); } .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; } .txt { margin: 0; overflow-wrap: anywhere; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .bub { display: flex; flex-direction: column; gap: 4px; max-width: 82%; margin: 0 var(--sp-4) var(--sp-3); } .bub--me { align-items: flex-end; margin-left: auto; } .bub .ui-bubble { max-width: 100%; margin: 0; align-self: flex-start; } .bub--me .ui-bubble { align-self: flex-end; } .bub > small { color: var(--text-muted); font-size: var(--fs-12); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  @media (max-width: 860px) { body { display: block; padding: 0; } .stage { width: 100%; border: 0; border-radius: 0; } .stage--fit { height: 100dvh; } .two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .two .stage { border: 1px solid var(--line); border-radius: var(--r-lg); } }
+.sys { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; margin: 6px var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-align: center; } .sys p { min-width: 0; margin: 0; }   .sys p svg { display: inline-block; margin-right: 2px; vertical-align: -3px; }   .sys time { margin-left: 4px; font-size: var(--fs-12); white-space: nowrap; } .sys.is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { opacity: 0; } }
+  .sys .ui-btn { min-width: 0; height: 26px; padding: 0 8px; font-size: var(--fs-13); } .names { flex: 1 0 100%; margin: 2px 0 4px; padding: 0; list-style: none; } .names[hidden] { display: none; } .is-missed { color: var(--bad); }
+  .test { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .sys .ui-btn { height: 36px; } }
+</style>
+</head>
+<body>
+<main class="stage stage--fit">
+  <header class="top"><i data-ui-icon="hash"></i><span class="ui-two"><h1 id="name">orders-and-freight</h1><small id="n"></small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-ui-align="end" aria-label="Settings of this chat"><i data-ui-icon="more"></i></button></header>
+  <div class="feed" id="feed" tabindex="0" role="log" aria-label="Messages"></div>
+  <div data-ui-foot class="test" role="group" aria-label="Try it"><span>Try it:</span><button class="ui-btn ui-btn--sm" data-try="join">Somebody joins</button><button class="ui-btn ui-btn--sm" data-try="name">The name changes</button><button class="ui-btn ui-btn--sm" data-try="call">A call ends</button></div>
+</main>
+<div class="ui-menu" id="menu" popover><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" id="joins"><i data-ui-icon="check"></i><span>Show who joins and leaves</span></button></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5], camille: ['Camille Durand', 'CD', 6] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', globe: '<circle class="c" cx="60" cy="38" r="19"/><path class="c" d="M54 57h12v7H54zM46 64h28v4H46z"/>', arc: '<path class="l" d="M42 66V34c0-18 34-18 34 0"/><path class="c" d="M64 34h24l-5 13H69zM32 64h22v4H32z"/>',
+  drum: '<rect class="c" x="38" y="22" width="44" height="24" rx="2"/><path class="c" d="M58 46h4v18h-4zM48 64h24v4H48z"/>', cone: '<path class="c" d="M60 16 84 46H36z"/><path class="c" d="M58 46h4v18h-4zM50 64h20v4H50z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const msg = (p, t, inner, extra = '') => `<article class="msg" ${extra}>${p === 'app' ? `<span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>` : face(p)}<div><div class="who"><b>${p === 'app' ? 'Orders' : P[p][0]}</b>${p === 'app' ? '<small>App</small>' : ''}<time>${t}</time></div>${inner}</div></article>`;
+const text = (x) => `<p class="txt">${esc(x)}</p>`;
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+const feed = $('#feed'); let L = [], joins = true, open = new Set(), fresh = null; const EXTRA = ['Hana Sato', 'Luca Moretti', 'Grace Adeyemi', 'Noah Lindqvist', 'Aisha Rahman'];
+const S = (k, t, o) => ({ k, t, ...o }), T = (p, t, x) => ({ k: 'talk', p, t, x });
+const START = () => [S('day', '', { x: 'Monday 21 December' }), S('make', '9:00 am', { x: 'Rosa Lind started this chat' }), S('join', '9:01 am', { by: 'Rosa Lind', who: ['Malik Osei', 'Priya Raman', 'Tom Whitaker', 'Hana Berg', 'Imogen Kerr'] }), T('rosa', '9:04 am', 'Everything about orders that leave this week goes in here, please.'), S('name', '9:06 am', { by: 'Rosa Lind', from: 'orders', to: 'orders-and-freight' }), T('malik', '9:12 am', 'The courier wants the pallet list by noon.'), S('call', '9:40 am', { x: 'Call ended, 12 minutes, 4 people', b: ['See who was there', 'Rosa, Malik, Priya and Tom'] }),
+  S('day', '', { x: 'Today' }), S('left', '8:30 am', { who: ['Hana Berg'] }), T('priya', '9:02 am', 'Order 4182 is packed. Two lamps were broken, the refund is on its way.'), S('pin', '9:03 am', { x: 'Rosa Lind pinned a message', b: ['Show it', 'Goes to: The courier wants the pallet list by noon.'] }), S('missed', '9:15 am', { x: 'Missed call from Malik Osei', b: ['Call back', 'Calls Malik Osei'] })];
+const ICON = { make: 'chat', join: 'user-plus', left: 'logout', name: 'edit', call: 'phone', missed: 'phone', pin: 'pin' };
+const list = (w) => (w.length < 4 ? w.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${w[0]}, ${w[1]} and ${w.length - 2} others`);
+function line(s, i) { let x = s.x; if (s.k === 'join') x = s.by ? `${s.by} added ${list(s.who)}` : `${list(s.who)} joined`; if (s.k === 'left') x = `${list(s.who)} left`; if (s.k === 'name') x = `${s.by} changed the name from “${s.from}” to “${s.to}”`; const many = s.who?.length > 3;
+  return `<div class="sys ${s.k === 'missed' ? 'is-missed' : ''} ${s === fresh ? 'is-new' : ''}"><p>${ui.icon(ICON[s.k], 'sm')} ${esc(x)} <time>${s.t}</time></p>${many ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-open="${i}" aria-expanded="${open.has(i)}">${open.has(i) ? 'Hide' : 'Show all'}</button>` : ''}${s.b ? `<button class="ui-btn ${s.k === 'missed' ? '' : 'ui-btn--ghost'} ui-btn--sm" data-b="${s.b[1]}">${s.b[0]}</button>` : ''}${many ? `<ul class="names" ${open.has(i) ? '' : 'hidden'}>${s.who.map((w) => `<li>${w}</li>`).join('')}</ul>` : ''}</div>`; }
+function draw(end) { const top = feed.scrollTop; feed.innerHTML = L.map((s, i) => (s.k === 'day' ? `<div class="day">${s.x}</div>` : s.k === 'talk' ? msg(s.p, s.t, text(s.x)) : !joins && /join|left/.test(s.k) ? '' : line(s, i))).join(''); if (end) toEnd(feed); else feed.scrollTop = top; const n = L.reduce((a, s) => a + (s.k === 'join' ? s.who.length : s.k === 'left' ? -s.who.length : 0), 1); $('#n').textContent = `${n} people`; $('#joins').setAttribute('aria-checked', joins); }
+feed.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), b = e.target.closest('[data-b]'); if (o) { const i = +o.dataset.open; open.has(i) ? open.delete(i) : open.add(i); draw(); $(`[data-open="${i}"]`).focus({ preventScroll: true }); } if (b) ui.toast(b.dataset.b, { replace: true }); });
+$('#joins').onclick = () => { joins = !joins; draw(); };
+$('.test').onclick = (e) => { const k = e.target.dataset.try; if (!k) return; const last = L.at(-1);
+  if (k === 'join') { const used = L.flatMap((s) => (s.k === 'join' ? s.who : [])), w = EXTRA.find((x) => !used.includes(x)); if (!w) return ui.toast('Everybody is here already', { replace: true }); if (last.k === 'join' && !last.by) { last.who.push(w); fresh = last; } else L.push(fresh = S('join', '9:20 am', { who: [w] })); }
+  if (k === 'name') { const now = $('#name').textContent, to = now === 'orders-and-freight' ? 'orders-this-week' : 'orders-and-freight'; if (last.k === 'name') last.to = to; else L.push(S('name', '9:21 am', { by: 'Rosa Lind', from: now, to })); fresh = L.at(-1); $('#name').textContent = to; if (fresh.from === fresh.to) L.pop(); }
+  if (k === 'call') L.push(fresh = S('call', '9:22 am', { x: 'Call ended, 3 minutes, 2 people', b: ['See who was there', 'Rosa and Malik'] })); draw(true); };
+document.addEventListener('ui:state', () => { const s = ui.state; L = START(); joins = s !== 'without-joins'; open = new Set(s === 'unfolded' ? [2] : []); fresh = null; $('#name').textContent = 'orders-and-freight'; if (s === 'many-join') { L.push(S('join', '9:20 am', { who: EXTRA })); open = new Set([12]); } draw(s === 'many-join'); });
+</script>
+</body>
+</html>

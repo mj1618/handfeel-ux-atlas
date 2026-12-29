@@ -78,6 +78,7 @@ Same corner, same order, 44 px. Plus and minus may go when space is short, but k
 - watch: The crown zooms, a press on the dot goes back to you.
 - car: Large plus, minus and recentre buttons that show only after a touch.
 - spatial: Two hands pull the map larger or turn it.
+- Equivalent to [Infinite canvas with overview map](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/infinite-canvas.md) in Canvas, whiteboard and drawing editors: A very large surface with a small map, a list of frames and titles that stay readable.
 
 ## Also consider
 

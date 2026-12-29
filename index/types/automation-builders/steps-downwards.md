@@ -100,8 +100,8 @@ One column. Yes and No stand below each other, indented with a line at the left.
 - [AI automation builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/describe-and-check.md): Write what should happen in your own words, then answer questions about the drafted steps.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
-- Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- Alternative to [Email rules editor](https://mj1618.github.io/handfeel-ui-library/index/types/mail-rules/email-rules-editor.md) in Mail rules, spam and away replies: When these conditions are true, do this: with a list of rules and a test on your own mail.
 
 ## Tested by agents, not by people
 

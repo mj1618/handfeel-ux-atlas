@@ -4,7 +4,7 @@
 Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: staff scheduler, resource scheduler, resource calendar, dispatch board, dispatch map, staff calendar, appointment book, rota, roster, capacity planner, workload planner, room planner, fleet planner, tape chart, front desk list, check-in list, waiting list, route planner, field service schedule, crew scheduling, job assignment.
+8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: staff scheduler, resource scheduler, resource calendar, dispatch board, dispatch map, staff calendar, appointment book, rota, roster, capacity planner, workload planner, room planner, fleet planner, tape chart, front desk list, check-in list, waiting list, route planner, field service schedule, crew scheduling, job assignment, time zone planner, world meeting planner, time zone overlap, time zone converter, time zone comparison, world clock.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the plan is made, and people now walk in through the door: **Front desk arrivals list** (`who-is-here`). It sorts by who is waiting, not by time, and has one button for the next step.
 - If whoever assigns does not know the team by heart, or somebody has just called in sick: **Suggested staff and times** (`suggested-people-and-times`). It names a person and a time with the reasons, so nobody has to search a chart.
 - If staff drive to customers, and the distance decides who goes: **Dispatch map with routes** (`map-and-rounds`). It shows how many extra minutes of driving a visit costs each van.
+- If the people are in different time zones and one call has to suit them all: **Time zone planner** (`hour-that-suits-all-zones`). All their days lie under each other, so working hours that overlap are seen at once.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Front desk arrivals list | Who waits, who is late | A no-show’s time gets offered | 30 to 50 visits a day | Not checked here | Good: cards, big buttons | Low |
 | Suggested staff and times | Best three to five answers | Ranked for you, with reasons | Any team, one job at once | Not offered, or with a warning | Very good: list, then answer | Medium: rules need care |
 | Dispatch map with routes | Distance and order of visits | Extra driving per van | 3 to 8 vans, 40 stops | Late in red, still allowed | Map on top, list below | High: map, travel times |
+| Time zone planner | Working hours that overlap | Drag, or take a proposed time | 2 to 8 people, one day | Names who starts early or late | Days stacked, one handle | Medium: zones, clock changes |
 
 ## Options
 
@@ -66,6 +68,11 @@ Choose a job and get a short ranked list: this person, at this time, for these r
 Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving. Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections. Avoid when: Everybody works in one place, or each person has one visit a day. Use the day timeline. Take maps/stops-in-order when one driver's stops only need the best order; this one when several drivers share the work and new jobs need a van.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/map-and-rounds.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/map-and-rounds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/map-and-rounds.html)
 
+### 8. Time zone planner (`hour-that-suits-all-zones`)
+
+Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits. Best for: Calls with suppliers, customers or colleagues in two to eight time zones. Avoid when: You can read everybody’s calendar: then propose times that are free as well. Or guests choose for themselves: show a booking page in their own time.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/hour-that-suits-all-zones.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/previews/hour-that-suits-all-zones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/team-schedulers/hour-that-suits-all-zones.html)
+
 ## Pitfalls
 
 - Dragging as the only way. The same move has to work with a form, with keys and with a finger.
@@ -79,9 +86,10 @@ Each van’s visits as a numbered line on a map, with its list beside it. New wo
 - Red for everything that is not ideal. Keep it for overlaps, overbooked days and broken promises.
 - Arrival times that look exact. Round to five minutes and say “about”.
 - Names cut to “Safety ins…” three times over. Put what differs first, usually the customer.
+- Fixed differences between time zones. Clocks change on different days, so work it out for the day of the meeting.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ui-library/index/types/staff-booking-lists.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=team-schedulers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.json

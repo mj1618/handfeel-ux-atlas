@@ -3,7 +3,7 @@
 
 Only the failed block shows an error and Try again; the rest still works.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Dashboards and record pages that draw on several sources

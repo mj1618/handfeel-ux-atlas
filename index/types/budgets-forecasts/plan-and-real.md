@@ -86,6 +86,7 @@ Each line becomes three rows: name and gap, "39,570 of 67,400", and the bar. Bud
 - watch: One figure: how far the year is above or below budget.
 - tv: For a meeting: one bar per line with a mark for the plan. See [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - email: Once a month: the sentence and the lines that need a look.
+- Equivalent to [Project budget: spent, promised and left](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/project-budget-page.md) in Goals and project progress: One bar for spent, promised and still to come, then every phase or person as a row.
 
 ## Also consider
 

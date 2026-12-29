@@ -94,6 +94,7 @@ Rebuild it with the product's own components.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
 - Alternative to [Page tree with publish state](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/page-tree.md) in Page builders and publishing: All pages of the site in their order, each marked live, draft or hidden. Drag one to move it.
+- Alternative to [Drag and nest menu editor](https://mj1618.github.io/handfeel-ui-library/index/types/site-settings/drag-and-nest-menu-editor.md) in Website settings and menus: Tick pages to add them. Drag links up or down, and to the right to put one under another.
 
 ## Tested by agents, not by people
 

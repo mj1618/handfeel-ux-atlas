@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goals and key results: list with check-ins</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.goal { border-top: 1px solid var(--line-press); padding-top: var(--sp-3); }
+.goal__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); padding-bottom: var(--sp-1); }
+.goal__h h2 { margin: 0; flex: 1 1 320px; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.goal__h span { color: var(--text-muted); font-size: var(--fs-13); }
+.goals { display: grid; gap: var(--sp-6); }
+.res { margin: 0; padding: 0; list-style: none; }
+.res li { border-top: 1px solid var(--line); }
+.res li:first-child { border-top: 0; }
+.kr { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(120px, 240px) 88px 132px 96px; gap: 0 var(--sp-4); align-items: center; min-height: 56px; padding: 6px 0; }
+.kr__n { display: grid; } .kr__n small { color: var(--text-muted); font-size: var(--fs-13); }
+.kr__now { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; }
+.kr__by { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); min-width: 0; }
+.kr__do { text-align: right; }
+.gb { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--surface-2); } .gb i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--primary); } .gb u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+.gb--bad i { background: var(--bad); } .gb--warn i { background: var(--warn); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key u { width: 2px; height: 14px; background: var(--text); }
+.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); padding: var(--sp-1) 0 var(--sp-5); }
+.open ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); align-content: start; } .open li { border: 0; display: grid; gap: 2px; } .open small { color: var(--text-muted); font-size: var(--fs-13); }
+.look { display: grid; gap: var(--sp-3); padding: var(--sp-3) 0; } .look p { margin: 0; }
+.form { display: grid; gap: var(--sp-5); } .form p { margin: 0; }
+@media (max-width: 860px) {
+  .kr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); padding: 10px 0; } .kr > .gb { grid-column: 1 / -1; margin: 4px 0; } .kr__s { grid-row: 3; } .kr__by { grid-row: 3; } .kr__do { grid-column: 1 / -1; } .kr__do .ui-btn { width: 100%; } .kr__do:empty { display: none; }
+  .open { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .kr .plainbtn { min-height: 0; padding: 4px 0; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Goals, October to March</h1><p id="sum"></p></div>
+    <div class="do"><button class="ui-btn" data-ui-dialog="new"><i data-ui-icon="plus"></i>New goal</button><button class="ui-btn ui-btn--primary" id="due"></button></div></header>
+  <div class="ui-spread" id="tools"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="bad">Needs attention</button><button aria-pressed="false" data-value="mine">Mine</button></span>
+    <div class="key"><span><u></u>Where a result should be today</span></div></div>
+  <div class="goals" id="goals"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="check" data-ui-strict><form method="dialog" class="ui-stack" style="display:contents" id="checkf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct">Check in</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="form">
+    <p class="ui-muted" id="cl"></p>
+    <div class="ui-field"><label class="ui-label" for="cv">What is it now?</label><div class="ui-control" style="max-width:180px"><span class="ui-control__affix" id="cp"></span><input class="ui-input ui-input--num" id="cv" inputmode="decimal" autofocus aria-describedby="ce"><span class="ui-control__affix" id="cu"></span></div><p class="ui-error" id="ce" hidden><i data-ui-icon="alert sm"></i><span>Type a number, such as 46</span></p></div>
+    <div class="look"><span id="cb"></span><p class="ui-small ui-muted" id="cw"></p></div>
+    <fieldset class="ui-choices" id="cs"><legend>Will you get there by 31 March?</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="st" value="on"><span>On track</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="st" value="risk"><span>At risk</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="st" value="off"><span>Off track</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="cn">What changed, and what comes next?</label><textarea class="ui-textarea" id="cn" rows="3"></textarea></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="csave">Save check-in</button></div></form></dialog>
+<dialog class="ui-dialog" id="new"><form method="dialog" style="display:contents" id="newf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">New goal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="n1">What do you want to be true by 31 March?</label><input class="ui-input" id="n1" autofocus aria-describedby="n1e"><p class="ui-error" id="n1e" hidden><i data-ui-icon="alert sm"></i><span>Write the goal in one sentence</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="n2">How will you see it? One number to start with</label><input class="ui-input" id="n2" placeholder="Customers who renew" aria-describedby="n2e"><p class="ui-error" id="n2e" hidden><i data-ui-icon="alert sm"></i><span>Name the number, and give it two different values</span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n3">It is now</label><input class="ui-input ui-input--num" id="n3" inputmode="decimal"></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="n4">It should be</label><input class="ui-input ui-input--num" id="n4" inputmode="decimal"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="nsave">Add goal</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { pr: ['Priya Raghunathan', 'PR', 5], mo: ['Malik Osei', 'MO', 2], ik: ['Imogen Kerr', 'IK', 1], tr: ['Tomás Rivera', 'TR', 4], nf: ['Nadia Farouk', 'NF', 6], rl: ['Rosa Lindqvist', 'RL', 3], jw: ['Jonah Weiss', 'JW', 2], dw: ['Dana Whitlock', 'DW', 5], am: ['Ailsa McKinnon', 'AM', 1] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const TIME = 48; // share of 1 October to 31 March that is gone on 28 December
+const GOALS = [
+  { id: 'stay', level: 'Company', who: 'pr', name: 'Customers stay with us for years', results: [
+    { id: 'cancel', name: 'Customers who cancel each month', who: 'ik', from: 3.1, to: 1.5, now: 2.4, unit: '%', last: '14 Dec', due: true, was: [3.1, 3.0, 2.8, 2.6, 2.4], note: 'The reminder before renewal helps. Small shops still leave after the first year.' },
+    { id: 'recommend', name: 'Customers who would recommend us', who: 'mo', from: 32, to: 50, now: 41, unit: '%', last: '21 Dec', was: [32, 33, 36, 38, 41], note: 'Up three since the new reply times.' }] },
+  { id: 'grow', level: 'Company', who: 'pr', name: 'Grow without discounting', results: [
+    { id: 'mrr', name: 'Monthly recurring revenue', who: 'tr', from: 182, to: 240, now: 213, pre: '$', unit: 'k', last: '21 Dec', was: [182, 188, 195, 205, 213], note: 'Two mid-size customers signed in December.' },
+    { id: 'full', name: 'Deals won at full price', who: 'tr', from: 48, to: 70, now: 52, unit: '%', last: '21 Dec', was: [48, 51, 49, 50, 52], note: 'The end-of-year offer pulled this down. It stops on 31 December.' }] },
+  { id: 'answer', level: 'Support', up: 'stay', who: 'mo', name: 'Every customer gets an answer the same day', results: [
+    { id: 'reply', name: 'First replies within 4 hours', who: 'mo', from: 61, to: 90, now: 79, unit: '%', last: '21 Dec', was: [61, 64, 70, 76, 79], note: 'The second evening shift started on 7 December.' },
+    { id: 'waiting', name: 'Questions waiting longer than a day', who: 'mo', from: 140, to: 20, now: 96, unit: '', last: '21 Dec', was: [140, 131, 120, 104, 96], note: 'Slower than planned. Refund questions need a second person.' }] },
+  { id: 'value', level: 'Product', up: 'stay', who: 'ik', name: 'New customers get value in their first week', results: [
+    { id: 'setup', name: 'New customers who finish set-up in 7 days', who: 'ik', from: 38, to: 65, now: 44, unit: '%', last: '14 Dec', due: true, was: [38, 39, 41, 43, 44], note: 'People stop at the import step. The new import comes with the portal.' },
+    { id: 'portal', name: 'Customers who use the new portal', who: 'ik', from: 0, to: 400, now: 0, unit: '', starts: '26 Jan', was: [0], note: '' }] },
+  { id: 'midsize', level: 'Sales', up: 'grow', who: 'tr', name: 'Win more mid-size customers', results: [
+    { id: 'seats', name: 'New customers with more than 50 seats', who: 'tr', from: 0, to: 18, now: 9, unit: '', last: '21 Dec', was: [0, 2, 4, 7, 9], note: 'Three more are in the last step.' },
+    { id: 'trial', name: 'Sales calls that lead to a trial', who: 'dw', from: 24, to: 35, now: 30, unit: '%', last: '18 Dec', was: [24, 26, 27, 29, 30], note: '' }] },
+  { id: 'paid', level: 'Finance', up: 'grow', who: 'nf', name: 'Get paid within 30 days', results: [
+    { id: 'days', name: 'Average days until an invoice is paid', who: 'nf', from: 41, to: 30, now: 36, unit: '', last: '22 Dec', was: [41, 40, 39, 37, 36], note: 'Direct debit is on for 60 customers.' }] },
+  { id: 'articles', level: 'Rosa Lindqvist', up: 'answer', who: 'rl', person: true, name: 'Answer the ten most common questions in the help centre', results: [
+    { id: 'pub', name: 'Articles published', who: 'rl', from: 0, to: 10, now: 6, unit: '', last: '22 Dec', was: [0, 1, 3, 5, 6], note: '' }] },
+  { id: 'screens', level: 'Jonah Weiss', up: 'value', who: 'jw', person: true, name: 'Make set-up clear to somebody who has never used it', results: [
+    { id: 'testers', name: 'Testers out of 10 who finish without help', who: 'jw', from: 4, to: 9, now: 5, unit: '', last: '17 Dec', was: [4, 4, 5, 5, 5], note: 'The second round of tests is on 12 January.' }] },
+  { id: 'calls', level: 'Dana Whitlock', up: 'midsize', who: 'dw', person: true, name: 'Call every new trial within one day', results: [
+    { id: 'called', name: 'Trials called within a day', who: 'dw', from: 35, to: 95, now: 68, unit: '%', last: '21 Dec', was: [35, 44, 52, 61, 68], note: '' }] },
+  { id: 'speed', level: 'Ailsa McKinnon', who: 'am', person: true, name: 'Halve the loading time of the busiest pages', results: [
+    { id: 'load', name: 'Seconds to load the calendar', who: 'am', from: 4.2, to: 2.1, now: 3, unit: ' s', last: '20 Dec', was: [4.2, 4, 3.6, 3.2, 3], note: '' }] }];
+const val = (r, v) => (r.pre || '') + v + r.unit;
+const done = (r, v = r.now) => Math.round(Math.max(0, Math.min(1, (v - r.from) / (r.to - r.from))) * 100);
+const STATES = { on: ['On track', ''], risk: ['At risk', 'warn'], off: ['Off track', 'bad'], later: ['Not started', ''] };
+const suggest = (r, v = r.now) => r.starts ? 'later' : TIME - done(r, v) <= 10 ? 'on' : TIME - done(r, v) <= 25 ? 'risk' : 'off';
+const stateOf = r => r.said || suggest(r);
+const goalDone = g => { const l = g.results.filter(r => !r.starts); return l.length ? Math.round(l.reduce((s, r) => s + done(r), 0) / l.length) : 0; };
+const goalState = g => ['off', 'risk', 'on', 'later'].find(s => g.results.some(r => stateOf(r) === s));
+const badge = s => STATES[s][1] ? `<span class="ui-badge ui-badge--${STATES[s][1]}">${STATES[s][0]}</span>` : `<span class="ui-muted ui-small">${STATES[s][0]}</span>`;
+const bar = (p, s, label, line = true) => `<span class="gb ${s === 'off' ? 'gb--bad' : s === 'risk' ? 'gb--warn' : ''}" role="img" aria-label="${label || ''} ${p}% of the way${line ? `, ${TIME}% of the time is gone` : ''}"><i style="width:${p}%"></i>${line ? `<u style="left:${TIME}%"></u>` : ''}</span>`;
+const ME = 'ik';
+let show = state === 'needs-attention' ? 'bad' : 'all', open = null, now = null, chosen = false;
+let goals = state === 'empty' ? [] : GOALS.slice(0, 5);
+const all = () => goals.flatMap(g => g.results), find = id => all().find(r => r.id === id);
+const DAYS = ['1 Oct', '2 Nov', '16 Nov', '30 Nov', '28 Dec'];
+function row(r) {
+  const s = stateOf(r), o = open === r.id;
+  return `<li><div class="kr"><div class="kr__n"><button class="plainbtn" data-open="${r.id}" data-k="o-${r.id}" aria-expanded="${o}">${h(r.name)}</button><small class="num">From ${val(r, r.from)} to ${val(r, r.to)}</small></div>
+    <span class="kr__now">${r.starts ? '' : val(r, r.now)}</span>${r.starts ? `<span class="ui-small ui-muted">Starts ${r.starts}</span>` : bar(done(r), s, h(r.name))}
+    <span class="kr__s">${r.starts ? '' : badge(s)}</span><span class="kr__by">${face(r.who)}<span>${r.starts ? PEOPLE[r.who][0].split(' ')[0] : r.last}</span></span>
+    <span class="kr__do">${r.who === ME && !r.starts ? `<button class="ui-btn ui-btn--sm" data-check="${r.id}" data-k="c-${r.id}" aria-label="Check in: ${h(r.name)}">${r.due ? 'Check in' : 'Change'}</button>` : ''}</span></div>
+    ${o ? `<div class="open"><figure class="ui-chart" id="chart"></figure><ol><li><b>What ${PEOPLE[r.who][0].split(' ')[0]} says</b><span>${h(r.note || 'Nothing written yet.')}</span><small>${r.starts ? '' : `${STATES[s][0]}, ${r.last}`}</small></li><li><small>Looked after by ${PEOPLE[r.who][0]}. Checked every two weeks.</small></li></ol></div>` : ''}</li>`;
+}
+function draw() {
+  const live = all().filter(r => !r.starts), bad = live.filter(r => stateOf(r) !== 'on'), due = live.filter(r => r.due && r.who === ME);
+  $('#sum').innerHTML = goals.length ? `<b>${bad.length} of ${live.length}</b> key results are behind. ${TIME}% of the time is gone.` : 'Nothing set for this half-year yet.';
+  $('#due').hidden = !due.length; $('#due').textContent = `Check in ${due.length}`; $('#tools').hidden = !goals.length;
+  const keepr = r => show === 'all' || (show === 'mine' ? r.who === ME : ['off', 'risk'].includes(stateOf(r)));
+  const list = goals.map(g => [g, g.results.filter(keepr)]).filter(x => x[1].length);
+  $('#goals').innerHTML = !goals.length ? `<div class="ui-empty">${ui.art('done')}<h3>No goals yet</h3><p>Start with one goal and one number that shows whether you get there.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="new">New goal</button></div></div>`
+    : list.length ? list.map(([g, rs]) => `<section class="goal"><div class="goal__h"><h2>${h(g.name)}</h2><span>${g.level}, ${PEOPLE[g.who][0]}</span><span class="num">${goalDone(g)}%</span></div><ul class="res">${rs.map(row).join('')}</ul></section>`).join('') : '<p class="ui-muted">Nothing here. Every result is on track.</p>';
+  if (open && $('#chart')) { const r = find(open), n = r.was.length; ui.chart($('#chart'), { type: 'line', height: 170, zero: false, labels: DAYS.slice(0, n), series: [{ name: r.name, values: r.was, colour: 1 }, { name: 'Pace needed', values: r.was.map((_, i) => +(r.from + (r.to - r.from) * TIME / 100 * i / Math.max(1, n - 1)).toFixed(1)), colour: 4 }] }); }
+}
+const read = () => { const t = $('#cv').value.trim().replace(/[$,%k\s]/g, ''); return t !== '' && isFinite(t) ? +t : null; };
+function look() {
+  const v = read(), r = now; if (v === null) return;
+  const s = suggest(r, v), d = done(r, v);
+  $('#cb').innerHTML = bar(d, s, h(r.name)); $('#cw').textContent = `${d}% of the way. ${TIME - d > 10 ? `It should be at ${val(r, +(r.from + (r.to - r.from) * TIME / 100).toFixed(1))} by now.` : 'That is where it should be by now.'}`;
+  if (!chosen) $(`#cs [value=${s}]`).checked = true;
+}
+function check(id) {
+  now = find(id); chosen = false; const r = now;
+  $('#ct').textContent = r.name; $('#cl').textContent = `Last: ${val(r, r.now)} on ${r.last}. From ${val(r, r.from)} to ${val(r, r.to)}.`;
+  $('#cp').textContent = r.pre || ''; $('#cu').textContent = r.unit.trim(); $('#cp').hidden = !r.pre; $('#cu').hidden = !r.unit.trim();
+  $('#cv').value = r.now; $('#cn').value = ''; $('#ce').hidden = true; $('#cv').removeAttribute('aria-invalid'); look(); ui.open('check');
+}
+$('#cv').addEventListener('input', look); $('#cs').addEventListener('change', () => { chosen = true; });
+$('#checkf').addEventListener('submit', e => {
+  e.preventDefault(); const v = read(), r = now;
+  $('#ce').hidden = v !== null; if (v === null) { $('#cv').setAttribute('aria-invalid', 'true'); $('#cv').focus(); return; }
+  const old = { ...r, was: [...r.was] };
+  Object.assign(r, { now: v, said: $('#cs :checked').value, note: $('#cn').value.trim() || r.note, last: 'Today', due: false, was: [...r.was.slice(0, -1), v] });
+  ui.close('check'); draw(); const next = all().find(x => x.due && x.who === ME);
+  ui.toast(`${r.name}: ${val(r, v)}, ${STATES[r.said][0].toLowerCase()}`, { action: 'Undo', onAction() { Object.keys(r).forEach(k => delete r[k]); Object.assign(r, old); draw(); } });
+  const b = $(next ? `[data-check="${next.id}"]` : `[data-open="${r.id}"]`); b?.focus();
+});
+$('#newf').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('#n1').value.trim(), m = $('#n2').value.trim(), a = $('#n3').value.trim(), b = $('#n4').value.trim(), badm = !m || a === '' || b === '' || !isFinite(a) || !isFinite(b) || +a === +b;
+  $('#n1e').hidden = !!n; $('#n2e').hidden = !badm; $('#n1').setAttribute('aria-invalid', !n); $('#n2').setAttribute('aria-invalid', badm); if (!n) return $('#n1').focus(); if (badm) return (m ? $('#n3') : $('#n2')).focus();
+  const id = 'g' + Date.now(); goals.unshift({ id, level: 'Product', who: ME, name: n, results: [{ id, name: m, who: ME, from: +a, to: +b, now: +a, unit: '', starts: 'today', was: [+a], note: '' }] });
+  e.target.reset(); show = 'all'; $$('#seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.value === 'all')); ui.close('new'); draw(); ui.toast('Goal added', { action: 'Undo', onAction() { goals = goals.filter(g => g.id !== id); draw(); } });
+});
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'), c = e.target.closest('[data-check]');
+  if (o) { open = open === o.dataset.open ? null : o.dataset.open; keep(draw); } else if (c) check(c.dataset.check);
+  else if (e.target.closest('#due')) check(all().find(r => r.due && r.who === ME).id);
+});
+$('#seg').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+if (show === 'bad') $$('#seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.value === 'bad'));
+draw(); if (state === 'check-in') addEventListener('load', () => check('setup')); if (state === 'open-result') { open = 'full'; draw(); }
+</script>
+</body>
+</html>

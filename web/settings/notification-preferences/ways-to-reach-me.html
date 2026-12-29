@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification channels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 760px; margin-inline: auto; width: 100%; }
+.ways, .use { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ways > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .ways > li > .ui-icon { color: var(--text-muted); }
+.ways b, .use b { font-weight: var(--fw-medium); } .ways .t { min-width: 0; } .ways .t > span { display: block; overflow-wrap: anywhere; } .sub { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .bad { color: var(--bad); }
+.acts { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+.more { grid-column: 2 / -1; padding-top: 8px; } .more p { margin: 0 0 10px; } .more ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; } .more .ui-row { flex-wrap: wrap; }
+.setup { display: grid; gap: 12px; max-width: 400px; } .setup .line { display: flex; gap: 8px; } .setup .line .ui-input { flex: 1; min-width: 0; } .setup .ui-input--code { max-width: 200px; }
+.use li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; } .use .setup { grid-column: 1 / -1; padding: 4px 0 8px; }
+.h { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .h + p { margin: 0 0 12px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .ways > li { grid-template-columns: 24px minmax(0, 1fr); } .acts { grid-column: 2; justify-content: flex-start; margin-top: 6px; } .ways > .solo { grid-template-columns: 24px minmax(0, 1fr) auto; } .solo .acts { grid-column: 3; margin: 0; } .more { grid-column: 1 / -1; } .use li { grid-template-columns: minmax(0, 1fr); } .setup { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>How we reach you</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-menu="kinds" data-ui-align="end" id="add"><i data-ui-icon="plus"></i>Add a way</button></div>
+    <p class="ui-pagehead__lead" id="lead" role="status"></p>
+  </header>
+  <section aria-label="Ways to reach you"><ul class="ways" id="ways"></ul></section>
+  <section aria-labelledby="h-use"><h2 class="h" id="h-use">What goes where</h2><p>Everything is also kept under the bell in the app.</p><ul class="use" id="use"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Add a way"><button class="ui-menu__item" data-new="sms"><i data-ui-icon="chat"></i><span>Text message</span></button><button class="ui-menu__item" data-new="call"><i data-ui-icon="phone"></i><span>Phone call</span></button><button class="ui-menu__item" data-new="mail"><i data-ui-icon="mail"></i><span>Another email</span></button><button class="ui-menu__item" data-new="chat"><i data-ui-icon="hash"></i><span>Team chat</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Actions"></div>
+<script>
+/* Kate Morgan at Marlow, the design firm of the other options. It is 2:40 pm. All names and numbers are invented; nothing is sent. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const KIND = {
+  mail: { name: 'Email', icon: 'mail', label: 'Email address', ph: 'name@marlow.example', help: ['Look in the junk folder', 'Add notices@marlow.example to your contacts', 'Ask your IT person whether our mail is held back'] },
+  app: { name: 'Phone app', icon: 'mobile', help: ['Open the app once on Kate’s phone, and check that you are signed in', 'In the phone’s settings, allow notifications for the app', 'Turn off Do Not Disturb, or let the app through'] },
+  desk: { name: 'This browser', icon: 'laptop', help: ['Press the lock beside the address of this page', 'Set Notifications to Allow', 'Check that the computer itself is not on Do Not Disturb'] },
+  sms: { name: 'Text message', icon: 'chat', label: 'Mobile number', ph: '0412 555 014', help: ['Check the last three numbers', 'Wait a minute: text messages can be slow', 'Make sure the phone has reception'] },
+  call: { name: 'Phone call', icon: 'phone', label: 'Phone number', ph: '03 5550 0142', help: ['Check the last three numbers', 'See whether your phone sends unknown callers to voicemail'] },
+  chat: { name: 'Team chat', icon: 'hash', help: ['Look under Apps in the chat', 'Ask who runs the chat whether our app is allowed'] },
+};
+const USES = [['urgent', 'Urgent', 'A payment fails, or somebody signs in from a new place'], ['day', 'About your work', 'Mentions, tasks assigned to you, due dates'], ['rest', 'Everything else', 'Project updates and weekly numbers']];
+let ways, use, form, target, run = 0, ask;
+const by = (id) => ways.find((w) => w.id === id), works = (w) => w.state === 'ok', broken = (w) => ['blocked', 'failed'].includes(w.state);
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+
+function draw(focus) {
+  const bad = ways.filter(broken), good = ways.length - bad.length;
+  $('lead').textContent = `${ways.length === 1 ? (good ? 'One way works.' : 'Nothing works now.') : bad.length ? `${good} of ${ways.length} ways work.` : `All ${ways.length} ways work.`}${bad.length ? ` To repair: ${list(bad.map((w) => KIND[w.k].name.toLowerCase()))}.` : ways.length === 1 ? ' Add a second one, in case an email is late.' : ''}`;
+  $('ways').innerHTML = ways.map(row).join('') + (form && !form.use ? `<li>${ui.icon(KIND[form.k].icon)}<div class="t"><b>${KIND[form.k].name}</b></div><span></span><div class="more">${setup()}</div></li>` : '');
+  $('use').innerHTML = USES.map(([id, t, s]) => `<li><label for="u-${id}"><b>${t}</b><span class="sub" style="display:block">${s}</span></label><span class="ui-select"><select id="u-${id}" data-use="${id}">${ways.map((w) => `<option value="${w.id}"${use[id] === w.id ? ' selected' : ''}>${KIND[w.k].name}${w.k === 'mail' ? `, ${esc(w.to)}` : ''}${broken(w) ? ' (not working)' : ''}</option>`).join('')}${['sms', 'call', 'chat'].filter((k) => !ways.some((w) => w.k === k)).map((k) => `<option value="new-${k}"${form?.use === id && form.k === k ? ' selected' : ''}>${KIND[k].name}, set it up</option>`).join('')}<option value="none"${use[id] === 'none' ? ' selected' : ''}>Only in the app</option></select></span>${form?.use === id ? setup() : use[id] !== 'none' && by(use[id]) && broken(by(use[id])) ? `<p class="sub bad" style="grid-column:1/-1;margin:0">Does not arrive now. We use your email until it works.</p>` : ''}</li>`).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+function row(w) {
+  const K = KIND[w.k], id = w.id;
+  const line = { ok: w.when, busy: 'Sending', sent: `Test sent at 2:40 pm to ${esc(w.to)}`, blocked: '<span class="bad">Blocked by the browser. Nothing arrives.</span>', failed: '<span class="bad">The test did not arrive</span>' }[w.state];
+  const more = w.state === 'sent' ? `<p>Did it arrive?</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-yes="${id}">Yes</button><button class="ui-btn ui-btn--sm" data-no="${id}">No</button></div>` : w.state === 'failed' || (w.state === 'blocked' && w.open) ? `<ol>${K.help.map((h) => `<li>${h}</li>`).join('')}</ol><button class="ui-btn ui-btn--sm" data-test="${id}">${w.state === 'blocked' ? 'Check again' : 'Send another test'}</button>` : '';
+  return `<li${w.state === 'sent' || w.state === 'failed' || w.open && w.state === 'blocked' ? ' class="solo"' : ''}>${ui.icon(K.icon)}<div class="t"><b>${K.name}</b><span class="sub">${esc(w.to)}</span><span class="sub">${line}</span></div><div class="acts">${w.state === 'blocked' && !w.open ? `<button class="ui-btn ui-btn--sm" data-how="${id}">How to allow</button>` : works(w) || w.state === 'busy' ? `<button class="ui-btn ui-btn--sm" data-test="${id}"${w.state === 'busy' ? ' aria-busy="true"' : ''} aria-label="Send a test to ${K.name}, ${esc(w.to)}">Send a test</button>` : ''}${`<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${id}" aria-haspopup="menu" aria-label="More for ${K.name}, ${esc(w.to)}">${ui.icon('more')}</button>`}</div>${more ? `<div class="more" role="group" aria-label="${K.name}">${more}</div>` : ''}</li>`;
+}
+function setup() {
+  const K = KIND[form.k], cancel = '<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button>';
+  const err = form.error ? `<p class="ui-error" id="f-e" role="alert">${ui.icon('alert', 'sm')}<span>${form.error}</span></p>` : '';
+  if (form.k === 'chat') return `<form class="setup" data-setup><p style="margin:0">You sign in at your team chat and allow us to write to you. We cannot read any messages.</p><div class="ui-row"><button class="ui-btn ui-btn--primary">Connect the chat</button>${cancel}</div></form>`;
+  if (form.step === 1) return `<form class="setup" data-setup novalidate><div class="ui-field"><label class="ui-label" for="f-v">Code sent to ${esc(form.to)}</label><input class="ui-input ui-input--code" id="f-v" inputmode="numeric" autocomplete="one-time-code" maxlength="6"${form.error ? ' aria-invalid="true" aria-describedby="f-e"' : ''}>${err || '<p class="ui-help">Six digits. In this demo any will do, except 000000.</p>'}</div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Confirm</button><button class="ui-btn" type="button" data-again>Send a new code</button>${cancel}</div></form>`;
+  return `<form class="setup" data-setup novalidate><div class="ui-field"><label class="ui-label" for="f-v">${K.label}</label><input class="ui-input" id="f-v" type="${form.k === 'mail' ? 'email' : 'tel'}" autocomplete="${form.k === 'mail' ? 'email' : 'tel'}" placeholder="${K.ph}" value="${esc(form.to ?? '')}"${form.error ? ' aria-invalid="true" aria-describedby="f-e"' : ''}>${err || `<p class="ui-help">${form.k === 'call' ? 'We call and read you a code.' : 'We send a code, so that we know it is yours.'} Never used for advertising.</p>`}</div><div class="ui-row"><button class="ui-btn ui-btn--primary">${form.k === 'call' ? 'Call me' : 'Send the code'}</button>${cancel}</div></form>`;
+}
+function begin(k, forUse) { form = { k, use: forUse, step: 0 }; draw(k === 'chat' ? '[data-setup] .ui-btn' : '#f-v'); document.querySelector('[data-setup]').scrollIntoView({ block: 'nearest' }); }
+async function busy(b, ms) { const mine = run; b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, ms)); return mine === run; }
+document.addEventListener('submit', async (e) => {
+  if (!e.target.matches('[data-setup]')) return; e.preventDefault(); const b = e.target.querySelector('.ui-btn--primary'), v = $('f-v')?.value.trim(), f = form; if (b.getAttribute('aria-busy')) return;
+  const no = (t) => { f.error = t; if (f.step === 0) f.to = v; draw('#f-v'); };
+  if (f.k !== 'chat' && f.step === 0) {
+    if (f.k === 'mail' ? !/^\S+@\S+\.\S{2,}$/.test(v) : v.replace(/\D/g, '').length < 10) return no(f.k === 'mail' ? 'Write the whole address, such as name@marlow.example' : 'Write the whole number, with the area code');
+    if (ways.some((w) => w.k === f.k && w.to.replace(/\s/g, '') === v.replace(/\s/g, ''))) return no('This one is in your list already');
+    if (await busy(b, 600) && form === f) { f.to = v; f.step = 1; f.error = ''; draw('#f-v'); ui.settle(document.querySelector('[data-setup]')); } return;
+  }
+  if (f.step === 1 && !/^\d{6}$/.test(v)) return no('The code has six digits'); if (f.step === 1 && v === '000000') return no('That is not the code we sent. Look at the newest message');
+  if (!await busy(b, 700) || form !== f) return;
+  const w = { id: `w${Date.now()}`, k: f.k, to: f.k === 'chat' ? 'Marlow team, as Kate Morgan' : f.to, state: 'ok', when: 'Works, confirmed just now' }; ways.push(w); if (f.use) use[f.use] = w.id; form = null;
+  draw(f.use ? `[data-use="${f.use}"]` : `[data-test="${w.id}"]`); ui.toast(f.use ? `${USES.find((u) => u[0] === f.use)[1]}: now by ${KIND[f.k].name.toLowerCase()}` : `${KIND[f.k].name} works. Choose below what goes there`, { kind: 'good' });
+});
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.new) { ui.hide($('kinds')); begin(d.new); }
+  if ('cancel' in d) { const u = form.use; form = null; draw(u ? `[data-use="${u}"]` : ''); if (!u) $('add').focus(); }
+  if ('again' in d) ui.toast(`A new code is on its way to ${form.to}`);
+  if (d.how) { by(d.how).open = true; draw(`[data-test="${d.how}"]`); }
+  if (d.test) { const w = by(d.test), was = w.state; if (was === 'busy') return; const mine = run;
+    if (was === 'blocked') { if (!await busy(b, 700)) return; w.tries = (w.tries ?? 0) + 1; if (w.tries < 2) { b.removeAttribute('aria-busy'); return ui.toast('Still blocked. Press again when you have allowed it', { kind: 'warn' }); } w.state = 'sent'; return draw(`[data-yes="${w.id}"]`); }
+    w.state = 'busy'; draw(`[data-test="${w.id}"]`); await new Promise((r) => setTimeout(r, 800)); if (mine !== run || !by(w.id)) return; w.state = 'sent'; draw(`[data-yes="${w.id}"]`); ui.say('Test sent. Did it arrive?'); }
+  if (d.yes) { const w = by(d.yes); w.state = 'ok'; w.when = 'Works, tested just now'; draw(`[data-test="${w.id}"]`); ui.say('Works'); }
+  if (d.no) { by(d.no).state = 'failed'; draw(`[data-test="${d.no}"]`); }
+  if (d.more) { target = by(d.more); const last = target.id === 'm1'; $('menu').innerHTML = `<div class="ui-menu__label">${KIND[target.k].name}</div>${last ? '<button class="ui-menu__item" data-do="main"><span>Change in your profile</span></button>' : `<button class="ui-menu__item ui-menu__item--danger" data-do="off">${ui.icon('trash')}<span>Remove</span></button>`}`; ui.show($('menu'), b, { align: 'end' }); $('menu').querySelector('.ui-menu__item').focus({ focusVisible: false }); }
+  if (d.do === 'main') { ui.hide($('menu')); ui.toast('You sign in with this email, so it stays. This opens your profile'); }
+  if (d.do === 'off') { ui.hide($('menu')); const w = target, at = ways.indexOf(w), was = { ...use }, n = USES.filter((u) => use[u[0]] === w.id).map((u) => `“${u[1]}”`); ways.splice(at, 1); for (const k in use) if (use[k] === w.id) use[k] = 'm1'; draw(); $('add').focus(); ui.toast(`${KIND[w.k].name} removed${n.length ? `. ${list(n)} now goes to your email` : ''}`, { action: 'Undo', onAction() { ways.splice(at, 0, w); use = was; draw(); } }); }
+});
+$('use').addEventListener('change', (e) => { const k = e.target.dataset.use, v = e.target.value; if (!k) return; if (v.startsWith('new-')) return begin(v.slice(4), k); if (form?.use === k) form = null; use[k] = v; draw(`[data-use="${k}"]`); ui.toast('Saved', { ms: 2000, replace: 'saved' }); });
+function start(s) {
+  run++; form = null;
+  ways = [{ id: 'm1', k: 'mail', to: 'kate@marlow.example', state: 'ok', when: 'Works, last one today at 11:20 am' }, { id: 'a1', k: 'app', to: 'Kate’s phone', state: 'ok', when: 'Works, last one yesterday' }, { id: 'd1', k: 'desk', to: 'Browser on Kate’s laptop', state: 'blocked' }]; use = { urgent: 'a1', day: 'm1', rest: 'none' };
+  if (s === 'only-email') { ways.length = 1; use = { urgent: 'm1', day: 'm1', rest: 'none' }; }
+  if (s === 'did-it-arrive') ways[1].state = 'sent'; if (s === 'did-not-arrive') ways[1].state = 'failed';
+  if (s === 'enter-code') form = { k: 'sms', step: 1, to: '0412 555 014' };
+  if (s === 'asked-when-needed') form = { k: 'call', step: 0, use: 'urgent' };
+  draw();
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

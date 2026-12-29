@@ -3,7 +3,7 @@
  "name": "Notification preferences",
  "section": "settings",
  "job": "Let someone choose which notifications they get, where, and when.",
- "summary": "Choose which notifications arrive, by email or phone, how often, and at what times.",
+ "summary": "Which notifications arrive, where, how often and when, and whether each channel really works.",
  "usefulness": 74,
  "aka": [
   "notification settings",
@@ -24,7 +24,13 @@
   "notification escalation",
   "email if unread",
   "staff notifications",
-  "notification recipients"
+  "notification recipients",
+  "notification channels",
+  "alert channels",
+  "contact methods",
+  "push devices",
+  "test notification",
+  "verify phone for alerts"
  ],
  "tags": [
   "notifications",
@@ -79,6 +85,11 @@
    "if": "Something important at work must always reach somebody in the team",
    "use": "team-recipients",
    "because": "It puts what reaches nobody on top, and three presses close the gap. Personal settings stay beside it."
+  },
+  {
+   "if": "News must really arrive, by more than email",
+   "use": "ways-to-reach-me",
+   "because": "A test and a clear “blocked” show a dead channel before it matters. Add it next to one of the others."
   }
  ],
  "compare": {
@@ -162,6 +173,14 @@
     "Yes, who is really told",
     "On Save, with Undo",
     "Rows with a sheet"
+   ],
+   "ways-to-reach-me": [
+    "The channels themselves",
+    "One per kind of news",
+    "No",
+    "Yes, by a real test",
+    "At once, new ones by code",
+    "Buttons under each row"
    ]
   }
  },
@@ -170,7 +189,6 @@
   "Column heads that stay in view while the matrix scrolls",
   "Channels: chat apps and text messages work the same way as email and phone",
   "Names of the levels, and which one is the default for new people",
-  "A test message per channel, or one for all",
   "A mute button on the project or task itself that writes to the same setting",
   "Defaults an admin sets for everybody, with a lock on what must stay on",
   "How often instead of on or off: a select per kind with At once, Once a day, Once a week, Off"
@@ -187,7 +205,8 @@
   "A new kind of notification that is on for everybody without being asked for.",
   "Times without a time zone. Say which one counts, and what happens when somebody travels.",
   "An app left open in a background tab counted as “seen”. Then nothing reaches the phone, and the news is lost.",
-  "Everybody turned the same event off for good reasons, and nobody notices that it now reaches no one."
+  "Everybody turned the same event off for good reasons, and nobody notices that it now reaches no one.",
+  "Calling a channel “connected” because a number was typed in. Ask for a code, and show when something last arrived."
  ],
  "usedIn": [
   "settings-pages",
@@ -204,7 +223,8 @@
   "date-time-fields",
   "campaigns",
   "working-hours",
-  "alert-watch"
+  "alert-watch",
+  "connect-and-verify"
  ],
  "sources": [
   {
@@ -381,6 +401,22 @@
    "publisher": "Lakeside Software",
    "howUsed": "Warns when removing a person leaves a notification without recipients. Informed the warning in team-recipients.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "User Profile",
+   "url": "https://docs.pagerduty.com/account-admin/user-profile",
+   "publisher": "PagerDuty",
+   "howUsed": "Contact information (the ways to reach somebody) is a page of its own, apart from the rules that say when each is used. Basis of the two parts of the page.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Manage contact points",
+   "url": "https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/",
+   "publisher": "Grafana Labs",
+   "howUsed": "A contact point has a Test button, and the list shows how the latest delivery went. Basis of the test and of the line under each way.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -1021,7 +1057,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "notification-preferences/ways-to-reach-me",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/notification-preferences/email-if-not-seen.html",
    "preview": "web/settings/notification-preferences/previews/email-if-not-seen.jpg",
    "previewSize": [
@@ -1430,6 +1471,129 @@
     765
    ],
    "previewPhone": "web/settings/notification-preferences/previews/team-recipients-phone.jpg"
+  },
+  {
+   "id": "ways-to-reach-me",
+   "name": "Notification channels",
+   "usefulness": 44,
+   "idea": "Each way to reach you as a row: whether it works, a test button, and how to repair it.",
+   "bestFor": "Products whose news must arrive: on-call alerts, payments, bookings, security, deliveries.",
+   "avoidWhen": "You only send email to the address people sign in with.",
+   "tradeoffs": {
+    "gains": [
+     "A test shows that it arrives, before it matters",
+     "A blocked phone or browser is seen here, with the steps to lift it",
+     "A new channel can be set up at the moment somebody chooses it"
+    ],
+    "costs": [
+     "Says where, but not which news: it needs one of the others beside it",
+     "Text messages and calls cost money per message",
+     "Every channel needs its own help text"
+    ]
+   },
+   "seenIn": [
+    "PagerDuty",
+    "Grafana"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “How we reach you”, one line with the verdict (“2 of 3 ways work. To repair: this browser.”), and Add a way",
+     "A row per way: icon, kind, address or device, and how it is doing: “Works, last one today at 11:20 am”",
+     "At the end of the row: Send a test, and a menu with Remove",
+     "Under a row, when needed: “Did it arrive?” with Yes and No, or the steps to repair it",
+     "“What goes where”: three lines (urgent, about your work, everything else), each with a list of the ways"
+    ],
+    "flow": [
+     "Press Send a test. After a second the row says when and where it was sent, and asks “Did it arrive?”",
+     "Yes: “Works, tested just now”. No: two or three steps for this kind of channel, and Send another test",
+     "Press Add a way: text message, phone call, another email or team chat",
+     "Type the number, get a code, type it. The way is in the list and works",
+     "Or: choose “Phone call, set it up” in What goes where. The same small form opens right there, and the choice counts once the code is right"
+    ],
+    "behaviour": [
+     "“Works” means that something arrived or was confirmed, with the day. A way that was never tried does not say it works",
+     "Our own check comes first: a browser or phone that blocks us is red without a test",
+     "What goes to a way that is broken goes to the email until it works, and the line says so",
+     "The email somebody signs in with cannot be removed here",
+     "Removing a way moves what went there to the email, and says so, with Undo",
+     "A code is valid for 10 minutes. A new one can be sent, and makes the old one useless",
+     "A number is asked for only when it is needed, with the promise not to use it for advertising"
+    ],
+    "states": [
+     "Default: two work, the browser blocks us",
+     "Did it arrive: after a test",
+     "Did not arrive: steps to repair",
+     "Enter code: a new number waits for its code",
+     "Asked when needed: a phone call was chosen that is not set up yet",
+     "Only email: one way, with the advice to add a second"
+    ],
+    "keyboard": [
+     "Tab: Add a way, then test and menu of each row, then the three lists",
+     "After Send a test the focus goes to Yes, then back to Send a test",
+     "In the form Enter goes on, and Cancel returns to where it was opened"
+    ],
+    "phone": "Test and menu stand under the text of each row. The lists are full width under their name. The code is offered above the keys by the phone.",
+    "a11y": [
+     "The verdict is a status and changes after each test",
+     "Every test button is named after its way and address",
+     "The question after a test is read out, and Yes has the focus",
+     "A wrong code is an alert, and what was typed can be corrected"
+    ],
+    "copy": [
+     "“Did it arrive?”, not “Test successful”: sent is not arrived",
+     "Say what to do: “Press the lock beside the address of this page”",
+     "“To repair: this browser.” names the one that needs somebody"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "settings-pages-on-phone",
+     "how": "The same rows. The app itself knows whether notifications are allowed and opens the right page of the phone’s settings"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the test itself: it arrives with “Yes, I got it”, which ticks the row on the screen"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "A test call reads one sentence and asks to press 1, which confirms the number"
+    }
+   ],
+   "alternatives": [
+    "notification-preferences/email-if-not-seen",
+    "notification-preferences/grid-of-kinds",
+    "connect-and-verify/verify-a-phone-number",
+    "personal-details-fields/several-phones-and-emails"
+   ],
+   "states": [
+    "default",
+    "did-it-arrive",
+    "did-not-arrive",
+    "enter-code",
+    "asked-when-needed",
+    "only-email"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "support",
+    "booking",
+    "banking",
+    "logistics",
+    "analytics"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/notification-preferences/ways-to-reach-me.html",
+   "preview": "web/settings/notification-preferences/previews/ways-to-reach-me.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/settings/notification-preferences/previews/ways-to-reach-me-phone.jpg"
   },
   {
    "id": "volume-review",

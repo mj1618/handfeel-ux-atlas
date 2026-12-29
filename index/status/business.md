@@ -67,48 +67,48 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Patient intake form `patient-intake-form` | flow | 50 | built | `health-screen` | 1 of 8 | Patient fills in history, consent and insurance before the visit |
 | Send invoice panel `send-invoice-panel` | component | 50 | built | `invoice-editors` | 0 of 0 | Address, message and attachment before an invoice goes out |
 | Cash flow statement `cash-flow-statement` | page | 49 | reviewed | `financial-reports` | 1 of 1 | Money in and out by period |
-| Clinical note editor `clinical-note-editor` | component | 49 | mapped |  | 0 of 6 | Structured note of a visit |
-| Expense list `expense-list` | page | 49 | mapped |  | 0 of 0 | Costs with kind, receipt and state |
+| Clinical note editor `clinical-note-editor` | component | 49 | built | `patient-records` | 2 of 6 | Structured note of a visit |
+| Expense list `expense-list` | page | 49 | built | `company-cards` | 1 of 1 | Costs with kind, receipt and state |
 | Lab results `lab-results` | component | 49 | reviewed | `health-record-pages` | 2 of 13 | Values by date with reference range and high or low marks |
 | Payment allocation `payment-allocation` | component | 49 | reviewed | `getting-paid` | 1 of 4 | Spread one payment over several open invoices |
 | Payslip `payslip` | screen | 49 | built | `pay-runs` | 1 of 4 | Pay, tax and net for a period |
 | Proposal acceptance page `proposal-acceptance-page` | page | 49 | reviewed | `quotes` | 2 of 2 | Client reads, asks, accepts and signs |
 | Budget worksheet `budget-worksheet` | screen | 48 | built | `budgets-forecasts` | 1 of 4 | Accounts by month grid with spread and copy tools |
-| Chart of accounts `chart-of-accounts` | screen | 48 | mapped, brief ready |  | 0 of 3 | Every ledger account in a numbered tree with balances and types |
+| Chart of accounts `chart-of-accounts` | screen | 48 | built | `chart-of-accounts` | 4 of 4 | Every ledger account in a numbered tree with balances and types |
 | Collections worklist `collections-worklist` | screen | 48 | reviewed | `getting-paid` | 1 of 4 | Overdue customers in the order to chase them |
 | Credit note `credit-note` | page | 48 | reviewed | `invoice-editors` `returns-refunds` | 0 of 0 | Lowers or cancels an invoice |
-| Detail sheet of a contact `detail-sheet-of-a-contact` | screen | 48 | mapped |  | 0 of 2 | Person's details with call, message and mail |
+| Detail sheet of a contact `detail-sheet-of-a-contact` | screen | 48 | reviewed | `customer-profiles` | 2 of 2 | Person's details with call, message and mail |
 | Follow-up reminder `follow-up-reminder` | component | 48 | reviewed | `crm-screen` | 1 of 1 | Next step with a date |
-| Job advert page `job-advert-page` | page | 48 | mapped |  | 0 of 0 | What the job is and how to apply |
-| Journey builder `journey-builder` | screen | 48 | mapped |  | 0 of 0 | Triggers, waits, splits on a canvas |
+| Job advert page `job-advert-page` | page | 48 | built | `job-board-pages` | 1 of 1 | What the job is and how to apply |
+| Journey builder `journey-builder` | screen | 48 | built | `journey-builders` | 2 of 2 | Triggers, waits, splits on a canvas |
 | Statement of account `statement-of-account` | screen | 48 | reviewed | `printed-documents` `pay-invoice-pages` | 2 of 2 | Open and paid items with running balance to send |
-| Tax return preparation `tax-return-preparation` | screen | 48 | mapped |  | 0 of 3 | Official boxes filled from the books, drill in, lodge |
+| Tax return preparation `tax-return-preparation` | screen | 48 | built | `tax-returns` | 5 of 5 | Official boxes filled from the books, drill in, lodge |
 | Team absence calendar `team-absence-calendar` | screen | 48 | reviewed | `leave` | 2 of 2 | Absences of a team |
 | Test result explained `test-result-explained` | page | 48 | reviewed | `health-record-pages` | 1 of 1 | One result, what is normal and what next |
 | Medicine reminder and schedule `medicine-reminder-and-schedule` | component | 47 | mapped |  | 0 of 5 | Tells which medicine now, and records taken, skipped or later |
 | Notes on a record `notes-on-a-record` | component | 47 | reviewed | `timelines` | 1 of 3 | Adds and tags notes on a record |
 | Team budget and spending limits `team-budget-and-spending-limits` | component | 47 | built | `budgets-forecasts` | 2 of 2 | Shows who looks after a budget, what is left and how to ask for more |
-| Bank accounts and feeds list `bank-accounts-and-feeds-list` | screen | 46 | mapped |  | 0 of 0 | Linked accounts with balance, last update and a way to reconnect |
-| Company card control `company-card-control` | screen | 46 | mapped |  | 0 of 0 | Give out cards with limits and freeze them |
+| Bank accounts and feeds list `bank-accounts-and-feeds-list` | screen | 46 | built | `chart-of-accounts` | 1 of 1 | Linked accounts with balance, last update and a way to reconnect |
+| Company card control `company-card-control` | screen | 46 | built | `company-cards` | 3 of 3 | Give out cards with limits and freeze them |
 | Journal entry form `journal-entry-form` | component | 46 | reviewed | `financial-reports` | 1 of 3 | Balanced debit and credit lines with a running difference |
-| Chase late supplier orders `late-order-chaser` | screen | 46 | mapped |  | 0 of 2 | Lists orders past their date and sends the supplier a reminder |
+| Chase late supplier orders `late-order-chaser` | screen | 46 | built | `purchase-requests` | 2 of 2 | Lists orders past their date and sends the supplier a reminder |
 | Leave approval list `leave-approval-list` | page | 46 | reviewed | `leave` | 1 of 1 | Requests to accept or refuse |
 | Medical appointment booking `medical-appointment-booking` | flow | 46 | reviewed | `slot-pickers` | 0 of 0 | Doctor, slot, details and pay |
-| Open a bank account `open-a-bank-account` | flow | 46 | mapped |  | 0 of 3 | From phone number to a working account |
+| Open a bank account `open-a-bank-account` | flow | 46 | built | `send-money` | 2 of 3 | From phone number to a working account |
 | POS product tile grid `pos-product-tile-grid` | component | 46 | reviewed | `point-of-sale` | 0 of 3 | Coloured or pictured keys for quick sale |
-| Account balance display `account-balance-display` | component | 45 | mapped |  | 0 of 4 | How much money there is and what is really available |
+| Account balance display `account-balance-display` | component | 45 | built | `send-money` | 1 of 4 | How much money there is and what is really available |
 | Bookkeeping to-do list `bookkeeping-to-do-list` | screen | 45 | reviewed | `accounting-screen` | 1 of 1 | Everything still open in the books as one list with proof and one action each |
 | Customer side panel in support `customer-side-panel-in-support` | component | 45 | reviewed | `customer-profiles` | 1 of 1 | Who is asking, orders and past talks |
 | Find a doctor `find-a-doctor` | screen | 45 | reviewed | `directory-pages` | 1 of 4 | Speciality, place, cover, times |
-| Lead details `lead-details` | page | 45 | mapped |  | 0 of 0 | One lead, its source and talks |
+| Lead details `lead-details` | page | 45 | built | `customer-profiles` | 1 of 1 | One lead, its source and talks |
 | Month-end close checklist `month-end-close-checklist` | screen | 45 | reviewed | `financial-reports` | 1 of 4 | Close tasks by owner, due day and dependency |
-| Patient registration `patient-registration` | flow | 45 | mapped |  | 0 of 3 | Take identity, contacts, insurer and consent for a new patient |
+| Patient registration `patient-registration` | flow | 45 | built | `patient-forms` | 2 of 3 | Take identity, contacts, insurer and consent for a new patient |
 | Performance review `performance-review` | screen | 45 | mapped |  | 1 of 1 | Goals, ratings and comments from both sides |
 | POS ticket `pos-ticket` | component | 45 | reviewed | `point-of-sale` | 0 of 0 | Lines with quantity, notes, discounts and total |
 | Review reply `review-reply` | component | 45 | built | `review-management` | 0 of 0 | The owner answers a review |
 | Sales forecast `sales-forecast` | page | 45 | reviewed | `pipelines` | 1 of 4 | Likely income by stage |
 | Sales sequence builder `sales-sequence-builder` | screen | 45 | built | `campaigns` | 1 of 3 | Emails, calls and waits over days for a prospect |
-| Appointment request form `appointment-request` | flow | 44 | mapped |  | 0 of 1 | Ask for a time without a live calendar |
+| Appointment request form `appointment-request` | flow | 44 | built | `patient-forms` | 1 of 1 | Ask for a time without a live calendar |
 | Live chat agent console `live-chat-agent-console` | screen | 44 | reviewed | `help-desk-screen` | 1 of 3 | Several chats at once with visitor facts |
 | Payment plan `payment-plan` | component | 44 | reviewed | `pay-invoice-pages` | 1 of 8 | What is due when |
 | POS tender screen `pos-tender-screen` | screen | 44 | reviewed | `point-of-sale` | 0 of 0 | Choose cash, card or split and see what is due |
@@ -117,23 +117,23 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Internal note in a ticket `internal-note-in-a-ticket` | component | 43 | reviewed | `message-composers` | 1 of 1 | Note only staff can see |
 | My support requests page `my-support-requests-page` | page | 43 | reviewed | `help-centres` | 1 of 2 | A customer sees their own questions, their state and the replies |
 | Payment link `payment-link-page` | flow | 43 | reviewed | `pay-invoice-pages` | 1 of 9 | Make a link that takes a payment, and the page behind it |
-| Purchase requisition `purchase-requisition` | screen | 43 | mapped |  | 0 of 0 | What, why, budget, approve |
-| Repeat prescription request `repeat-prescription-request` | flow | 43 | mapped |  | 0 of 3 | Patient asks, clinician approves in a batch |
-| Suppliers list `suppliers-list` | page | 43 | mapped |  | 0 of 0 | Who is bought from |
+| Purchase requisition `purchase-requisition` | screen | 43 | built | `purchase-requests` | 3 of 3 | What, why, budget, approve |
+| Repeat prescription request `repeat-prescription-request` | flow | 43 | built | `patient-forms` | 2 of 4 | Patient asks, clinician approves in a batch |
+| Suppliers list `suppliers-list` | page | 43 | built | `purchase-requests` | 2 of 2 | Who is bought from |
 | Trial balance `trial-balance` | screen | 43 | reviewed | `financial-reports` | 0 of 3 | All accounts with debit and credit totals that must agree |
 | Card controls `card-controls` | screen | 42 | built | `banking-screen` | 1 of 6 | Freeze, limits, online, abroad |
 | Company news for staff `company-news-for-staff` | page | 42 | mapped |  | 0 of 0 | Posts to all staff |
-| Pass a chat or ticket to a colleague `conversation-transfer` | component | 42 | mapped |  | 0 of 3 | Hands an open customer talk to another person or team with a note on what is known |
+| Pass a chat or ticket to a colleague `conversation-transfer` | component | 42 | built | `support-inboxes` | 1 of 4 | Hands an open customer talk to another person or team with a note on what is known |
 | Handoff to a person `handoff-to-a-person` | component | 42 | reviewed | `chat-widgets` | 1 of 1 | The bot passes the talk on with a summary |
 | Health topic page `health-topic-page` | page | 42 | mapped |  | 0 of 0 | Symptoms, treatment and causes |
-| Patient banner `patient-banner` | component | 42 | mapped |  | 0 of 3 | Fixed strip with name, age, record number, allergies and alerts so nobody treats the wrong person |
-| Property card `property-card` | component | 42 | mapped |  | 0 of 0 | One home in a list: photo, price, rooms, place |
-| Sales orders `sales-orders` | page | 42 | mapped |  | 0 of 0 | Agreed orders before the bill |
-| Send and ask for money `send-and-ask-for-money` | flow | 42 | mapped |  | 0 of 0 | Pay a friend or ask them to pay |
-| Split a transaction over codes `split-a-transaction-over-codes` | component | 42 | mapped |  | 0 of 2 | One amount over several codes by sum or percent |
+| Patient banner `patient-banner` | component | 42 | built | `patient-records` | 1 of 3 | Fixed strip with name, age, record number, allergies and alerts so nobody treats the wrong person |
+| Property card `property-card` | component | 42 | built | `listing-detail-pages` | 1 of 1 | One home in a list: photo, price, rooms, place |
+| Sales orders `sales-orders` | page | 42 | built | `order-entry` | 1 of 1 | Agreed orders before the bill |
+| Send and ask for money `send-and-ask-for-money` | flow | 42 | built | `send-money` | 1 of 1 | Pay a friend or ask them to pay |
+| Split a transaction over codes `split-a-transaction-over-codes` | component | 42 | built | `chart-of-accounts` | 2 of 2 | One amount over several codes by sum or percent |
 | Three-way match `three-way-match` | screen | 42 | reviewed | `bills-expenses` | 1 of 3 | Compare order, receipt and bill lines and flag gaps |
 | Clock in and out `time-clock` | screen | 42 | reviewed | `time-tracking` | 2 of 7 | Record the start, break and end of a shift |
-| Ad campaign builder `ad-campaign-builder` | screen | 41 | mapped |  | 0 of 0 | Goal, people, budget, ad |
+| Ad campaign builder `ad-campaign-builder` | screen | 41 | built | `journey-builders` | 2 of 2 | Goal, people, budget, ad |
 | AI scribe review `ai-scribe-review` | flow | 41 | built | `health-screen` | 1 of 3 | Listen to the visit, draft the note, clinician checks against the transcript |
 | Candidates list `candidates-list` | page | 41 | built | `hiring` | 1 of 1 | People who applied, by stage |
 | Expense policy rules `expense-policy-rules` | screen | 41 | reviewed | `bills-expenses` | 1 of 1 | Caps, needed receipts and approvers by category |
@@ -142,11 +142,11 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | HR dashboard `hr-dashboard` | screen | 41 | built | `hr-screen` | 2 of 2 | Heads, leave, hiring |
 | Interview scorecard `interview-scorecard` | screen | 41 | built | `hiring` | 1 of 1 | Rate a candidate by skill with evidence |
 | Leave balance `leave-balance` | screen | 41 | reviewed | `leave` | 2 of 5 | Days earned, taken, planned |
-| Medication list `medication-list` | component | 41 | mapped |  | 0 of 5 | What the patient takes, dose, start and prescriber |
+| Medication list `medication-list` | component | 41 | built | `patient-records` | 2 of 5 | What the patient takes, dose, start and prescriber |
 | Mortgage calculator `mortgage-calculator` | component | 41 | reviewed | `checkers-calculators` | 2 of 5 | Price, deposit and rate give monthly cost |
-| Patient search and match `patient-search-and-match` | screen | 41 | mapped |  | 0 of 4 | Find the right patient by name, birth date or number and avoid making a double |
+| Patient search and match `patient-search-and-match` | screen | 41 | built | `patient-records` | 2 of 5 | Find the right patient by name, birth date or number and avoid making a double |
 | POS keypad amount `pos-keypad-amount` | component | 41 | reviewed | `point-of-sale` | 0 of 0 | Type a price not in the list |
-| Property search form `property-search-form` | component | 41 | mapped |  | 0 of 3 | Area, type, price and rooms |
+| Property search form `property-search-form` | component | 41 | built | `listing-detail-pages` | 1 of 4 | Area, type, price and rooms |
 | Rates and fees page `rates-and-fees-page` | page | 41 | mapped |  | 0 of 0 | What things cost by kind |
 | Reply time countdown (SLA) `reply-time-countdown-sla` | component | 41 | built | `countdowns` | 1 of 4 | Time left before a promise is missed |
 | Service marketplace `service-marketplace` | page | 41 | reviewed | `directory-pages` | 0 of 0 | Services by kind, place and price |
@@ -156,19 +156,19 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Won or lost reason `won-or-lost-reason` | component | 41 | reviewed | `pipelines` | 1 of 1 | Why a deal ended |
 | Asset register `asset-register` | screen | 40 | mapped |  | 0 of 0 | Things owned, where and with whom |
 | Book a viewing `book-a-viewing` | flow | 40 | reviewed | `listing-detail-pages` | 1 of 3 | Choose a time to visit |
-| Clinical questionnaire `clinical-questionnaire` | flow | 40 | mapped |  | 0 of 4 | Validated questions with automatic score and what it means |
-| Consent form or waiver `consent-form` | flow | 40 | mapped |  | 0 of 3 | Read and sign an agreement |
-| Email signature settings `email-signature` | component | 40 | mapped |  | 0 of 6 | The text and logo under my mails |
+| Clinical questionnaire `clinical-questionnaire` | flow | 40 | built | `patient-records` | 2 of 4 | Validated questions with automatic score and what it means |
+| Consent form or waiver `consent-form` | flow | 40 | built | `patient-forms` | 2 of 3 | Read and sign an agreement |
+| Email signature settings `email-signature` | component | 40 | built | `mail-rules` | 2 of 8 | The text and logo under my mails |
 | Marketing plan calendar `marketing-plan-calendar` | screen | 40 | mapped |  | 0 of 0 | Campaigns as bars with money |
 | Mood tracker `mood-tracker` | component | 40 | mapped |  | 0 of 4 | Log mood daily and see patterns |
-| Approve a payment in the app `payment-approval-in-app` | screen | 40 | mapped |  | 0 of 2 | Approve or refuse an online purchase |
-| Pop-up builder `pop-up-builder` | screen | 40 | mapped |  | 0 of 3 | Shape, when, who |
+| Approve a payment in the app `payment-approval-in-app` | screen | 40 | built | `company-cards` | 2 of 2 | Approve or refuse an online purchase |
+| Pop-up builder `pop-up-builder` | screen | 40 | built | `journey-builders` | 2 of 4 | Shape, when, who |
 | Price list editor `price-list-editor` | screen | 40 | mapped |  | 0 of 2 | Prices by customer group, amount and date |
 | Quick cash buttons `quick-cash-buttons` | component | 40 | reviewed | `point-of-sale` | 0 of 0 | Likely notes offered so change is one tap |
 | Service area and coverage check `service-area-map` | section | 40 | reviewed | `maps` | 2 of 5 | Whether a firm or network reaches your address |
-| SMS composer `sms-composer` | screen | 40 | mapped |  | 0 of 0 | Letters count, parts, cost |
+| SMS composer `sms-composer` | screen | 40 | built | `post-composers` | 1 of 1 | Letters count, parts, cost |
 | Tenant repair request `tenant-repair-request` | flow | 40 | reviewed | `property-screen` `help-centres` | 2 of 7 | Tenant reports a fault with photo and access times |
-| Video doctor visit `video-doctor-visit` | flow | 40 | mapped |  | 0 of 2 | Wait room, device check, call, notes beside |
+| Video doctor visit `video-doctor-visit` | flow | 40 | built | `patient-forms` | 2 of 3 | Wait room, device check, call, notes beside |
 | Workout session screen `workout-session-screen` | screen | 40 | mapped |  | 0 of 5 | Big live numbers during exercise, paged by swipe |
 | Candidate profile `candidate-profile` | page | 39 | mapped |  | 0 of 0 | CV, scores and notes |
 | Contract page `contract-page` | page | 39 | mapped |  | 0 of 0 | Clauses, parties and signatures |
@@ -188,7 +188,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Failed payments chase `failed-payment-recovery` | screen | 38 | reviewed | `billing-pages` | 1 of 3 | Retry, text, block |
 | Instant reply to an enquiry `instant-reply-to-enquiry` | component | 38 | mapped |  | 0 of 3 | Sends a first answer by itself when somebody asks, and says who will follow and when |
 | Manager's team page `managers-team-page` | screen | 38 | built | `hr-screen` | 1 of 1 | What a team lead must settle about people today, answered in place |
-| Policy library `policy-library` | page | 38 | reviewed | `policy-pages` | 0 of 0 | Rules to read and confirm |
+| Policy library `policy-library` | page | 38 | built | `policy-pages` | 0 of 0 | Rules to read and confirm |
 | POS refund `pos-refund` | flow | 38 | mapped |  | 0 of 3 | Find the sale, choose items, send money back |
 | Pregnancy tracker `pregnancy-tracker` | screen | 38 | mapped |  | 0 of 4 | Size, changes and to-dos for each week, with scans and the due date |
 | Scenario planner `scenario-planner` | screen | 38 | reviewed | `checkers-calculators` | 2 of 6 | Change drivers and compare outcomes side by side |

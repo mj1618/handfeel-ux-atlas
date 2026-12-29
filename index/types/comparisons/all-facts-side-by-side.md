@@ -3,7 +3,7 @@
 
 Each thing is a column, each fact is a line; a switch hides what is the same.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to four products, plans or suppliers with ten to forty facts, for people who want to check for themselves

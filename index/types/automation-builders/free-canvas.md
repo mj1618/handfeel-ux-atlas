@@ -99,7 +99,9 @@ Opens as the list, with settings in a sheet, where steps can be added, changed a
 - [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md): Steps in one line from top to bottom; press a plus to add one, press a step to change it.
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md) in Rule and condition builders: Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md) in Rule and condition builders: Every rule is a table row; the first row that fits decides what happens.
-- Alternative to [Form logic flowchart](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/logic-flowchart.md) in Form and field builders: The form drawn as boxes, with a line from each answer to what comes next.
+- Alternative to [Journey builder canvas](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-canvas.md) in Customer journey builders: Messages, waits and checks as cards on a canvas; drag one in, and paths split and meet again.
+- Alternative to [Whiteboard](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
+- Alternative to [Code editor](https://mj1618.github.io/handfeel-ui-library/index/types/code-editors/code-editor.md) in Code, query and formula editors: A script in your product, with suggestions, marked problems and a safe test run beside it.
 
 ## Tested by agents, not by people
 

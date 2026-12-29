@@ -86,8 +86,8 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 - desktop: There is room for both in full: use the split. See [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - tablet: The sheet becomes a card at the left edge, 380 px wide, with the same three heights.
 - car: No dragging: a fixed list of six beside the map.
+- Equivalent to [Property search with cards](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
 - Equivalent to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
-- Equivalent to [Events map with a list](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md) in Event listing pages: A map with the number of events at each place, and beside it a list of what the map shows.
 
 ## Also consider
 

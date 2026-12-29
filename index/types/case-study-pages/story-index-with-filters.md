@@ -92,6 +92,7 @@ Trades scroll sideways and show a cut-off word at the edge. Search takes the ful
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - Alternative to [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
 - Alternative to [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md) in Testimonials and social proof: A row of customer logos under one sentence; press a logo to see who they are.
+- Alternative to [Credentials and cases profile](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/credentials-and-cases-profile.md) in Staff profile pages: Closed cases with their results first, then training; press “Mine is similar” to ask about one.
 
 ## Tested by agents, not by people
 

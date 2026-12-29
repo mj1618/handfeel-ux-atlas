@@ -87,6 +87,7 @@ One day at a time, with a strip of the five days and their totals. One hour is 6
 - tablet: Press and hold, then draw with a finger or pen.
 - desktop: A menu bar list of today with one press per meeting.
 - voice: "Log all my meetings today", read back one by one.
+- Equivalent to [Timeline with gaps and overlaps marked](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/timeline-with-gaps.md) in Hours reports and unbilled work: Each day is a strip of time; missing and double hours are marked and fixed with one press.
 
 ## Also consider
 
@@ -94,6 +95,7 @@ One day at a time, with a strip of the five days and their totals. One hour is 6
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- Alternative to [Time log by day](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
 
 ## Tested by agents, not by people
 

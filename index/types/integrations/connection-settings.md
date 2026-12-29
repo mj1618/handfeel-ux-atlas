@@ -3,7 +3,7 @@
 
 One page per connection: what is synced, which way, how often, and how the last run went.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Connections that move several kinds of records, set up by an admin and looked at when something seems wrong.
@@ -93,4 +93,6 @@ Each kind of record is a block: name and switch, direction, which ones, each wit
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Calendar sync and feed address](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/subscribe-to-a-calendar.md) in Calendar toolbar, mini calendar and events: Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
+- Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/connection-expired.md): A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 - Alternative to [Plugin settings page](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/plugin-settings-page.md) in Plugins, modules and beta features: One page for one plugin: on or off, its settings in sections, a live preview, and Save.

@@ -90,6 +90,7 @@ The years become a row across the full width. The bar stays, and its parts stand
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
 
 ## Tested by agents, not by people
 

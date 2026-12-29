@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block email builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .page { max-width: 1240px; } .page > .two { margin-top: calc(-1 * var(--sp-2)); }
+  .two { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-6); align-items: start; } .write { display: grid; gap: var(--sp-4); min-width: 0; }
+  .see { position: sticky; top: var(--sp-4); min-width: 0; padding: var(--sp-4) var(--sp-5) var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .see__bar { display: flex; align-items: end; gap: var(--sp-3); margin-bottom: var(--sp-4); } .see__bar .ui-field { flex: 1; min-width: 0; }
+  .only-phone { display: none; }
+  /* The list of blocks: one line each, the open one shows its fields in place */
+  .blocks { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .blk { position: relative; } .blk + .blk { border-top: 1px solid var(--line); } .blk:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; } .blk:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .blk__row { display: flex; align-items: center; min-height: 48px; } .blk.is-open { background: var(--surface); box-shadow: inset 2px 0 var(--accent); } .blk.is-drag { background: var(--wash-accent); }
+  .grip { display: grid; place-items: center; flex: none; width: 32px; align-self: stretch; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:active { cursor: grabbing; } .grip--lock { cursor: default; }
+  .blk__open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 48px; padding: 5px 12px 5px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .blk__open > .ui-icon:first-child { flex: none; color: var(--text-muted); } .blk__open .ui-two { flex: 1; } .blk__open > .ui-icon:last-child { flex: none; color: var(--text-muted); transition: transform var(--dur-1); } .is-open .blk__open > .ui-icon:last-child { transform: rotate(180deg); }
+  .blk__row:hover { background: var(--wash-1); } .blk__set { display: grid; gap: var(--sp-4); padding: 4px 16px 16px 32px; } .blk__set textarea { min-height: 96px; } .blk__acts { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -8px; }
+  .drop-at { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--accent); z-index: 2; pointer-events: none; }
+  /* The email */
+  .frame { margin: 0 auto; max-width: 600px; } .frame.is-phone { max-width: 360px; } .mail { border-radius: var(--r-md); background: var(--surface); overflow: hidden; } .subj { padding: 0 2px var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .subj b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .em { position: relative; padding: 9px 32px; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; cursor: pointer; } .em:first-child { padding-top: 24px; } .em:last-child { padding-bottom: 24px; } .is-phone .em { padding-inline: 20px; }
+  .em:hover { box-shadow: inset 0 0 0 1px var(--line-press); } .em.is-on { box-shadow: inset 0 0 0 2px var(--accent); } .em.is-out { background: repeating-linear-gradient(135deg, var(--surface) 0 7px, var(--surface-2) 7px 9px); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .em__tag { position: absolute; z-index: 1; top: 0; right: 0; padding: 1px 7px; border-radius: 0 0 0 5px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 18px; }
+  .em p, .em h2 { margin: 0; white-space: pre-line; } .em h2 { font-size: 22px; line-height: 29px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .em table { width: 100%; border-collapse: collapse; } .em th, .em td { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .em tr:last-child > * { border-bottom: 1px solid var(--line); } .em th { width: 34%; padding-right: 12px; color: var(--text-muted); } .em td { font-weight: var(--fw-medium); }
+  .em__btn { display: inline-block; padding: 10px 20px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .is-phone .em__btn { display: block; text-align: center; } .em__note { padding: 12px 14px; border-radius: 6px; background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .em__foot { font-size: 13px; line-height: 20px; color: var(--text-muted); } .em__logo { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .em__logo svg { width: 28px; height: 28px; border-radius: 6px; background: var(--primary); color: var(--on-primary); } .em__pic svg { display: block; width: 100%; height: auto; border-radius: 6px; } .em__line { height: 1px; margin: 8px 0; background: var(--line); }
+  .got { border-radius: 4px; background: var(--wash-accent); box-shadow: 0 0 0 2px var(--wash-accent); } .em__btn .got { background: none; box-shadow: none; } .lost { border-bottom: 2px solid var(--warn); } .wrong { border-bottom: 2px solid var(--bad); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .only-phone { display: flex; } .only-phone > button { flex: 1; } body:not(.is-see) .see, body.is-see .write { display: none; } .see { position: static; padding: 0; background: none; } .see .mail { border: 1px solid var(--line); } .grip { width: 40px; } .blk__row, .blk__open { min-height: 56px; } .blk__set { padding: 4px 16px 16px; } .blk__acts { margin-left: 0; } #width { display: none; } .em:first-child { padding-top: 20px; } }
+  @media (min-width: 861px) and (max-width: 1080px) { .two { grid-template-columns: 340px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-popover="test" data-ui-align="end">Send a test</button></div>
+    <p class="ui-pagehead__lead">Email, 2 days before the visit at 9:00 am.</p>
+  </header>
+  <span class="ui-segment only-phone" id="side" role="group" aria-label="Show"><button aria-pressed="true" data-value="write">Blocks</button><button aria-pressed="false" data-value="see">See it</button></span>
+  <div class="two">
+    <section class="write" aria-label="Blocks">
+      <div class="ui-field"><label class="ui-label" for="subject">Subject</label><input class="ui-input" id="subject"></div>
+      <ol class="blocks" id="blocks" aria-label="Blocks of the email, from top to bottom"></ol>
+      <div><button class="ui-btn" type="button" id="add" data-ui-menu="kinds"><i data-ui-icon="plus"></i>Add block</button></div>
+    </section>
+    <section class="see" aria-label="As the customer gets it">
+      <div class="see__bar"><div class="ui-field"><label class="ui-label" for="cust">As this customer gets it</label><span class="ui-select"><select id="cust"></select></span></div>
+        <span class="ui-segment" id="width" role="group" aria-label="Width"><button aria-pressed="true" data-value="wide"><i data-ui-icon="laptop sm"></i>Computer</button><button aria-pressed="false" data-value="phone"><i data-ui-icon="mobile sm"></i>Phone</button></span></div>
+      <div class="frame" id="frame"><div class="subj" id="subj"></div><div class="mail" id="mail"></div></div>
+    </section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p>Not saved. The next reminders go out tomorrow at 9:00 am.</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover></div>
+<div class="ui-menu ui-menu--sheet" id="fields" popover></div>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+/* Every kind of block: its fields, and how it looks in the email. Words can hold fields, the details come from the booking. */
+const KIND = {
+  logo: { name: 'Logo', icon: 'image', lock: 'It stays on top of every email. Change it under Brand.' },
+  heading: { name: 'Heading', icon: 'heading', new: { text: '' } },
+  text: { name: 'Text', icon: 'edit', new: { text: '' } },
+  details: { name: 'Booking details', icon: 'calendar', must: 'Customers need the day and the time. You can move this block, but not remove it.' },
+  note: { name: 'Notice', icon: 'alert', new: { text: '' } },
+  button: { name: 'Button', icon: 'link', new: { text: 'Change or cancel the visit', to: 'change' } },
+  picture: { name: 'Picture', icon: 'image', new: { alt: '' } },
+  line: { name: 'Line', icon: 'minus', new: {} },
+  foot: { name: 'Address and phone', icon: 'building', lock: 'It stays at the end of every email. Change it under Business details.' },
+};
+const ROWS = ['Day', 'Time window', 'Technician', 'Service', 'Address'], GOES = { change: 'Change or cancel the visit', book: 'Book another visit', call: 'Call us' };
+/* When a block is in the email at all. */
+const SHOW = { always: ['Always', () => true], tech: ['Only when a technician is known', (w) => !!w.Technician], notech: ['Only when no technician is known yet', (w) => !w.Technician], first: ['Only when we have a first name', (w) => !!w['First name']] };
+const START = [
+  { id: 1, kind: 'logo' }, { id: 2, kind: 'heading', text: 'Your visit is on {Day}' }, { id: 3, kind: 'text', text: 'Hi {First name},\n\nWe come for your {Service}.' },
+  { id: 4, kind: 'details', rows: ['Day', 'Time window', 'Technician', 'Address'] }, { id: 5, kind: 'note', text: 'We tell you tomorrow who comes.', show: 'notech' },
+  { id: 6, kind: 'text', text: 'Somebody over 18 has to be home. Please keep the space around the heater clear.' }, { id: 7, kind: 'button', text: 'Change or cancel the visit', to: 'change' }, { id: 8, kind: 'foot' },
+];
+const clone = (x) => structuredClone(x), GAP = { 'First name': 'there' };
+let saved = { subject: 'Your visit on {Day}', list: clone(START) }, now = clone(saved), open = 3, who = WHO[0], field = null, next = 9;
+const block = (id) => now.list.find((b) => b.id === +id), kind = (b) => KIND[b.kind], shows = (b, w = who) => SHOW[b.show || 'always'][1](w);
+const put = (t, w = who) => esc(t).replace(TOKEN, (all, f) => (!FIELD[f] ? `<span class="wrong">${all}</span>` : w[f] ? `<span class="got">${esc(w[f])}</span>` : GAP[f] ? `<span class="lost">${GAP[f]}</span>` : '<span class="lost">(nothing)</span>'));
+const PIC = '<svg viewBox="0 0 520 190" aria-hidden="true"><rect width="520" height="190" fill="var(--surface-2)"/><path d="M0 164h520v26H0z" fill="color-mix(in oklab, var(--text) 12%, var(--surface))"/><rect x="180" y="44" width="160" height="104" rx="8" fill="color-mix(in oklab, var(--c1) 46%, var(--surface))"/><path d="M204 66v60M228 66v60M252 66v60M276 66v60M300 66v60" stroke="var(--surface)" stroke-width="8" stroke-linecap="round"/><circle cx="324" cy="60" r="5" fill="var(--c2)"/><path d="M196 148v16M324 148v16" stroke="color-mix(in oklab, var(--text) 50%, var(--surface))" stroke-width="6"/></svg>';
+const DRAW = {
+  logo: () => '<div class="em__logo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-2 1-5 1-8z"/></svg>Coburn Heating and Cooling</div>',
+  heading: (b) => `<h2>${put(b.text) || '<span class="ui-muted">Heading without words</span>'}</h2>`, text: (b) => `<p>${put(b.text) || '<span class="ui-muted">Text without words</span>'}</p>`, note: (b) => `<p class="em__note">${put(b.text) || '<span class="ui-muted">Notice without words</span>'}</p>`,
+  details: (b) => `<table><tbody>${b.rows.filter((r) => who[r]).map((r) => `<tr><th scope="row">${{ 'Time window': 'Time', Technician: 'Who comes', Service: 'For', Address: 'Where' }[r] ?? r}</th><td>${esc(who[r])}</td></tr>`).join('')}</tbody></table>`,
+  button: (b) => `<span class="em__btn">${put(b.text) || 'Button without words'}</span>`, picture: (b) => `<div class="em__pic" role="img" aria-label="${esc(b.alt || 'Picture without a description')}">${PIC}</div>`, line: () => '<div class="em__line"></div>',
+  foot: () => '<p class="em__foot">Coburn Heating and Cooling, 40 Nicholson Row, Coburn. Questions? Reply to this email or call 03 5550 0177.</p>',
+};
+const first = (b) => (b.kind === 'details' ? b.rows.map((r) => (r === 'Time window' ? 'Time' : r)).join(', ') : b.kind === 'picture' ? b.alt || 'No description yet' : b.text !== undefined ? b.text.split('\n').filter(Boolean).slice(-1)[0] || 'No words yet' : '');
+/* What has to be put right before saving, with the block it is in. */
+const faults = () => now.list.flatMap((b) => { const bad = [...(b.text ?? '').matchAll(TOKEN)].map((m) => m[1]).find((f) => !FIELD[f]); return bad !== undefined ? [{ b, bad, like: near(bad), text: `“{${bad}}” is not a field.` }] : b.text !== undefined && !b.text.trim() ? [{ b, text: `Write the words, or remove this block.` }] : b.kind === 'picture' && !b.alt.trim() ? [{ b, text: 'Say what the picture shows. It stands there when pictures are blocked.' }] : []; });
+let told = false;
+
+/* ---- Right: the email of one real customer ---- */
+function see() {
+  $('#subj').innerHTML = `<b>${put(now.subject) || 'No subject'}</b>To ${who.mail || '<span class="lost">nobody: no email address</span>'}`;
+  $('#mail').innerHTML = now.list.map((b) => (shows(b) ? `<div class="em${b.id === open ? ' is-on' : ''}" data-em="${b.id}">${b.id === open ? `<span class="em__tag">${kind(b).name}</span>` : ''}${DRAW[b.kind](b)}</div>` : b.id === open ? `<div class="em is-on is-out" data-em="${b.id}"><span class="em__tag">${kind(b).name}</span>Not in this email. ${SHOW[b.show][0]}.</div>` : '')).join('');
+  $('#bar').hidden = JSON.stringify([saved.subject, saved.list]) === JSON.stringify([now.subject, now.list]);
+}
+/* ---- Left: one line per block. Typing changes the line and the email, never the box you type in. ---- */
+const errorOf = (b) => told && faults().find((f) => f.b === b);
+const oops = (b) => { const f = errorOf(b), e = document.getElementById(`e-${b.id}`); if (!e) return; e.hidden = !f; $(`[data-w="${b.id}"]`)?.setAttribute('aria-invalid', !!f); if (f) e.lastElementChild.innerHTML = `${esc(f.text)}${f.like ? ` <button class="ui-link" type="button" data-fix="${b.id}">Change it to {${f.like}}</button>` : ''}`; };
+const words = (b, label, rows) => `<div class="ui-field"><label class="ui-label" for="w-${b.id}">${label}</label>${rows ? `<textarea class="ui-textarea" id="w-${b.id}" data-w="${b.id}" data-k="text" aria-describedby="e-${b.id}"></textarea>` : `<input class="ui-input" id="w-${b.id}" data-w="${b.id}" data-k="text" aria-describedby="e-${b.id}">`}<p class="ui-error" id="e-${b.id}" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="fields" data-for="w-${b.id}"><i data-ui-icon="plus sm"></i>Insert field</button></div>`;
+const settings = (b) => { const k = kind(b); if (k.lock) return `<p class="ui-small ui-muted">${k.lock}</p>`;
+  return `${b.kind === 'text' || b.kind === 'note' ? words(b, 'Words', true) : b.kind === 'heading' ? words(b, 'Words') : b.kind === 'button' ? `${words(b, 'Words on the button')}<div class="ui-field"><label class="ui-label" for="to-${b.id}">Opens</label><span class="ui-select"><select id="to-${b.id}" data-w="${b.id}" data-k="to">${Object.entries(GOES).map(([v, t]) => `<option value="${v}"${v === b.to ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`
+    : b.kind === 'details' ? `<fieldset class="ui-choices"><legend>Lines to show</legend>${ROWS.map((r) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-row="${r}" data-id="${b.id}"${b.rows.includes(r) ? ' checked' : ''}${r === 'Day' || r === 'Time window' ? ' disabled' : ''}><span>${r === 'Time window' ? 'Time' : r}</span></label>`).join('')}</fieldset><p class="ui-small ui-muted">A line without a value, such as no technician yet, is left out by itself. ${k.must}</p>`
+      : b.kind === 'picture' ? `<div class="ui-row"><span class="ui-truncate">heater-clear-space.jpg</span><button class="ui-btn ui-btn--sm" type="button" data-swap>Replace</button></div><div class="ui-field"><label class="ui-label" for="w-${b.id}">What it shows</label><input class="ui-input" id="w-${b.id}" data-w="${b.id}" data-k="alt" aria-describedby="e-${b.id}"><p class="ui-error" id="e-${b.id}" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>` : ''}
+    ${k.must ? '' : `<div class="ui-field"><label class="ui-label" for="show-${b.id}">Show this block</label><span class="ui-select"><select id="show-${b.id}" data-w="${b.id}" data-k="show">${Object.entries(SHOW).map(([v, [t]]) => `<option value="${v}"${v === (b.show || 'always') ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`}
+    <div class="blk__acts">${[['up', 'arrow-up', 'Up'], ['down', 'arrow-down', 'Down']].map(([a, i, n]) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="${a}" aria-label="Move ${a}" data-id="${b.id}"${canGo(b, a === 'up' ? -1 : 1) ? '' : ' disabled'}><i data-ui-icon="${i} sm"></i>${n}</button>`).join('')}${k.must ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="copy" data-id="${b.id}"><i data-ui-icon="copy sm"></i>Copy</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="remove" data-id="${b.id}"><i data-ui-icon="trash sm"></i>Remove</button>`}</div>`; };
+const at = (b) => now.list.indexOf(b), canGo = (b, n) => { const to = at(b) + n; return to > 0 && to < now.list.length - 1; };
+const line2 = (b) => `${b.show && b.show !== 'always' ? `${SHOW[b.show][0]}` : esc(first(b))}`;
+function list() {
+  $('#blocks').innerHTML = now.list.map((b) => { const k = kind(b), on = b.id === open; return `<li class="blk${on ? ' is-open' : ''}" data-id="${b.id}"><div class="blk__row">${k.lock ? '<span class="grip grip--lock"><i data-ui-icon="lock sm"></i></span>' : `<button class="grip" type="button" data-grip="${b.id}" aria-label="Move ${k.name}, arrow up or down"><i data-ui-icon="grip sm"></i></button>`}<button class="blk__open" type="button" data-open="${b.id}" aria-expanded="${on}"><i data-ui-icon="${k.icon}"></i><span class="ui-two"><span>${k.name}</span>${line2(b) ? `<small>${line2(b)}</small>` : ''}</span><i data-ui-icon="chevron-down sm"></i></button></div>${on ? `<div class="blk__set">${settings(b)}</div>` : ''}</li>`; }).join('');
+  const b = block(open); if (b) { $$('[data-w]').forEach((i) => { if (i.dataset.k === 'text' || i.dataset.k === 'alt') i.value = b[i.dataset.k] ?? ''; }); oops(b); } see();
+}
+const nudge = (b) => { const s = $(`.blk[data-id="${b.id}"] small`); if (s) s.textContent = b.show && b.show !== 'always' ? SHOW[b.show][0] : first(b); };
+function choose(id, from) { open = open === +id && from === 'list' ? null : +id; list(); if (open && from !== 'list') { if (from === 'mail' && matchMedia('(max-width: 860px)').matches) side('write'); $(`[data-open="${open}"]`).focus({ preventScroll: true }); $(`.blk[data-id="${open}"]`).scrollIntoView({ block: 'nearest' }); } else if (open) document.querySelector(`[data-em="${open}"]`)?.scrollIntoView({ block: 'nearest' }); }
+function move(b, to, back) { const from = at(b); to = Math.max(1, Math.min(now.list.length - 2, to)); if (to === from) return; now.list.splice(from, 1); now.list.splice(to, 0, b); list(); $(back)?.focus({ preventScroll: true }); ui.say(`${kind(b).name} is now ${to + 1} of ${now.list.length}`); }
+
+$('#blocks').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'), d = e.target.closest('[data-do]'), fix = e.target.closest('[data-fix]');
+  if (o) { choose(o.dataset.open, 'list'); $(`[data-open="${o.dataset.open}"]`).focus({ preventScroll: true }); }
+  if (e.target.closest('[data-swap]')) ui.toast('Your files open here', { kind: 'info' });
+  if (fix) { const b = block(fix.dataset.fix), f = errorOf(b), i = $(`#w-${b.id}`), n = i.value.indexOf(`{${f.bad}}`); i.focus(); i.setSelectionRange(n, n + f.bad.length + 2); document.execCommand('insertText', false, `{${f.like}}`); }
+  if (!d) return; const b = block(d.dataset.id), a = d.dataset.do;
+  if (a === 'up' || a === 'down') { move(b, at(b) + (a === 'up' ? -1 : 1), `[data-do="${a}"]:not(:disabled), [data-do]:not(:disabled)`); }
+  if (a === 'copy') { const c = { ...clone(b), id: next++ }; now.list.splice(at(b) + 1, 0, c); open = c.id; list(); $(`[data-open="${c.id}"]`).focus(); ui.say(`${kind(b).name} copied`); }
+  if (a === 'remove') { const was = clone(now.list), n = at(b); now.list.splice(n, 1); open = null; list(); $(`[data-open="${now.list[Math.min(n, now.list.length - 1)].id}"]`).focus({ preventScroll: true }); ui.toast(`${kind(b).name} removed`, { action: 'Undo', onAction() { now.list = was; open = b.id; list(); $(`[data-open="${b.id}"]`)?.focus(); } }); } });
+$('#blocks').addEventListener('input', (e) => { const t = e.target, b = t.dataset.w && block(t.dataset.w); if (!b || t.tagName === 'SELECT') return; b[t.dataset.k] = t.value; nudge(b); oops(b); see(); });
+$('#blocks').addEventListener('change', (e) => { const t = e.target; if (t.tagName === 'SELECT') { const b = block(t.dataset.w); if (t.dataset.k === 'show' && t.value === 'always') delete b.show; else b[t.dataset.k] = t.value; nudge(b); see(); } if (t.dataset.row) { const b = block(t.dataset.id); b.rows = ROWS.filter((r) => (r === t.dataset.row ? t.checked : b.rows.includes(r))); nudge(b); see(); } });
+$('#blocks').addEventListener('focusin', (e) => { if (e.target.dataset.k === 'text') field = e.target; });
+/* The grip: drag, or arrow keys. Logo and address keep their places. */
+$('#blocks').addEventListener('keydown', (e) => { const g = e.target.closest('[data-grip], [data-open]'); if (!g || !/^Arrow(Up|Down)$/.test(e.key) || (g.dataset.open && !e.altKey)) return; e.preventDefault(); const id = g.dataset.grip || g.dataset.open, b = block(id); if (!kind(b).lock) move(b, at(b) + (e.key === 'ArrowUp' ? -1 : 1), g.dataset.grip ? `[data-grip="${id}"]` : `[data-open="${id}"]`); });
+$('#blocks').addEventListener('pointerdown', (e) => { const g = e.target.closest('[data-grip]'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true }); const b = block(g.dataset.grip), li = g.closest('.blk'), ol = $('#blocks'), mark = document.createElement('div'); let to = null; mark.className = 'drop-at'; li.classList.add('is-drag'); g.setPointerCapture(e.pointerId); ol.style.position = 'relative';
+  const go = (m) => { const all = $$('.blk'), y = m.clientY; let n = all.findIndex((x) => { const r = x.getBoundingClientRect(); return y < r.top + r.height / 2; }); if (n < 0) n = all.length; n = Math.max(1, Math.min(all.length - 1, n)); to = n; mark.style.top = `${all[n].offsetTop - 1}px`; if (!mark.isConnected) ol.append(mark); if (y > innerHeight - 50) scrollBy(0, 12); if (y < 50) scrollBy(0, -12); };
+  const end = (drop) => { g.removeEventListener('pointermove', go); mark.remove(); li.classList.remove('is-drag'); document.removeEventListener('keydown', esc1, true); g.onpointerup = g.onpointercancel = null; if (drop && to !== null) move(b, to > at(b) ? to - 1 : to, `[data-grip="${b.id}"]`); }, esc1 = (k) => { if (k.key === 'Escape') { k.preventDefault(); end(false); } };
+  g.addEventListener('pointermove', go); g.onpointerup = () => end(true); g.onpointercancel = () => end(false); document.addEventListener('keydown', esc1, true); });
+
+/* ---- The email is also a way to the block ---- */
+$('#mail').addEventListener('click', (e) => { const m = e.target.closest('[data-em]'); if (m) choose(m.dataset.em, 'mail'); });
+$('#kinds').innerHTML = `<div class="ui-menu__label" id="kinds-l">Below the open block</div>${Object.entries(KIND).filter(([, k]) => k.new).map(([v, k]) => `<button class="ui-menu__item" type="button" data-new="${v}"><i data-ui-icon="${k.icon}"></i><span>${k.name}</span></button>`).join('')}`;
+$('#add').addEventListener('click', () => { const b = block(open); $('#kinds-l').textContent = b && at(b) < now.list.length - 1 ? `Goes below ${kind(b).name.toLowerCase()}` : 'Goes at the end, before the address'; });
+$('#kinds').addEventListener('click', (e) => { const k = e.target.closest('[data-new]')?.dataset.new; if (!k) return; ui.hide($('#kinds')); const o = block(open), n = o ? Math.min(at(o) + 1, now.list.length - 1) : now.list.length - 1, b = { id: next++, kind: k, ...clone(KIND[k].new) }; now.list.splice(n, 0, b); open = b.id; list(); setTimeout(() => { ($(`#w-${b.id}`) || $(`[data-open="${b.id}"]`)).focus(); $(`.blk[data-id="${b.id}"]`).scrollIntoView({ block: 'nearest' }); $(`[data-em="${b.id}"]`)?.scrollIntoView({ block: 'nearest' }); }); ui.say(`${KIND[k].name} added`); });
+let g0 = ''; $('#fields').innerHTML = Object.keys(FIELD).map((f) => `${FIELD[f].of !== g0 ? `<div class="ui-menu__label">${(g0 = FIELD[f].of)}</div>` : ''}<button class="ui-menu__item" type="button" data-f="${f}"><span>${f}</span></button>`).join('');
+$('#fields').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; ui.hide($('#fields')); setTimeout(() => { const i = field?.isConnected ? field : $('[data-k="text"]'); i.focus(); document.execCommand('insertText', false, `{${f}}`); }); });
+$('#cust').innerHTML = WHO.map((w) => `<option value="${w.id}">${esc(w['Full name'])}${w.why ? ` (${w.why.replace(/^N/, 'n').replace(/^L/, 'l')})` : ''}</option>`).join('');
+$('#cust').onchange = (e) => { who = WHO.find((w) => w.id === e.target.value); see(); };
+$('#width').addEventListener('ui:change', (e) => $('#frame').classList.toggle('is-phone', e.detail.value === 'phone'));
+const side = (v) => { document.body.classList.toggle('is-see', v === 'see'); $('#frame').classList.toggle('is-phone', matchMedia('(max-width: 640px)').matches || $('#width [data-value="phone"]').getAttribute('aria-pressed') === 'true'); $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('#side').addEventListener('ui:change', (e) => side(e.detail.value));
+$('#subject').oninput = (e) => { now.subject = e.target.value; see(); };
+$('#save').onclick = () => { told = true; const f = faults()[0]; if (f) { side('write'); open = f.b.id; list(); $(`#w-${f.b.id}`)?.focus(); return ui.say(f.text); } told = false; const was = saved; saved = clone(now); see(); $('#subject').focus({ preventScroll: true }); ui.toast('Saved. Tomorrow’s 12 reminders use the new layout.', { action: 'Undo', onAction() { saved = was; now = clone(was); load(); } }); };
+$('#drop').onclick = () => { now = clone(saved); told = false; load(); $('#subject').focus({ preventScroll: true }); };
+const load = () => { $('#subject').value = now.subject; if (!block(open)) open = null; list(); };
+document.addEventListener('ui:state', () => { const s = ui.state; testBox();
+  if (s === 'conditional-block') { open = 5; who = WHO[3]; } if (s === 'booking-details') open = 4;
+  if (s === 'phone-width') { open = null; $$('#width button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'phone')); side('see'); }
+  if (s === 'block-added') { now.list.splice(6, 0, { id: next++, kind: 'picture', alt: 'A heater with one metre of free space around it' }); open = 9; }
+  if (s === 'something-missing') { block(3).text = 'Hi {Frist name},\n\nWe come for your {Service}.'; told = true; }
+  if (s === 'locked-block') open = 8;
+  $('#cust').value = who.id; load(); });
+</script>
+</body>
+</html>

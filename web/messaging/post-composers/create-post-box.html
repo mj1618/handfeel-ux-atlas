@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create post box above a feed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .wrap { --w: 688px; }
+  .new { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); background: var(--surface); }
+  .new__head { display: none; }
+  .shut { display: flex; align-items: center; gap: 12px; } .shut > button:not(.ui-btn) { flex: 1; min-width: 0; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-field); border-radius: 20px; background: none; font: inherit; color: var(--text-muted); text-align: left; cursor: pointer; } .shut > button:not(.ui-btn):hover { border-color: var(--text-muted); }
+  .open { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; } .open > * { grid-column: 2; min-width: 0; } .open > .ui-avatar { grid-column: 1; grid-row: 1; }
+  .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 40px; } .meta b { font-weight: var(--fw-strong); }
+  #txt { width: 100%; min-height: 72px; field-sizing: content; padding: 8px 0; border: 0; background: none; outline: 0; resize: none; font: inherit; font-size: 17px; line-height: 25px; color: inherit; } #txt::placeholder { color: var(--text-muted); }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 4px 0 12px; } .shots:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } .shot { position: relative; height: 190px; border-radius: var(--r-md); overflow: hidden; } .shot .ui-btn { position: absolute; top: 8px; right: 8px; } .shot .alt { top: auto; right: auto; bottom: 8px; left: 8px; }
+  .linkcard { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; margin: 4px 0 12px; } .linkcard > div { padding: 12px 44px 12px 14px; } .linkcard .ui-btn { position: absolute; top: 6px; right: 6px; } .linkcard b { display: block; }
+  .poll { display: grid; gap: 8px; margin: 4px 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); } .poll__row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 6px; } .poll__foot { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
+  .bar { display: flex; align-items: center; gap: 2px 4px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); } .bar > .ui-btn--ghost:first-child { margin-left: -10px; } .bar .end { margin-left: auto; display: flex; gap: 10px; align-items: center; } .left { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .left.is-over { color: var(--bad); font-weight: var(--fw-medium); }
+  .post { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; } .post > div { min-width: 0; } .post header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .post header time { color: var(--text-muted); font-size: var(--fs-13); } .post p { margin: 4px 0 12px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; } .post .linkcard > div { padding-right: 14px; } .post .foot { color: var(--text-muted); font-size: var(--fs-13); }
+  .opt { padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 76px); gap: 6px; padding: 4px; } .grid button { width: 76px; height: 76px; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; cursor: pointer; } .grid button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) {
+    .new.is-open { position: fixed; inset: 0; z-index: 5; border: 0; border-radius: 0; padding: 0; display: flex; flex-direction: column; } .is-open .new__head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); } .new__head b { font-size: var(--fs-16); }
+    .is-open .open { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; align-content: start; grid-template-rows: auto auto auto 1fr; } .bar { position: sticky; bottom: -12px; grid-column: 1 / -1; background: var(--surface); padding: 8px 0 12px; align-self: end; } .bar .end .ui-btn--primary, .bar .hide { display: none; } .bar > .ui-btn { padding-inline: 10px; }
+    .shot { height: 150px; } .linkcard { grid-template-columns: 88px minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="p-shop" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 78%, oklch(0.27 0.03 250))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 45%, oklch(0.27 0.03 250))" d="M14 24h92v78H14z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 45%, oklch(0.99 0.003 90))" d="M22 52h34v38H22zM64 52h18v50H64zM88 52h12v38H88z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M14 34h92l4 14H10z"/><path fill="oklch(0.99 0.003 90)" d="M28 34h12l-1 14H26zM54 34h12l1 14H53zM80 34h12l3 14H82z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 60%, oklch(0.27 0.03 250))" d="M29 90V74h8v16zM43 90V68q4-7 8 0v22z"/><path fill="color-mix(in oklab, oklch(0.27 0.03 250) 70%, oklch(0.53 0.1 240))" d="M0 102h120v18H0z"/><circle cx="103" cy="13" r="5" fill="color-mix(in oklab, oklch(0.72 0.08 285) 30%, oklch(0.99 0.003 90))"/></symbol>
+  <symbol id="p-vase" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 24%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 48%, oklch(0.99 0.003 90))" d="M0 88h120v32H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 70%, oklch(0.99 0.003 90))" d="M34 98q-14-22 4-38V48h14v12q18 16 4 38z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 72%, oklch(0.99 0.003 90))" d="M70 100V72q0-10 12-10t12 10v28z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.5 0.11 145) 80%, oklch(0.27 0.03 250))" stroke-width="2.5" d="M45 48q-4-20-14-28M45 48q2-22 12-32M45 48V14"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M26 14q10 0 8 12-10-2-8-12zM60 10q2 10-7 13-2-11 7-13zM45 4q7 7 0 14-7-7 0-14z"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+  <symbol id="p-chair" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 22%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 44%, oklch(0.99 0.003 90))" d="M0 92h120v28H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 50%, oklch(0.27 0.03 250))" stroke-width="5" stroke-linecap="round" d="M40 72l-7 34M80 72l7 34M46 72l-2 26M74 72l2 26"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 72%, oklch(0.99 0.003 90))" d="M36 22q24-8 48 0l-4 40H40z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 58%, oklch(0.27 0.03 250))" d="M32 60h56v12H32z"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 20%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 40%, oklch(0.99 0.003 90))" d="M0 94h120v26H0z"/><path fill="color-mix(in oklab, oklch(0.5 0.11 145) 76%, oklch(0.99 0.003 90))" d="M58 74Q22 66 24 30q34 6 34 44zM62 74q36-8 34-46-34 8-34 46zM60 70Q44 40 60 10q16 30 0 60z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 74%, oklch(0.99 0.003 90))" d="M40 72h40l-6 34H46z"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <h1 class="ui-sr">Fernhill Homewares</h1>
+  <section class="new" id="new" aria-label="New post">
+    <div class="shut" id="shut"><span class="ui-avatar ui-avatar--lg ui-avatar--2" aria-hidden="true">MT</span><button id="start">Share something with your followers</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="start-pic" aria-label="Post a picture"><i data-ui-icon="image"></i></button></div>
+    <div class="new__head"><button class="ui-btn ui-btn--ghost" data-close>Close</button><b>New post</b><button class="ui-btn ui-btn--primary" data-post>Post</button></div>
+    <div class="open" id="open" hidden>
+      <span class="ui-avatar ui-avatar--lg ui-avatar--2" aria-hidden="true">MT</span>
+      <div class="meta"><b>Fernhill Homewares</b><button class="ui-btn ui-btn--sm" data-ui-menu="who"><i data-ui-icon="globe sm"></i><span data-ui-label>Everyone</span><i data-ui-icon="chevron-down sm"></i></button></div>
+      <textarea id="txt" rows="3" aria-label="Your post" placeholder="What is new in the shop?"></textarea>
+      <div id="extra"></div>
+      <div class="bar"><button class="ui-btn ui-btn--ghost" id="b-pic" data-ui-popover="pics"><i data-ui-icon="image"></i><span class="w">Photo</span></button><button class="ui-btn ui-btn--ghost" id="b-link"><i data-ui-icon="link"></i><span class="w">Link</span></button><button class="ui-btn ui-btn--ghost" id="b-poll"><i data-ui-icon="list-check"></i><span class="w">Poll</span></button>
+        <div class="end"><span class="left" id="left" role="status"></span><button class="ui-btn ui-btn--ghost hide" data-close>Close</button><button class="ui-btn ui-btn--primary" data-post>Post</button></div></div>
+      <p class="ui-error" id="why" hidden style="margin:10px 0 0"></p>
+    </div>
+  </section>
+  <section id="feed" aria-label="Posts"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Who sees it"><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Everyone</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Followers</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Newsletter members</span></button></div>
+<div class="ui-popover" id="pics" popover aria-label="Pictures"><p class="note" style="padding:0 4px 6px">Up to 4 pictures</p><div class="grid" id="grid"></div></div>
+<dialog class="ui-dialog ui-dialog--sm" id="alt"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Describe the picture</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="alt-t">For people who cannot see it</label><textarea class="ui-textarea" id="alt-t" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="ok">Save</button></div></form></dialog>
+<script>
+(() => {
+  const PICS = { shop: 'Our shop window in the evening', vase: 'Two stoneware vases with branches', lamp: 'Table lamp throwing warm light', mug: 'A large and a small mug', chair: 'Blue reading chair', plant: 'Rubber plant in a clay pot' };
+  const pic = (k, alt) => `<svg class="pic" ${alt === '' ? 'aria-hidden="true"' : `role="img" aria-label="${ui.escape(alt || PICS[k])}"`}><use href="#p-${k}"/></svg>`;
+  const esc = ui.escape, $ = (id) => document.getElementById(id), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const MAX = 500, txt = $('txt'); let shots = [], link = null, poll = null, dropped = '', at = 0;
+  let feed = [
+    { text: 'The stoneware vases are back, in clay and in deep blue. We put 20 aside for the shop.', shots: [['vase', PICS.vase]], when: 'Sat at 10:02 am', foot: '64 likes, 9 comments' },
+    { text: 'Closed today and tomorrow. Back on Sunday at 10. Enjoy the days off.', shots: [], when: 'Thu at 4:30 pm', foot: '112 likes, 14 comments' }];
+  const LINK = { url: 'fernhill.example/visit', title: 'Opening hours and how to find us', text: 'Tuesday to Sunday, 10 am to 5 pm. Thursdays until 8 pm from 7 January.', pic: 'shop' };
+  const card = (l, x) => `<div class="linkcard">${pic(l.pic, '')}<div><b>${esc(l.title)}</b><span class="note">${esc(l.text)}</span><br><span class="note">${esc(l.url)}</span></div>${x ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x="link" aria-label="Post without this preview">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+  function draw() {
+    $('feed').innerHTML = feed.map((p) => `<article class="post"><span class="ui-avatar ui-avatar--lg ui-avatar--2" aria-hidden="true">MT</span><div><header><b>Fernhill Homewares</b><time>${p.when}</time></header>${p.text ? `<p>${esc(p.text)}</p>` : ''}${p.shots.length ? `<div class="shots">${p.shots.map((s) => `<div class="shot">${pic(s[0], s[1])}</div>`).join('')}</div>` : ''}${p.poll ? `${p.poll.opts.map((o) => `<div class="opt">${esc(o)}</div>`).join('')}<div class="foot">No votes yet, ${p.poll.days} left</div>` : ''}${p.link ? card(p.link) : ''}<div class="foot">${p.foot}</div></div></article>`).join('');
+  }
+  function extra() {
+    $('extra').innerHTML = shots.length ? `<div class="shots">${shots.map((s, i) => `<div class="shot">${pic(s[0], s[1])}<button class="ui-btn ui-btn--icon ui-btn--sm" data-x="${i}" aria-label="Take out picture ${i + 1}">${ui.icon('x', 'sm')}</button><button class="ui-btn ui-btn--sm alt" data-alt="${i}">${s[1] ? 'Described' : 'Describe'}</button></div>`).join('')}</div>`
+      : poll ? `<fieldset class="poll"><legend class="ui-sr">Poll</legend>${poll.opts.map((o, i) => `<div class="poll__row"><input class="ui-input" data-o="${i}" aria-label="Choice ${i + 1}" placeholder="Choice ${i + 1}" maxlength="40" value="${esc(o)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop="${i}" aria-label="Take out choice ${i + 1}"${poll.opts.length > 2 ? '' : ' disabled'}>${ui.icon('x', 'sm')}</button></div>`).join('')}<div class="poll__foot"><button class="ui-btn ui-btn--sm" id="more"${poll.opts.length < 4 ? '' : ' disabled'}>${ui.icon('plus', 'sm')}Add choice</button><span class="ui-row"><label for="days">Open for</label><span class="ui-select ui-select--sm"><select id="days">${['1 day', '3 days', '7 days'].map((d) => `<option${d === poll.days ? ' selected' : ''}>${d}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-x="poll">Remove poll</button></span></div></fieldset>`
+      : link ? card(link, true) : '';
+    $('b-pic').disabled = !!poll; $('b-poll').disabled = shots.length > 0 || !!poll; $('b-link').disabled = shots.length > 0 || !!poll || !!link;
+    $('b-pic').title = poll ? 'A post has a poll or pictures, not both' : '';
+    grid(); check();
+  }
+  const grid = () => { $('grid').innerHTML = Object.keys(PICS).map((k) => `<button type="button" data-k="${k}" aria-pressed="${shots.some((s) => s[0] === k)}" aria-label="${esc(PICS[k])}">${pic(k, '')}</button>`).join(''); };
+  function check() {
+    const n = MAX - [...txt.value].length, bad = n < 0, empty = !txt.value.trim() && !shots.length && !link, half = poll && poll.opts.filter((o) => o.trim()).length < 2;
+    $('left').textContent = n < 80 ? (bad ? `${-n} too many` : `${n} left`) : ''; $('left').classList.toggle('is-over', bad);
+    document.querySelectorAll('[data-post]').forEach((b) => { b.disabled = bad || empty || !!half; });
+    const m = txt.value.match(/https?:\/\/\S+\.\S+/); if (m && !link && !shots.length && !poll && dropped !== m[0]) { link = { ...LINK, url: m[0].replace(/^https?:\/\//, '') }; dropped = m[0]; extra(); }
+  }
+  function open(on, focus) { $('new').classList.toggle('is-open', on); $('open').hidden = !on; $('shut').hidden = on; if (!on) $('start').textContent = txt.value.trim() || shots.length ? `Continue: ${txt.value.trim().slice(0, 48) || 'your pictures'}` : 'Share something with your followers'; if (focus) (on ? txt : $('start')).focus(); }
+  $('start').onclick = () => open(true, true); $('start-pic').onclick = () => { open(true, true); ui.show($('pics'), $('b-pic')); };
+  document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => open(false, true); });
+  $('new').onkeydown = (e) => { if (e.key === 'Escape' && !document.querySelector('.ui-menu:popover-open, .ui-popover:popover-open, dialog[open]')) open(false, true); if (ui.isKey(e, 'mod+enter')) post(); };
+  txt.oninput = () => { $('why').hidden = true; check(); };
+  $('b-link').onclick = () => { const v = txt.value; txt.focus(); txt.setSelectionRange(v.length, v.length); document.execCommand('insertText', false, `${v && !/\s$/.test(v) ? ' ' : ''}https://fernhill.example/visit`); };
+  $('b-poll').onclick = () => { poll = { opts: ['', ''], days: '3 days' }; link = null; extra(); $('extra').querySelector('input').focus(); };
+  $('grid').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, i = shots.findIndex((s) => s[0] === k); if (i >= 0) shots.splice(i, 1); else if (shots.length < 4) { shots.push([k, '']); link = null; } else ui.toast('Four pictures at most'); extra(); $('grid').querySelector(`[data-k="${k}"]`).focus(); };
+  $('extra').oninput = (e) => { if (e.target.dataset.o) { poll.opts[e.target.dataset.o] = e.target.value; check(); } if (e.target.id === 'days') poll.days = e.target.value; };
+  $('extra').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const x = b.dataset.x;
+    if (x === 'link') { link = null; extra(); txt.focus(); } else if (x === 'poll') { poll = null; extra(); txt.focus(); } else if (x) { shots.splice(x, 1); extra(); txt.focus(); }
+    if (b.dataset.drop) { poll.opts.splice(b.dataset.drop, 1); extra(); $('extra').querySelector('input').focus(); } if (b.id === 'more') { poll.opts.push(''); extra(); [...$('extra').querySelectorAll('input')].at(-1).focus(); }
+    if (b.dataset.alt) { at = +b.dataset.alt; $('alt-t').value = shots[at][1]; ui.open('alt', b); }
+  };
+  $('alt').addEventListener('close', () => { if ($('alt').returnValue === 'ok') { shots[at][1] = $('alt-t').value.trim(); extra(); const b = $('extra').querySelector(`[data-alt="${at}"]`); if (b) b.focus(); } $('alt').returnValue = ''; });
+  function post() {
+    if (document.querySelector('[data-post]').disabled) return;
+    if (ui.state === 'failed' && !post.again) { post.again = true; $('why').innerHTML = `${ui.icon('alert', 'sm')}<span>Not posted: no connection. Your text is safe. <button class="ui-link" id="retry">Try again</button></span>`; $('why').hidden = false; $('retry').onclick = post; $('retry').focus(); return; }
+    const p = { text: txt.value.trim(), shots, poll: poll && { ...poll, opts: poll.opts.filter((o) => o.trim()) }, link, when: 'Just now', foot: document.querySelector('.meta [data-ui-label]').textContent + ' can see this' }, old = [txt.value, shots, poll, link];
+    feed = [p, ...feed]; txt.value = ''; shots = []; poll = link = null; $('why').hidden = true; extra(); draw(); open(false, true);
+    ui.toast('Posted', { kind: 'good', ms: 10000, action: 'Undo', onAction() { feed = feed.filter((x) => x !== p); [txt.value, shots, poll, link] = old; extra(); draw(); open(true, true); } });
+  }
+  document.querySelectorAll('[data-post]').forEach((b) => { b.onclick = post; });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; txt.value = 'From 7 January we stay open until 8 pm every Thursday. Come by after work, the kettle is on.'; shots = [['shop', PICS.shop], ['mug', '']];
+    if (s === 'closed') { txt.value = ''; shots = []; } if (s === 'poll') { shots = []; txt.value = 'Which evening suits you for late opening?'; poll = { opts: ['Wednesday', 'Thursday', 'Friday'], days: '3 days' }; } if (s === 'link') { shots = []; txt.value = 'Late opening starts on 7 January. All hours: https://fernhill.example/visit'; }
+    draw(); extra(); open(s !== 'closed'); if (s === 'failed') { post(); }
+  });
+})();
+</script>
+</body>
+</html>

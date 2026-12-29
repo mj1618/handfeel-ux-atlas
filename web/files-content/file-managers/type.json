@@ -3,7 +3,7 @@
   "name": "File managers",
   "section": "files-content",
   "job": "Let people find, look at, sort out and get back the files of a team.",
-  "summary": "Folders with a table, recent files with search, pictures, a file picker, a trash, columns, or storage cleanup.",
+  "summary": "Folders as a table, icons or columns, recent files, shared with me, pictures, a picker, a trash, storage cleanup.",
   "usefulness": 60,
   "aka": [
     "file browser",
@@ -24,7 +24,26 @@
     "attachments page",
     "free up space",
     "storage manager",
-    "large files"
+    "large files",
+    "icon view",
+    "file grid",
+    "folder grid",
+    "folder card",
+    "folder tile",
+    "folder icons",
+    "grid view of files",
+    "desktop icons",
+    "folder with files peeking out",
+    "shared with me",
+    "shared files",
+    "files from others",
+    "received files",
+    "file properties",
+    "properties panel",
+    "get info",
+    "file details panel",
+    "request access",
+    "shortcut to a shared file"
   ],
   "tags": [
     "files",
@@ -37,7 +56,12 @@
     "permissions",
     "drag and drop",
     "recent",
-    "storage"
+    "storage",
+    "icons",
+    "grid",
+    "shared",
+    "properties",
+    "access"
   ],
   "decide": [
     {
@@ -46,9 +70,19 @@
       "because": "Folders give a place and rights to every file, and the table is made for moving and renaming."
     },
     {
+      "if": "Folders hold a few dozen mixed files that people know by sight",
+      "use": "folders-as-icons",
+      "because": "Small pictures and drawn folders are found by eye. Offer it as a second view beside the table."
+    },
+    {
       "if": "Most visits are to fetch one file",
       "use": "recent-and-search",
       "because": "It is often on the page already. Put the folders one press away."
+    },
+    {
+      "if": "People get files from others that are in none of their own folders",
+      "use": "shared-with-me",
+      "because": "It gathers them in one list, and says who gave each one and what you may do with it."
     },
     {
       "if": "The files are mostly pictures",
@@ -141,6 +175,22 @@
         "No",
         "Good",
         "High: finding copies"
+      ],
+      "folders-as-icons": [
+        "A folder",
+        "Knowing files by sight",
+        "Yes: frame, tick or drag",
+        "Yes",
+        "Good, two columns",
+        "High: small versions, dragging"
+      ],
+      "shared-with-me": [
+        "What others gave you",
+        "Finding what somebody sent",
+        "No",
+        "No",
+        "Good, facts in a sheet",
+        "Medium: rights and requests"
       ]
     }
   },
@@ -164,7 +214,9 @@
     "A picker that lets you choose a file the form then refuses.",
     "A search that needs the exact word: \"couch\" finds nothing when the file says sofa. Add synonyms, and search the trash too.",
     "Trash that can only be reached from the folder tree, which a phone does not show.",
-    "Saying space is free when the files have only gone to the trash. Say when it comes back, and offer to empty them."
+    "Saying space is free when the files have only gone to the trash. Say when it comes back, and offer to empty them.",
+    "Taking a shared file off your list with a button called Delete. People fear it is gone for everybody. Say that the owner keeps it.",
+    "A grid that needs two presses on a phone. A finger opens with one, and a long press selects."
   ],
   "usedIn": [
     "client-portal-pages",
@@ -340,6 +392,24 @@
       "publisher": "Google",
       "howUsed": "Groups to review such as large photos and videos, an estimate of the space won, and moving to the trash for 30 days. Informed storage-cleanup.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Find files shared with you",
+      "url": "https://support.google.com/drive/answer/2375057?hl=en",
+      "product": "Google Drive",
+      "publisher": "Google",
+      "howUsed": "A list with the newest first, with who shared each file and when, adding a shortcut, and removing a file from the view. Basis for shared-with-me.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Property windows",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/win-property-win",
+      "product": "Windows",
+      "publisher": "Microsoft",
+      "howUsed": "Properties of an object in a window or beside it, with the general facts first. Written for an older Windows. Informed the panel in shared-with-me.",
+      "accessed": "2026-12-29",
       "verified": true
     }
   ],
@@ -839,6 +909,254 @@
         "filled"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "folders-as-icons",
+      "name": "Folder and file grid",
+      "usefulness": 48,
+      "origin": "sourced",
+      "idea": "Folders and files as large icons in a grid. Two presses open, dragging moves.",
+      "bestFor": "Folders of mixed files that people know by sight, such as posters, plans and photos, and people used to the icons on their computer",
+      "avoidWhen": "Folders hold hundreds of files that are told apart by date, size or name. Then use file-managers/folders-and-table. If nearly all are pictures and folders do not matter, use file-managers/pictures-first",
+      "tradeoffs": {
+        "gains": [
+          "Works like the folder window on a computer, so nobody needs an explanation",
+          "The small picture says more than a name such as IMG_4821",
+          "Folders show what is in them before they are opened"
+        ],
+        "costs": [
+          "Shows far fewer files at once than a table",
+          "Date, person and size cannot be compared down a column",
+          "Every file needs a small picture made on the server, or the grid is a wall of blank pages"
+        ]
+      },
+      "seenIn": [
+        "Finder"
+      ],
+      "spec": {
+        "anatomy": [
+          "Page head: the path, the folder name, how many folders and files, then New folder and Upload",
+          "A bar with the order and a slider for the size of the icons. With several selected, the actions take its place at the same height",
+          "The grid: folders first, then files",
+          "Folder: a drawn folder with the first three things in it looking out, the name, the number of items, and a lock or people sign",
+          "File: its small picture in its own proportions, the name on two lines, the size",
+          "On hover: a tick box and a menu with three dots",
+          "Quick look: the file large in a dialog, with arrows to the next"
+        ],
+        "flow": [
+          "Open a folder with two presses, or go back up with the path.",
+          "Press once to select. Press two times, or Enter, to open a file in quick look.",
+          "Draw a frame over several files, or hold Shift or Cmd to select more.",
+          "Drag them onto a folder or onto a step in the path. A message offers Undo.",
+          "Or right click, or press the three dots, for Rename, Move to, Download and Move to trash."
+        ],
+        "behaviour": [
+          "Long names are cut in the middle, so the number and the ending can still be read. The whole name shows on hover.",
+          "The size of the icons is kept for each person.",
+          "A folder under a dragged file is marked before you let go. A folder you may not add to is not.",
+          "Rename happens below the icon. The ending stays outside the field.",
+          "New folder appears in its place in the order, ready to be named.",
+          "Files dropped from the computer show their progress where the size will stand.",
+          "Going up selects the folder you came from.",
+          "A file without a small picture shows its ending on a blank page, not a broken image.",
+          "Large folders load 120 at a time and say how many there are."
+        ],
+        "states": [
+          "A folder with folders and files",
+          "Several selected: the actions in the bar",
+          "Renaming under the icon",
+          "The menu of one file",
+          "Quick look at a file",
+          "Only folders",
+          "Thousands of files",
+          "Empty folder",
+          "No access: who decides, and Ask for access"
+        ],
+        "keyboard": [
+          "Arrow keys: move in four directions. With Shift: select on the way",
+          "Letters: jump to the name that starts with them",
+          "Enter: open. Space: quick look, and again to close it",
+          "Backspace, or Alt with Up: one folder up",
+          "F2: rename",
+          "Delete: move to the trash",
+          "Cmd or Ctrl and A: select all",
+          "Escape: let go of the selection"
+        ],
+        "phone": "Two columns. One press opens, because a finger has no double click. A long press starts selecting, and then every press adds one. The three dots are always visible and open a sheet with Move to, so nothing needs dragging. The size slider goes.",
+        "a11y": [
+          "The grid is a list box with several choices, and each item says name, kind and size",
+          "One stop for Tab, arrow keys inside",
+          "Everything that dragging does is in the menu as Move to",
+          "After moving or deleting, the focus is on the next item",
+          "The number selected, moves and undo are announced"
+        ],
+        "copy": [
+          "\"2 folders, 10 files\".",
+          "\"Move to trash\", never only Delete.",
+          "\"Moved Banner sizes.txt to Print\", with Undo.",
+          "\"That name is taken here\", not \"Invalid name\"."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two columns, one press opens, a long press selects"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Hold one file and tap others to carry a pile to a folder"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "file-managers/column-browser",
+          "how": "Icons, table and columns as three views of the same folder"
+        }
+      ],
+      "alternatives": [
+        "file-managers/folders-and-table",
+        "file-managers/pictures-first",
+        "card-grids",
+        "file-managers/column-browser"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "renaming",
+        "actions",
+        "preview",
+        "folders-only",
+        "many",
+        "empty",
+        "no-access"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "shared-with-me",
+      "name": "Shared with me, with properties panel",
+      "usefulness": 46,
+      "origin": "sourced",
+      "idea": "What others gave you, newest first or by person, with a panel of facts about each file.",
+      "bestFor": "Teams and clients who send each other files that stay with their owner: suppliers, freelancers, other departments",
+      "avoidWhen": "Everybody works in the same shared folders. Then the folder is the way in, and file-managers/folders-and-table is enough",
+      "tradeoffs": {
+        "gains": [
+          "Files that are in none of your folders can still be found",
+          "Who gave it, why, and what you may do are told before you open it",
+          "New things stand out, and so does access that ends soon"
+        ],
+        "costs": [
+          "It fills up, because others decide what is in it. People need a way to take things off",
+          "Nothing is filed, so without search and By person it is only a long list",
+          "Taking a file off the list is easily mistaken for deleting it"
+        ]
+      },
+      "seenIn": [
+        "Google Drive",
+        "Windows"
+      ],
+      "spec": {
+        "anatomy": [
+          "Page head: Shared with me, and how many are new",
+          "Search for a file or person, a filter by kind, and a switch: Newest first or By person",
+          "Table: a dot for new, icon and name with the message that came with it, who shared it, when, what you may do, three dots",
+          "Rows grouped by day, or by person with the number of new files",
+          "Properties panel at the right: preview, Open, Add to my files, the message, what you may do with Ask for more, the facts, who can see it"
+        ],
+        "flow": [
+          "Open the page. New files are bold with a dot, at the top.",
+          "Press one. The panel shows what it is, who gave it and what you may do.",
+          "Press Open. The dot goes.",
+          "Add to my files puts a shortcut in one of your folders. The file stays with its owner.",
+          "May you only look at it? Ask for more sends the owner a request with a line of text.",
+          "Take off this list when you are done with it. Undo brings it back."
+        ],
+        "behaviour": [
+          "The date in the list is when it was shared, not when it was changed. Both are in the panel.",
+          "Only opening removes the dot, not selecting. The menu can set it again.",
+          "A shortcut changes with the original, and removing it leaves the original alone.",
+          "Take off this list deletes nothing, and the message says so.",
+          "Access with an end shows the date in the row. After it, the row stays with Your access ended, and with a way to ask again.",
+          "A shared folder is one row, however much is in it.",
+          "Choosing another row changes the panel and nothing else. The list does not move.",
+          "Search covers names, people and messages."
+        ],
+        "states": [
+          "Newest first, with the properties of the first file",
+          "By person",
+          "Asking for more rights",
+          "Asked: waiting for an answer",
+          "Added to a folder of your own",
+          "Access has ended",
+          "No match",
+          "Nothing shared yet"
+        ],
+        "keyboard": [
+          "Up and Down: the next file, and the panel follows",
+          "Enter: open the file",
+          "Delete: take it off the list, with Undo",
+          "Escape: close the panel",
+          "/: to the search field",
+          "Tab: from the list into the panel"
+        ],
+        "phone": "One row is name, message, then who and when. A press opens the properties as a sheet from the bottom, with Open as the first button. The switch takes the full width. The rights are only in the sheet.",
+        "a11y": [
+          "A real table with group rows; the switch is a pair of pressed buttons",
+          "New is also said in words",
+          "The panel is a named region. On a phone it is a dialog that gives the focus back",
+          "What you may do is written out, not only an icon",
+          "Sending a request and taking off the list are announced"
+        ],
+        "copy": [
+          "\"Files that others keep and let you use.\"",
+          "\"Can view\", \"Can comment\", \"Can edit\".",
+          "\"Take off this list\", not \"Remove\" or \"Delete\".",
+          "\"Your access ended on 20 Dec\", with Ask to open it again."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Rows of three lines, properties as a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "On its side with the panel, upright with a sheet"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The panel is a small window of its own, opened with Get info or Properties"
+        }
+      ],
+      "alternatives": [
+        "file-managers/recent-and-search",
+        "share-dialogs",
+        "file-managers/folders-and-table"
+      ],
+      "states": [
+        "default",
+        "by-person",
+        "asking",
+        "asked",
+        "added",
+        "ended",
+        "no-match",
+        "empty"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "any"

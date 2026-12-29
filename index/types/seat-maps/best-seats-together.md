@@ -77,4 +77,5 @@ Questions, offers, then the hall as a small picture. The button stays at the bot
 
 - [Seat map](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
 - [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
+- Alternative to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
 - Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/area-then-seats.md): Pick a part of the venue by price and view, then seats or a table in it.

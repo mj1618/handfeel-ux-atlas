@@ -3,7 +3,7 @@
 
 The label sits in the empty box and moves to its top edge when you type.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way.

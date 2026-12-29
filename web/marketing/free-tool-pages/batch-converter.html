@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch converter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+.tool > .ui-drop { margin: 16px; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); } .top h2 { font-size: var(--fs-16); line-height: 24px; } .top__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-inline-start: auto; } .top__end label { display: flex; align-items: center; gap: 8px; }
+.q li { display: grid; grid-template-columns: 20px minmax(0, 1fr) 112px minmax(150px, 210px) 148px; align-items: center; gap: 4px 16px; min-height: 56px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .q .to { font-size: var(--fs-13); } .q .st { min-width: 0; font-size: var(--fs-13); line-height: 18px; } .q .end { display: flex; justify-content: flex-end; gap: 4px; } .q .bad { color: var(--bad); } .q progress { width: 100%; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; } .foot p { margin-inline-end: auto; } .add { display: flex; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; } .how h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 4px; } .how p { color: var(--text-muted); }
+.tool.is-over { outline: 2px dashed var(--accent); outline-offset: 4px; }
+@media (max-width: 860px) { .how { grid-template-columns: minmax(0, 1fr); gap: 20px; } .q li { grid-template-columns: 20px minmax(0, 1fr) auto; } .q .name { grid-column: 2; } .q .to { display: none; } .q .st { grid-column: 2; grid-row: 2; } .q .end { grid-column: 3; grid-row: 1 / 3; } .top__end { margin-inline-start: 0; width: 100%; } .top__end label { flex: 1; } }
+@media (max-width: 640px) { html { --bar-bottom: 72px; } main { padding-bottom: 104px; } .foot { position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot p { display: none; } .foot .ui-btn { flex: 1; min-height: 48px; } .q li { min-height: 68px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>Receipts to PDF</h1><p>Drop in up to 20 photos at once. Each one becomes a PDF you can hand to your accountant.</p></div>
+  <section class="tool" id="tool" aria-label="Convert files">
+    <label class="ui-drop" id="drop" hidden><i data-ui-icon="upload"></i><b>Drop your receipts here</b><span>or choose them. JPG, PNG or HEIC, 20 files of up to 10 MB</span><input type="file" id="file" multiple aria-label="Choose receipts"></label>
+    <div id="list">
+      <div class="top"><h2 id="sum" role="status" aria-live="polite"></h2><div class="top__end"><label><span>Make</span><span class="ui-select ui-select--sm"><select id="all"><option value="one">One PDF for each photo</option><option value="book">One PDF with all of them</option></select></span></label><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add files</button></div></div>
+      <ul class="q" id="q" aria-label="Files"></ul>
+      <div class="foot" data-ui-foot><p class="fine" id="note"></p><button class="ui-btn" type="button" id="wipe">Remove all</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div>
+    </div>
+  </section>
+  <p class="fine safe" style="margin-top:12px"><i data-ui-icon="lock sm"></i>Files go to our server over a secure line and are deleted one hour after you finish.</p>
+  <div class="how"><section><h2>Which order?</h2><p>In one PDF the receipts stand by name. Start the names with a date to sort them by day.</p></section><section><h2>More than 20?</h2><p>Do them in groups of 20. There is no limit for a day.</p></section><section><h2>Do you read my receipts?</h2><p>No. Nobody opens them, and nothing is taken from them.</p></section></div>
+  <section class="next"><div><h2>Skip the box of receipts</h2><p>Forward them to Pennyline as they come. It files each one with the right purchase.</p></div><a class="ui-btn" href="#x">Try Pennyline free for 30 days</a></section>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<script>
+const $ = id => document.getElementById(id), kb = n => n >= 1000 ? (n / 1000).toFixed(1) + ' MB' : Math.round(n) + ' KB';
+const SET = [['2026-12-02 Harbour Street Hardware.jpg', 3140], ['2026-12-04 Fuel, Princes Highway.heic', 2210], ['2026-12-09 Team lunch with Marlowe and Finch Architects, second receipt.jpg', 4870], ['2026-12-11 Parking.png', 640], ['2026-12-15 Office paper.jpg', 2950], ['2026-12-18 Courier.jpg', 1830], ['2026-12-21 Coffee beans.heic', 2480], ['2026-12-23 Printer toner.jpg', 3390]];
+let files = [], n = 0, timer, book = false, busy = false;
+const mk = (name, size, st = 'wait') => ({ id: ++n, name, size, st, p: 0, out: 0, fail: /printer/i.test(name) && size === 3390, why: '' });
+const pdf = f => f.name.replace(/\.\w+$/, '') + '.pdf';
+const check = f => { if (!/\.(jpe?g|png|heic)$/i.test(f.name)) { f.st = 'bad'; f.why = 'Not a photo. Use JPG, PNG or HEIC.'; f.dead = true; } else if (f.size > 10000) { f.st = 'bad'; f.why = `${kb(f.size)}. The limit is 10 MB.`; f.dead = true; } return f; };
+function add(list) { const room = 20 - files.length, got = list.slice(0, room); files.push(...got.map(a => check(mk(...a)))); if (list.length > room) ui.toast(`${list.length - room} not added. The limit is 20 files.`, { kind: 'warn' }); draw(); }
+const state = f => f.st === 'wait' ? '<span class="ui-muted">Waiting</span>' : f.st === 'run' ? `<progress class="ui-progress" max="100" value="${f.p}" aria-label="Converting ${ui.escape(f.name)}"></progress>` : f.st === 'done' ? `<span>${book ? 'In the PDF' : 'PDF, ' + kb(f.out)}</span>` : `<span class="bad">${ui.escape(f.why)}</span>`;
+const act = f => (f.st === 'done' && !book ? `<button class="ui-btn ui-btn--sm" type="button" data-get="${f.id}" aria-label="Download ${ui.escape(pdf(f))}">Download</button>` : f.st === 'bad' && !f.dead ? `<button class="ui-btn ui-btn--sm" type="button" data-retry="${f.id}" aria-label="Try ${ui.escape(f.name)} again">Try again</button>` : '') + (f.st === 'run' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-del="${f.id}" aria-label="Remove ${ui.escape(f.name)}"><i data-ui-icon="x sm"></i></button>`);
+const icon = f => f.st === 'run' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon(f.st === 'done' ? 'check' : f.st === 'bad' ? 'alert' : 'receipt', 'sm');
+function row(f) { let li = document.querySelector(`[data-id="${f.id}"]`); if (!li) { li = document.createElement('li'); li.dataset.id = f.id; li.innerHTML = `<span class="ic"></span><span class="ui-two name"><span title="${ui.escape(f.name)}">${ui.escape(f.name)}</span><small>${kb(f.size)}</small></span><span class="to ui-muted">to PDF</span><span class="st"></span><span class="end"></span>`; $('q').append(li); }
+  const key = f.st + book; if (li.dataset.key !== key) { const had = li.contains(document.activeElement); li.dataset.key = key; li.querySelector('.ic').innerHTML = icon(f); li.querySelector('.st').innerHTML = state(f); li.querySelector('.end').innerHTML = act(f); li.querySelector('.to').hidden = f.dead; if (had) (li.querySelector('button') || $('go')).focus(); } else if (f.st === 'run') li.querySelector('progress').value = f.p; }
+function draw() {
+  const has = files.length > 0; $('list').hidden = !has; $('drop').hidden = has; for (const li of [...$('q').children]) if (!files.some(f => f.id == li.dataset.id)) li.remove(); files.forEach(row); if (!has) return;
+  const c = s => files.filter(f => f.st === s).length, done = c('done'), bad = c('bad'), wait = c('wait'), run = c('run'), all = files.length, ok = all - files.filter(f => f.dead).length;
+  const text = busy ? `${done} of ${ok} ready` : done ? `${done} ${done === 1 ? 'PDF' : 'PDFs'} ready${bad ? `, ${bad} not` : ''}` : `${all} ${all === 1 ? 'file' : 'files'}`; if ($('sum').textContent !== text) $('sum').textContent = text; if (done && !busy && book) $('sum').textContent = `1 PDF ready with ${done} ${done === 1 ? 'receipt' : 'receipts'}${bad ? `, ${bad} left out` : ''}`;
+  const go = $('go'), size = files.filter(f => f.st === 'done').reduce((s, f) => s + f.out, 0); go.textContent = busy ? 'Stop' : wait ? `Convert ${wait} ${wait === 1 ? 'file' : 'files'}` : done ? (book ? `Download PDF, ${kb(size)}` : done === 1 ? 'Download PDF' : `Download all ${done} (.zip)`) : 'Convert'; go.classList.toggle('ui-btn--primary', !busy); go.disabled = !busy && !wait && !done; $('wipe').hidden = $('add').disabled = busy; $('add').disabled = busy || all >= 20; $('all').disabled = busy;
+  $('note').textContent = busy ? 'You can keep this page open and do something else.' : bad ? 'The others are not held up by a file that fails.' : wait ? `${kb(files.reduce((s, f) => s + f.size, 0))} in all` : '';
+}
+function tick() { const run = files.filter(f => f.st === 'run'), wait = files.filter(f => f.st === 'wait'); while (run.length < 3 && wait.length) { const f = wait.shift(); f.st = 'run'; f.p = 4; run.push(f); }
+  for (const f of run) { f.p += 26000 / (f.size + 700) * 1.6; if (f.fail && f.p > 60) { f.st = 'bad'; f.why = 'Too dark to read. Try again or take a new photo.'; f.fail = false; } else if (f.p >= 100) { f.st = 'done'; f.out = f.size * .19 + 40; } } if (!files.some(f => f.st === 'run' || f.st === 'wait')) halt(); draw(); }
+const halt = () => { clearInterval(timer); busy = false; }, start = () => { busy = true; clearInterval(timer); timer = setInterval(tick, 160); tick(); };
+$('go').onclick = () => { if (busy) { halt(); files.forEach(f => { if (f.st === 'run') { f.st = 'wait'; f.p = 0; } }); draw(); ui.settle($('go')); } else if (files.some(f => f.st === 'wait')) { start(); ui.settle($('go')); } else ui.toast(book ? 'receipts-december.pdf downloaded' : files.filter(f => f.st === 'done').length === 1 ? pdf(files.find(f => f.st === 'done')) + ' downloaded' : 'receipts-december.zip downloaded'); };
+$('q').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { get, retry, del } = b.dataset, f = files.find(f => f.id == (get || retry || del)); if (get) ui.toast(pdf(f) + ' downloaded'); if (retry) { f.st = 'wait'; f.p = 0; start(); }
+  if (del) { const i = files.indexOf(f), old = files.slice(); files.splice(i, 1); draw(); (document.querySelector(`[data-id="${(files[i] || files[i - 1] || {}).id}"] [data-del]`) || $('file')).focus(); ui.toast(f.name + ' removed', { action: 'Undo', onAction() { $('q').innerHTML = ''; files = old; draw(); } }); } };
+$('wipe').onclick = () => { const old = files; files = []; draw(); $('file').focus(); ui.toast('All files removed', { action: 'Undo', onAction() { files = old; draw(); } }); };
+$('all').onchange = () => { book = $('all').value === 'book'; draw(); }; $('add').onclick = () => $('file').click(); $('file').onchange = () => { add([...$('file').files].map(f => [f.name, f.size / 1000])); $('file').value = ''; };
+const T = $('tool'); T.addEventListener('dragover', e => { if ($('drop').hidden) { e.preventDefault(); T.classList.add('is-over'); } }); T.addEventListener('dragleave', e => { if (!T.contains(e.relatedTarget)) T.classList.remove('is-over'); }); T.addEventListener('drop', e => { T.classList.remove('is-over'); if ($('drop').hidden && !busy) { e.preventDefault(); add([...e.dataTransfer.files].map(f => [f.name, f.size / 1000])); } });
+function fill(s) { halt(); $('q').innerHTML = ''; files = []; if (s === 'empty') return draw(); add(SET.map(a => [...a]));
+  if (s === 'default') { files.forEach((f, i) => { if (i < 3) { f.st = 'done'; f.out = f.size * .19 + 40; } else if (i < 6) { f.st = 'run'; f.p = [82, 46, 18][i - 3]; } }); busy = true; draw(); timer = setInterval(tick, 700); }
+  if (s === 'done') { files.forEach(f => { if (f.fail) { f.st = 'bad'; f.why = 'Too dark to read. Try again or take a new photo.'; f.fail = false; } else { f.st = 'done'; f.out = f.size * .19 + 40; } }); draw(); }
+  if (s === 'wrong-files') add([['Bank statement December.xlsx', 88], ['2026-12-28 Scan of all invoices.png', 14200]]); }
+document.addEventListener('ui:state', () => fill(ui.state)); if (!files.length && ui.state === 'default') fill('default');
+</script>
+</body>
+</html>

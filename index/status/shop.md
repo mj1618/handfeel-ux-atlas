@@ -96,7 +96,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Free delivery progress bar `free-shipping-bar` | component | 48 | built | `promotion-sections` | 1 of 3 | How much more to spend for free delivery or a gift |
 | Invite friends for a reward `referral-program` | screen | 48 | built | `rewards-referrals` | 1 of 5 | Share a link or code and see who joined |
 | Buy again `reorder` | component | 48 | reviewed | `order-history-pages` `storefront-screen` | 2 of 4 | Repeat an earlier order or item in one press |
-| Sell an item form `sell-an-item` | flow | 48 | mapped |  | 0 of 4 | Put something up for sale, with photo, text and price |
+| Sell an item form `sell-an-item` | flow | 48 | built | `selling-forms` | 4 of 4 | Put something up for sale, with photo, text and price |
 | Hotel or stay page `stay-page` | page | 48 | reviewed | `listing-detail-pages` `availability-results-pages` | 3 of 3 | Judge a place to stay and book it |
 | Shop notices `store-notices` | component | 48 | built | `basket-extras` | 1 of 1 | Messages about cart and stock in the page |
 | Subscribe or buy once `subscribe-or-once` | component | 48 | built | `buying-choices` | 2 of 4 | Choose a repeat delivery for less, or only this time |
@@ -104,14 +104,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Digital ticket `digital-ticket` | component | 47 | reviewed | `my-bookings-pages` `order-confirmation-pages` | 2 of 6 | Shows you may enter, with a code and the facts |
 | Featured product section `featured-product` | section | 47 | built | `related-products` | 1 of 4 | One product with picture, price and buy button inside another page |
 | Cancel an order `cancel-order` | flow | 46 | built | `order-detail-pages` | 1 of 3 | Stop an order before it is sent, wholly or in part |
-| Donation form `donation-form` | flow | 46 | mapped |  | 0 of 6 | Give money once or each month |
+| Donation form `donation-form` | flow | 46 | built | `ways-to-give` | 2 of 6 | Give money once or each month |
 | Food order tracker `food-order-tracker` | component | 46 | reviewed | `status-trackers` | 1 of 4 | Accepted, cooking, on the way, here |
-| Create an order by hand `manual-order` | flow | 46 | mapped |  | 0 of 4 | Staff enter an order from phone, mail or counter |
+| Create an order by hand `manual-order` | flow | 46 | built | `order-entry` | 3 of 4 | Staff enter an order from phone, mail or counter |
 | Product finder quiz `product-finder` | flow | 46 | reviewed | `product-listings` | 1 of 4 | A few questions, then the products that fit |
 | Recently viewed products `recently-viewed-products` | section | 46 | built | `related-products` | 1 of 4 | Way back to what you looked at in this shop |
 | Restaurant page `restaurant-page` | page | 46 | reviewed | `restaurant-page-designs` `local-business-pages` | 2 of 3 | Menu, hours, place, pictures and booking of one restaurant |
 | Hotel and stay results `stay-results` | page | 46 | reviewed | `map-search-pages` | 2 of 3 | Compare places to sleep on a list and map |
-| Buy tickets `ticket-purchase` | flow | 46 | mapped |  | 0 of 4 | From date to seats, names and payment with a hold clock |
+| Buy tickets `ticket-purchase` | flow | 46 | built | `traveller-details` | 3 of 5 | From date to seats, names and payment with a hold clock |
 | Product questions and answers `product-questions` | section | 45 | built | `buying-choices` | 1 of 4 | Ask about a product and find what others asked |
 | Seller page `seller-shop-pages` | page | 45 | reviewed | `seller-shop-pages` | 5 of 5 | Judge a seller and see all they offer |
 | Abandoned carts `abandoned-carts` | screen | 44 | mapped |  | 1 of 3 | Carts left behind and messages to win them back |
@@ -119,14 +119,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Live courier map `live-delivery-map` | component | 44 | reviewed | `status-trackers` | 1 of 4 | See the driver come nearer and when they ring |
 | Loyalty or membership card `loyalty-card` | component | 44 | mapped |  | 0 of 4 | A card on the phone that the till scans |
 | Pick and pack screen `pick-pack` | screen | 44 | reviewed | `order-handling` `printed-documents` `shop-orders-screen` | 5 of 5 | Collect goods and pack the right things in the right box |
-| Airport, station and place field `place-autosuggest` | component | 44 | mapped |  | 0 of 6 | Find a city, airport or station by name or code |
-| Product picker dialog `product-picker` | component | 44 | mapped |  | 0 of 3 | Choose products or versions inside another task |
+| Airport, station and place field `place-autosuggest` | component | 44 | built | `traveller-details` | 2 of 7 | Find a city, airport or station by name or code |
+| Product picker dialog `product-picker` | component | 44 | built | `order-entry` | 1 of 3 | Choose products or versions inside another task |
 | Quick order form `quick-order` | component | 44 | reviewed | `product-listings` `line-items` | 2 of 3 | Order many things by code and number |
 | Seller payouts `seller-payouts` | screen | 44 | built | `payouts` | 7 of 7 | What was earned, taken off and paid out |
 | Shop the look `shop-the-look` | section | 44 | reviewed | `product-listings` | 1 of 3 | Buy the things seen together in one picture |
 | Take payment screen `take-payment` | screen | 44 | reviewed | `point-of-sale` | 1 of 4 | Card, cash or parts of both for one sale |
 | Tip picker `tip-picker` | component | 44 | built | `basket-extras` | 2 of 5 | Add something for the people who served |
-| Traveller details form `traveller-details` | flow | 44 | mapped, brief ready |  | 0 of 5 | Names, birth dates and papers as an airline or hotel needs them |
+| Traveller details form `traveller-details` | flow | 44 | built | `traveller-details` | 5 of 5 | Names, birth dates and papers as an airline or hotel needs them |
 | Upsell and order bump `upsell-offer` | component | 44 | reviewed | `related-products` `order-confirmation-pages` | 2 of 3 | A fitting extra offered in the cart, at checkout or after paying |
 | Volume price table `volume-pricing` | component | 44 | built | `price-displays` | 3 of 4 | Cheaper each when you buy more |
 | Fare calendar `fare-calendar` | component | 43 | reviewed | `availability-results-pages` `date-ranges` | 2 of 6 | Find the cheap days at a glance |
@@ -145,7 +145,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Gift wrap and gift options `gift-options` | component | 42 | built | `basket-extras` | 2 of 4 | Send it as a gift: wrap, note, no price, other address |
 | Hotel booking `hotel-booking` | flow | 42 | reviewed | `availability-results-pages` | 0 of 3 | Dates, room, extras, details, pay on the hotel's own site |
 | Make an offer `make-an-offer` | flow | 42 | built | `buying-choices` | 2 of 4 | Offer less, answer, counter and agree |
-| Marketplace home `marketplace-home` | page | 42 | mapped |  | 0 of 3 | Front of a shop with many sellers, new and used |
+| Marketplace home `marketplace-home` | page | 42 | built | `selling-forms` | 2 of 3 | Front of a shop with many sellers, new and used |
 | Report a problem with an order `order-problem` | flow | 42 | built | `order-detail-pages` | 2 of 4 | Missing, wrong or broken: point at the item and get it put right |
 | Packing slip `packing-slip` | component | 42 | reviewed | `printed-documents` | 2 of 4 | Paper in the box with what is in it |
 | Product import `product-import` | flow | 42 | reviewed | `imports-exports` | 2 of 3 | Bring many products from a sheet or another shop |
@@ -174,10 +174,10 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Tour or activity page `tour-page` | page | 41 | reviewed | `listing-detail-pages` | 1 of 3 | What happens, what is included, dates and price |
 | Buy now, pay later choice `bnpl-choice` | component | 40 | built | `basket-extras` | 1 of 1 | Parts, dates and cost of paying later |
 | Booking requests to accept `booking-requests` | screen | 40 | built | `staff-booking-lists` | 4 of 9 | Decide on a guest, rental or job before time runs out |
-| Currency converter `currency-converter` | component | 40 | mapped |  | 0 of 10 | Send, rate, fee, they get |
+| Currency converter `currency-converter` | component | 40 | built | `send-money` | 3 of 10 | Send, rate, fee, they get |
 | Delivery pass `delivery-pass` | page | 40 | mapped |  | 0 of 3 | Pay a monthly or yearly fee and get delivery free or cheaper |
-| Join as a member `membership-join` | flow | 40 | mapped |  | 1 of 4 | Choose a level, give details and pay each year |
-| One-page order form `order-form` | flow | 40 | mapped |  | 0 of 2 | Order items by filling one form |
+| Join as a member `membership-join` | flow | 40 | built | `ways-to-give` | 2 of 4 | Choose a level, give details and pay each year |
+| One-page order form `order-form` | flow | 40 | built | `order-entry` | 2 of 2 | Order items by filling one form |
 | Reorder suggestions `reorder-suggestions` | screen | 40 | reviewed | `stock-control` | 1 of 3 | What to buy now before it runs out |
 | If something is out of stock choice `substitutions` | component | 40 | built | `basket-extras` | 2 of 3 | Say what to send instead, or nothing |
 | Allergen and diet filter `allergen-filter` | component | 39 | built | `food-menus` | 2 of 4 | Hide or mark what you cannot eat |

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One text per language</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } [hidden] { display: none !important; }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 36px 24px 48px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 36px 48px; align-items: start; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 600px; margin: 0 auto; display: grid; gap: 20px; }
+  .f { min-width: 0; } .f textarea { min-height: 76px; field-sizing: content; }
+  /* tabs joined to the top of the box */
+  .langs { display: flex; flex-wrap: wrap; gap: 2px; } .langs button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--h-md); padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .langs button:hover { color: var(--text); } .langs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); } .langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .joined { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: clip; } .joined:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .joined .langs { padding: 0 4px; border-bottom: 1px solid var(--line); background: var(--bg); } .joined textarea, .joined .ui-textarea:focus { display: block; border: 0; border-radius: 0; box-shadow: none; outline: 0; resize: none; }
+  .m { display: inline-flex; } .m .ui-icon { width: 14px; height: 14px; } .m--check { color: var(--warn); } .m--missing { width: 9px; height: 9px; border: 1.5px dashed var(--text-muted); border-radius: 50%; }
+  .st { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-height: 28px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .st > span { display: inline-flex; gap: 6px; align-items: center; min-width: 0; } .st .m { flex: none; } .st .ui-btn--link { font-size: var(--fs-13); } .st q { flex-basis: 100%; padding: 6px 0 4px 20px; quotes: none; color: var(--text); overflow-wrap: anywhere; }
+  .stack { display: grid; gap: 8px; } .stack > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; } .stack label { padding-top: 9px; color: var(--text-muted); } .stack > div:first-child label { color: var(--text); font-weight: var(--fw-medium); } .stack textarea { min-height: 58px; } .stack .st { grid-column: 2; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; } .two > div:not(.st) { display: grid; grid-template-rows: 36px auto; gap: 6px; align-content: start; min-width: 0; } .two .st { grid-column: 2; margin-top: 4px; } .two h3 { margin: 0; align-self: center; font-size: var(--fs-14); font-weight: var(--fw-medium); } .two .src { margin: 0; padding: 9px 12px; border-radius: var(--r-md); background: var(--bg); min-height: 76px; line-height: 20px; overflow-wrap: anywhere; } .two .ui-select { max-width: 190px; }
+  .menu { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .menu .ui-input { border-start-end-radius: 0; border-end-end-radius: 0; } .menu .ui-input:focus { position: relative; z-index: 1; } .menu .ui-select { width: 150px; } .menu select { border-start-start-radius: 0; border-end-start-radius: 0; margin-left: -1px; }
+  .src-line { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .bar { display: grid; gap: 4px; } .bar .langs { border-bottom: 1px solid var(--line); } .bar .n { font-weight: var(--fw-regular); font-size: var(--fs-12); }
+  .end { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .end p { display: flex; gap: 6px; min-width: 0; } .end p .ui-icon { flex: none; color: var(--good); }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .langs button { min-height: 44px; padding: 0 10px; } .stack > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .stack label { padding: 0; } .stack .st, .two .st { grid-column: 1; } .two { grid-template-columns: minmax(0, 1fr); gap: 8px; } .two > div:not(.st) { grid-template-rows: auto auto; } .two .ui-select { max-width: none; } .st .ui-btn--link { min-height: 40px; } .end .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Tabs on the field</h2><div class="f" id="f-tabs"></div></section>
+  <section><h2 class="cap">All below each other</h2><div class="f" id="f-stack"></div></section>
+  <section><h2 class="cap">Original beside it</h2><div class="f" id="f-two"></div></section>
+  <section><h2 class="cap">One line, with a language menu</h2><div class="f" id="f-menu"></div></section>
+</div>
+<div class="one" data-ui-when="missing out-of-date original-changed right-to-left" hidden><div class="f" id="f-one"></div></div>
+<form class="one" id="form" data-ui-when="in-a-form saved" hidden novalidate aria-label="Product">
+  <div class="bar"><div class="langs" role="tablist" aria-label="Language of the texts" id="all"></div></div>
+  <div class="f" id="p-name"></div><div class="f" id="p-text"></div>
+  <div class="ui-field" style="max-width:220px"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" value="640.00" aria-describedby="price-h"></div><p class="ui-help" id="price-h">The same in every language.</p></div>
+  <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg">Save product</button><p id="done" role="status"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (id) => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const LANGS = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', ar: 'العربية' }, IN = { fr: 'French', de: 'German', es: 'Spanish', ar: 'Arabic' };
+const NOW = 'Solid oak desk with two drawers. Arrives in one piece.', BEFORE = 'Solid oak desk with two drawers.';
+/* A translation remembers the original it was made from. When the original is different now, it asks to be checked. */
+const TEXT = () => ({ en: NOW, fr: ['Bureau en chêne massif avec deux tiroirs. Livré monté.', NOW], de: ['Schreibtisch aus massiver Eiche mit zwei Schubladen.', BEFORE], es: ['', ''] });
+const NAME = () => ({ en: 'Oak desk, two drawers', fr: ['Bureau en chêne, deux tiroirs', 'Oak desk, two drawers'], de: ['Eichenschreibtisch, zwei Schubladen', 'Oak desk, two drawers'], es: ['Escritorio de roble', 'Oak desk, two drawers'] });
+let uid = 0;
+const mark = (s) => (s === 'missing' ? '<span class="m m--missing"></span><span class="ui-sr">missing</span>' : s === 'check' ? `<span class="m m--check">${icon('alert', 'sm')}</span><span class="ui-sr">to check</span>` : '');
+
+/* One field, five ways to stand on the page. Every language has a box of its own that stays in the page, so undo and the cursor survive a switch. */
+function field(root, { label, data, mode, lang = 'en', line = false, onchange }) {
+  const id = 'x' + ++uid, keys = Object.keys(data), text = {}, base = {}, box = {}, stat = {}; let cur = lang, seen = null;
+  for (const k of keys) { [text[k], base[k]] = k === 'en' ? [data.en, ''] : data[k]; }
+  const state = (k) => (k === 'en' ? '' : !text[k].trim() ? 'missing' : base[k] !== text.en ? 'check' : '');
+  for (const k of keys) {
+    const b = box[k] = document.createElement(line ? 'input' : 'textarea'); b.className = line ? 'ui-input' : 'ui-textarea'; b.id = `${id}-${k}`; b.lang = k; b.dir = k === 'ar' ? 'rtl' : 'ltr'; b.value = text[k]; if (!line) b.rows = 2;
+    const s = stat[k] = document.createElement('div'); s.className = 'st'; s.id = `${id}-${k}-s`; b.setAttribute('aria-describedby', s.id); if (mode !== 'stack') b.setAttribute('aria-label', `${label}, ${IN[k] ?? 'English'}`);
+    b.addEventListener('input', () => { text[k] = b.value; if (k !== 'en') base[k] = text.en; draw(); });
+  }
+  const tabs = () => keys.map((k) => `<button type="button" role="tab" id="${id}-t-${k}" aria-controls="${id}-p-${k}" data-value="${k}" aria-selected="${k === cur}"><span lang="${k}">${LANGS[k]}</span><span data-m="${k}"></span></button>`).join('');
+  const options = (from) => from.map((k) => `<option value="${k}" ${k === cur ? 'selected' : ''}></option>`).join('');
+  const holder = (k) => { const d = document.createElement('div'); d.id = `${id}-p-${k}`; d.dataset.holds = k; d.append(box[k]); return d; };
+  root.replaceChildren(); root.classList.add('ui-field');
+  const title = `<span class="ui-label" id="${id}-l">${label}</span>`;
+  if (mode === 'tabs') { root.innerHTML = `${title}<div class="joined"><div class="langs" role="tablist" aria-label="Language of ${label.toLowerCase()}">${tabs()}</div></div>`; keys.forEach((k) => root.lastChild.append(holder(k))); keys.forEach((k) => root.append(stat[k])); root.addEventListener('ui:change', (e) => { cur = e.detail.value; seen = null; draw(); }); }
+  if (mode === 'stack') { root.innerHTML = `${title}<div class="stack" role="group" aria-labelledby="${id}-l"></div>`; keys.forEach((k) => { const d = document.createElement('div'); d.innerHTML = `<label for="${id}-${k}" lang="${k}">${LANGS[k]}</label>`; d.append(box[k], stat[k]); root.lastChild.append(d); }); }
+  if (mode === 'two') { if (cur === 'en') cur = keys[1]; root.innerHTML = `${title}<div class="two"><div><h3>English, the original</h3><p class="src" lang="en"></p></div><div><span class="ui-select"><select aria-label="Translate into">${options(keys.slice(1))}</select></span></div></div>`; const [, right] = root.lastChild.children; keys.slice(1).forEach((k) => { right.append(box[k]); root.lastChild.append(stat[k]); }); }
+  if (mode === 'menu') { root.innerHTML = `${title}<div class="menu"><div></div><span class="ui-select"><select aria-label="Language of ${label.toLowerCase()}">${options(keys)}</select></span></div>`; const at = root.querySelector('.menu > div'); keys.forEach((k) => { at.append(box[k]); root.append(stat[k]); }); }
+  if (mode === 'follow') { root.innerHTML = title; const src = document.createElement('p'); src.className = 'src-line'; src.lang = 'en'; root.append(src); keys.forEach((k) => root.append(box[k], stat[k])); }
+  root.querySelector('select')?.addEventListener('change', (e) => { cur = e.target.value; seen = null; draw(); });
+  root.onclick = (e) => {
+    const b = e.target.closest('[data-do]'), k = b?.dataset.k; if (!b) return;
+    if (b.dataset.do === 'copy') { ui.write(box[k], text.en); box[k].focus(); box[k].select(); text[k] = text.en; base[k] = text.en; draw(); }
+    if (b.dataset.do === 'right') { const old = base[k]; base[k] = text.en; seen = null; draw(); box[k].focus(); ui.toast(`${IN[k]} is marked as up to date`, { action: 'Undo', onAction: () => { base[k] = old; draw(); } }); }
+    if (b.dataset.do === 'see') { seen = seen === k ? null : k; draw(); stat[k].querySelector('[data-do="see"]').focus(); }
+  };
+  function draw() {
+    for (const k of keys) {
+      const s = state(k), on = mode === 'stack' || k === cur, act = (d, t, x = '') => `<button class="ui-btn ui-btn--link" type="button" data-do="${d}" data-k="${k}" ${x}>${t}</button>`;
+      box[k].hidden = !on; if (box[k].parentElement?.dataset.holds) box[k].parentElement.hidden = !on; stat[k].hidden = !on;
+      const html = s === 'missing' ? `<span><span class="m m--missing"></span>Missing. Visitors see the English text.</span>${act('copy', 'Start from English')}` : s === 'check' ? `<span>${mark('check').replace(/<span class="ui-sr".*/, '')}English has changed since this was written.</span>${act('see', seen === k ? 'Hide' : 'What changed', `aria-expanded="${seen === k}"`)}${act('right', 'Still right')}${seen === k ? `<q><del class="ui-muted">${esc(base[k])}</del><br>${esc(text.en)}</q>` : ''}`
+        : k === 'en' ? (mode === 'stack' ? '' : `<span>${tell()}</span>`) : text[k] === text.en ? '<span>Still the same as English.</span>' : mode === 'stack' ? '' : '<span>Up to date.</span>';
+      if (stat[k].dataset.h !== html) { stat[k].dataset.h = html; stat[k].innerHTML = html; } if (mode === 'stack') stat[k].hidden = !html;
+      const m = root.querySelector(`[data-m="${k}"]`); if (m) m.innerHTML = mark(s);
+      const o = root.querySelector(`option[value="${k}"]`); if (o) o.textContent = LANGS[k] + (s === 'missing' ? ' (missing)' : s === 'check' ? ' (check)' : '');
+    }
+    const src = root.querySelector('.src'); if (src) src.textContent = text.en;
+    const l = root.querySelector('.src-line'); if (l) { l.hidden = cur === 'en'; l.textContent = 'English: ' + text.en; }
+    onchange?.();
+  }
+  const tell = () => { const a = keys.filter((k) => state(k) === 'missing').map((k) => IN[k]), b = keys.filter((k) => state(k) === 'check').map((k) => IN[k]); return [a.length && `Missing: ${a.join(', ')}.`, b.length && `To check: ${b.join(', ')}.`].filter(Boolean).join(' ') || 'The original. All translations are up to date.'; };
+  draw(); return { state, keys, go(k) { cur = k; seen = null; draw(); }, type(k, v) { box[k].value = v; box[k].dispatchEvent(new Event('input', { bubbles: true })); }, see(k) { seen = k; draw(); } };
+}
+
+const L = 'Description';
+field($('f-tabs'), { label: L, data: TEXT(), mode: 'tabs', lang: 'de' });
+field($('f-stack'), { label: L, data: TEXT(), mode: 'stack' });
+field($('f-two'), { label: L, data: TEXT(), mode: 'two', lang: 'es' });
+field($('f-menu'), { label: 'Product name', data: NAME(), mode: 'menu', lang: 'fr', line: true });
+
+/* A form with several texts has one switch for all of them, and it counts what is left to do. */
+let parts = [], lang = 'en';
+const left = (k) => parts.filter((p) => p.state(k)).length;
+const count = () => { for (const k of ['en', 'fr', 'de', 'es']) { const m = document.querySelector(`#all [data-n="${k}"]`); if (m) m.innerHTML = parts.length && left(k) ? `<span class="n">${left(k)} to do</span>` : ''; } };
+function setForm(k) {
+  lang = k; $('all').innerHTML = ['en', 'fr', 'de', 'es'].map((x) => `<button type="button" role="tab" data-value="${x}" aria-selected="${x === k}"><span lang="${x}">${LANGS[x]}</span><span data-n="${x}"></span></button>`).join('');
+  parts = []; const a = field($('p-name'), { label: 'Product name', data: NAME(), mode: 'follow', lang: k, line: true, onchange: () => { count(); $('done').innerHTML = ''; } }), b = field($('p-text'), { label: L, data: TEXT(), mode: 'follow', lang: k, onchange: () => { count(); $('done').innerHTML = ''; } }); parts = [a, b]; count();
+}
+$('all').addEventListener('ui:change', (e) => { lang = e.detail.value; parts.forEach((p) => p.go(lang)); });
+const save = () => { const open = ['fr', 'de', 'es'].filter(left); $('done').innerHTML = `${icon('check-circle')}<span>Saved.${open.length ? ` Still to do: ${open.map((k) => IN[k]).join(' and ')}. Where a text is missing, visitors see English.` : ' All languages are complete.'}</span>`; };
+$('form').addEventListener('input', () => { $('done').innerHTML = ''; });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state, one = (data, lang) => field($('f-one'), { label: L, data, mode: 'tabs', lang });
+  if (s === 'missing') one(TEXT(), 'es'); if (s === 'out-of-date') one(TEXT(), 'de').see('de');
+  if (s === 'original-changed') { const d = TEXT(); d.de[1] = NOW; d.es = ['Escritorio de roble macizo con dos cajones. Llega montado.', NOW]; one(d, 'en').type('en', 'Solid oak desk with three drawers. Arrives in one piece.'); }
+  if (s === 'right-to-left') { const d = TEXT(); d.ar = ['مكتب من خشب البلوط الصلب بدرجين. يصل قطعة واحدة.', NOW]; one(d, 'ar'); }
+  if (s === 'in-a-form' || s === 'saved') { setForm(s === 'saved' ? 'en' : 'de'); if (s === 'saved') save(); }
+});
+</script>
+</body>
+</html>

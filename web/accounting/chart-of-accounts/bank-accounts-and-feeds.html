@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank accounts and feeds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ui-page { gap: var(--sp-5); max-width: 1120px; margin-inline: auto; width: 100%; } .bank { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .bank + .bank { margin-top: var(--sp-4); } .bh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--bg); } .bh h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .bh p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .bh > div:first-of-type { flex: 1 1 240px; min-width: 0; } .bh .acts { display: flex; gap: var(--sp-2); } .bank.is-bad .bh { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .bank.is-bad .bh p { color: var(--text); } .bh p .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; color: var(--bad); }
+  .row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(110px, .8fr)) minmax(170px, 1fr) 40px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .fig { text-align: right; } .fig small, .cap { display: block; font-size: var(--fs-12); color: var(--text-muted); } .fig.stale { color: var(--text-muted); } .row > .go { justify-self: start; display: grid; gap: 2px; } .row > .go small { font-size: var(--fs-13); color: var(--text-muted); }
+  .path { display: grid; gap: var(--sp-4); } .path p { margin: 0; } .path .ui-choices { gap: 0; }
+  @media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: var(--sp-3) var(--sp-3); } .row > .ui-two { grid-column: 1 / 3; } .row > .m { grid-column: 3; grid-row: 1; } .fig { text-align: left; } .row > .go { grid-column: 1 / -1; justify-self: stretch; } .bh .acts, .bh .acts .ui-btn:first-child { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Bank accounts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add account</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div id="list"></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h3>No bank accounts yet</h3><p>Connect your bank and new payments come in each morning. You can also upload statements.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Connect a bank</button><button class="ui-btn" data-up="new">Upload a statement</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="up"><i data-ui-icon="upload"></i><span>Upload a statement</span></button><button class="ui-menu__item" data-do="see"><i data-ui-icon="list"></i><span>See payments</span></button><button class="ui-menu__item" data-do="stop"><i data-ui-icon="pause"></i><span>Stop the feed</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="re" aria-labelledby="re-t" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="re-t" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body path" id="re-b"></div><div class="ui-dialog__foot" id="re-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ad" aria-labelledby="ad-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ad-t">Add account</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ad-q">Your bank</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="ad-q" placeholder="Type its name" autofocus></div><div class="ui-listbox" role="listbox" aria-label="Banks"><div class="ui-option" role="option"><span>Coastline Bank</span><span class="ui-option__end">Connected</span></div><div class="ui-option" role="option"><span>Fern Mutual</span></div><div class="ui-option" role="option"><span>Northgate Credit Union</span></div><div class="ui-option" role="option"><span>Union and Harbour</span><span class="ui-option__end">Connected</span></div></div></div><p class="ui-help" id="ad-h">You sign in at the bank. We can read payments, never make them.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-up="new" data-ui-close>Upload a statement instead</button><button class="ui-btn ui-btn--primary" id="ad-go">Continue</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="up" aria-labelledby="up-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="up-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body path"><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop a statement here</b><span>CSV, OFX or QIF from your bank’s website</span><input type="file" accept=".csv,.ofx,.qif" aria-label="Choose a statement"></label><button class="ui-btn" id="up-ex">Use an example file</button></div></dialog>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+let B, cur, step, flow; const T = '9:02 am';
+const start = () => { B = [
+  { id: 'coast', name: 'Coastline Bank', by: 'Sam Keller', until: '26 March', got: `today at ${T}`, acc: [{ n: 'Everyday account', no: '4471', bank: 48210.66, book: 47396.41, wait: 14 }, { n: 'Tax savings', no: '2216', bank: 21400, book: 21400, wait: 0 }] },
+  { id: 'union', name: 'Union and Harbour', by: 'Sam Keller', until: '24 December', got: '24 December', bad: 'ended', acc: [{ n: 'Business card', no: '8830', bank: -1284.35, book: -1284.35, wait: 0 }] },
+  { id: 'hand', name: 'Without a feed', hand: true, acc: [{ n: 'Van loan, Fern Mutual', no: '0092', bank: -22640, book: -22640, wait: 0, last: '15 December' }] }]; };
+const bank = (id) => B.find((b) => b.id === id);
+function headText(b) { if (b.hand) return 'You upload these statements yourself'; if (b.busy) return '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span> Getting new payments'; if (b.bad === 'ended') return `${ui.icon('alert', 'sm')}Permission ended on 24 December. Payments of the last 4 days are missing.`; if (b.bad === 'down') return `${ui.icon('clock', 'sm')}The bank is not answering since 6:10 am. We try again every hour; nothing for you to do.`; if (b.soon) return `Updated ${b.got}. Permission ends on ${b.until}, in 8 days.`; if (b.off) return 'The feed is stopped. Upload statements, or start it again.'; return `Updated ${b.got}. Permission until ${b.until}, given by ${b.by}.`; }
+function draw() { B.sort((x, y) => (y.bad === 'ended') - (x.bad === 'ended')); $('#list').innerHTML = B.map((b) => `<section class="bank${b.bad === 'ended' ? ' is-bad' : ''}" data-b="${b.id}" aria-label="${b.name}"><div class="bh"><div><h2>${b.name}</h2><p role="status">${headText(b)}</p></div><div class="acts">${b.hand ? '' : b.bad === 'ended' ? '<button class="ui-btn ui-btn--primary" data-re>Reconnect</button>' : b.soon ? '<button class="ui-btn" data-re>Renew now</button>' : b.off ? '<button class="ui-btn" data-re>Start again</button>' : `<button class="ui-btn ui-btn--sm" data-get${b.busy ? ' aria-busy="true"' : ''}>${b.bad ? 'Try now' : 'Update now'}</button>`}</div></div>
+    ${b.acc.map((a, i) => { const old = b.bad || b.off, d = round(a.bank - a.book); return `<div class="row" data-i="${i}"><span class="ui-two ui-two--wrap"><span class="ui-strong">${a.n}</span><small>Ends in ${a.no}</small></span><span class="fig num${old ? ' stale' : ''}"><small>${b.hand ? 'Last statement' : 'In the bank'}</small>${M(a.bank)}${b.hand || old ? `<small>on ${a.last || (b.bad === 'down' ? '28 December, 2 am' : '24 December')}</small>` : ''}</span><span class="fig num"><small>In your books</small>${M(a.book)}${d ? `<small>${M(Math.abs(d))} apart</small>` : ''}</span><span class="go">${a.wait ? `<button class="ui-btn" data-code>Code ${many(a.wait, 'payment')}</button>` : b.hand ? '<button class="ui-btn" data-up>Upload statement</button>' : `<small>${b.bad === 'ended' ? 'Up to date until 24 December' : 'Nothing to code'}</small>`}</span><button class="m ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${a.n}">${ui.icon('more')}</button></div>`; }).join('')}</section>`).join('');
+  const bad = B.filter((b) => b.bad === 'ended').length, w = B.reduce((n, b) => n + b.acc.reduce((m, a) => m + a.wait, 0), 0); $('#none').hidden = B.length > 0; $('#add').hidden = !B.length; $('#add').classList.toggle('ui-btn--primary', !bad); $('#lead').textContent = B.length ? [bad && `${many(bad, 'bank')} needs you to sign in again`, w ? `${many(w, 'payment')} to code` : 'every payment is coded'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.' : ''; }
+/* reconnect: say what happens, go to the bank, choose accounts, get what was missed */
+const STEP = { ask: () => ({ t: flow.isNew ? `Connect ${flow.name}` : `Reconnect ${flow.name}`, b: `<ol class="ui-steps ui-steps--down"><li aria-current="step">Sign in at ${flow.name}, on its own page</li><li>${flow.isNew ? 'Tick the accounts to share' : `Tick ${flow.acc.map((a) => `${a.n} ${a.no}`).join(' and ')}`}</li><li>Come back here</li></ol><p class="ui-small ui-muted">We can read payments and balances for 90 days. We cannot move money and never see your password.</p>`, f: `<button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-s="wait">Go to ${flow.name}<i data-ui-icon="external sm"></i></button>` }),
+  wait: () => ({ t: `Finish at ${flow.name}`, b: `<p class="ui-row"><span class="ui-spinner" aria-hidden="true"></span>Waiting for your answer in the other window.</p><p class="ui-small ui-muted">This page goes on by itself. In this demo, choose what happened at the bank.</p>`, f: '<button class="ui-btn is-start" data-s="no">I stopped halfway</button><button class="ui-btn ui-btn--primary" data-s="pick">I allowed it</button>' }),
+  no: () => ({ t: 'The bank did not give permission', b: `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>Nothing changed. ${flow.isNew ? '' : 'Your earlier payments are still here.'} You can also upload a statement until it works.</p></div></div>`, f: '<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-s="ask">Try again</button>' }),
+  pick: () => ({ t: 'Where do these payments go?', b: `<p>${flow.name} shares ${many(flow.acc.length, 'account')}.</p>${flow.acc.map((a, i) => `<div class="ui-field"><label class="ui-label" for="to${i}">${a.n}, ends in ${a.no}</label><span class="ui-select"><select id="to${i}">${flow.isNew ? '' : `<option>Go on with ${a.n} ${a.no}</option>`}<option>Make a new account</option><option>Do not bring it in</option></select></span></div>`).join('')}${flow.isNew ? '' : '<p class="ui-small ui-muted">Going on with the same account avoids doubles.</p>'}`, f: '<button class="ui-btn ui-btn--primary" data-s="get">Get payments</button>' }),
+  get: () => ({ t: 'Getting payments', b: `<progress class="ui-progress" aria-label="Getting payments"></progress><p>From ${flow.isNew ? '1 October' : '24 December'} to today. You can close this; it goes on.</p>`, f: '<button class="ui-btn" data-ui-close>Close</button>' }),
+  ok: () => ({ t: `${flow.name} works again`.replace(' again', flow.isNew ? '' : ' again'), b: `<p>${flow.isNew ? '32 payments came in.' : '9 payments came in for 24 to 28 December. 2 you had already typed in were left out.'}</p><p class="ui-muted">Permission runs until 28 March. We tell you 14 days before.</p>`, f: '<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close data-codeall>Code them now</button>' }) };
+function to(s) { step = s; const x = STEP[s](); $('#re-t').textContent = x.t; $('#re-b').innerHTML = x.b; $('#re-f').innerHTML = x.f; ui.settle($('#re-f')); if ($('#re').open) $('#re-t').focus(); if (s === 'get') { const f = flow; setTimeout(() => { finish(f); if (step === 'get' && $('#re').open) to('ok'); else ui.toast(`${f.name} works again. ${f.isNew ? 32 : 9} payments came in.`); }, 1800); } }
+function finish(b) { if (b.isNew) { b.acc.forEach((a) => { a.wait = 32; a.book = 0; }); if (!B.includes(b)) B.unshift(b); } else if (b.bad === 'ended') { b.acc[0].bank = -1702.8; b.acc[0].wait = 9; } Object.assign(b, { bad: '', soon: false, off: false, until: '28 March', got: 'just now', isNew: false, wasNew: true }); draw(); }
+function reconnect(b) { flow = b; to('ask'); ui.open('re'); }
+$('#re-f').onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.s) to(b.dataset.s); if (b && 'codeall' in b.dataset) ui.toast('Opens the new payments, ready to code'); };
+function upload(name) { $('#up-t').textContent = name ? `Upload a statement for ${name}` : 'Upload a statement'; ui.open('up'); } const gotFile = () => { ui.close('up'); if (cur?.hand || cur) { const a = cur.acc[cur.i || 0]; a.last = '28 December'; a.wait += 3; draw(); } ui.toast('3 new payments, 21 were already here'); };
+$('#up .ui-drop').addEventListener('ui:files', gotFile); $('#up-ex').onclick = gotFile;
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.up === 'new') { cur = null; return setTimeout(() => upload('')); } if ('add' in b.dataset || b.id === 'add') return ui.open('ad'); const s = b.closest('.bank'); if (!s) return; cur = bank(s.dataset.b); const row = b.closest('.row'); if (row) cur.i = +row.dataset.i; const a = row && cur.acc[cur.i];
+  if ('re' in b.dataset) reconnect(cur); if ('get' in b.dataset && !cur.busy) { const k = cur; k.busy = true; draw(); setTimeout(() => { k.busy = false; if (!k.bad) k.got = 'just now'; draw(); $(`[data-b="${k.id}"] [data-get]`)?.focus(); ui.toast(k.bad ? 'Still no answer from the bank' : 'No new payments since 9:02 am'); }, 1200); } if ('code' in b.dataset) ui.toast(`Opens the ${a.wait} payments, ready to code`); if ('up' in b.dataset) upload(a.n); if (b.dataset.uiMenu) $('[data-do=stop]').hidden = !!(cur.hand || cur.off || cur.bad); });
+$('#more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do, a = cur.acc[cur.i]; if (d === 'up') setTimeout(() => upload(a.n)); if (d === 'see') ui.toast(`Opens the payments of ${a.n}`); if (d === 'stop') { const b = cur; b.off = true; draw(); ui.toast(`The feed of ${b.name} is stopped. Everything it brought in stays.`, { action: 'Undo', onAction() { b.off = false; draw(); } }); } };
+$('#ad-go').onclick = () => { const v = $('#ad .ui-combo').uiValue || $('#ad-q').value.trim(), h = $('#ad-h'); const known = ['Coastline Bank', 'Fern Mutual', 'Northgate Credit Union', 'Union and Harbour'].find((n) => n.toLowerCase() === v.toLowerCase()); if (!known) { h.textContent = v ? 'That bank has no feed. Upload its statements instead.' : 'Choose your bank first.'; h.className = 'ui-error'; return $('#ad-q').focus(); } ui.close('ad'); const b = B.find((x) => x.name === known); setTimeout(() => reconnect(b || { id: 'n' + B.length, name: known, isNew: true, by: 'Sam Keller', acc: [{ n: 'Savings', no: '3307', bank: 5200, book: 0, wait: 0 }] })); };
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'all-working' || s === 'ends-soon' || s === 'bank-down') { const u = bank('union'); u.bad = ''; u.until = '14 March'; u.got = `today at ${T}`; if (s === 'ends-soon') Object.assign(bank('coast'), { soon: true, until: '5 January' }); if (s === 'bank-down') bank('coast').bad = 'down'; } if (s === 'empty') B = []; draw(); queueMicrotask(() => { if (s === 'reconnecting') reconnect(bank('union')); if (s === 'not-allowed') { reconnect(bank('union')); to('no'); } if (s === 'back') { flow = bank('union'); finish(flow); } }); });
+</script>
+</body>
+</html>

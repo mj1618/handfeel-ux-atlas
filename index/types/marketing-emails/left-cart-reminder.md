@@ -3,7 +3,7 @@
 
 Shows the things left in the cart with the total, and one button back to it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, bookings and sign-ups that were begun and not finished, when the person has given an address.
@@ -96,3 +96,4 @@ Rows keep picture, name and price in one line, with a picture of 60 px. The butt
 - [Remind me later](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/remind-me-later.md) in Calls to action, newsletter and contact: Beside the main button, "Not today?" sends one reminder on the day you pick, then forgets you.
 - [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
 - [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
+- Alternative to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md): Shows people who stopped buying their last order, with money off and one button to repeat it.

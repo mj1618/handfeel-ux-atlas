@@ -79,3 +79,4 @@ One column: state, time, what works, what waits, button.
 - [ID rejected, try again](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-rejected-retry.md): Shows on your own photo what was wrong, what to change, and another way.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md) in Setup checklists: Three required steps, then “You can start now”, with the optional ones kept quiet below.
+- Alternative to [Open an account: checklist](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/open-account-checklist.md) in Sending and asking for money: The account works at once, with limits. A list of steps opens the rest, in any order.

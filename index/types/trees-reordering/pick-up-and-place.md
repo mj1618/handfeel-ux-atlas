@@ -78,6 +78,7 @@ The same two steps and no holding, which makes it steadier than dragging. Gaps a
 - tablet: Hold one, tap more, then drop the pile. See [Inbox on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json): Pick up one message, tap more with the other hand to stack them, and drop the pile on a large tile. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/)
 - tv: OK picks up, arrows go from gap to gap, OK sets down.
 - terminal: Cut lines, move the cursor, paste.
+- Equivalent to [Layers panel](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 
 ## Also consider
 
@@ -85,6 +86,7 @@ The same two steps and no holding, which makes it steadier than dragging. Gaps a
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md): Drag a row by its handle, or press the arrows to move it up or down.
 - [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Whiteboard with steps](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
 
 ## Tested by agents, not by people
 

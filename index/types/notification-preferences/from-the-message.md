@@ -3,7 +3,7 @@
 
 A link in the email opens a page to stop that kind, or get it less often.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Newsletters, tips, offers and digests sent by email, also to people without an account

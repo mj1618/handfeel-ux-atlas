@@ -46,7 +46,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Rule and condition builder `rule-builders` | component | 62 | reviewed | `rule-builders` | 7 of 7 | Say when something should count or happen, without code |
 | Session expired `session-expired` | screen | 62 | reviewed | `account-recovery` | 1 of 2 | Say that the sign-in ended, and carry on at the same place after signing in |
 | Survey form `survey` | flow | 62 | built | `surveys` | 6 of 6 | Ask a longer set of questions, with sections and paths that depend on answers |
-| Welcome screen `welcome-screen` | screen | 62 | reviewed | `first-run` | 0 of 4 | Greet a new person and offer one good first step |
+| Welcome screen `welcome-screen` | screen | 62 | built | `first-run` | 0 of 4 | Greet a new person and offer one good first step |
 | Workspace chooser after sign-in `workspace-chooser` | screen | 62 | reviewed | `switchers` | 2 of 3 | Pick which organisation to enter, or find and join one |
 | Bot check (CAPTCHA) `bot-check` | component | 60 | built | `bot-checks` | 7 of 8 | Keep robots out of a form without making people prove much |
 | Asking for a device permission `device-permission-prompts` | flow | 60 | reviewed | `device-permission-prompts` | 6 of 7 | Ask for camera, place, microphone or messages at the right moment |
@@ -90,17 +90,17 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Identity verification (ID and selfie) `identity-checks` | flow | 50 | built | `identity-checks` | 10 of 13 | Prove who someone is with a document, a face or official records |
 | Signed out page `signed-out-page` | page | 50 | built | `sign-in-messages` | 1 of 3 | Confirm that the account was left, and offer a way back |
 | Application status page `application-status` | page | 48 | reviewed | `sign-up` `status-trackers` | 3 of 7 | Follow something you applied for until it is decided |
-| Create your first project `create-first-project` | flow | 48 | mapped |  | 2 of 3 | Make the first real thing with a little help |
-| Developer quickstart `developer-quickstart` | flow | 48 | mapped |  | 0 of 8 | Get the first event or request from my own code in minutes |
+| Create your first project `create-first-project` | flow | 48 | reviewed | `first-run` `empty-states` | 3 of 4 | Make the first real thing with a little help |
+| Developer quickstart `developer-quickstart` | flow | 48 | built | `first-run` | 1 of 9 | Get the first event or request from my own code in minutes |
 | Start a free trial `free-trial-start` | flow | 48 | built | `trial-status` | 3 of 4 | Begin a trial knowing when it ends and what happens then |
 | Fill a form from text or a file `paste-to-fill` | flow | 48 | built | `paste-to-fill` | 4 of 5 | Turn an email, a document or spoken words into filled fields |
 | Sign-in failed or refused `sign-in-failed` | page | 48 | built | `sign-in-messages` | 1 of 4 | Say why a sign-in at a provider or company did not work, and what else is possible |
-| Warning that lets you go on `soft-warning` | component | 48 | mapped |  | 0 of 0 | Something looks odd but you may go on |
+| Warning that lets you go on `soft-warning` | component | 48 | reviewed | `form-validation` | 1 of 1 | Something looks odd but you may go on |
 | Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 7 | Speak instead of typing |
 | Account already exists `account-exists-already` | flow | 46 | built | `sign-in-messages` | 1 of 3 | Say that this email has an account that signs in another way |
 | Connect your data during set-up `connect-data-step` | component | 46 | mapped |  | 2 of 4 | Link the outside account that makes the product useful |
 | Double submit guard `double-submit-guard` | component | 46 | reviewed | `buttons` | 1 of 3 | Stop the same form from being sent twice |
-| Introduction slides `intro-carousel` | section | 46 | mapped |  | 0 of 4 | A few swipe pages that say what an app does |
+| Introduction slides `intro-carousel` | section | 46 | reviewed | `first-run` | 2 of 4 | A few swipe pages that say what an app does |
 | PIN entry `pin-field` | component | 46 | built | `id-number-fields` | 1 of 3 | Enter a secret number you know, on a keypad |
 | Choose which service to sign in to `sign-in-destination-chooser` | page | 46 | built | `entry-gates` | 2 of 3 | Lists separate systems of one firm, so people reach the right sign-in |
 | Age check `age-gate` | component | 45 | built | `entry-gates` | 4 of 6 | Ask for age, or proof of it, before showing something |
@@ -111,9 +111,9 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Fingerprint or face prompt `biometric-prompt` | component | 44 | reviewed | `extra-checks` `sign-in` | 2 of 4 | Confirm a person with the device's own check |
 | Calculator `calculator` | screen | 44 | reviewed | `checkers-calculators` | 7 of 21 | Keys and display with history |
 | Getting started page `getting-started-page` | page | 44 | reviewed | `setup-checklists` | 1 of 3 | One page with first steps, short lessons and help, open as long as needed |
-| Import result `import-result` | section | 44 | mapped |  | 0 of 3 | Say how many rows came in, were skipped or failed, and how to undo it |
+| Import result `import-result` | section | 44 | built | `imports-exports` | 1 of 4 | Say how many rows came in, were skipped or failed, and how to undo it |
 | Members-only content `members-only-content` | section | 44 | built | `sign-in-walls` | 3 of 3 | Show part of a page only to some people, and tell the others how to get it |
-| Why we ask this `privacy-note` | section | 44 | mapped |  | 2 of 3 | Say beside a field why it is needed and how it is kept |
+| Why we ask this `privacy-note` | section | 44 | built | `form-layouts` | 3 of 3 | Say beside a field why it is needed and how it is kept |
 | Backdate an entry `backdate-entry` | component | 42 | mapped |  | 0 of 2 | Records something now that happened earlier, keeping both times |
 | Form logic editor `form-logic` | component | 42 | built | `form-builders` | 2 of 3 | Set which question follows which answer |
 | Quiz or test `quizzes` | flow | 42 | built | `quizzes` | 6 of 9 | Answer questions and learn how well you did |
@@ -122,13 +122,13 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Sign in through the browser `browser-sign-in-handoff` | flow | 40 | mapped |  | 0 of 3 | A desktop or phone app opens a web page to sign in, then takes the person back |
 | Activate an account made for you `claim-account` | flow | 40 | mapped |  | 0 of 3 | First sign-in for a customer or employee whose record exists already |
 | Declaration of truth `declaration` | component | 40 | built | `signature-fields` | 2 of 3 | Confirm that the answers are true before sending |
-| Form embedded in another site `embedded-form` | section | 40 | mapped |  | 0 of 3 | Put a form made elsewhere into a page |
+| Form embedded in another site `embedded-form` | section | 40 | built | `form-builders` | 1 of 3 | Put a form made elsewhere into a page |
 | Forgotten user name `forgot-username` | flow | 40 | mapped |  | 0 of 3 | Find which name or email an account uses |
 | Form drawn from a schema `form-from-schema` | flow | 40 | mapped |  | 0 of 3 | Show a usable form from a description of the data |
-| Publish and share a form `form-publish-settings` | component | 40 | mapped |  | 0 of 4 | Open a form to people: link, embed, dates and limits |
+| Publish and share a form `form-publish-settings` | component | 40 | built | `form-builders` | 1 of 4 | Open a form to people: link, embed, dates and limits |
 | Last used sign-in method `last-used-method` | component | 40 | reviewed | `sign-in` | 1 of 2 | Mark how someone signed in last time |
 | Offer at the end of onboarding `onboarding-offer` | screen | 40 | mapped |  | 1 of 3 | Show a plan once people have said what they want |
-| Profile completeness `profile-completeness` | component | 40 | mapped |  | 1 of 7 | Show how much of a profile is filled in, and what is next |
+| Profile completeness `profile-completeness` | component | 40 | reviewed | `setup-checklists` | 2 of 8 | Show how much of a profile is filled in, and what is next |
 | Staff sign-in on a shared device `shared-device-sign-in` | flow | 40 | reviewed | `account-recovery` `sign-in-on-tablet` `sign-in-on-panel` | 2 of 3 | Change the person quickly on a till, tablet or kiosk |
 | Trouble signing in `sign-in-help` | page | 40 | built | `sign-in-messages` | 1 of 3 | Sort out why someone cannot get in, and send them to the right fix |
 | Language choice at the start `start-language` | screen | 40 | built | `entry-gates` | 2 of 3 | Pick a language before anything else |

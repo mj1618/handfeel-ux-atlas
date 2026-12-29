@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales orders list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic svg { width: 32px; height: 32px; fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  /* ---- this option ---- */
+  .wrap { padding-top: var(--sp-5); } .prog { display: grid; gap: 4px; width: 124px; font-size: var(--fs-13); line-height: 18px; } .prog i { display: block; height: 4px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .prog i::before { content: ""; display: block; height: 100%; width: var(--v); background: var(--text-muted); } .prog.full { color: var(--text-muted); }
+  .tools { display: flex; gap: 12px; margin: var(--sp-5) 0 var(--sp-3); } .tools .ui-control { max-width: 320px; flex: 1; min-width: 0; } tr[data-o] { cursor: pointer; } td.act { text-align: right; width: 1%; white-space: nowrap; } .m { display: none; } .lk { padding: 3px 0; font-weight: var(--fw-medium); text-align: left; color: var(--text); overflow-wrap: anywhere; }
+  .ot { width: 100%; border-collapse: collapse; } .ot th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: right; padding: 0 0 8px 12px; } .ot th:first-child, .ot td:first-child { text-align: left; padding-left: 0; } .ot td { padding: 10px 0 10px 12px; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; vertical-align: top; } #dr .ui-dialog__body { display: grid; gap: 24px; align-content: start; }
+  @media (max-width: 960px) and (min-width: 761px) { .prog { width: 76px; } #tab :is(th, td):nth-child(2) { display: none; } }
+  @media (max-width: 760px) { .m { display: inline; } .prog { width: auto; } .prog i { display: none; } .ui-tablewrap td.act { width: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Sales orders</h1><div class="top__end"><button class="ui-btn ui-btn--primary" type="button" id="new"><i data-ui-icon="plus"></i>New order</button></div></header>
+<main class="wrap">
+  <div id="full"><div class="ui-figs" role="tablist" aria-label="Sales orders" id="tabs"></div>
+    <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an order" placeholder="Customer or number"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="ui-tablewrap" id="panel" role="tabpanel" aria-label="Orders"><table class="ui-table ui-table--reflow" id="tab"><thead><tr><th>Order</th><th>Agreed</th><th>Promised for</th><th>Delivered</th><th>Invoiced</th><th class="is-num">Total</th><th><span class="ui-sr">Next step</span></th></tr></thead><tbody id="rows"></tbody></table><p class="ui-muted" id="none" hidden style="padding:32px 0"></p></div></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No sales orders yet</h3><p>An order you agree with a customer stays here until it is delivered and invoiced.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="first">New order</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" aria-labelledby="dr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dr-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="dr-b"></div><div class="ui-dialog__foot" id="dr-f"></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the shop: Northside Supplies sells to cafes, schools and offices */
+  const ART = { cup: '<path d="M11 13h18l-3 20H14z"/><path d="M9 9h22v4H9z"/><path d="M12 19h16l-1 7H13z" fill="none"/>', lid: '<ellipse cx="20" cy="22" rx="14" ry="6"/><path d="M10 18c0-3 4-5 10-5s10 2 10 5"/>', apron: '<path d="M15 8h10l2 9 5 2v15H8V19l5-2z"/><path d="M15 8c0-4 10-4 10 0M14 25h12v6H14z" fill="none"/>', shirt: '<path d="M14 8l-9 5 4 7 4-2v15h14V18l4 2 4-7-9-5c-1 4-11 4-12 0z"/>', bag: '<path d="M11 11h18v23H11z"/><path d="M11 11l2-5h14l2 5M15 18h10v8H15z"/>', carton: '<path d="M12 14h16v20H12z"/><path d="M12 14l4-7h8l4 7M12 14h16" /><path d="M16 21h8" />', box: '<path d="M6 15l14-6 14 6v14l-14 6-14-6z"/><path d="M6 15l14 6 14-6M20 21v14" fill="none"/>', bottle: '<path d="M16 5h8v5l3 5v19H13V15l3-5z"/><path d="M13 20h14v8H13z"/>', towel: '<path d="M9 9h22v23H9z"/><path d="M9 26h22M9 29h22M16 9v17" fill="none"/>', glass: '<path d="M12 8h16l-2 26H14z"/><path d="M13 18h14" fill="none"/>' };
+  const pic = (k) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 40 40">${ART[k] ?? ART.box}</svg></span>`;
+  /* id, name, group, picture, words people use, versions: [code, version, price, in stock] */
+  const PRODUCTS = [
+    ['cup', 'Paper cup, sleeve of 50', 'Cups and packaging', 'cup', 'cups coffee takeaway', [['CUP-08', '8 oz', 9.5, 140], ['CUP-12', '12 oz', 11, 96], ['CUP-16', '16 oz', 12.5, 0]]],
+    ['lid', 'Lid for paper cups, sleeve of 50', 'Cups and packaging', 'lid', 'lids', [['LID-S', '8 oz size', 6, 120], ['LID-L', '12 and 16 oz size', 6.5, 88]]],
+    ['box', 'Takeaway box, pack of 100', 'Cups and packaging', 'box', 'boxes food container', [['BOX-100', '', 27.5, 64]]],
+    ['bean', 'House blend coffee beans, 1 kg', 'Coffee and milk', 'bag', 'espresso bean bags', [['BEAN-1', '', 38, 52]]],
+    ['oat', 'Oat milk, carton of 6', 'Coffee and milk', 'carton', 'oatmilk milk cartons', [['OAT-6', '', 21, 40]]],
+    ['filt', 'Filter papers, pack of 100', 'Coffee and milk', 'towel', 'filters paper', [['FILT-100', '', 12, 35]]],
+    ['apron', 'Canvas apron', 'Staff wear', 'apron', 'aprons', [['APR-BLK', 'Black', 32, 22], ['APR-NVY', 'Navy', 32, 9]]],
+    ['shirt', 'Staff T-shirt, black', 'Staff wear', 'shirt', 't-shirts tshirts tee tees shirts', [['TEE-S', 'S', 18, 30], ['TEE-M', 'M', 18, 41], ['TEE-L', 'L', 18, 26], ['TEE-XL', 'XL', 18, 4]]],
+    ['dish', 'Dish liquid, 5 litres', 'Cleaning', 'bottle', 'detergent soap washing', [['DISH-5', '', 18.9, 27]]],
+    ['towel', 'Cotton tea towels, pack of 10', 'Cleaning', 'towel', 'teatowels cloths', [['TOW-10', '', 24, 33]]],
+    ['glass', 'Water glass 300 ml, box of 12', 'Tableware', 'glass', 'glasses tumblers tumbler', [['GLS-12', '', 44, 14]]]
+  ].map(([id, name, group, art, words, v]) => ({ id, name, group, art, words, versions: v.map(([sku, version, price, stock], i) => ({ sku, version, price, stock, code: '93001' + String(48210 + id.length * 731 + sku.charCodeAt(0) * 97 + i * 13).padStart(8, '0') })) }));
+  const SKU = new Map(PRODUCTS.flatMap((p) => p.versions.map((v) => [v.sku, { ...v, p, name: p.name, art: p.art, full: p.name + (v.version ? ', ' + v.version : '') }])));
+  const stockText = (v) => v.stock ? `${v.stock} in stock` : 'None in stock, more on 11 Jan';
+  const CUSTOMERS = [
+    { id: 'juniper', name: 'Juniper Lane Cafe', person: 'Amara Okafor', mail: 'amara@juniperlane.example', phone: '03 5550 0171', at: '18 Juniper Lane, Brunswick 3056', terms: '30 days', owes: 0 },
+    { id: 'bell', name: 'Bellbird Primary School', person: 'Tom Hadley', mail: 'office@bellbird.example', phone: '03 5550 0126', at: '2 Orchard Road, Preston 3072', terms: '30 days', owes: 412.5 },
+    { id: 'hart', name: 'Hartwell Dental', person: 'Priya Nair', mail: 'reception@hartwell.example', phone: '03 5550 0188', at: 'Level 2, 40 Station Street, Fairfield 3078', terms: 'Pays by card', owes: 0 },
+    { id: 'river', name: 'Riverside Community Centre and Function Rooms Incorporated', person: 'Marguerite Delacroix-Whitfield', mail: 'bookings@riversidecentre.example', phone: '03 5550 0140', at: '101 Esplanade, Warrandyte 3113', terms: '14 days', owes: 1864, late: 1240 }
+  ];
+
+  /* ---- this option ---- */
+  /* number, customer, agreed on, promised for, draft?, lines: [code, ordered, delivered, invoiced] */
+  const make = () => [
+    ['4183', 'Juniper Lane Cafe', '2026-12-28', '2026-12-30', 0, [['CUP-12', 6, 0, 0], ['LID-L', 6, 0, 0], ['BEAN-1', 4, 0, 0]]],
+    ['4179', 'Riverside Community Centre and Function Rooms Incorporated', '2026-12-21', '2026-12-29', 0, [['GLS-12', 10, 6, 0], ['TOW-10', 4, 4, 0]]],
+    ['4176', 'Bellbird Primary School', '2026-12-18', '2026-12-23', 0, [['CUP-16', 8, 0, 0], ['TEE-M', 12, 12, 12]]],
+    ['4171', 'Hartwell Dental', '2026-12-16', '2026-12-18', 0, [['BEAN-1', 2, 2, 0], ['FILT-100', 2, 2, 0]]],
+    ['4168', 'Okafor and Daughters', '2026-12-14', '2026-12-17', 0, [['BOX-100', 10, 10, 0], ['DISH-5', 2, 2, 0]]],
+    ['4160', 'Fernhill Gallery', '2026-12-10', '2027-01-14', 0, [['APR-NVY', 20, 0, 20]]],
+    ['4152', 'Station Street Bakery', '2026-12-07', '2026-12-09', 0, [['BOX-100', 6, 6, 6]]],
+    ['4149', 'Juniper Lane Cafe', '2026-12-04', '2026-12-07', 0, [['CUP-12', 12, 12, 12], ['OAT-6', 3, 3, 3]]],
+    ['4184', 'Bellbird Primary School', '2026-12-28', '', 1, [['TEE-L', 6, 0, 0]]]
+  ].map(([no, who, on, due, draft, ls]) => ({ no, who, on, due, draft, lines: ls.map(([sku, q, d, i]) => ({ v: SKU.get(sku), q, d, i })) }));
+  let orders = make(), tab = 'open', cur = null; const TODAY = '2026-12-28';
+  const sum = (o, f) => o.lines.reduce((a, l) => a + f(l), 0), val = (o, f) => sum(o, (l) => f(l) * l.v.price) * 1.1, bill = (o) => val(o, (l) => Math.max(0, l.d - l.i)), openD = (o) => sum(o, (l) => l.q - l.d), done = (o) => !o.draft && !openD(o) && !sum(o, (l) => l.q - l.i), late = (o) => !o.draft && openD(o) > 0 && o.due < TODAY;
+  const TABS = { open: ['Open', (o) => !o.draft && !done(o)], late: ['Late', late], bill: ['Ready to invoice', (o) => bill(o) > 0], draft: ['Drafts', (o) => o.draft], done: ['Done', done] };
+  const prog = (n, all, w) => `<span class="prog${n === all ? ' full' : ''}"><span><span class="m">${w} </span>${n === all ? 'All' : n ? `${n} of ${all}` : 'None'}</span><i style="--v:${n / all * 100}%"></i></span>`;
+  const next = (o) => o.draft ? ['agree', 'Confirm order'] : bill(o) ? ['bill', `Invoice ${money(bill(o))}`] : openD(o) ? ['send', 'Record delivery'] : null;
+  function tabs() { by('tabs').innerHTML = Object.entries(TABS).map(([k, [n, f]]) => { const c = orders.filter(f).length; return `<button class="ui-fig${k === 'late' && c ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === tab}"><b>${c}</b><span>${n}</span></button>`; }).join(''); }
+  function counts() { $$('[data-value]', by('tabs')).forEach((b) => { $('b', b).textContent = orders.filter(TABS[b.dataset.value][1]).length; }); }
+  function draw() {
+    const t = by('find').value, r = orders.filter((o) => TABS[tab][1](o) && (!t || ui.matches(o.who + ' ' + o.no, t)));
+    by('rows').innerHTML = r.map((o) => { const n = next(o), q = sum(o, (l) => l.q); return `<tr data-o="${o.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="ui-link ui-link--quiet lk" type="button" data-see>${esc(o.who)}</button><small>#${o.no}, ${plural(q, 'item')}</small></span></td><td class="ui-num">${day(o.on)}</td><td data-m="meta" class="ui-num"><span class="m">Promised </span>${o.due ? (late(o) ? `<span class="bad">${day(o.due)}, ${plural(Math.round((D.fromIso(TODAY) - D.fromIso(o.due)) / 864e5), 'day')} late</span>` : day(o.due)) : 'not set'}</td><td data-m="status">${prog(sum(o, (l) => l.d), q, 'Delivered')}</td><td data-m="status-end">${prog(sum(o, (l) => l.i), q, 'Invoiced')}</td><td class="is-num" data-m="end">${cash(val(o, (l) => l.q))}</td><td class="act" data-m="meta-end">${n ? `<button class="ui-btn ui-btn--sm" type="button" data-do="${n[0]}">${n[1]}</button>` : ''}</td></tr>`; }).join('');
+    by('tab').hidden = !r.length; by('none').hidden = r.length > 0; by('none').textContent = t ? `No order in “${TABS[tab][0]}” fits “${t}”.` : { late: 'Nothing is late.', bill: 'Everything delivered is invoiced.', draft: 'No drafts.', open: 'Every order is delivered and invoiced.', done: 'No finished orders yet.' }[tab]; counts();
+  }
+  function detail() { const o = cur, n = next(o); by('dr-t').textContent = `Order #${o.no}`; by('dr-b').innerHTML = `<div><b>${esc(o.who)}</b><p class="ui-muted">Agreed ${day(o.on)}${o.due ? `, promised for ${day(o.due)}` : ''}</p>${late(o) ? `<p class="bad">${plural(openD(o), 'item')} still to deliver</p>` : ''}</div><table class="ot"><thead><tr><th scope="col">Product</th><th scope="col">Ordered</th><th scope="col">Delivered</th><th scope="col">Invoiced</th></tr></thead><tbody>${o.lines.map((l) => `<tr><td>${esc(l.v.full)}${l.q > l.d && !l.v.stock ? '<div class="ui-small warn">More on 11 Jan</div>' : ''}</td><td>${l.q}</td><td>${l.d}</td><td>${l.i}</td></tr>`).join('')}</tbody></table><dl class="ui-totals"><dt>Order</dt><dd>${cash(val(o, (l) => l.q))}</dd><dt>Invoiced</dt><dd>${cash(val(o, (l) => l.i))}</dd><div class="ui-totals__sum"><dt>Delivered, not invoiced</dt><dd>${money(bill(o))}</dd></div></dl>`; by('dr-f').innerHTML = n ? `${bill(o) && openD(o) ? '<button class="ui-btn is-start" type="button" data-do="send">Record delivery</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="${n[0]}">${n[1]}</button>` : '<span class="ui-muted">Delivered and invoiced. Nothing left to do.</span>'; }
+  function act(o, what) {
+    const old = o.lines.map((l) => ({ ...l })), wasDraft = o.draft, wasDue = o.due; let t;
+    if (what === 'bill') { t = `Invoice for ${money(bill(o))} sent to ${o.who}`; o.lines.forEach((l) => { l.i = Math.max(l.i, l.d); }); } if (what === 'send') { const some = o.lines.some((l) => l.q > l.d && l.v.stock); if (!some) return ui.toast('Nothing in stock to deliver yet. More comes on 11 Jan.', { kind: 'warn' }); let n = 0; o.lines.forEach((l) => { if (l.v.stock) { n += l.q - l.d; l.d = l.q; } }); t = `${plural(n, 'item')} marked as delivered`; } if (what === 'agree') { o.draft = 0; o.due = plus(3); t = `Order #${o.no} confirmed for ${day(o.due)}`; }
+    draw(); if (by('dr').open) detail(); ui.toast(t, { action: 'Undo', onAction() { o.lines = old; o.draft = wasDraft; o.due = wasDue; draw(); if (by('dr').open) detail(); } });
+  }
+  const see = (o, b) => { cur = o; detail(); ui.open('dr', b); };
+  by('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); }); by('find').addEventListener('input', draw);
+  by('rows').addEventListener('click', (e) => { const r = e.target.closest('tr'), o = orders.find((x) => x.no === r.dataset.o), b = e.target.closest('[data-do]'); if (b) { act(o, b.dataset.do); ui.settle(by('rows')); ($(`[data-o="${o.no}"] [data-do]`) ?? $(`[data-value="${tab}"]`)).focus(); } else see(o, $('[data-see]', r)); });
+  by('dr-f').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { act(cur, b.dataset.do); ui.settle(by('dr-f')); ($('.ui-btn--primary', by('dr-f')) ?? $('[data-ui-close]', by('dr'))).focus(); } });
+  for (const id of ['new', 'first']) by(id).addEventListener('click', () => ui.toast('This opens the new order form.'));
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'empty') orders = []; by('empty').hidden = s !== 'empty'; by('full').hidden = s === 'empty'; if (s === 'ready-to-invoice') tab = 'bill'; tabs(); draw(); if (s === 'order-open') queueMicrotask(() => see(orders[1], $('[data-o="4179"] [data-see]'))); });
+}
+</script>
+</body>
+</html>

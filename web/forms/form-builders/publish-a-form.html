@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish a form: link, embed, dates and limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  /* The frame every option of this type shares */
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 11px 24px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar__name { flex: 1 1 180px; min-width: 0; } .bar h1 { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+  .set { display: grid; gap: 28px; min-width: 0; } .set > section { display: grid; gap: 14px; min-width: 0; } .set > section + section { padding-top: 28px; border-top: 1px solid var(--line); } .set h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .state { display: flex; gap: 12px; align-items: flex-start; } .state > div { flex: 1; min-width: 0; display: grid; gap: 2px; } .state b { font-size: var(--fs-16); line-height: 24px; } .state .ui-icon { margin-top: 2px; } .state .is-open { color: var(--good); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .qr { display: flex; gap: 16px; align-items: center; } .qr__pic { flex: none; width: 104px; height: 104px; padding: 4px; margin: 0; } .qr__pic svg { display: block; width: 100%; height: 100%; } .qr > div:last-child { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+  .pane { display: grid; gap: 14px; min-width: 0; } .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .row .ui-field { flex: 0 1 150px; min-width: 0; } .under { padding-left: 28px; display: grid; gap: 8px; } .tick { display: grid; gap: 8px; }
+  #where > button { white-space: nowrap; }
+  .code { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--bg); font: var(--fs-12)/18px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 130px; overflow: auto; }
+  /* What people see */
+  .see { position: sticky; top: 24px; display: grid; gap: 10px; min-width: 0; } .see > p { font-size: var(--fs-13); color: var(--text-muted); }
+  .win { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: clip; } .win__url { padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .win__in { position: relative; height: 560px; overflow: auto; }
+  .fm { display: grid; gap: 14px; padding: 24px; max-width: 480px; margin: 0 auto; } .fm h3 { font-size: var(--fs-20); line-height: 28px; } .fm .ui-field { gap: 4px; } .shut { display: grid; gap: 8px; padding: 64px 24px; max-width: 420px; margin: 0 auto; text-align: center; justify-items: center; } .shut h3 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .shut p { overflow-wrap: anywhere; }
+  .site { padding: 0 24px 28px; } .site__nav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .site__nav b { color: var(--text); margin-right: auto; } .site h3 { margin: 22px 0 6px; font-size: var(--fs-20); line-height: 28px; } .site .hole { margin-top: 16px; border: 1px dashed var(--line-field); border-radius: var(--r-md); overflow: auto; } .site .hole .fm, .pop .fm { padding: 16px; } .site .ui-btn { margin-top: 16px; } .site__foot { margin-top: 20px; font-size: var(--fs-13); color: var(--text-muted); }
+  .pop { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--scrim); } .pop > div { position: relative; width: min(420px, 100%); max-height: 500px; overflow: auto; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); } .pop > div > .ui-btn { position: absolute; top: 8px; right: 8px; margin: 0; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 48px; } .bar { padding: 10px 16px; } .see { position: static; } .win__in { height: 440px; } .pop > div { max-height: 400px; } }
+  @media (max-width: 480px) { .bar__acts, .bar__acts .ui-btn { flex: 1 1 auto; } .ui-segment { display: flex; } .ui-segment > button { flex: 1; } .state { flex-wrap: wrap; } .state .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><div class="bar__name"><h1>Project enquiry</h1><p id="saved" role="status"></p></div><div class="bar__acts"><a class="ui-btn" href="#edit"><i data-ui-icon="edit"></i>Edit questions</a><button class="ui-btn ui-btn--primary" type="button" id="pub" hidden>Publish</button></div></header>
+<main class="page">
+  <div class="set">
+    <section aria-label="State"><div class="state"><span id="s-icon"></span><div><b id="s-name" tabindex="-1"></b><p id="s-text"></p></div><button class="ui-btn" type="button" id="s-act"></button></div></section>
+    <section aria-labelledby="h-share" id="share"><div class="top"><h2 id="h-share">Share</h2><span class="ui-segment" role="group" aria-label="Where people find it" id="where"><button type="button" aria-pressed="true" data-value="link">Link</button><button type="button" aria-pressed="false" data-value="site">On a website</button></span></div>
+      <div class="pane" id="p-link"><div class="link"><input class="ui-input" id="url" readonly aria-label="Link to the form"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ui-copy="#url">Copy link</button></div>
+        <div class="qr"><div class="ui-paper qr__pic" id="qr" role="img" aria-label="QR code for the link"></div><div><p class="ui-small ui-muted">For a poster, a receipt or a slide. It opens the same link.</p><a class="ui-btn" id="qr-get" download="project-enquiry-qr.svg"><i data-ui-icon="download"></i>Download QR code</a></div></div></div>
+      <div class="pane" id="p-site" hidden><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How it stands on the page"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="page" checked><span class="ui-choice__text"><span>In the page</span><span class="ui-small ui-muted">People see the questions as they scroll</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="button"><span class="ui-choice__text"><span>Behind a button</span><span class="ui-small ui-muted">A press opens the form over the page</span></span></label></div>
+        <div class="tick" id="o-page"><label class="ui-choice"><input class="ui-check" type="checkbox" id="grow" checked><span class="ui-choice__text"><span>Grow with the form</span><span class="ui-small ui-muted">No second scroll bar inside your page</span></span></label><div class="under" id="o-height" hidden><div class="ui-field" style="max-width:150px"><label class="ui-label" for="height">Height</label><div class="ui-control"><input class="ui-input ui-input--num" id="height" inputmode="numeric" value="320"><span class="ui-control__affix">px</span></div></div></div></div>
+        <div class="ui-field" id="o-button" hidden><label class="ui-label" for="words">Words on the button</label><input class="ui-input" id="words" maxlength="40" value="Tell us about your project"></div>
+        <pre class="code" id="code" tabindex="0" aria-label="Code for your website"></pre><div class="row"><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="#code">Copy code</button></div><p class="ui-small ui-muted">Paste it where the form should stand. Questions you change later show up by themselves. After a change to these settings, copy the code again.</p></div></section>
+    <section aria-labelledby="h-when"><h2 id="h-when">When it is open</h2>
+      <div class="tick"><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-from"><span>Open on a date, not now</span></label><div class="under" id="u-from" hidden><div class="row"><div class="ui-field"><div class="ui-control" data-ui-date id="from"><input class="ui-input" aria-label="Opens on" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><span>at 9:00 am</span></div></div></div>
+      <div class="tick"><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-to"><span>Close on a date</span></label><div class="under" id="u-to" hidden><div class="row"><div class="ui-field"><div class="ui-control" data-ui-date id="to"><input class="ui-input" aria-label="Closes on" data-min="2026-12-28" aria-describedby="to-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><span>at the end of the day</span></div><p class="ui-error" id="to-e" hidden></p></div></div>
+      <div class="tick"><label class="ui-choice"><input class="ui-check" type="checkbox" id="c-max"><span>Close after a number of answers</span></label><div class="under" id="u-max" hidden><div class="row"><div class="ui-field" style="flex-basis:110px"><input class="ui-input ui-input--num" id="max" inputmode="numeric" aria-label="Number of answers" aria-describedby="max-e"></div><span id="max-have"></span></div><p class="ui-error" id="max-e" hidden></p></div></div>
+      <p class="ui-small ui-muted" id="first" hidden>It closes at whichever comes first.</p></section>
+    <section aria-labelledby="h-who"><h2 id="h-who">Who can answer</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="once"><span class="ui-choice__text"><span>One answer per person</span><span class="ui-small ui-muted">Checked by the work email they enter. A second try offers to change the first answer.</span></span></label></section>
+    <section aria-labelledby="h-msg"><h2 id="h-msg">When it is closed</h2><div class="ui-field"><label class="ui-label" for="msg">People see</label><textarea class="ui-textarea" id="msg" rows="3" maxlength="300">We are not taking new projects right now. Write to hello@lakesidestudio.example and we will tell you when we do.</textarea></div></section>
+  </div>
+  <section class="see" aria-label="What people see"><p id="see-t"></p><div class="win"><div class="win__url" id="see-url"></div><div class="win__in" id="see" tabindex="0" role="group" aria-label="Preview"></div></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui, D = ui.date;
+const HOST = 'forms.lakesidestudio.example', ORIGIN = 'https:' + '//' + HOST, URL_ = ORIGIN + '/project-enquiry', TODAY = D.iso(D.today());
+let F;
+const nice = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()]} ${D.text(d)}`; };
+/* One place decides whether the form is open, and why not */
+function status() {
+  if (!F.live) return 'draft'; if (F.off) return 'closed'; if (F.max && F.n >= F.max) return 'full'; if (F.from && F.from > TODAY) return 'soon'; if (F.to && F.to < TODAY) return 'over'; return 'open';
+}
+const questions = `<div class="fm" inert><h3>Project enquiry</h3><p class="ui-muted">Tell us what you need and we will reply within one working day.</p>${[['Full name', ''], ['Work email', 'you@company.example']].map(([l, p]) => `<div class="ui-field"><span class="ui-label">${l}</span><input class="ui-input" aria-label="${l}" placeholder="${p}"></div>`).join('')}<div class="ui-field"><span class="ui-label">What do you need help with?</span><div class="ui-choices">${['A new website', 'An online shop', 'Branding', 'Support for an existing site'].map((o) => `<label class="ui-choice"><input class="ui-radio" type="radio"><span>${o}</span></label>`).join('')}</div></div><div class="ui-field"><span class="ui-label">Tell us about the project</span><textarea class="ui-textarea" aria-label="Tell us about the project" rows="2"></textarea></div><div><span class="ui-btn">Send enquiry</span></div></div>`;
+let popped = false;
+function preview() {
+  const s = status(), msg = esc(F.msg.trim() || 'This form is closed.');
+  const inner = s === 'soon' ? `<div class="shut">${icon('clock')}<h3>Not open yet</h3><p>This form opens on ${nice(F.from)} at 9:00 am.</p></div>` : ['closed', 'full', 'over'].includes(s) ? `<div class="shut">${icon('lock')}<h3>This form is closed</h3><p>${msg}</p></div>` : questions;
+  const site = F.where === 'site' && s !== 'draft';
+  $('see-t').textContent = s === 'draft' ? 'What people will see' : site ? 'How it stands on your website' : 'What people see now'; $('see-url').textContent = site ? 'lakesidestudio.example/contact' : URL_.slice(8);
+  const nav = '<div class="site__nav"><b>Lakeside Studio</b><span>Work</span><span>Services</span><span>Contact</span></div><h3>Start a project</h3><p>We build websites and online shops for small companies.</p>', foot = '<p class="site__foot">Lakeside Studio, 12 Wharf Street</p>';
+  $('see').innerHTML = !site ? inner : F.how === 'page' ? `<div class="site">${nav}<div class="hole" ${F.grow ? '' : `style="height:${F.height}px" tabindex="0" role="group" aria-label="The form, with its own scroll bar"`}>${inner}</div>${foot}</div>`
+    : `<div class="site">${nav}<button class="ui-btn ui-btn--wrap" type="button" id="opens">${esc(F.words || 'Open the form')}</button>${foot}</div>${popped ? `<div class="pop"><div role="dialog" aria-label="Project enquiry"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shuts" aria-label="Close">${icon('x')}</button>${inner}</div></div>` : ''}`;
+}
+const code = () => (F.how === 'page' ? `<div data-form="project-enquiry" data-height="${F.grow ? 'auto' : F.height}"></div>` : `<button data-form-open="project-enquiry">${F.words || 'Open the form'}</button>`) + `\n<script async src="${ORIGIN}/embed.js"><\/script>`;
+const TELL = { draft: ['eye-off', 'Not published', 'Only you can see it. The link works once it is published.', ''], open: ['check-circle', 'Open', 'Anyone with the link can answer.', 'Close now'], closed: ['lock', 'Closed', 'You closed it. People see the message below.', 'Open again'], full: ['lock', 'Closed, the limit is reached', '', 'Take more answers'], over: ['lock', 'Closed, the date has passed', '', 'Open again'], soon: ['clock', 'Opens later', '', 'Open now'] };
+function draw() {
+  const s = status(), [i, name, text, act] = TELL[s], until = [F.to && `until ${nice(F.to)}`, F.max && `up to ${F.max} answers`].filter(Boolean).join(', ');
+  $('s-icon').innerHTML = icon(i); $('s-icon').className = s === 'open' ? 'is-open' : ''; $('s-name').textContent = name;
+  $('s-text').textContent = s === 'soon' ? `On ${nice(F.from)} at 9:00 am, by itself.` : s === 'full' ? `${F.n} of ${F.max} answers are in.` : s === 'over' ? `It was open until ${nice(F.to)}.` : s === 'open' && until ? `Anyone with the link can answer, ${until}.` : text;
+  $('s-act').hidden = !act; $('s-act').textContent = act; $('pub').hidden = F.live; $('share').hidden = !F.live;
+  $('saved').textContent = F.live ? `${F.n} answers. Changes here count at once.` : 'Draft, 9 questions';
+  $('p-link').hidden = F.where !== 'link'; $('p-site').hidden = F.where !== 'site'; $('o-page').hidden = F.how !== 'page'; $('o-button').hidden = F.how !== 'button'; $('o-height').hidden = F.grow; $('code').textContent = code();
+  $('u-from').hidden = !$('c-from').checked; $('u-to').hidden = !$('c-to').checked; $('u-max').hidden = !$('c-max').checked; $('max-have').textContent = `answers. ${F.n} are in.`; $('first').hidden = !(F.to && F.max);
+  preview();
+}
+const wrong = (id, input, text) => { const e = $(id); e.hidden = !text; e.innerHTML = text ? `${icon('alert', 'sm')}<span>${text}</span>` : ''; text ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); if (text) ui.say(text); };
+/* Every setting counts at once, except one that makes no sense: that one keeps the old value and says why */
+function readMax() { const v = parseInt($('max').value.replace(/\D/g, ''), 10); if (!$('c-max').checked || !v) { F.max = null; wrong('max-e', $('max'), ''); } else if (v <= F.n) { wrong('max-e', $('max'), `${F.n} answers are in already. Enter more than that, or close the form now.`); return; } else { F.max = v; wrong('max-e', $('max'), ''); } draw(); }
+function readTo() { const v = $('c-to').checked ? $('to').uiValue || null : null, input = $('to').querySelector('input'); if (v && F.from && v < F.from) { wrong('to-e', input, 'This is before the day it opens. Choose a later day.'); return; } wrong('to-e', input, ''); F.to = v; draw(); }
+$('c-from').onchange = () => { if ($('c-from').checked && !$('from').uiValue) $('from').uiSet('2027-01-04'); F.from = $('c-from').checked ? $('from').uiValue || null : null; readTo(); draw(); };
+$('from').addEventListener('ui:change', () => { F.from = $('from').uiValue || null; readTo(); draw(); });
+$('c-to').onchange = () => { if ($('c-to').checked && !$('to').uiValue) $('to').uiSet('2027-01-29'); readTo(); draw(); }; $('to').addEventListener('ui:change', readTo);
+$('c-max').onchange = () => { if ($('c-max').checked && !$('max').value) $('max').value = 250; readMax(); draw(); }; $('max').onchange = readMax;
+$('where').addEventListener('ui:change', (e) => { F.where = e.detail.value; popped = false; draw(); });
+document.querySelectorAll('[name="how"]').forEach((r) => { r.onchange = () => { F.how = r.value; popped = r.value === 'button'; draw(); }; });
+$('grow').onchange = () => { F.grow = $('grow').checked; draw(); }; $('height').onchange = () => { F.height = Math.min(2000, Math.max(200, parseInt($('height').value, 10) || 320)); ui.write($('height'), String(F.height)); draw(); };
+$('words').oninput = () => { F.words = $('words').value.trim(); popped = false; draw(); }; $('msg').oninput = () => { F.msg = $('msg').value; preview(); }; $('once').onchange = () => { F.once = $('once').checked; };
+$('see').addEventListener('click', (e) => { if (e.target.closest('#opens')) { popped = true; preview(); $('shuts').focus(); } else if (e.target.closest('#shuts') || e.target.matches('.pop')) { popped = false; preview(); $('opens').focus(); } });
+$('see').addEventListener('keydown', (e) => { if (e.key === 'Escape' && popped) { popped = false; preview(); $('opens').focus(); } });
+$('pub').onclick = () => { F.live = true; draw(); ui.toast('Published. Copy the link to share it.', { kind: 'good' }); $('p-link').querySelector('button').focus(); };
+$('s-act').onclick = () => {
+  const s = status(), was = { ...F }, back = () => { F = was; sync(); draw(); };
+  if (s === 'open') { F.off = true; ui.toast('The form is closed', { action: 'Undo', onAction: back }); } else if (s === 'closed') { F.off = false; ui.toast('The form is open again', { action: 'Undo', onAction: back }); }
+  else { if (s === 'full') F.max = null; if (s === 'over') F.to = null; if (s === 'soon') F.from = null; sync(); ui.toast(s === 'soon' ? 'The form is open now' : s === 'full' ? 'Open again, with no limit' : 'Open again, with no end date', { action: 'Undo', onAction: back }); }
+  draw();
+};
+function sync() { wrong('to-e', $('to').querySelector('input'), ''); wrong('max-e', $('max'), ''); $('c-from').checked = !!F.from; $('from').uiSet(F.from ?? ''); $('c-to').checked = !!F.to; $('to').uiSet(F.to ?? ''); $('c-max').checked = !!F.max; $('max').value = F.max ?? ''; $('once').checked = F.once; $('grow').checked = F.grow; $('msg').value = F.msg; $('words').value = F.words; document.querySelectorAll('[name="how"]').forEach((r) => { r.checked = r.value === F.how; }); document.querySelectorAll('#where button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === F.where)); }
+document.querySelector('.bar a').onclick = (e) => { e.preventDefault(); ui.toast('This leads back to the questions'); };
+
+/* ---- a real QR code: bytes, low correction, versions 1 to 5 (up to 106 characters) ---- */
+function qr(text) {
+  const b = [...new TextEncoder().encode(text)], v = [17, 32, 53, 78, 106].findIndex((n) => n >= b.length) + 1, n = 17 + 4 * v, D = [19, 34, 55, 80, 108][v - 1], E = [7, 10, 15, 20, 26][v - 1];
+  const bits = (x, l) => Array.from({ length: l }, (_, i) => (x >> (l - 1 - i)) & 1);
+  let s = [...bits(4, 4), ...bits(b.length, 8), ...b.flatMap((x) => bits(x, 8))]; s.push(...Array(Math.min(4, D * 8 - s.length)).fill(0)); while (s.length % 8) s.push(0);
+  const data = []; for (let i = 0; i < s.length; i += 8) data.push(parseInt(s.slice(i, i + 8).join(''), 2)); for (let i = 0; data.length < D; i++) data.push(i % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (p, q) => (p && q ? exp[(log[p] + log[q]) % 255] : 0);
+  let gen = [1]; for (let i = 0; i < E; i++) { const next = Array(gen.length + 1).fill(0); gen.forEach((g, j) => { next[j] ^= g; next[j + 1] ^= mul(g, exp[i]); }); gen = next; }
+  const rest = [...data, ...Array(E).fill(0)]; for (let i = 0; i < D; i++) { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }
+  const stream = [...data, ...rest.slice(D)].flatMap((x) => bits(x, 8)), m = Array.from({ length: n }, () => Array(n).fill(null)), put = (r, c, on) => { if (r >= 0 && c >= 0 && r < n && c < n) m[r][c] = on ? 1 : 0; };
+  for (const [r, c] of [[0, 0], [0, n - 7], [n - 7, 0]]) for (let i = -1; i < 8; i++) for (let j = -1; j < 8; j++) { const d = Math.max(Math.abs(i - 3), Math.abs(j - 3)); put(r + i, c + j, d !== 2 && d < 4); }
+  if (v > 1) for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) put(n - 7 + i, n - 7 + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
+  for (let i = 8; i < n - 8; i++) { put(6, i, i % 2 === 0); put(i, 6, i % 2 === 0); }
+  const F = [...'111011111000100'].map(Number), A = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+  F.forEach((x, i) => { put(...A[i], x); if (i < 7) put(n - 1 - i, 8, x); else put(8, n - 15 + i, x); }); put(n - 8, 8, 1);
+  let k = 0, up = true; for (let c = n - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < n; i++) { const r = up ? n - 1 - i : i; for (const q of [c, c - 1]) if (m[r][q] === null) m[r][q] = (stream[k++] ?? 0) ^ ((r + q) % 2 === 0 ? 1 : 0); } up = !up; }
+  return m;
+}
+$('url').value = URL_; { const look = getComputedStyle($('qr')), m = qr(URL_), q = 2, n = m.length + q * 2, d = m.flatMap((row, r) => row.map((x, c) => (x ? `M${c + q} ${r + q}h1v1h-1z` : ''))).join(''); $('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`; $('qr-get').href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="1024" height="1024"><path fill="${look.backgroundColor}" d="M0 0h${n}v${n}H0z"/><path fill="${look.color}" d="${d}"/></svg>`); }
+
+const setUp = () => {
+  const s = ui.state; popped = false; F = { live: true, off: false, n: 214, from: null, to: null, max: null, once: false, where: 'link', how: 'page', grow: true, height: 320, words: 'Tell us about your project', msg: $('msg').defaultValue };
+  if (s === 'not-published') Object.assign(F, { live: false, n: 0 }); if (s === 'in-a-page') F.where = 'site'; if (s === 'behind-a-button') { Object.assign(F, { where: 'site', how: 'button' }); popped = true; }
+  if (s === 'dates-and-limits') Object.assign(F, { to: '2027-01-29', max: 250, once: true }); if (s === 'opens-later') Object.assign(F, { from: '2027-01-04', n: 0 }); if (s === 'limit-reached') Object.assign(F, { max: 250, n: 250 }); if (s === 'closed') F.off = true;
+  sync(); draw(); if (s === 'behind-a-button') $('see').scrollTop = 0;
+};
+document.addEventListener('ui:state', () => queueMicrotask(setUp));
+</script>
+</body>
+</html>

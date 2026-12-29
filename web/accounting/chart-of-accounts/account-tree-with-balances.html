@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart of accounts tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ui-page { gap: var(--sp-5); } .tree { width: 100%; border-collapse: collapse; table-layout: fixed; } .tree th { height: 36px; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); border-bottom: 1px solid var(--line-press); padding: 0 12px; } .tree .r { text-align: right; width: 150px; font-variant-numeric: tabular-nums; white-space: nowrap; } .tree .x { width: 110px; } .tree .o { width: 92px; padding: 0 4px; }
+  .tree td { height: 40px; padding: 2px 12px; border-bottom: 1px solid var(--line); } .tree tr[data-c]:hover td { background: var(--wash-1); } .tree tr[data-c]:focus { outline: 2px solid var(--accent); outline-offset: -2px; } .tree tr.is-new td { background: var(--wash-accent); }
+  .tree td:first-child, .tree th:first-child { padding-left: 4px; } .who { display: flex; align-items: center; gap: 8px; padding-left: calc((var(--l) - 1) * 24px); min-width: 0; } .who > span:last-child { min-width: 0; overflow-wrap: anywhere; } .who .tw { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .who button.tw:hover { background: var(--wash-2); color: var(--text); } .tw .ui-icon { transition: rotate var(--dur-1); } tr[aria-expanded=true] .tw .ui-icon { rotate: 90deg; }
+  .tree tr.g1 > td { font-weight: var(--fw-strong); height: 48px; } .tree tr.g2 > td { font-weight: var(--fw-medium); } .tree tr[aria-expanded=true] .r span { color: var(--text-muted); font-weight: var(--fw-regular); } .o > div { display: flex; justify-content: flex-end; }
+  .new td { background: var(--wash-1); height: auto; padding-block: 8px; } .new form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding-left: calc((var(--l) - 1) * 24px + 36px); } .new .ui-input:first-child { width: 84px; flex: none; } .new .nn { flex: 1 1 180px; min-width: 0; } .new .ui-error { flex: 1 0 100%; margin: 0; }
+  .pick { display: grid; max-height: 360px; overflow: auto; margin: 0; }
+  @media (max-width: 640px) { .tree .x { display: none; } .tree .r { width: 112px; padding: 2px 4px; } .tree .o { width: 44px; } .o [data-add] { display: none; } .who { gap: 4px; padding-left: calc((var(--l) - 1) * 12px); } .who .code { display: block; font-size: var(--fs-12); } .tree td { height: 52px; } .who .tw { width: 32px; height: 44px; } .new form { padding-left: 0; } .ui-toolbar .ui-control { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Chart of accounts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add account</button></div>
+    <p class="ui-pagehead__lead">Marlow Street Bakery, since 1 July 2026. Groups show their total.</p></header>
+  <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or number" aria-label="Find an account" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="ui-toolbar__end"><button class="ui-btn" id="all">Open all</button><button class="ui-btn" id="shut">Close all</button></div></div>
+  <table class="tree" role="treegrid" aria-label="Accounts"><thead><tr><th>Account</th><th class="x">Tax</th><th class="r">Balance</th><th class="o"><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="ui-empty" id="none" hidden><h3></h3><p>Search looks at names and numbers.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="in"><i data-ui-icon="plus"></i><span>Add an account in here</span></button><button class="ui-menu__item" data-do="grp"><i data-ui-icon="folder-plus"></i><span>Add a group in here</span></button><button class="ui-menu__item" data-do="see"><i data-ui-icon="list"></i><span>See entries</span></button><button class="ui-menu__item" data-do="name"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-do="move"><i data-ui-icon="folder"></i><span>Move to another group</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv" aria-labelledby="mv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list pick" role="radiogroup" aria-label="Group" id="groups"></div></div><div class="ui-dialog__foot"><p class="ui-small ui-muted is-start" id="mv-n"></p><button class="ui-btn ui-btn--primary" id="mv-go">Move</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="rn" aria-labelledby="rn-t"><form method="dialog" id="rn-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rn-t">Rename</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rn-n">Name</label><input class="ui-input" id="rn-n" autofocus required></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Rename</button></div></form></dialog>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+const GROUPS = `1000|Assets|A
+1100|Bank and cash|A
+1200|Current assets|A
+1500|Equipment|A
+2000|Liabilities|L
+2100|Due within a year|L
+2200|Loans|L
+3000|Equity|Q
+4000|Income|I
+4100|Shop sales|I
+5000|Cost of goods|C
+6000|Running costs|C
+6100|Staff|C
+6200|Premises|C
+6300|Van|C
+6400|Office|C
+6500|Marketing|C
+6600|Finance|C`;
+let open = new Set(['1000', '1100', '4000', '6000', '6200']), cur = null, adding = null, focusOn = null, fresh = '';
+function start() { ACC = load(); GROUPS.split('\n').forEach((l) => { const [code, name, t] = l.split('|'); ACC.push({ code, name, t, g: true, bal: 0, tax: '', uses: 0 }); });
+  const gs = ACC.filter((a) => a.g), stem = (c) => c.replace(/0+$/, ''); ACC.forEach((a) => { const p = gs.filter((g) => g !== a && a.code.startsWith(stem(g.code)) && stem(g.code).length < stem(a.code).length).sort((x, y) => stem(y.code).length - stem(x.code).length)[0]; a.up = p ? p.code : ''; }); }
+const kids = (c) => ACC.filter((a) => a.up === c).sort(byCode), total = (a) => (a.g ? round(kids(a.code).reduce((n, k) => n + total(k), 0)) : a.bal), level = (a) => (a.up ? level(acc(a.up)) + 1 : 1);
+const undoTo = (was) => () => { ACC = was; draw(); }, keep = () => structuredClone(ACC);
+const hit = (a) => ui.matches(`${a.code} ${a.name}`, $('#q').value), shown = (a) => hit(a) || kids(a.code).some(shown);
+function rowHtml(a) { const l = level(a), q = $('#q').value, isOpen = a.g && (q ? true : open.has(a.code)), k = a.g ? kids(a.code).filter((x) => !q || shown(x) || hit(a)) : [];
+  return `<tr data-c="${a.code}" role="row" aria-level="${l}" ${a.g ? `aria-expanded="${isOpen}"` : ''} tabindex="-1" class="${a.g ? (l === 1 ? 'g1' : 'g2') : ''}${a.code === fresh ? ' is-new' : ''}" style="--l:${l}"><td role="gridcell"><div class="who">${a.g ? `<button class="tw" tabindex="-1" aria-label="${isOpen ? 'Close' : 'Open'} ${E(a.name)}">${ui.icon('chevron-right', 'sm')}</button>` : '<span class="tw"></span>'}<span><span class="code">${ui.mark(a.code, q)}</span> ${ui.mark(a.name, q)}</span></div></td><td role="gridcell" class="x ui-muted">${a.tax || '<span class="ui-sr">Group</span>'}</td><td role="gridcell" class="r"><span>${N(total(a))}</span></td>
+    <td role="gridcell" class="o"><div>${a.g ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-add tabindex="-1" data-ui-tip="Add an account here" aria-label="Add an account in ${E(a.name)}">${ui.icon('plus', 'sm')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" tabindex="-1" aria-label="More for ${E(a.name)}">${ui.icon('more')}</button></div></td></tr>`
+    + (isOpen ? k.map(rowHtml).join('') + (adding && adding.up === a.code ? newHtml(l + 1) : '') : ''); }
+const nextIn = (g) => { const k = kids(g).filter((x) => !!x.g === !!adding.g), last = k[k.length - 1], step = adding.g ? 100 : 10; let n = last ? Math.floor(+last.code / step) * step + step : +g + step; while (acc(n)) n += step; return String(n); };
+const newHtml = (l) => `<tr class="new" style="--l:${l}"><td colspan="${innerWidth <= 640 ? 3 : 4}"><form novalidate><input class="ui-input" inputmode="numeric" aria-label="Number" value="${adding.code}"><input class="ui-input nn" aria-label="${adding.g ? 'Name of the group' : 'Name'}" placeholder="${adding.g ? 'Name of the group' : 'Name of the account'}"><button class="ui-btn ui-btn--primary">Add</button><button class="ui-btn" type="button" data-stop>Done</button><p class="ui-error" hidden>${ui.icon('alert', 'sm')}<span></span></p></form></td></tr>`;
+function draw() { const q = $('#q').value, tops = kids('').filter((a) => !q || shown(a)); $('#rows').innerHTML = tops.map(rowHtml).join(''); $('.tree').hidden = !tops.length; $('#none').hidden = !!tops.length; $('#none h3').textContent = `Nothing called “${q}”`;
+  const f = $(`tr[data-c="${focusOn}"]`) || $('tr[data-c]'); if (f) f.tabIndex = 0; }
+function go(tr) { if (!tr) return; $$('tr[tabindex="0"]').forEach((r) => { r.tabIndex = -1; }); tr.tabIndex = 0; focusOn = tr.dataset.c; tr.focus(); }
+function toggle(c, want) { const o = want ?? !open.has(c); o ? open.add(c) : open.delete(c); focusOn = c; draw(); go($(`tr[data-c="${c}"]`)); }
+function add(up, g = false) { adding = { up, g }; adding.code = nextIn(up); $('#q').value = ''; for (let p = up; p; p = acc(p).up) open.add(p); draw(); const n = $('.new .nn'); n.closest('tr').scrollIntoView({ block: 'center' }); n.focus({ preventScroll: true }); }
+const visible = () => $$('tr[data-c]');
+$('#rows').onclick = (e) => { const tr = e.target.closest('tr[data-c]'); if (e.target.closest('[data-stop]')) { const up = adding.up; adding = null; draw(); return go($(`tr[data-c="${up}"]`)); } if (!tr) return; const a = acc(tr.dataset.c); if (e.target.closest('[data-add]')) return add(a.code);
+  if (e.target.closest('[data-ui-menu]')) { cur = a; $('[data-do=in]').hidden = $('[data-do=grp]').hidden = !a.g; $('[data-do=see]').hidden = a.g; $('[data-do=move]').hidden = !a.up; $('[data-do=del]').hidden = a.own || !!a.uses || !!a.bal || kids(a.code).length > 0; return; } if (a.g) toggle(a.code); else go(tr); };
+$('#rows').onkeydown = (e) => { const tr = e.target.closest('tr'); if (e.target.closest('.new')) { if (e.key === 'Escape') { e.preventDefault(); $('[data-stop]').click(); } return; } if (e.target !== tr) { if (e.key === 'Escape' || e.key === 'ArrowLeft') { e.preventDefault(); go(tr); } return; }
+  const a = acc(tr.dataset.c), l = visible(), i = l.indexOf(tr), K = { ArrowDown: () => go(l[i + 1]), ArrowUp: () => go(l[i - 1]), Home: () => go(l[0]), End: () => go(l[l.length - 1]), ArrowRight: () => (a.g && !open.has(a.code) ? toggle(a.code, true) : a.g ? go(l[i + 1]) : $('.o button', tr).focus()), ArrowLeft: () => (a.g && open.has(a.code) ? toggle(a.code, false) : go($(`tr[data-c="${a.up}"]`))), Enter: () => (a.g ? toggle(a.code) : $('[data-ui-menu]', tr).click()), '+': () => add(a.g ? a.code : a.up), Tab: null };
+  if (K[e.key] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); K[e.key](); } };
+$('#rows').onsubmit = (e) => { e.preventDefault(); const [c, n] = $$('input', e.target), err = $('.ui-error', e.target), why = !n.value.trim() ? [n, 'Give it a name'] : !/^\d{3,5}$/.test(c.value) ? [c, 'Use 3 to 5 digits'] : acc(c.value) ? [c, `${c.value} is ${acc(c.value).name}`] : null; [c, n].forEach((x) => x.removeAttribute('aria-invalid')); err.hidden = !why; if (why) { $('span', err).textContent = why[1]; why[0].setAttribute('aria-invalid', 'true'); return why[0].focus(); }
+  const was = keep(), up = acc(adding.up); ACC.push({ code: c.value, name: n.value.trim(), t: up.t, up: up.code, g: adding.g, bal: 0, tax: adding.g ? '' : up.t === 'C' || up.t === 'I' ? 'GST' : 'No GST', uses: 0 }); fresh = c.value; if (adding.g) { open.add(c.value); adding.g = false; adding.up = c.value; } const name = n.value.trim(); add(adding.up); ui.toast(`${name} is added in ${up.name}`, { action: 'Undo', onAction: undoTo(was) }); };
+$('#add').onclick = () => { const f = acc(focusOn), g = !f ? '6000' : f.g ? f.code : f.up; add(g); }; $('#all').onclick = () => { ACC.filter((a) => a.g).forEach((a) => open.add(a.code)); draw(); }; $('#shut').onclick = () => { open.clear(); adding = null; draw(); }; $('#q').oninput = () => { adding = null; draw(); }; $('#clear').onclick = () => { $('#q').value = ''; draw(); $('#q').focus(); };
+function moveBox(a) { cur = a; $('#mv-t').textContent = `Move ${a.name} to`; const inside = (g) => { for (let p = g; p; p = p.up && acc(p.up)) if (p === a) return true; return false; };
+  $('#groups').innerHTML = ACC.filter((g) => g.g && g.t === a.t && !inside(g)).sort(byCode).map((g) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="${g.code}"${g.code === a.up ? ' checked autofocus' : ''}><span class="ui-choice__text" style="padding-left:${(level(g) - 1) * 20}px"><span>${g.code} ${E(g.name)}</span>${g.code === a.up ? '<span class="ui-small ui-muted">It is here now</span>' : ''}</span></label>`).join(''); $('#mv-n').textContent = `Only groups of ${MANY[a.t].toLowerCase()}. Its number stays ${a.code}.`; ui.open('mv'); }
+$('#mv-go').onclick = () => { const g = $('#groups input:checked').value; if (g !== cur.up) { const was = keep(), a = cur, from = acc(a.up).name; a.up = g; open.add(g); fresh = focusOn = a.code; draw(); ui.toast(`${a.name} moved from ${from} to ${acc(g).name}`, { action: 'Undo', onAction: undoTo(was) }); } ui.close('mv'); };
+$('#rn-f').onsubmit = () => { const n = $('#rn-n').value.trim(); if (!n) return; const was = keep(); cur.name = n; fresh = cur.code; draw(); ui.toast('Renamed. Old entries show the new name.', { action: 'Undo', onAction: undoTo(was) }); };
+$('#more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do, a = cur; if (!d) return; ui.hide($('#more')); setTimeout(() => { if (d === 'in') add(a.code); if (d === 'grp') add(a.code, true); if (d === 'see') ui.toast(a.uses ? `${many(a.uses, 'entry', 'entries')}, the last on ${a.last}` : 'No entries this year'); if (d === 'move') moveBox(a); if (d === 'name') { $('#rn-n').value = a.name; ui.open('rn'); } if (d === 'del') { const was = keep(); ACC = ACC.filter((x) => x !== a); draw(); ui.toast(`${a.name} is deleted`, { action: 'Undo', onAction: undoTo(was) }); } }, 60); };
+document.addEventListener('ui:state', () => { const s = ui.state; start(); adding = null; if (s === 'groups-only') open.clear(); if (s === 'all-open') ACC.filter((a) => a.g).forEach((a) => open.add(a.code)); draw(); queueMicrotask(() => { if (s === 'adding') add('6200'); if (s === 'moving') moveBox(acc('6460')); if (s === 'searched') { $('#q').value = 'repairs'; draw(); } if (s === 'no-match') { $('#q').value = 'subscriptions'; draw(); } }); });
+</script>
+</body>
+</html>

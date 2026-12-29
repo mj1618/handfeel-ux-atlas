@@ -3,7 +3,7 @@
 
 Shows the finished email; only the three parts with a dashed line can be typed in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with many small customers, and messages where a missing link or day does harm: bookings, receipts, sign-in.
@@ -80,3 +80,4 @@ The email fills the width, as it will on the customer’s phone. The dashed boxe
 - [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
 - [Inline visual editing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/inline-editing.md) in Page builders and publishing: Press a text or picture on the finished page and change it right there. The design stays locked.
 - [Live preview with a real customer](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/edit-beside-a-real-record.md): Write on the left, and see on the right what one chosen customer gets, as you type.
+- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/block-email-builder.md): Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.

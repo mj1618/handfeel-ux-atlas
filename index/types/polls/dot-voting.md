@@ -72,6 +72,8 @@ The same rows. The bar with the votes left sticks to the top while the list scro
 - phone: The same list with the votes left at the top.
 - tablet: Dots dragged onto cards on a shared board.
 - panel: A wall board where everybody places dots at the same time.
+- Equivalent to [Whiteboard](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/whiteboard.md) in Canvas, whiteboard and drawing editors: An open surface for sticky notes, boxes and arrows that several people move at once.
+- Equivalent to [Whiteboard with steps](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/workshop-board.md) in Canvas, whiteboard and drawing editors: A board that leads a group: write alone, sort together, vote, then decide who does what.
 
 ## Also consider
 

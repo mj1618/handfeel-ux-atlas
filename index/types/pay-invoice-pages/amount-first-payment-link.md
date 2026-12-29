@@ -96,6 +96,7 @@ This is its home. The button is fixed at the bottom, under the thumb, and the wa
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md): The whole invoice on the left, the amount and the ways to pay on the right.
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md) in Checkouts: A wallet button on top fills in address and card, so there is no form.
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Send or request money](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 
 ## Tested by agents, not by people
 

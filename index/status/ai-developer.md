@@ -61,15 +61,15 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI image generator `ai-image-makers` | screen | 44 | built | `ai-screen` | 1 of 5 | Make a usable picture from words |
 | Tools and connections for an AI `ai-tool-connections` | screen | 44 | built | `ai-settings` | 2 of 3 | Add the apps and servers an AI may use, and sign in to them |
 | API reference page `api-reference` | page | 44 | reviewed | `docs-pages` | 1 of 3 | How to call something: fields, answers and examples |
-| Code editor `code-editor` | component | 44 | mapped |  | 0 of 3 | Write code with colours, hints and errors |
+| Code editor `code-editor` | component | 44 | built | `code-editors` | 3 of 3 | Write code with colours, hints and errors |
 | AI confidence label `confidence-label` | element | 44 | built | `ai-notices` | 3 of 4 | Show how sure the AI is, so doubtful things get checked |
 | Custom instructions `custom-instructions` | screen | 44 | built | `ai-settings` | 3 of 3 | Standing wishes that shape every answer |
 | Test mode and sandbox `test-mode` | component | 44 | reviewed | `switchers` | 1 of 8 | Try everything without real customers or money |
-| Scheduled AI task `ai-scheduled-tasks` | component | 43 | mapped |  | 0 of 3 | Ask once, get the result again and again at set times |
+| Scheduled AI task `ai-scheduled-tasks` | component | 43 | built | `prompt-libraries` | 2 of 3 | Ask once, get the result again and again at set times |
 | Tool permissions for an AI `ai-tool-permissions` | screen | 43 | reviewed | `permissions` | 1 of 3 | Set per tool: never, ask first or always |
 | Voice conversation with an AI `ai-voice-conversations` | screen | 43 | reviewed | `voice-barge-in-live` `voice-attention-ring` | 0 of 4 | Talk with an AI, interrupt it, and keep what was said |
 | AI autonomy setting `autonomy-setting` | component | 43 | reviewed | `ai-permissions` `permissions` `ask-or-guess-line` | 2 of 3 | How far the AI may go without asking |
-| Prompt library `prompt-libraries` | page | 43 | mapped, brief ready |  | 0 of 4 | Find a good prompt again and share it |
+| Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 4 | Find a good prompt again and share it |
 | Prompt with blanks `prompt-template` | component | 43 | reviewed | `prompt-boxes` `ai-assistant-pages` | 2 of 2 | A ready request where only a few words are filled in |
 | Slash commands in a prompt `slash-commands` | component | 43 | reviewed | `launchers` | 1 of 2 | Type / to run a command or use a saved prompt |
 | App builder by prompt `ai-app-builders` | screen | 42 | mapped |  | 0 of 3 | Say what is needed and watch a working page or tool appear |
@@ -81,7 +81,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI morning brief `ai-morning-brief` | component | 41 | reviewed | `ai-summaries` `mail-inbox` | 2 of 4 | What needs someone today, gathered from mail, calendar and work |
 | AI refusal message `ai-refusal-message` | component | 41 | built | `ai-notices` | 1 of 2 | Say what the AI will not do, why, and what still works |
 | Install command `install-command` | component | 41 | built | `code-blocks` | 2 of 2 | Copy the line that installs it, for your own tool |
-| Prompt playground `prompt-playground` | screen | 41 | mapped |  | 0 of 3 | Try a prompt with settings and see what comes back |
+| Prompt playground `prompt-playground` | screen | 41 | built | `prompt-libraries` | 3 of 3 | Try a prompt with settings and see what comes back |
 | Checkpoint and rewind `ai-checkpoints` | component | 40 | reviewed | `agent-filmstrip-scrubber` | 0 of 3 | Go back to before a step the AI took |
 | AI training consent `ai-data-use-choice` | component | 40 | built | `ai-settings` | 3 of 3 | Decide whether own data may be used to improve the AI |
 | AI website generator `ai-site-generator` | flow | 40 | built | `page-builders` | 1 of 3 | Describe a business and get a first site to correct |
@@ -92,7 +92,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 4 | Errors grouped, with how many people they hit |
 | Plan with steps and state `plan-with-steps-and-state` | component | 40 | built | `agent-work` | 1 of 1 | Tasks with progress inside a message |
 | Private AI chat `private-chat` | element | 40 | built | `ai-notices` | 1 of 2 | Talk without it being kept or learned from |
-| SQL editor `query-editors` | screen | 40 | mapped |  | 0 of 11 | Write a question to a database and see rows |
+| SQL editor `query-editors` | screen | 40 | built | `code-editors` | 3 of 12 | Write a question to a database and see rows |
 | Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 3 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
 | AI mode switch `assistant-mode-switch` | component | 39 | mapped |  | 0 of 3 | Choose the kind of work: chat, search, plan, build |
@@ -243,7 +243,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Database table designer `schema-designer` | screen | 28 | mapped |  | 0 of 3 | Plan tables, columns and links |
 | Database diagram `schema-diagram` | screen | 28 | mapped |  | 0 of 4 | How tables hang together |
 | New server `server-create` | flow | 28 | mapped |  | 0 of 3 | Region, size and system, with the price as you go |
-| Bucket browser `storage-browser` | screen | 28 | reviewed | `file-managers` | 0 of 2 | Folders of files in cloud storage, with links |
+| Bucket browser `storage-browser` | screen | 28 | built | `file-managers` | 0 of 2 | Folders of files in cloud storage, with links |
 | Sync runs `sync-run-history` | screen | 28 | reviewed | `integrations` | 1 of 2 | What came over, what failed and when it runs again |
 | Teach a task by doing it once `teach-by-showing` | flow | 28 | mapped |  | 1 of 3 | Record the steps, then let the machine repeat them |
 | Terminal replay `terminal-replay` | component | 28 | mapped |  | 0 of 3 | Show how a command line tool works without running it |

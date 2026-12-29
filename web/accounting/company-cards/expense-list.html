@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { gap: var(--sp-5); }
+  .open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; } .open .ui-two > span { font-weight: var(--fw-medium); }
+  .kind { font-weight: var(--fw-regular); margin-left: -8px; } .kind .ui-icon { color: var(--text-muted); } .has { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); } .nob { white-space: nowrap; }
+  tbody tr:not(.ui-table__group) { cursor: pointer; } td .ui-btn { white-space: nowrap; }
+  .slip { max-width: 260px; margin: 0 auto; padding: 18px 20px; font-family: var(--font-mono); font-size: var(--fs-12); line-height: 20px; } .slip b { display: block; text-align: center; } .slip div { display: flex; justify-content: space-between; gap: 12px; } .slip hr { border: 0; border-top: 1px dashed currentColor; margin: 8px 0; }
+  .big { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; } .in { display: grid; gap: var(--sp-5); align-content: start; } .in > * { min-width: 0; margin: 0; }
+  .pics { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .foot2 { flex-wrap: wrap; }
+  .none { text-align: left; padding: var(--sp-6) 0; } .none p { margin: 0 0 var(--sp-3); } .skels { display: grid; gap: 28px; padding: 24px 0; } .skels span { height: 16px; } tfoot td { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .kind { margin: 0; padding-inline: 0; } .figs { overflow-x: auto; } .ui-pagehead__actions { flex: 1 0 100%; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  .kind.is-un { color: var(--accent); font-weight: var(--fw-medium); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Expenses</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="export"><i data-ui-icon="download"></i>Export ready ones</button><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add expense</button></div></header>
+  <div class="figs"><div class="ui-figs" role="tablist" aria-label="Show expenses" id="figs"></div></div>
+  <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Shop, person or amount" aria-label="Find an expense" data-ui-key="/"></div>
+    <span class="ui-select"><select id="who" aria-label="Person"><option value="">Everybody</option></select></span></div>
+  <div id="list">
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="b-ok">Approve</button><button class="ui-btn ui-btn--sm" id="b-ask">Ask for receipts</button></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Bought at</th><th>Kind</th><th>Receipt</th><th>State</th><th class="is-num">Amount</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="none" id="none" hidden></div>
+  </div>
+  <div data-ui-when="empty" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No expenses yet</h3><p>Card purchases turn up here by themselves. What people paid with their own money they add.</p><div class="ui-empty__actions"><button class="ui-btn" data-add>Add an expense</button></div></div></div>
+  <div data-ui-when="loading" hidden><p class="ui-sr" role="status">Loading expenses</p><div class="skels"><span class="ui-skel"></span><span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:97%"></span><span class="ui-skel" style="width:88%"></span><span class="ui-skel"></span></div></div>
+  <div data-ui-when="error" hidden><div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The expenses did not load</p><p>Nothing is lost. Check the connection and try again.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Kind"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body in" id="one-b"></div><div class="ui-dialog__foot foot2" id="one-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add an expense</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="f-shop">Bought at</label><input class="ui-input" id="f-shop" autofocus></div><div class="ui-field"><label class="ui-label" for="f-sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-sum" inputmode="decimal"></div></div><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span>Write where it was bought and how much it was</span></p>
+  <div class="ui-field"><label class="ui-label" for="f-kind">Kind</label><span class="ui-select"><select id="f-kind"></select></span></div><p class="ui-small ui-muted" style="margin:0">Paid with your own money. It is paid back with the next wages once it is approved.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add expense</button></div></form></dialog>
+<input type="file" id="file" hidden>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, m = n => ui.money(n);
+const KINDS = ['Travel', 'Meals', 'Software', 'Advertising', 'Office', 'Client gifts'];
+const DAYS = { '2026-12-28': 'Today', '2026-12-27': 'Yesterday', '2026-12-23': 'Wed 23 December', '2026-12-22': 'Tue 22 December', '2026-12-21': 'Mon 21 December', '2026-12-15': 'Tue 15 December' };
+const X = (id, day, shop, who, card, kind, sum, rec, st, why) => ({ id: String(id), day, shop, who, card, kind, sum, rec, st, why });
+let list = [
+  X(1, '2026-12-28', 'Corner Bean Cafe', 'Tom Whitlock', '7702', 'Meals', 23.5, false, 'check'),
+  X(2, '2026-12-27', 'Skyhop Air', 'Tom Whitlock', '7702', 'Travel', 418, false, 'check'),
+  X(3, '2026-12-27', 'Pinboard Ads', 'Aisha Rahman', '1153', 'Advertising', 640, true, 'check'),
+  X(4, '2026-12-23', 'Harbour Rail', 'Tom Whitlock', '7702', 'Travel', 64.4, true, 'ready'),
+  X(5, '2026-12-23', 'Bloom and Bramble Flowers', 'Elena Petrova-Vandenberg', '', '', 95, true, 'check', 'Paid with own money'),
+  X(6, '2026-12-22', 'Paper & Pine', 'Elena Petrova-Vandenberg', '2284', 'Office', 86.2, true, 'ready'),
+  X(7, '2026-12-22', 'Night Owl Minimart', 'Marcus Okoye', '9036', '', 37.9, true, 'back', 'Sent back: private purchase'),
+  X(8, '2026-12-21', 'Cloudline Hosting', 'Priya Nair', '6610', 'Software', 412, true, 'done'),
+  X(9, '2026-12-15', 'Sketchroom', 'Priya Nair', '6610', 'Software', 180, true, 'done')];
+let view = 'all', open = '';
+const VIEWS = { all: ['All in December', () => true], miss: ['Receipt missing', x => !x.rec], check: ['To check', x => x.st === 'check' && x.rec], ready: ['Ready to export', x => x.st === 'ready'], done: ['Exported', x => x.st === 'done'] };
+const by = id => list.find(x => x.id === id);
+const st = x => x.st === 'check' ? (x.rec ? '<span class="ui-status">To check</span>' : '<span class="ui-status">Waits for receipt</span>') : x.st === 'ready' ? '<span class="ui-status ui-status--part">Ready</span>' : x.st === 'back' ? '<span class="ui-status ui-status--stopped">Sent back</span>' : '<span class="ui-status ui-status--done">Exported</span>';
+const rec = x => x.rec ? `<span class="has">${ui.icon('paperclip', 'sm')}Attached</span>` : `<button class="ui-btn ui-btn--sm" data-rec="${x.id}">${ui.icon('upload', 'sm')}Add receipt</button>`;
+const kind = x => x.st === 'done' ? esc(x.kind) : `<button class="ui-btn ui-btn--ghost ui-btn--sm kind ${x.kind ? '' : 'is-un'}" data-ui-menu="kinds" data-of="${x.id}" aria-label="Kind: ${x.kind || 'not chosen'}, ${esc(x.shop)}">${x.kind || 'Choose a kind'}${ui.icon('chevron-down', 'sm')}</button>`;
+function figs() { $('#figs').innerHTML = Object.entries(VIEWS).map(([k, [n, f]]) => { const l = list.filter(f); return `<button class="ui-fig ${k === 'miss' && l.length ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${k === view}"><b>${k === 'all' ? m(l.reduce((a, x) => a + x.sum, 0)) : l.length}</b><span>${n}</span></button>`; }).join(''); $('#export').disabled = !list.some(VIEWS.ready[1]); }
+function rows() {
+  const q = $('#find').value, w = $('#who').value, l = list.filter(x => VIEWS[view][1](x) && (!w || x.who === w) && ui.matches(x.shop + ' ' + x.who + ' ' + x.kind + ' ' + x.sum.toFixed(2) + ' ' + x.card, q)).sort((a, b) => b.day.localeCompare(a.day));
+  let d = ''; $('#rows').innerHTML = l.map(x => { const g = x.day !== d ? `<tr class="ui-table__group"><td colspan="6"><b>${DAYS[x.day]}</b></td></tr>` : ''; d = x.day;
+    return g + `<tr data-id="${x.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(x.shop)}"></td><td data-m="title"><button class="open" data-open="${x.id}"><span class="ui-two"><span>${ui.mark(x.shop, q)}</span><small>${ui.mark(x.who, q)}, ${x.card ? 'card ' + x.card : 'own money'}</small></span></button></td><td data-m="meta">${kind(x)}</td><td data-m="status-end">${rec(x)}</td><td data-m="status" class="nob">${st(x)}</td><td class="is-num" data-m="end">${m(x.sum)}</td></tr>`; }).join('');
+  $('#wrap').hidden = !l.length; $('#none').hidden = !!l.length;
+  if (!l.length) $('#none').innerHTML = q || w ? `<p>Nothing matches${q ? ` “${esc(q)}”` : ''}${w ? ' for ' + esc(w) : ''}.</p><button class="ui-btn" data-clear>Clear the search</button>` : `<p>${{ miss: 'Every expense has its receipt.', check: 'Nothing is waiting to be checked.', ready: 'Nothing is ready yet. Approve expenses first.', done: 'Nothing exported in December.' }[view] || 'No expenses in December.'}</p>`;
+  $('#bulk').hidden = true;
+}
+const all = () => { figs(); rows(); };
+const slip = x => `<div class="pics"><article class="ui-paper slip"><b>${esc(x.shop)}</b><hr><div><span>Total before tax</span><span>${(x.sum / 1.1).toFixed(2)}</span></div><div><span>GST 10%</span><span>${(x.sum - x.sum / 1.1).toFixed(2)}</span></div><hr><div><span>PAID ${x.card ? 'CARD ' + x.card : 'CASH'}</span><span>${x.sum.toFixed(2)}</span></div><div><span>${x.day.split('-').reverse().join('/')}</span></div></article></div>`;
+function drawer() {
+  const x = by(open); $('#one-t').textContent = x.shop;
+  $('#one-b').innerHTML = `<div><p class="big">${m(x.sum)}</p><p class="ui-muted" style="margin:0">${DAYS[x.day]}, ${esc(x.who)}, ${x.card ? 'card ' + x.card : 'own money'}</p></div>
+  ${x.st === 'back' ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${x.why}</p><p>${esc(x.who.split(' ')[0])} was asked to pay it back.</p></div></div>` : ''}
+  ${x.rec ? slip(x) : `<button class="ui-drop" style="width:100%;font:inherit;color:inherit" data-rec="${x.id}">${ui.icon('upload')}<b>Add the receipt</b><span>Photo or PDF, up to 20 MB</span></button>`}
+  <div class="ui-field"><label class="ui-label" for="d-kind">Kind</label>${x.st === 'done' ? `<input class="ui-input" id="d-kind" readonly value="${x.kind}">` : `<span class="ui-select"><select id="d-kind"><option value="">Choose a kind</option>${KINDS.map(k => `<option ${k === x.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></span>`}<p class="ui-error" id="d-e" hidden>${ui.icon('alert', 'sm')}<span>Choose a kind first, the books need it</span></p></div>
+  ${x.st === 'done' ? '<p class="ui-small ui-muted">In the books since 24 December. Change it there.</p>' : ''}`;
+  $('#one-f').innerHTML = x.st === 'done' ? '<button class="ui-btn" data-ui-close>Close</button>' : x.st === 'ready' ? '<button class="ui-btn" data-un>Take back approval</button>' : x.rec ? `<button class="ui-btn is-start" data-back>Send back</button><button class="ui-btn ui-btn--primary" data-ok>Approve ${m(x.sum)}</button>` : `<button class="ui-btn" data-ask>Ask ${esc(x.who.split(' ')[0])} for the receipt</button>`;
+}
+const see = id => { open = id; drawer(); ui.open('one'); };
+function change(xs, f, text) { const was = xs.map(x => ({ ...x })); xs.forEach(f); all(); ui.toast(text, { action: 'Undo', onAction() { was.forEach(w => Object.assign(by(w.id), w)); all(); if ($('#one').open) drawer(); } }); }
+let forId = ''; const pick = id => { forId = id; $('#file').value = ''; $('#file').click(); };
+$('#file').onchange = () => { const x = by(forId); change([x], y => { y.rec = true; }, `Receipt added to ${x.shop}`); if ($('#one').open) { drawer(); $('#d-kind').focus(); } else $(`[data-open="${x.id}"]`)?.focus(); };
+$('#figs').addEventListener('ui:change', e => { view = e.detail.value; rows(); });
+$('#find').oninput = rows; $('#who').onchange = rows;
+$('#rows').addEventListener('click', e => { const r = e.target.closest('[data-rec]'); if (r) return pick(r.dataset.rec); if (e.target.closest('.kind, .is-check')) return; const t = e.target.closest('tr[data-id]'); if (t) see(t.dataset.id); });
+$('#none').onclick = e => { if ('clear' in e.target.dataset) { $('#find').value = ''; $('#who').value = ''; rows(); $('#find').focus(); } };
+let kindOf = ''; document.addEventListener('click', e => { const b = e.target.closest('.kind'); if (b) { kindOf = b.dataset.of; $('#kinds').innerHTML = KINDS.map(k => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${by(kindOf).kind === k}" data-k="${k}">${ui.icon('check')}<span>${k}</span></button>`).join(''); } }, true);
+$('#kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide($('#kinds')); const x = by(kindOf); change([x], y => { y.kind = b.dataset.k; }, `${x.shop} is ${b.dataset.k}`); $(`[data-of="${x.id}"]`)?.focus(); };
+const picked = () => [...document.querySelectorAll('#rows tr[data-id]')].filter(r => r.querySelector('.ui-check').checked).map(r => by(r.dataset.id));
+$('#b-ok').onclick = () => { const l = picked(), ok = l.filter(x => x.rec && x.kind && x.st === 'check'), no = l.length - ok.length; if (!ok.length) return ui.toast('None of these can be approved: a receipt or a kind is missing', { kind: 'warn' }); change(ok, x => { x.st = 'ready'; }, `${ok.length} approved` + (no ? `, ${no} left: receipt or kind missing` : '')); };
+$('#b-ask').onclick = () => { const l = picked().filter(x => !x.rec); ui.toast(l.length ? `Asked ${[...new Set(l.map(x => x.who.split(' ')[0]))].join(' and ')} for ${l.length} receipt${l.length > 1 ? 's' : ''}` : 'These all have a receipt'); rows(); };
+$('#export').onclick = () => { const l = list.filter(VIEWS.ready[1]); change(l, x => { x.st = 'done'; }, `${l.length} expenses are in the books`); };
+$('#one').addEventListener('change', e => { if (e.target.id === 'd-kind') { by(open).kind = e.target.value; $('#d-e').hidden = true; e.target.removeAttribute('aria-invalid'); all(); } });
+$('#one').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const x = by(open); if (b.dataset.rec) return pick(x.id);
+  if ('ok' in b.dataset) { if (!x.kind) { $('#d-e').hidden = false; $('#d-kind').setAttribute('aria-invalid', 'true'); return $('#d-kind').focus(); } ui.close('one'); change([x], y => { y.st = 'ready'; }, `${x.shop} approved`); }
+  if ('back' in b.dataset) { ui.close('one'); change([x], y => { y.st = 'back'; y.why = 'Sent back to ' + x.who.split(' ')[0]; }, `Sent back to ${x.who.split(' ')[0]}`); }
+  if ('un' in b.dataset) { x.st = 'check'; all(); drawer(); $('#d-kind').focus(); }
+  if ('ask' in b.dataset) { ui.close('one'); ui.toast(`Asked ${x.who.split(' ')[0]} for the receipt`); } });
+const add = () => { $('#form').reset(); $('#f-e').hidden = true; ui.open('new'); }; $('#add').onclick = add; $('[data-add]').onclick = add;
+$('#form').onsubmit = e => { e.preventDefault(); const s = $('#f-shop').value.trim(), n = parseFloat($('#f-sum').value.replace(/[$,\s]/g, '')); if (!s || !(n > 0)) { $('#f-e').hidden = false; $('#f-shop').setAttribute('aria-invalid', !s); $('#f-sum').setAttribute('aria-invalid', !(n > 0)); return (s ? $('#f-sum') : $('#f-shop')).focus(); }
+  const x = X(Date.now(), '2026-12-28', s, 'Priya Nair', '', $('#f-kind').value, n, false, 'check'); list.unshift(x); ui.close('new'); if (ui.state !== 'default') ui.setState('default'); view = 'all'; all(); ui.toast(`${s} added. Now add its receipt`); $(`[data-rec="${x.id}"]`)?.focus(); };
+$('#again').onclick = () => { ui.setState('loading'); setTimeout(() => ui.setState('default'), 700); };
+$('#who').insertAdjacentHTML('beforeend', [...new Set(list.map(x => x.who))].sort().map(w => `<option>${w}</option>`).join('')); $('#f-kind').innerHTML = KINDS.map(k => `<option>${k}</option>`).join('');
+const FULL = list; document.addEventListener('ui:state', () => { const s = ui.state, off = ['empty', 'loading', 'error'].includes(s); if (s === 'empty') list = []; else if (!list.length) list = FULL;
+  $('#list').hidden = $('#tools').hidden = $('.figs').hidden = off; $('#export').hidden = off; view = s === 'receipt-missing' ? 'miss' : 'all'; if (s === 'nothing-found') $('#find').value = 'taxi'; all();
+  if (s === 'open-expense') queueMicrotask(() => see('5')); if (s === 'several-selected') queueMicrotask(() => ['2', '3', '6'].forEach(i => $(`tr[data-id="${i}"] .ui-check`).click())); });
+</script>
+</body>
+</html>

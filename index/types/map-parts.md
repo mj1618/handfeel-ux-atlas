@@ -75,6 +75,6 @@ Pins close together become one circle with their number; press it to zoom in. Be
 
 ## Often used with it
 
-[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
+[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ui-library/index/types/maps.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=map-parts. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/map-parts.json

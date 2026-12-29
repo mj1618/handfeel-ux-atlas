@@ -3,7 +3,7 @@
 
 Choose a job and get a short ranked list: this person, at this time, for these reasons.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support desks, clinics and field teams where skills and deadlines decide, and for finding cover on the day.
@@ -100,5 +100,5 @@ Two screens: the list, then one job with “All jobs” to go back. Each suggest
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - Alternative to [Dispatch map with routes](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/map-and-rounds.md): Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
-- Alternative to [Find cover for a shift](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/find-shift-cover.md) in Shift rosters: Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
-- Alternative to [Load planning by vehicle](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/load-planning-by-vehicle.md) in Logistics and delivery pages: Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
+- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/hour-that-suits-all-zones.md): Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
+- Alternative to [Routing rules](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/routing-rules.md) in Support inboxes and tickets: A list of rules decides who gets each new ticket: the first one that fits wins.

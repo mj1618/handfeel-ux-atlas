@@ -3,7 +3,7 @@
 
 Original and translation side by side, with missing and out-of-date languages marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-templates.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses whose customers read two or more languages, where the original changes now and then.
@@ -79,3 +79,4 @@ The list of languages becomes a menu with the state in each line. English stands
 - [Side-by-side translation editor](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/translation-editor.md) in Page builders and publishing: Every text of the page in two columns: the original at the left, the translation at the right.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - [Language menu](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
+- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/one-text-per-language.md) in Text fields: One field keeps a text for each language, and marks what is missing or out of date.

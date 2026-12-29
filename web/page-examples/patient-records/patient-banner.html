@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.bn{background:var(--surface);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-6);align-items:center;padding:var(--sp-4) var(--sp-8)}
+#live{position:sticky;top:0;z-index:5}
+.bn__id{display:flex;gap:var(--sp-4);align-items:center;min-width:0}
+.bn__id>div{min-width:0}
+.bn__name{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:var(--fw-strong);margin:0;overflow-wrap:anywhere}
+.bn__facts{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);margin:var(--sp-1) 0 0}
+.bn__facts b{font-weight:var(--fw-strong)}
+.bn__flags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.al{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-md);border:1px solid var(--line);background:none;font:inherit;color:var(--text);text-align:left;min-height:30px}
+button.al{cursor:pointer}button.al:hover{background:var(--wash-1)}
+.al--bad{border-color:var(--bad);color:var(--bad)}.al--bad b{font-weight:var(--fw-strong)}
+.al--warn{border-color:var(--warn);color:var(--warn)}
+.bn__more{grid-column:1/-1;border-top:1px solid var(--line);padding-top:var(--sp-3)}
+.bn.is-small{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+.is-small .bn__name{font-size:var(--fs-14);line-height:var(--lh-20)}
+.is-small .bn__id{gap:var(--sp-3)}.is-small .bn__id>div{display:flex;flex-wrap:wrap;gap:0 var(--sp-4);align-items:baseline}.is-small .bn__facts{margin:0}
+.is-small .ui-avatar,.is-small .is-extra,.is-small .bn__more{display:none}
+@media(min-width:861px){.is-small{grid-template-columns:auto minmax(0,1fr) auto}.is-small .bn__flags{grid-column:2;grid-row:1}.is-small .bn__act{grid-column:3}}
+.cases{padding:var(--sp-6) var(--sp-8) 420px;max-width:1080px;display:grid;gap:var(--sp-6)}
+.cases figure{margin:0}.cases figcaption{margin-bottom:var(--sp-2);font-weight:var(--fw-medium)}.cases .bn{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5)}
+.bn--dead .bn__name{color:var(--text-muted)}
+@media(max-width:640px){.bn{padding:var(--sp-3) var(--sp-4)}.cases{padding:var(--sp-5) var(--sp-4) 420px}.al{min-height:44px}#live .ui-avatar{display:none}.bn .ui-btn span{display:none}.is-small .al{min-height:32px}}
+</style>
+</head>
+<body>
+<header class="bn" id="live" aria-label="Patient"></header>
+<main class="cases">
+  <div class="ui-spread"><h1 class="ui-title">Other patients, same banner</h1>
+    <span class="ui-segment" role="group" aria-label="When the page scrolls"><button aria-pressed="true" data-value="shrink">Shrinks on scroll</button><button aria-pressed="false" data-value="full">Stays full</button></span></div>
+  <div id="cases" style="display:grid;gap:var(--sp-6)"></div>
+</main>
+<div class="ui-popover" id="alp" popover aria-label="Allergies"><h2 style="margin:0 0 var(--sp-2);font-size:var(--fs-14)">Allergies</h2>
+  <dl class="ui-dl ui-dl--rows"><div><dt>Penicillin</dt><dd>Swollen face, 2009</dd></div><div><dt>Latex</dt><dd>Skin rash, mild</dd></div></dl>
+  <p class="ui-small ui-muted">Checked with Rosalind on 21 Sep 2026.</p><button class="ui-btn ui-btn--sm" data-ui-close>Close</button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s)
+const P = {
+  main: { i: 'RA', c: 1, name: 'Rosalind Achterberg', goes: 'Goes by Rosie', born: '14 Mar 1959', age: '67', sex: 'Female', no: '40822', al: ['bad', '<b>Penicillin:</b> swollen face'], more: 1, flags: ['Fall risk', 'Needs a Dutch interpreter'] },
+  none: { cap: 'No known allergies: asked, and the answer was no', i: 'TB', c: 2, name: 'Tomasz Bielak', born: '2 Aug 1984', age: '42', sex: 'Male', no: '38117', al: ['', 'No known allergies'] },
+  ask: { cap: 'Allergies never asked: this is not the same as none', i: 'DO', c: 3, name: 'Daniel Okonkwo-Price', born: '9 Nov 1991', age: '35', sex: 'Male', no: '41206', al: ['warn', '<b>Allergies not asked yet</b>'] },
+  same: { cap: 'Another patient has nearly the same name', i: 'RA', c: 5, name: 'Rosalie Achterberg', born: '14 Mar 1995', age: '31', sex: 'Female', no: '40282', al: ['', 'No known allergies'], same: 'Not Rosalind Achterberg, born 1959' },
+  child: { cap: 'A child: age in months, and who may decide', i: 'NP', c: 4, name: 'Noor Pillai', born: '30 Apr 2025', age: '20 months', sex: 'Female', no: '41190', al: ['bad', '<b>Peanut:</b> anaphylaxis'], flags: ['Weight 11.2 kg, 14 Dec', 'Parent: Anjali Pillai'] },
+  dead: { cap: 'The patient has died', i: 'WG', c: 6, name: 'Walter Grieve', born: '6 Jan 1938', age: 'Died 11 Oct 2026, aged 88', sex: 'Male', no: '12044', al: ['', 'No known allergies'], dead: 1 },
+  long: { cap: 'A long name', i: 'MA', c: 2, name: 'Maria-Magdalena Konstantina Papadimitriou-Featherstonehaugh', born: '21 Jun 1970', age: '56', sex: 'Female', no: '40977', al: ['bad', '<b>Aspirin, sulfa, iodine:</b> severe'] }
+}
+const inner = (p, live) => `<div class="bn__id"><span class="ui-avatar ui-avatar--lg ui-avatar--${p.c}" aria-hidden="true">${p.i}</span><div>
+    <h2 class="bn__name">${p.name}</h2>
+    <p class="bn__facts ui-num" style="white-space:normal">${p.goes ? `<span class="is-extra">${p.goes}</span>` : ''}<span>Born <b>${p.born}</b>${p.dead ? '' : ` (${p.age})`}</span>${p.dead ? `<b>${p.age}</b>` : ''}<span class="is-extra">${p.sex}</span><span>No. <b>${p.no}</b></span></p></div></div>
+  ${live ? `<button class="ui-btn bn__act" id="more" aria-expanded="false" aria-controls="det" aria-label="Contact and family">${ui.icon('phone')}<span>Contact and family</span></button>` : ''}
+  <div class="bn__flags">${live ? `<button class="al al--bad" data-ui-popover="alp">${ui.icon('alert', 'sm')}<span>${p.al[1]}</span><span>+${p.more} more</span></button>` : `<span class="al ${p.al[0] ? 'al--' + p.al[0] : ''}">${p.al[0] ? ui.icon('alert', 'sm') : ''}<span>${p.al[1]}</span></span>`}
+    ${p.same ? `<span class="al al--warn">${ui.icon('users', 'sm')}<span>${p.same}</span></span>` : ''}${(p.flags || []).map(f => `<span class="al is-extra">${f}</span>`).join('')}</div>
+  ${live ? `<div class="bn__more" id="det" hidden><dl class="ui-dl ui-dl--start"><dt>Mobile</dt><dd>0491 570 156</dd><dt>Address</dt><dd>18 Weir Street, Fitzroy</dd><dt>Call first</dt><dd>Pieter Achterberg, husband, 0491 570 157</dd><dt>Usual doctor</dt><dd>Dr Amara Nwosu</dd></dl></div>` : ''}`
+const live = $('#live')
+const key = { 'not-asked': 'ask', 'same-name': 'same', died: 'dead' }[ui.state]
+live.innerHTML = inner(key ? P[key] : P.main, !key)
+if (key === 'dead') live.classList.add('bn--dead')
+$('#cases').innerHTML = Object.entries(P).filter(([k]) => k !== 'main').map(([, p]) => `<figure><figcaption>${p.cap}</figcaption><div class="bn ${p.dead ? 'bn--dead' : ''}">${inner(p)}</div></figure>`).join('')
+let mode = 'shrink', small = false
+function onScroll() {
+  const want = mode === 'shrink' && (small ? scrollY > 20 : scrollY > 90)
+  if (want !== small) { small = want; live.classList.toggle('is-small', small); if (small && $('#more')) fold(false) }
+}
+function fold(open) { $('#det').hidden = !open; $('#more').setAttribute('aria-expanded', open) }
+addEventListener('scroll', onScroll, { passive: true })
+$('.ui-segment').addEventListener('ui:change', e => { mode = e.detail.value; onScroll() })
+$('#more')?.addEventListener('click', () => { if (small) { small = false; live.classList.remove('is-small'); fold(true) } else fold($('#det').hidden) })
+if (ui.state === 'open') fold(true)
+if (ui.state === 'scrolled') addEventListener('load', () => scrollTo(0, 220))
+</script>
+</body>
+</html>

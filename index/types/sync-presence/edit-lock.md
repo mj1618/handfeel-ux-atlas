@@ -3,7 +3,7 @@
 
 One person edits; the others see the form as read-only and can ask or take over.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, articles, price lists, case notes: records one person should finish before the next.

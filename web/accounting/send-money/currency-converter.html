@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency converter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); } .page { max-width: 560px; margin-inline: auto; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: var(--sp-6); display: grid; } .box > * { min-width: 0; } .box > h1 { margin: 0 0 var(--sp-5); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .pair:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .pair.is-bad { border-color: var(--bad); }
+  .pair > label { grid-column: 1 / -1; padding: 10px 16px 0; color: var(--text-muted); font-size: var(--fs-13); } .pair input { min-width: 0; width: 100%; padding: 0 0 10px 16px; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 32px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+  .cur { position: relative; display: flex; align-items: center; gap: 6px; min-height: 40px; margin: 0 12px 10px 8px; padding: 0 10px 0 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); font-weight: var(--fw-strong); } .cur:hover { background: var(--wash-1); } .cur:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; } .cur select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .mid { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 var(--sp-3); margin: 4px 0 4px 12px; position: relative; } .mid::before { content: ""; position: absolute; left: 19px; inset-block: 0; border-left: 1px solid var(--line-press); } .swap { grid-row: 1 / span 4; align-self: center; position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); }
+  .mid dl { margin: 0; padding: 14px 0; grid-column: 2; font-variant-numeric: tabular-nums; } .mid dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); padding: 4px 0; } .mid dt { color: var(--text-muted); } .mid dd { margin: 0; } .mid .r dd { font-weight: var(--fw-strong); }
+  .err { margin: 8px 0 0; } .end { margin-top: var(--sp-5); display: grid; gap: var(--sp-3); } .end p { margin: 0; } .ui-alert { margin-bottom: var(--sp-4); }
+  .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { body { background: var(--surface); } .box { border: 0; padding: 0; } .cur { min-height: 44px; } .pair input { font-size: 28px; } .mid { margin-left: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><form class="box" id="f" novalidate><h1 class="ui-title">Send money abroad</h1>
+  <div id="msg"></div>
+  <div class="pair" id="pa"><label for="a">You send</label><input id="a" inputmode="decimal" autocomplete="off" aria-describedby="e"><span class="cur"><b id="na"></b><i data-ui-icon="chevron-down sm"></i><select id="ca" aria-label="Currency you send"></select></span></div>
+  <p class="ui-error err" id="e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  <div class="mid"><button class="ui-btn ui-btn--icon swap" type="button" id="swap" aria-label="Swap the two currencies"><i data-ui-icon="up-down"></i></button><dl><div><dt>Fee, taken off first</dt><dd id="fee"></dd></div><div><dt>We change</dt><dd id="conv"></dd></div><div class="r"><dt>Rate</dt><dd id="rate"></dd></div></dl></div>
+  <div class="pair" id="pb"><label for="b">They get</label><input id="b" inputmode="decimal" autocomplete="off"><span class="cur"><b id="nb"></b><i data-ui-icon="chevron-down sm"></i><select id="cb" aria-label="Currency they get"></select></span></div>
+  <div class="end"><p id="note" class="ui-small ui-muted" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button></div>
+</form><section class="box" id="done" hidden></section></main>
+<script>
+const $ = s => document.querySelector(s);
+const CUR = { AUD: ['Australian dollar', 1], EUR: ['Euro', .6021], USD: ['US dollar', .648], GBP: ['British pound', .512], NZD: ['New Zealand dollar', 1.104], JPY: ['Japanese yen', 97.4], SGD: ['Singapore dollar', .842], INR: ['Indian rupee', 54.9] };
+let last = 'a', end = 600, moved = false, offline = false;
+const dec = c => c === 'JPY' ? 0 : 2, fmt = (n, c) => n.toLocaleString('en-AU', { minimumFractionDigits: dec(c), maximumFractionDigits: dec(c) });
+const read = el => { const t = el.value.replace(/[,\s$€£]/g, ''); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? +t : NaN; };
+const rate = () => CUR[$('#cb').value][1] / CUR[$('#ca').value][1] * (moved ? .9945 : 1);
+function sum() {
+  const A = $('#ca').value, B = $('#cb').value, r = rate(), fix = 1.1 * CUR[A][1], el = last === 'a' ? $('#a') : $('#b'), v = read(el); let s, g, fee, err = ''; $('#na').textContent = A; $('#nb').textContent = B;
+  if (last === 'a') { s = v; fee = fix + s * .0045; g = Math.max(0, (s - fee) * r); } else { g = v; s = (g / r + fix) / .9955; fee = s - g / r; }
+  const min = 10 * CUR[A][1], max = 50000 * CUR[A][1];
+  if (isNaN(v)) err = el.value.trim() ? 'Write a number, such as 250 or 250.50' : 'Write an amount'; else if (s < min) err = `Send at least ${fmt(min, A)} ${A}`; else if (s > max) err = `The most in one go is ${fmt(max, A)} ${A}`; else if (A === B) err = 'Choose two different currencies';
+  const ok = !err; if (!isNaN(v)) { if (last === 'a') $('#b').value = fmt(g, B); else $('#a').value = fmt(s, A); } else (last === 'a' ? $('#b') : $('#a')).value = '';
+  $('#fee').textContent = isNaN(v) ? 'Nothing yet' : fmt(fee, A) + ' ' + A; $('#conv').textContent = isNaN(v) ? 'Nothing yet' : fmt(Math.max(0, s - fee), A) + ' ' + A; $('#rate').textContent = `1 ${A} = ${r >= 10 ? r.toFixed(2) : r.toFixed(4)} ${B}`;
+  $('#e').hidden = ok; $('#e span').textContent = err; $('#pa').classList.toggle('is-bad', !ok && last === 'a'); $('#pb').classList.toggle('is-bad', !ok && last === 'b'); el.setAttribute('aria-invalid', !ok); (last === 'a' ? $('#b') : $('#a')).removeAttribute('aria-invalid');
+  $('#go').textContent = ok ? `Send ${fmt(s, A)} ${A}` : 'Send'; $('#go').disabled = offline; note(); return ok && { s, g, A, B };
+}
+function note() { $('#note').textContent = offline ? 'Rate of yesterday, 6:30 pm. You can look, but not send.' : `Arrives tomorrow by noon. The rate is kept for ${Math.ceil(end / 60)} minute${end > 60 ? 's' : ''}.`; }
+function msg(kind, t, d, btn) { $('#msg').innerHTML = t ? `<div class="ui-alert ui-alert--${kind}" role="alert">${ui.icon(kind === 'warn' ? 'alert' : 'cloud')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${d}</p></div>${btn ? `<button class="ui-btn ui-btn--sm" type="button" id="m-b">${btn}</button>` : ''}</div>` : ''; }
+function expired() { const was = $('#b').value, B = $('#cb').value; moved = !moved; end = 600; sum(); msg('warn', 'The rate has changed', last === 'a' ? `They get ${$('#b').value} ${B} now. It was ${was} ${B}.` : 'What you send has changed. They still get the same.', 'Fine'); ui.settle($('.end')); }
+for (const k of ['a', 'b']) { $('#' + k).oninput = () => { last = k; sum(); }; $('#' + k).onchange = () => { const n = read($('#' + k)); if (!isNaN(n)) ui.write($('#' + k), fmt(n, $('#c' + k).value)); }; $('#' + k).onfocus = e => setTimeout(() => e.target.select()); 
+  $('#c' + k).onchange = () => { const o = k === 'a' ? 'cb' : 'ca'; if ($('#ca').value === $('#cb').value) $('#' + o).value = prev[k]; prev = { a: $('#ca').value, b: $('#cb').value }; sum(); }; }
+let prev;
+$('#swap').onclick = () => { const a = $('#ca').value; $('#ca').value = $('#cb').value; $('#cb').value = a; prev = { a: $('#ca').value, b: a }; if (last === 'b') { const v = $('#b').value; $('#a').value = v; last = 'a'; } sum(); };
+$('#msg').onclick = e => { if (e.target.id === 'm-b') { if (offline) { offline = false; end = 600; msg(); sum(); } else msg(); $('#a').focus(); } };
+$('#f').onsubmit = e => { e.preventDefault(); const x = sum(); if (!x) return $('#' + last).focus(); $('#f').hidden = true; $('#done').hidden = false; $('#done').innerHTML = `<h2 class="big" tabindex="-1" style="outline:0">${fmt(x.g, x.B)} ${x.B}</h2><p>is on its way. You sent ${fmt(x.s, x.A)} ${x.A}. It arrives tomorrow by noon.</p><button class="ui-btn" style="justify-self:start" id="more">Send again</button>`; $('#done h2').focus(); ui.settle($('#done')); };
+$('#done').onclick = e => { if (e.target.id === 'more') { $('#done').hidden = true; $('#f').hidden = false; end = 600; sum(); $('#a').focus(); } };
+setInterval(() => { if (offline || hf.paused || $('#f').hidden) return; if (--end <= 0) expired(); else note(); }, 1000);
+document.addEventListener('ui:state', () => { for (const k of ['ca', 'cb']) $('#' + k).innerHTML = Object.entries(CUR).map(([c, x]) => `<option value="${c}">${c}, ${x[0]}</option>`).join(''); $('#ca').value = 'AUD'; $('#cb').value = 'EUR'; prev = { a: 'AUD', b: 'EUR' }; const s = ui.state; $('#a').value = '1,000.00'; last = 'a';
+  if (s === 'they-get-typed') { $('#b').value = '1,000.00'; last = 'b'; } if (s === 'too-little') $('#a').value = '4'; if (s === 'offline') { offline = true; msg('info', 'No connection', 'The last known rate is used.', 'Try again'); } sum(); if (s === 'rate-changed') expired(); if (s === 'sent') $('#f').requestSubmit(); });
+</script>
+</body>
+</html>

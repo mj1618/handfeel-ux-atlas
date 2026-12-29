@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); } .page { max-width: 1120px; margin-inline: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--sp-6); align-items: start; } figure { margin: 0; min-width: 0; } figcaption { margin-bottom: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .bal { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: 4px; min-width: 0; } .bal p { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 32px; } .top b { font-weight: var(--fw-medium); } .top .ui-btn { margin: -4px -8px -4px 0; }
+  .n { font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.026em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .n.is-long { font-size: 26px; line-height: 36px; } .n.is-neg { color: var(--bad); } .n.is-hid { letter-spacing: 3px; color: var(--text-muted); }
+  .sub { color: var(--text-muted); font-variant-numeric: tabular-nums; } .old { color: var(--warn); }
+  .fold { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: calc(100% + 16px); min-height: 44px; margin: 8px -8px -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fold:hover { background: var(--wash-1); } .fold .ui-icon { transition: transform var(--dur-2); } .fold[aria-expanded=true] .ui-icon { transform: rotate(180deg); }
+  .sum { margin: 12px 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .sum li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 7px 0; border-top: 1px solid var(--line); } .sum li:last-child { border-top-color: var(--line-press); font-weight: var(--fw-strong); } .sum small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .od { position: relative; height: 10px; margin: 16px 0 6px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .od i { position: absolute; inset-block: 0; background: var(--text); } .od i.neg { background: var(--bad); } .od b { position: absolute; inset-block: 0; width: 2px; background: var(--line-field); }
+  .ends { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main class="ui-page page"><div class="grid" id="g"></div></main>
+<script>
+const $ = s => document.querySelector(s), m = n => ui.money(n), whole = n => m(n).replace(/\.00$/, '');
+let hid = {}, open = {}, od = -186.4;
+try { hid = JSON.parse(sessionStorage.getItem('hid') || '{}'); } catch {}
+const eye = k => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-eye="${k}" aria-label="${hid[k] ? 'Show' : 'Hide'} the amount" aria-pressed="${!!hid[k]}">${ui.icon(hid[k] ? 'eye-off' : 'eye')}</button>`;
+const num = (k, n) => hid[k] ? '<p class="n is-hid"><span aria-hidden="true">••••••</span><span class="ui-sr">Amount hidden</span></p>' : `<p class="n ${n < 0 ? 'is-neg' : ''} ${Math.abs(n) >= 1e7 ? 'is-long' : ''}">${m(n)}</p>`;
+const C = {
+  plain: () => ['Available, with the balance under it', `<div class="top"><b>Everyday account</b>${eye('plain')}</div>${num('plain', 2418.6)}<p>available now</p><p class="sub">${hid.plain ? 'Balance hidden' : 'Balance ' + m(2561.9)}</p>`],
+  pend: () => ['With what is pending: press to see it', `<div class="top"><b>Everyday account</b>${eye('pend')}</div>${num('pend', 2418.6)}<p>available now</p>${hid.pend ? '' : `<button class="fold" data-fold aria-expanded="${!!open.pend}" aria-controls="sum"><span>${m(143.3)} is on its way out</span>${ui.icon('chevron-down', 'sm')}</button><ul class="sum" id="sum" ${open.pend ? '' : 'hidden'}><li><span>Balance</span><span>${m(2561.9)}</span></li><li><span>Harbour Rail<small>Paid today, booked tomorrow</small></span><span>−$64.40</span></li><li><span>Pelican Fuel<small>Held until the real amount is known</small></span><span>−$78.90</span></li><li><span>Available</span><span>${m(2418.6)}</span></li></ul>`}`],
+  hide: () => ['Hidden: press the eye', `<div class="top"><b>Savings</b>${eye('hide')}</div>${num('hide', 12640.05)}<p>available now</p><p class="sub">${hid.hide ? 'Stays hidden until you show it' : 'Balance ' + m(12640.05)}</p>`],
+  over: () => { const lim = 500, top = 500, x = v => (v + lim) / (lim + top) * 100; return ['With the overdraft line', `<div class="top"><b>Bills account</b>${eye('over')}</div>${num('over', od)}<p>${od < 0 ? 'overdrawn' : 'your own money'}</p>${hid.over ? '' : `<div class="od" role="img" aria-label="${m(Math.abs(od))} of the $500 overdraft is used"><i class="${od < 0 ? 'neg' : ''}" style="left:${x(Math.min(od, 0))}%;width:${Math.abs(x(od) - x(0))}%"></i><b style="left:50%"></b></div><div class="ends"><span>−$500 limit</span><span>$0</span><span>$500</span></div><p style="margin-top:8px"><b>${m(lim + od)}</b> can still be spent. ${od < 0 ? 'It costs about $0.10 a day.' : 'The overdraft is not used.'}</p><p class="ui-row" style="margin-top:12px"><button class="ui-btn" data-top>${od < 0 ? 'Move ' + m(-od) + ' here' : 'Take it back'}</button></p>`}`]; },
+  old: () => ['Not up to date', `<div class="top"><b>Everyday account</b></div>${num('old', 2418.6)}<p class="old">at 8:05 am. The bank does not answer</p><p class="ui-row" style="margin-top:12px"><button class="ui-btn" data-retry>Try again</button></p>`],
+  load: () => ['Loading', `<div class="top"><b>Everyday account</b></div><p style="padding:9px 0"><span class="ui-skel" style="display:block;width:180px;height:26px"></span></p><p class="ui-muted" role="status">Asking the bank</p>`] };
+function draw(k, sel) { const f = document.querySelector(`[data-c="${k}"]`), [c, h] = C[k](); f.innerHTML = `<figcaption>${c}</figcaption><section class="bal" aria-label="${c}">${h}</section>`; if (sel) f.querySelector(sel)?.focus(); }
+$('#g').innerHTML = Object.keys(C).map(k => `<figure data-c="${k}"></figure>`).join('');
+$('#g').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.closest('figure').dataset.c;
+  if (b.dataset.eye) { hid[k] = !hid[k]; try { sessionStorage.setItem('hid', JSON.stringify(hid)); } catch {} draw(k, '[data-eye]'); ui.say(hid[k] ? 'Amount hidden' : 'Amount shown'); }
+  if ('fold' in b.dataset) { open.pend = !open.pend; b.setAttribute('aria-expanded', open.pend); $('#sum').hidden = !open.pend; }
+  if ('top' in b.dataset) { od = od < 0 ? 0 : -186.4; draw('over', '[data-top]'); ui.toast(od < 0 ? 'Moved back to Savings' : 'Moved $186.40 from Savings', { kind: 'good' }); }
+  if ('retry' in b.dataset) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { C.old = () => ['Up to date again', `<div class="top"><b>Everyday account</b></div>${num('old', 2418.6)}<p>available now</p><p class="sub">Updated just now</p>`]; draw('old'); ui.say('Up to date'); }, 900); } };
+document.addEventListener('ui:state', () => { const s = ui.state; if (!('hide' in hid)) hid.hide = true; if (s === 'all-hidden') Object.keys(C).forEach(k => hid[k] = true); if (s === 'pending-open') open.pend = true; if (s === 'overdraft-not-used') od = 120; Object.keys(C).forEach(k => draw(k)); if (s === 'long-amount') { C.plain = () => ['Available, with the balance under it', `<div class="top"><b>Property trust account of Fernway Design Studio</b>${eye('plain')}</div>${num('plain', 1284950118.6)}<p>available now</p><p class="sub">Balance ${m(1284961061.9)}</p>`]; draw('plain'); } });
+</script>
+</body>
+</html>

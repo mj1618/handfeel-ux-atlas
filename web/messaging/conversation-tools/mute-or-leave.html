@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mute or leave a conversation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(820px, 100%); height: min(720px, calc(100dvh - 48px)); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage--wide { width: min(1160px, 100%); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top > .ui-two { flex: 1; min-width: 0; } .top h1 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-2) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .txt { margin: 0; overflow-wrap: anywhere; }
+  .att { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 6px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .att span { min-width: 0; overflow-wrap: anywhere; } .att svg { flex: none; }
+  .pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .pics .pic { width: 88px; height: 66px; border-radius: var(--r-md); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  .msg.is-hit { background: var(--wash-accent); } .msg.flash { animation: flash 1.8s var(--ease-out); } @keyframes flash { 0%, 45% { background: var(--wash-accent); } }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .split { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) var(--side, 380px); min-height: 0; } .chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); } .side__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3) var(--sp-4) var(--sp-5); }
+  .side .top h2 { flex: 1; margin: 0; font-size: var(--fs-16); }
+  @media (max-width: 860px) {
+    body { display: block; padding: 0; } .stage { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .split { grid-template-columns: minmax(0, 1fr); } .split > .side { border-left: 0; } .split:not(.is-side) > .side, .split.is-side > .chat { display: none; }
+  }
+.split { grid-template-columns: 340px minmax(0, 1fr); } .left { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); } .left .top h1 { flex: 1; }
+  .chats { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: var(--sp-1); list-style: none; } .chats button { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .chats button:hover { background: var(--wash-1); } .chats button[aria-current] { background: var(--wash-accent); } .chats button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .chats .new b { font-weight: var(--fw-strong); } .chats b { font-weight: var(--fw-regular); } .chats .end { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--text-muted); font-size: var(--fs-12); } .chats .end span { display: flex; align-items: center; gap: 4px; min-height: 18px; } .is-quiet b, .is-quiet small { color: var(--text-muted); }
+  #bell .ui-popover, #notes { width: min(360px, calc(100vw - 24px)); } #notes h2 { margin: 0; font-size: var(--fs-16); } #notes h3 { margin: var(--sp-4) 0 var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } #notes hr { margin: var(--sp-3) 0; }
+  .for { display: grid; margin: 0 calc(var(--sp-2) * -1); } .for .ui-btn { justify-content: space-between; width: 100%; padding: 0 var(--sp-2); } .for small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .now { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--wash-accent); } .now p { margin: 0; }
+  .test { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+  #back { display: none; } @media (max-width: 640px) { #notes { width: 100%; } }
+  @media (max-width: 860px) { #back { display: inline-flex; } .split { grid-template-columns: minmax(0, 1fr); } .left { border: 0; } .split:not(.is-list) > .left, .split.is-list > .chat { display: none; } }
+</style>
+</head>
+<body>
+<main class="stage stage--wide"><div class="split" id="split">
+  <nav class="left" aria-label="Conversations"><header class="top"><h1>Chats</h1></header><ul class="chats" id="chats"></ul></nav>
+  <section class="chat" aria-label="Open conversation"><header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="All chats"><i data-ui-icon="arrow-left"></i></button><span class="ui-two"><b id="title"></b><small id="sub"></small></span><button class="ui-btn" id="bell" data-ui-popover="notes" data-ui-align="end"></button></header>
+    <div class="feed" id="feed" tabindex="0" role="region" aria-label="Messages"></div>
+    <div data-ui-foot class="test" role="group" aria-label="Try it"><span>Try it:</span><button class="ui-btn ui-btn--sm" data-try="plain">A message arrives</button><button class="ui-btn ui-btn--sm" data-try="name">Somebody mentions you</button></div></section>
+</div></main>
+<div class="ui-popover ui-popover--sheet" id="notes" popover aria-label="Notifications of this conversation"></div>
+<dialog class="ui-dialog" id="leave" aria-labelledby="leave-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="leave-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="leave-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" id="rather">Mute instead</button><button class="ui-btn" data-ui-close autofocus>Stay</button><button class="ui-btn ui-btn--danger" id="go">Leave</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => (d === '2026-12-28' ? 'Today' : `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`);
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>',
+  jug: '<path class="l" d="M74 36c14 0 14 20 0 20"/><path class="c" d="M46 24h26l-2 9c7 6 8 13 7 21a13 13 0 0 1-13 13H55a13 13 0 0 1-13-13c-1-8 0-15 6-21z"/>', cushion: '<rect class="c" x="34" y="26" width="52" height="41" rx="13"/>',
+  cup: '<circle class="l" cx="74" cy="48" r="8"/><rect class="c" x="42" y="33" width="31" height="34" rx="5"/>', cover: '<rect class="c" x="42" y="12" width="40" height="58" rx="2"/><path class="a" d="M48 20h28v4H48zM48 28h18v3H48z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const M = [
+  { p: 'rosa', d: '2026-11-02', t: '9:10 am', x: 'This is the channel for the spring catalogue. We print 4,000 copies and they have to be with customers by 1 February.' },
+  { p: 'malik', d: '2026-11-02', t: '9:24 am', x: 'The budget is $18,600 including freight. The split is in this sheet.', link: ['Catalogue budget', 'sheets.fieldhouse.example'] },
+  { p: 'priya', d: '2026-11-05', t: '2:05 pm', x: 'The page plan is up: 48 pages, lighting first, then kitchen, then textiles.', file: ['Page-plan.pdf', '1.2 MB'] },
+  { p: 'tom', d: '2026-11-12', t: '10:40 am', x: 'First photos from the lighting shoot.', pics: [['lamp', 4], ['lamp', 1], ['cup', 4]] },
+  { p: 'me', d: '2026-11-12', t: '10:52 am', x: 'These are lovely. Can we have the brass lamp without the plant?' },
+  { p: 'tom', d: '2026-11-12', t: '11:15 am', x: 'Yes, I will shoot the lamp again on Monday.' },
+  { p: 'rosa', d: '2026-11-18', t: '3:30 pm', x: 'We have quotes from two printers. Halden Print asks $7,420. Merrin Press asks $8,150 but is four days faster.', file: ['Quotes-printers.pdf', '640 KB'] },
+  { p: 'malik', d: '2026-11-18', t: '3:41 pm', x: 'The faster printer is worth it in case the proof slips. Let us book Merrin Press.' },
+  { p: 'rosa', d: '2026-11-19', t: '9:05 am', x: 'Booked. Merrin Press need the final files by 8 January.' },
+  { p: 'priya', d: '2026-11-26', t: '4:12 pm', x: 'The textiles copy is done. Kitchen is waiting for prices from the suppliers.' },
+  { p: 'tom', d: '2026-12-01', t: '11:20 am', x: 'The kitchen photos are in.', pics: [['bowl', 2], ['jug', 1], ['cup', 3], ['bowl', 5]] },
+  { p: 'malik', d: '2026-12-03', t: '8:48 am', x: 'New prices for the kitchen range. Please use these and not the October list.', file: ['Kitchen-prices-2027.xlsx', '88 KB'] },
+  { p: 'priya', d: '2026-12-03', t: '9:02 am', x: 'Thanks. That changes 11 pages, I will update them this week.' },
+  { p: 'me', d: '2026-12-08', t: '1:15 pm', x: 'The cover options are ready. I prefer the blue one.', pics: [['cover', 3], ['cover', 1], ['cover', 5]], link: ['Cover designs', 'design.fieldhouse.example'] },
+  { p: 'malik', d: '2026-12-08', t: '1:32 pm', x: 'Blue. Let us use that one on the web as well.' },
+  { p: 'priya', d: '2026-12-14', t: '10:05 am', x: 'The first proof from the printer is here. The colours on page 12 look too warm.', file: ['Proof-1.pdf', '24 MB'] },
+  { p: 'tom', d: '2026-12-14', t: '10:21 am', x: 'I can correct the lamp photos today and send them to the printer.', pics: [['lamp', 5], ['cushion', 2]] },
+  { p: 'rosa', d: '2026-12-17', t: '2:40 pm', x: 'The second proof is approved apart from the back cover: it still has the old phone number.', file: ['Proof-2.pdf', '24 MB'] },
+  { p: 'me', d: '2026-12-17', t: '3:08 pm', x: 'Fixed. The new back cover is attached.', file: ['Back-cover.pdf', '3.1 MB'] },
+  { p: 'malik', d: '2026-12-21', t: '9:30 am', x: 'Freight is booked for 27 January. The pallets go to the Harbour Road warehouse.', link: ['Freight booking 88213', 'freight.fieldhouse.example'] },
+  { p: 'rosa', d: '2026-12-21', t: '9:44 am', x: 'The printer is closed from 24 December to 3 January.' },
+  { p: 'priya', d: '2026-12-28', t: '8:50 am', x: 'Good morning. The final files are nearly ready, only the index is missing.' },
+  { p: 'tom', d: '2026-12-28', t: '9:02 am', x: 'I can do the index after lunch.' },
+  { p: 'me', d: '2026-12-28', t: '9:14 am', x: 'Great. Then I send everything to the printer on 4 January.' }].map((m, i) => ({ id: i + 1, ...m }));
+const row = (m, { q = '', end = '' } = {}) => `<article class="msg" data-id="${m.id}">${face(m.p)}<div><div class="who"><b>${P[m.p][0]}</b><time>${m.t}</time></div><p class="txt">${q ? ui.mark(m.x, q) : esc(m.x)}</p>${m.file ? `<span class="att">${ui.icon('file', 'sm')}<span>${m.file[0]}</span></span>` : ''}${m.link ? `<span class="att">${ui.icon('external', 'sm')}<span>${m.link[0]}</span></span>` : ''}${m.pics ? `<div class="pics">${m.pics.map((x) => pic(...x)).join('')}</div>` : ''}</div>${end}</article>`;
+const rows = (list, o = () => ({})) => list.map((m, i) => (m.d !== list[i - 1]?.d ? `<div class="day">${day(m.d)}</div>` : '') + row(m, o(m))).join('');
+const toMsg = (feed, id, flash = true) => { const el = $(`[data-id="${id}"]`, feed); if (!el) return; feed.scrollTop = el.offsetTop - (feed.clientHeight - el.offsetHeight) / 2; if (flash) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return el; };
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+const off = (c = '') => `<svg class="ui-icon ${c}" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.6A4.3 4.3 0 0 0 5.6 8.500c0 3.500-1.600 5-1.600 5h9.500M7.700 4.600A4.400 4.400 0 0 1 14.400 8.500c0 1.600.3 2.800.7 3.600M8.500 16.300a1.700 1.700 0 0 0 3 0M3 3l14 14"/></svg>`;
+const START = () => [
+  { id: 'cat', n: 'spring-catalogue', group: 8, last: 'Imogen: Great. Then I send everything...', t: '9:14 am', un: 0 }, { id: 'ware', n: 'warehouse', group: 14, last: 'Tom: Bay 5 is free from the 25th.', t: '9:02 am', un: 3 },
+  { id: 'malik', n: 'Malik Osei', p: 'malik', last: 'Good, then I am for them.', t: '8:40 am', un: 1 }, { id: 'all', n: 'everybody', group: 46, last: 'Priya: The office is closed on Friday.', t: 'Sun', un: 12, mute: 'always', at: true },
+  { id: 'fair', n: 'trade-fair-2027', group: 5, own: true, last: 'You: Stand 14 is ours.', t: 'Fri', un: 0 }, { id: 'rosa', n: 'Rosa Lind', p: 'rosa', last: 'You: Thank you, Rosa.', t: 'Fri', un: 0 }];
+let C = START(), open = 'cat', heir = ''; const pop = $('#notes'), of = (id) => C.find((c) => c.id === id), name = (c) => (c.group ? '#' : '') + c.n;
+const UNTIL = { hour: 'until 10:20 am', tomorrow: 'until tomorrow, 9:00 am', always: 'until you turn it back on' };
+function draw() {
+  $('#chats').innerHTML = C.map((c) => `<li><button data-id="${c.id}" class="${c.mute ? 'is-quiet' : c.un ? 'new' : ''}" ${c.id === open ? 'aria-current="true"' : ''}>${c.p ? face(c.p) : `<span class="ui-avatar ui-avatar--square">${ui.icon('hash', 'sm')}</span>`}<span class="ui-two"><b>${c.n}</b><small>${esc(c.last)}</small></span><span class="end"><span>${c.mute ? off('ui-icon--sm') + '<span class="ui-sr">Muted</span>' : ''}${c.t}</span><span>${c.at ? '<span class="ui-count ui-count--accent" aria-label="You were mentioned">@</span>' : ''}${c.un && !c.mute ? `<span class="ui-count ${c.level === 'names' ? '' : 'ui-count--accent'}">${c.un}</span>` : ''}</span></span></button></li>`).join('');
+  const c = of(open); $('#title').textContent = name(c); $('#sub').textContent = c.group ? `${c.group} people` : 'Works on lighting orders'; const b = $('#bell');
+  b.innerHTML = c.mute ? `${off()}Muted` : c.level === 'names' ? `${ui.icon('at')}Mentions only` : `${ui.icon('bell')}All messages`; b.setAttribute('aria-label', `Notifications: ${b.textContent}`);
+}
+function panel() { const c = of(open);
+  pop.innerHTML = `<h2>Notifications</h2>${c.mute ? `<div class="now"><p>Muted ${UNTIL[c.mute]}.</p><button class="ui-btn ui-btn--sm" data-mute="">Turn on</button></div>` : ''}
+    ${c.group ? `<fieldset class="ui-choices" style="margin-top:12px"><legend class="ui-sr">Tell me about</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="lv" value="all" ${c.level !== 'names' ? 'checked' : ''}><span class="ui-choice__text"><span>Every message</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="lv" value="names" ${c.level === 'names' ? 'checked' : ''}><span class="ui-choice__text"><span>Only when I am mentioned</span><span class="ui-small ui-muted">The rest is counted, without a sound</span></span></label></fieldset>` : ''}
+    ${c.mute ? '' : `<h3>Mute</h3><div class="for"><button class="ui-btn ui-btn--ghost" data-mute="hour">For 1 hour<small>10:20 am</small></button><button class="ui-btn ui-btn--ghost" data-mute="tomorrow">Until tomorrow<small>9:00 am</small></button><button class="ui-btn ui-btn--ghost" data-mute="always">Until I turn it back on</button></div>`}
+    ${c.group ? '<hr class="ui-divider"><div class="for"><button class="ui-btn ui-btn--ghost" data-leave style="justify-content:flex-start;color:var(--bad)"><i data-ui-icon="logout"></i>Leave this conversation</button></div>' : ''}`; }
+function mute(v, quiet) { const c = of(open), was = c.mute; c.mute = v; draw(); if (!quiet) ui.toast(v ? `${name(c)} is muted ${UNTIL[v]}` : `Notifications for ${name(c)} are on`, { action: 'Undo', onAction() { c.mute = was; draw(); } }); }
+function ask() { const c = of(open); heir = ''; $('#leave-h').textContent = `Leave ${name(c)}?`; $('#go').hidden = false;
+  $('#leave-b').innerHTML = c.own ? `<p>You run this conversation. Choose who takes over, then you can leave.</p><div class="ui-field"><label class="ui-label" for="heir">New owner</label><span class="ui-select"><select id="heir"><option value="">Choose a person</option>${['malik', 'priya', 'rosa', 'tom'].map((p) => `<option>${P[p][0]}</option>`).join('')}</select></span><p class="ui-error" id="heir-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who runs it after you</span></p></div>`
+    : `<p>You get no more messages from it, and it goes from your list. No note is posted. Only Rosa Lind, who runs it, can see that you left.</p><p>It is open to everybody here, so you can join again at any time.</p>`; ui.open('leave', $('#bell')); }
+$('#go').onclick = () => { const c = of(open), h = $('#heir'); if (h && !h.value) { h.setAttribute('aria-invalid', 'true'); $('#heir-e').hidden = false; return h.focus(); } const old = [...C], i = C.indexOf(c); ui.close('leave'); C = C.filter((x) => x !== c); open = (C[i] ?? C[i - 1]).id; draw(); feedOf(); setTimeout(() => $('#chats [aria-current]')?.focus(), 30);
+  ui.toast(`You left ${name(c)}${h ? `. ${h.value} runs it now` : ''}`, { action: 'Undo', ms: 10000, onAction() { C = old; open = c.id; draw(); feedOf(); } }); };
+$('#rather').onclick = () => { ui.close('leave'); mute('always'); };
+function feedOf() { const c = of(open), S = { ware: ['tom', 'Bay 5 is free from the 25th.'], malik: ['malik', 'Good, then I am for them.'], all: ['priya', 'The office is closed on Friday.'], fair: ['me', 'Stand 14 is ours.'], rosa: ['me', 'Thank you, Rosa.'] }[c.id]; $('#feed').innerHTML = rows(S ? [{ id: 900, p: S[0], d: '2026-12-28', t: c.t.includes('m') ? c.t : '9:00 am', x: S[1] }] : M.slice(-7)); toEnd($('#feed')); c.un = 0; c.at = false; draw(); }
+document.addEventListener('click', (e) => { if (e.target.closest?.('#bell')) panel(); }, true);
+pop.addEventListener('change', (e) => { of(open).level = e.target.value; draw(); ui.say('Saved'); });
+pop.addEventListener('click', (e) => { const b = e.target.closest('[data-mute], [data-leave]'); if (!b) return; ui.hide(pop); if ('leave' in b.dataset) ask(); else { mute(b.dataset.mute); $('#bell').focus(); } });
+$('#chats').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; open = b.dataset.id; feedOf(); $('#split').classList.remove('is-list'); (small() ? $('#back') : $('#chats [aria-current]')).focus(); });
+$('#back').onclick = () => { $('#split').classList.add('is-list'); $('#chats [aria-current]').focus(); };
+$('.test').addEventListener('click', (e) => { const k = e.target.dataset.try; if (!k) return; const c = of(open), at = k === 'name', p = c.p ?? 'rosa', x = at ? 'Imogen, can you look at page 12?' : 'The new swatches are on your desk.'; $('#feed').insertAdjacentHTML('beforeend', row({ id: Date.now(), p, t: '9:21 am', x })); toEnd($('#feed')); c.last = (c.p ? '' : P[p][0].split(' ')[0] + ': ') + x; c.t = '9:21 am'; draw();
+  const alert = !c.mute && (at || c.level !== 'names'); ui.toast(alert ? `${P[p][0]} in ${name(c)}: ${x}` : c.mute ? 'No alert: the conversation is muted' : 'No alert: you asked for mentions only', { replace: true, kind: alert ? 'info' : undefined }); });
+document.addEventListener('ui:state', () => { const s = ui.state; C = START(); open = s === 'you-run-it' ? 'fair' : 'cat'; if (s === 'muted') of('cat').mute = 'hour'; if (s === 'mentions-only') of('cat').level = 'names'; $('#split').classList.toggle('is-list', s === 'left'); feedOf();
+  if (s === 'left') { C = C.filter((c) => c.id !== 'cat'); open = 'ware'; feedOf(); ui.toast('You left #spring-catalogue', { action: 'Undo', ms: 0, onAction() { C = START(); open = 'cat'; feedOf(); } }); } else setTimeout(() => { if (s === 'leaving' || s === 'you-run-it') ask(); else $('#bell').click(); }, 60); });
+</script>
+</body>
+</html>

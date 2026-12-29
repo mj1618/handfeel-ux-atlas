@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop a file, get a file</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+.tool { padding: 24px; } .tool .ui-drop { min-height: 340px; align-content: center; justify-content: center; } .tool .ui-drop .ui-icon { width: 32px; height: 32px; } .tool .ui-drop b { font-size: 20px; line-height: 28px; } .drop__try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 16px; }
+.work { display: grid; place-items: center; align-content: center; gap: 16px; min-height: 396px; text-align: center; } .work progress { width: min(320px, 100%); } .work[hidden], .done[hidden] { display: none; }
+.done { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 32px; }
+.look { position: relative; height: 460px; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); } .look img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .look img.new { clip-path: inset(0 0 0 var(--x, 50%)); } .look::after { content: ""; position: absolute; inset-block: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: var(--strong); pointer-events: none; }
+.look b { position: absolute; bottom: 12px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-weight: var(--fw-medium); pointer-events: none; } .look b:first-of-type { left: 12px; } .look b:last-of-type { right: 12px; }
+.look input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .look i { position: absolute; top: 50%; left: var(--x, 50%); width: 40px; height: 40px; margin: -20px; display: grid; place-items: center; border-radius: 50%; background: var(--strong); color: var(--on-strong); pointer-events: none; } .look input:focus-visible ~ i { outline: 3px solid var(--accent); outline-offset: 2px; }
+.res { display: grid; gap: 20px; align-content: start; } .res h2 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .res__set { display: grid; gap: 18px; padding-block: 20px; border-block: 1px solid var(--line); } .res .ui-segment { display: flex; } .res .ui-segment button { flex: 1; } .grp { display: grid; gap: 6px; } .grp > span:first-child { font-weight: var(--fw-medium); }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; } .how h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 4px; } .how p { color: var(--text-muted); }
+@media (max-width: 860px) { .tool { padding: 16px; } .tool .ui-drop { min-height: 260px; } .done { grid-template-columns: minmax(0, 1fr); gap: 20px; } .look { height: 300px; } .how { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>Make a photo smaller</h1><p>Drop in a photo of a receipt, take out a file small enough to email. Free, without an account.</p></div>
+  <section class="tool" id="tool" aria-label="Photo tool">
+    <div id="start">
+      <div class="ui-alert ui-alert--bad" id="err" role="alert" hidden style="margin-bottom:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="errt"></p><p id="errp"></p></div></div>
+      <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop a photo here</b><span>or choose one. JPG, PNG or WebP, up to 25 MB</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a photo"></label>
+      <div class="drop__try"><span class="ui-muted">No photo at hand?</span><button class="ui-btn" type="button" id="try"><i data-ui-icon="receipt"></i>Try it with a receipt</button></div>
+    </div>
+    <div class="work" id="work" hidden><p class="ui-strong" id="workt">Making it smaller</p><progress class="ui-progress" id="bar" max="100" value="0" aria-label="Making the photo smaller"></progress><button class="ui-btn" type="button" id="stop">Cancel</button></div>
+    <div class="done" id="done" hidden>
+      <div class="look" id="look"><img class="old" id="old" alt="The photo before"><img class="new" id="new" alt="The photo after"><b>Before</b><b>After</b><input type="range" id="wipe" min="0" max="100" value="50" aria-label="Compare before and after"><i><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></i></div>
+      <div class="res"><div><h2 id="size" tabindex="-1"></h2><p class="ui-muted" id="sub" role="status"></p></div>
+        <div class="res__set">
+          <div class="grp"><span id="kl">Save as</span><span class="ui-segment" role="group" aria-labelledby="kl" id="kind"><button type="button" aria-pressed="true" data-value="jpeg">JPG</button><button type="button" aria-pressed="false" data-value="webp">WebP</button><button type="button" aria-pressed="false" data-value="png">PNG</button></span></div>
+          <div class="ui-field" id="qw"><label class="ui-label" for="q">Quality <output for="q" data-text="{}%" class="ui-label__hint"></output></label><input class="ui-range" type="range" id="q" min="10" max="100" step="5" value="70"></div>
+          <div class="ui-field"><label class="ui-label" for="side">Longest side</label><span class="ui-select"><select id="side"><option value="0">As it is</option><option value="1600" selected>1600 pixels, good for email</option><option value="1000">1000 pixels, good for a website</option></select></span></div>
+        </div>
+        <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="get"><i data-ui-icon="download"></i><span id="gett">Download</span></button>
+        <button class="ui-btn ui-btn--block" type="button" id="again">Do another photo</button></div>
+    </div>
+  </section>
+  <p class="fine safe" style="margin-top:12px"><i data-ui-icon="lock sm"></i>Your photo stays on this device. The work is done in your browser.</p>
+  <div class="how"><section><h2>Which format?</h2><p>JPG for photos and email. WebP is smaller, for websites. PNG keeps every dot, so it is often larger.</p></section><section><h2>Can you still read it?</h2><p>Drag the line over the small print. If a total is hard to read, raise the quality.</p></section><section><h2>Many receipts?</h2><p>Use <a class="ui-link" href="#x">Receipts to PDF</a>. It takes 20 files at once.</p></section></div>
+  <section class="next"><div><h2>Or never file a receipt again</h2><p>Take a photo with Pennyline and it reads the shop, the date and the GST.</p></div><a class="ui-btn" href="#x">Try Pennyline free for 30 days</a></section>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<script>
+const $ = id => document.getElementById(id), kb = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1000)) + ' KB';
+let src = null, name = '', was = 0, out = null, run = 0, type = 'jpeg', urls = [];
+const view = v => { for (const k of ['start', 'work', 'done']) $(k).hidden = k !== v; };
+const url = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+/* The example: a receipt on a table, drawn here */
+async function sample() {
+  const c = document.createElement('canvas'), w = c.width = 1800, h = c.height = 2200, g = c.getContext('2d'); let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  g.fillStyle = 'rgb(134,98,66)'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.strokeStyle = `rgba(${r() < .5 ? '70,44,24' : '188,146,104'},${r() * .22})`; g.lineWidth = 1 + r() * 7; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + r() * 40, w * .6, y - r() * 40, w, y + r() * 30); g.stroke(); }
+  g.save(); g.translate(w / 2, h / 2); g.rotate(-.045); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 60; g.shadowOffsetY = 24; g.fillStyle = 'rgb(250,248,242)'; g.fillRect(-520, -920, 1040, 1840); g.shadowColor = 'transparent';
+  g.fillStyle = 'rgb(38,36,34)'; g.textAlign = 'center'; g.font = '700 68px monospace'; g.fillText('HARBOUR STREET', 0, -780); g.fillText('HARDWARE', 0, -700); g.font = '36px monospace'; g.fillText('14 Harbour Street', 0, -630); g.fillText('Tax receipt 20418', 0, -580); g.fillText('28 Dec 2026   10:42', 0, -530);
+  const rows = [['Paint, white 4 L', '62.90'], ['Roller set', '18.50'], ['Masking tape x 3', '14.85'], ['Drop sheet', '9.95'], ['Sandpaper, 120', '6.40'], ['Brush 50 mm', '12.20'], ['Filler 450 g', '8.75']]; g.font = '42px monospace'; rows.forEach((a, i) => { const y = -400 + i * 86; g.textAlign = 'left'; g.fillText(a[0], -440, y); g.textAlign = 'right'; g.fillText(a[1], 440, y); });
+  g.fillRect(-440, 220, 880, 3); g.font = '700 60px monospace'; g.textAlign = 'left'; g.fillText('TOTAL', -440, 310); g.textAlign = 'right'; g.fillText('$133.55', 440, 310); g.font = '36px monospace'; g.fillText('$12.14', 440, 380); g.textAlign = 'left'; g.fillText('GST included', -440, 380); let x = -380; while (x < 380) { const b = 3 + Math.floor(r() * 4) * 4; g.fillRect(x, 540, b, 180); x += b + 4 + Math.floor(r() * 3) * 4; } g.restore();
+  const d = g.getImageData(0, 0, w, h), a = d.data; for (let i = 0; i < a.length; i += 4) { const n = (r() - .5) * 22; a[i] += n; a[i + 1] += n; a[i + 2] += n; } g.putImageData(d, 0, 0);
+  const b = await new Promise(f => c.toBlob(f, 'image/jpeg', .97)); return new File([b], 'receipt-hardware.jpg', { type: 'image/jpeg' });
+}
+const bad = (t, p) => { view('start'); $('drop').classList.add('is-bad'); $('err').hidden = false; $('errt').textContent = t; $('errp').textContent = p; };
+const okay = () => { $('err').hidden = true; $('drop').classList.remove('is-bad'); };
+async function take(f) {
+  okay(); const me = ++run; if (!f) return;
+  if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) return bad(`${f.name} is not a photo this tool can read`, /pdf$/i.test(f.name) ? 'For a PDF use Smaller PDF. Here it has to be a JPG, PNG or WebP.' : 'Save it as JPG, PNG or WebP and drop it again.');
+  if (f.size > 25e6) return bad(`${f.name} is ${kb(f.size)}. The limit is 25 MB`, 'Take the photo again with a lower setting, or crop it first.');
+  view('work'); $('bar').value = 15; name = f.name.replace(/\.\w+$/, ''); was = f.size; urls.forEach(URL.revokeObjectURL); urls = []; const u = url(f), img = new Image(); img.src = u;
+  try { await img.decode(); } catch { return me === run && bad(`${f.name} could not be opened`, 'The file may be damaged. Try a copy of it.'); }
+  for (const p of [40, 65, 85]) { await new Promise(r => setTimeout(r, 180)); if (me !== run) return; $('bar').value = p; }
+  src = await createImageBitmap(img); $('old').src = u; await make(true); if (me !== run) return; view('done'); ui.settle($('done')); $('size').focus({ preventScroll: true });
+}
+let job = 0;
+async function make() {
+  const me = ++job; $('qw').hidden = type === 'png'; $('get').setAttribute('aria-busy', true); const max = +$('side').value, k = max ? Math.min(1, max / Math.max(src.width, src.height)) : 1, c = document.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k); const g = c.getContext('2d'); if (type === 'jpeg') { g.fillStyle = 'white'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(src, 0, 0, c.width, c.height);
+  const b = await new Promise(r => c.toBlob(r, 'image/' + type, $('q').value / 100)); if (me !== job || !b) return; $('get').removeAttribute('aria-busy'); out = b; $('new').src = url(b); const less = Math.round((1 - b.size / was) * 100), ext = type === 'jpeg' ? 'JPG' : type === 'png' ? 'PNG' : 'WebP';
+  $('size').textContent = less > 0 ? `${less}% smaller` : 'Not smaller this way'; $('sub').textContent = `${kb(was)} is now ${kb(b.size)}, ${c.width} by ${c.height} pixels.` + (less > 0 ? '' : ' Choose JPG or a lower quality.'); $('gett').textContent = `Download ${ext}, ${kb(b.size)}`;
+}
+$('file').addEventListener('change', () => { take($('file').files[0]); $('file').value = ''; });
+$('try').onclick = async () => { view('work'); $('bar').value = 5; const f = await sample(); take(f); };
+$('stop').onclick = () => { run++; view('start'); $('try').focus(); }; $('again').onclick = () => { run++; okay(); view('start'); ui.settle($('start')); $('file').focus(); };
+$('wipe').oninput = () => $('look').style.setProperty('--x', $('wipe').value + '%'); $('q').addEventListener('input', make); $('side').onchange = make; $('kind').addEventListener('ui:change', e => { type = e.detail.value; make(); });
+$('get').onclick = () => { if ($('get').getAttribute('aria-busy')) return; const a = document.createElement('a'), n = `${name}-small.${type === 'jpeg' ? 'jpg' : type}`; a.href = url(out); a.download = n; a.click(); ui.toast(n + ' downloaded'); };
+document.addEventListener('ui:state', async () => { const s = ui.state; if (s === 'result') { view('work'); take(await sample()); } if (s === 'working') { view('work'); $('bar').value = 65; } if (s === 'error') bad('invoice-2046.pdf is not a photo this tool can read', 'For a PDF use Smaller PDF. Here it has to be a JPG, PNG or WebP.'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire, one question per screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:600px;margin:0 auto;padding:var(--sp-8) var(--sp-4) var(--sp-12);display:grid;gap:var(--sp-6)}
+.page>*{min-width:0}
+.top{display:flex;align-items:center;gap:var(--sp-3)}.top progress{flex:1;min-width:0}
+h1{font-size:var(--fs-24);line-height:1.3;margin:0}h1:focus{outline:none}
+.q p{margin:0 0 var(--sp-2)}
+.ans{display:grid;gap:var(--sp-3)}
+.ans button{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;min-height:60px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-press);border-radius:var(--r-lg);background:var(--surface);font:inherit;font-size:var(--fs-16);color:var(--text);cursor:pointer}
+.ans button:hover{background:var(--wash-1)}
+.ans button[aria-checked=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--wash-accent)}
+.ans kbd{margin-left:auto}
+.band{display:grid;gap:var(--sp-2)}
+.scale{display:grid;grid-template-columns:6fr 6fr 5fr 5fr;gap:2px;position:relative;padding-top:22px}
+.scale i{height:12px;background:var(--surface-2)}.scale i.on{background:var(--accent)}
+.scale b{position:absolute;top:0;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.bands{display:grid;grid-template-columns:6fr 6fr 5fr 5fr;gap:2px;font-size:var(--fs-12);color:var(--text-muted)}
+.big{font-size:var(--fs-32);line-height:1.1;font-weight:var(--fw-strong);margin:0}
+@media(max-width:640px){.page{padding-top:var(--sp-5)}.ans kbd{display:none}}
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<script>
+const $ = s => document.querySelector(s)
+const Q = ['getting dressed', 'sitting for half an hour', 'standing long enough to cook', 'walking to the shops', 'lifting a full shopping bag', 'sleeping through the night', 'doing your work or housework']
+const A = ['Not at all', 'A little', 'Quite a lot', 'Completely']
+const BAND = [[0, 5, 'Little trouble', 'Keep moving. No need to change anything.'], [6, 11, 'Some trouble', 'Exercises usually help. We talk about them at your visit.'], [12, 16, 'A lot of trouble', 'Your doctor looks at this today and may change your treatment.'], [17, 21, 'Severe trouble', 'We call you today to bring your visit forward.']]
+let at = -1, a = Array(8).fill(null), back = false
+const sum = () => a.slice(0, 7).reduce((x, y) => x + y, 0), page = $('#page')
+const head = n => `<div class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${n - 1}" aria-label="Back">${ui.icon('arrow-left')}</button><progress class="ui-progress" max="8" value="${n}" aria-label="Progress"></progress><span class="ui-small ui-num">${n + 1} of 8</span></div>`
+function draw(focus = true) {
+  if (at === -1) page.innerHTML = `<h1 tabindex="-1">How much does your back stop you?</h1><p style="margin:0">8 short questions, about 2 minutes. Think of the past 7 days.</p><p style="margin:0" class="ui-muted">Dr Nwosu reads your answers before your visit on Monday 28 December at 10:20 am.</p><div><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="0">Start</button></div>`
+  else if (at < 7) page.innerHTML = head(at) + `<div class="q"><p class="ui-muted">In the past 7 days, how much did your back stop you from</p><h1 tabindex="-1" id="qh">${Q[at]}?</h1></div><div class="ans" role="radiogroup" aria-labelledby="qh">${A.map((t, i) => `<button role="radio" aria-checked="${a[at] === i}" data-a="${i}"><span>${t}</span><kbd class="ui-kbd" aria-hidden="true">${i + 1}</kbd></button>`).join('')}</div>`
+  else if (at === 7) page.innerHTML = head(7) + `<div class="q"><p class="ui-muted">A safety question. It does not count in the score.</p><h1 tabindex="-1" id="qh">Do you have new numbness around your bottom, or new trouble passing urine?</h1></div><div class="ans" role="radiogroup" aria-labelledby="qh"><button role="radio" aria-checked="${a[7] === 0}" data-a="0"><span>No</span><kbd class="ui-kbd" aria-hidden="true">1</kbd></button><button role="radio" aria-checked="${a[7] === 1}" data-a="1"><span>Yes</span><kbd class="ui-kbd" aria-hidden="true">2</kbd></button></div>`
+  else if (at === 8) page.innerHTML = `<div><button class="ui-btn ui-btn--ghost" data-go="7">${ui.icon('arrow-left')}Back</button></div><h1 tabindex="-1">Check your answers</h1><dl class="ui-dl ui-dl--rows">${Q.map((q, i) => `<div><dt>${q[0].toUpperCase() + q.slice(1)}</dt><dd>${a[i] === null ? '<span class="ui-muted">No answer</span>' : A[a[i]]}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="${i}" aria-label="Change: ${q}">Change</button></div>`).join('')}<div><dt>Numbness or trouble passing urine</dt><dd>${a[7] ? 'Yes' : 'No'}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" data-edit="7" aria-label="Change: numbness">Change</button></div></dl><div><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="9">Send answers</button></div>`
+  else if (at === 9) { const s = sum(), b = BAND.find(x => s <= x[1]), i = BAND.indexOf(b)
+    page.innerHTML = `<p class="ui-muted" style="margin:0">Sent to Dr Nwosu, today 9:42 am</p><h1 tabindex="-1">${b[2]}</h1><p style="margin:0">${b[3]}</p><div class="band"><p class="big ui-num">${s} <span class="ui-muted" style="font-size:var(--fs-16);font-weight:400">of 21</span></p><div class="scale" aria-hidden="true"><b style="left:${(s + .5) / 22 * 100}%">${s}</b>${BAND.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class="bands">${BAND.map(x => `<span>${x[0]} to ${x[1]}</span>`).join('')}</div></div><p style="margin:0">Last time, 7 December: <b>16</b>. ${s < 16 ? `That is ${16 - s} points better.` : s > 16 ? `That is ${s - 16} points worse.` : 'No change.'}</p><p class="ui-small ui-muted" style="margin:0">A score helps the talk with your doctor. It is not a diagnosis.</p>` }
+  else if (at === 10) page.innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><h1 tabindex="-1" class="ui-alert__title" style="font-size:var(--fs-20)">Call us now. Do not wait for your visit.</h1><p>Numbness or trouble passing urine together with back pain needs to be seen today.</p></div></div><div class="ans"><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="tel:0355501234">${ui.icon('phone')}Call the clinic, 03 5550 1234</a><button class="ui-btn ui-btn--block ui-btn--lg" data-go="7">I pressed the wrong answer</button></div><p class="ui-small ui-muted" style="margin:0">Dr Nwosu has been told. If nobody answers within 5 minutes, call the emergency number.</p>`
+  if (focus) $('h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(page, 250)
+}
+let lock = false
+function answer(i) { if (lock) return; lock = true; a[at] = i; document.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-checked', b.dataset.a == i)); setTimeout(() => { lock = false; at = at === 7 && i === 1 ? 10 : back ? 8 : at + 1; back = false; draw() }, 280) }
+page.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return answer(+b.dataset.a); if (b.dataset.edit) { back = true; at = +b.dataset.edit; draw() } if (b.dataset.go) { back = false; at = +b.dataset.go; draw() } })
+addEventListener('keydown', e => {
+  if (at < 0 || at > 7 || e.metaKey || e.ctrlKey || e.altKey) return
+  const n = at === 7 ? 2 : 4
+  if (/^[1-9]$/.test(e.key) && +e.key <= n) answer(e.key - 1)
+  if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const l = [...document.querySelectorAll('[data-a]')], i = l.indexOf(document.activeElement); l[(i + (e.key === 'ArrowDown' ? 1 : i < 0 ? 0 : -1) + l.length) % l.length].focus() }
+  if (e.key === 'Backspace') { at--; draw() }
+})
+const full = [1, 2, 1, 1, 3, 2, 1, 0]
+if (ui.state === 'default') { at = 3; a = [1, 2, 1, null, null, null, null, null] }
+if (ui.state === 'check') { at = 8; a = full }
+if (ui.state === 'result') { at = 9; a = full }
+if (ui.state === 'urgent') { at = 10; a = [...full.slice(0, 7), 1] }
+draw(false)
+</script>
+</body>
+</html>

@@ -93,3 +93,4 @@ Two columns do not fit. Two tabs, “Answer 1” and “Answer 3”, stand above
 - [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md) in AI assistant pages: A table where the AI fills a whole column, one answer for each row.
+- Alternative to [Side-by-side prompt comparison](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-libraries/prompt-side-by-side.md) in Prompt libraries and playgrounds: The same input goes to two to four prompts or models; the answers stand beside each other.

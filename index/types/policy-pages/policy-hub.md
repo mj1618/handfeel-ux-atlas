@@ -3,7 +3,7 @@
 
 One page lists every policy with its purpose, its readers and its date.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies with more than about five documents, or with customers, partners and developers to serve
@@ -87,6 +87,8 @@ Search, country and reader one below the other, readers as a select. Each row be
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+- Alternative to [Cookies page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/cookies-page.md): Names every cookie by kind, with a Yes or No beside each kind and one Save button.
+- Alternative to [Accessibility statement](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/accessibility-statement.md): What works, what does not yet and what to do instead, and how to tell you.
 
 ## Tested by agents, not by people
 

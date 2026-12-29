@@ -3,7 +3,7 @@
 
 Pick a ready-made text, then press Tab to jump from blank to blank.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers.

@@ -3,7 +3,7 @@
 
 During a call, asks you to check the three details that are old and needed soon.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md
 Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. A profile shows an address from 2021 and one from yesterday alike, so nobody knows which to trust, and customers are asked again for what they just said. Closest: verification cards in call centres (ServiceNow, LeadSquared), which check who is calling, not whether a detail is still true. Here each detail has the date it was last known to be right, and only those both old and soon needed come up. It fails if staff confirm without asking, or if weak reasons teach them to skip it.

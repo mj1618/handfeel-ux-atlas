@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match check before adding a patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:1120px;margin:0 auto;padding:var(--sp-8);display:grid;grid-template-columns:340px minmax(0,1fr);gap:var(--sp-6) var(--sp-10);align-items:start}
+.page>*{min-width:0}.page>h1{grid-column:1/-1;margin:0}
+.m{border:1px solid var(--line);border-radius:var(--r-lg);margin-top:var(--sp-4);overflow:hidden}
+.m__h{padding:var(--sp-3) var(--sp-4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-3);align-items:center}
+.m__h h3{margin:0;font-size:var(--fs-14);font-weight:var(--fw-strong)}
+.m table{width:100%;border-collapse:collapse}
+.m td,.m th{border-top:1px solid var(--line);padding:var(--sp-2) var(--sp-4);text-align:left;font-weight:var(--fw-regular);overflow-wrap:break-word;vertical-align:top}
+.m thead th{font-size:var(--fs-12);color:var(--text-muted)}
+.m td:last-child{white-space:nowrap}.m .same{color:var(--text-muted)}.m .diff{color:var(--warn);font-weight:var(--fw-medium)}
+.m__f{border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-4);display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.m.is-no{color:var(--text-muted)}
+#out h2{margin:0;font-size:var(--fs-16)}#out>p{margin:var(--sp-1) 0 0}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);padding:var(--sp-5) var(--sp-4)}.m td,.m th{padding:var(--sp-2) var(--sp-3)}.m td,.m th{padding-left:var(--sp-2)!important;padding-right:var(--sp-2)!important}.m__f .ui-btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="ui-title">Add a patient</h1>
+  <form id="f" class="ui-fields" autocomplete="off">
+    <div class="ui-field is-half"><label class="ui-label" for="first">First name</label><input class="ui-input" id="first"></div>
+    <div class="ui-field is-half"><label class="ui-label" for="last">Last name</label><input class="ui-input" id="last"></div>
+    <div class="ui-field"><label class="ui-label" for="born">Date of birth</label><input class="ui-input" id="born" inputmode="numeric" placeholder="14/3/1959" aria-describedby="be"><p class="ui-error" id="be" hidden><i data-ui-icon="alert sm"></i><span>Write day, month and year, such as 14/3/1959</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="tel">Mobile <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="tel" inputmode="tel"></div>
+    <div class="ui-field"><label class="ui-label" for="sub">Suburb <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="sub"></div>
+    <div class="ui-field"><button class="ui-btn ui-btn--block" id="add">Add as new patient</button><p class="ui-help" id="why" role="status"></p></div>
+  </form>
+  <section id="out" aria-label="Possible matches"></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), E = ui.escape, V = id => $('#' + id).value.trim()
+const P = [['Rosalind', 'Achterberg', '1959-03-14', '0491 570 156', 'Fitzroy', '40822', '21 Sep 2026'], ['Rosalie', 'Achterberg', '1995-03-14', '0491 570 313', 'Carlton', '40282', '2 Dec 2026'], ['Tomasz', 'Bielak', '1984-08-02', '0491 571 804', 'Brunswick', '38117', '18 Dec 2026'], ['Minh', 'Nguyen', '1968-01-03', '0491 575 789', 'Richmond', '36540', '4 Dec 2026'], ['Minh', 'Nguyen', '2001-07-19', '0491 576 398', 'Richmond', '41011', '22 Aug 2026']].map(([first, last, born, tel, sub, no, seen]) => ({ first, last, born, tel, sub, no, seen }))
+const M = ui.date.MONTHS.map(m => m.slice(0, 3)), nice = i => { const [y, m, d] = i.split('-'); return `${+d} ${M[m - 1]} ${y}` }
+const iso = s => { const m = s.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4}|\d{2})$/); return m && +m[2] < 13 && +m[1] < 32 ? `${m[3].length === 4 ? m[3] : (+m[3] > 26 ? '19' : '20') + m[3]}-${m[2].padStart(2, 0)}-${m[1].padStart(2, 0)}` : '' }
+const lev = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t } } return d[b.length] }
+const near = (a, b) => { a = a.toLowerCase(); b = b.toLowerCase(); return !a ? 0 : a === b ? 1 : lev(a, b) <= 2 || (a.length > 3 && (b.startsWith(a.slice(0, 4)))) ? .6 : 0 }
+const digits = s => s.replace(/\D/g, '')
+function judge(p) {
+  const b = iso(V('born')), swap = b && b.split('-').sort().join() === p.born.split('-').sort().join(), one = b && lev(b, p.born) <= 2
+  const r = [['Name', `${V('first')} ${V('last')}`.trim(), `${p.first} ${p.last}`, .5 * near(V('first'), p.first) + .5 * near(V('last'), p.last), 40], ['Born', b ? nice(b) : '', nice(p.born), b === p.born ? 1 : swap || one ? .5 : 0, 35], ['Mobile', V('tel'), p.tel, digits(V('tel')) === digits(p.tel) ? 1 : 0, 15], ['Suburb', V('sub'), p.sub, near(V('sub'), p.sub), 10]]
+  return { p, r, s: r.reduce((t, x) => t + (x[1] ? x[3] * x[4] : 0), 0), names: near(V('last'), p.last) > 0 && (near(V('first'), p.first) > 0 || b === p.born) || b === p.born && near(V('first'), p.first) > 0 }
+}
+let no = new Set, done = false
+function draw() {
+  if (done) return
+  const ready = V('last') && (V('first') || V('born')), hits = ready ? P.map(judge).filter(h => h.names && h.s >= 34).sort((a, b) => b.s - a.s).slice(0, 5) : []
+  const open = hits.filter(h => h.s >= 55 && !no.has(h.p.no)), full = V('first') && V('last') && iso(V('born'))
+  $('#out').innerHTML = !ready ? `<h2>Already a patient?</h2><p class="ui-muted">Type a name and a date of birth. People who may be the same show here.</p>` : !hits.length ? `<h2>Nobody like this yet</h2><p class="ui-muted">Compared with 6,214 patients, also those who left.</p>` :
+    `<h2>${hits.length === 1 ? '1 patient' : hits.length + ' patients'} may be the same person</h2>` + hits.map(h => { const n = no.has(h.p.no); return `<article class="m ${n ? 'is-no' : ''}"><div class="m__h"><h3>${h.p.first} ${h.p.last}, no. ${h.p.no}</h3>${n ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${h.p.no}">Not the same. Undo</button>` : `<span class="ui-badge ${h.s >= 75 ? 'ui-badge--warn' : ''}">${h.s >= 75 ? 'Very likely the same' : h.s >= 55 ? 'Could be the same' : 'Probably someone else'}</span>`}</div>${n ? '' : `<table><thead><tr><th></th><th>You typed</th><th>In the record</th><th></th></tr></thead><tbody>${h.r.map(x => `<tr><th scope="row" class="ui-muted">${x[0]}</th><td>${E(x[1]) || '<span class="ui-muted">Empty</span>'}</td><td>${x[2]}</td><td class="${!x[1] || x[3] === 1 ? 'same' : 'diff'}">${!x[1] ? '' : x[3] === 1 ? 'Same' : x[3] > 0 ? 'Nearly' : 'Different'}</td></tr>`).join('')}</tbody></table><div class="m__f"><button class="ui-btn ${h === hits[0] && h.s >= 75 ? 'ui-btn--primary' : ''}" data-use="${h.p.no}">Use this record</button><button class="ui-btn" data-no="${h.p.no}">Not the same person</button></div>`}</article>` }).join('')
+  $('#add').setAttribute('aria-disabled', !full || open.length > 0); $('#why').textContent = !full ? 'Needs a first name, last name and date of birth.' : open.length ? `First answer ${open.length === 1 ? 'the match' : `the ${open.length} matches`}${innerWidth < 861 ? ' below' : ' on the right'}.` : 'No open matches. You can add this person.'
+  $('#add').classList.toggle('ui-btn--primary', !!full && !open.length)
+  return { full, open }
+}
+$('#f').addEventListener('input', draw)
+$('#born').addEventListener('blur', () => { const bad = V('born') && !iso(V('born')); $('#be').hidden = !bad; $('#born').setAttribute('aria-invalid', bad); if (!bad && V('born')) { const [y, m, d] = iso(V('born')).split('-'); ui.write($('#born'), `${+d}/${+m}/${y}`) } })
+$('#f').addEventListener('submit', e => { e.preventDefault(); const s = draw(); if (!s) return
+  if (!s.full) return $(['first', 'last', 'born'].map(i => '#' + i).find(i => !$(i).value || i === '#born')).focus()
+  if (s.open.length) { const b = $(`[data-use="${s.open[0].p.no}"]`); b.scrollIntoView({ block: 'center' }); b.focus(); return }
+  end(`${V('first')} ${V('last')} added`, 'Patient no. 41233. Two records can still be joined later if this was a mistake.') })
+function end(t, x) { done = true; $('#f').hidden = true; $('#out').style.gridColumn = '1/-1'; $('#out').innerHTML = `<div class="ui-empty"><h2>${E(t)}</h2><p>${x}</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Add another patient</button></div></div>`; $('#again').focus(); $('#again').onclick = () => location.reload(); ui.say(t) }
+$('#out').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset
+  if (d.no) { no.add(d.no); draw(); ($('[data-no]') || $('#add')).focus() } if (d.undo) { no.delete(d.undo); draw(); $(`[data-no="${d.undo}"]`).focus() }
+  if (d.use) { const p = P.find(p => p.no === d.use); end(`Record of ${p.first} ${p.last} opened`, `Nothing new was added. Last seen ${p.seen}.`) } })
+const S = { empty: ['', '', '', '', ''], 'no-match': ['Imani', 'Sørensen', '9/8/1990', '0491 578 148', 'Preston'], twins: ['Minh', 'Nguyen', '', '', 'Richmond'] }[ui.state] || ['Rosalin', 'Achterberg', '14/3/1959', '0491 570 156', '']
+;['first', 'last', 'born', 'tel', 'sub'].forEach((k, i) => $('#' + k).value = S[i]); if (ui.state === 'answered') { no.add('40822'); no.add('40282') } draw()
+</script>
+</body>
+</html>

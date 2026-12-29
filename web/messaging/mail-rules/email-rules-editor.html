@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email rules editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .rules { display: grid; gap: 2px; margin: 0 0 var(--sp-3); }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); position: relative; }
+  .rule:hover { background: var(--wash-1); } .rule[aria-current="true"] { background: var(--wash-accent); }
+  .rule__go { min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; outline: 0; }
+  .rule__go::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .rule__go:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rule__go b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .rule__go small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .rule .ui-switch { position: relative; z-index: 1; }
+  .ed { display: grid; gap: var(--sp-5); min-width: 0; }
+  .ed__top { display: flex; align-items: end; gap: var(--sp-2); } .ed__top .ui-field { flex: 1; min-width: 0; }
+  .sent { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 10px; font-weight: var(--fw-strong); } .sent .ui-select { font-weight: var(--fw-regular); }
+  .lines { display: grid; gap: 8px; margin-bottom: 6px; }
+  .line { display: grid; grid-template-columns: 132px 172px minmax(0, 1fr) 36px; gap: 8px; align-items: center; } .line--act { grid-template-columns: 196px minmax(0, 1fr) 36px; }
+  .line .ui-select, .line .ui-select > select { width: 100%; }
+  .check { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .check__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface-2); }
+  .hit { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; }
+  .hit > * { min-width: 0; overflow-wrap: anywhere; } .hit time { color: var(--text-muted); } .hit small { grid-column: 2 / -1; font-size: var(--fs-13); color: var(--warn); }
+  .foot { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; } .foot .ui-choice { flex: 1 1 260px; }
+  .back { display: none; }
+  @media (max-width: 860px) {
+    .two { display: block; } .is-open .side, .two:not(.is-open) .ed { display: none; } .back { display: inline-flex; margin-left: -8px; justify-self: start; } .is-editing .head { display: none; }
+    .line { grid-template-columns: 1fr 1fr 44px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .line > :nth-child(3) { grid-column: 1 / 3; } .line > :last-child { grid-column: 3; grid-row: 1; } .line--one > :nth-child(2) { grid-column: 2; } 
+    .line--act { grid-template-columns: minmax(0, 1fr) 44px; } .line--act > :nth-child(2) { grid-column: 1; grid-row: 2; }
+    .hit { grid-template-columns: minmax(0, 1fr) auto; } .hit > span { grid-column: 1; } .hit time { grid-column: 2; grid-row: 1; } .hit small { grid-column: 1 / -1; }
+    .foot .ui-btn--primary { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <div class="head"><h1>Rules for incoming mail</h1><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New rule</button></div>
+  <div class="two" id="two">
+    <section class="side" aria-label="Your rules">
+      <ol class="rules plain" id="rules"></ol>
+      <p class="note" id="order">Rules run from top to bottom on every new message.</p>
+    </section>
+    <section class="ed" id="ed" aria-label="Rule"></section>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No rules yet</h3><p>A rule sorts, forwards or deletes mail as it comes in, so you do not have to.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">New rule</button></div></div>
+</main>
+<script>
+(() => {
+  // the same mailbox in every option: Nora Whitfield, office manager at Harlow Supplies
+  const MAIL = [
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Order #4182: when will the chairs arrive?', '9:12 am', 0],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Invoice TP-3381 for December', '8:40 am', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delivered: 4 parcels to Geelong', '8:05 am', 0],
+    ['Officemart', 'offers@officemart.example', 'Up to 40% off desks until Thursday', '7:30 am', 0],
+    ['Priya Raman', 'priya@harlow.example', 'Roster for January', 'Sun', 1],
+    ['Telford Paper', 'billing@telfordpaper.example', 'Reminder: invoice TP-3290 is due on 4 January', 'Sun', 0],
+    ['Brightwater Energy', 'accounts@brightwater.example', 'Your invoice for November', 'Sat', 1],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Out for delivery: 4 parcels to Geelong', 'Sat', 0],
+    ['Tom Ashdown', 'tom@kingsleyrowe.example', 'Quote for 24 sit-stand desks', 'Fri', 1],
+    ['Telford Paper', 'orders@telfordpaper.example', 'We have packed your order TP-9914', 'Thu', 0],
+    ['Officemart', 'offers@officemart.example', 'Last chance: free delivery on chairs', 'Thu', 0],
+    ['Cleanline Services', 'office@cleanline.example', 'Invoice 7715, window cleaning', 'Wed', 1],
+    ['Dana Whitlock', 'dana@banksiadental.example', 'Re: Invoice INV-2046, wrong company name', 'Wed', 0],
+    ['Northline Freight', 'updates@northlinefreight.example', 'Delayed: 1 parcel to Ballarat', 'Tue', 0],
+  ].map(([name, addr, subject, when, file], id) => ({ id, name, addr, subject, when, file: !!file }));
+  const esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const $ = (id) => document.getElementById(id);
+  const FIELDS = { from: 'From', subject: 'Subject', words: 'Any part', file: 'Attachment' };
+  const OPS = { has: 'contains', is: 'is exactly', not: 'does not contain' };
+  const ACTS = { move: 'Move to folder', label: 'Add label', read: 'Mark as read', star: 'Add a star', forward: 'Forward to', bin: 'Delete' };
+  const FOLDERS = ['Invoices', 'Deliveries', 'Reading', 'Suppliers', 'Archive'], LABELS = ['To pay', 'Urgent', 'Waiting'];
+  let seq = 9, open = 1, draft = null;
+  let rules = [
+    { id: 1, name: 'Supplier invoices', on: true, all: true, conds: [{ f: 'subject', op: 'has', v: 'invoice' }, { f: 'from', op: 'not', v: 'banksiadental' }], acts: [{ a: 'move', v: 'Invoices' }, { a: 'label', v: 'To pay' }], stop: true },
+    { id: 2, name: 'Parcel updates', on: true, all: true, conds: [{ f: 'from', op: 'has', v: 'northlinefreight' }], acts: [{ a: 'move', v: 'Deliveries' }, { a: 'read' }], stop: true },
+    { id: 3, name: 'Offers', on: true, all: false, conds: [{ f: 'from', op: 'has', v: 'offers@' }, { f: 'subject', op: 'has', v: '% off' }], acts: [{ a: 'move', v: 'Reading' }], stop: false },
+    { id: 4, name: 'Everything from Telford Paper', on: true, all: true, conds: [{ f: 'from', op: 'has', v: 'telfordpaper' }], acts: [{ a: 'move', v: 'Suppliers' }], stop: false },
+    { id: 5, name: 'Roster to my phone', on: false, all: true, conds: [{ f: 'subject', op: 'has', v: 'roster' }], acts: [{ a: 'forward', v: 'nora.mobile@harlow.example' }], stop: false },
+  ];
+  const hit = (m, c) => {
+    if (c.f === 'file') return m.file === (c.v !== 'no');
+    const text = { from: `${m.name} ${m.addr}`, subject: m.subject, words: `${m.name} ${m.addr} ${m.subject}` }[c.f].toLowerCase(), v = (c.v || '').trim().toLowerCase();
+    if (!v) return null;
+    return c.op === 'has' ? text.includes(v) : c.op === 'not' ? !text.includes(v) : text === v || m.addr === v || m.subject.toLowerCase() === v;
+  };
+  const fits = (m, r) => { const all = r.conds.map((c) => hit(m, c)).filter((x) => x !== null); return !!all.length && (r.all ? all.every(Boolean) : all.some(Boolean)); };
+  const words = (r) => {
+    const c = r.conds.filter((x) => x.v || x.f === 'file').map((x) => x.f === 'file' ? (x.v === 'no' ? 'no attachment' : 'has an attachment') : `${FIELDS[x.f].toLowerCase()} ${OPS[x.op]} “${x.v}”`).join(r.all ? ' and ' : ' or ');
+    const a = r.acts.map((x) => ({ move: `move to ${x.v}`, label: `label ${x.v}`, read: 'mark as read', star: 'star', forward: `forward to ${x.v || '...'}`, bin: 'delete' })[x.a]).join(', ');
+    return c ? `${c[0].toUpperCase()}${c.slice(1)}: ${a}` : 'Not finished';
+  };
+  const select = (name, map, v, label) => `<span class="ui-select"><select data-k="${name}" aria-label="${label}">${Object.entries(map).map(([k, t]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></span>`;
+  const same = (list) => Object.fromEntries(list.map((x) => [x, x]));
+
+  function drawRules() {
+    $('rules').innerHTML = rules.map((r) => `<li class="rule" data-id="${r.id}"${draft && draft.id === r.id ? ' aria-current="true"' : ''}><button class="rule__go" data-open><b>${esc(r.name)}</b><small>${esc(words(r))}</small></button><input class="ui-switch" type="checkbox" role="switch" aria-label="${esc(r.name)} is on"${r.on ? ' checked' : ''}></li>`).join('');
+  }
+  function drawEditor() {
+    const r = draft, at = rules.findIndex((x) => x.id === r.id), isNew = at < 0;
+    $('ed').innerHTML = `<button class="ui-btn ui-btn--ghost back" data-do="back">${ui.icon('chevron-left')}All rules</button>
+      <div class="ed__top"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="${esc(r.name)}" placeholder="Supplier invoices"></div>
+      ${isNew ? '' : `<button class="ui-btn ui-btn--icon ui-btn--lg" data-do="up" aria-label="Run earlier" data-ui-tip="Run earlier"${at ? '' : ' disabled'}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--icon ui-btn--lg" data-do="down" aria-label="Run later" data-ui-tip="Run later"${at < rules.length - 1 ? '' : ' disabled'}>${ui.icon('arrow-down')}</button><button class="ui-btn ui-btn--icon ui-btn--lg" data-do="del" aria-label="Delete rule" data-ui-tip="Delete rule">${ui.icon('trash')}</button>`}</div>
+      <div><div class="sent">When ${select('all', { true: 'all', false: 'any' }, String(r.all), 'All or any')} of these are true</div>
+      <div class="lines">${r.conds.map((c, i) => `<div class="line${c.f === 'file' ? ' line--one' : ''}" data-c="${i}">${select('f', FIELDS, c.f, 'Part of the message')}${c.f === 'file' ? `${select('v', { yes: 'is there', no: 'is not there' }, c.v === 'no' ? 'no' : 'yes', 'Attachment')}<span></span>` : `${select('op', OPS, c.op, 'How it compares')}<input class="ui-input" data-k="v" aria-label="Words" value="${esc(c.v)}" placeholder="${c.f === 'from' ? 'name or @company.example' : 'words'}">`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="dropc" aria-label="Remove condition"${r.conds.length > 1 ? '' : ' disabled'}>${ui.icon('x', 'sm')}</button></div>`).join('')}</div>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="addc">${ui.icon('plus', 'sm')}Add condition</button></div>
+      <div><div class="sent">Do this</div>
+      <div class="lines">${r.acts.map((a, i) => `<div class="line line--act" data-a="${i}">${select('a', ACTS, a.a, 'Action')}${a.a === 'move' ? select('v', same(FOLDERS), a.v, 'Folder') : a.a === 'label' ? select('v', same(LABELS), a.v, 'Label') : a.a === 'forward' ? `<input class="ui-input" type="email" data-k="v" aria-label="Address" value="${esc(a.v || '')}" placeholder="name@company.example">` : `<span class="note">${a.a === 'bin' ? 'Goes to Deleted and can be brought back for 30 days' : ''}</span>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="dropa" aria-label="Remove action"${r.acts.length > 1 ? '' : ' disabled'}>${ui.icon('x', 'sm')}</button></div>`).join('')}</div>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="adda">${ui.icon('plus', 'sm')}Add action</button></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="stop"${r.stop ? ' checked' : ''}><span class="ui-choice__text"><span>Stop here</span><span class="ui-small ui-muted">Later rules leave these messages alone</span></span></label>
+      <div class="check" id="check"></div>
+      <div class="foot"><label class="ui-choice"><input class="ui-check" type="checkbox" id="past"><span id="past-t"></span></label><button class="ui-btn" data-do="cancel">Cancel</button><button class="ui-btn ui-btn--primary" data-do="save">Save rule</button></div>`;
+    drawCheck();
+  }
+  let more = false;
+  function drawCheck() {
+    const r = draft, list = MAIL.filter((m) => fits(m, r)), at = rules.findIndex((x) => x.id === r.id), before = rules.slice(0, at < 0 ? rules.length : at).filter((x) => x.on && x.stop);
+    const wide = list.length > MAIL.length / 2, show = more ? list : list.slice(0, 4), ready = r.conds.some((c) => c.v || c.f === 'file');
+    $('check').innerHTML = `<div class="check__head"><b>${!ready ? 'Fill in a condition to test the rule' : list.length ? `Fits ${list.length} of your last ${MAIL.length} messages` : `Fits none of your last ${MAIL.length} messages`}</b>${wide ? '<span class="ui-badge ui-badge--warn">Very wide</span>' : ''}</div>${show.map((m) => {
+      const first = before.find((x) => fits(m, x));
+      return `<div class="hit"><span>${esc(m.name)}</span><span>${esc(m.subject)}</span><time>${m.when}</time>${first ? `<small>“${esc(first.name)}” takes this one first</small>` : ''}</div>`;
+    }).join('')}${list.length > 4 ? `<div class="hit"><button class="ui-link" data-do="more">${more ? 'Show fewer' : `Show all ${list.length}`}</button></div>` : ''}`;
+    $('past-t').textContent = list.length ? `Also do this to the ${plural(list.length, 'message')} already here` : 'Also do this to messages already here';
+    $('past').disabled = !list.length;
+  }
+  function edit(r, focus) {
+    draft = JSON.parse(JSON.stringify(r)); more = false;
+    $('two').classList.add('is-open'); $('wrap').classList.add('is-editing'); $('none').hidden = true; $('two').hidden = false;
+    drawRules(); drawEditor(); if (focus) $('nm').focus();
+  }
+  const list = () => { $('two').classList.remove('is-open'); $('wrap').classList.remove('is-editing'); };
+  const fresh = () => ({ id: ++seq, name: '', on: true, all: true, conds: [{ f: 'from', op: 'has', v: '' }], acts: [{ a: 'move', v: 'Invoices' }], stop: false });
+  const isPhone = () => matchMedia('(max-width: 860px)').matches;
+  function settle() { if (rules.length) { edit(rules.find((r) => r.id === open) || rules[0]); if (isPhone()) { list(); } } else { $('two').hidden = true; $('none').hidden = false; $('wrap').classList.remove('is-editing'); $('first').focus(); } }
+
+  $('new').onclick = $('first').onclick = () => edit(fresh(), true);
+  $('rules').onclick = (e) => {
+    const li = e.target.closest('.rule'); if (!li) return; const r = rules.find((x) => x.id === +li.dataset.id);
+    if (e.target.matches('.ui-switch')) { r.on = e.target.checked; if (draft && draft.id === r.id) draft.on = r.on; drawCheck(); ui.toast(r.on ? `“${r.name}” is on` : `“${r.name}” is off. New mail stays in the inbox.`); }
+    else { open = r.id; edit(r); if (isPhone()) document.querySelector('.back').focus(); else document.querySelector(`.rule[data-id="${r.id}"] button`).focus(); }
+  };
+  $('ed').oninput = (e) => {
+    const k = e.target.dataset.k, line = e.target.closest('.line');
+    if (e.target.id === 'nm') draft.name = e.target.value;
+    else if (e.target.id === 'stop') draft.stop = e.target.checked;
+    else if (k === 'v' && line) { (line.dataset.c ? draft.conds[line.dataset.c] : draft.acts[line.dataset.a]).v = e.target.value; e.target.removeAttribute('aria-invalid'); drawCheck(); }
+  };
+  $('ed').onchange = (e) => {
+    const k = e.target.dataset.k, line = e.target.closest('.line');
+    if (!e.target.matches('select')) return;
+    if (k === 'all') { draft.all = e.target.value === 'true'; drawCheck(); return; }
+    const o = line.dataset.c ? draft.conds[line.dataset.c] : draft.acts[line.dataset.a]; o[k] = e.target.value;
+    if (k === 'f') { o.v = o.f === 'file' ? 'yes' : ''; } if (k === 'a') o.v = { move: 'Invoices', label: 'To pay' }[o.a] || '';
+    if (k === 'f' || k === 'a') { const sel = `[data-${line.dataset.c ? 'c' : 'a'}="${line.dataset.c || line.dataset.a}"] [data-k="${k}"]`; drawEditor(); $('ed').querySelector(sel).focus(); } else drawCheck();
+  };
+  $('ed').onclick = (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do, line = b.closest('.line'), at = rules.findIndex((x) => x.id === draft.id);
+    if (d === 'addc') { draft.conds.push({ f: 'subject', op: 'has', v: '' }); drawEditor(); [...$('ed').querySelectorAll('[data-c] select')].at(-2).focus(); }
+    if (d === 'adda') { draft.acts.push({ a: 'read' }); drawEditor(); [...$('ed').querySelectorAll('[data-a] select')].at(-1).focus(); }
+    if (d === 'dropc') { draft.conds.splice(line.dataset.c, 1); drawEditor(); $('ed').querySelector('[data-c] select').focus(); }
+    if (d === 'dropa') { draft.acts.splice(line.dataset.a, 1); drawEditor(); $('ed').querySelector('[data-a] select').focus(); }
+    if (d === 'more') { more = !more; drawCheck(); $('check').querySelector('button').focus(); }
+    if (d === 'up' || d === 'down') { const to = at + (d === 'up' ? -1 : 1); [rules[at], rules[to]] = [rules[to], rules[at]]; drawRules(); drawEditor(); const again = $('ed').querySelector(`[data-do="${d}"]`); (again.disabled ? $('ed').querySelector(`[data-do="${d === 'up' ? 'down' : 'up'}"]`) : again).focus(); ui.say(`Runs as number ${to + 1} of ${rules.length}`); }
+    if (d === 'back' || d === 'cancel') { if (d === 'cancel' && !isPhone()) { open = at < 0 ? open : draft.id; settle(); } else { if (at < 0) draft = null; list(); drawRules(); ($('rules').querySelector('[aria-current] button') || $('new')).focus(); if (!rules.length) settle(); } }
+    if (d === 'del') { const gone = rules[at]; rules.splice(at, 1); open = (rules[at] || rules[at - 1] || {}).id; list(); settle(); ui.toast(`“${gone.name}” deleted. Mail it sorted stays where it is.`, { action: 'Undo', onAction() { rules.splice(at, 0, gone); open = gone.id; settle(); } }); }
+    if (d === 'save') {
+      const empty = [...$('ed').querySelectorAll('input[data-k="v"]')].find((x) => !x.value.trim() || (x.type === 'email' && !/^\S+@\S+\.\S+$/.test(x.value)));
+      if (empty) { empty.setAttribute('aria-invalid', 'true'); empty.focus(); ui.toast(empty.type === 'email' ? 'Write a full address to forward to' : 'Say what to look for, or remove the condition', { kind: 'bad' }); return; }
+      if (!draft.name.trim()) draft.name = words(draft).split(':')[0];
+      const n = $('past').checked ? MAIL.filter((m) => fits(m, draft)).length : 0, r = JSON.parse(JSON.stringify(draft));
+      if (at < 0) rules.push(r); else rules[at] = r; open = r.id; settle();
+      const f = r.acts.find((x) => x.a === 'forward');
+      ui.toast(f ? `Saved. It starts when ${f.v} confirms by email.` : n ? `Saved, and ${plural(n, 'message')} sorted` : 'Saved. It works from the next message on.', { kind: 'good' });
+      document.querySelector(`.rule[data-id="${r.id}"] button`).focus();
+    }
+  };
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'empty') { rules = []; settle(); }
+    else if (ui.state === 'new') edit(fresh());
+    else if (ui.state === 'too-wide') edit({ ...rules[3], name: 'Attachments', all: false, conds: [{ f: 'words', op: 'has', v: 'e' }] });
+    else { settle(); if (ui.state === 'forward') edit(rules[4]); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -94,7 +94,7 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
 - Alternative to [Eligibility checker](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
-- Alternative to [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md) in Job board and careers pages: Jobs picked for you, each with what fits and what does not.
+- Alternative to [Partner application with a check first](https://mj1618.github.io/handfeel-ui-library/index/types/partner-pages/partner-application-page.md) in Partner, sponsor and referral pages: Two questions say at once whether it fits and at which level. Only then come the details.
 
 ## Tested by agents, not by people
 

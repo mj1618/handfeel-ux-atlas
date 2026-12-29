@@ -3,7 +3,7 @@
 
 Settings open in a dialog, and the page behind shows each change at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day.
@@ -87,6 +87,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
+- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
 
 ## Tested by agents, not by people
 

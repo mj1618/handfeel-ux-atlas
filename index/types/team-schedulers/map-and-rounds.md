@@ -3,7 +3,7 @@
 
 Each van’s visits as a numbered line on a map, with its list beside it. New work shows its extra driving.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that drive from customer to customer: repairs, deliveries, home care, cleaning, inspections.

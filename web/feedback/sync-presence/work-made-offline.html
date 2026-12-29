@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline drafts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .win__head { padding-bottom: var(--sp-4); } .net { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-height: 52px; padding: 8px var(--sp-5); border-block: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); } .net > .ui-icon { flex: none; color: var(--warn); } .net p { flex: 1 1 240px; min-width: 0; margin: 0; } .net b { font-weight: var(--fw-strong); } .net.is-on { background: var(--wash-accent); } .net.is-on > .ui-icon { color: var(--accent); } .net.is-quiet { background: var(--surface); color: var(--text-muted); } .net.is-quiet > .ui-icon { color: inherit; }
+  .grp { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: var(--sp-5) var(--sp-5) var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .grp span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .reps { margin: 0; padding: 0; list-style: none; } .reps li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-4); padding: 12px var(--sp-5); border-top: 1px solid var(--line); } .reps li:focus { outline: 0; }
+  .shot { display: block; width: 72px; height: 54px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); } .shot--none { display: grid; place-items: center; }
+  .reps b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .reps p { margin: 0; } .reps .meta { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .state { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-13); line-height: 20px; } .state.is-warn { color: var(--warn); } .state.is-bad { color: var(--bad); } .state.is-quiet { color: var(--text-muted); }
+  .end { display: flex; align-items: center; gap: var(--sp-1); } .reps progress { width: 100%; max-width: 200px; margin-top: 6px; }
+  .keep { margin: 0; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .none { padding: var(--sp-2) var(--sp-5) var(--sp-5); color: var(--text-muted); margin: 0; }
+  .photos { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .photos .ui-btn { height: 54px; }
+  @media (max-width: 640px) { .net, .grp, .reps li, .keep, .none { padding-inline: var(--sp-4); } .net .ui-btn { flex: 1 1 100%; } .reps li { grid-template-columns: 60px minmax(0, 1fr); align-items: start; } .shot { width: 60px; height: 45px; } .end { grid-column: 2; margin-left: -4px; } .win__head .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="win__head"><h1>Site reports</h1><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New report</button></div>
+    <div class="net" id="net-line" role="status"></div>
+    <h2 class="grp" id="kept-h" tabindex="-1">Kept on this device <span id="kept-n"></span></h2><ul class="reps" id="kept"></ul><p class="none" id="kept-none">Nothing is waiting here.</p>
+    <p class="keep" id="keep">Not sent yet, so nobody else can see them. They stay here when you close the browser, until you send or delete them.</p>
+    <h2 class="grp" style="border-top:1px solid var(--line)">Sent</h2><ul class="reps" id="sent"></ul>
+  </div>
+  <div class="try"><span id="try-l">Try it. Internet connection:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="net"><button type="button" aria-pressed="false" data-value="on">On</button><button type="button" aria-pressed="true" data-value="off">Off</button></span></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="edit" data-ui-strict aria-labelledby="edit-h"><form id="f" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-h">New report</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close, it is kept"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="f-t">What is it about?</label><input class="ui-input" id="f-t" autocomplete="off" aria-describedby="f-te" autofocus><p class="ui-error" id="f-te" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, so that you find it again</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-p">Place</label><span class="ui-select"><select id="f-p"><option value="">Choose later</option><option>Front window</option><option>Back wall</option><option>Counter</option><option>Staff room</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="f-n">Notes <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="f-n" rows="3"></textarea></div>
+    <div class="ui-field"><span class="ui-label">Photos</span><div class="photos" id="f-ph"></div></div>
+    <p class="ui-small ui-muted" id="f-kept" role="status"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="f-later">Keep for later</button><button class="ui-btn ui-btn--primary" id="f-go"></button></div></form></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam, on site, where the signal comes and goes. The clock starts at 2:41 pm. */
+const born = performance.now(), clock = () => { const m = 881 + Math.floor((performance.now() - born) / 60000); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+let waits = []; const later = (fn, ms) => waits.push(setTimeout(fn, ms)), calm = () => { waits.forEach(clearTimeout); waits = []; };
+/* Drawn photos: a cracked window, a wall with a mark, a socket. */
+const PIC = { window: '<rect width="72" height="54" fill="oklch(.83 .02 230)"/><rect x="10" y="7" width="52" height="40" fill="oklch(.92 .02 225)" stroke="oklch(.45 .02 240)" stroke-width="3"/><path d="M36 7v40M44 14l6 9-4 6 9 10" fill="none" stroke="oklch(.45 .02 240)" stroke-width="1.500"/>', wall: '<rect width="72" height="54" fill="oklch(.9 .02 80)"/><rect y="44" width="72" height="10" fill="oklch(.62 .05 60)"/><path d="M22 0c4 12-6 18 2 30s4 8 2 14h18c-2-10 6-14 2-26s0-12 2-18z" fill="oklch(.78 .05 75)"/>', socket: '<rect width="72" height="54" fill="oklch(.93 .008 230)"/><rect x="18" y="12" width="36" height="28" rx="3" fill="oklch(.985 .003 230)" stroke="oklch(.7 .01 230)"/><path d="M29 21v6M43 21v6M36 29v5" stroke="oklch(.35 .01 240)" stroke-width="2.500"/>', box: '<rect width="72" height="54" fill="oklch(.88 .01 230)"/><path d="M14 20l22-9 22 9v20l-22 8-22-8z" fill="oklch(.74 .07 70)"/><path d="M14 20l22 8 22-8M36 28v20" fill="none" stroke="oklch(.5 .06 60)" stroke-width="1.500"/>' };
+const shot = (r) => r.pics?.length ? `<svg class="shot" viewBox="0 0 72 54" aria-hidden="true">${PIC[r.pics[0]]}</svg>` : `<span class="shot shot--none" aria-hidden="true">${ui.icon('file')}</span>`;
+const KEPT = () => [
+  { id: 'd3', t: 'Socket by the counter is loose', p: 'Counter', n: '', pics: ['socket'], at: 'Today, 1:52 pm' },
+  { id: 'd2', t: 'Water mark on the wall behind the shelving, about 60 cm wide', p: '', n: 'Dry to the touch.', pics: ['wall', 'wall'], at: 'Today, 11:20 am' },
+  { id: 'd1', t: 'Crack in the front window', p: 'Front window', n: 'Lower right. The landlord has to pay.', pics: ['window', 'window'], at: 'Today, 10:48 am' }];
+const SENT = () => [{ id: 's1', t: 'Boxes block the back door', p: 'Staff room', pics: ['box'], at: 'Today, 9:31 am', no: 'SR-41' }];
+let kept = [], sent = [], on = false, no = 42, open = null, fresh = 0, full = false, failOnce = false, busy = false;
+const ready = (r) => r.t && r.p, many = (n, w = 'report') => `${n} ${w}${n === 1 ? '' : 's'}`;
+const photos = (r) => r.pics.length ? many(r.pics.length, 'photo') : 'No photo';
+function draw() {
+  const go = kept.filter((r) => ready(r) && r.is !== 'sending'), line = $('#net-line'), sending = kept.find((r) => r.is === 'sending');
+  const [cls, icon, text] = !on ? ['', 'offline', full ? '<b>No signal, and little room left.</b> 1 more report with photos fits on this device.' : '<b>No signal.</b> You can go on writing reports. They are kept on this device.']
+    : sending ? ['is-on', 'upload', `<b>Sending ${esc(sending.t)}</b>`] : kept.length ? ['is-on', 'cloud', `<b>You are online again.</b> ${go.length ? `${many(go.length)} ${go.length === 1 ? 'is' : 'are'} ready to send` : 'Finish your report to send it'}${go.length && go.length < kept.length ? `, ${kept.length - go.length} ${kept.length - go.length === 1 ? 'needs' : 'need'} a place` : ''}.`] : ['is-quiet', 'cloud', 'Online. New reports are sent at once.'];
+  const was = document.activeElement?.closest?.('[data-act]'), back = was && [was.dataset.id, was.dataset.act];
+  line.className = `net ${cls}`; line.innerHTML = `${ui.icon(icon)}<p>${text}</p>${on && go.length && !sending ? `<button class="ui-btn ui-btn--sm" id="all">${go.length === 1 ? 'Send it' : `Send all ${go.length}`}</button>` : ''}`;
+  $('#kept-n').textContent = kept.length || ''; $('#kept-none').hidden = !!kept.length; $('#keep').hidden = !kept.length;
+  $('#kept').innerHTML = kept.map((r) => { const s = r.is === 'sending' ? '<progress class="ui-progress" max="100" aria-label="Sending"></progress>' : r.is === 'failed' ? `<span class="state is-bad">${ui.icon('alert', 'sm')}Did not get through. Still kept here</span>` : ready(r) ? `<span class="state is-quiet">${ui.icon('check', 'sm')}Ready to send</span>` : `<span class="state is-warn">${ui.icon('alert', 'sm')}Choose a place before you send it</span>`;
+    return `<li data-id="${r.id}">${shot(r)}<div><p><b>${esc(r.t || 'No title yet')}</b></p><p class="meta">${esc(r.p || 'No place yet')}, ${photos(r).toLowerCase()}. ${r.at}</p>${s}</div><div class="end">${r.is === 'sending' ? '' : `${on && ready(r) ? `<button class="ui-btn ui-btn--sm" data-act="send" data-id="${r.id}">${r.is === 'failed' ? 'Try again' : 'Send'}</button>` : ''}<button class="ui-btn ui-btn--sm ${ready(r) ? 'ui-btn--ghost' : ''}" data-act="edit" data-id="${r.id}" aria-label="Continue: ${esc(r.t)}">Continue</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="drop" data-id="${r.id}" aria-label="Delete: ${esc(r.t)}"><i data-ui-icon="trash sm"></i></button>`}</div></li>`; }).join('');
+  $('#sent').innerHTML = sent.map((r) => `<li data-id="${r.id}">${shot(r)}<div><p><b>${esc(r.t)}</b></p><p class="meta">${esc(r.p)}, ${photos(r).toLowerCase()}. Written ${r.at.replace('Today', 'today')}</p></div><span class="ui-status ui-status--done">${r.no}</span></li>`).join('');
+  if (back) ($(`[data-id="${back[0]}"][data-act="${back[1]}"]`) ?? $('#kept [data-act]') ?? $('#kept-h')).focus();
+}
+/* One after the other, oldest first. What breaks off stays here, whole. */
+function send(ids) {
+  const r = kept.find((x) => x.id === ids[0]); if (!r) { busy = false; draw(); return; }
+  busy = true; r.is = 'sending'; draw();
+  later(() => {
+    if (failOnce && r.id === 'd1') { failOnce = false; r.is = 'failed'; draw(); ui.say(`${r.t} did not get through`); send(ids.slice(1)); return; }
+    kept = kept.filter((x) => x !== r); delete r.is; sent.unshift({ ...r, no: `SR-${no += 1}` }); draw();
+    if (ids.length > 1) send(ids.slice(1)); else { busy = false; draw(); ui.toast(`${r.t.slice(0, 40)}${r.t.length > 40 ? '...' : ''} sent as SR-${no}`, { kind: 'good' }); }
+  }, 1300);
+}
+const sendAll = () => send(kept.filter(ready).map((r) => r.id).reverse());
+/* The form keeps every word as it is typed: closing it loses nothing. */
+function fill(r) { open = r; $('#edit-h').textContent = r.isNew ? 'New report' : 'Continue your report'; $('#f-t').value = r.t; $('#f-p').value = r.p; $('#f-n').value = r.n; $('#f-te').hidden = true; $('#f-t').removeAttribute('aria-invalid'); pics(); $('#f-kept').textContent = r.isNew ? 'Kept on this device from the first word.' : `Kept on this device since ${r.at.replace('Today', 'today')}.`; $('#f-go').textContent = on ? 'Send report' : 'Finish, send later'; ui.open('edit'); }
+const pics = () => { $('#f-ph').innerHTML = `${open.pics.map((k) => `<svg class="shot" viewBox="0 0 72 54" role="img" aria-label="Photo">${PIC[k]}</svg>`).join('')}<button class="ui-btn" type="button" id="f-add"><i data-ui-icon="plus"></i>Add photo</button>`; };
+const store = () => { if (!open) return; Object.assign(open, { t: $('#f-t').value.trim(), p: $('#f-p').value, n: $('#f-n').value.trim() }); if (open.isNew && (open.t || open.n || open.p || open.pics.length) && !kept.includes(open)) kept.unshift(open); $('#f-kept').textContent = `Kept on this device at ${clock()}.`; if (open.is === 'failed') delete open.is; draw(); };
+$('#f').addEventListener('input', store);
+$('#f-ph').onclick = (e) => { if (e.target.closest('#f-add')) { open.pics.push(['box', 'wall', 'socket'][open.pics.length % 3]); pics(); $('#f-add').focus(); store(); } };
+$('#f-later').onclick = () => ui.close('edit');
+$('#edit').addEventListener('close', () => { if (open) { delete open.isNew; open = null; } draw(); });
+$('#f').onsubmit = (e) => {
+  e.preventDefault(); store(); const r = open;
+  if (!r.t) { $('#f-te').hidden = false; $('#f-t').setAttribute('aria-invalid', 'true'); $('#f-t').focus(); return; }
+  ui.close('edit'); if (!on) { ui.toast(ready(r) ? 'Ready. Send it when there is a signal' : 'Kept. Choose a place before you send it'); return; }
+  if (ready(r)) { if (!busy) send([r.id]); } else ui.toast('Kept. Choose a place, then send it', { kind: 'warn' });
+};
+$('#new').onclick = () => fill({ id: `n${fresh += 1}`, t: '', p: '', n: '', pics: [], at: `Today, ${clock()}`, isNew: true });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#all')) { $('#kept-h').focus({ preventScroll: true }); sendAll(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return; const r = kept.find((x) => x.id === b.dataset.id), i = kept.indexOf(r);
+  if (b.dataset.act === 'edit') fill(r); if (b.dataset.act === 'send' && !busy) send([r.id]);
+  if (b.dataset.act === 'drop') { kept.splice(i, 1); draw(); ui.toast('Report deleted from this device', { action: 'Undo', ms: 10000, onAction() { kept.splice(i, 0, r); draw(); } }); }
+});
+$('#net').addEventListener('ui:change', (e) => { on = e.detail.value === 'on'; if (!on) { calm(); busy = false; kept.forEach((r) => { if (r.is === 'sending') r.is = 'failed'; }); } draw(); });
+document.addEventListener('ui:state', () => {
+  calm(); const s = ui.state; busy = false; full = s === 'little-room'; on = ['back-online', 'sending', 'one-failed', 'nothing-kept'].includes(s); kept = s === 'nothing-kept' ? [] : KEPT(); sent = SENT(); no = 41; failOnce = s === 'back-online';
+  if (s === 'one-failed') { sent.unshift({ ...kept[0], no: 'SR-42' }); no = 42; kept = kept.slice(1); kept[1].is = 'failed'; }
+  $$('#net button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'on') === on)); draw();
+  if (s === 'sending') sendAll(); if (s === 'writing') requestAnimationFrame(() => fill(kept[1]));
+});
+</script>
+</body>
+</html>

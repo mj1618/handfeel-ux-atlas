@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts grouped by report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ui-page { gap: var(--sp-5); } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10); align-items: start; } .rep h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0 0 var(--sp-3); }
+  .line { border-top: 1px solid var(--line); padding: var(--sp-2) 0; border-radius: var(--r-sm); } .line.is-over { background: var(--wash-accent); outline: 2px solid var(--accent); outline-offset: -1px; } .line.can { background: var(--wash-1); } .line > header { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-weight: var(--fw-medium); } .line > header .num { margin-left: auto; }
+  .line > header button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 28px; } .line > header button .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .line > header button[aria-expanded=true] .ui-icon { rotate: 90deg; }
+  .ac { list-style: none; margin: 0; padding: 0; } .ac li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-2); min-height: 36px; border-radius: var(--r-sm); padding-left: 2px; font-size: var(--fs-13); } .ac li:hover { background: var(--wash-1); } .ac li.is-new { background: var(--wash-accent); } .ac li.drag { background: var(--surface-2); color: var(--text-muted); } .grip { display: grid; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .ghost { position: fixed; z-index: 50; pointer-events: none; padding: 8px 12px; background: var(--surface-float); border-radius: var(--r-md); box-shadow: var(--shadow); font-size: var(--fs-13); }
+  .tot { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .tot small { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .tot.last { border-top-width: 2px; border-bottom: 3px double var(--line-press); } .part { margin: var(--sp-5) 0 var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; } h2 + .part { margin-top: 0; }
+  .loose { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); } .loose h2 { margin: 0; font-size: var(--fs-16); } .loose p { margin: 2px 0 var(--sp-2); } .loose .ac li { font-size: var(--fs-14); min-height: 44px; border-top: 1px solid var(--line); } .seg { display: none; }
+  @media (max-width: 860px) { .seg { display: flex; } .seg button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .two[data-on=pl] .bs, .two[data-on=bs] .pl { display: none; } }
+  @media (max-width: 640px) { .grip { display: none; } .ac li { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 48px; font-size: var(--fs-14); } .line > header button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Chart of accounts</h1></div><p class="ui-pagehead__lead">Where each account of Marlow Street Bakery lands in the two reports, since 1 July 2026. Move an account and the totals follow.</p></header>
+  <section class="loose" id="loose" aria-labelledby="lo-t"><h2 id="lo-t"></h2><p class="ui-small" id="lo-p"></p><ul class="ac" id="lo-l"></ul></section>
+  <div class="ui-segment seg" role="group" aria-label="Report"><button aria-pressed="true" data-value="pl">Profit and loss</button><button aria-pressed="false" data-value="bs">Balance sheet</button></div>
+  <div class="two" id="two" data-on="pl"><section class="rep pl" aria-label="Profit and loss" id="pl"></section><section class="rep bs" aria-label="Balance sheet" id="bs"></section></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover aria-label="Move to"><div class="ui-menu__label" id="to-l"></div><div id="to-i"></div></div>
+<div class="ui-menu" id="lm" popover><button class="ui-menu__item" data-do="name"><i data-ui-icon="edit"></i><span>Rename this line</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Remove empty line</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="nm" aria-labelledby="nm-t"><form method="dialog" id="nm-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nm-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nm-n">Name in the report</label><input class="ui-input" id="nm-n" required autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="nm-go">Save</button></div></form></dialog>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+/* id | section | name | accounts */
+const LINES = `s1|sales|Shop sales|4110 4120 4130
+s2|sales|Wholesale and events|4200 4300
+g1|goods|Ingredients and packaging|5100 5200
+r1|run|Staff|6110 6120 6130 6140
+r2|run|Premises|6210 6220 6230 6235 6240
+r3|run|Van|6310 6315 6320 6330
+r4|run|Office|6410 6420 6430 6435 6440 6450 6460
+r5|run|Marketing|6470 6510 6530
+r6|run|Finance|6610 6620
+o1|other|Interest|4900
+a1|have|Bank and cash|1110 1120 1130
+a2|have|Owed by customers|1210
+a3|have|Stock and bond|1220 1230
+a4|have|Equipment and van|1510 1520 1590
+l1|owe|Suppliers and cards|2110 2120
+l2|owe|Tax and super|2130 2150
+l3|owe|Loans|2210
+q1|own|Owner’s money|3100 3200 3900`;
+const PART = { sales: 'Sales', goods: 'Cost of goods', run: 'Running costs', other: 'Other income', have: 'What the bakery has', owe: 'What it owes', own: 'The owner’s share' }, KIND = { sales: 'I', other: 'I', goods: 'C', run: 'C', have: 'A', owe: 'L', own: 'Q' };
+let L = [], shut = new Set(), cur = null, curLine = null, part = '', fresh = '', fold = false;
+const at = (id) => ACC.filter((a) => a.line === id).sort(byCode), secs = (p) => L.filter((l) => l.part === p), tot = (p) => round(secs(p).reduce((n, l) => n + sum(at(l.id)), 0));
+const figs = () => { const sales = tot('sales'), gross = round(sales - tot('goods')), profit = round(gross - tot('run') + tot('other')); return { sales, gross, profit, margin: sales ? Math.round(gross / sales * 1000) / 10 : 0 }; };
+const li = (a) => `<li data-c="${a.code}" class="${a.code === fresh ? 'is-new' : ''}"><span class="grip" title="Drag to another line">${ui.icon('grip', 'sm')}</span><span><span class="code">${a.code}</span> ${E(a.name)}</span><span class="num">${N(a.bal)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="to" data-ui-align="end" aria-label="Move ${E(a.name)}">Move</button></li>`;
+const lineHtml = (l) => { const o = !shut.has(l.id), k = at(l.id); return `<div class="line" data-l="${l.id}"><header><button type="button" aria-expanded="${o}" data-fold>${ui.icon('chevron-right', 'sm')}<span>${E(l.name)}</span></button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" style="justify-content:center" data-ui-menu="lm" aria-label="Change the line ${E(l.name)}">${ui.icon('more', 'sm')}</button><span class="num">${N(sum(k))}</span></header>${o ? `<ul class="ac">${k.map(li).join('') || '<li><span></span><span class="ui-muted">No accounts here yet</span></li>'}</ul>` : ''}</div>`; };
+const block = (p) => `<h3 class="part">${PART[p]}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-line="${p}">Add a line</button></h3>${secs(p).map(lineHtml).join('')}`, totRow = (t, n, more = '', last) => `<p class="tot${last ? ' last' : ''}" style="margin:0"><span>${t} <small>${more}</small></span><span class="num">${N(n)}</span></p>`;
+function draw() { const f = figs(), have = tot('have'), owe = tot('owe'), loose = ACC.filter((a) => !a.line).sort(byCode);
+  $('#pl').innerHTML = `<h2>Profit and loss</h2>${block('sales')}${totRow('Sales', f.sales)}${block('goods')}${totRow('Gross profit', f.gross, `${f.margin}% of sales`)}${block('run')}${block('other')}${totRow('Profit', f.profit, '', 1)}`;
+  $('#bs').innerHTML = `<h2>Balance sheet</h2>${block('have')}${totRow('Assets', have)}${block('owe')}${totRow('Net assets', round(have - owe), 'assets less what is owed', 1)}${block('own')}<div class="line"><header><span>Profit so far</span><span class="num">${N(f.profit)}</span></header></div>${totRow('Equity', round(tot('own') + f.profit), '', 1)}`;
+  $('#loose').hidden = !loose.length; if (loose.length) { $('#lo-t').textContent = `${many(loose.length, 'account')} ${loose.length === 1 ? 'is' : 'are'} in no report yet`; const c = loose.filter((a) => a.t === 'C').reduce((n, a) => n + a.bal, 0), o = loose.filter((a) => a.t === 'L').reduce((n, a) => n + a.bal, 0); $('#lo-p').textContent = `${[c && `Profit looks ${M(c)} too high`, o && `what is owed looks ${M(o)} too low`].filter(Boolean).join(', and ')}, until you place ${loose.length === 1 ? 'it' : 'them'}.`.replace(/^w/, 'W'); $('#lo-l').innerHTML = loose.map(li).join(''); } }
+const keep = () => [structuredClone(ACC), structuredClone(L)], undoTo = (w) => () => { [ACC, L] = w; draw(); };
+function move(a, id) { const l = L.find((x) => x.id === id); if (!l || a.line === id || KIND[l.part] !== a.t) return; const was = keep(), b = figs(); a.line = id; fresh = a.code; shut.delete(id); draw(); const f = figs(), what = f.gross !== b.gross ? ` Gross profit went from ${b.margin}% to ${f.margin}%.` : f.profit !== b.profit ? ` Profit went from ${M(b.profit)} to ${M(f.profit)}.` : ' Profit stays the same.';
+  ui.toast(`${a.name} is in ${l.name}.${a.t === 'C' || a.t === 'I' ? what : ''}`, { action: 'Undo', onAction: undoTo(was) }); $(`[data-c="${a.code}"] button`)?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.fold !== undefined) { const id = b.closest('.line').dataset.l; shut.has(id) ? shut.delete(id) : shut.add(id); draw(); $(`[data-l="${id}"] button`).focus(); }
+  if (b.dataset.uiMenu === 'to') { cur = acc(b.closest('li').dataset.c); $('#to-l').textContent = `Move ${cur.name} to`; $('#to-i').innerHTML = Object.keys(PART).filter((p) => KIND[p] === cur.t).map((p) => `<div class="ui-menu__label">${PART[p]}</div>${secs(p).map((l) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${l.id === cur.line}" data-to="${l.id}">${ui.icon('check')}<span>${E(l.name)}</span></button>`).join('')}`).join(''); }
+  if (b.dataset.to) { const a = cur, id = b.dataset.to; setTimeout(() => move(a, id)); }
+  if (b.dataset.uiMenu === 'lm') { curLine = L.find((l) => l.id === b.closest('.line').dataset.l); const s = secs(curLine.part), i = s.indexOf(curLine); $('[data-do=up]').hidden = !i; $('[data-do=down]').hidden = i === s.length - 1; $('[data-do=del]').hidden = at(curLine.id).length > 0; }
+  if (b.dataset.line) { part = b.dataset.line; curLine = null; $('#nm-t').textContent = `New line in ${PART[part].toLowerCase()}`; $('#nm-n').value = ''; $('#nm-go').textContent = 'Add line'; ui.open('nm'); } });
+$('#lm').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do, l = curLine; if (!d) return; if (d === 'name') return setTimeout(() => { curLine = l; $('#nm-t').textContent = 'Rename this line'; $('#nm-n').value = l.name; $('#nm-go').textContent = 'Rename'; ui.open('nm'); }); const was = keep(), s = secs(l.part), i = s.indexOf(l); if (d === 'del') L = L.filter((x) => x !== l); else { const o = s[i + (d === 'up' ? -1 : 1)], x = L.indexOf(l), y = L.indexOf(o); [L[x], L[y]] = [L[y], L[x]]; } draw(); if (d === 'del') ui.toast(`${l.name} is removed`, { action: 'Undo', onAction: undoTo(was) }); };
+$('#nm-f').onsubmit = () => { const n = $('#nm-n').value.trim(); if (!n) return; const was = keep(); if (curLine) curLine.name = n; else L.push({ id: `n${L.length}`, part, name: n }); draw(); ui.toast(curLine ? 'Renamed in every report' : `${n} is added. Move accounts to it.`, { action: 'Undo', onAction: undoTo(was) }); };
+$('.seg').addEventListener('ui:change', (e) => { $('#two').dataset.on = e.detail.value; });
+/* drag by the grip, mouse or pen */
+document.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); const row = g.closest('li'), a = acc(row.dataset.c), gh = document.createElement('div'); gh.className = 'ghost'; gh.textContent = a.name; document.body.append(gh); row.classList.add('drag'); $$('.line[data-l]').forEach((l) => l.classList.toggle('can', KIND[L.find((x) => x.id === l.dataset.l).part] === a.t)); let over = null;
+  const mv = (v) => { gh.style.transform = `translate(${v.clientX + 12}px,${v.clientY + 8}px)`; const l = document.elementFromPoint(v.clientX, v.clientY)?.closest('.line.can'); if (l !== over) { over?.classList.remove('is-over'); l?.classList.add('is-over'); over = l; } if (v.clientY > innerHeight - 60) scrollBy(0, 12); if (v.clientY < 60) scrollBy(0, -12); }, end = (v) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc); gh.remove(); const id = v.type === 'pointerup' && over?.dataset.l; row.classList.remove('drag'); $$('.line').forEach((l) => l.classList.remove('can', 'is-over')); if (id) move(a, id); }, esc = (k) => { if (k.key === 'Escape') end(k); };
+  gh.style.left = gh.style.top = 0; mv(e); addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc); });
+document.addEventListener('ui:state', () => { const s = ui.state; ACC = load(); L = LINES.split('\n').map((l) => { const [id, p, name, codes] = l.split('|'); codes.split(' ').forEach((c) => { acc(c).line = id; }); return { id, part: p, name }; }); shut = new Set(innerWidth < 861 || s === 'lines-only' ? L.map((l) => l.id) : []);
+  if (s === 'all-placed' || s === 'moved') { acc(6520).line = 'r5'; acc(2140).line = 'l2'; } draw(); if (s === 'moved') queueMicrotask(() => move(acc(6110), 'g1')); });
+</script>
+</body>
+</html>

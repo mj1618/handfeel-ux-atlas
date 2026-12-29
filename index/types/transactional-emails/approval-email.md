@@ -3,7 +3,7 @@
 
 The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Purchases, leave, access and expenses, for managers who approve a few times a month and rarely sign in.
@@ -94,6 +94,8 @@ The two buttons stand below each other across the width, Approve on top, 12 px a
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 - Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
+- Alternative to [Card with facts and buttons](https://mj1618.github.io/handfeel-ui-library/index/types/message-kinds/card-with-buttons.md) in Special messages in a chat: A message with a question, the facts and buttons; the answer stays in the card.
+- Alternative to [Meeting invitation in the inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/invitation-with-answers.md) in Inbox pages: The invitation opens with Yes, Maybe and No, and your own day beside it shows any clash.
 
 ## Tested by agents, not by people
 

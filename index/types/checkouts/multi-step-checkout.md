@@ -87,6 +87,7 @@ The steps shrink to lines, with words only on the present one: "2 Delivery". The
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - Alternative to [Add-ons with a running total](https://mj1618.github.io/handfeel-ui-library/index/types/booking-extras/add-ons-with-total.md) in Booking payment, extras and rules: A step with longer time, add-ons and things to take. The total and end time follow.
+- Alternative to [Ticket checkout with a hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/ticket-checkout-with-timer.md) in Traveller details and places: Date, seats, names, pay. The summary shows how long your seats are kept.
 - Alternative to [Cart grouped by seller](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
 ## Tested by agents, not by people

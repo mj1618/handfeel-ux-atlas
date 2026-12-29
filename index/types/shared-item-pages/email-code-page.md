@@ -77,3 +77,4 @@ One column. The code field brings up digits, and the phone offers the code from 
 - [Password-protected page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/password-protected-page.md): Says what it is and who sent it, then asks for the one password they gave you.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Separate link for each person](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-per-person.md) in Sharing and access: Everybody gets their own link. See whose was opened and switch off just one.
+- Alternative to [Password-protected download](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/password-download.md) in Download pages: The link shows who sent the files; a password opens the list and the Download buttons.

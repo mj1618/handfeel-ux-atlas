@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-pane converter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+.set { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .set .ui-choice { min-height: 36px; align-items: center; }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); } .panes > hr { width: 1px; height: auto; margin: 0; border: 0; background: var(--line); }
+.pane { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; } .pane__top { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 8px 8px 16px; } .pane__top h2 { font-size: var(--fs-14); line-height: 20px; margin-inline-end: auto; } .pane__end { min-height: 48px; padding: 10px 16px 14px; }
+.pane textarea { width: 100%; height: 380px; box-sizing: border-box; padding: 8px 16px; border: 0; background: none; color: inherit; font: 13px/22px var(--font-mono); resize: none; white-space: pre; overflow: auto; tab-size: 2; } .pane textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .pane--out { background: var(--surface-2); border-end-end-radius: var(--r-lg); }
+.warnline { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .warnline[hidden] { display: none; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; } .how h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 4px; } .how p { color: var(--text-muted); }
+.dockbar { display: none; }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .panes > hr { width: auto; height: 1px; } .pane textarea { height: 200px; font-size: 16px; } .pane--out textarea { height: 260px; font-size: 13px; } .pane--out { border-end-start-radius: var(--r-lg); } .how { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 640px) { html { --bar-bottom: 72px; } main { padding-bottom: 104px; } .dockbar { display: flex; gap: 8px; position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .dockbar .ui-btn { flex: 1; } .pane--out .pane__top .ui-btn { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>CSV to JSON converter</h1><p>Paste a table, take out the JSON. The result changes as you type.</p></div>
+  <section class="tool" aria-label="Converter">
+    <div class="set"><span class="ui-segment" role="group" aria-label="Make" id="to"><button type="button" aria-pressed="true" data-value="json">JSON</button><button type="button" aria-pressed="false" data-value="md">Markdown</button><button type="button" aria-pressed="false" data-value="html">HTML table</button></span>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="head" checked><span>First row is headings</span></label><label class="ui-choice" id="numw"><input class="ui-switch" type="checkbox" role="switch" id="nums" checked><span>Numbers as numbers</span></label></div>
+    <div class="panes">
+      <div class="pane"><div class="pane__top"><h2><label for="in">Your CSV</label></h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="open"><i data-ui-icon="upload sm"></i>Open file</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="sample">Example</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="clear">Clear</button><input type="file" id="file" accept=".csv,.tsv,.txt" hidden aria-label="Choose a CSV file"></div>
+        <textarea id="in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a table here, straight from a spreadsheet or a CSV file" aria-describedby="inn"></textarea>
+        <div class="pane__end"><p class="fine" id="inn"></p><div class="ui-error warnline" id="bad" hidden><span id="badt"></span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="go">Show the line</button></div></div></div>
+      <hr>
+      <div class="pane pane--out"><div class="pane__top"><h2><label for="out" id="outl">JSON</label></h2><button class="ui-btn ui-btn--sm" type="button" data-save><i data-ui-icon="download sm"></i>Download</button><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-cp>Copy</button></div>
+        <textarea id="out" readonly spellcheck="false" placeholder="The result appears here"></textarea>
+        <div class="pane__end"><p class="fine" id="outn" role="status"></p></div></div>
+    </div>
+  </section>
+  <p class="fine safe" style="margin-top:12px"><i data-ui-icon="lock sm"></i>Converted in your browser. Nothing you paste is sent or kept.</p>
+  <div class="how"><section><h2>Copied from a spreadsheet?</h2><p>Tabs, commas and semicolons are all recognised. You do not have to choose.</p></section><section><h2>Commas inside a cell</h2><p>Put the cell in double quotes: "Bean, ground". Spreadsheets do this for you.</p></section><section><h2>How big can it be?</h2><p>About 50,000 rows. Above that the page gets slow, so use the file version.</p></section></div>
+  <section class="next"><div><h2>Doing this every month?</h2><p>Pennyline reads bank and sales files as they arrive.</p></div><a class="ui-btn" href="#x">Try Pennyline free for 30 days</a></section>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<div class="dockbar" data-ui-foot><button class="ui-btn ui-btn--lg" type="button" data-save>Download</button><button class="ui-btn ui-btn--lg ui-btn--primary" type="button" data-cp>Copy result</button></div>
+<script>
+const $ = id => document.getElementById(id), I = $('in'), O = $('out');
+const EX = 'Invoice,Customer,Due,Total,Paid\nINV-2041,Bellbird Primary School,2026-12-16,4290.00,no\nINV-2042,"Okafor, Daughters and Co",2026-12-19,618.40,yes\nINV-2043,Harbour Street Bakery,2026-12-22,1184.75,yes\nINV-2044,Tidewater Physiotherapy,2027-01-04,352.00,no\nINV-2045,Northside Veterinary Clinic,2027-01-11,2076.20,no\nINV-2046,Marlowe and Finch Architects,2027-01-27,13777.61,no';
+let to = 'json', badLine = 0;
+const names = { json: 'JSON', md: 'Markdown', html: 'HTML table' };
+function parse(t) { const first = t.split('\n')[0], sep = ['\t', ';', ','].map(s => [s, first.split(s).length]).sort((a, b) => b[1] - a[1])[0][0], rows = []; let row = [], cell = '', q = false, line = 1, at = 1;
+  const end = () => { row.push(cell); if (row.length > 1 || row[0].trim()) rows.push({ c: row, line: at }); row = []; cell = ''; at = line + 1; };
+  for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else { if (ch === '\n') line++; cell += ch; } } else if (ch === '"' && !cell.trim()) { q = true; cell = ''; } else if (ch === sep) { row.push(cell); cell = ''; } else if (ch === '\n') { end(); line++; } else if (ch !== '\r') cell += ch; }
+  if (cell || row.length) end(); return { rows, sep, open: q }; }
+function run() {
+  const t = I.value.trim() ? I.value : '', { rows, sep, open } = parse(t); badLine = 0;
+  for (const b of document.querySelectorAll('[data-cp],[data-save]')) b.disabled = !rows.length;
+  $('outl').textContent = names[to]; $('numw').hidden = to !== 'json';
+  if (!rows.length) { O.value = ''; $('inn').textContent = ''; $('outn').textContent = ''; $('bad').hidden = true; I.removeAttribute('aria-invalid'); return; }
+  const n = rows[0].c.length, odd = rows.find(r => r.c.length !== n), headOn = $('head').checked;
+  const heads = headOn ? rows[0].c.map((h, i) => h.trim() || 'column' + (i + 1)) : rows[0].c.map((_, i) => 'column' + (i + 1)), body = headOn ? rows.slice(1) : rows;
+  const val = v => { v = (v ?? '').trim(); return $('nums').checked && /^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(v) ? +v : v; }, e = s => ui.escape((s ?? '').trim());
+  O.value = to === 'json' ? JSON.stringify(body.map(r => Object.fromEntries(heads.map((h, i) => [h, val(r.c[i])]))), null, 2) : to === 'md' ? ['| ' + heads.join(' | ') + ' |', '|' + heads.map(() => ' --- |').join(''), ...body.map(r => '| ' + heads.map((_, i) => (r.c[i] ?? '').trim().replace(/\|/g, '\\|')).join(' | ') + ' |')].join('\n') : '<table>\n  <tr>' + heads.map(h => `<th>${e(h)}</th>`).join('') + '</tr>\n' + body.map(r => '  <tr>' + heads.map((_, i) => `<td>${e(r.c[i])}</td>`).join('') + '</tr>').join('\n') + '\n</table>';
+  const kind = { '\t': 'tabs', ';': 'semicolons', ',': 'commas' }[sep]; $('inn').textContent = `${body.length} ${body.length === 1 ? 'row' : 'rows'}, ${n} ${n === 1 ? 'column' : 'columns'}${n > 1 ? ', split at ' + kind : ''}`; $('outn').textContent = `${body.length} ${body.length === 1 ? 'row' : 'rows'}, ${(new Blob([O.value]).size / 1000).toFixed(1)} KB`;
+  badLine = open ? rows.at(-1).line : odd ? odd.line : 0; $('bad').hidden = !badLine; I.setAttribute('aria-invalid', !!badLine);
+  if (badLine) $('badt').textContent = open ? `Line ${badLine}: a quote is opened and not closed.` : `Line ${badLine} has ${odd.c.length} ${odd.c.length === 1 ? 'cell' : 'cells'}, the others have ${n}. ${odd.c.length > n ? 'The extra ones are left out.' : 'The missing ones are empty.'}`;
+}
+I.addEventListener('input', run); $('head').addEventListener('change', run); $('nums').addEventListener('change', run); $('to').addEventListener('ui:change', e => { to = e.detail.value; run(); });
+$('go').onclick = () => { const L = I.value.split('\n'), s = L.slice(0, badLine - 1).join('\n').length + (badLine > 1 ? 1 : 0); I.focus(); I.setSelectionRange(s, s + L[badLine - 1].length); I.scrollTop = Math.max(0, (badLine - 3) * 22); };
+const put = (text, say) => { const was = I.value; I.value = text; run(); I.focus(); I.setSelectionRange(0, 0); I.scrollTop = 0; if (was.trim() && was !== text) ui.toast(say, { action: 'Undo', onAction() { I.value = was; run(); } }); };
+$('sample').onclick = () => put(EX, 'Example put in'); $('clear').onclick = () => put('', 'Table cleared'); $('open').onclick = () => $('file').click();
+$('file').addEventListener('change', async () => { const f = $('file').files[0]; if (f) put(await f.text(), f.name + ' opened'); $('file').value = ''; });
+document.addEventListener('click', e => { if (e.target.closest('[data-cp]')) { navigator.clipboard?.writeText(O.value).catch(() => {}); ui.toast(names[to] + ' copied'); } if (e.target.closest('[data-save]')) { const a = document.createElement('a'), f = 'table.' + to; a.href = URL.createObjectURL(new Blob([O.value])); a.download = f; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(f + ' downloaded'); } });
+document.addEventListener('ui:state', () => { I.value = ui.state === 'empty' ? '' : ui.state === 'error' ? EX.replace('"Okafor, Daughters and Co"', 'Okafor, Daughters and Co') : EX; run(); if (ui.state === 'markdown') queueMicrotask(() => $('to').children[1].click()); });
+I.value = EX; run();
+</script>
+</body>
+</html>

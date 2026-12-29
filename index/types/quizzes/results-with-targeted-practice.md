@@ -92,4 +92,5 @@ One column. In a topic row the name and its button stand side by side, the block
 - [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md): See a question, recall it, turn the card, say if you knew it. It returns when due.
 - [Skill path with levels](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md) in Course home pages: Lessons are stops on one path. Each opens the next, and a check opens the next level.
 - [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
+- Alternative to [Result page to share](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/shareable-result.md) in Free tool pages: Answer a few questions and get a big result with its own link and picture to send on.
 - Alternative to [Full test with question navigator](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/test-with-question-navigator.md): One question, beside it a numbered map of all: answered, open, marked. Hand in once.

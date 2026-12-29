@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free text note with shortcuts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.pb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-6);padding:var(--sp-3) var(--sp-8);border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.pb__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp-3);min-width:0}.pb__who b{font-size:var(--fs-16)}
+.pb__al{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--bad);font-weight:var(--fw-medium)}
+@media(max-width:640px){.pb{padding:var(--sp-3) var(--sp-4)}}
+html{--bar-bottom:72px}
+.page{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--sp-4) var(--sp-8)}
+.page>header{grid-column:1/-1}
+#note{min-height:420px;font-size:var(--fs-16);line-height:1.6;field-sizing:content;padding:var(--sp-4)}
+.list{display:grid;gap:0;margin:var(--sp-2) 0}
+.list button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:var(--sp-2);align-items:baseline;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--text);padding:var(--sp-2);cursor:pointer;min-height:40px}
+.list button:hover{background:var(--wash-1)}
+.pop{position:fixed;z-index:20;margin:0;inset:auto;width:min(340px,calc(100vw - 32px));max-height:280px;overflow:auto;background:var(--surface-float);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:var(--sp-1)}
+.pop .ui-option{min-height:36px}
+.foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-8);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4)}
+.foot p{margin:0}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.list{display:flex;overflow-x:auto;gap:var(--sp-2);padding-bottom:var(--sp-2)}.list button{display:block;flex:none;border:1px solid var(--line-press);border-radius:var(--r-md);min-height:44px}.list button span:last-child{display:none}aside{order:-1}.wide{display:none}.page>header{order:-2}}
+@media(max-width:640px){.page{padding:var(--sp-5) var(--sp-4)}.foot{padding:var(--sp-3) var(--sp-4)}#note{min-height:320px}}
+</style>
+</head>
+<body>
+<header class="pb" aria-label="Patient">
+  <div class="pb__who"><b>Rosalind Achterberg</b><span class="ui-muted">67, female. Born 14 Mar 1959. No. 40822</span></div>
+  <span class="pb__al"><i data-ui-icon="alert sm"></i>Allergic to penicillin</span>
+</header>
+<main class="page">
+  <header><h1 class="ui-title" id="h">Visit note</h1><p class="ui-small ui-muted" style="margin:var(--sp-1) 0 0">Mon 28 Dec 2026, 10:20 am, Dr Amara Nwosu. <span id="saved">Draft</span></p></header>
+  <div class="ui-field"><textarea class="ui-textarea" id="note" aria-labelledby="h" aria-describedby="hint" spellcheck="false" placeholder="Write, or type a full stop and a word: .back" autofocus></textarea>
+    <p class="ui-help" id="hint">Type <span class="ui-mono">.</span> for a shortcut. <span class="wide">Tab goes to the next blank, Escape then Tab leaves the note.</span></p></div>
+  <aside><div class="ui-spread"><h2 style="margin:0;font-size:var(--fs-14);font-weight:var(--fw-strong)">Shortcuts</h2><button class="ui-btn ui-btn--link wide" id="mk">Save selected text as one</button></div><div class="list" id="list"></div></aside>
+</main>
+<div class="pop" id="pop" popover="manual"><div class="ui-listbox" id="opts" role="listbox" aria-label="Shortcuts"></div></div>
+<div class="foot" data-ui-foot><div class="ui-row"><p id="left" role="status"></p><button class="ui-btn ui-btn--sm" id="next" hidden>Next blank</button></div><button class="ui-btn ui-btn--primary" id="sign">Sign note</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="mkd"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save as a shortcut</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="mkn">Type this to insert it</label><div class="ui-control"><span class="ui-control__affix">.</span><input class="ui-input" id="mkn" value="advice"></div></div><p class="ui-small ui-muted" id="mkt"></p></div><div class="ui-dialog__foot"><button class="ui-btn" value="">Cancel</button><button class="ui-btn ui-btn--primary" value="save">Save shortcut</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), E = ui.escape, n = $('#note')
+const S = [
+  ['back', 'Low back pain', 'Low back pain for [how long]. Started after [what]. Worse when [bending | sitting | walking | at night]. Pain down the leg: [no | left | right]. Numbness or trouble passing urine: [no | yes].\n\n'],
+  ['bp', 'Blood pressure measured today', 'Blood pressure 148/86, pulse 78 (last visit 132/80). '],
+  ['meds', 'What she takes now', 'Takes perindopril 5 mg, amlodipine 5 mg, metformin 500 mg twice a day, atorvastatin 40 mg. Buys ibuprofen herself.\n\n'],
+  ['exam', 'Back examination', 'Examination: tender [left | right | both sides]. Movement [full | slow but full | limited]. Strength and feeling in the legs [normal | reduced].\n\n'],
+  ['plan', 'Plan for back pain', 'Plan: stop ibuprofen, paracetamol instead. Keep moving. Come back in [2 weeks | 4 weeks | if it gets worse].\n']]
+const BL = /\[[^\]\n]+\]/g
+let mode = null, start = 0, nav, leave = false
+const blanks = () => [...n.value.matchAll(BL)]
+function list() { $('#list').innerHTML = S.map(s => `<button data-ins="${s[0]}"><span class="ui-mono">.${s[0]}</span><span class="ui-small ui-muted">${E(s[1])}</span></button>`).join('') }
+function left() { const c = blanks().length; $('#left').textContent = c ? `${c} ${c === 1 ? 'blank' : 'blanks'} left to fill` : n.value.trim() ? 'No blanks left' : 'Nothing written yet'; $('#next').hidden = !c }
+function put(text) { n.focus(); document.execCommand('insertText', false, text) }
+function caret() {
+  const m = document.createElement('div'), c = getComputedStyle(n), r = n.getBoundingClientRect()
+  for (const k of ['font', 'lineHeight', 'padding', 'border', 'letterSpacing', 'boxSizing']) m.style[k] = c[k]
+  m.style.cssText += `;position:fixed;left:${r.left}px;top:${r.top - n.scrollTop}px;width:${r.width}px;white-space:pre-wrap;overflow-wrap:break-word;visibility:hidden`
+  m.textContent = n.value.slice(0, n.selectionStart); const s = document.createElement('span'); s.textContent = '.'; m.append(s); document.body.append(m); const b = s.getBoundingClientRect(); m.remove(); return b
+}
+function pop(kind, items) {
+  mode = kind; $('#opts').innerHTML = items; const p = $('#pop'), b = caret(); if (!p.matches(':popover-open')) p.showPopover()
+  p.style.left = Math.max(16, Math.min(b.left, innerWidth - p.offsetWidth - 16)) + 'px'; const h = p.offsetHeight, below = b.bottom + 6 + h < innerHeight - 70; p.style.top = (below ? b.bottom + 6 : Math.max(8, b.top - h - 6)) + 'px'
+  n.setAttribute('aria-expanded', 'true'); nav.refresh()
+}
+function shut() { mode = null; $('#pop').matches(':popover-open') && $('#pop').hidePopover(); n.removeAttribute('aria-expanded'); n.removeAttribute('aria-activedescendant') }
+function next(from = n.selectionEnd) {
+  const all = blanks(), b = all.find(x => x.index >= from) || all[0]; if (!b) return shut()
+  n.focus(); n.setSelectionRange(b.index, b.index + b[0].length)
+  const o = b[0].slice(1, -1).split('|').map(x => x.trim())
+  o.length > 1 ? pop('choice', o.map((x, i) => `<div class="ui-option" role="option" data-c="${E(x)}"><span class="ui-option__text">${E(x)}</span><span class="ui-option__end">${i + 1}</span></div>`).join('')) : shut()
+}
+function choose(o) {
+  if (o.dataset.c) { put(o.dataset.c); shut(); setTimeout(() => next(), 0) }
+  else { const s = S.find(x => x[0] === o.dataset.s), end = n.selectionStart; n.setSelectionRange(start, end); shut(); insert(s) }
+}
+function insert(s) { const at = n.selectionStart; put(s[2]); left(); if (s[2].match(BL)) setTimeout(() => next(at), 0) }
+n.setAttribute('role', 'combobox'); n.setAttribute('aria-controls', 'opts'); n.setAttribute('aria-autocomplete', 'list'); n.setAttribute('aria-expanded', 'false')
+nav = { i: 0, all: () => [...document.querySelectorAll('#opts .ui-option')], refresh() { this.set(0) }, set(i) { const a = this.all(); if (!a.length) return; this.i = (i + a.length) % a.length; a.forEach((o, k) => { o.id = 'o' + k; o.toggleAttribute('data-active', k === this.i); o.classList.toggle('is-active', k === this.i); o.setAttribute('aria-selected', k === this.i); o.style.background = k === this.i ? 'var(--wash-2)' : '' }); n.setAttribute('aria-activedescendant', 'o' + this.i); a[this.i].scrollIntoView({ block: 'nearest' }) } }
+n.addEventListener('input', () => {
+  left(); $('#saved').textContent = 'Saved just now'
+  const m = n.value.slice(0, n.selectionStart).match(/(^|\s)\.(\w*)$/)
+  if (m) { start = n.selectionStart - m[2].length - 1; const h = S.filter(s => s[0].startsWith(m[2].toLowerCase()) || (m[2].length > 1 && s[1].toLowerCase().includes(m[2].toLowerCase())))
+    h.length ? pop('short', h.map(s => `<div class="ui-option" role="option" data-s="${s[0]}"><span class="ui-mono">.${s[0]}</span><span class="ui-option__text ui-muted">${E(s[1])}</span></div>`).join('')) : shut() } else if (mode === 'short') shut()
+})
+n.addEventListener('keydown', e => {
+  if (mode) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return nav.set(nav.i + (e.key === 'ArrowDown' ? 1 : -1)) }
+    if (e.key === 'Enter') { e.preventDefault(); return choose(nav.all()[nav.i]) }
+    if (mode === 'choice' && /^[1-9]$/.test(e.key) && nav.all()[e.key - 1]) { e.preventDefault(); return choose(nav.all()[e.key - 1]) }
+    if (mode === 'short' && e.key === 'Tab') { e.preventDefault(); return choose(nav.all()[nav.i]) }
+    if (mode === 'choice' && e.key.length === 1) shut()
+  }
+  if (e.key === 'Escape') { shut(); leave = true; return }
+  if (e.key === 'Tab' && !e.shiftKey && !leave && blanks().length) { e.preventDefault(); return next(n.selectionStart === n.selectionEnd ? n.selectionStart : n.selectionEnd) }
+  if (e.key !== 'Tab') leave = false
+})
+n.addEventListener('blur', () => setTimeout(() => document.activeElement !== n && shut(), 150))
+addEventListener('scroll', () => mode && shut(), { passive: true })
+$('#opts').addEventListener('mousedown', e => { e.preventDefault(); const o = e.target.closest('.ui-option'); if (o) choose(o) })
+$('#list').addEventListener('mousedown', e => e.preventDefault())
+$('#list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { n.focus(); const v = n.value[n.selectionStart - 1]; if (v && !/\s/.test(v)) put(' '); insert(S.find(s => s[0] === b.dataset.ins)) } })
+$('#next').onclick = () => next()
+$('#sign').onclick = () => { if (!n.value.trim()) return n.focus(); if (blanks().length) { next(0); ui.toast('Fill the blanks before you sign'); return } $('#saved').textContent = 'Signed 10:42 am'; n.readOnly = true; $('#sign').disabled = true; $('#sign').textContent = 'Signed'; ui.say('Note signed') }
+let sel = ''
+$('#mk').addEventListener('mousedown', () => sel = n.value.slice(n.selectionStart, n.selectionEnd))
+$('#mk').onclick = () => { sel = sel || n.value.slice(n.selectionStart, n.selectionEnd); if (!sel.trim()) return ui.toast('Select some text in the note first'); $('#mkt').textContent = sel; ui.open('mkd', $('#mk')) }
+$('#mkd').addEventListener('close', () => { const k = $('#mkn').value.replace(/\W/g, '').toLowerCase(); if ($('#mkd').returnValue === 'save' && k) { S.unshift([k, sel.slice(0, 40), sel + ' ']); list(); ui.toast(`Type .${k} to insert it`) } sel = '' })
+list()
+const T0 = 'Moved house three weeks ago and has had low back pain since. ', bl = T0 + S[0][2] + S[1][2]
+n.value = ui.state === 'empty' ? '' : ui.state === 'filled' ? T0 + 'Worse when bending. No pain down the leg. ' + S[1][2] + '\n\nMuscular low back pain. Stop ibuprofen, paracetamol instead.' : ui.state === 'shortcuts' ? T0 + '.' : bl
+left()
+addEventListener('load', () => { n.focus({ preventScroll: true }); if (ui.state === 'shortcuts') { n.setSelectionRange(n.value.length, n.value.length); n.dispatchEvent(new Event('input')) } else if (ui.state === 'default') { n.setSelectionRange(0, 0); next(110) } })
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 A few sentences from a named person, with no logo or button. A reply reaches them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product.

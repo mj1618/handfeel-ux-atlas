@@ -89,6 +89,7 @@ Each day becomes a block: date, reason, hours, usual hours, with the menu at the
 - [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
 - [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md) in Calendar toolbar, mini calendar and events: Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 
 ## Tested by agents, not by people
 

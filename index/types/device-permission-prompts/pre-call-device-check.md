@@ -87,6 +87,7 @@ Picture on top, microphone and its level right below, then the other lists, Join
 - [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
 - Alternative to [Microphone and speaker picker](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/microphone-and-speaker-picker.md) in Joining a call: Choose what you talk into and listen with, with a live meter and a test sound.
+- Alternative to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
 
 ## Tested by agents, not by people
 

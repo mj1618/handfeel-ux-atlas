@@ -4,13 +4,14 @@
 Go through the same checks on the spot, record what is wrong with proof, and get it put right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list.
+8 options, most useful first. Usefulness 44 of 100, which is how likely a normal product needs this. Also called: inspection checklist, safety inspection, audit form, site inspection, pass fail checklist, digital checklist, room by room inspection, property inspection, vehicle check, DVIR, corrective action, CAPA, non-conformance, inspection report, inspection schedule, rounds, walkthrough, punch list, snag list, checklist template, process template, repeat procedure, recurring checklist, standard operating procedure, SOP checklist, reusable checklist, move-in checklist, onboarding checklist template.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people tick off a known list, on a phone, a tablet or at a desk: **Pass or fail checklist** (`pass-fail-checklist`). The whole list is in view and can be done in any order. Build it first.
 - If a failed check has to be repaired by somebody else: **Corrective action from a failed check** (`corrective-action`). Without a name, a day and a photo of the repair, the same thing fails next month.
+- If the same steps come back for every tenant, starter or job: **Checklist template** (`reusable-checklist`). The list is written once. Each start gets its own dates and people.
 - If hands are full, light is bad, or people are new to it: **One check at a time** (`one-check-at-a-time`). One question and three large buttons. Nothing can be overlooked.
 - If a customer, owner or authority gets the result: **Inspection report with problems first** (`inspection-report`). They read the problems first. The full list is there as proof.
 - If the same checks repeat at many places: **Inspection schedule with done, due and missed** (`inspection-schedule`). One look shows what is due, what was missed, and where it keeps going wrong.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Pass or fail checklist | About 22 | No, Finish names it | Any | Fair | The inspector | Low |
 | Corrective action from a failed check | Does not apply | Does not apply | Follows one failed check | Fair | Inspector and repairer | Medium: reminders, two roles |
+| Checklist template | Does not apply | No, late steps turn red | By day, from a start day | Poor: for a desk | Whoever runs the process | Medium: dates, roles, updates |
 | One check at a time | About 22, all large | No | Fixed, with come back later | Very good | The inspector | Low |
 | Inspection report with problems first | Does not apply | Shows what was left out | Problems first | Poor: for reading | Owner, manager, authority | Medium: PDF, signature |
 | Inspection schedule with done, due and missed | Does not apply | Shows missed inspections | By place and week | Poor: for a desk | The manager | Medium: rules for late |
@@ -41,27 +43,32 @@ All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo 
 Beside the failed check: who repairs it and by when; it closes only after a photo and your yes. Best for: Teams where one person finds the fault and another repairs it. Avoid when: The inspector repairs everything on the spot: a note is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/corrective-action.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/corrective-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/corrective-action-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/corrective-action.html)
 
-### 3. One check at a time (`one-check-at-a-time`)
+### 3. Checklist template (`reusable-checklist`)
+
+Write the steps once, with a role and a day each. Start a copy and it gets real dates and people. Best for: Work that repeats for each tenant, new employee, customer or event, with several people over days or weeks. Avoid when: The list is done in one go on the spot: use the pass or fail checklist. Or it repeats by the calendar: use the schedule.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/reusable-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/reusable-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/reusable-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/reusable-checklist.html)
+
+### 4. One check at a time (`one-check-at-a-time`)
 
 One question fills the screen with three large buttons; Pass moves on by itself. Best for: Work with gloves, one hand or bad light, and people who do it for the first time. Avoid when: Experts with 60 checks in their own order. They need the whole list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/one-check-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/one-check-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/one-check-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/one-check-at-a-time.html)
 
-### 4. Inspection report with problems first (`inspection-report`)
+### 5. Inspection report with problems first (`inspection-report`)
 
 A page to send or print: the result and each problem with its photo first, then every check. Best for: Owners, tenants, customers and authorities who were not there. Avoid when: Nobody outside the team reads it: a list of open problems is more use.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-report.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/inspection-report.html)
 
-### 5. Inspection schedule with done, due and missed (`inspection-schedule`)
+### 6. Inspection schedule with done, due and missed (`inspection-schedule`)
 
 Places down, weeks across: each mark says done, due or missed, and opens to act on it. Best for: A manager with 5 to 100 places and checks that repeat. Avoid when: One place, or one checklist: a reminder and a list will do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-schedule.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/inspection-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/inspection-schedule.html)
 
-### 6. Room by room, compared with last time (`room-by-room`)
+### 7. Room by room, compared with last time (`room-by-room`)
 
 Pick a room on the plan; each check shows last time's answer and photo beside today's. Best for: Rentals, hotels, offices and machines that are looked at again and again. Avoid when: The first inspection of a place that is seen only once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/room-by-room.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/room-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/room-by-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/room-by-room.html)
 
-### 7. Problems only, confirmed by area (`problems-only`)
+### 8. Problems only, confirmed by area (`problems-only`)
 
 Everything counts as fine until you report a problem; then confirm each area with one press. Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day. Avoid when: The law asks for an answer to each check, or people are new.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/problems-only.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/problems-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/previews/problems-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/inspections/problems-only.html)
@@ -80,6 +87,7 @@ Everything counts as fine until you report a problem; then confirm each area wit
 - Counting a late inspection as done on time
 - Reporting the same leak again as a new job, five times
 - A report that starts with 18 pages of passed checks
+- Changing a template and saying nothing about the copies that are running. Ask, and never touch ticked steps
 
 ## Often used with it
 

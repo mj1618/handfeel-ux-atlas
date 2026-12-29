@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donation form with amounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p, h1, h2, h3, ul, ol, dl, dd, figure, fieldset { margin: 0; } p { text-wrap: pretty; } ul.r, ol.r { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--sp-8); } .muted { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 19px; } .st { font-weight: var(--fw-strong); } .n { font-variant-numeric: tabular-nums; }
+  h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; } .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .g { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .g > * { min-width: 0; } .g1 { gap: var(--sp-1); } .g2 { gap: var(--sp-2); } .g3 { gap: var(--sp-3); } .g6 { gap: var(--sp-6); } .g8 { gap: var(--sp-8); }
+  .top { border-bottom: 1px solid var(--line); } .top .wrap { display: flex; align-items: center; gap: var(--sp-4); min-height: 60px; } .top__b { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); font-size: var(--fs-16); color: inherit; text-decoration: none; min-width: 0; } .top__e { margin-left: auto; display: flex; gap: var(--sp-2); align-items: center; }
+  .top__b svg { flex: none; } .line { border-top: 1px solid var(--line); padding-top: var(--sp-6); } [tabindex="-1"]:focus { outline: 0; }
+  .pick { position: relative; display: grid; gap: 2px; align-content: start; padding: 14px var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); min-width: 0; } .pick > input { appearance: none; position: absolute; inset: -1px; margin: 0; border-radius: inherit; cursor: pointer; } .pick:hover { background: var(--wash-1); }
+  .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pick > input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .pick:has(:disabled) { color: var(--text-muted); background: var(--surface-2); }
+  .art { display: block; width: 100%; height: 100%; background: color-mix(in oklab, var(--k) 10%, var(--surface-2)); } .art .m { fill: color-mix(in oklab, var(--k) 70%, var(--surface)); } .art .d { fill: color-mix(in oklab, var(--k) 60%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--k) 26%, var(--surface)); } .art .w { fill: var(--surface); } .art .s { fill: none; stroke: color-mix(in oklab, var(--k) 60%, var(--text)); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--k) 70%, var(--surface)); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line-press); }
+  @media (max-width: 859px) { .wrap { padding-inline: var(--sp-4); } h1 { font-size: 26px; line-height: 33px; } }
+
+  .two { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 340px); gap: var(--sp-16); justify-content: space-between; padding-block: var(--sp-8) var(--sp-16); }
+  .freq { display: grid; grid-template-columns: 1fr 1fr; } .freq button { min-height: 40px; } .amts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .amts b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .does { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .does b { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; } .in { padding-left: 28px; }
+  .thanks { max-width: 560px; margin-inline: auto; padding-block: var(--sp-16); } .side { position: sticky; top: var(--sp-8); }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); padding-top: var(--sp-6); } .amts .pick { padding: 12px; } .side { position: static; } .in { padding-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="top__b" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--strong)"/><path d="M6 14 13 7l7 7M8.500 12.500V19h9v-6.500" fill="none" stroke="var(--on-strong)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Harbour Community Centre</span></a><div class="top__e"><span class="sm muted" style="display:inline-flex;gap:6px;align-items:center"><i data-ui-icon="lock sm"></i>Secure</span></div></div></header>
+<main class="wrap">
+  <form class="two" id="form" novalidate>
+    <div class="g g6">
+      <div class="g g2"><h1>Give to the centre</h1><p class="muted">Hot meals, swimming lessons and a warm hall for Port Ellery.</p></div>
+      <div class="ui-alert ui-alert--bad" id="declined" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank said no to this card</p><p>Nothing was taken. Try another card, or ring your bank. Your answers are still here.</p></div></div>
+      <div class="g g3">
+        <span class="ui-segment freq" role="group" aria-label="How often"><button type="button" aria-pressed="true" data-value="once">Once</button><button type="button" aria-pressed="false" data-value="month">Every month</button></span>
+        <div class="amts" role="radiogroup" aria-label="Amount" id="amts"></div>
+        <div class="ui-field"><label class="ui-label" for="other">Another amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="other" inputmode="decimal" autocomplete="off"><span class="ui-control__affix" id="per" hidden>a month</span></div></div>
+      </div>
+      <div class="ui-field"><label class="ui-label" for="use">Use it for</label><span class="ui-select"><select id="use"><option>Where it is needed most</option><option>Community kitchen</option><option>Swimming lessons for children</option><option>New kitchen roof</option></select></span></div>
+      <div class="g g3"><label class="ui-choice"><input class="ui-check" type="checkbox" id="mem"><span>Give in memory or in honour of someone</span></label>
+        <div class="g in" id="memf" hidden><span class="ui-segment" role="group" aria-label="Kind of gift"><button type="button" aria-pressed="true">In memory</button><button type="button" aria-pressed="false">In honour</button></span>
+          <div class="ui-field"><label class="ui-label" for="m-n">Their name</label><input class="ui-input" id="m-n" autocomplete="off"></div>
+          <div class="ui-field"><label class="ui-label" for="m-e">Email of a relative to tell <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="m-e" type="email"><p class="ui-help">We send a card with both names. We never say the amount.</p></div></div></div>
+      <div class="g line"><h2 class="h3">Your details</h2><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="f-n">Full name</label><input class="ui-input" id="f-n" autocomplete="name"></div>
+        <div class="ui-field"><label class="ui-label" for="f-e">Email</label><input class="ui-input" id="f-e" type="email" autocomplete="email"><p class="ui-help">Your receipt goes here. No newsletter unless you ask.</p></div></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="tax"><span class="ui-choice__text"><span id="tax-l"></span><span class="ui-small ui-muted">I pay income tax, and at least this much of it this year. The centre claims it back, and it costs me nothing.</span></span></label></div>
+      <div class="g line"><h2 class="h3">Pay by card</h2><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="c-no">Card number</label><div class="ui-control"><i data-ui-icon="card"></i><input class="ui-input" id="c-no" inputmode="numeric" autocomplete="cc-number" placeholder="16 digits"></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="c-ex">Expiry</label><input class="ui-input" id="c-ex" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="c-cv">Security code</label><input class="ui-input" id="c-cv" inputmode="numeric" autocomplete="cc-csc" maxlength="4"></div>
+      </div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="fee"><span id="fee-l"></span></label>
+        <dl class="ui-totals" id="sum"></dl>
+        <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button><p class="sm muted" id="next"></p></div>
+    </div>
+    <aside><div class="g g6 side"><div class="does g g1" aria-live="polite"><span class="sm muted" id="d-a"></span><b id="d-t"></b></div>
+      <div class="g g3"><h2 class="h3">Where each dollar goes</h2><div class="ui-shares" role="img" aria-label="Services 82 percent, building 11 percent, running the centre 7 percent"><span class="ui-s1" style="--v:82"></span><span class="ui-s2" style="--v:11"></span><span class="ui-s3" style="--v:7"></span></div>
+        <dl class="ui-dl"><dt>Meals, lessons and groups</dt><dd>82c</dd><dt>The building</dt><dd>11c</dd><dt>Running the centre</dt><dd>7c</dd></dl><p class="sm muted">From the checked accounts for 2025&#8211;26.</p></div>
+      <p class="sm muted">Registered charity 48 219 006. Rather talk? Ring 03 5550 0142, weekdays 9 to 4.</p></div></aside>
+  </form>
+  <section class="thanks g g6" id="thanks" hidden><div class="g g2"><h1 tabindex="-1" id="th">Thank you, Imogen</h1><p id="tp"></p></div><dl class="ui-dl ui-dl--rows" id="tl"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button"><i data-ui-icon="download"></i>Save the receipt</button><button class="ui-btn ui-btn--ghost" type="button" id="again">Give again</button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cash = n => n % 1 ? ui.money(n) : '$' + n.toLocaleString('en-AU'), day = d => ui.date.text(d), today = ui.date.today();
+const long = d => `${d.getDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getFullYear()}`;
+const show = (id, on) => { const e = document.getElementById(id); if (e) e.hidden = !on; };
+function bad(id, msg) { const i = document.getElementById(id), f = i.closest('.ui-field'); let e = $('.ui-error', f); if (!msg) { i.removeAttribute('aria-invalid'); e?.remove(); return true; }
+  if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = id + '-e'; f.append(e); } e.innerHTML = ui.icon('alert', 'sm') + `<span>${msg}</span>`; i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', e.id); return false; }
+const rules = {}, seen = id => { const i = document.getElementById(id); return i && i.offsetParent; };
+const test = id => bad(id, rules[id](document.getElementById(id).value.trim()));
+const testAll = ids => { const wrong = ids.filter(id => seen(id) && !test(id)); if (wrong[0]) document.getElementById(wrong[0]).focus(); return !wrong.length; };
+document.addEventListener('change', e => { if (rules[e.target.id] && (e.target.value.trim() || e.target.ariaInvalid)) test(e.target.id); });
+const need = m => v => v ? '' : m, mail = v => /^\S+@\S+\.\S{2,}$/.test(v) ? '' : v ? 'Write it like name@company.example' : 'Add your email';
+const work = (b, ms = 900) => new Promise(r => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); r(); }, ms); });
+
+rules['c-no'] = v => v.replace(/\D/g, '').length === 16 ? '' : 'Write all 16 digits of the card number'; rules['c-ex'] = v => { const m = v.match(/^(\d\d) ?\/ ?(\d\d)$/); return !m || +m[1] < 1 || +m[1] > 12 ? 'Write it like 04 / 29' : +m[2] < 26 ? 'This card has run out' : ''; }; rules['c-cv'] = v => /^\d{3,4}$/.test(v) ? '' : '3 digits on the back';
+document.addEventListener('input', e => { const i = e.target; if (e.inputType === 'historyUndo' || i.selectionStart !== i.value.length || e.inputType?.startsWith('delete')) return; const d = i.value.replace(/\D/g, '');
+  if (i.id === 'c-no') { const t = d.slice(0, 16).replace(/(.{4})(?=.)/g, '$1 '); if (t !== i.value) ui.write(i, t); } if (i.id === 'c-ex' && d.length > 1) { const t = d.slice(0, 2) + ' / ' + d.slice(2, 4); if (t !== i.value) ui.write(i, t); } });
+
+const SETS = { once: [[25, '5 hot meals'], [50, '10 hot meals'], [100, 'A term of swimming lessons for a child'], [250, 'The hall heated for a week']], month: [[10, '2 hot meals every month'], [20, '4 hot meals every month'], [35, 'Swimming lessons for a child, all year'], [60, 'A warm hall for the older people\u2019s lunch']] };
+const does = (n, m) => { const s = SETS[m ? 'month' : 'once'].find(a => a[0] === n); return s ? s[1] : n >= 5 ? `${Math.floor(n / 5)} hot meal${n >= 10 ? 's' : ''}${m ? ' every month' : ''}` : 'Every dollar goes to the kitchen'; };
+
+let month = false, amt = 50;
+function amounts() { $('#amts').innerHTML = SETS[month ? 'month' : 'once'].map(([n, t]) => `<label class="pick"><input type="radio" name="amt" value="${n}" ${n === amt && !$('#other').value ? 'checked' : ''}><b>${cash(n)}</b><span class="sm muted">${t}</span></label>`).join(''); }
+const feeOf = () => Math.round(amt * 1.75 + 30) / 100, total = () => amt + ($('#fee').checked && amt ? feeOf() : 0);
+function draw() { const m = month ? ' every month' : ' once', next = ui.date.addMonths(today, 1); show('per', month);
+  $('#tax-l').innerHTML = `Add tax relief: <b>${cash(amt)} becomes ${cash(amt * 1.25)}</b>`; $('#fee-l').textContent = `Add ${ui.money(amt ? feeOf() : 0)} so the card fee is covered`;
+  $('#sum').innerHTML = `<dt>Your gift</dt><dd>${ui.money(amt)}</dd>` + ($('#fee').checked ? `<dt>Card fee</dt><dd>${ui.money(feeOf())}</dd>` : '') + `<div class="ui-totals__sum"><dt>You pay${month ? ' each month' : ''}</dt><dd>${ui.money(total())}</dd></div>`;
+  $('#go').textContent = amt ? `Give ${cash(total())}${month ? ' every month' : ''}` : 'Give'; $('#next').textContent = month ? `First payment today, then on the ${next.getDate()}th of each month. Stop or change it any time with the link in your receipt.` : 'One payment, today. Nothing after that.';
+  $('#d-a').textContent = amt ? `${cash(amt)}${m} gives` : 'Choose an amount'; $('#d-t').textContent = amt ? does(amt, month) : ''; }
+$('.freq').addEventListener('ui:change', e => { month = e.detail.value === 'month'; if (!$('#other').value) amt = month ? 20 : 50; amounts(); draw(); });
+$('#amts').addEventListener('change', e => { $('#other').value = ''; bad('other'); amt = +e.target.value; draw(); });
+$('#other').addEventListener('input', e => { const v = parseFloat(e.target.value.replace(/[^\d.]/g, '')) || 0; amt = Math.round(v * 100) / 100; $$('#amts input').forEach(i => i.checked = false); if (!e.target.value) { amt = 0; } draw(); });
+$('#mem').onchange = e => { show('memf', e.target.checked); if (e.target.checked) $('#m-n').focus(); }; $('#fee').onchange = $('#tax').onchange = draw;
+rules.other = v => amt >= 2 ? amt > 10000 ? 'For more than $10,000 please ring us, so the bank does not stop it' : '' : 'Choose an amount, or write one from $2'; rules['m-n'] = need('Write the name for the card'); rules['f-n'] = need('Write your name for the receipt'); rules['f-e'] = mail;
+function thanks() { show('form', false); show('thanks', true); const n = $('#f-n').value.trim() || 'Imogen Clarke'; $('#th').textContent = `Thank you, ${n.split(' ')[0]}`; $('#tp').textContent = `Your ${cash(amt)}${month ? ' a month' : ''} gives ${does(amt, month).replace(/^./, c => c.toLowerCase())}.`;
+  $('#tl').innerHTML = [['Paid', ui.money(total())], ['Used for', $('#use').value], ['Receipt', 'HCC-20418, sent to ' + ui.escape($('#f-e').value || 'imogen@clarke.example')], ...(month ? [['Next payment', long(ui.date.addMonths(today, 1))]] : []), ...($('#mem').checked ? [['In memory of', ui.escape($('#m-n').value)]] : [])].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join(''); scrollTo(0, 0); $('#th').focus(); }
+$('#form').onsubmit = async e => { e.preventDefault(); show('declined', false); if (!testAll(['other', 'm-n', 'f-n', 'f-e', 'c-no', 'c-ex', 'c-cv'])) return; await work($('#go')); if ($('#c-no').value.startsWith('4000')) { show('declined', true); $('#declined').scrollIntoView({ block: 'center' }); } else thanks(); };
+$('#again').onclick = () => { show('thanks', false); show('form', true); scrollTo(0, 0); $('.freq button').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'monthly') { month = true; amt = 20; $$('.freq button').forEach(b => b.ariaPressed = b.dataset.value === 'month'); } if (s === 'in-memory') { $('#mem').checked = true; show('memf', true); $('#m-n').value = 'Harold Whitcombe'; }
+  amounts(); draw(); if (s === 'errors') { ['f-n', 'f-e', 'c-no', 'c-ex', 'c-cv'].forEach(test); $('#f-n').focus(); } show('declined', s === 'declined'); if (s === 'thanks') thanks(); });
+</script>
+</body>
+</html>

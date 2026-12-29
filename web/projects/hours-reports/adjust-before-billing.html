@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjust hours before billing: write down or up with a reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.figs { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-10); margin: 0; padding: var(--sp-4) 0; border: solid var(--line); border-width: 1px 0; } .figs div { display: grid; } .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.tb { width: 100%; border-collapse: collapse; } .tb :is(th, td) { padding: 6px 0 6px 16px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .tb :is(th, td).tx { text-align: left; white-space: normal; } .tb :is(th, td):first-child { padding-left: 0; } .tb thead th { color: var(--text-muted); font-size: var(--fs-13); border-color: var(--line-press); } .tb tbody tr { height: 56px; } .tb .w { display: grid; } .tb small { color: var(--text-muted); font-size: var(--fs-13); } .tb .ui-input { width: 84px; } .tb s { color: var(--text-muted); } .tb .ui-select { width: 100%; min-width: 180px; } .tb .same { color: var(--text-muted); font-size: var(--fs-13); } .tb .d { display: block; font-size: var(--fs-13); color: var(--text-muted); } .tb tr.is-ch { background: var(--wash-1); box-shadow: -8px 0 var(--wash-1), 8px 0 var(--wash-1); } .tb .ui-error { margin: 4px 0 0; }
+.fit { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; } .fit .ui-field { width: 160px; } .fit .ui-field.w2 { width: 260px; } .tb .m { display: none; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; padding-top: var(--sp-2); }
+@media (max-width: 820px) { .tb, .tb tbody { display: block; } .tb thead { display: none; } .tb tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; height: auto; padding: 12px 0; border-bottom: 1px solid var(--line); } .tb :is(th, td), .tb :is(th, td):first-child { border: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .tb .tx { grid-column: 1 / -1; } .tb .m { display: inline; color: var(--text-muted); font-size: var(--fs-13); } .tb td.a { grid-column: 2; justify-content: flex-end; text-align: right; } .tb td.a > span { display: block; } .tb .lg { grid-column: 1; } .tb .rt { display: none; } .tb .tx .ui-field { width: 100%; } .tb td.tx:has(.same) { display: none; } .figs { gap: var(--sp-3) var(--sp-6); } .fit .ui-field { flex: 1 1 130px; width: auto !important; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Check before billing: Okafor and Daughters</h1><p>Hours from 21 to 24 December. Change what the customer pays. The logged hours stay as they are.</p></div><div class="do"><button class="ui-btn" data-ui-popover="fitp" id="fitb">Make it a round amount</button></div></header>
+  <dl class="figs" id="figs" aria-live="polite"></dl>
+  <table class="tb"><thead><tr><th class="tx" style="width:34%">Work</th><th>Logged</th><th>Rate</th><th>To bill</th><th>Amount</th><th class="tx" style="width:24%">Reason</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="foot"><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell"><span class="ui-choice__text"><span>Show the customer what we took off</span><span class="ui-small ui-muted" id="tellh"></span></span></label><button class="ui-btn ui-btn--primary" id="ok"></button></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fitp" popover aria-label="Make it a round amount"><form class="ui-stack" id="ff"><div class="ui-field"><label class="ui-label" for="fa">Total before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="fa" inputmode="decimal"></div></div><div class="ui-field"><label class="ui-label" for="fr">Reason for every line</label><span class="ui-select"><select id="fr"></select></span></div><p class="ui-help" id="fh"></p><button class="ui-btn ui-btn--primary">Share it out over all lines</button></form></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`, hrs = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const words = m => { const a = Math.floor(m / 60), b = Math.round(m % 60); return [a && `${a} h`, (b || !a) && `${b} min`].filter(Boolean).join(' '); };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+// 1:30, 1.5, 1h 30m, 90m
+function readTime(t) { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d+):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\s*(?:(\d+)\s*(?:m\w*)?)?$/))) return Math.round(m[1] * 60) + +(m[2] || 0); if ((m = t.match(/^(\d+)\s*m\w*$/))) return +m[1]; if ((m = t.match(/^\d+(?:\.\d+)?$/))) return Math.round(+t * 60); return null; }
+const DOWN = ['Took longer than it should', 'Our mistake', 'Learning time', 'Agreed with the customer', 'Kept to the estimate'], UP = ['Not all time was logged', 'Urgent work, as agreed', 'Agreed with the customer'];
+let L = [['Product pages', 'Imogen Kerr', '21 Dec', 6.25, 140], ['Payments by card', 'Ailsa McKinnon', '22 Dec', 7.5, 140], ['Import of 340 products', 'Imogen Kerr', '23 Dec', 1.75, 140], ['Delivery prices by postcode', 'Imogen Kerr', '23 Dec', 4, 140], ['Photos for the start page', 'Jonah Weiss', '24 Dec', 3.5, 110], ['Fix a wrong price in the basket', 'Ailsa McKinnon', '24 Dec', 1.5, 140]].map(([w, p, d, log, rate], i) => ({ i, w, p, d, log, rate, bill: log, why: '' }));
+const set = (i, b, y) => { L[i].bill = b; L[i].why = y; }; if (state === 'default') { set(1, 5, DOWN[0]); set(5, 0, DOWN[1]); } if (state === 'reason-missing') { set(1, 5, ''); set(5, 0, DOWN[1]); } if (state === 'written-up') set(3, 5, UP[1]);
+let done = false, bad = state === 'reason-missing'; const M = ui.money, was = l => l.reduce((s, x) => s + x.log * x.rate, 0), now = l => l.reduce((s, x) => s + x.bill * x.rate, 0), r2 = n => Math.round(n * 100) / 100;
+function figs() {
+  const a = was(L), b = now(L), d = b - a, n = L.filter(x => x.bill !== x.log).length; $('#figs').innerHTML = `<div><dt>Worth, as logged</dt><dd>${M(a)}</dd></div><div><dt>${d > 0 ? 'Written up' : 'Written down'}</dt><dd>${Math.abs(d) < .005 ? 'Nothing' : `${M(Math.abs(d))} <span class="ui-muted" style="font-size:var(--fs-14);font-weight:400">${Math.round(Math.abs(d) / a * 100)}%</span>`}</dd></div><div><dt>To bill, before tax</dt><dd>${M(b)}</dd></div>`;
+  $$('#rows :is(input, select)').forEach(x => { x.disabled = done; }); $('#fitb').disabled = done; $('#ok').textContent = done ? 'Draft created' : `Create draft for ${M(b)}`; $('#tellh').textContent = d < 0 ? `One line on the invoice: “Taken off: ${M(-d)}”` : 'Nothing is taken off at the moment'; $('#tell').disabled = d >= 0;
+}
+const amt = x => x.bill === x.log ? `<span>${M(x.bill * x.rate)}</span>` : `<span><s>${M(x.log * x.rate)}</s><b style="display:block;font-weight:var(--fw-strong)">${M(x.bill * x.rate)}</b></span>`;
+const why = x => x.bill === x.log ? '<span class="same">As logged</span>' : `<div class="ui-field"><span class="ui-select"><select aria-label="Reason for ${h(x.w)}" ${bad && !x.why ? `aria-invalid="true" aria-describedby="e${x.i}"` : ''}><option value="">Choose a reason</option>${(x.bill < x.log ? DOWN : UP).map(r => `<option ${x.why === r ? 'selected' : ''}>${r}</option>`).join('')}</select></span>${bad && !x.why ? `<p class="ui-error" id="e${x.i}">${icon('alert', 'sm')}<span>Say why, for the next person who asks</span></p>` : ''}</div>`;
+function rows() { $('#rows').innerHTML = L.map(x => `<tr data-i="${x.i}" class="${x.bill !== x.log ? 'is-ch' : ''}"><th class="tx" scope="row"><span class="w">${h(x.w)}<small>${x.p}, ${x.d}</small></span></th><td class="lg"><span class="m">Logged</span>${hrs(x.log)}</td><td class="rt">$${x.rate}</td><td><span class="m">To bill</span><input class="ui-input ui-input--sm ui-input--num" inputmode="decimal" value="${hrs(x.bill)}" aria-label="Hours to bill for ${h(x.w)}"></td><td class="a">${amt(x)}</td><td class="tx y">${why(x)}</td></tr>`).join(''); figs(); }
+function patch(x) { const r = $(`[data-i="${x.i}"]`); r.classList.toggle('is-ch', x.bill !== x.log); $('.a', r).innerHTML = amt(x); $('.y', r).innerHTML = why(x); figs(); }
+$('#rows').addEventListener('change', e => { const x = L[e.target.closest('[data-i]').dataset.i], el = e.target;
+  if (el.matches('select')) { x.why = el.value; if (x.why) { el.removeAttribute('aria-invalid'); $('.ui-error', el.closest('td'))?.remove(); } return figs(); }
+  const v = readTime(el.value); if (v === null) { el.setAttribute('aria-invalid', 'true'); ui.toast('Write hours like 5, 1:30 or 1h 30m', { kind: 'bad' }); return; } el.removeAttribute('aria-invalid'); const n = r2(v / 60), up = n > x.log; if ((x.bill > x.log) !== up || n === x.log) x.why = ''; x.bill = n; ui.write(el, hrs(n)); patch(x); });
+$('#rows').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); ($('select', e.target.closest('tr')) || $$('#rows input')[+e.target.closest('tr').dataset.i + 1])?.focus(); } if (e.key === 'Escape' && e.target.matches('input')) { e.target.value = hrs(L[e.target.closest('tr').dataset.i].bill); e.target.removeAttribute('aria-invalid'); } });
+$('#fr').innerHTML = DOWN.slice(3).map(r => `<option>${r}</option>`).join(''); const fh = () => { const v = +$('#fa').value.replace(/[$,\s]/g, ''), a = was(L); $('#fh').textContent = v > 0 ? v < a ? `${M(a - v)} less than logged, ${Math.round((a - v) / a * 100)}% off each line.` : v > a ? `${M(v - a)} more than logged.` : 'The same as logged.' : 'Type an amount'; };
+$('#fitp').addEventListener('toggle', e => { if (e.newState === 'open') { $('#fa').value = (Math.floor(now(L) / 100) * 100).toLocaleString('en-AU'); fh(); } }); $('#fa').addEventListener('input', fh);
+$('#ff').addEventListener('submit', e => { e.preventDefault(); const v = +$('#fa').value.replace(/[$,\s]/g, ''); if (!(v > 0)) return $('#fa').focus(); const old = L.map(x => ({ ...x })), f = v / was(L); L.forEach(x => { x.bill = f === 1 ? x.log : x.log * f; x.why = f === 1 ? '' : $('#fr').value; }); ui.hide($('#fitp')); bad = false; rows(); ui.toast(`Every line ${f < 1 ? 'reduced' : 'raised'} to reach ${M(v)}`, { action: 'Undo', onAction() { L = old; rows(); } }); });
+$('#ok').addEventListener('click', () => { if (done) return; const miss = L.find(x => x.bill !== x.log && !x.why); if (miss) { bad = true; rows(); $(`[data-i="${miss.i}"] select`).focus(); return; } done = true; const b = $('#ok'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); figs(); ui.toast(`Draft invoice for ${M(now(L))}. The logged hours are unchanged.`, { action: 'Undo', onAction() { done = false; b.className = 'ui-btn ui-btn--primary'; b.removeAttribute('aria-disabled'); figs(); } }); });
+rows();
+</script>
+</body>
+</html>

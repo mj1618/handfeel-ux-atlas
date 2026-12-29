@@ -3,7 +3,7 @@
 
 Choose a group, set what its members may do, and see who is in by hand or by a rule.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about 20 people and more, where whole departments share the same access.

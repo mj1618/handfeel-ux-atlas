@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal map: how goals connect</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.gb { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--surface-2); } .gb i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--primary); } .gb u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); }
+.gb--bad i { background: var(--bad); } .gb--warn i { background: var(--warn); }
+.wrap { overflow-x: auto; padding: 4px; margin: -4px; }
+.map { position: relative; margin: 0 auto; }
+.map svg.ln { position: absolute; inset: 0; pointer-events: none; } .ln path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .ln path.on { stroke: var(--accent); stroke-width: 2.5; } .ln path.dim { stroke: var(--line); }
+.bx { display: grid; grid-template-rows: 1fr auto auto; gap: 8px; width: 100%; height: 100%; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.bx:hover { border-color: var(--line-field); background: var(--wash-1); } .bx b { font-weight: var(--fw-medium); line-height: 20px; } .lv1 .bx b { font-weight: var(--fw-strong); }
+.bx__f { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); min-width: 0; } .bx__f .ui-badge { margin-left: auto; }
+.bx.on { border-color: var(--accent); } .bx[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .bx.dim { border-color: var(--line); } .bx.dim b { color: var(--text-muted); }
+.bx.aim { border-style: dashed; border-color: var(--accent); } .bx.over { background: var(--wash-accent); }
+.node { position: absolute; } .more { position: absolute; bottom: -13px; left: 50%; transform: translateX(-50%); min-width: 26px; height: 26px; padding: 0 7px; border: 1px solid var(--line-press); border-radius: 13px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1; } .more:hover { background: var(--wash-2); }
+.low { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6); align-items: start; border-top: 1px solid var(--line-press); padding-top: var(--sp-4); }
+.low h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .low ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3) var(--sp-6); } .low li { display: grid; gap: 6px; } .low li > span:first-child { display: flex; justify-content: space-between; gap: 12px; } .low li b { font-variant-numeric: tabular-nums; } .low small { color: var(--text-muted); font-size: var(--fs-13); }
+.tray { display: grid; gap: var(--sp-2); } .tray h2 { font-size: var(--fs-14); line-height: 20px; } .tray .bx { height: auto; border-style: dashed; border-color: var(--line-field); cursor: grab; touch-action: none; } .tray .bx.go { cursor: grabbing; position: relative; z-index: 5; box-shadow: var(--shadow); background: var(--surface-float); }
+.aimbar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; padding: 8px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .aimbar p { flex: 1 1 200px; }
+.aimbar[hidden] { display: none; }
+.pick { display: none; }
+@media (max-width: 860px) {
+  .low { grid-template-columns: minmax(0, 1fr); } .pick { display: flex; } .pick button { flex: 1; height: auto; min-height: 44px; white-space: normal; text-align: left; }
+  .wrap { overflow: visible; } .map { width: auto !important; height: auto !important; display: grid; gap: 14px; } .map svg.ln { display: none; }
+  .node { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; margin-left: calc((var(--l) - 1) * 24px); } .node .bx { min-height: 92px; }
+  .node:not(.lv1)::before { content: ""; position: absolute; left: -14px; top: -14px; width: 14px; height: 50%; border: solid var(--line-field); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 8px; } .node.on::before { border-color: var(--accent); } .more { display: none; } .tray .bx { touch-action: auto; cursor: default; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>How our goals connect</h1><p id="sum"></p></div><div class="do"><button class="ui-btn ui-btn--ghost" id="clear" hidden>Show everything</button></div></header>
+  <span class="ui-segment pick" role="group" aria-label="Company goal" id="pick"></span>
+  <div class="aimbar" id="aim" hidden><p id="aimt"></p><button class="ui-btn ui-btn--sm" id="aimx">Cancel</button></div>
+  <div class="wrap"><div class="map" id="map" role="group" aria-label="Goals from company at the top to people at the bottom"></div></div>
+  <div class="low"><section id="det" aria-live="polite"></section><section class="tray" id="tray"></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { pr: ['Priya Raghunathan', 'PR', 5], mo: ['Malik Osei', 'MO', 2], ik: ['Imogen Kerr', 'IK', 1], tr: ['Tomás Rivera', 'TR', 4], nf: ['Nadia Farouk', 'NF', 6], rl: ['Rosa Lindqvist', 'RL', 3], jw: ['Jonah Weiss', 'JW', 2], dw: ['Dana Whitlock', 'DW', 5], am: ['Ailsa McKinnon', 'AM', 1] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const TIME = 48; // share of 1 October to 31 March that is gone on 28 December
+const GOALS = [
+  { id: 'stay', level: 'Company', who: 'pr', name: 'Customers stay with us for years', results: [
+    { id: 'cancel', name: 'Customers who cancel each month', who: 'ik', from: 3.1, to: 1.5, now: 2.4, unit: '%', last: '14 Dec', due: true, was: [3.1, 3.0, 2.8, 2.6, 2.4], note: 'The reminder before renewal helps. Small shops still leave after the first year.' },
+    { id: 'recommend', name: 'Customers who would recommend us', who: 'mo', from: 32, to: 50, now: 41, unit: '%', last: '21 Dec', was: [32, 33, 36, 38, 41], note: 'Up three since the new reply times.' }] },
+  { id: 'grow', level: 'Company', who: 'pr', name: 'Grow without discounting', results: [
+    { id: 'mrr', name: 'Monthly recurring revenue', who: 'tr', from: 182, to: 240, now: 213, pre: '$', unit: 'k', last: '21 Dec', was: [182, 188, 195, 205, 213], note: 'Two mid-size customers signed in December.' },
+    { id: 'full', name: 'Deals won at full price', who: 'tr', from: 48, to: 70, now: 52, unit: '%', last: '21 Dec', was: [48, 51, 49, 50, 52], note: 'The end-of-year offer pulled this down. It stops on 31 December.' }] },
+  { id: 'answer', level: 'Support', up: 'stay', who: 'mo', name: 'Every customer gets an answer the same day', results: [
+    { id: 'reply', name: 'First replies within 4 hours', who: 'mo', from: 61, to: 90, now: 79, unit: '%', last: '21 Dec', was: [61, 64, 70, 76, 79], note: 'The second evening shift started on 7 December.' },
+    { id: 'waiting', name: 'Questions waiting longer than a day', who: 'mo', from: 140, to: 20, now: 96, unit: '', last: '21 Dec', was: [140, 131, 120, 104, 96], note: 'Slower than planned. Refund questions need a second person.' }] },
+  { id: 'value', level: 'Product', up: 'stay', who: 'ik', name: 'New customers get value in their first week', results: [
+    { id: 'setup', name: 'New customers who finish set-up in 7 days', who: 'ik', from: 38, to: 65, now: 44, unit: '%', last: '14 Dec', due: true, was: [38, 39, 41, 43, 44], note: 'People stop at the import step. The new import comes with the portal.' },
+    { id: 'portal', name: 'Customers who use the new portal', who: 'ik', from: 0, to: 400, now: 0, unit: '', starts: '26 Jan', was: [0], note: '' }] },
+  { id: 'midsize', level: 'Sales', up: 'grow', who: 'tr', name: 'Win more mid-size customers', results: [
+    { id: 'seats', name: 'New customers with more than 50 seats', who: 'tr', from: 0, to: 18, now: 9, unit: '', last: '21 Dec', was: [0, 2, 4, 7, 9], note: 'Three more are in the last step.' },
+    { id: 'trial', name: 'Sales calls that lead to a trial', who: 'dw', from: 24, to: 35, now: 30, unit: '%', last: '18 Dec', was: [24, 26, 27, 29, 30], note: '' }] },
+  { id: 'paid', level: 'Finance', up: 'grow', who: 'nf', name: 'Get paid within 30 days', results: [
+    { id: 'days', name: 'Average days until an invoice is paid', who: 'nf', from: 41, to: 30, now: 36, unit: '', last: '22 Dec', was: [41, 40, 39, 37, 36], note: 'Direct debit is on for 60 customers.' }] },
+  { id: 'articles', level: 'Rosa Lindqvist', up: 'answer', who: 'rl', person: true, name: 'Answer the ten most common questions in the help centre', results: [
+    { id: 'pub', name: 'Articles published', who: 'rl', from: 0, to: 10, now: 6, unit: '', last: '22 Dec', was: [0, 1, 3, 5, 6], note: '' }] },
+  { id: 'screens', level: 'Jonah Weiss', up: 'value', who: 'jw', person: true, name: 'Make set-up clear to somebody who has never used it', results: [
+    { id: 'testers', name: 'Testers out of 10 who finish without help', who: 'jw', from: 4, to: 9, now: 5, unit: '', last: '17 Dec', was: [4, 4, 5, 5, 5], note: 'The second round of tests is on 12 January.' }] },
+  { id: 'calls', level: 'Dana Whitlock', up: 'midsize', who: 'dw', person: true, name: 'Call every new trial within one day', results: [
+    { id: 'called', name: 'Trials called within a day', who: 'dw', from: 35, to: 95, now: 68, unit: '%', last: '21 Dec', was: [35, 44, 52, 61, 68], note: '' }] },
+  { id: 'speed', level: 'Ailsa McKinnon', who: 'am', person: true, name: 'Halve the loading time of the busiest pages', results: [
+    { id: 'load', name: 'Seconds to load the calendar', who: 'am', from: 4.2, to: 2.1, now: 3, unit: ' s', last: '20 Dec', was: [4.2, 4, 3.6, 3.2, 3], note: '' }] }];
+const val = (r, v) => (r.pre || '') + v + r.unit;
+const done = (r, v = r.now) => Math.round(Math.max(0, Math.min(1, (v - r.from) / (r.to - r.from))) * 100);
+const STATES = { on: ['On track', ''], risk: ['At risk', 'warn'], off: ['Off track', 'bad'], later: ['Not started', ''] };
+const suggest = (r, v = r.now) => r.starts ? 'later' : TIME - done(r, v) <= 10 ? 'on' : TIME - done(r, v) <= 25 ? 'risk' : 'off';
+const stateOf = r => r.said || suggest(r);
+const goalDone = g => { const l = g.results.filter(r => !r.starts); return l.length ? Math.round(l.reduce((s, r) => s + done(r), 0) / l.length) : 0; };
+const goalState = g => ['off', 'risk', 'on', 'later'].find(s => g.results.some(r => stateOf(r) === s));
+const badge = s => STATES[s][1] ? `<span class="ui-badge ui-badge--${STATES[s][1]}">${STATES[s][0]}</span>` : `<span class="ui-muted ui-small">${STATES[s][0]}</span>`;
+const bar = (p, s, label, line = true) => `<span class="gb ${s === 'off' ? 'gb--bad' : s === 'risk' ? 'gb--warn' : ''}" role="img" aria-label="${label || ''} ${p}% of the way${line ? `, ${TIME}% of the time is gone` : ''}"><i style="width:${p}%"></i>${line ? `<u style="left:${TIME}%"></u>` : ''}</span>`;
+const by = id => GOALS.find(g => g.id === id), kids = id => GOALS.filter(g => g.up === id), below = id => kids(id).flatMap(g => [g, ...below(g.id)]);
+const ways = g => g.up ? [by(g.up), ...ways(by(g.up))] : [], W = 248, H = 108, GX = 22, GY = 46;
+if (state === 'all-connected') by('speed').up = 'value';
+let sel = state === 'chosen' ? 'answer' : null, shut = new Set(state === 'folded' ? ['answer', 'value', 'midsize'] : []), aim = state === 'connecting' ? 'speed' : null, root = 'stay';
+const small = matchMedia('(max-width: 860px)');
+function lay() {
+  const pos = {}; let x = 0; const walk = (g, l) => { pos[g.id] = {}; const k = shut.has(g.id) && !small.matches ? [] : kids(g.id); let cx; if (!k.length) { cx = x; x += W + GX; } else { const c = k.map(n => walk(n, l + 1)); cx = (c[0] + c.at(-1)) / 2; } pos[g.id] = { x: cx, y: (l - 1) * (H + GY), l }; return cx; };
+  GOALS.filter(g => g.level === 'Company' && (!small.matches || g.id === root)).forEach(g => walk(g, 1)); return { pos, w: x - GX, h: Math.max(...Object.values(pos).map(p => p.y)) + H + 14 };
+}
+const box = (g, cls = '', extra = '') => { const s = goalState(g); return `<button class="bx ${cls}" data-g="${g.id}" data-k="m-${g.id}" ${extra}><b>${h(g.name)}</b>${bar(goalDone(g), s)}<span class="bx__f">${face(g.who)}<span class="ui-truncate">${g.person ? PEOPLE[g.who][0].split(' ')[0] : g.level}</span>${STATES[s][1] ? badge(s) : `<span style="margin-left:auto">${goalDone(g)}%</span>`}</span></button>`; };
+function draw() {
+  const { pos, w, h: hh } = lay(), chain = sel ? new Set([by(sel), ...ways(by(sel)), ...below(sel)].map(g => g.id)) : null, off = GOALS.filter(g => ['off', 'risk'].includes(goalState(g))).length;
+  $('#sum').innerHTML = `<b>${off} of ${GOALS.length}</b> goals have a result that is behind. Press a goal to see what it helps and what helps it.`;
+  const map = $('#map'); map.style.width = w + 'px'; map.style.height = hh + 'px';
+  const lines = GOALS.filter(g => g.up && pos[g.id]).map(g => { const a = pos[g.up], b = pos[g.id], x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y, m = y1 + GY / 2 + 4, r = Math.min(8, Math.abs(x2 - x1) / 2), d = Math.sign(x2 - x1);
+    const on = chain?.has(g.id) && chain.has(g.up); return [on, `<path class="${on ? 'on' : chain ? 'dim' : ''}" d="M${x1} ${y1}V${m - r}${r ? `Q${x1} ${m} ${x1 + d * r} ${m}H${x2 - d * r}Q${x2} ${m} ${x2} ${m + r}` : ''}V${y2}"/>`]; }).sort((a, b) => !!a[0] - !!b[0]);
+  map.innerHTML = `<svg class="ln" width="${w}" height="${hh}" aria-hidden="true">${lines.map(l => l[1]).join('')}</svg>` + Object.entries(pos).map(([id, p]) => { const g = by(id), n = below(id).length, on = chain?.has(id);
+    return `<div class="node lv${p.l} ${on ? 'on' : ''}" style="--l:${p.l};left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px">${box(g, aim ? (g.person ? 'dim' : 'aim') : on ? 'on' : chain ? 'dim' : '', aim ? '' : `aria-pressed="${sel === id}"`)}${n && p.l > 1 ? `<button class="more" data-fold="${id}" data-k="f-${id}" aria-expanded="${!shut.has(id)}" aria-label="${shut.has(id) ? `Show ${n} below` : 'Hide what is below'}: ${h(g.name)}">${shut.has(id) ? '+' + n : icon('minus', 'sm')}</button>` : ''}</div>`; }).join('');
+  $('#pick').innerHTML = GOALS.filter(g => g.level === 'Company').map(g => `<button aria-pressed="${root === g.id}" data-value="${g.id}">${h(g.name)}</button>`).join('');
+  $('#clear').hidden = !sel; $('#aim').hidden = !aim; if (aim) $('#aimt').textContent = `Press the goal that “${by(aim).name}” helps.`;
+  const g = sel && by(sel);
+  $('#det').innerHTML = g ? `<h2>${h(g.name)}</h2><small>${PEOPLE[g.who][0]}. ${g.up ? `Helps “${h(by(g.up).name)}”. ` : g.level === 'Company' ? '' : 'Not connected yet. '}${kids(g.id).length ? `Helped by ${kids(g.id).length === 1 ? 'one goal' : kids(g.id).length + ' goals'}.` : 'Nothing below it.'}</small><ul>${g.results.map(r => `<li><span><span>${h(r.name)}</span><b>${r.starts ? '' : val(r, r.now)}</b></span>${r.starts ? '' : bar(done(r), stateOf(r), h(r.name))}<small>${r.starts ? 'Starts ' + r.starts : `From ${val(r, r.from)} to ${val(r, r.to)}. ${STATES[stateOf(r)][0]}.`}</small></li>`).join('')}</ul>` : `<h2>How to read it</h2><small>Company goals are on top, the teams that work on them below, then people. The line on each bar is today: ${TIME}% of the half-year is gone.</small>`;
+  const lost = GOALS.filter(g => !g.up && g.level !== 'Company');
+  $('#tray').hidden = !lost.length; $('#tray').innerHTML = `<h2>Not connected yet</h2>` + lost.map(g => `${box(g, sel === g.id ? 'on' : '', `aria-describedby="how"`)}<div class="ui-spread"><small id="how">${small.matches ? '' : 'Drag it onto a goal, or'}</small><button class="ui-btn ui-btn--sm" data-aim="${g.id}">Connect</button></div>`).join('');
+}
+function join(id, up) { const g = by(id); aim = null; g.up = up; shut.delete(up); sel = id; const top = ways(g).at(-1); root = top.id; draw(); $(`#map [data-g="${id}"]`)?.focus({ preventScroll: true }); ui.toast(`Connected to “${by(up).name}”`, { action: 'Undo', onAction() { delete g.up; sel = null; draw(); } }); }
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fold]'), a = e.target.closest('[data-aim]'), b = e.target.closest('[data-g]');
+  if (f) { const id = f.dataset.fold; shut.has(id) ? shut.delete(id) : shut.add(id); if (sel && !lay().pos[sel]) sel = null; keep(draw); }
+  else if (a) { aim = a.dataset.aim; sel = null; draw(); $('#map .aim')?.focus(); $('#aim').scrollIntoView({ block: 'nearest' }); }
+  else if (e.target.closest('#aimx')) { aim = null; draw(); $('[data-aim]')?.focus(); } else if (e.target.closest('#clear')) { sel = null; draw(); }
+  else if (b && !moved) { const g = by(b.dataset.g); if (aim) { if (!g.person) join(aim, g.id); } else { sel = sel === g.id ? null : g.id; keep(draw); } }
+});
+$('#pick').addEventListener('ui:change', e => { root = e.detail.value; sel = null; draw(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && (aim || sel)) { const back = aim; aim = null; sel = null; keep(draw); if (back) $('[data-aim]')?.focus(); return; }
+  const g = e.target.closest?.('#map [data-g]') && by(e.target.dataset.g); if (!g || !e.key.startsWith('Arrow')) return; e.preventDefault();
+  const pos = lay().pos, me = pos[g.id], same = Object.keys(pos).filter(k => pos[k].l === me.l).sort((a, b) => pos[a].x - pos[b].x), i = same.indexOf(g.id);
+  const t = e.key === 'ArrowUp' ? g.up : e.key === 'ArrowDown' ? kids(g.id).find(k => pos[k.id])?.id : same[i + (e.key === 'ArrowRight' ? 1 : -1)]; if (t) $(`#map [data-g="${t}"]`).focus();
+});
+// dragging the loose goal onto the map
+let moved = false;
+$('#tray').addEventListener('pointerdown', e => {
+  const b = e.target.closest('.bx'); if (!b || small.matches || e.button) return; const x = e.clientX, y = e.clientY, id = b.dataset.g; let over = null; moved = false;
+  const mv = m => { if (!moved && Math.hypot(m.clientX - x, m.clientY - y) < 5) return; if (!moved) { moved = true; b.classList.add('go'); $$('#map .bx').forEach(n => !by(n.dataset.g).person && n.classList.add('aim')); } m.preventDefault(); b.style.transform = `translate(${m.clientX - x}px,${m.clientY - y}px)`; b.style.pointerEvents = 'none'; const o = document.elementFromPoint(m.clientX, m.clientY)?.closest('#map .aim'); if (o !== over) { over?.classList.remove('over'); o?.classList.add('over'); over = o; } };
+  const up = u => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!moved) return; if (over && u.type === 'pointerup') join(id, over.dataset.g); else draw(); setTimeout(() => { moved = false; }); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+small.addEventListener('change', draw); draw();
+</script>
+</body>
+</html>

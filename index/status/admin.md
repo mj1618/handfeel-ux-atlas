@@ -105,7 +105,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Guests and outside people `guest-users` | page | 47 | built | `connected-app-access` | 1 of 4 | See and limit people who are not staff |
 | Feature and module switches `module-settings` | page | 47 | built | `plugin-managers` | 2 of 3 | Turn whole parts of the product on or off for our company |
 | Document numbering settings `numbering-settings` | component | 47 | built | `company-defaults` | 2 of 3 | Prefix, next number and yearly start for invoices and orders |
-| Reconnect prompt `reconnect-prompt` | component | 47 | mapped |  | 1 of 3 | A connection expired: sign in again, keep the set-up |
+| Reconnect prompt `reconnect-prompt` | component | 47 | reviewed | `integrations` | 2 of 3 | A connection expired: sign in again, keep the set-up |
 | Sign-in and security policy `sign-in-policy` | page | 47 | built | `security-settings` | 2 of 3 | Which ways of signing in are allowed or required for everyone |
 | Account on hold screen `account-restricted` | screen | 46 | built | `sign-in-messages` | 2 of 4 | Why the account does not work, what still does, and how to fix it |
 | Developer settings `developer-settings` | page | 46 | built | `integrations` | 0 of 2 | Keys, webhooks, test mode and logs for people who build on the product |
@@ -113,28 +113,28 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Pause a subscription `pause-subscription` | flow | 46 | built | `subscription-changes` | 2 of 4 | Stop paying and come back on a date |
 | Sign-in history `sign-in-history` | page | 46 | built | `security-settings` | 2 of 2 | When and from where an account was used, and what looks odd |
 | Connect an AI assistant `ai-connector` | flow | 45 | mapped |  | 0 of 3 | Let an AI client use this product's tools and data |
-| Business verification `business-verification` | flow | 45 | mapped |  | 1 of 7 | Show that my company is real and who owns it |
+| Business verification `business-verification` | flow | 45 | built | `selling-forms` | 3 of 7 | Show that my company is real and who owns it |
 | Holidays and closing days `holidays-settings` | component | 45 | reviewed | `working-hours` | 1 of 2 | Days when the whole business is closed |
-| Leave or close a workspace `leave-workspace` | flow | 45 | mapped |  | 0 of 2 | Go out of a shared space, or end it for all |
-| Out-of-office reply `out-of-office` | component | 45 | mapped |  | 0 of 5 | Answer by itself while away, with dates and a stand-in |
+| Leave or close a workspace `leave-workspace` | flow | 45 | built | `organisation-settings` | 1 of 2 | Go out of a shared space, or end it for all |
+| Out-of-office reply `out-of-office` | component | 45 | built | `mail-rules` | 1 of 6 | Answer by itself while away, with dates and a stand-in |
 | Reset to default `reset-defaults` | component | 45 | built | `company-defaults` | 2 of 3 | Put one setting or all back as they came |
 | Security check-up `security-checkup` | page | 45 | built | `security-settings` | 3 of 4 | What is weak in my account or company, worst first |
 | Inherited settings with exceptions `settings-overrides` | component | 45 | reviewed | `settings-pages` | 1 of 2 | A company value, and where a branch or person differs |
 | Temporary access `temporary-access` | flow | 45 | reviewed | `permissions` | 1 of 3 | Give a right that ends by itself |
 | Upcoming invoice `upcoming-invoice` | component | 45 | reviewed | `billing-pages` | 2 of 3 | What the next bill will be and why it differs |
 | Business profile editor `business-profile` | page | 44 | mapped |  | 0 of 2 | Name, hours, area and pictures shown to the public |
-| Digest settings `digest-settings` | component | 44 | reviewed | `notification-preferences` | 0 of 3 | Get news together in one mail instead of one by one |
+| Digest settings `digest-settings` | component | 44 | built | `notification-preferences` | 0 of 3 | Get news together in one mail instead of one by one |
 | DNS records and domain check `dns-records-and-domain-check` | screen | 44 | built | `connect-and-verify` | 0 of 0 | Records to add, with a live tick for each |
-| Family account `family-group` | page | 44 | mapped |  | 0 of 3 | Share one plan at home, with own places |
+| Family account `family-group` | page | 44 | built | `team-members` | 1 of 3 | Share one plan at home, with own places |
 | Managed by your organisation notice `managed-setting-notice` | component | 44 | built | `company-defaults` | 1 of 2 | A setting is fixed by an administrator, and whom to ask |
-| Notification channels setup `notification-channels` | component | 44 | mapped |  | 0 of 2 | Connect and test the ways news can reach me: mail, phone, chat |
+| Notification channels setup `notification-channels` | component | 44 | built | `notification-preferences` | 1 of 2 | Connect and test the ways news can reach me: mail, phone, chat |
 | Waiting for approval banner `pending-approval-banner` | component | 44 | mapped |  | 0 of 0 | Who must approve and since when |
 | Subscription confirmed screen `subscription-confirmed` | screen | 44 | built | `subscription-changes` | 2 of 2 | The plan is active: what is new and what to do first |
 | Backup and restore `backup-restore` | page | 43 | built | `storage-and-backups` | 3 of 7 | Keep copies and bring back an earlier state |
 | Currencies settings `currencies-settings` | page | 43 | built | `company-defaults` | 2 of 3 | Which currencies we use and their rates |
 | Data retention settings `data-retention` | page | 43 | reviewed | `privacy-choices` | 1 of 4 | How long things are kept before they are deleted |
 | Renewal reminder `renewal-reminder` | component | 43 | built | `subscription-changes` | 3 of 3 | Tell before money is taken: date, sum, way out |
-| Public site or portal settings `website-settings` | page | 43 | mapped |  | 0 of 2 | Name, look, pages and address of a public site |
+| Public site or portal settings `website-settings` | page | 43 | built | `site-settings` | 2 of 2 | Name, look, pages and address of a public site |
 | My activity history `activity-history` | page | 42 | reviewed | `privacy-choices` | 1 of 3 | See and delete what the product remembers of my use |
 | Add-on permissions `addon-permissions` | component | 42 | built | `connected-app-access` | 3 of 3 | What an add-on may read or do, before and after adding it |
 | Cancel flow with offers `cancel-flow-with-offers` | screen | 42 | built | `billing-pages` | 0 of 0 | Reason, offer, confirm |
@@ -151,14 +151,14 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Paid add-ons `addons-page` | page | 41 | reviewed | `plan-pickers` | 1 of 2 | Extra functions or amounts on top of a plan |
 | App directory `app-directory` | page | 41 | built | `integrations` | 0 of 0 | Find an app, see its ratings and add it |
 | Labs and beta features `beta-features` | page | 41 | built | `plugin-managers` | 1 of 2 | Try unfinished functions by choice |
-| Change web address or handle `rename-workspace-address` | flow | 41 | mapped |  | 0 of 2 | A new name in the link, knowing what breaks |
-| Routing and assignment rules `routing-rules` | page | 41 | mapped |  | 2 of 4 | Decide who gets new leads, tickets or orders |
+| Change web address or handle `rename-workspace-address` | flow | 41 | built | `organisation-settings` | 1 of 2 | A new name in the link, knowing what breaks |
+| Routing and assignment rules `routing-rules` | page | 41 | reviewed | `support-inboxes` `rule-builders` | 3 of 5 | Decide who gets new leads, tickets or orders |
 | Move from another system `site-import` | flow | 41 | reviewed | `imports-exports` | 1 of 4 | Bring content and data over from the product used before |
 | Cost estimate before running `cost-estimate` | component | 40 | reviewed | `usage-limits` | 1 of 3 | What this will cost before I press start |
 | What leaves your device `data-flow-disclosure` | section | 40 | mapped |  | 0 of 3 | Table of each kind of data: stays here, or goes where and when |
 | Settings of one add-on `plugin-settings` | page | 40 | built | `plugin-managers` | 2 of 2 | Options of one plug-in or extension |
 | Reactivate a subscription `reactivate-subscription` | flow | 40 | built | `subscription-changes` | 1 of 3 | Come back to a plan I left |
-| Keyboard shortcut settings `shortcut-settings` | page | 40 | mapped |  | 0 of 4 | See, change and reset key combinations |
+| Keyboard shortcut settings `shortcut-settings` | page | 40 | built | `settings-pages` | 1 of 4 | See, change and reset key combinations |
 | Spreadsheet export settings `spreadsheet-export-settings` | component | 40 | built | `imports-exports` | 0 of 0 | File name, format and columns before export |
 | Client accounts under one parent `sub-accounts` | page | 40 | mapped |  | 1 of 5 | Look after many client or branch accounts in one place (switchers only moves between them) |
 | Compare two systems `sync-compare` | screen | 40 | reviewed | `integrations` | 1 of 1 | Find records that differ between two connected products |

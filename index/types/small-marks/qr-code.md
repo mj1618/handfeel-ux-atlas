@@ -73,6 +73,7 @@ The person holding the phone cannot scan its own screen: the link below is the w
 - tv: The best use of all: the code on the TV, the work on the phone. At least a fifth of the screen height. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 - watch: One code, full screen, white.
 - panel: Code beside an error, opens the page that explains it.
+- Equivalent to [Digital business card with QR code](https://mj1618.github.io/handfeel-ui-library/index/types/staff-profile-pages/business-card-with-qr-code.md) in Staff profile pages: Turn the card over and hold out the code; their camera opens your contact.
 
 ## Also consider
 

@@ -98,7 +98,7 @@ The player stays at the top, the search field sticks under it, and the text scro
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 - Alternative to [Video with chapters beside it](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/video-beside-chapters.md) in Videos inside a page: The parts of the film stand beside it with name and time; press one to start there.
-- Alternative to [Live captions](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-captions.md) in Voice and video calls: What people say appears as text under the faces, with the name in front.
+- Alternative to [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
 
 ## Tested by agents, not by people
 

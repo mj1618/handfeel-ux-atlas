@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned messages panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(820px, 100%); height: min(720px, calc(100dvh - 48px)); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage--wide { width: min(1160px, 100%); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top > .ui-two { flex: 1; min-width: 0; } .top h1 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-2) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .txt { margin: 0; overflow-wrap: anywhere; }
+  .att { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 6px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .att span { min-width: 0; overflow-wrap: anywhere; } .att svg { flex: none; }
+  .pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .pics .pic { width: 88px; height: 66px; border-radius: var(--r-md); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  .msg.is-hit { background: var(--wash-accent); } .msg.flash { animation: flash 1.8s var(--ease-out); } @keyframes flash { 0%, 45% { background: var(--wash-accent); } }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .split { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) var(--side, 380px); min-height: 0; } .chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); } .side__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3) var(--sp-4) var(--sp-5); }
+  .side .top h2 { flex: 1; margin: 0; font-size: var(--fs-16); }
+  @media (max-width: 860px) {
+    body { display: block; padding: 0; } .stage { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .split { grid-template-columns: minmax(0, 1fr); } .split > .side { border-left: 0; } .split:not(.is-side) > .side, .split.is-side > .chat { display: none; }
+  }
+.sec { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 0 0 var(--sp-2); } .sec h3 { margin: 0; font-size: var(--fs-14); } .sec:not(:first-child) { margin-top: var(--sp-5); }
+  .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .links a { display: block; height: 100%; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); color: var(--text); text-decoration: none; } .links a:hover { background: var(--wash-1); } .links b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .links li { min-width: 0; } .links small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-12); text-overflow: ellipsis; white-space: nowrap; } .links svg { display: block; margin-bottom: 6px; color: var(--text-muted); }
+  .add { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-3); padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-md); } .add[hidden] { display: none; } .add div:last-child { display: flex; gap: var(--sp-2); }
+  .pins { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .pins li { position: relative; padding: 10px 44px 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .pins .who { flex-wrap: nowrap; min-width: 0; } .pins .txt { display: -webkit-box; overflow: hidden; margin: 2px 0 4px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; } .pins li > .ui-btn--icon { position: absolute; top: 6px; right: 6px; } .pins small { display: block; color: var(--text-muted); font-size: var(--fs-12); }
+  .msg { padding-right: 56px; } .msg > .ui-btn { position: absolute; top: 4px; right: var(--sp-3); }
+</style>
+</head>
+<body>
+<main class="stage stage--wide">
+  <div class="split is-side" id="split">
+    <section class="chat" aria-label="Conversation"><header class="top"><i data-ui-icon="hash"></i><span class="ui-two"><h1>spring-catalogue</h1><small>8 people</small></span><button class="ui-btn ui-btn--sm" id="open" aria-expanded="true" aria-controls="side"></button></header>
+      <div class="feed" id="feed" tabindex="0" role="region" aria-label="Messages"></div>
+      <form data-ui-foot class="write" onsubmit="event.preventDefault()"><input class="ui-input" aria-label="Write a message" placeholder="Write to #spring-catalogue" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></section>
+    <aside class="side" id="side" aria-label="Pinned"><header class="top"><h2 id="side-h" tabindex="-1">Pinned</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close the pinned panel"><i data-ui-icon="x"></i></button></header><div class="side__scroll" id="body"></div></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Pinned message"></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => (d === '2026-12-28' ? 'Today' : `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`);
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>',
+  jug: '<path class="l" d="M74 36c14 0 14 20 0 20"/><path class="c" d="M46 24h26l-2 9c7 6 8 13 7 21a13 13 0 0 1-13 13H55a13 13 0 0 1-13-13c-1-8 0-15 6-21z"/>', cushion: '<rect class="c" x="34" y="26" width="52" height="41" rx="13"/>',
+  cup: '<circle class="l" cx="74" cy="48" r="8"/><rect class="c" x="42" y="33" width="31" height="34" rx="5"/>', cover: '<rect class="c" x="42" y="12" width="40" height="58" rx="2"/><path class="a" d="M48 20h28v4H48zM48 28h18v3H48z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const M = [
+  { p: 'rosa', d: '2026-11-02', t: '9:10 am', x: 'This is the channel for the spring catalogue. We print 4,000 copies and they have to be with customers by 1 February.' },
+  { p: 'malik', d: '2026-11-02', t: '9:24 am', x: 'The budget is $18,600 including freight. The split is in this sheet.', link: ['Catalogue budget', 'sheets.fieldhouse.example'] },
+  { p: 'priya', d: '2026-11-05', t: '2:05 pm', x: 'The page plan is up: 48 pages, lighting first, then kitchen, then textiles.', file: ['Page-plan.pdf', '1.2 MB'] },
+  { p: 'tom', d: '2026-11-12', t: '10:40 am', x: 'First photos from the lighting shoot.', pics: [['lamp', 4], ['lamp', 1], ['cup', 4]] },
+  { p: 'me', d: '2026-11-12', t: '10:52 am', x: 'These are lovely. Can we have the brass lamp without the plant?' },
+  { p: 'tom', d: '2026-11-12', t: '11:15 am', x: 'Yes, I will shoot the lamp again on Monday.' },
+  { p: 'rosa', d: '2026-11-18', t: '3:30 pm', x: 'We have quotes from two printers. Halden Print asks $7,420. Merrin Press asks $8,150 but is four days faster.', file: ['Quotes-printers.pdf', '640 KB'] },
+  { p: 'malik', d: '2026-11-18', t: '3:41 pm', x: 'The faster printer is worth it in case the proof slips. Let us book Merrin Press.' },
+  { p: 'rosa', d: '2026-11-19', t: '9:05 am', x: 'Booked. Merrin Press need the final files by 8 January.' },
+  { p: 'priya', d: '2026-11-26', t: '4:12 pm', x: 'The textiles copy is done. Kitchen is waiting for prices from the suppliers.' },
+  { p: 'tom', d: '2026-12-01', t: '11:20 am', x: 'The kitchen photos are in.', pics: [['bowl', 2], ['jug', 1], ['cup', 3], ['bowl', 5]] },
+  { p: 'malik', d: '2026-12-03', t: '8:48 am', x: 'New prices for the kitchen range. Please use these and not the October list.', file: ['Kitchen-prices-2027.xlsx', '88 KB'] },
+  { p: 'priya', d: '2026-12-03', t: '9:02 am', x: 'Thanks. That changes 11 pages, I will update them this week.' },
+  { p: 'me', d: '2026-12-08', t: '1:15 pm', x: 'The cover options are ready. I prefer the blue one.', pics: [['cover', 3], ['cover', 1], ['cover', 5]], link: ['Cover designs', 'design.fieldhouse.example'] },
+  { p: 'malik', d: '2026-12-08', t: '1:32 pm', x: 'Blue. Let us use that one on the web as well.' },
+  { p: 'priya', d: '2026-12-14', t: '10:05 am', x: 'The first proof from the printer is here. The colours on page 12 look too warm.', file: ['Proof-1.pdf', '24 MB'] },
+  { p: 'tom', d: '2026-12-14', t: '10:21 am', x: 'I can correct the lamp photos today and send them to the printer.', pics: [['lamp', 5], ['cushion', 2]] },
+  { p: 'rosa', d: '2026-12-17', t: '2:40 pm', x: 'The second proof is approved apart from the back cover: it still has the old phone number.', file: ['Proof-2.pdf', '24 MB'] },
+  { p: 'me', d: '2026-12-17', t: '3:08 pm', x: 'Fixed. The new back cover is attached.', file: ['Back-cover.pdf', '3.1 MB'] },
+  { p: 'malik', d: '2026-12-21', t: '9:30 am', x: 'Freight is booked for 27 January. The pallets go to the Harbour Road warehouse.', link: ['Freight booking 88213', 'freight.fieldhouse.example'] },
+  { p: 'rosa', d: '2026-12-21', t: '9:44 am', x: 'The printer is closed from 24 December to 3 January.' },
+  { p: 'priya', d: '2026-12-28', t: '8:50 am', x: 'Good morning. The final files are nearly ready, only the index is missing.' },
+  { p: 'tom', d: '2026-12-28', t: '9:02 am', x: 'I can do the index after lunch.' },
+  { p: 'me', d: '2026-12-28', t: '9:14 am', x: 'Great. Then I send everything to the printer on 4 January.' }].map((m, i) => ({ id: i + 1, ...m }));
+const row = (m, { q = '', end = '' } = {}) => `<article class="msg" data-id="${m.id}">${face(m.p)}<div><div class="who"><b>${P[m.p][0]}</b><time>${m.t}</time></div><p class="txt">${q ? ui.mark(m.x, q) : esc(m.x)}</p>${m.file ? `<span class="att">${ui.icon('file', 'sm')}<span>${m.file[0]}</span></span>` : ''}${m.link ? `<span class="att">${ui.icon('external', 'sm')}<span>${m.link[0]}</span></span>` : ''}${m.pics ? `<div class="pics">${m.pics.map((x) => pic(...x)).join('')}</div>` : ''}</div>${end}</article>`;
+const rows = (list, o = () => ({})) => list.map((m, i) => (m.d !== list[i - 1]?.d ? `<div class="day">${day(m.d)}</div>` : '') + row(m, o(m))).join('');
+const toMsg = (feed, id, flash = true) => { const el = $(`[data-id="${id}"]`, feed); if (!el) return; feed.scrollTop = el.offsetTop - (feed.clientHeight - el.offsetHeight) / 2; if (flash) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return el; };
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+const split = $('#split'), feed = $('#feed'), body = $('#body'), menu = $('#menu'); let pins = [], links = [], may = true, adding = false, target = 0;
+const LINKS = [['Catalogue budget', 'sheets.fieldhouse.example', 'table'], ['Cover designs', 'design.fieldhouse.example', 'image'], ['Freight booking 88213', 'freight.fieldhouse.example', 'truck'], ['Merrin Press, contact', 'crm.fieldhouse.example', 'user']];
+const dots = (m) => (may ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-ui-align="end" data-m="${m.id}" aria-label="Actions for the message from ${P[m.p][0]}, ${m.t}">${ui.icon('more')}</button>` : '');
+function draw() {
+  $('#open').innerHTML = `${ui.icon('pin', 'sm')}Pinned ${pins.length + links.length || ''}`; const kept = feed.scrollTop; feed.innerHTML = rows(M, (m) => ({ end: dots(m) })); feed.scrollTop = kept;
+  if (!pins.length && !links.length && !adding) { body.innerHTML = `<div class="ui-empty"><i data-ui-icon="pin"></i><h3>Nothing pinned yet</h3><p>${may ? 'Open the dots at a message and choose Pin. Everybody in the channel sees it here.' : 'The people who run this channel can pin messages.'}</p>${may ? '<div class="ui-empty__actions"><button class="ui-btn" data-add>Add a link</button></div>' : ''}</div>`; return; }
+  body.innerHTML = `<div class="sec"><h3>Links</h3>${may && !adding ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-add>' + ui.icon('plus', 'sm') + 'Add a link</button>' : ''}</div>
+    <form class="add" id="add" ${adding ? '' : 'hidden'}><div class="ui-field"><label class="ui-label" for="url">Address</label><input class="ui-input" id="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="url-e"><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span>Paste a whole address, such as https://files.fieldhouse.example</span></p></div><div class="ui-field"><label class="ui-label" for="nm">Name <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nm" autocomplete="off"></div><div><button class="ui-btn ui-btn--sm ui-btn--primary">Add link</button><button class="ui-btn ui-btn--sm" type="button" data-noadd>Cancel</button></div></form>
+    <ul class="links">${links.map((l) => `<li><a href="#link">${ui.icon(l[2], 'sm')}<b>${esc(l[0])}</b><small>${esc(l[1])}</small></a></li>`).join('')}</ul>
+    <div class="sec"><h3>Messages</h3></div><ol class="pins">${pins.map((id) => { const m = M.find((x) => x.id === id); return `<li><div class="who"><b class="ui-truncate">${P[m.p][0]}</b><time>${day(m.d)}</time></div><p class="txt">${esc(m.x)}</p>${m.file ? `<small>${m.file[0]}</small>` : ''}<button class="ui-btn ui-btn--link" data-go="${id}">Go to message</button>${dots(m).replace('data-m', 'data-list="1" data-m')}</li>`; }).join('')}</ol>${pins.length ? '' : '<p class="ui-small ui-muted">No pinned messages.</p>'}`;
+}
+function set(next, words, focus) { const old = pins; pins = next; draw(); $(focus)?.focus({ preventScroll: true }); if (words) ui.toast(words, { action: 'Undo', onAction() { pins = old; draw(); } }); }
+function panel(on) { split.classList.toggle('is-side', on); $('#side').hidden = !on; split.style.setProperty('--side', on ? '' : '0px'); if (on) split.style.removeProperty('--side'); $('#open').setAttribute('aria-expanded', on); (on ? $('#side-h') : $('#open')).focus({ preventScroll: true }); }
+$('#open').onclick = () => panel(!split.classList.contains('is-side') || $('#side').hidden); $('#shut').onclick = () => panel(false);
+const fill = (e) => { const b = e.target.closest?.('[data-m]'); if (!b) return; target = +b.dataset.m; const i = pins.indexOf(target), it = (d, ic, w) => `<button class="ui-menu__item" data-do="${d}">${ui.icon(ic)}<span>${w}</span></button>`;
+  menu.innerHTML = b.dataset.list ? (i ? it('up', 'arrow-up', 'Move up') : '') + (i < pins.length - 1 ? it('down', 'arrow-down', 'Move down') : '') + it('off', 'x', 'Unpin') : it(i < 0 ? 'on' : 'off', 'pin', i < 0 ? 'Pin for everybody' : 'Unpin') + it('copy', 'copy', 'Copy text'); };
+document.addEventListener('click', fill, true); document.addEventListener('keydown', fill, true);
+menu.addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide(menu); const i = pins.indexOf(target), n = [...pins];
+  if (d === 'on') set([target, ...pins], 'Pinned for everybody', `.msg [data-m="${target}"]`); if (d === 'off') set(pins.filter((x) => x !== target), 'No longer pinned', '#side-h'); if (d === 'copy') ui.toast('Text copied', { replace: true });
+  if (d === 'up' || d === 'down') { const j = i + (d === 'up' ? -1 : 1); [n[i], n[j]] = [n[j], n[i]]; set(n, '', `.pins [data-m="${target}"]`); ui.say(`Now number ${j + 1} of ${n.length}`); } });
+body.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return; if (b.dataset.go) { if (small()) panel(false); toMsg(feed, +b.dataset.go); ui.say('Message shown in the conversation'); if (small()) feed.focus({ preventScroll: true }); } else if ('add' in b.dataset) { adding = true; draw(); $('#url').focus(); } else if ('noadd' in b.dataset) { adding = false; draw(); $('[data-add]').focus(); } else if (b.matches('a')) { e.preventDefault(); ui.toast(`Opens ${$('small', b).textContent} in a new tab`, { replace: true }); } });
+body.addEventListener('submit', (e) => { e.preventDefault(); const u = $('#url').value.trim().replace(/^https?:\/\//, ''), ok = /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u); $('#url').setAttribute('aria-invalid', !ok); $('#url-e').hidden = ok; if (!ok) return $('#url').focus(); links = [...links, [$('#nm').value.trim() || u, u.split('/')[0], 'external']]; adding = false; draw(); $('[data-add]').focus(); ui.say('Link added'); });
+document.addEventListener('ui:state', () => { const s = ui.state; may = s !== 'read-only'; adding = s === 'adding-a-link'; pins = s === 'empty' ? [] : [12, 9, 1, 21]; links = s === 'empty' ? [] : [...LINKS]; draw(); toEnd(feed); if (s === 'chat-only') { split.classList.remove('is-side'); $('#side').hidden = true; split.style.setProperty('--side', '0px'); $('#open').setAttribute('aria-expanded', 'false'); } });
+</script>
+</body>
+</html>

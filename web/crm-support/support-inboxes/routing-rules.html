@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { background: var(--surface); } h1, h2, h3, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .ui-with-aside { align-items: start; } .left { display: grid; gap: var(--sp-4); min-width: 0; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); } .try label { font-weight: var(--fw-medium); } .try .ui-select { min-width: 0; } .try p { grid-column: 1 / -1; }
+
+  .rules { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .cols, .rule { display: grid; grid-template-columns: 52px minmax(0, 1.15fr) minmax(0, 1fr) 72px 76px; gap: 4px var(--sp-3); align-items: center; padding: 0 var(--sp-3) 0 6px; }
+  .cols { min-height: 36px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line); } .cols > :nth-child(4) { text-align: right; }
+  .rule { min-height: 68px; padding-block: 10px; border-bottom: 1px solid var(--line); background: var(--surface); } .rules li:last-child .rule { border-bottom: 0; }
+  .rule .no { display: flex; align-items: center; gap: 2px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rule .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .grip { width: 28px; height: 36px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; display: grid; place-items: center; } .grip:hover { background: var(--wash-2); }
+  .rule .when { overflow-wrap: anywhere; } .rule .when b { font-weight: var(--fw-strong); } .rule .when span { color: var(--text-muted); }
+  .rule .gets { display: flex; gap: 10px; align-items: center; min-width: 0; } .rule .gets .ui-avatars { flex: none; } .rule .gets > div { min-width: 0; } .rule .gets small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .rule .ends { display: flex; justify-content: flex-end; gap: 0; }
+  .is-lift .rule { box-shadow: var(--shadow); position: relative; z-index: 2; background: var(--surface-raised); } .is-off .rule { background: var(--surface-2); } .is-off .rule .when b { color: var(--text-muted); }
+  .rule .res { grid-column: 2 / -1; font-size: var(--fs-13); color: var(--text-muted); } .is-hit .rule { background: var(--wash-accent); } .is-hit .res { color: var(--text); font-weight: var(--fw-medium); } .is-skip .rule .when b { color: var(--text-muted); }
+
+  .team { display: grid; gap: var(--sp-2); } .team ul { border-top: 1px solid var(--line); }
+  .team li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .team small { color: var(--text-muted); font-size: var(--fs-13); } .team .lim { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .team .bad { color: var(--bad); font-weight: var(--fw-medium); }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; } .topics label { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .topics label:has(:checked) { background: var(--wash-accent); border-color: var(--accent); }
+  .give { border-top: 1px solid var(--line); } .give li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 4px 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .ui-page { padding-top: var(--sp-4); } }
+  @media (max-width: 640px) {
+    .ui-pagehead { display: grid; grid-template-columns: minmax(0, 1fr); } .ui-pagehead__actions { order: 3; } .ui-pagehead__actions .ui-btn { flex: 1; }
+    .try { grid-template-columns: minmax(0, 1fr); } .cols { display: none; } .rule { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 12px 4px 12px 12px; align-items: start; } .rule .when { padding-top: 10px; } .rule .no { padding-top: 10px; } .grip { display: none; }
+    .rule .gets { grid-column: 2; } .rule .n { grid-column: 2; text-align: left; color: var(--text-muted); font-size: var(--fs-13); } .rule .n::after { content: " last week"; } .rule .ends { grid-column: 3; grid-row: 1; flex-direction: row; } .rule .ends .ed { display: none; } .rule .res { grid-column: 2 / -1; }
+    .topics label { min-height: 44px; } .give li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#settings" aria-current="page">Settings</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--2" role="img" aria-label="Elena Rossi, you">ER</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#settings" aria-label="Back to settings"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Settings</span></div>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who gets new tickets</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add rule</button><button class="ui-btn ui-btn--primary" type="button" id="out"></button></div>
+    <p class="ui-pagehead__lead">A new ticket goes down the list. The first rule that fits decides who gets it.</p></header>
+  <div id="alert"></div>
+  <div class="ui-with-aside">
+    <div class="left">
+      <div class="try"><label for="case">Try a ticket</label><span class="ui-select"><select id="case"></select></span><p id="said" role="status" hidden></p></div>
+      <div class="rules"><div class="cols" aria-hidden="true"><span></span><span>When</span><span>Goes to</span><span>7 days</span><span></span></div><ol id="rules" aria-label="Rules, first one that fits wins"></ol></div>
+    </div>
+    <aside class="ui-aside team" aria-labelledby="team-t"><div class="ui-heading"><h2 id="team-t">Taking new tickets</h2></div><ul id="team"></ul><p class="ui-small ui-muted">Who is switched off, away or full is passed over.</p></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Rule"><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-do="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-do="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item" data-do="off"><i data-ui-icon="pause"></i><span id="off-w">Switch off</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="edit" data-ui-strict aria-labelledby="edit-t"><form id="ef" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t">Edit rule</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="f">When</label><span class="ui-select"><select id="f"><option value="topic">Topic is</option><option value="spent">Customer has spent more than</option><option value="words">Message has the words</option></select></span></div>
+      <div id="val"></div><p class="ui-error" id="val-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-small ui-muted" id="fits" role="status"></p></div>
+    <fieldset class="ui-choices"><legend>Goes to</legend><div class="ui-choices" id="who"></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one person</span></p></fieldset>
+    <fieldset class="ui-choices" id="how-box"><legend>Shared how</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="turn"><span class="ui-choice__text"><span>In turn</span><span class="ui-small ui-muted">One each, round and round</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="few"><span class="ui-choice__text"><span>Fewest open first</span><span class="ui-small ui-muted">Whoever has the least to do</span></span></label></fieldset>
+    <fieldset class="ui-choices"><legend>If none of them is free</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="else" value="any"><span>Anybody who is free</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="else" value="wait"><span>Wait for one of them</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save rule</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="give" aria-labelledby="give-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="give-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted">Chosen by the rules. Change a name if you know better.</p><ul class="give" id="give-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="give-go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ic = ui.icon;
+const TEAM = { er: { name: 'Elena Rossi', in: 'ER', c: 2, has: 14, max: 16, on: true }, pn: { name: 'Priya Nair', in: 'PN', c: 3, has: 6, max: 10, on: true }, mo: { name: 'Malik Osei', in: 'MO', c: 4, has: 3, max: 10, on: true }, tb: { name: 'Tom Becker', in: 'TB', c: 5, has: 4, max: 10, on: true, away: 'Away until Wednesday' } };
+const WEEK = { Delivery: 61, Damaged: 34, 'Order change': 28, 'Missing part': 19, Payment: 24, Refund: 17, Return: 22, 'Gift card': 6, 'Business order': 9, 'Product question': 26, Other: 11 };
+let WAIT = [[4829, 'Julia Brennan', 'Delivery', 'Marked as delivered, but nothing is here', 706], [4831, 'Lucy Tran', 'Order change', 'Wrong house number in my address', 98], [4828, 'Samuel Adeyemi', 'Gift card', 'Gift card code does not work', 0], [4830, 'Emil Sørensen', 'Damaged', 'One chair wobbles', 1120], [4843, 'Theo Papas', 'Payment', 'Charged twice last night', 94], [4844, 'Wendy Clarke', 'Payment', 'Charged twice in December', 118], [4832, 'Rank Boosters', 'Other', 'Get 10,000 visitors to your shop this week', 0]].map(([no, name, topic, subject, spent]) => ({ no, name, topic, subject, spent }));
+const EXTRA = [{ no: 4815, name: 'Alexandra Papadopoulos-Whitmore', topic: 'Business order', subject: '14 bedside tables for units 2, 5, 11 and 14, one invoice', spent: 9460 }, { no: 4808, name: 'Nadia Haddad', topic: 'Refund', subject: 'My refund has not arrived, I will call my lawyer', spent: 890 }];
+let id = 0; const rule = (f, v, who, how, or = 'any', n) => ({ id: ++id, f, v, who, how, or, n, on: true, last: -1 });
+let RULES = [rule('words', 'lawyer, chargeback, fair trading', ['er'], 'turn', 'wait', 2), rule('spent', 5000, ['er'], 'turn', 'any', 11), rule('topic', ['Payment', 'Refund', 'Gift card'], ['er', 'pn'], 'turn'), rule('topic', ['Delivery', 'Missing part'], ['mo', 'tb'], 'few'), rule('topic', ['Damaged', 'Return'], ['mo', 'pn'], 'few')];
+if (ui.state === 'no-rules') RULES = []; if (ui.state === 'nobody-free') { TEAM.er.has = 16; TEAM.pn.has = 10; TEAM.mo.on = false; }
+const REST = { id: 0, who: Object.keys(TEAM), how: 'turn', or: 'wait', on: true, last: -1, rest: true };
+let trying = '';
+const first = (k) => TEAM[k].name.split(' ')[0], and = (a, w = 'and') => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${w} ${a.at(-1)}`;
+const free = (k, load) => TEAM[k].on && !TEAM[k].away && load[k] < TEAM[k].max;
+const fits = (r, t) => r.rest || (r.f === 'topic' ? r.v.includes(t.topic) : r.f === 'spent' ? t.spent > r.v : String(r.v).split(',').some((w) => w.trim() && t.subject.toLowerCase().includes(w.trim().toLowerCase())));
+const words = (r) => r.rest ? '<b>Everything else</b>' : r.f === 'topic' ? `<span>Topic is</span> <b>${esc(and(r.v, 'or'))}</b>` : r.f === 'spent' ? `<span>Customer has spent more than</span> <b class="ui-num">$${(+r.v).toLocaleString('en-AU')}</b>` : `<span>Message has</span> <b>${esc(and(r.v.split(',').map((w) => `“${w.trim()}”`), 'or'))}</b>`;
+const count = (r) => r.rest ? Object.values(WEEK).reduce((a, b) => a + b) - RULES.filter((x) => x.on).reduce((a, x) => a + count(x), 0) : r.f === 'topic' ? Math.max(0, r.v.reduce((a, t) => a + (RULES.slice(0, RULES.includes(r) ? RULES.indexOf(r) : 99).some((x) => x.on && x !== r && x.f === 'topic' && x.v.includes(t)) ? 0 : WEEK[t] || 0), 0)) : r.n ?? 3;
+/* who gets it: the first rule that fits, then the next free person in it */
+function pick(r, load, last) {
+  let a = r.who.filter((k) => free(k, load)), how = r.how; if (!a.length && r.or === 'any') { a = Object.keys(TEAM).filter((k) => free(k, load)); how = 'few'; }
+  if (!a.length) return null; if (how === 'few') return a.sort((x, y) => load[x] - load[y])[0];
+  for (let i = 1; i <= r.who.length; i++) { const k = r.who[(last[r.id] + i) % r.who.length]; if (a.includes(k)) { last[r.id] = r.who.indexOf(k); return k; } }
+}
+const start = () => ({ load: Object.fromEntries(Object.entries(TEAM).map(([k, p]) => [k, p.has])), last: Object.fromEntries([...RULES, REST].map((r) => [r.id, r.last])) });
+const route = (t, s = start()) => { const r = [...RULES.filter((x) => x.on), REST].find((x) => fits(x, t)), who = pick(r, s.load, s.last); if (who) s.load[who]++; return { r, who, s }; };
+const face = (k) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${TEAM[k].c}" aria-hidden="true">${TEAM[k].in}</span>`;
+function draw() {
+  const t = [...WAIT, ...EXTRA].find((x) => String(x.no) === trying), res = t && route(t), all = [...RULES, REST], at = t ? all.indexOf(res.r) : -1;
+  $('#rules').innerHTML = all.map((r, i) => { const four = r.rest; return `<li data-id="${r.id}" class="${!r.on ? 'is-off' : ''} ${t && i < at && r.on ? 'is-skip' : ''} ${i === at ? 'is-hit' : ''}"><div class="rule"><div class="no">${r.rest ? '' : `<button class="grip" type="button" aria-label="Move rule ${i + 1}. Use the up and down keys">${ic('grip', 'sm')}</button>${i + 1}`}</div><p class="when">${words(r)}</p>
+    <div class="gets"><span class="ui-avatars">${four ? `<span class="ui-avatar ui-avatar--sm" aria-hidden="true">${ic('users', 'sm')}</span>` : r.who.map(face).join('')}</span><div>${four ? 'Everybody' : esc(and(r.who.map(first)))}<small>${!r.on ? 'Switched off' : r.who.length < 2 ? (r.or === 'wait' ? 'Waits for ' + first(r.who[0]) : 'Always') : r.how === 'turn' ? 'In turn' : 'Fewest open first'}</small></div></div>
+    <span class="n">${r.on ? count(r) : 0}</span><div class="ends">${r.rest ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ed" type="button" data-edit="${r.id}" aria-label="Edit rule ${i + 1}">${ic('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" data-more="${r.id}" aria-label="More for rule ${i + 1}">${ic('more')}</button>`}</div>
+    ${i === at ? `<p class="res">${res.who ? `This one fits. ${TEAM[res.who].name} gets it.` : 'This one fits, but nobody is free. The ticket waits.'}</p>` : ''}</div></li>`; }).join('');
+  $('#said').hidden = !t; if (t) $('#said').innerHTML = `${esc(t.topic)}: “${esc(t.subject)}”. ${at === RULES.length ? 'No rule fits, so it goes to everybody in turn.' : `Rule ${at + 1} decides.`}`;
+  $('#team').innerHTML = Object.entries(TEAM).map(([k, p]) => `<li>${face(k)}<span class="ui-two"><span>${p.name}</span><small>${p.away || (!p.on ? 'Switched off' : p.has >= p.max ? 'Full, passed over' : `Up to ${p.max} at once`)}</small></span><input class="ui-switch" type="checkbox" role="switch" data-on="${k}" aria-label="${p.name} takes new tickets" ${p.on && !p.away ? 'checked' : ''} ${p.away ? 'disabled' : ''}><div class="lim"><progress class="ui-progress ${p.has >= p.max ? 'ui-progress--bad' : ''}" max="${p.max}" value="${p.has}" aria-label="Open tickets"></progress><span class="${p.has >= p.max ? 'bad' : ''}">${p.has} of ${p.max}</span></div></li>`).join('');
+  const none = !Object.keys(TEAM).some((k) => free(k, start().load));
+  $('#alert').innerHTML = none ? `<div class="ui-alert ui-alert--bad" role="alert">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody can take new tickets</p><p>${WAIT.length} are waiting. Switch somebody on or raise a limit.</p></div><button class="ui-btn ui-btn--sm" type="button" id="raise">Raise all limits by 5</button></div>` : !RULES.length ? `<div class="ui-alert">${ic('info')}<div class="ui-alert__body"><p class="ui-alert__title">No rules yet</p><p>Until you add one, everybody gets tickets in turn. That is fine for a small team.</p></div></div>` : '';
+  const o = $('#out'); o.textContent = WAIT.length ? `Hand out ${WAIT.length} waiting` : 'Nothing is waiting'; o.disabled = !WAIT.length || none;
+}
+function cases() { $('#case').innerHTML = `<option value="">Choose a ticket</option>${[...WAIT, ...EXTRA].map((t) => `<option value="${t.no}" ${String(t.no) === trying ? 'selected' : ''}>#${t.no} ${esc(t.name)}, ${t.topic.toLowerCase()}</option>`).join('')}`; }
+$('#case').addEventListener('change', (e) => { trying = e.target.value; draw(); });
+$('#team').addEventListener('change', (e) => { const k = e.target.dataset.on; TEAM[k].on = e.target.checked; draw(); $(`[data-on="${k}"]`).focus(); ui.say(`${TEAM[k].name} ${TEAM[k].on ? 'takes' : 'takes no'} new tickets`); });
+$('#alert').addEventListener('click', (e) => { if (e.target.closest('#raise')) { Object.values(TEAM).forEach((p) => p.max += 5); draw(); $('#out').focus(); ui.toast('Limits raised by 5'); } });
+
+/* order: drag the handle, or the up and down keys on it */
+function move(r, by, focus = '.grip') { const i = RULES.indexOf(r), n = i + by; if (n < 0 || n >= RULES.length) return; RULES.splice(i, 1); RULES.splice(n, 0, r); draw(); $(`[data-id="${r.id}"] ${focus}`)?.focus(); ui.say(`Now rule ${n + 1} of ${RULES.length}`); }
+$('#rules').addEventListener('keydown', (e) => { if (!e.target.closest('.grip')) return; const by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (by) { e.preventDefault(); move(RULES.find((r) => r.id === +e.target.closest('li').dataset.id), by); } });
+$('#rules').addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.grip'); if (!g || e.button) return; const li = g.closest('li'), was = [...RULES]; e.preventDefault(); g.focus(); li.classList.add('is-lift');
+  const go = (m) => { const l = $$('#rules > li').slice(0, -1).filter((x) => x !== li), next = l.find((x) => { const b = x.getBoundingClientRect(); return m.clientY < b.top + b.height / 2; }); $('#rules').insertBefore(li, next || $('#rules').lastElementChild); };
+  const end = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); RULES = $$('#rules > li').slice(0, -1).map((x) => was.find((r) => r.id === +x.dataset.id)); const moved = RULES.some((r, i) => r !== was[i]); draw(); $(`[data-id="${li.dataset.id}"] .grip`).focus(); if (moved) ui.toast('Order changed', { action: 'Undo', onAction() { RULES = was; draw(); } }); };
+  addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+});
+
+/* add and edit */
+let now = null; const store = {};
+function valueField(v) {
+  const f = $('#f').value;
+  $('#val').innerHTML = f === 'topic' ? `<div class="topics" role="group" aria-label="Topics">${Object.keys(WEEK).map((t) => `<label><input class="ui-check" type="checkbox" value="${t}" ${(v || []).includes(t) ? 'checked' : ''}>${t}</label>`).join('')}</div>` : f === 'spent' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="v" inputmode="numeric" aria-label="Amount" value="${v ?? ''}"></div>` : `<input class="ui-input" id="v" aria-label="Words, with commas between" placeholder="refund, lawyer" value="${esc(v ?? '')}">`;
+  ahead();
+}
+const readV = () => { const f = $('#f').value; return f === 'topic' ? $$('#val :checked').map((x) => x.value) : f === 'spent' ? +$('#v').value.replace(/[^\d.]/g, '') || 0 : $('#v').value.trim(); };
+function ahead() { const f = $('#f').value, v = readV(), ok = f === 'topic' ? v.length : v; $('#fits').textContent = !ok ? '' : `${f === 'topic' ? `Last week: ${v.reduce((a, t) => a + WEEK[t], 0)} tickets. ` : ''}Waiting now: ${WAIT.filter((t) => fits({ f, v }, t)).length} of ${WAIT.length}.`; }
+function openEdit(r) {
+  now = r; $('#edit-t').textContent = r ? `Edit rule ${RULES.indexOf(r) + 1}` : 'Add rule'; const x = r || { f: 'topic', v: [], who: [], how: 'turn', or: 'any' };
+  $('#f').value = x.f; valueField(x.v); $('#who').innerHTML = Object.entries(TEAM).map(([k, p]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="who" value="${k}" ${x.who.includes(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${p.name}</span>${p.away ? `<span class="ui-small ui-muted">${p.away}</span>` : ''}</span></label>`).join('');
+  $(`[name="how"][value="${x.how}"]`).checked = true; $(`[name="else"][value="${x.or}"]`).checked = true; $('#how-box').hidden = x.who.length === 1; $('#val-e').hidden = $('#who-e').hidden = true; ui.open('edit');
+}
+$('#f').addEventListener('change', () => valueField()); $('#val').addEventListener('input', () => { ahead(); $('#val-e').hidden = true; });
+$('#who').addEventListener('change', () => { $('#how-box').hidden = $$('#who :checked').length === 1; $('#who-e').hidden = true; });
+$('#ef').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#f').value, v = readV(), who = $$('#who :checked').map((x) => x.value), badV = f === 'topic' ? !v.length : !v; $('#val-e').hidden = !badV; $('#val-e span').textContent = f === 'topic' ? 'Tick at least one topic' : f === 'spent' ? 'Write an amount' : 'Write at least one word'; $('#who-e').hidden = !!who.length;
+  if (badV) return $('#val input').focus(); if (!who.length) return $('#who input').focus();
+  const x = { f, v, who, how: $('[name="how"]:checked').value, or: $('[name="else"]:checked').value, last: -1 }, isNew = !now; if (now) Object.assign(now, x, f === now.f && String(v) === String(now.v) ? {} : { n: undefined }); else RULES.push(now = { ...rule(f, v, who, x.how, x.or), ...x });
+  const r = now; ui.close('edit'); draw(); setTimeout(() => $(`[data-id="${r.id}"] [data-more]`)?.focus()); ui.toast(isNew ? `Added as rule ${RULES.length}. Drag it up if it should win earlier.` : 'Rule saved'); });
+$('#add').addEventListener('click', () => openEdit(null));
+let menuFor = null;
+$('#rules').addEventListener('click', (e) => { const b = e.target.closest('[data-edit],[data-more]'); if (!b) return; const r = RULES.find((x) => x.id === +(b.dataset.edit || b.dataset.more)); if (b.dataset.edit) openEdit(r); });
+$('#rules').addEventListener('pointerdown', (e) => setMenu(e), true); $('#rules').addEventListener('keydown', (e) => setMenu(e), true); $('#rules').addEventListener('click', (e) => setMenu(e), true);
+function setMenu(e) { const b = e.target.closest('[data-more]'); if (!b) return; menuFor = RULES.find((x) => x.id === +b.dataset.more); const i = RULES.indexOf(menuFor); $('#off-w').textContent = menuFor.on ? 'Switch off' : 'Switch on'; $('[data-do="up"]').disabled = i === 0; $('[data-do="down"]').disabled = i === RULES.length - 1; }
+$('#more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do, r = menuFor; if (!d) return; ui.hide($('#more'));
+  if (d === 'edit') openEdit(r); if (d === 'up') move(r, -1, '[data-more]'); if (d === 'down') move(r, 1, '[data-more]'); if (d === 'off') { r.on = !r.on; draw(); $(`[data-more="${r.id}"]`).focus(); }
+  if (d === 'del') { const was = [...RULES], i = RULES.indexOf(r); RULES.splice(i, 1); draw(); ($$('[data-more]')[Math.min(i, RULES.length - 1)] || $('#add')).focus(); ui.toast('Rule deleted', { action: 'Undo', ms: 10000, onAction() { RULES = was; draw(); } }); } });
+
+/* hand out what is waiting */
+let plan = [];
+function openGive() { const s = start(); plan = WAIT.map((t) => ({ t, ...route(t, s) })); plan.s = s; $('#give-t').textContent = `Hand out ${WAIT.length} waiting tickets`;
+  $('#give-l').innerHTML = plan.map((p, i) => `<li><span class="ui-two ui-two--wrap"><span>${esc(p.t.subject)}</span><small>${esc(p.t.name)}, ${p.r.rest ? 'no rule, in turn' : `rule ${RULES.indexOf(p.r) + 1}`}</small></span><span class="ui-select"><select data-i="${i}" aria-label="Who gets: ${esc(p.t.subject)}">${Object.entries(TEAM).map(([k, m]) => `<option value="${k}" ${k === p.who ? 'selected' : ''} ${m.away ? 'disabled' : ''}>${m.name}${m.away ? ', away' : ''}</option>`).join('')}<option value="" ${p.who ? '' : 'selected'}>Nobody yet</option></select></span></li>`).join(''); goWords(); ui.open('give'); }
+const goWords = () => { const n = $$('#give-l select').filter((x) => x.value).length; $('#give-go').textContent = `Hand out ${n}`; $('#give-go').disabled = !n; };
+$('#give-l').addEventListener('change', goWords); $('#out').addEventListener('click', openGive);
+$('#give-go').addEventListener('click', () => { const was = { w: WAIT, has: Object.fromEntries(Object.entries(TEAM).map(([k, p]) => [k, p.has])), last: [...RULES, REST].map((r) => [r, r.last]) }, got = $$('#give-l select').map((x) => x.value), n = got.filter(Boolean).length; got.forEach((k) => { if (k) TEAM[k].has++; }); [...RULES, REST].forEach((r) => { r.last = plan.s.last[r.id]; }); WAIT = WAIT.filter((_, i) => !got[i]); if (!WAIT.some((t) => String(t.no) === trying)) trying = ''; ui.close('give'); cases(); draw();
+  ui.toast(`${n} tickets handed out`, { action: 'Undo', ms: 10000, onAction() { WAIT = was.w; Object.keys(TEAM).forEach((k) => { TEAM[k].has = was.has[k]; }); was.last.forEach(([r, l]) => { r.last = l; }); cases(); draw(); } }); });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+if (ui.state === 'try-a-ticket') trying = '4830';
+cases(); draw();
+addEventListener('load', () => { if (ui.state === 'edit') openEdit(RULES[2]); if (ui.state === 'hand-out') openGive(); });
+</script>
+</body>
+</html>

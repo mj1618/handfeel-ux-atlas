@@ -3,7 +3,7 @@
 
 A row of cards that slides sideways; the last one is cut off to show there is more.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: A side offer in little height: similar products, recent files, a few customer quotes.
@@ -86,7 +86,7 @@ One card and a bit of the next, moved with the thumb. The two buttons and the co
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
 - Alternative to [Swipe gallery with dots](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/swipe-with-dots.md) in Product picture galleries: Pictures in a row to swipe through; dots and a count show where you are.
 - Alternative to [Scrolling shelf with See all](https://mj1618.github.io/handfeel-ui-library/index/types/carousels/shelf-that-scrolls-sideways.md) in Carousels and scrolling shelves: A titled row of cards that runs off the edge; swipe along it, or press See all.
-- Alternative to [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Continue watching row](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/continue-watching-row.md) in Audio and video players: A row of videos you have started, each with a bar and the minutes that are left.
 
 ## Tested by agents, not by people
 

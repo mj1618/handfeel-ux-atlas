@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment request form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:640px;margin:0 auto;padding:var(--sp-8) var(--sp-4) var(--sp-12);display:grid;gap:var(--sp-8)}
+.page>*{min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:var(--fs-16);font-weight:var(--fw-strong);padding:0;margin-bottom:var(--sp-3)}
+.grid{width:100%;border-collapse:separate;border-spacing:var(--sp-1);margin:0 calc(-1*var(--sp-1));width:calc(100% + 2*var(--sp-1))}
+.grid th{font-weight:var(--fw-regular);font-size:var(--fs-13);text-align:left;padding:var(--sp-1);white-space:nowrap}.grid thead th{text-align:center;color:var(--text-muted)}
+.grid td{padding:0;width:25%}
+.grid button{width:100%;min-height:44px;border:1px solid var(--line-press);border-radius:var(--r-md);background:var(--surface);cursor:pointer;color:var(--text);font:inherit;display:grid;place-items:center}
+.grid button:hover{background:var(--wash-1)}.grid button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.grid button:disabled{border-color:transparent;background:var(--surface-2);color:var(--text-muted);cursor:default;font-size:var(--fs-12)}
+.segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:var(--sp-2)}
+.segs .ui-choice{border:1px solid var(--line-press);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-2);min-height:44px}.segs .ui-choice:has(:checked){border-color:var(--accent);background:var(--wash-accent)}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <header><h1 style="font-size:var(--fs-24);line-height:1.2;margin:0">Ask for an appointment</h1><p style="margin:var(--sp-2) 0 0">Tell us when you can come. We answer by text with a time, before noon tomorrow.</p>
+    <div class="ui-alert" style="margin-top:var(--sp-4)"><i data-ui-icon="phone"></i><div class="ui-alert__body"><p>Chest pain, trouble breathing or heavy bleeding? Do not use this form. Call the emergency number now.</p></div></div></header>
+  <form id="f" style="display:grid;gap:var(--sp-8);min-width:0" novalidate>
+    <div class="ui-field"><label class="ui-label" for="why" style="font-size:var(--fs-16);font-weight:var(--fw-strong)">What do you need help with?</label><textarea class="ui-textarea" id="why" aria-describedby="wh we"></textarea><p class="ui-help" id="wh">One or two lines. It decides who you see and how long you get.</p><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, such as “cough for 2 weeks”</span></p></div>
+    <fieldset><legend>How soon?</legend><div class="segs"><label class="ui-choice"><input class="ui-radio" type="radio" name="soon" value="today"><span>Today</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="soon" value="week" checked><span>This week</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="soon" value="wait"><span>It can wait</span></label></div>
+      <div class="ui-alert ui-alert--warn" id="now" style="margin-top:var(--sp-3)" hidden><i data-ui-icon="phone"></i><div class="ui-alert__body"><p class="ui-alert__title">For today, please call: 03 5550 1234</p><p>We keep times free for the same day until 11 am. This form is not read in time.</p></div></div></fieldset>
+    <fieldset id="when"><legend>When can you come?</legend><p class="ui-help" style="margin:0 0 var(--sp-2)">Press every part of a day that suits you. Three or more get a faster answer.</p>
+      <table class="grid"><thead><tr><th><span class="ui-sr">Day</span></th><th>Morning<br>8 to 12</th><th>Afternoon<br>12 to 5</th><th>Evening<br>5 to 7</th></tr></thead><tbody id="g"></tbody></table>
+      <div class="ui-row ui-row--wrap" style="margin-top:var(--sp-2)"><button type="button" class="ui-btn ui-btn--sm" id="any">Any time suits me</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="clr">Clear</button><span class="ui-small ui-muted" id="n" role="status"></span></div>
+      <p class="ui-error" id="ge" hidden><i data-ui-icon="alert sm"></i><span>Press at least one part of a day</span></p></fieldset>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="who">With</label><span class="ui-select"><select id="who"><option>Any doctor, soonest</option><option>Dr Amara Nwosu</option><option>Dr Henrik Sund</option><option>A nurse</option></select></span></div><div class="ui-field is-half"><label class="ui-label" for="how">How</label><span class="ui-select"><select id="how"><option>At the clinic</option><option>By phone</option><option>By video</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="tel">Text the answer to</label><input class="ui-input" id="tel" inputmode="tel" value="0491 570 156"></div></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--xl" id="send">Send request</button><p class="ui-help" style="margin:var(--sp-2) 0 0">This does not book a time yet.</p></div>
+  </form>
+</main>
+<script>
+const $ = s => document.querySelector(s), E = ui.escape
+const D = [['Tue', 29], ['Wed', 30], ['Thu', 31], ['Mon', 4], ['Tue', 5], ['Wed', 6]], P = ['morning', 'afternoon', 'evening'], full = d => `${d[0]} ${d[1]} ${d[1] > 20 ? 'Dec' : 'Jan'}`
+const off = { '2-1': 'Closed', '2-2': 'Closed', '0-2': 'Closed', '3-2': 'Closed' }
+$('#g').innerHTML = D.map((d, i) => `<tr><th scope="row">${full(d)}</th>${P.map((p, k) => `<td><button type="button" ${off[`${i}-${k}`] ? 'disabled' : 'aria-pressed="false"'} data-k="${i}-${k}" aria-label="${full(d)}, ${p}${off[`${i}-${k}`] ? ', closed' : ''}">${off[`${i}-${k}`] || ''}</button></td>`).join('')}</tr>`).join('')
+const cells = () => [...document.querySelectorAll('#g button:not(:disabled)')], on = () => cells().filter(b => b.getAttribute('aria-pressed') === 'true')
+const set = (b, v) => { b.setAttribute('aria-pressed', v); b.innerHTML = v ? ui.icon('check') : '' }
+function count() { const n = on().length; $('#n').textContent = n ? `${n} chosen` : ''; if (n) $('#ge').hidden = true }
+$('#g').addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (b) { set(b, b.getAttribute('aria-pressed') !== 'true'); count() } })
+$('#g').addEventListener('keydown', e => { const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); let [r, c] = e.target.dataset.k.split('-').map(Number); do { r += m[0]; c += m[1] } while ($(`[data-k="${r}-${c}"]`)?.disabled); $(`[data-k="${r}-${c}"]`)?.focus() })
+$('#any').onclick = () => { cells().forEach(b => set(b, true)); count() }; $('#clr').onclick = () => { cells().forEach(b => set(b, false)); count() }
+const soon = () => { const t = $('[name=soon]:checked').value === 'today'; $('#now').hidden = !t; $('#when').hidden = t; $('#send').parentElement.hidden = t }
+document.querySelectorAll('[name=soon]').forEach(r => r.addEventListener('change', soon))
+$('#why').addEventListener('input', () => { $('#we').hidden = true; $('#why').removeAttribute('aria-invalid') })
+$('#f').addEventListener('submit', e => { e.preventDefault(); const w = $('#why').value.trim().length > 3, g = on().length
+  $('#we').hidden = w; $('#why').setAttribute('aria-invalid', !w); $('#ge').hidden = !!g; if (!w) return $('#why').focus(); if (!g) return cells()[0].focus(); sent() })
+const chosen = () => D.map((d, i) => { const l = on().filter(b => b.dataset.k[0] == i).map(b => P[b.dataset.k[2]]); return l.length ? `<li>${full(d)}, ${l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' or ' + l.at(-1)}</li>` : '' }).join('')
+function sent() {
+  $('#page').innerHTML = `<header><h1 tabindex="-1" style="font-size:var(--fs-24);line-height:1.2;margin:0">Request sent. You do not have a time yet.</h1><p style="margin:var(--sp-2) 0 0">We text ${E(tel)} before noon on Tuesday 29 December. No text by then? Call 03 5550 1234.</p></header>
+    <dl class="ui-dl ui-dl--rows"><div><dt>For</dt><dd>${E(why)}</dd></div><div><dt>You can come</dt><dd><ul style="margin:0;padding:0;list-style:none">${times}</ul></dd></div><div><dt>With</dt><dd>${E(who)}</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" id="ch">Change request</button><button class="ui-btn ui-btn--danger-quiet" id="wd">Withdraw request</button></div>`
+  $('h1').focus(); scrollTo(0, 0); $('#ch').onclick = () => location.search = ''; $('#wd').onclick = () => { $('#page').innerHTML = '<div class="ui-empty"><h1 class="ui-title">Request withdrawn</h1><p>You can ask again at any time.</p><div class="ui-empty__actions"><a class="ui-btn" href="?">Ask again</a></div></div>' }
+}
+let why, tel, who, times; const grab = () => { why = $('#why').value; tel = $('#tel').value; who = `${$('#who').value}, ${$('#how').value.toLowerCase()}`; times = chosen() }
+$('#send').addEventListener('click', grab); $('#f').addEventListener('submit', grab, true)
+function offered() {
+  $('#page').innerHTML = `<header><h1 tabindex="-1" style="font-size:var(--fs-24);line-height:1.2;margin:0">Can you come on Wednesday 30 December at 9:40 am?</h1><p style="margin:var(--sp-2) 0 0">With Dr Amara Nwosu at the clinic, 15 minutes. We hold it for you until 5 pm today.</p></header><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="yes">Take this time</button><button class="ui-btn ui-btn--xl" id="no">Ask for another time</button></div><p class="ui-small ui-muted" style="margin:0">You asked on 28 December: low back pain for three weeks.</p>`
+  $('#yes').onclick = () => { $('#page').innerHTML = `<header><h1 tabindex="-1" style="font-size:var(--fs-24);line-height:1.2;margin:0">Booked: Wednesday 30 December, 9:40 am</h1><p style="margin:var(--sp-2) 0 0">Dr Amara Nwosu, 40 Elm Street. We text you a reminder the day before.</p></header><div><button class="ui-btn" onclick="ui.toast('Added to your calendar')">${ui.icon('calendar')}Add to calendar</button></div>`; $('h1').focus() }; $('#no').onclick = () => location.search = ''
+}
+if (ui.state !== 'empty') { $('#why').value = 'Low back pain for three weeks, worse when I bend.'; ['1-0', '1-1', '3-0'].forEach(k => set($(`[data-k="${k}"]`), true)); count() }
+if (ui.state === 'today') { $('[name=soon][value=today]').checked = true; soon() }
+if (ui.state === 'errors') { $('#why').value = ''; cells().forEach(b => set(b, false)); count(); $('#we').hidden = false; $('#ge').hidden = false; $('#why').setAttribute('aria-invalid', 'true') }
+if (ui.state === 'sent') { grab(); sent() } if (ui.state === 'offered') offered()
+</script>
+</body>
+</html>

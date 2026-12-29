@@ -3,7 +3,7 @@
 
 Many updates in one email: what waits for you on top, the rest grouped by topic.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that produce several events a day per person: projects, orders, comments, monitoring, courses.

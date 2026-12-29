@@ -3,7 +3,7 @@
 
 Several people tick one list at once; rows never move, each tick shows who.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A run-through done together: a server move, an opening, a handover, an event.

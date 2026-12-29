@@ -85,6 +85,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 - [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - Alternative to [Sticky side panel, bar or heading](https://mj1618.github.io/handfeel-ui-library/index/types/scroll-areas/sticky-side-part.md) in Scroll areas, sticky parts and back to top: The summary, bar or heading stays in place while the rest scrolls past.
+- Alternative to [Patient banner](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/patient-banner.md) in Patient records and visit notes: A strip that stays on top with name, birth date, number and allergies.
 
 ## Tested by agents, not by people
 

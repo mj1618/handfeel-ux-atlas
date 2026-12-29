@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .who__id { min-width: 0; display: grid; gap: 2px; } .who__id p { color: var(--text-muted); overflow-wrap: anywhere; }
+  .who__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  /* where the lead stands */
+  .stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+  .stage ol { flex: 1 1 420px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+  .stage button.st { width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+  .stage button.st:hover { background: var(--wash-1); } .stage .is-past button.st { background: var(--surface-2); color: var(--text); }
+  .stage [aria-current="step"] button.st { background: var(--wash-accent); border-color: var(--accent); color: var(--text); }
+  .stage .ui-icon { flex: none; }
+  .stage .soon { color: var(--warn); font-weight: var(--fw-medium); }
+
+  .main { display: grid; gap: var(--sp-8); min-width: 0; }
+  .asked { display: grid; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .asked header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; } .asked header span { color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; }
+  .asked blockquote { margin: 0; font-size: var(--fs-16); line-height: 25px; max-width: 64ch; }
+  .asked .from { display: flex; gap: 8px; align-items: flex-start; color: var(--text-muted); font-size: var(--fs-13); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .asked .from .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+
+  .fit { display: grid; gap: var(--sp-2); } .fit ul { border-top: 1px solid var(--line); }
+  .fit li { display: grid; grid-template-columns: 20px 150px minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; min-height: 48px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .fit li > .ui-icon { color: var(--good); } .fit li > .todo { width: 14px; height: 14px; margin-left: 3px; border: 1.5px dashed var(--line-field); border-radius: 50%; }
+  .fit li b { font-weight: var(--fw-medium); } .fit li small { color: var(--text-muted); font-size: var(--fs-13); } .fit li .open { color: var(--text-muted); } .fit li p { overflow-wrap: anywhere; }
+  .fit form { grid-column: 3 / -1; display: flex; gap: var(--sp-2); min-width: 0; } .fit form .ui-input { flex: 1; min-width: 0; }
+
+  .hist { display: grid; gap: var(--sp-4); } .jot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .ev:last-child { border: 0; }
+  .ev > .ui-icon { margin: 0 2px; color: var(--text-muted); } .ev time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .ev p { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; } .ev b { font-weight: var(--fw-medium); }
+  .side { display: grid; gap: var(--sp-6); align-content: start; } .side .ui-dl { gap: 8px var(--sp-4); } .side dd { overflow-wrap: anywhere; } .side .ui-heading { margin-bottom: var(--sp-1); }
+  .namebtn { padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; cursor: pointer; text-align: right; }
+
+  /* the small card of a person */
+  .pcard { width: 300px; max-width: 100%; display: grid; gap: var(--sp-4); }
+  .pcard .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+  .pcard .ways .ui-btn { height: auto; min-height: 56px; flex-direction: column; gap: 2px; padding: 8px 4px; }
+  .pcard .ui-dl { gap: 6px 12px; } .pcard dd { overflow-wrap: anywhere; }
+
+  .same { display: grid; gap: var(--sp-2); }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-4); }
+  @media (max-width: 860px) {
+    .ui-page > nav:has(> .ui-crumbs) { display: none; } h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-4); }
+    .who { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .who__do { grid-column: 1 / -1; } .who__do > .ui-btn { flex: 1; } .who__do > .ui-btn--primary { flex: 1 0 100%; }
+    .side .ui-dl { grid-template-columns: 112px minmax(0, 1fr); } .side .ui-dl dd { text-align: left; } .namebtn { text-align: left; min-height: 32px; }
+  }
+  @media (max-width: 640px) {
+    .pcard { width: auto; } .stage ol { grid-template-columns: 1fr 1fr; flex-basis: 100%; } .stage button.st { min-height: 44px; } .asked { padding: var(--sp-4); }
+    .fit li { grid-template-columns: 20px minmax(0, 1fr) auto; } .fit li > b { grid-column: 2; } .fit li > p { grid-column: 2; } .fit li > .ui-btn { grid-column: 3; grid-row: 1 / span 2; } .fit form { grid-column: 2 / -1; flex-wrap: wrap; } .fit form .ui-input { flex-basis: 100%; }
+    .reasons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span>Harbour Office</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Inbox</a><a class="ui-tab" href="#" aria-current="page">Leads</a><a class="ui-tab" href="#">Orders</a><a class="ui-tab" href="#">Customers</a><a class="ui-tab" href="#">Invoices</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Priya Raghunathan, you">PR</span></div>
+</header>
+<div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#" aria-label="Back to leads"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Leads</span></div>
+<main class="ui-page ui-page--wide">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#">Leads</a></li><li aria-current="page">Tobias Renner</li></ol></nav>
+  <header class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--5" aria-hidden="true">TR</span>
+    <div class="who__id"><h1 tabindex="-1" id="name">Tobias Renner</h1><p>Office manager at Halden Physiotherapy, Richmond. <span id="kind">Not a customer yet.</span></p></div>
+    <div class="who__do" id="acts"></div></header>
+  <div id="note"></div>
+  <section class="stage" aria-label="Stage" id="stage"></section>
+  <div class="ui-with-aside">
+    <div class="main">
+      <section class="asked" aria-labelledby="ask-t"><header><h2 id="ask-t">What he asked for</h2><span>Today, 9:12 am</span></header>
+        <blockquote>We are moving to a bigger practice in February and need 8 height-adjustable desks and chairs to go with them. Can you give us a price, and do you put them together on site?</blockquote>
+        <div class="from"><i data-ui-icon="globe sm"></i><span>From the form on “Desks for teams”. He came by the December newsletter and read 6 pages first.</span></div></section>
+      <section class="fit" aria-labelledby="fit-t"><div class="ui-heading"><h2 id="fit-t">Is it a fit?</h2><span class="ui-small ui-muted" id="fit-n"></span></div><ul id="fit"></ul></section>
+      <section class="hist" aria-labelledby="hist-t"><h2 id="hist-t">Talks and notes</h2>
+        <form class="jot" id="jot"><input class="ui-input" id="jot-in" aria-label="Add a note for the team" placeholder="Add a note for the team" autocomplete="off"><button class="ui-btn">Add note</button></form><div id="list"></div></section>
+    </div>
+    <aside class="side" aria-label="Details">
+      <section><div class="ui-heading"><h2>Contact</h2></div><dl class="ui-dl">
+        <dt>Name</dt><dd><button class="namebtn" type="button" id="open-card" data-ui-popover="card" data-ui-align="end">Tobias Renner</button></dd>
+        <dt>Mobile</dt><dd class="ui-num">0491 570 158</dd><dt>Email</dt><dd>tobias@haldenphysio.example</dd></dl></section>
+      <section><div class="ui-heading"><h2>Company</h2></div><dl class="ui-dl"><dt>Name</dt><dd>Halden Physiotherapy</dd><dt>People</dt><dd>14</dd><dt>Website</dt><dd>haldenphysio.example</dd></dl></section>
+      <section><div class="ui-heading"><h2>Lead</h2></div><dl class="ui-dl"><dt>Source</dt><dd>Website form</dd><dt>Campaign</dt><dd>December newsletter</dd><dt>Worth about</dt><dd class="ui-num">$9,600</dd>
+        <dt>Looked after by</dt><dd><button class="namebtn" type="button" data-ui-menu="own"><span id="owner">Priya Raghunathan (you)</span></button></dd></dl></section>
+    </aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="own" popover aria-label="Looked after by"><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Priya Raghunathan (you)</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Malik Osei</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Imogen Kerr</span></button></div>
+
+<div class="ui-popover ui-popover--sheet" id="card" popover aria-label="Tobias Renner"><div class="pcard">
+  <span class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--5" aria-hidden="true">TR</span><span class="ui-two ui-two--wrap"><span class="ui-strong">Tobias Renner</span><small>Office manager, Halden Physiotherapy</small></span></span>
+  <div class="ways"><button class="ui-btn" type="button" data-way="call"><i data-ui-icon="phone"></i>Call</button><button class="ui-btn" type="button" data-way="message"><i data-ui-icon="chat"></i>Message</button><button class="ui-btn" type="button" data-way="email"><i data-ui-icon="mail"></i>Email</button></div>
+  <dl class="ui-dl"><dt>Mobile</dt><dd class="ui-num">0491 570 158</dd><dt>Email</dt><dd>tobias@haldenphysio.example</dd><dt>His time now</dt><dd>2:10 pm</dd></dl>
+  <button class="ui-btn ui-btn--block" type="button" data-ui-copy="Tobias Renner, 0491 570 158, tobias@haldenphysio.example"><i data-ui-icon="copy"></i>Copy details</button></div></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="called" aria-labelledby="called-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="called-t">Calling Tobias</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-title ui-num">0491 570 158</p><p class="ui-muted">Your phone is ringing. When you are done, say how it went.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="missed">No answer</button><button class="ui-btn ui-btn--primary" data-ui-close="talked">We talked</button></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="write" data-ui-strict aria-labelledby="write-t"><form id="write-f" novalidate><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="write-t">Email Tobias</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted" id="write-to"></p><div class="ui-field"><label class="ui-label" for="write-in">Text</label><textarea class="ui-textarea" id="write-in" rows="6" autofocus aria-describedby="write-e"></textarea><p class="ui-error" id="write-e" hidden><i data-ui-icon="alert sm"></i><span>Write something first</span></p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="write-go">Send email</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="convert" aria-labelledby="con-t"><form id="con-f"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="con-t">Make Tobias a customer</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div class="same"><h3 id="same-t">Company</h3><p class="ui-small ui-muted">One company with the same web address is on file already.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="same-t">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="co" value="old" checked><span class="ui-choice__text"><span>Add him to Halden Physio</span><span class="ui-small ui-muted">Bought 2 stools in 2024, contact Nina Halden</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="co" value="new"><span class="ui-choice__text"><span>New company, Halden Physiotherapy</span></span></label></div></div>
+    <div class="same"><label class="ui-choice"><input class="ui-check" type="checkbox" id="con-deal" checked><span class="ui-choice__text"><span>Start a deal as well</span><span class="ui-small ui-muted">It goes on the sales board</span></span></label>
+      <div class="ui-fields" id="deal"><div class="ui-field is-half"><label class="ui-label" for="deal-n">Name</label><input class="ui-input" id="deal-n" value="8 desks and chairs"></div><div class="ui-field is-half"><label class="ui-label" for="deal-v">Worth about</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="deal-v" inputmode="decimal" value="9,600"></div></div></div></div>
+    <p class="ui-small ui-muted">His message, all talks and notes move along.</p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make customer</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="nofit" aria-labelledby="no-t"><form id="no-f" novalidate><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="no-t">Why is it not a fit?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices reasons" role="radiogroup" aria-labelledby="no-t" id="reasons"></div><p class="ui-error" id="no-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a reason</span></p>
+    <div class="ui-field"><label class="ui-label" for="again">Try again on <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="again-box"><input class="ui-input" id="again" data-min="2026-12-29" placeholder="Such as +90 or 1 apr" aria-describedby="again-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="again-h">The lead comes back to your list on that day.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Close the lead</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, ic = ui.icon;
+const STAGES = ['New', 'Contacted', 'Good fit', 'Customer'];
+let at = 0, closed = null, co = 'Halden Physio', deal = true, editing = null;
+const FIT = [
+  { k: 'What', v: '8 height-adjustable desks, 8 chairs', by: 'from the form', ask: 'What do they need?' },
+  { k: 'When', v: 'February 2027', by: 'from the form', ask: 'When do they need it?' },
+  { k: 'Budget', v: '', ask: 'What can they spend?' },
+  { k: 'Who decides', v: '', ask: 'Who says yes?' }];
+const log = [
+  { i: 'globe', t: 'Tobias filled in the form “Desks for teams”', w: 'Today, 9:12 am' },
+  { i: 'mail', t: 'He got an automatic answer', w: 'Today, 9:12 am', p: '“Thank you. Somebody from our team calls or writes today.”' },
+  { i: 'cursor', t: 'He opened the December newsletter and pressed “Desks for teams”', w: 'Today, 8:58 am' }];
+const add = (i, t, p, w = 'Now') => log.unshift({ i, t, p, w });
+function draw() {
+  $('#acts').innerHTML = closed ? `<button class="ui-btn" type="button" data-act="reopen">Open again</button>` : at === 3 ? `<a class="ui-btn ui-btn--primary" href="#customer">Open customer</a>` :
+    `<button class="ui-btn" type="button" data-way="call">${ic('phone')}Call</button><button class="ui-btn" type="button" data-way="message">${ic('chat')}Message</button><button class="ui-btn" type="button" data-way="email">${ic('mail')}Email</button><button class="ui-btn ui-btn--primary" type="button" data-act="convert">Make customer</button>`;
+  $('#kind').textContent = at === 3 ? 'Customer since today.' : 'Not a customer yet.';
+  $('#note').innerHTML = closed ? `<div class="ui-alert">${ic('info')}<div class="ui-alert__body"><p class="ui-alert__title">Closed today: ${esc(closed.why.toLowerCase())}</p><p>${closed.on ? `Comes back to your list on ${ui.date.text(ui.date.fromIso(closed.on))}.` : 'He stays in the list of closed leads.'}</p></div></div>`
+    : at === 3 ? `<div class="ui-alert ui-alert--good">${ic('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Tobias is now a customer</p><p>He is a contact of <a class="ui-link" href="#company">${esc(co)}</a>.${deal ? ` The deal <a class="ui-link" href="#deal">${esc(deal === true ? '8 desks and chairs' : deal)}</a> is on the sales board.` : ''}</p></div></div>` : '';
+  $('#stage').innerHTML = `<ol>${STAGES.map((s, i) => `<li class="${i < at ? 'is-past' : ''}" ${i === at && !closed ? 'aria-current="step"' : ''}><button class="st" type="button" data-st="${i}" ${closed || at === 3 ? 'disabled' : ''}>${i < at ? ic('check', 'sm') : ''}<span>${s}</span></button></li>`).join('')}</ol>${closed || at === 3 ? '' : `<button class="ui-btn ui-btn--ghost" type="button" data-act="nofit">Not a fit</button>`}${at === 0 && !closed ? '<p class="soon">Waiting for 5 hours. Answer today.</p>' : ''}`;
+  $('#fit').innerHTML = FIT.map((f, i) => `<li>${f.v ? ic('check') : '<span class="todo"></span>'}<b>${f.k}</b>${editing === i ? `<form data-fit="${i}"><input class="ui-input" aria-label="${f.ask}" placeholder="${f.ask}" value="${esc(f.v)}" autocomplete="off"><button class="ui-btn">Save</button></form>` : `<p class="${f.v ? '' : 'open'}">${esc(f.v || f.ask)} ${f.by && f.v ? `<small>${f.by}</small>` : ''}</p><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-edit="${i}" aria-label="${f.v ? 'Change' : 'Add'}: ${f.k}">${f.v ? 'Change' : 'Add'}</button>`}</li>`).join('');
+  $('#fit-n').textContent = `${FIT.filter((f) => f.v).length} of 4 known`;
+  $('#list').innerHTML = log.map((e) => `<div class="ev">${e.i === 'cursor' ? ic('mail') : ic(e.i)}<b>${esc(e.t)}</b><time>${e.w}</time>${e.p ? `<p>${esc(e.p)}</p>` : ''}</div>`).join('');
+}
+const contacted = () => { if (at === 0) at = 1; };
+function way(k) {
+  ui.hide($('#card'));
+  if (k === 'call') return ui.open('called');
+  const mail = k === 'email'; $('#write').dataset.k = k; $('#write-t').textContent = mail ? 'Email Tobias' : 'Message Tobias'; $('#write-to').textContent = mail ? 'To tobias@haldenphysio.example' : 'Text message to 0491 570 158';
+  $('#write-in').value = mail ? 'Hello Tobias,\n\nyes, we put everything together on site. What day do you move, and who should be on the quote?\n\nPriya' : 'Hello Tobias, Priya from Harbour Office here. When is a good time to talk about the 8 desks?';
+  $('#write-go').textContent = mail ? 'Send email' : 'Send message'; $('#write-e').hidden = true; ui.open('write');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-way],[data-act],[data-st],[data-edit],a[href^="#"]'); if (!b) return; const d = b.dataset;
+  if (d.way) way(d.way);
+  else if (d.act === 'convert') ui.open('convert');
+  else if (d.act === 'nofit') ui.open('nofit');
+  else if (d.act === 'reopen') { closed = null; draw(); $('#name').focus(); ui.toast('The lead is open again'); }
+  else if (d.st) { const n = +d.st, was = at; if (n === 3) return ui.open('convert'); if (n === at) return; at = n; draw(); $(`[data-st="${n}"]`).focus(); ui.toast(`Stage: ${STAGES[n]}`, { action: 'Undo', onAction() { at = was; draw(); } }); }
+  else if (d.edit) { editing = +d.edit; draw(); const i = $('#fit form input'); i.focus(); i.select(); }
+  else if (b.matches('a')) e.preventDefault();
+});
+$('#fit').addEventListener('submit', (e) => { e.preventDefault(); const i = +e.target.dataset.fit; FIT[i].v = $('input', e.target).value.trim(); FIT[i].by = ''; editing = null; draw(); $(`[data-edit="${i}"]`).focus(); ui.say(`${FIT[i].k} saved`); });
+$('#fit').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing !== null) { const i = editing; editing = null; draw(); $(`[data-edit="${i}"]`).focus(); } });
+$('#jot').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#jot-in'), t = i.value.trim(); if (!t) return i.focus(); add('edit', 'You added a note', t); i.value = ''; draw(); ui.say('Note added'); });
+$('#called').addEventListener('close', () => { const r = $('#called').returnValue; if (!r) return; const was = at; r === 'talked' ? (contacted(), add('phone', 'You called Tobias')) : add('phone', 'You called, no answer'); draw();
+  r === 'talked' ? ui.toast(was ? 'Call added' : 'Call added. The lead is now “Contacted”.') : ui.toast('Added. Try again later today.'); });
+$('#write-f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#write-in').value.trim(); $('#write-e').hidden = !!v; if (!v) return $('#write-in').focus(); const mail = $('#write').dataset.k === 'email'; contacted(); add(mail ? 'mail' : 'chat', mail ? 'You wrote an email' : 'You sent a message', v.replace(/\s+/g, ' ')); ui.close('write'); draw(); ui.toast(mail ? 'Email sent' : 'Message sent'); });
+$('#con-deal').addEventListener('change', (e) => { $('#deal').hidden = !e.target.checked; });
+const makeCustomer = () => { co = $('[name="co"]:checked').value === 'old' ? 'Halden Physio' : 'Halden Physiotherapy'; deal = $('#con-deal').checked ? $('#deal-n').value.trim() || '8 desks and chairs' : false; at = 3; add('user', 'You made Tobias a customer'); };
+$('#con-f').addEventListener('submit', (e) => { e.preventDefault(); const was = at; makeCustomer(); ui.close('convert'); draw(); scrollTo(0, 0); $('#name').focus({ preventScroll: true }); ui.toast('Tobias is now a customer', { action: 'Undo', ms: 10000, onAction() { at = was; log.shift(); draw(); } }); });
+$('#reasons').innerHTML = ['Too small for us', 'Outside our area', 'Chose somebody else', 'No answer after 3 tries', 'Only looking around', 'Spam'].map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${r}"><span>${r}</span></label>`).join('');
+$('#no-f').addEventListener('submit', (e) => { e.preventDefault(); const r = $('[name="why"]:checked'); $('#no-e').hidden = !!r; if (!r) return $('[name="why"]').focus(); if ($('#again').getAttribute('aria-invalid') === 'true') return $('#again').focus(); closed = { why: r.value, on: $('#again-box').uiValue }; ui.close('nofit'); draw(); scrollTo(0, 0); $('#name').focus({ preventScroll: true }); });
+$('#own').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (b) { $('#owner').textContent = b.textContent.trim(); ui.toast(`Looked after by ${b.textContent.trim().split(' ')[0]}`); } });
+/* states */
+const talked = () => { at = 2; FIT[2].v = 'Up to $10,000'; FIT[3].v = 'Nina Halden, owner'; log.unshift({ i: 'phone', t: 'You called Tobias, 9 minutes', w: 'Today, 10:20 am', p: 'They move on 15 February. Nina signs, he prepares everything. Wants a quote by Thursday, with putting together.' }); };
+if (['good-fit', 'make-customer', 'customer'].includes(ui.state)) talked();
+if (ui.state === 'customer') makeCustomer();
+if (ui.state === 'not-a-fit') { closed = { why: 'Only looking around', on: '2027-04-01' }; at = 1; }
+draw();
+addEventListener('load', () => { if (ui.state === 'make-customer') ui.open('convert'); if (ui.state === 'contact-card') ui.show($('#card'), $('#open-card'), { align: 'end' }); });
+</script>
+</body>
+</html>

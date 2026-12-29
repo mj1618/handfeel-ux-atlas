@@ -3,8 +3,8 @@
 
 Help a new account do the few things that make the product useful.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: getting started, onboarding checklist, setup guide, quick start, activation checklist, get started card, setup assistant, launch checklist, onboarding plan, setup tasks.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: setup-checklists/profile-completeness.
+6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: getting started, onboarding checklist, setup guide, quick start, activation checklist, get started card, setup assistant, launch checklist, onboarding plan, setup tasks, profile completeness, profile progress, completion meter, completeness meter, profile strength, profile completion prompt, listing completeness, percent complete, complete your profile.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the steps are done on different pages: **Floating checklist widget** (`follows-you-around`). The list goes along, so nobody has to find their way back to it.
 - If people can start after 2 to 4 steps, and the rest is nice to have: **Required steps, then optional ones** (`musts-then-extras`). They hear “you are ready” early, and optional work never looks like a duty.
 - If there are 8 to 20 tasks in clear areas, done over several days: **Setup page grouped by area** (`setup-page-by-area`). Four short lists are easier to face than one long one.
+- If a profile or listing that others look at has gaps: **Profile completeness meter** (`profile-completeness`). One number, what to add next and what it brings. For details, not for actions.
 - If your team does part of the work, or a customer sends you things: **Shared onboarding plan** (`shared-between-people`). Every task has a person and a date, so nobody waits without knowing for whom.
 
 ## Compare
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Required steps, then optional ones | 2 to 4, then extras | Its own page | Required first | One person | Finish later, strip leads back | Good |
 | Floating checklist widget | 4 to 7 | A corner of every page | Free, next one marked | One person | Small button, or closed | Good: one line above the tabs |
 | Setup page grouped by area | 8 to 20 | Its own page, kept in Settings | Free, by area | One person or a team | Finish later, line leads back | Good, areas fold |
+| Profile completeness meter | 5 to 10 details | Beside the profile, short on home | Free, biggest gain first | One person | “Not now” for two weeks | Good: card first |
 | Shared onboarding plan | 8 to 30 | A page both companies open | By date and dependency | Two companies | Cannot, come back by link | Fair: many rows |
 
 ## Options
@@ -47,7 +49,12 @@ A small guide in the corner of every page that leads you to each step. Best for:
 Areas on the left with their progress, the tasks of one area on the right. Best for: Larger setups of 8 to 20 tasks, done over days or by different people. Avoid when: There are fewer than 8 tasks, or they have to be done in one order. In the test: Eleven tasks look like four small jobs. Orderly rather than exciting, and easy to come back to.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/setup-page-by-area.html)
 
-### 5. Shared onboarding plan (`shared-between-people`)
+### 5. Profile completeness meter (`profile-completeness`)
+
+A ring shows how much of your profile is filled in, what to add next and what that brings. Best for: Profiles and listings that others look at: tradespeople, freelancers, shops, candidates, hosts, sellers. Avoid when: Nobody but the owner sees the profile, or the steps are actions and not details: use a checklist.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/profile-completeness.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/profile-completeness.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/profile-completeness-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/profile-completeness.html)
+
+### 6. Shared onboarding plan (`shared-between-people`)
 
 Every task has a person and a date, and both companies see the same page. Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager. Avoid when: One person can do everything alone in an hour. Take hr-screen/onboarding-tracker when you compare several new people at once; this one when it is one start with tasks on two sides. In the test: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/shared-between-people.html)
@@ -63,6 +70,7 @@ Every task has a person and a date, and both companies see the same page. Best f
 - A list that stays for weeks after everything is done. End it, and say what they can do now.
 - Saying “done” while a bank or a colleague still has to answer. That is a state of its own.
 - A folded list that hides a problem. The folded line has to say that something needs a fix.
+- A percentage nobody can reach, because a part does not apply. Let people say so and count it out.
 
 ## Test results
 
@@ -91,6 +99,6 @@ Goals:
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=setup-checklists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.json

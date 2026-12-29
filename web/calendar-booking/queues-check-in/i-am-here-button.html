@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I am here button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.card { padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); } .when { font: var(--fw-strong) 32px/38px var(--font-display); letter-spacing: -.02em; } .here { min-height: 88px; font-size: 22px; margin-top: 24px; } .card h1 { font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; } .card > p { margin-top: 6px; } .bay { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); } .tick { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .go { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); border-color: transparent; }
+</style>
+</head>
+<body>
+<main class="page is-slim"><p class="fine" style="margin-bottom:16px">Elm Street Clinic, 220 Elm Street</p><section class="card" id="card" aria-live="polite"></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+let bay = '';
+const VISIT = '<p class="when">Today, 10:30 am</p><p>Tess Moran with Dr Malik Osei, 20 minutes</p>';
+const V = {
+  start: () => `${VISIT}<button class="ui-btn ui-btn--primary ui-btn--block here" id="here" type="button">I am here</button><p class="fine" style="margin-top:12px">Press it when you are parked or at the door. No need to queue at the desk.</p>`,
+  late: () => `${VISIT}<p style="margin-top:16px"><b>It is 10:41 am.</b> Dr Osei can still see you if you are here by 10:45.</p><button class="ui-btn ui-btn--primary ui-btn--block here" id="here" type="button">I am here</button><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="new">Find another time</button></div>`,
+  early: () => `${VISIT}<button class="ui-btn ui-btn--block here" disabled type="button">I am here</button><p style="margin-top:12px">You can press this from <b>9:45 am</b>. The clinic opens then.</p>`,
+  far: () => `<h1>Are you at the clinic?</h1><p>Your phone seems to be about 4 km away. If you press now, the doctor will expect you in the next minutes.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="sure" type="button">Yes, I am here</button><button class="ui-btn ui-btn--xl" id="no" type="button">Not yet</button></div>`,
+  wait: (auto) => `<span class="tick">${ui.icon('check')}</span><h1 tabindex="-1">${auto ? 'You are checked in' : 'We know you are here'}</h1><p>${auto ? 'Your phone came to the clinic at 10:21 am, so we told the team for you.' : 'Told the team at 10:21 am.'} Please <b>stay in your car or outside</b>. We text you when room 2 is free, in about 10 minutes.</p>${bay ? `<p style="margin-top:20px">You are in bay <b>${esc(bay)}</b>. <button class="ui-link" id="rebay" type="button">Change</button></p>` : `<form class="bay" id="bay-f"><div class="ui-field"><label class="ui-label" for="bay">Parking bay <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="bay" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="14"></div><button class="ui-btn ui-btn--lg">Tell us</button></form>`}<div class="acts"><button class="ui-btn ui-btn--ghost" id="undo" type="button">I am not here yet</button></div>`,
+  come: () => `<h1 tabindex="-1">Come in now</h1><p style="font-size:18px;line-height:26px"><b>Room 2</b>, first door on the left. You do not need to stop at the desk.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="omw" type="button">On my way</button><button class="ui-btn ui-btn--xl" type="button" onclick="ui.toast('Calling 02 5550 0142')">${ui.icon('phone')}Call the desk</button></div>`,
+};
+let t; const go = (v, focus, a) => { clearTimeout(t); const c = $('#card'); c.innerHTML = V[v](a); c.classList.toggle('go', v === 'come'); if (focus) { $('h1', c)?.focus(); ui.settle(c); } if (v === 'wait' && focus) t = setTimeout(function next() { if (hf.paused || document.activeElement?.id === 'bay') t = setTimeout(next, 3000); else go('come', true); }, 14000); };
+$('#card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'here') { b.setAttribute('aria-busy', 'true'); setTimeout(() => go('wait', true), 500); } if (b.id === 'sure') go('wait', true); if (b.id === 'no') go('start', true); if (b.id === 'undo') { go('start', true); $('#here').focus(); ui.toast('Taken back. The team does not expect you yet.'); } if (b.id === 'rebay') { const was = bay; bay = ''; go('wait', true); $('#bay').value = was; $('#bay').focus(); } if (b.id === 'omw') { b.outerHTML = `<span class="ui-btn ui-btn--done ui-btn--xl">${ui.icon('check')}See you in a moment</span>`; } if (b.id === 'new') ui.toast('Opens the free times of Dr Osei'); });
+$('#card').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#bay').value.trim(); if (!v) return $('#bay').focus(); bay = v; go('wait', true); ui.toast(`Bay ${v} told to the team`); });
+go({ late: 'late', 'too-early': 'early', waiting: 'wait', automatic: 'wait', 'come-in': 'come', 'far-away': 'far' }[s] || 'start', false, s === 'automatic');
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company signature builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .sheet { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .sheet__head { display: grid; gap: 2px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; overflow-wrap: anywhere; } .sheet__head b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .sheet__body { padding: 18px; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; }
+  .ui-tabs { margin-bottom: var(--sp-5); }
+  .two { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .form { display: grid; gap: var(--sp-5); min-width: 0; }
+  .lay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; } .lay legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  .lay label { display: grid; gap: 6px; justify-items: center; padding: 10px 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; font-size: var(--fs-13); text-align: center; } .lay label:has(:checked) { border-color: var(--accent); outline: 1px solid var(--accent); } .lay label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .lay input { position: absolute; opacity: 0; pointer-events: none; } .lay svg { width: 72px; height: 40px; color: var(--text-muted); }
+  .fixed { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 2px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .fixed b { display: flex; gap: 6px; align-items: center; color: var(--text); font-weight: var(--fw-medium); }
+  .prev__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; } .sheet__body { min-height: 260px; } .sheet__body > p { margin: 0 0 12px; } .sheet.is-phone { max-width: 320px; margin-inline: auto; }
+  .sig { margin-top: 18px; font-size: 14px; line-height: 21px; display: flex; gap: 16px; align-items: flex-start; } .sig b { font-size: 15px; } .sig .logo { flex: none; } .sig .facts { min-width: 0; } .sig span { display: block; } .sig .soft { color: var(--text-muted); } .sig a { color: var(--accent); } .legal { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-12); line-height: 17px; color: var(--text-muted); } .promo { margin-top: 12px; padding: 10px 12px; background: var(--wash-accent); border-radius: var(--r-md); font-size: var(--fs-13); }
+  .sig--side .facts { padding-left: 16px; border-left: 2px solid var(--c1); } .sig--stack { display: block; } .sig--stack .logo { margin-top: 10px; } .is-phone .sig--side { display: block; } .is-phone .sig--side .facts { padding: 0; border: 0; margin-top: 10px; }
+  .hole { color: var(--bad); }
+  .go { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--sp-4); }
+  .crew { margin-top: var(--sp-6); } .crew .ui-table td { vertical-align: middle; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 56 56"><rect width="56" height="56" rx="12" fill="var(--c1)"/><path d="M18 15v26M38 15v26M18 28h20" stroke="var(--surface)" stroke-width="5.6" stroke-linecap="round" fill="none"/></symbol></svg>
+<main class="wrap">
+  <div class="ui-tabs" role="tablist" aria-label="Signature for"><button class="ui-tab" role="tab" aria-controls="pane" data-value="me" id="t-me">Mine</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="all" id="t-all">Whole company</button></div>
+  <div id="pane"><div class="two">
+    <form class="form" id="f-me">
+      <div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="Nora Whitfield" autocomplete="off"></div>
+        <div class="ui-field"><label class="ui-label" for="job">Job title</label><input class="ui-input" id="job" value="Office manager" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="tel">Phone</label><input class="ui-input" id="tel" type="tel" value="03 5550 0142" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="mob">Mobile <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="mob" type="tel" autocomplete="off"></div>
+        <div class="ui-field"><label class="ui-label" for="hrs">Line of your own <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="hrs" value="I work Monday to Thursday" maxlength="60" autocomplete="off"></div>
+      </div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="short" checked><span class="ui-choice__text"><span>Short version in replies</span><span class="ui-small ui-muted">Only name and phone, without logo</span></span></label>
+      <div class="fixed"><b><i data-ui-icon="lock sm"></i>Set for the whole company</b><span>Logo, layout, address, company number and the line about January</span></div>
+    </form>
+    <form class="form" id="f-all" hidden>
+      <fieldset class="lay"><legend>Layout</legend>
+        <label><input type="radio" name="lay" value="side" checked><svg viewBox="0 0 72 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="18" height="18" rx="4"/><path d="M30 8v24M37 11h28M37 19h20M37 27h24"/></svg>Logo beside</label>
+        <label><input type="radio" name="lay" value="stack"><svg viewBox="0 0 72 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 5h34M8 12h24M8 19h28"/><rect x="8" y="25" width="12" height="12" rx="3"/></svg>Logo below</label>
+        <label><input type="radio" name="lay" value="text"><svg viewBox="0 0 72 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 10h44M8 20h54M8 30h34"/></svg>Text only</label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="addr">Address</label><input class="ui-input" id="addr" value="14 Foundry Lane, Geelong 3220" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="legal">Legal line</label><textarea class="ui-textarea" id="legal" rows="2">Harlow Supplies Pty Ltd, ABN 00 000 000 000. This message is for the person it is addressed to.</textarea></div>
+      <div class="ui-field"><label class="ui-label" for="promo">News line <span class="ui-label__hint">Until 31 January</span></label><input class="ui-input" id="promo" value="Free delivery on desks in January" autocomplete="off"></div>
+    </form>
+    <section aria-label="Preview">
+      <div class="prev__top"><h2 id="p-h">How it arrives</h2><span class="ui-segment" id="view" role="group" aria-label="Preview as"><button data-value="new" aria-pressed="true">New mail</button><button data-value="re" aria-pressed="false">Reply</button><button data-value="phone" aria-pressed="false">Phone</button></span></div>
+      <div class="sheet" id="sheet"><div class="sheet__head"><b id="p-s"></b><span>To Dana Whitlock</span></div><div class="sheet__body"><p>Hi Dana,</p><p>Your six chairs arrive on Wednesday 30 December, between 9 am and 1 pm.</p><div id="sig"></div></div></div>
+      <div class="go" id="go-me"><button class="ui-btn ui-btn--primary" id="use">Use this signature</button><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy for another mail app</button></div>
+      <div class="go" id="go-all" hidden><button class="ui-btn ui-btn--primary" id="pub">Publish to 24 people</button></div>
+    </section></div>
+    <section class="crew" id="crew" hidden><div class="ui-heading"><h2>3 people have something missing</h2><button class="ui-btn ui-btn--sm" id="remind">Ask all 3</button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Person</th><th>Missing</th><th>What readers see</th><th></th></tr></thead><tbody>
+        <tr><td data-m="title">Owen Castellano</td><td data-m="meta">Job title</td><td data-m="status">The line is left out</td><td data-m="end" class="is-num"><button class="ui-btn ui-btn--sm" data-ask>Ask</button></td></tr>
+        <tr><td data-m="title">Bethany Achterberg-Llewellyn</td><td data-m="meta">Phone</td><td data-m="status">The office number</td><td data-m="end" class="is-num"><button class="ui-btn ui-btn--sm" data-ask>Ask</button></td></tr>
+        <tr><td data-m="title">Joel Marsh</td><td data-m="meta">Phone</td><td data-m="status">The office number</td><td data-m="end" class="is-num"><button class="ui-btn ui-btn--sm" data-ask>Ask</button></td></tr></tbody></table></div></section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape; let view = 'new', tab = 'me';
+  function draw() {
+    const v = (id) => esc($(id).value.trim()), lay = document.querySelector('[name="lay"]:checked').value, re = view === 're' && $('short').checked;
+    $('p-s').textContent = view === 're' ? 'Re: Order #4182: when will the chairs arrive?' : 'Your chairs arrive on Wednesday';
+    $('sheet').classList.toggle('is-phone', view === 'phone');
+    const name = `<b>${v('nm') || '<span class="hole">Your name</span>'}</b>`, tels = [v('tel') || '03 5550 0100', v('mob')].filter(Boolean).join(' or ');
+    $('sig').innerHTML = re ? `<div class="sig sig--stack"><div class="facts"><span>${name}, Harlow Supplies</span><span>${tels}</span></div></div>`
+      : `<div class="sig sig--${lay}">${lay === 'side' ? '<svg class="logo" width="56" height="56" role="img" aria-label="Harlow Supplies"><use href="#logo"/></svg>' : ''}<div class="facts"><span>${name}</span>${v('job') ? `<span>${v('job')}, Harlow Supplies</span>` : '<span>Harlow Supplies</span>'}<span>${tels}</span><span class="soft">${v('addr')}</span>${v('hrs') ? `<span class="soft">${v('hrs')}</span>` : ''}<a href="#x">harlow.example</a></div>${lay === 'stack' ? '<svg class="logo" width="44" height="44" role="img" aria-label="Harlow Supplies"><use href="#logo"/></svg>' : ''}</div>${v('promo') ? `<div class="promo">${v('promo')}</div>` : ''}${v('legal') ? `<div class="legal">${v('legal')}</div>` : ''}`;
+  }
+  const show = () => { const all = tab === 'all'; $('f-me').hidden = $('go-me').hidden = all; $('f-all').hidden = $('go-all').hidden = $('crew').hidden = !all; $('p-h').textContent = all ? 'Example: Nora Whitfield' : 'How it arrives'; draw(); };
+  document.querySelector('.ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; if (tab === 'all' && view === 're') $('view').querySelector('[data-value="new"]').click(); show(); });
+  document.addEventListener('input', draw); $('f-me').onsubmit = $('f-all').onsubmit = (e) => e.preventDefault();
+  $('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+  $('use').onclick = () => { if (!$('nm').value.trim()) { $('nm').setAttribute('aria-invalid', 'true'); $('nm').focus(); return ui.toast('Write your name first', { kind: 'bad' }); } $('nm').removeAttribute('aria-invalid'); ui.toast('In use from your next mail', { kind: 'good' }); };
+  $('copy').onclick = () => { const r = document.createRange(); r.selectNodeContents($('sig')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); } catch (e) { /* the toast says how */ } s.removeAllRanges(); ui.toast('Copied with its layout. Paste it in the signature settings of your mail app.'); };
+  $('pub').onclick = () => ui.toast('24 people have the new signature from their next mail', { kind: 'good', action: 'Undo', onAction() {} });
+  $('crew').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const done = (x) => { x.textContent = 'Asked'; x.setAttribute('aria-disabled', 'true'); x.classList.add('ui-btn--done'); }; if (b.id === 'remind') { document.querySelectorAll('[data-ask]').forEach(done); done(b); ui.toast('3 people got a link to fill in what is missing'); } else if (b.getAttribute('aria-disabled') !== 'true') done(b); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'whole-company') $('t-all').click(); if (ui.state === 'reply') $('view').querySelector('[data-value="re"]').click(); if (ui.state === 'no-name') { $('nm').value = ''; $('nm').setAttribute('aria-invalid', 'true'); } show(); }));
+})();
+</script>
+</body>
+</html>

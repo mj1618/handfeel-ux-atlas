@@ -74,3 +74,4 @@ No QR code and no text message. One badge for this phone, full width, 64 px high
 - [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md): Give the page for a phone app a look that fits the app and gets it installed.
 - [Smart app banner](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/smart-app-banner.md): A strip at the top of the phone page that gets the app, or opens it if you have it.
 - [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md): Use small pictures that people recognise, and that still make sense without the picture.
+- Alternative to [Download button for this device](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/this-device-button.md) in Download pages: One big button already names your system; other devices stand below.

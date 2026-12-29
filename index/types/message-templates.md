@@ -4,7 +4,7 @@
 Change the words of messages the product sends by itself, without breaking them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: email templates, notification templates, automated messages, automatic emails, message templates, SMS templates, text message templates, merge fields, merge tags, template field, template variables, placeholders, personalisation tokens, personalization tokens, mail merge, dynamic fields, email template editor, system messages, customer notifications settings, reminder templates, Liquid templates, test email, translated emails, multilingual templates.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: email templates, notification templates, automated messages, automatic emails, message templates, SMS templates, text message templates, merge fields, merge tags, template field, template variables, placeholders, personalisation tokens, personalization tokens, mail merge, dynamic fields, email template editor, system messages, customer notifications settings, reminder templates, Liquid templates, test email, translated emails, multilingual templates, email template builder, email builder, block email builder, drag and drop email editor, email editor, email designer, conditional content, show or hide block.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the product sends more than four messages by itself: **List of automatic messages** (`list-by-event`). People first have to see what customers get. Every other option opens from this list.
 - If office staff write the whole text themselves: **Text with merge fields** (`text-with-merge-fields`). Tiles cannot be misspelled, and empty names are dealt with before they are sent.
 - If a mistake would reach many people, or texts cost by length: **Live preview with a real customer** (`edit-beside-a-real-record`). The finished message of a real customer is beside the words, also for the odd cases.
+- If office staff want to arrange the email too, with details, buttons and pictures: **Block email builder** (`block-email-builder`). Blocks cannot break the layout, and each can be shown only when it applies.
 - If a missing day or link would do harm, and most only add a sentence: **Locked layout with editable parts** (`only-the-changeable-parts`). What matters is locked, and there is nothing to learn.
 - If customers read more than one language: **Template in several languages** (`several-languages`). A change in the original shows at once which translations are behind.
 - If developers build the emails: **HTML template editor** (`html-template-editor`). They need layout and conditions, and errors with a line number.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | List of automatic messages | On or off, and the words | Words with marked fields | An important message is off | Owner | Low |
 | Text with merge fields | All words | One example with gaps filled | A needed line is deleted | Office staff | Medium: editor with tiles |
 | Live preview with a real customer | All words, email and text | Live, for a real customer | Only the easy case is checked | Careful office staff | Medium: records and preview |
+| Block email builder | Words, order, pictures, buttons | Live, computer or phone | A block nobody ever sees | Office staff with ideas | High: blocks and conditions |
 | Locked layout with editable parts | Greeting, note, sign-off | You type in the email | Hardly anything | Anybody | Low |
 | Template in several languages | All words, per language | Beside the original | A weak translation | Owner with a translator | High: states per part |
 | HTML template editor | Everything, also layout | Live, and errors by line | Broken in some mail programs | Developers | High: engine and checks |
@@ -44,17 +46,22 @@ Type a brace to insert First name or Day as a small tile, and say what stands th
 Write on the left, and see on the right what one chosen customer gets, as you type. Best for: Messages with many fields or two channels, and people who want to be sure before it goes to everybody. Avoid when: There is hardly any width, or no records exist yet. Then invented examples have to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/edit-beside-a-real-record.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/edit-beside-a-real-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/edit-beside-a-real-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/edit-beside-a-real-record.html)
 
-### 4. Locked layout with editable parts (`only-the-changeable-parts`)
+### 4. Block email builder (`block-email-builder`)
+
+Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone. Best for: Automatic emails that need more than text: details of a booking or order, a button, a picture, a notice for some customers. Avoid when: Only the words change: use text with merge fields. One newsletter sent once is a campaign, where you type in the email itself (campaigns/built-in-blocks).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/block-email-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/block-email-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/block-email-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/block-email-builder.html)
+
+### 5. Locked layout with editable parts (`only-the-changeable-parts`)
 
 Shows the finished email; only the three parts with a dashed line can be typed in. Best for: Products with many small customers, and messages where a missing link or day does harm: bookings, receipts, sign-in. Avoid when: Customers want their own wording or brand throughout. They will ask support to change the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/only-the-changeable-parts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/only-the-changeable-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/only-the-changeable-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/only-the-changeable-parts.html)
 
-### 5. Template in several languages (`several-languages`)
+### 6. Template in several languages (`several-languages`)
 
 Original and translation side by side, with missing and out-of-date languages marked. Best for: Businesses whose customers read two or more languages, where the original changes now and then. Avoid when: One language is enough, or translators work in a tool of their own. Then send and fetch the texts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/several-languages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/several-languages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/several-languages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/several-languages.html)
 
-### 6. HTML template editor (`html-template-editor`)
+### 7. HTML template editor (`html-template-editor`)
 
 Write HTML with variables and conditions, with the finished email beside it and errors by line. Best for: Developer products, large shops and agencies that need their own layout and conditions such as “if there is a technician”. Avoid when: Office staff change the words. One lost tag breaks every email.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/html-template-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/previews/html-template-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/message-templates/html-template-editor.html)
@@ -72,6 +79,7 @@ Write HTML with variables and conditions, with the finished email beside it and 
 - A template people changed no longer gets your improvements. Say so when the original has moved on.
 - A changed original with old translations, noticed by a customer first.
 - Fields offered that this event does not have: a quote has no technician.
+- A block with a condition that looks lost. Say in the list when it is shown, and in the email that it is not there now.
 
 ## Often used with it
 

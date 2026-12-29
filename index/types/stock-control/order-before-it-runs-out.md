@@ -85,6 +85,7 @@ Each product is a card: name, the bar at full width, the amount with minus and p
 - [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ui-library/index/types/purchase-requests/late-orders-by-supplier.md) in Purchase requests and suppliers: Late orders grouped by supplier, with one ready message about all of them.
 
 ## Tested by agents, not by people
 

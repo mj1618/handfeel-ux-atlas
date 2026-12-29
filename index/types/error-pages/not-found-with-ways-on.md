@@ -3,7 +3,7 @@
 
 Offers the page closest to the address you typed, then a search box.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Old links, typing errors and deleted items
@@ -96,6 +96,7 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - Alternative to [Link expired or already used](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/link-expired.md) in Sign-in messages: link sent, expired, locked, failed: Says why the link does not work, and one press sends a new one.
 - Alternative to [Expired or removed link page](https://mj1618.github.io/handfeel-ui-library/index/types/shared-item-pages/link-expired-page.md) in Shared link and password pages: Says why the link no longer works and lets you ask the sender for a new one.
+- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/page-gone.md): Says what was here, who removed it, when and why, and opens what replaced it.
 
 ## Tested by agents, not by people
 

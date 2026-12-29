@@ -93,7 +93,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Org chart `org-chart` | screen | 48 | reviewed | `people-directories` | 1 of 10 | Who reports to whom |
 | Pinned items `pinned-items` | component | 48 | reviewed | `trees-reordering` `favourites` | 2 of 2 | Keep a few chosen things at the top |
 | Before and after of a record `record-diff` | component | 48 | reviewed | `change-history` | 3 of 3 | Old and new value of every field that changed |
-| Audit trail of a record `audit-trail-of-a-record` | screen | 47 | reviewed | `change-history` | 0 of 0 | Before and after of each posted entry |
+| Audit trail of a record `audit-trail-of-a-record` | screen | 47 | built | `change-history` | 0 of 0 | Before and after of each posted entry |
 | Reorder columns `column-reorder` | component | 47 | reviewed | `saved-views` | 2 of 3 | Move columns to the order one works in |
 | Collections `collections` | screen | 46 | reviewed | `saved-items-pages` `media-library-pages` | 3 of 3 | Own groups of saved things, with a cover and a name |
 | Horizontal timeline `horizontal-timeline` | component | 46 | reviewed | `timelines` | 1 of 3 | Events left to right on a scale, so the gaps between them show |
@@ -124,7 +124,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Close with a result `close-with-resolution` | component | 40 | mapped |  | 0 of 4 | Closing asks how it ended: solved, duplicate, will not do, and what solved it |
 | Gallery of records `gallery-of-records` | screen | 40 | reviewed | `card-grids` | 1 of 2 | Rows of a table as cards with a cover picture |
 | Leaderboard `leaderboard` | component | 40 | built | `stacked-lists` | 1 of 13 | People or things by rank and score |
-| Pros and cons `pros-and-cons` | component | 40 | mapped |  | 0 of 3 | Good and bad points in two lists |
+| Pros and cons `pros-and-cons` | component | 40 | built | `comparisons` | 1 of 4 | Good and bad points in two lists |
 | Sum of selected cells `selected-sum` | component | 40 | mapped |  | 0 of 3 | Total, average and count of what is marked. Hides in the spreadsheet grid demo |
 | List that fills itself `smart-list` | component | 40 | reviewed | `saved-views` `rule-builders` | 2 of 2 | Rules decide what is in the list |
 | Labels and badges `label-sheet` | component | 39 | reviewed | `printed-documents` | 1 of 1 | Print names, addresses or codes on a sheet |
@@ -133,7 +133,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Link to this view `shareable-view-link` | element | 38 | mapped |  | 0 of 2 | The address keeps filters, order and columns, so it can be sent |
 | Delete a choice and move its records `delete-value-and-move-records` | component | 37 | mapped |  | 1 of 3 | A category or stage still in use is deleted: choose where its records go |
 | Ranked picks list `listicle` | page | 37 | reviewed | `comparisons` | 1 of 3 | A numbered list of the best choices with a reason for each |
-| Report viewer `report-viewer` | screen | 37 | reviewed | `file-viewers` | 0 of 3 | Read, page through, print and export a finished report |
+| Report viewer `report-viewer` | screen | 37 | built | `file-viewers` | 0 of 3 | Read, page through, print and export a finished report |
 | Comment on a cell `cell-comment` | component | 36 | mapped |  | 0 of 2 | A note or talk tied to one cell or row |
 | Drag between lists `drag-between-lists` | component | 36 | reviewed | `multi-selects` | 1 of 3 | Move or assign things by dragging from one list to another |
 | Field history `field-history` | component | 36 | reviewed | `change-history` | 1 of 2 | Earlier values of one field, with who and when |

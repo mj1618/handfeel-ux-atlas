@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video visit: device check and waiting room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+h1[tabindex="-1"]:focus{outline:none}
+.page{max-width:960px;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-10);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-5) var(--sp-8);align-items:start}
+.page>*{min-width:0}.page>header{grid-column:1/-1}.page p{margin:0}h1{font-size:var(--fs-24);line-height:1.2;margin:0}h2{font-size:var(--fs-16);margin:0}
+.vid{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);display:grid;place-items:center}
+.vid svg:not(.ui-icon){width:100%;height:100%;display:block}
+.vid__t{position:absolute;left:var(--sp-3);bottom:var(--sp-3);background:var(--strong);color:var(--on-strong);border-radius:var(--r-md);padding:var(--sp-1) var(--sp-2);font-size:var(--fs-13)}
+.off{display:grid;gap:var(--sp-2);justify-items:center;text-align:center;padding:var(--sp-5);color:var(--text-muted)}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-3);align-items:center;border-top:1px solid var(--line);padding:var(--sp-3) 0;min-height:64px}
+.chk .bad{color:var(--bad)}.chk .good{color:var(--good)}
+.mic{display:flex;gap:3px;height:16px;align-items:end;margin-top:var(--sp-1)}.mic i{width:6px;height:100%;background:var(--surface-2);border-radius:2px}.mic i.on{background:var(--good)}
+.call{position:fixed;inset:0;background:var(--surface-2);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.call__v{position:relative;margin:0 var(--sp-4);border-radius:var(--r-lg);overflow:hidden;min-height:0}.call__v>svg{width:100%;height:100%;display:block}
+.self{position:absolute;right:var(--sp-3);bottom:var(--sp-3);width:min(26%,200px);aspect-ratio:4/3;border-radius:var(--r-md);overflow:hidden;border:2px solid var(--surface);background:var(--surface-2);display:grid;place-items:center}.self>svg:not(.ui-icon){width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-2);padding:var(--sp-3)}
+.call__h{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);align-items:center}
+.sub{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--sp-4);background:var(--strong);color:var(--on-strong);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);max-width:60%}
+.msgs{position:absolute;top:var(--sp-3);right:var(--sp-3);width:min(300px,calc(100% - 24px));background:var(--surface-float);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+@media(max-width:760px){.page{grid-template-columns:minmax(0,1fr);padding:var(--sp-5) var(--sp-4)}.self{width:34%;bottom:auto;top:var(--sp-3)}.sub{max-width:90%;width:max-content}.bar .ui-btn span{display:none}.bar .ui-btn{min-width:48px;min-height:48px}.go .ui-btn{width:100%}}
+</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+const $ = s => document.querySelector(s)
+const ME = `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="color-mix(in oklab,var(--c3) 16%,var(--surface))"/><rect x="22" y="22" width="60" height="78" fill="color-mix(in oklab,var(--c3) 28%,var(--surface))"/><path d="M70 240c0-52 40-70 90-70s90 18 90 70z" fill="oklch(from var(--c4) .45 .07 h)"/><path d="M142 140h36v36c0 12-36 12-36 0z" fill="oklch(from var(--c2) .9 .04 h)"/><ellipse cx="160" cy="108" rx="36" ry="44" fill="oklch(from var(--c2) .9 .04 h)"/><path d="M118 120c-8-60 20-78 44-78s50 18 40 78c-2-26-14-44-42-44s-40 18-42 44z" fill="oklch(from var(--c2) .66 .01 h)"/><path d="M146 104v4M174 104v4M150 128q10 7 20 0" fill="none" stroke="oklch(from var(--c2) .25 .04 h)" stroke-width="3" stroke-linecap="round"/></svg>`, DOC = `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="color-mix(in oklab,var(--accent) 16%,var(--surface))"/><rect x="22" y="22" width="60" height="78" fill="color-mix(in oklab,var(--accent) 28%,var(--surface))"/><rect x="250" y="40" width="44" height="6" fill="var(--line-press)"/><rect x="250" y="80" width="44" height="6" fill="var(--line-press)"/><path d="M70 240c0-52 40-70 90-70s90 18 90 70z" fill="oklch(from var(--accent) .95 .02 h)"/><path d="M142 140h36v36c0 12-36 12-36 0z" fill="oklch(from var(--c2) .56 .07 h)"/><ellipse cx="160" cy="108" rx="36" ry="44" fill="oklch(from var(--c2) .56 .07 h)"/><path d="M120 104c-4-46 22-60 42-60s44 14 38 60c-6-20-16-30-40-30s-34 10-40 30z" fill="oklch(from var(--c2) .22 .01 h)"/><path d="M146 104v4M174 104v4M150 128q10 7 20 0" fill="none" stroke="oklch(from var(--c2) .25 .04 h)" stroke-width="3" stroke-linecap="round"/></svg>`
+let step = 'check', cam = ui.state !== 'blocked', heard = null, late = 10, cc = false, muted = false, camOff = false, msg = false, t
+const head = (a, b) => `<header><h1 tabindex="-1">${a}</h1><p class="ui-muted" style="margin-top:var(--sp-1)">${b}</p></header>`
+function draw(focus = true) {
+  clearInterval(t); const p = $('#p')
+  if (step === 'check') { const ok = cam && heard !== false
+    p.innerHTML = `<main class="page">${head(cam ? 'Can you see and hear yourself?' : 'Your camera is blocked', 'Video visit with Dr Amara Nwosu, today at 10:20 am. It is 10:12 am.')}
+    <div><div class="vid">${cam ? ME + '<span class="vid__t">You, as the doctor sees you</span>' : `<div class="off">${ui.icon('video')}<p>The browser does not let us use the camera.</p></div>`}</div></div>
+    <div class="ui-stack"><ul class="chk">
+      <li>${cam ? `<span class="good">${ui.icon('check-circle')}</span><span class="ui-two ui-two--wrap"><span>Camera works</span><small>Front camera</small></span>` : `<span class="bad">${ui.icon('x-circle')}</span><span class="ui-two ui-two--wrap"><span>Camera is blocked</span><small>Press the lock beside the web address, allow the camera, then try again.</small></span><button class="ui-btn ui-btn--sm" id="retry">Try again</button>`}</li>
+      <li><span class="good">${ui.icon('check-circle')}</span><span><span>We hear you</span><span class="mic" role="img" aria-label="Microphone level">${'<i></i>'.repeat(12)}</span></span></li>
+      <li><span class="${heard === false ? 'bad' : heard ? 'good' : ''}">${ui.icon(heard === false ? 'x-circle' : heard ? 'check-circle' : 'phone')}</span><span class="ui-two ui-two--wrap"><span>${heard ? 'You hear us' : heard === false ? 'You hear nothing' : 'Can you hear us?'}</span><small>${heard === false ? 'Turn up the volume, or take your earphones out and play it again.' : heard ? 'Speaker' : 'Play the sound and listen.'}</small></span><button class="ui-btn ui-btn--sm" id="play">${ui.icon('play', 'sm')}Play sound</button></li></ul>
+      <div class="ui-row ui-row--wrap" id="hq" hidden><span>Did you hear it?</span><button class="ui-btn ui-btn--sm" id="hy">Yes</button><button class="ui-btn ui-btn--sm" id="hn">No</button></div>
+      <div class="go ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--xl" id="join">${ok ? 'Go to the waiting room' : cam ? 'Go on anyway' : 'Go on without video'}</button><button class="ui-btn ui-btn--ghost" id="phone">Call me on the phone instead</button></div></div></main>`
+    let i = 0; t = setInterval(() => { i++; document.querySelectorAll('.mic i').forEach((b, k) => b.classList.toggle('on', k < 5 + 3 * Math.sin(i / 2) + 2 * Math.sin(i))) }, 140)
+    $('#join').onclick = () => go('wait'); $('#phone').onclick = () => go('phone'); $('#retry')?.addEventListener('click', () => { cam = true; draw(); ui.toast('The camera works now', { kind: 'good' }) })
+    $('#play').onclick = () => { const b = $('#play'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('#hq').hidden = false; $('#hy').focus() }, 900) }; $('#hy').onclick = () => { heard = true; draw(false); $('#join').focus() }; $('#hn').onclick = () => { heard = false; draw(false); $('#play').focus() } }
+  if (step === 'wait') {
+    p.innerHTML = `<main class="page">${head(late ? `Dr Nwosu is about ${late} minutes late` : 'Dr Nwosu is ready soon', late ? 'You are booked for 10:20 am. Expect to start around 10:30 am. One patient is before you.' : 'You are next. Please stay on this page.')}
+    <div class="ui-stack"><div class="vid">${cam ? ME : `<div class="off">${ui.icon('video')}<p>No video. The doctor hears you.</p></div>`}<span class="vid__t">Only you see this</span></div><p class="ui-small ui-muted">You do not have to press anything. The call opens by itself.</p></div>
+    <div class="ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="ask">What do you want to talk about?</label><textarea class="ui-textarea" id="ask">Back pain for three weeks. Is ibuprofen OK with my tablets?</textarea><p class="ui-help">Dr Nwosu sees this when the call starts.</p></div>
+      <div><h2>Keep near you</h2><ul style="margin:var(--sp-2) 0 0;padding-left:var(--sp-5)"><li>Your medicines, in their packs</li><li>Your blood pressure readings</li></ul></div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn" id="txt">Text me when it starts</button><button class="ui-btn ui-btn--ghost" id="leave">Leave the waiting room</button></div></div></main>`
+    $('#txt').onclick = () => { const b = $('#txt'); b.className = 'ui-btn ui-btn--done'; b.innerHTML = ui.icon('check') + 'We text 0491 570 156'; b.setAttribute('aria-disabled', 'true'); ui.say('We will text you when it starts') }
+    $('#leave').onclick = () => { step = 'check'; draw(); ui.toast('You left. Your place is kept until 10:35 am.', { action: 'Go back in', onAction: () => go('wait') }) }
+    if (ui.state === 'default' || !hold) t = setTimeout(() => { late = 0; const h = document.activeElement?.id; draw(false); h && document.getElementById(h)?.focus(); ui.say('You are next'); t = setTimeout(() => go('call'), 6000) }, 7000) }
+  if (step === 'call') {
+    p.innerHTML = `<main class="call"><div class="call__h"><h1 tabindex="-1" style="font-size:var(--fs-16)">Dr Amara Nwosu</h1><span class="ui-small ui-muted">Not recorded. <span class="ui-num" id="clock">0:04</span></span></div><div class="call__v">${DOC}<div class="self">${camOff || !cam ? ui.icon('video') : ME}</div>${cc ? '<p class="sub">Good morning Rosalind. How is your back today?</p>' : ''}${msg ? `<div class="msgs" role="region" aria-label="Messages"><div class="ui-spread"><h2>Messages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="mx" aria-label="Close messages">${ui.icon('x')}</button></div><div class="ui-bubble">I put the exercises here: elmfield.example/back</div><div class="ui-control"><input class="ui-input" id="mi" aria-label="Write to the doctor" placeholder="Write to the doctor"></div></div>` : ''}</div>
+    <div class="bar"><button class="ui-btn ui-btn--lg" id="mu" aria-pressed="${muted}" aria-label="${muted ? 'Turn microphone on' : 'Mute'}">${muted ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M8 5a2 2 0 0 1 4 0v4M8 8v2a2 2 0 0 0 3 1.7M5 10a5 5 0 0 0 8 4M10 15v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' : ui.icon('mic')}<span>${muted ? 'You are muted' : 'Mute'}</span></button><button class="ui-btn ui-btn--lg" id="ca" aria-pressed="${camOff}" aria-label="${camOff ? 'Turn camera on' : 'Turn camera off'}">${ui.icon(camOff ? 'eye-off' : 'video')}<span>${camOff ? 'Camera on' : 'Camera off'}</span></button><button class="ui-btn ui-btn--lg" id="cc" aria-pressed="${cc}" aria-label="Captions">${ui.icon('chat')}<span>Captions</span></button><button class="ui-btn ui-btn--lg" id="ms" aria-expanded="${msg}" aria-label="Messages">${ui.icon('send')}<span>Messages</span></button><button class="ui-btn ui-btn--danger ui-btn--lg" id="end">Leave</button></div></main>`
+    let s = 4; t = setInterval(() => $('#clock').textContent = `0:${String(++s % 60).padStart(2, 0)}`, 1000)
+    const flip = (id, f) => $('#' + id).onclick = () => { f(); draw(false); $('#' + id).focus() }; flip('mu', () => muted = !muted); flip('ca', () => camOff = !camOff); flip('cc', () => cc = !cc); flip('ms', () => msg = !msg)
+    $('#mx')?.addEventListener('click', () => { msg = false; draw(false); $('#ms').focus() }); $('#end').onclick = () => go('after') }
+  if (step === 'after' || step === 'phone') { const c = step === 'phone'
+    p.innerHTML = `<main class="page" style="display:block;max-width:600px">${c ? head('Dr Nwosu will phone you', 'On 0491 570 156, around 10:30 am. The number may show as private.') : head('Your visit is over', '9 minutes with Dr Amara Nwosu, 28 December 2026')}<div style="height:var(--sp-6)"></div>${c ? '' : `<h2>What you agreed</h2><ol style="padding-left:var(--sp-5);line-height:1.8"><li>Stop ibuprofen. Take paracetamol when you need it</li><li>Keep moving, and do the exercises once a day</li><li>Blood pressure check with the nurse, week of 11 January <button class="ui-btn ui-btn--sm" onclick="ui.toast('Opens the times with the nurse')">Choose a time</button></li></ol>`}<div class="ui-row ui-row--wrap" style="margin-top:var(--sp-5)">${c ? '<button class="ui-btn" id="re">Try video again</button>' : '<button class="ui-btn" id="re">Join again</button>'}</div></main>`
+    $('#re').onclick = () => go(c ? 'check' : 'call') }
+  if (focus) { $('h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(p) }
+}
+let hold = ui.state !== 'default'
+function go(s) { step = s; hold = false; clearTimeout(t); draw() }
+step = { default: 'check', blocked: 'check', waiting: 'wait', call: 'call', ended: 'after' }[ui.state] || 'check'; if (ui.state === 'call') cc = true
+draw(false)
+</script>
+</body>
+</html>

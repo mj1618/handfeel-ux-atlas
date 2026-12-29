@@ -3,7 +3,7 @@
 
 Switch on the record fields you want to ask for; each answer goes into its field.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRM, booking, HR and project products where a form creates or completes a record.

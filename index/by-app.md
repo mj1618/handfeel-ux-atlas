@@ -6,12 +6,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-pages, product-listings, order-detail-pages, baskets, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
-- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, shop-promises, promotion-sections, basket-extras
+- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, promotion-sections, basket-extras, selling-forms
 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, property-screen
-- Parts: data-tables, invoice-editors, integrations, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
+- Parts: bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, pay-runs, tax-returns
 
 ## CRM: contacts, deals, quotes
 
@@ -20,48 +20,48 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, social-feeds, help-desk-screen, content-screen, forum-home-pages
+- Screens: notification-preferences, help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages
 - Parts: kanban, triage-queues, message-threads, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: invoice-editors, text-editors, toolbars, comments, task-project-creation, gantt, emoji-icon-pickers, inspections
+- Parts: kanban, text-editors, toolbars, task-project-creation, gantt, emoji-icon-pickers, hours-reports, inspections
 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, page-builders, rewards-referrals, point-of-sale, availability-results-pages
-- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, booking-extras, group-bookings, payment-disputes
+- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, booking-extras, traveller-details, queues-check-in
 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: stat-tiles, trend-charts, bills-expenses, help-blocks, bank-reconciliation, financial-reports, checkers-calculators, budgets-forecasts
+- Parts: help-blocks, bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, selling-forms, send-money
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: search-results-pages, team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages
-- Parts: pipelines, change-history, leave, rosters, pay-runs, hiring, quizzes, course-builders
+- Parts: change-history, leave, rosters, pay-runs, hiring, traveller-details, quizzes, course-builders
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages
-- Parts: data-tables, table-filters, trend-charts, share-dialogs, bar-share-charts, report-builders, tree-tables, funnel-retention-charts
+- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, tree-tables, code-editors, funnel-retention-charts
 
 ## Content: articles, pages, media
 
-- Screens: public-profile-pages, social-feeds, media-library-pages, content-screen, page-builders, video-pages, draft-previews, event-discovery-pages
-- Parts: card-grids, text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt
+- Screens: social-feeds, media-library-pages, content-screen, page-builders, video-pages, site-settings, draft-previews, event-discovery-pages
+- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, media-players
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, staff-booking-lists, local-business-pages, people-directories, review-management, health-screen, health-record-pages
-- Parts: hero-designs, working-hours, team-schedulers, reminders, maps, rosters, booking-extras, quizzes
+- Screens: slot-pickers, booking-screen, staff-booking-lists, local-business-pages, people-directories, patient-forms, health-screen, health-record-pages
+- Parts: hero-designs, working-hours, maps, rosters, patient-records, booking-extras, queues-check-in, quizzes
 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, getting-paid, working-hours, social-posts, content-moderation, hiring, quizzes, course-builders
+- Parts: text-editors, getting-paid, working-hours, content-moderation, hiring, media-players, quizzes, course-builders
 
 ## Property: listings, tenants, viewings
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages, hr-screen, logistics-screen
-- Parts: data-tables, address-fields, status-trackers, rates-zones, stock-control, report-builders, rosters, inspections
+- Parts: data-tables, address-fields, status-trackers, rates-zones, stock-control, purchase-requests, order-entry, inspections

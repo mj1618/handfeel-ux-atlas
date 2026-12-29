@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart guides</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); } /* the surface: a world that moves and zooms, and a layer on top that keeps its size */
+.cv { position: relative; overflow: hidden; background-color: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; outline: none; cursor: default; }
+.cv:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .cv.is-pan { cursor: grab; } .cv.is-moving { cursor: grabbing; } .cv.is-draw { cursor: crosshair; }
+.cv-dots { background-image: radial-gradient(circle, color-mix(in oklab, var(--text-muted) 38%, transparent) 1px, transparent 1.4px); }
+.cv-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; } .cv-over { position: absolute; inset: 0; pointer-events: none; }
+.ob { position: absolute; left: 0; top: 0; box-sizing: border-box; outline: none; } .ob[hidden] { display: none; }
+.cv-sel { position: absolute; border: 1.5px solid var(--accent); border-radius: 1px; } .cv-sel.is-key { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } .cv-box { position: absolute; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.cv-h { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; pointer-events: auto; } .cv-h::after { content: ''; position: absolute; inset: 9px; border: 1.5px solid var(--accent); border-radius: 2px; background: var(--surface); }
+.cv-h[data-h=nw], .cv-h[data-h=se] { cursor: nwse-resize; } .cv-h[data-h=ne], .cv-h[data-h=sw] { cursor: nesw-resize; }
+.cv-g { position: absolute; background: var(--bad); } .cv-gap { position: absolute; background: color-mix(in srgb, var(--bad) 16%, transparent); } .cv-n { position: absolute; transform: translate(-50%, -50%); padding: 0 5px; border-radius: 4px; background: var(--bad); color: var(--surface); font: 600 12px/18px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-edit { position: absolute; margin: 0; border: 0; resize: none; background: none; color: inherit; font: inherit; outline: none; user-select: text; -webkit-user-select: text; }
+.zoom { display: inline-flex; align-items: center; padding: 2px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .zoom .ui-btn { font-variant-numeric: tabular-nums; } .zoom [data-z=full] { min-width: 58px; }
+.wrap { height: 100vh; height: 100dvh; min-height: 480px; display: flex; flex-direction: column; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); } .top p { margin: 0; flex: 1 1 260px; min-width: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); } .stage { flex: 1; position: relative; min-height: 0; } .stage > div:first-child { position: absolute; inset: 0; }
+.ob { border-radius: 10px; background: var(--surface); border: 1px solid var(--line-press); display: flex; flex-direction: column; justify-content: center; padding: 0 18px; cursor: grab; } .ob b { font-size: 26px; line-height: 32px; font-variant-numeric: tabular-nums; } .ob span { font-size: 14px; line-height: 20px; color: var(--text-muted); } .ob.is-lift { box-shadow: var(--shadow); } .hand { position: absolute; width: 28px; height: 28px; pointer-events: none; z-index: 3; } .hand path { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+.key { position: absolute; left: 20px; bottom: 14px; margin: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); right: 20px; pointer-events: none; }
+@media (max-width: 640px) { .top { padding: 12px 16px; } .key { left: 16px; right: 16px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .key .desk { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span class="ui-segment" role="group" aria-label="Kind of guide" id="kind"><button data-value="edges" aria-pressed="true">Edges and centres</button><button data-value="gaps" aria-pressed="false">Equal gaps</button><button data-value="numbers" aria-pressed="false">Distances</button></span><p id="say"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="snap" checked><span>Snap</span></label></div>
+  <div class="stage"><div id="cv" role="application" aria-label="Cards. Tab goes from card to card, arrow keys move the chosen one."></div><svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-3 6z"/></svg><p class="key"><span class="desk">Drag any card. Hold Ctrl or Command to move without snapping, Alt to measure to the card under the pointer.</span></p></div>
+</main>
+<script>
+/* ---- lines and gaps that show while something is dragged (all sizes in the units of the surface) ---- */
+function guidesFor(m, others, near) {
+  const flip = (r) => ({ x: r.y, y: r.x, w: r.h, h: r.w }), out = { dx: 0, dy: 0, lines: [], gaps: [] };
+  const axis = (r, list) => {
+    const at = (q) => [q.x, q.x + q.w / 2, q.x + q.w], row = list.filter((q) => q.y < r.y + r.h && q.y + q.h > r.y).sort((a, b) => a.x - b.x);
+    const spaces = (q) => {
+      const l = [...row].filter((o) => o.x + o.w <= q.x + 1).pop(), n = row.find((o) => o.x >= q.x + q.w - 1), c = [];
+      const mid = (a, b) => (Math.max(a.y, b.y) + Math.min(a.y + a.h, b.y + b.h)) / 2, gap = (a, b) => ({ a: a.x + a.w, b: b.x, at: mid(a, b) });
+      if (l && n) c.push({ d: (l.x + l.w + n.x - q.w) / 2 - q.x, gaps: (z) => [gap(l, z), gap(z, n)] });
+      if (l) { const k = row.filter((o) => o.x + o.w <= l.x).pop(); if (k) c.push({ d: l.x + l.w + (l.x - k.x - k.w) - q.x, gaps: (z) => [gap(k, l), gap(l, z)] }); }
+      if (n) { const k = row.find((o) => o.x >= n.x + n.w); if (k) c.push({ d: n.x - (k.x - n.x - n.w) - q.w - q.x, gaps: (z) => [gap(z, n), gap(n, k)] }); }
+      return c;
+    };
+    let best = null; const see = (d) => { if (Math.abs(d) <= near && (best === null || Math.abs(d) < Math.abs(best))) best = d; };
+    for (const q of list) for (const a of at(r)) for (const b of at(q)) see(b - a); for (const c of spaces(r)) see(c.d);
+    if (best === null) return { d: 0, lines: [], gaps: [] };
+    const z = { ...r, x: r.x + best }, lines = new Map(); for (const q of list) for (const a of at(z)) for (const b of at(q)) if (Math.abs(a - b) < 0.6) { const k = Math.round(b), o = lines.get(k) || { p: b, a: z.y, b: z.y + z.h }; o.a = Math.min(o.a, q.y); o.b = Math.max(o.b, q.y + q.h); lines.set(k, o); }
+    return { d: best, lines: [...lines.values()], gaps: spaces(z).filter((c) => Math.abs(c.d) < 0.6).flatMap((c) => c.gaps(z)) };
+  };
+  const h = axis(m, others), v = axis(flip({ ...m, x: m.x + h.d }), others.map(flip)); out.dx = h.d; out.dy = v.d;
+  out.lines = [...h.lines.map((l) => ({ x: l.p, y: l.a, w: 0, h: l.b - l.a })), ...v.lines.map((l) => ({ x: l.a, y: l.p, w: l.b - l.a, h: 0 }))];
+  const seen = new Set(); out.gaps = [...h.gaps.map((g) => ({ way: 'h', ...g })), ...v.gaps.map((g) => ({ way: 'v', ...g }))].filter((g) => { const k = g.way + Math.round(g.a) + ',' + Math.round(g.b); return g.b - g.a > 1 && !seen.has(k) && seen.add(k); });
+  return out;
+}
+/* ---- the surface: pan, zoom, choose, move, size, undo ---- */
+function board(root, o) {
+  root.classList.add('cv'); root.tabIndex = 0; root.innerHTML = '<div class="cv-world"></div><div class="cv-over"></div>';
+  const world = root.firstChild, over = root.lastChild, els = new Map(), pts = new Map(), smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const B = { x: 0, y: 0, z: 1, objs: o.objs || [], sel: new Set(), tool: 'select', guides: null, world, over, undo: [], redo: [], min: o.min || 0.1, max: o.max || 4 };
+  let act = null, space = false, last = { t: 0 }, burst = 0, keyed = false, box = null;
+  const box0 = () => root.getBoundingClientRect(), get = (id) => B.objs.find((q) => q.id === id), chosen = () => B.objs.filter((q) => B.sel.has(q.id)), free = (q) => !q.locked && !q.hidden;
+  const around = (l) => { const x = Math.min(...l.map((q) => q.x)), y = Math.min(...l.map((q) => q.y)); return { x, y, w: Math.max(...l.map((q) => q.x + q.w)) - x, h: Math.max(...l.map((q) => q.y + q.h)) - y }; };
+  B.carried = () => [...new Set(chosen().filter(free).flatMap((q) => o.carry ? [q, ...o.carry(q)] : [q]))];
+  B.get = get; B.chosen = chosen; B.around = around;
+  B.point = (cx, cy) => { const r = box0(); return { x: (cx - r.left - B.x) / B.z, y: (cy - r.top - B.y) / B.z }; };
+  B.screen = (r) => ({ x: r.x * B.z + B.x, y: r.y * B.z + B.y, w: r.w * B.z, h: r.h * B.z });
+  const px = (e, r) => { e.style.left = r.x + 'px'; e.style.top = r.y + 'px'; e.style.width = r.w + 'px'; e.style.height = r.h + 'px'; };
+  const add = (cls, r, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; px(e, r); over.append(e); return e; };
+  B.overlay = () => {
+    over.querySelectorAll('.cv-sel, .cv-h, .cv-g, .cv-gap, .cv-n, .cv-box').forEach((e) => e.remove()); const l = chosen().filter((q) => !q.hidden && els.has(q.id));
+    for (const q of l) add('cv-sel' + (keyed ? ' is-key' : ''), B.screen(q)); if (l.length > 1) add('cv-sel', B.screen(around(l)));
+    if (l.length === 1 && free(l[0]) && o.resize !== false && !o.readOnly && !act?.moved) { const r = B.screen(l[0]); for (const h of ['nw', 'ne', 'sw', 'se']) { const e = add('cv-h', { x: r.x + (h[1] === 'e' ? r.w : 0), y: r.y + (h[0] === 's' ? r.h : 0), w: 28, h: 28 }); e.dataset.h = h; } }
+    if (B.guides) { for (const g of B.guides.lines) { const r = B.screen(g); add('cv-g', { x: r.x, y: r.y, w: Math.max(1, r.w), h: Math.max(1, r.h) }); }
+      for (const g of B.guides.gaps) { const hz = g.way === 'h', r = B.screen(hz ? { x: g.a, y: g.at, w: g.b - g.a, h: 0 } : { x: g.at, y: g.a, w: 0, h: g.b - g.a }); add('cv-gap', hz ? { x: r.x, y: r.y - 9, w: r.w, h: 18 } : { x: r.x - 9, y: r.y, w: 18, h: r.h }); if (o.numbers !== false) { const n = add('cv-n', { x: r.x + r.w / 2, y: r.y + r.h / 2 }, String(Math.round(g.b - g.a))); n.style.width = n.style.height = ''; } } }
+    if (box) add('cv-box', box); o.after && o.after(B);
+  };
+  B.draw = () => {
+    B.objs.forEach((q, i) => { let e = els.get(q.id); if (!e) { e = document.createElement('div'); e.className = 'ob'; e.dataset.id = q.id; e.tabIndex = -1; e.setAttribute('role', 'button'); els.set(q.id, e); world.append(e); } e.style.cssText = `transform:translate(${q.x}px,${q.y}px)${q.turn ? ` rotate(${q.turn}deg)` : ''};width:${q.w}px;height:${q.h}px;z-index:${i + 1}`; e.hidden = !!q.hidden; e.setAttribute('aria-label', o.name ? o.name(q) : q.name); e.setAttribute('aria-pressed', B.sel.has(q.id)); e.tabIndex = q.locked ? -1 : 0; o.paint(q, e, B); });
+    for (const [id, e] of els) if (!get(id)) { e.remove(); els.delete(id); } for (const id of [...B.sel]) if (!get(id)) B.sel.delete(id); B.overlay();
+  };
+  B.el = (id) => els.get(id);
+  B.view = () => { world.style.transform = `translate(${B.x}px,${B.y}px) scale(${B.z})`; if (o.dots) { let s = 24 * B.z; while (s < 14) s *= 4; root.classList.add('cv-dots'); root.style.backgroundSize = `${s}px ${s}px`; root.style.backgroundPosition = `${B.x - s / 2}px ${B.y - s / 2}px`; } B.overlay(); o.onView && o.onView(B); };
+  B.zoomTo = (z, cx, cy) => { const r = box0(), sx = (cx ?? r.left + r.width / 2) - r.left, sy = (cy ?? r.top + r.height / 2) - r.top, n = Math.max(B.min, Math.min(B.max, z)); B.x = sx - (sx - B.x) * n / B.z; B.y = sy - (sy - B.y) * n / B.z; B.z = n; B.view(); };
+  B.fit = (r, pad = 32, top = 1, glide) => { r = r || around(B.objs.filter((q) => !q.hidden)); const b = box0(), P = typeof pad === 'number' ? [pad, pad, pad, pad] : pad, w = b.width - P[1] - P[3], h = b.height - P[0] - P[2], z = Math.max(B.min, Math.min(top, w / r.w, h / r.h)), to = { z, x: P[3] + (w - r.w * z) / 2 - r.x * z, y: P[0] + (h - r.h * z) / 2 - r.y * z }; if (!glide || !smooth) { Object.assign(B, to); return B.view(); } const from = { x: B.x, y: B.y, z: B.z }, t0 = performance.now(), run = B.run = {}; const f = (t) => { if (B.run !== run) return; const p = Math.min(1, (t - t0) / 320), e = 1 - (1 - p) ** 3, zz = from.z * (to.z / from.z) ** e, k = Math.abs(to.z - from.z) < 1e-4 ? e : (zz - from.z) / (to.z - from.z); B.z = zz; B.x = from.x + (to.x - from.x) * k; B.y = from.y + (to.y - from.y) * k; B.view(); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  B.mark = () => { B.undo.push(JSON.stringify(B.objs)); if (B.undo.length > 100) B.undo.shift(); B.redo.length = 0; };
+  B.changed = () => { B.draw(); o.onChange && o.onChange(B); };
+  const step = (a, b) => { if (!a.length) return false; b.push(JSON.stringify(B.objs)); B.objs = JSON.parse(a.pop()); B.changed(); o.onSelect && o.onSelect(B); return true; };
+  B.back = () => step(B.undo, B.redo); B.forward = () => step(B.redo, B.undo);
+  B.choose = (ids, more) => { if (!more) B.sel.clear(); for (const id of ids) more && B.sel.has(id) ? B.sel.delete(id) : B.sel.add(id); for (const [id, e] of els) e.setAttribute('aria-pressed', B.sel.has(id)); B.overlay(); o.onSelect && o.onSelect(B); };
+  B.remove = () => { const l = chosen().filter(free); if (!l.length || o.readOnly) return; B.mark(); B.objs = B.objs.filter((q) => !l.includes(q)); B.sel.clear(); B.changed(); o.onSelect && o.onSelect(B); root.focus(); };
+  B.copy = () => { const l = chosen(); if (!l.length || o.readOnly) return; B.mark(); const n = l.map((q) => ({ ...JSON.parse(JSON.stringify(q)), id: 'n' + Math.random().toString(36).slice(2, 8), x: q.x + 24, y: q.y + 24, locked: false })); B.objs.push(...n); B.changed(); B.choose(n.map((q) => q.id)); };
+  B.edit = (q) => { if (!q || o.readOnly || q.locked || q.text === undefined || !o.edit) return; const e = els.get(q.id), was = q.text, t = document.createElement('textarea'); t.className = 'cv-edit'; t.value = q.text; t.setAttribute('aria-label', 'Text'); t.style.cssText = `inset:0;width:100%;height:100%;${o.edit(q) || ''}`; e.classList.add('is-edit'); e.append(t); t.focus(); t.select(); let done = false; const end = (keep) => { if (done) return; done = true; e.classList.remove('is-edit'); const v = t.value; t.remove(); if (keep && v !== was) { B.mark(); q.text = v; } B.changed(); if (o.edited) o.edited(q, was); }; t.onkeydown = (k) => { k.stopPropagation(); if (k.key === 'Escape' || ui.isKey(k, 'mod+enter')) { k.preventDefault(); end(true); els.get(q.id)?.focus(); } }; t.onblur = () => end(true); };
+  const bounds = () => { const list = chosen(); return around(list); };
+  const pan = (dx, dy) => { B.x += dx; B.y += dy; B.view(); };
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.cv-edit')) return; const live = document.activeElement; if (live && live.classList.contains('cv-edit')) live.blur();
+    B.run = null; keyed = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { root.setPointerCapture(e.pointerId); } catch { /* a finger that is already gone */ }
+    if (pts.size === 2) { if (act?.cancel) act.cancel(); const [a, b] = [...pts.values()]; act = { kind: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), z: B.z, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }; return; }
+    if (pts.size > 2) return; const p = B.point(e.clientX, e.clientY), h = e.target.closest('.cv-h'), el = e.target.closest('.ob'), q = el && get(el.dataset.id), touch = e.pointerType === 'touch', start = { x: e.clientX, y: e.clientY };
+    e.preventDefault(); (el || root).focus({ preventScroll: true });
+    if (e.button === 1 || space || B.tool === 'hand') { act = { kind: 'pan', start }; root.classList.add('is-moving'); return; } if (e.button) return;
+    if (h) { const t = chosen()[0]; act = { kind: 'size', h: h.dataset.h, q: t, r: { ...t }, p, snap: JSON.stringify(B.objs) }; return; }
+    if (o.down) { const c = o.down(p, e, q, B); if (c) { act = { kind: 'own', ...c }; return; } }
+    if (q && free(q) && (!touch || B.sel.has(q.id) || o.touchDrag)) { const was = B.sel.has(q.id); if (e.shiftKey) B.choose([q.id], true); else if (!was) B.choose([q.id]); const l = B.carried(); act = { kind: 'move', q, p, start, was, from: l.map((i) => ({ q: i, x: i.x, y: i.y })), b: l.length ? around(l) : null, snap: JSON.stringify(B.objs), cancel() { this.from.forEach((f) => { f.q.x = f.x; f.q.y = f.y; }); B.guides = null; B.draw(); } }; return; }
+    act = touch || o.empty === 'pan' ? { kind: 'pan', start, tap: q && free(q) ? q : null, clear: true } : { kind: 'box', start, more: e.shiftKey, was: new Set(B.sel) }; if (act.kind === 'pan') root.classList.add('is-moving');
+  });
+  root.addEventListener('pointermove', (e) => {
+    const was = pts.get(e.pointerId); if (!was) { o.hover && o.hover(e, B); return; } pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!act) return;
+    if (act.kind === 'pinch') { const [a, b] = [...pts.values()]; if (!b) return; const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; B.x += m.x - act.m.x; B.y += m.y - act.m.y; act.m = m; B.zoomTo(act.z * Math.hypot(a.x - b.x, a.y - b.y) / act.d, m.x, m.y); return; }
+    if (act.kind === 'own') { act.move && act.move(B.point(e.clientX, e.clientY), e); return; }
+    if (!act.moved && act.start && Math.hypot(e.clientX - act.start.x, e.clientY - act.start.y) < 4) return; act.moved = true; const p = B.point(e.clientX, e.clientY);
+    if (act.kind === 'pan') return pan(e.clientX - was.x, e.clientY - was.y);
+    if (act.kind === 'box') { const r = box0(), x = Math.min(e.clientX, act.start.x) - r.left, y = Math.min(e.clientY, act.start.y) - r.top; box = { x, y, w: Math.abs(e.clientX - act.start.x), h: Math.abs(e.clientY - act.start.y) }; const a = { x: (box.x - B.x) / B.z, y: (box.y - B.y) / B.z, w: box.w / B.z, h: box.h / B.z }; B.sel = new Set(act.more ? act.was : []); B.objs.filter((q) => free(q) && q.x < a.x + a.w && q.x + q.w > a.x && q.y < a.y + a.h && q.y + q.h > a.y).forEach((q) => B.sel.add(q.id)); return B.overlay(); }
+    if (act.kind === 'move' && act.b && !o.readOnly) {
+      let dx = p.x - act.p.x, dy = p.y - act.p.y; if (e.shiftKey) Math.abs(dx) > Math.abs(dy) ? dy = 0 : dx = 0;
+      if (o.guides) { const off = e.ctrlKey || e.metaKey, m = { ...act.b, x: act.b.x + dx, y: act.b.y + dy }, rest = B.objs.filter((q) => !q.hidden && !B.sel.has(q.id) && o.guides(q)), g = off ? null : guidesFor(m, [...rest, ...(o.extra ? o.extra() : [])], 6 / B.z); if (g) { dx += g.dx; dy += g.dy; } B.guides = g; }
+      act.from.forEach((f) => { f.q.x = Math.round(f.x + dx); f.q.y = Math.round(f.y + dy); }); B.draw(); o.moving && o.moving(B, p);
+    }
+    if (act.kind === 'size') { const { r, q, h } = act, dx = p.x - act.p.x, dy = p.y - act.p.y, min = 24; let w = Math.max(min, r.w + (h[1] === 'e' ? dx : -dx)), hh = Math.max(min, r.h + (h[0] === 's' ? dy : -dy)); if (e.shiftKey || q.keep) { const k = Math.max(w / r.w, hh / r.h); w = r.w * k; hh = r.h * k; } q.w = Math.round(w); q.h = Math.round(hh); q.x = Math.round(h[1] === 'e' ? r.x : r.x + r.w - w); q.y = Math.round(h[0] === 's' ? r.y : r.y + r.h - hh); act.moved = false; act.sized = true; B.draw(); }
+  });
+  const up = (e) => {
+    if (!pts.delete(e.pointerId) || !act) return; const a = act; if (a.kind === 'pinch') { if (!pts.size) act = null; return; } act = null; root.classList.remove('is-moving'); const stop = e.type === 'pointercancel';
+    if (a.kind === 'own') { a.up && a.up(B.point(e.clientX, e.clientY), e, stop); return; }
+    if (a.kind === 'box') { box = null; if (!a.moved) B.choose([]); else o.onSelect && o.onSelect(B); B.overlay(); return; }
+    if (a.kind === 'pan') { if (!a.moved && a.clear) B.choose(a.tap ? [a.tap.id] : []); twice(a.tap, e); return; }
+    if (a.kind === 'move') { B.guides = null; if (stop) return a.cancel(); if (a.moved && !o.readOnly) { B.undo.push(a.snap); B.redo.length = 0; B.changed(); o.dropped && o.dropped(B, B.point(e.clientX, e.clientY)); o.onSelect && o.onSelect(B); } else { if (a.was && !e.shiftKey && B.sel.size > 1) B.choose([a.q.id]); twice(a.q, e); } }
+    if (a.kind === 'size' && a.sized) { B.undo.push(a.snap); B.redo.length = 0; B.changed(); }
+  };
+  const twice = (q, e) => { const t = performance.now(); if (q && last.id === q.id && t - last.t < 400) { last = { t: 0 }; B.edit(q); } else last = { id: q?.id, t }; };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+  root.addEventListener('wheel', (e) => { if (e.target.closest('.cv-edit')) return; const zoom = e.ctrlKey || e.metaKey; if (!zoom && o.wheel === 'page') return; e.preventDefault(); B.run = null; if (zoom) return B.zoomTo(B.z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.008), e.clientX, e.clientY); e.shiftKey && !e.deltaX ? pan(-e.deltaY, 0) : pan(-e.deltaX, -e.deltaY); }, { passive: false });
+  root.addEventListener('focusin', (e) => { const el = e.target.closest('.ob'); if (!el || !el.matches(':focus-visible') || act || e.target !== el) return; keyed = true; B.choose([el.dataset.id]); const r = B.screen(get(el.dataset.id)), b = box0(); let dx = 0, dy = 0; if (r.x < 16) dx = 16 - r.x; else if (r.x + r.w > b.width - 16) dx = Math.max(b.width - 16 - r.x - r.w, 16 - r.x); if (r.y < 16) dy = 16 - r.y; else if (r.y + r.h > b.height - 72) dy = Math.max(b.height - 72 - r.y - r.h, 16 - r.y); if (dx || dy) pan(dx, dy); });
+  root.addEventListener('scroll', () => { root.scrollTop = root.scrollLeft = 0; });
+  root.addEventListener('keydown', (e) => {
+    if (e.target.closest('textarea')) return; const key = e.key, go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key], done = () => { e.preventDefault(); e.stopPropagation(); };
+    if (key === ' ') { done(); if (!space) { space = true; root.classList.add('is-pan'); } return; }
+    if (go) { done(); const l = B.carried(); if (!l.length || o.readOnly) return pan(-go[0] * 60, -go[1] * 60); const n = e.shiftKey ? 10 : 1; if (performance.now() - burst > 700) B.mark(); burst = performance.now(); l.forEach((q) => { q.x += go[0] * n; q.y += go[1] * n; }); B.changed(); ui.say(`${Math.round(l[0].x)}, ${Math.round(l[0].y)}`); return; }
+    if (key === 'Enter' && B.sel.size === 1) { done(); return B.edit(chosen()[0]); } if ((key === 'Delete' || key === 'Backspace') && B.sel.size) { done(); return B.remove(); }
+    if (ui.isKey(e, 'mod+z')) { done(); return B.back(); } if (ui.isKey(e, 'mod+shift+z')) { done(); return B.forward(); } if (ui.isKey(e, 'mod+a')) { done(); return B.choose(B.objs.filter(free).map((q) => q.id)); } if (ui.isKey(e, 'mod+d')) { done(); return B.copy(); }
+    if (key === 'Escape') { if (B.sel.size) { done(); B.choose([]); root.focus(); } return; } if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (key === '+' || key === '=') { done(); B.zoomTo(B.z * 1.25); } else if (key === '-') { done(); B.zoomTo(B.z / 1.25); } else if (key === '0') { done(); B.zoomTo(1); } else if (key === '1' && e.target.closest('.cv')) { done(); (o.fit || B.fit)(); }
+  });
+  root.addEventListener('keyup', (e) => { if (e.key === ' ') { space = false; root.classList.remove('is-pan'); } }); root.addEventListener('blur', () => { space = false; root.classList.remove('is-pan'); }, true);
+  B.bar = (host) => { host.classList.add('zoom'); host.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="out" data-ui-tip="Zoom out" data-ui-tip-key="-">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-z="full" data-ui-tip="Real size" data-ui-tip-key="0"><span>100%</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="in" data-ui-tip="Zoom in" data-ui-tip-key="+">${ui.icon('plus', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-z="fit" data-ui-tip="Show everything" data-ui-tip-key="1">${ui.icon('maximize', 'sm')}</button>`; host.onclick = (e) => { const b = e.target.closest('[data-z]'); if (b) ({ out: () => B.zoomTo(B.z / 1.25), in: () => B.zoomTo(B.z * 1.25), full: () => B.zoomTo(1), fit: () => (o.fit || B.fit)() })[b.dataset.z](); }; const v = o.onView; o.onView = (b) => { host.querySelector('[data-z=full] span').textContent = Math.round(b.z * 100) + '%'; v && v(b); }; };
+  B.draw(); return B;
+}
+const $ = (s) => document.querySelector(s), card = (id, x, y, w, h, b, t) => ({ id, name: t, x, y, w, h, b, t });
+const small = innerWidth < 640, SETS = small ? {
+  edges: { cards: [card('a', 20, 30, 150, 110, '34', 'Late invoices'), card('b', 180, 188, 150, 110, '$48,210', 'Sold'), card('c', 20, 346, 200, 100, '12', 'New customers')], move: 'b', off: [0, 0], to: { x: 20, y: 188 }, text: 'The left edge of Sold meets the edge of the cards above and below.' },
+  gaps: { cards: [card('a', 60, 24, 230, 96, '34', 'Late invoices'), card('b', 60, 152, 230, 96, '$48,210', 'Sold'), card('c', 60, 280, 230, 96, '12', 'New customers')], to: { x: 60, y: 152 }, move: 'b', text: 'Sold is as far from the card above as from the card below.' },
+  numbers: { cards: [card('a', 20, 40, 160, 110, '34', 'Late invoices'), card('b', 120, 260, 200, 120, '$48,210', 'Sold')], move: 'b', measure: 'a', text: 'How far the chosen card is from the card under the pointer.' } } : {
+  edges: { cards: [card('a', 60, 40, 240, 130, '34', 'Late invoices'), card('b', 420, 214, 240, 130, '$48,210', 'Sold this month'), card('c', 60, 388, 360, 130, '12', 'New customers'), card('d', 780, 214, 240, 220, '4.6', 'Rating')], move: 'b', to: { x: 420, y: 214 }, text: 'The top of the moved card meets the top of Rating, and its left edge the right edge of New customers.' },
+  gaps: { cards: [card('a', 60, 90, 240, 140, '34', 'Late invoices'), card('b', 420, 90, 240, 140, '$48,210', 'Sold this month'), card('d', 780, 90, 240, 140, '4.6', 'Rating'), card('c', 240, 330, 200, 120, '12', 'New customers'), card('e', 520, 330, 200, 120, '3', 'Returns')], move: 'b', to: { x: 420, y: 90 }, text: 'The card in the middle is as far from the card on its left as from the one on its right.' },
+  numbers: { cards: [card('a', 80, 60, 260, 150, '34', 'Late invoices'), card('b', 520, 290, 280, 150, '$48,210', 'Sold this month'), card('d', 880, 60, 160, 150, '4.6', 'Rating')], move: 'b', measure: 'a', text: 'How far the chosen card is from the card under the pointer.' } };
+let now = 'edges', shown = true;
+const apart = (a, b) => { const g = [], over = (p, q, r, s) => (Math.max(p, r) + Math.min(q, s)) / 2, cx = Math.max(b.x, a.x) < Math.min(b.x + b.w, a.x + a.w) ? over(a.x, a.x + a.w, b.x, b.x + b.w) : a.x + a.w / 2, cy = Math.max(b.y, a.y) < Math.min(b.y + b.h, a.y + a.h) ? over(a.y, a.y + a.h, b.y, b.y + b.h) : a.y + a.h / 2; const lines = []; if (b.x + b.w <= a.x) g.push({ way: 'h', a: b.x + b.w, b: a.x, at: cy }); else if (a.x + a.w <= b.x) g.push({ way: 'h', a: a.x + a.w, b: b.x, at: cy }); if (b.y + b.h <= a.y) g.push({ way: 'v', a: b.y + b.h, b: a.y, at: cx }); else if (a.y + a.h <= b.y) g.push({ way: 'v', a: a.y + a.h, b: b.y, at: cx }); if (g.some((x) => x.way === 'h') && (cy < b.y || cy > b.y + b.h)) lines.push({ x: b.x + (b.x < a.x ? b.w : 0), y: Math.min(b.y, cy), w: 0, h: Math.max(b.y + b.h, cy) - Math.min(b.y, cy) }); if (g.some((x) => x.way === 'v') && (cx < b.x || cx > b.x + b.w)) lines.push({ y: b.y + (b.y < a.y ? b.h : 0), x: Math.min(b.x, cx), h: 0, w: Math.max(b.x + b.w, cx) - Math.min(b.x, cx) }); return { lines, gaps: g }; };
+let timer = 0; const flash = () => { const q = B.chosen()[0]; if (!q) return; const g = guidesFor(q, B.objs.filter((o) => o !== q), 0.5); B.guides = g; B.overlay(); const l = g.lines.length, k = g.gaps.length; if (l || k) ui.say([l && 'in line with a card', k > 1 && `equal gaps of ${Math.round(g.gaps[0].b - g.gaps[0].a)}`].filter(Boolean).join(', ')); clearTimeout(timer); timer = setTimeout(() => { B.guides = null; B.overlay(); }, 1200); };
+const O = { objs: clone0(SETS.edges.cards), min: 0.3, resize: false, touchDrag: true, wheel: 'page', guides: () => $('#snap').checked, name: (q) => `${q.t}, ${q.b}`, paint: (q, e) => { const h = `<b>${q.b}</b><span>${q.t}</span>`; if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } e.classList.toggle('is-lift', shown && q.id === SETS[now].move && now !== 'numbers'); },
+  down: (p, e) => { if (shown) { shown = false; $('#hand').style.display = 'none'; B.guides = null; B.draw(); $('#say').textContent = 'Lines appear when edges, centres or gaps agree.'; } return null; }, onChange: () => { if (nudged) flash(); },
+  hover: (e, b) => { if (shown) return; const el = e.target.closest('.ob'), q = b.chosen()[0], t = e.altKey && el && q && b.get(el.dataset.id); if (t && t !== q) { b.guides = apart(q, t); b.overlay(); b.alt = true; } else if (b.alt) { b.alt = false; b.guides = null; b.overlay(); } } };
+function clone0(x) { return JSON.parse(JSON.stringify(x)); } let nudged = false; const B = board($('#cv'), O); $('#cv').addEventListener('keydown', (e) => { nudged = e.key.startsWith('Arrow'); }, true); $('#cv').addEventListener('pointerdown', () => { nudged = false; }, true);
+const start = (k) => { now = k; shown = true; const s = SETS[k]; B.objs = clone0(s.cards); const m = B.get(s.move); if (s.to) Object.assign(m, s.to); B.undo.length = 0; B.sel = new Set([s.move]); B.draw(); B.guides = s.measure ? apart(m, B.get(s.measure)) : guidesFor(m, B.objs.filter((q) => q !== m), 0.6); O.fit(); $('#say').textContent = s.text; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); };
+O.fit = () => { B.fit(null, small ? [20, 16, 56, 16] : [40, 40, 64, 40], 1.25); const s = SETS[now], h = $('#hand'), t = B.screen(B.get(s.measure || s.move)); h.style.display = shown ? '' : 'none'; h.style.left = t.x + t.w * 0.72 + 'px'; h.style.top = t.y + t.h * 0.62 + 'px'; };
+$('#kind').addEventListener('ui:change', (e) => start(e.detail.value)); $('#snap').onchange = (e) => { if (!e.target.checked) $('#say').textContent = 'Off: cards go exactly where you drop them. Arrow keys still show the lines.'; else $('#say').textContent = 'Lines appear when edges, centres or gaps agree.'; }; addEventListener('resize', () => O.fit());
+document.addEventListener('ui:state', () => start({ 'equal-gaps': 'gaps', distances: 'numbers' }[ui.state] || 'edges'));
+</script>
+</body>
+</html>

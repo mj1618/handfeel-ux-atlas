@@ -3,19 +3,22 @@
 
 Get a new account from empty to something that fits, in a minute or two.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: welcome flow, onboarding wizard, onboarding questions, welcome survey, role selection, template picker, industry templates, workspace setup, new account setup, personalisation, sample data, demo workspace, interest picker, topic picker, cold start.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: first-run/first-project-with-help, first-run/developer-quickstart, first-run/swipe-through-intro.
+10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: welcome flow, onboarding wizard, onboarding questions, welcome survey, role selection, template picker, industry templates, workspace setup, new account setup, personalisation, sample data, demo workspace, interest picker, topic picker, cold start, create first project, first project, new project wizard, app creation wizard, connect a repository, create your first project, developer quickstart, quickstart, SDK setup, install guide, API quickstart, integration steps, first API call, send first event, onboarding carousel, intro carousel, intro slides, walkthrough slides, feature intro, value proposition screens, welcome slides, onboarding story.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you serve different trades or teams, and 2 or 3 answers decide what they need: **Onboarding questions with live preview** (`questions-that-change-it`). The preview shows what each answer does, and one press skips it all. Start here.
+- If everything in your product hangs on one thing: a project, a site, a shop: **Create first project wizard** (`first-project-with-help`). Three short steps end with the real thing open and its first tasks in it.
 - If accounts of one kind look alike, and somebody can write a good set-up for each: **Template picker** (`choose-a-template`). Three presses gave a priced list of services, the most for the least work.
 - If people do not know yet if the product suits them: **Sample workspace** (`sample-workspace`). They can try real work before they type anything. Their own account still starts nearly empty, so add another option after it.
 - If your customers have a website, and their name, logo and prices appear in what you make: **Set up from your website** (`from-your-website`). They check facts instead of typing them. Keep a way in for those without a site.
 - If every business differs, and a wrong guess is easy to put right: **Describe it, get a draft** (`describe-it`). An odd trade came out with its own service, price and hours from one sentence. Mark every guess.
 - If new customers already have work in hand: jobs, bookings, orders or tasks: **Set up from your first entries** (`set-up-from-first-entries`). They end with real work in the schedule, whatever the trade, and no set-up questions.
 - If the first page is a choice out of thousands: things to read, watch, learn or buy: **Interest picker** (`interest-picker`). A few presses fill it and nothing is typed. It sets up no account: use another option for work tools.
+- If your product is used from the customer’s own code: **Developer quickstart** (`developer-quickstart`). Their key is in the example already, and the page shows the first request as it arrives.
+- If it is an app people open before they know what it does: **Intro carousel** (`swipe-through-intro`). Three pictures say it in seconds. It fills nothing, so end it at the first real step.
 
 ## Compare
 
@@ -23,9 +26,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Onboarding questions with live preview | Answers 3 questions | 5 | Fitting menu, example jobs | Own word, the rest is general | Good, small preview on top | Medium |
 | Template picker | Picks one of about ten | 3 | Services with prices | Start empty, type your own | Good, long list | Small, plus writing the set-ups |
+| Create first project wizard | Names a project, corrects its tasks | Not tested yet | One real project, people invited | Own name, own tasks | Good, project below the form | Medium |
 | Sample workspace | Looks around, tries things | 2 | Empty account, some services | Example is another trade | Good | Medium, plus keeping it fresh |
 | Describe it, get a draft | Writes a sentence, corrects a draft | 3, plus a sentence | Services, team, hours, payment terms | Takes your words as service | Fair: long draft under text | Large, plus an AI service |
 | Set up from your website | Checks facts we found | 4, plus the address | Name, contacts, services, booking page | Works, if the site says it | Good, preview far below | Large |
+| Developer quickstart | Copies code and runs it | Not tested yet | First request, on test data | Same as any other | Send it to a developer | Large: examples, live signal |
+| Intro carousel | Reads three short pages | Not tested yet | Knows what it does, nothing more | Pictures show another trade | Best here, full screen | Small |
 | Set up from your first entries | Types real jobs, line by line | 3, plus two lines | Real jobs in the schedule | Same as any other | Fair: much typing | Large: reading the lines |
 | Interest picker | Presses topics they like | 4 | Things to read, nothing set up | Topics only, no set-up | Good, preview below | Small, plus tagged content |
 
@@ -41,27 +47,42 @@ Answer three short questions; a preview of your workspace changes with every ans
 Pick a ready set-up for your trade, look inside first, or start empty. Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages. Avoid when: One set-up suits everybody, or nobody will write and look after the templates. In the test: The most finished account for the least work: a priced list after three presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/choose-a-template.html)
 
-### 3. Sample workspace (`sample-workspace`)
+### 3. Create first project wizard (`first-project-with-help`)
+
+Name your first project, get a starting list of tasks, invite people; it opens ready to work in. Best for: Products built around one kind of thing: a project, site, shop, campaign, event or course. Avoid when: The first thing takes one field: then an empty page with one button is quicker. Or people bring many at once: import them.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/first-project-with-help.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/first-project-with-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/first-project-with-help-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/first-project-with-help.html)
+
+### 4. Sample workspace (`sample-workspace`)
 
 Look around a filled example company first, then start your own account. Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics. Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart. In the test: Pleasant to try out, but the own account behind it is nearly empty when you get there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/sample-workspace.html)
 
-### 4. Describe it, get a draft (`describe-it`)
+### 5. Describe it, get a draft (`describe-it`)
 
 Write what your business does in a sentence, then correct the draft set-up. Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through. Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet. In the test: One sentence gives five parts of a set-up. Checking them is the real work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/describe-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/describe-it.html)
 
-### 5. Set up from your website (`from-your-website`)
+### 6. Set up from your website (`from-your-website`)
 
 Enter your web address; name, logo, hours and services are found for you to check. Best for: Businesses with a public site, in products that show their name, logo and prices to customers. Avoid when: Most customers have no site yet, or the product shows nothing of the business to others. In the test: Checking facts feels quicker than filling in a form, as long as the site has them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/from-your-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/from-your-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/from-your-website.html)
 
-### 6. Set up from your first entries (`set-up-from-first-entries`)
+### 7. Developer quickstart (`developer-quickstart`)
+
+Copy three short steps with your key filled in; the page shows when your first request arrives. Best for: APIs, SDKs, tracking, payments, email and anything that begins in the customer’s own code. Avoid when: Most new customers do not write code: offer a ready connection or an import first, and this as a link.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/developer-quickstart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/developer-quickstart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/developer-quickstart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/developer-quickstart.html)
+
+### 8. Intro carousel (`swipe-through-intro`)
+
+Swipe through three pages that show what the app does, or skip them at any time. Best for: Apps people install before they know what they do, and that have a new idea to explain. Avoid when: People signed up on a website that explained it already, or can try the real thing at once: take a sample or the first real step.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/swipe-through-intro.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/swipe-through-intro.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/swipe-through-intro-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/swipe-through-intro.html)
+
+### 9. Set up from your first entries (`set-up-from-first-entries`)
 
 New idea, not seen in a product yet. Type your next few jobs, one per line; clients, services and team come from them. Best for: New customers who switch from paper, a calendar or a chat and have this week’s work in their head. Avoid when: People come without any work yet, or an entry needs more than about six facts. In the test: Like writing in a diary. The lists filling up beside it make the typing worth it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/set-up-from-first-entries.html)
 
-### 7. Interest picker (`interest-picker`)
+### 10. Interest picker (`interest-picker`)
 
 Press the topics you like; your home page fills with more of the same. Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands. Avoid when: Work tools with nothing to recommend, or so little content that every pick looks the same. In the test: Fast and light, but it fills a reading page. The account is as empty as before.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/interest-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/interest-picker.html)
@@ -78,6 +99,8 @@ Press the topics you like; your home page fills with more of the same. Best for:
 - A set-up made by a machine that does not say what it guessed.
 - A way forward that throws away what was typed: going back, skipping the rest or trying another way must keep it.
 - A tour, a checklist and a questionnaire one after the other. Pick one, then let people work.
+- Intro slides that explain buttons nobody has seen yet. Say what the product does; explain a button where it stands.
+- A quickstart with YOUR_API_KEY in the code, or one that never says whether it worked.
 
 ## Test results
 
@@ -110,6 +133,6 @@ Goals:
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md), [AI settings](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md), [Choices before you enter](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md)
+[App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ui-library/index/types/workspace-setup.md), [AI settings](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings.md), [Choices before you enter](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=first-run. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/first-run.json

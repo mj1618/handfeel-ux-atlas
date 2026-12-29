@@ -3,7 +3,7 @@
 
 One row: before, after, Today, the name of the period, and day, week or month.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every calendar with more than one period: planners, booking books, leave, content plans.
@@ -82,3 +82,4 @@ Two rows: the title alone on top, then arrows and Today on the left and the view
 
 - [Mini calendar](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/mini-calendar.md): A small month at the side: dots show busy days, and a press takes the calendar there.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md): Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.

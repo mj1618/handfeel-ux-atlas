@@ -80,6 +80,8 @@ The box is 240 px high and takes the full width. Leave 16 px at both sides so th
 - tablet: Hand the tablet over: the customer sees the price and signs with finger or pen. See [Record page on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/record-pages-on-tablet/component.json): Mark the fault on the photo with the pencil, then hand the tablet over: the customer sees the price and signs. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/record-pages-on-tablet/)
 - kiosk: A signing pad at the counter with the amount above the line.
 - watch: No drawing: a double press and the wrist lock confirm.
+- Equivalent to [Drawing canvas](https://mj1618.github.io/handfeel-ui-library/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
+- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 
 ## Also consider
 

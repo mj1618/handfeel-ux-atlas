@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts list with type tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ui-page { gap: var(--sp-5); } #tbl tbody tr:not(.ui-table__group) { cursor: pointer; } .c-code { width: 88px; } .c-type { width: 116px; } .c-tax { width: 112px; } .c-more { width: 52px; } td.c-code { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .nm { min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: var(--fw-medium); } .nm:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .lockd { display: inline-flex; vertical-align: -3px; margin-left: 6px; color: var(--text-muted); } tr.is-new td { background: var(--wash-accent); }
+  .ph { display: none; }
+  .same { display: grid; gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-md); } .same p { margin: 0; } .same div { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  .starts { display: grid; gap: var(--sp-3); max-width: 560px; }
+  @media (max-width: 640px) { .ph { display: inline; } .nm { min-height: 24px; } .ui-toolbar .ui-control { flex: 1 1 100%; } #tbl td.c-code { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Chart of accounts</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add account</button></div>
+    <p class="ui-pagehead__lead">What Marlow Street Bakery books its money to. Balances since 1 July 2026.</p></header>
+  <div id="full">
+    <div class="ui-stack">
+    <div class="ui-tabs" role="tablist" aria-label="Type of account" id="tabs"></div>
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or number" aria-label="Find an account" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-muted ui-small" id="n" role="status"></span></div>
+    <div id="panel">
+      <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="b-arch">Archive</button><button class="ui-btn ui-btn--sm" data-ui-menu="taxes">Change tax<i data-ui-icon="chevron-down sm"></i></button></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="tbl" data-ui-select="bulk" data-ui-sort><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th class="c-code" aria-sort="ascending"><button class="ui-sort">Code<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Name<i data-ui-icon="arrow-down"></i></button></th><th class="c-type">Type</th><th class="c-tax">Tax</th><th class="is-num" aria-sort="none"><button class="ui-sort">Balance<i data-ui-icon="arrow-down"></i></button></th><th class="c-more"><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="ui-empty" id="none" hidden><h3></h3><p></p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div></div>
+    </div></div>
+  </div>
+  <div id="first" hidden><div class="ui-stack ui-stack--lg starts"><h2 class="ui-title">Start with a ready list</h2>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Kind of business">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s" checked><span class="ui-choice__text"><span>Food and drink</span><span class="ui-small ui-muted">52 accounts, with stock, wages and GST-free sales</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s"><span class="ui-choice__text"><span>Shop</span><span class="ui-small ui-muted">46 accounts, with stock and card sales</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="s"><span class="ui-choice__text"><span>Services</span><span class="ui-small ui-muted">38 accounts, no stock</span></span></label></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="begin">Use this list</button><button class="ui-btn" id="imp">Import from a file</button></div></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-do="see"><i data-ui-icon="list"></i><span>See entries</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="arch"><i data-ui-icon="archive"></i><span>Archive</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<div class="ui-menu" id="taxes" popover><button class="ui-menu__item"><span>GST</span></button><button class="ui-menu__item"><span>GST-free</span></button><button class="ui-menu__item"><span>No GST</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="ed" aria-labelledby="ed-t" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body" id="f" novalidate><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="f-t">Type</label><span class="ui-select"><select id="f-t"><option value="C">Cost: what you spend</option><option value="I">Income: what you earn</option><option value="A">Asset: what you own or are owed</option><option value="L">Liability: what you owe</option><option value="Q">Equity: the owner’s share</option></select></span><p class="ui-help" id="t-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-n">Name</label><input class="ui-input" id="f-n" autocomplete="off" autofocus aria-describedby="n-e"><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="same" id="same" hidden></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="f-c">Code</label><input class="ui-input" id="f-c" inputmode="numeric" autocomplete="off" aria-describedby="c-h c-e"><p class="ui-help" id="c-h"></p><p class="ui-error" id="c-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="f-x">Usual tax</label><span class="ui-select"><select id="f-x"><option>GST</option><option>GST-free</option><option>No GST</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="f-d">What belongs here <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="f-d" rows="2"></textarea><p class="ui-help">People see this when they choose an account.</p></div></div><button hidden></button></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Add account</button></div></dialog>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+let tab = 'all', cur = null, fresh = '', typedCode = false;
+const rows = $('#rows'), q = $('#q'), live = () => ACC.filter((a) => !a.off), inTab = (a) => (tab === 'off' ? a.off : !a.off && (tab === 'all' || a.t === tab));
+function tabs() { const t = [['all', 'All', live().length], ...Object.keys(MANY).map((k) => [k, MANY[k], live().filter((a) => a.t === k).length]), ['off', 'Archived', ACC.filter((a) => a.off).length]];
+  if (!$('#tabs').children.length) $('#tabs').innerHTML = t.map(([v, l]) => `<button class="ui-tab" role="tab" data-value="${v}" aria-controls="panel" aria-selected="${v === tab}">${l} <span class="ui-tab__n"></span></button>`).join('');
+  $$('#tabs .ui-tab').forEach((b, i) => { $('.ui-tab__n', b).textContent = t[i][2]; }); }
+function draw() { tabs(); const list = ACC.filter((a) => inTab(a) && ui.matches(`${a.code} ${a.name} ${a.note}`, q.value)).sort(byCode);
+  rows.innerHTML = list.map((a) => `<tr data-c="${a.code}"${a.code === fresh ? ' class="is-new"' : ''}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${E(a.name)}"></td><td class="c-code" data-m="meta">${ui.mark(a.code, q.value)}<span class="ph">, ${TYPES[a.t].toLowerCase()}, ${a.tax}</span></td>
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span><button class="nm" type="button">${ui.mark(a.name, q.value)}</button>${a.own ? `<span class="lockd" data-ui-tip="Kept by the software">${ui.icon('lock', 'sm')}</span>` : ''}</span>${a.note ? `<small>${ui.mark(a.note, q.value)}</small>` : ''}</span></td><td class="c-type">${TYPES[a.t]}</td><td class="c-tax">${a.tax}</td><td class="is-num" data-m="end" data-value="${a.bal}">${N(a.bal)}</td>
+    <td class="c-more" data-m="meta-end">${a.off ? `<button class="ui-btn ui-btn--sm" data-back>Bring back</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="more" data-ui-align="end" aria-label="More for ${E(a.name)}">${ui.icon('more')}</button>`}</td></tr>`).join('');
+  $('.ui-tablewrap').hidden = !list.length; $('#none').hidden = !!list.length; $('#n').textContent = q.value ? many(list.length, 'account') : '';
+  $('#none h3').textContent = q.value ? `Nothing called “${q.value}”` : 'Nothing archived'; $('#none p').textContent = q.value ? (tab === 'all' ? 'Try another word, or add it as a new account.' : 'Try it under All.') : 'Accounts you archive wait here. Their old entries stay in your reports.'; $('#clear').hidden = !q.value; }
+const keep = () => structuredClone(ACC), undoTo = (was) => () => { ACC = was; draw(); };
+function archive(list) { const was = keep(), stop = list.filter((a) => a.own), go = list.filter((a) => !a.own); go.forEach((a) => { a.off = true; }); draw();
+  if (!go.length) return ui.toast(`${stop.length === 1 ? `${stop[0].name} is` : 'These are'} kept by the software and cannot be archived`, { kind: 'warn' });
+  ui.toast(`${go.length === 1 ? `${go[0].name} is` : `${go.length} accounts are`} archived.${stop.length ? ` ${stop.length} stayed: the software keeps ${stop.length === 1 ? 'it' : 'them'}.` : ''}`, { action: 'Undo', onAction: undoTo(was) }); }
+/* ---- add and edit ---- */
+const show = (id, text) => { const p = $(id); p.hidden = !text; $('span', p).textContent = text || ''; $(id === '#n-e' ? '#f-n' : '#f-c').toggleAttribute('aria-invalid', false); if (text) $(id === '#n-e' ? '#f-n' : '#f-c').setAttribute('aria-invalid', 'true'); };
+function suggest() { const t = $('#f-t').value; if (!cur && !typedCode) { const last = ACC.filter((a) => a.t === t).sort(byCode).pop(); $('#f-c').value = free(last ? Math.floor(+last.code / 10) * 10 + 10 : FIRST[t]); show('#c-e'); } $('#c-h').textContent = cur ? 'Old entries follow a new number.' : `Next free number for ${MANY[t].toLowerCase()}`; if (!cur) $('#f-x').value = 'AQL'.includes(t) ? 'No GST' : 'GST'; }
+function near() { const n = $('#f-n').value.trim(), l = n && !cur ? alike(n).slice(0, 2) : []; $('#same').hidden = !l.length; $('#same').innerHTML = l.length ? `<p class="ui-small">You already have ${l.length === 1 ? 'one like this' : 'some like this'}</p>${l.map((a) => `<div><span><span class="code">${a.code}</span> ${E(a.name)}</span><button class="ui-btn ui-btn--sm" type="button" data-use="${a.code}">Use this</button></div>`).join('')}` : ''; }
+function edit(a, type) { cur = a; typedCode = false; $('#ed-t').textContent = a ? a.name : 'Add account'; $('#save').textContent = a ? 'Save' : 'Add account'; show('#n-e'); show('#c-e'); $('#same').hidden = true;
+  $('#f-t').value = a ? a.t : type || (MANY[tab] ? tab : 'C'); $('#f-t').disabled = !!a && a.uses > 0; $('#t-h').textContent = a && a.uses ? `Fixed, because ${many(a.uses, 'entry', 'entries')} use it.` : ''; $('#f-n').value = a ? a.name : ''; $('#f-c').value = a ? a.code : ''; suggest(); if (a) $('#f-x').value = a.tax; $('#f-d').value = a ? a.note : ''; ui.open('ed'); }
+function save() { const n = $('#f-n').value.trim(), c = $('#f-c').value.trim(), other = acc(c); show('#n-e', n ? '' : 'Give it a name'); show('#c-e', !/^\d{3,5}$/.test(c) ? 'Use 3 to 5 digits' : other && other !== cur ? `${c} is ${other.name}. ${free(c)} is free.` : '');
+  const bad = $('[aria-invalid="true"]', $('#f')); if (bad) return bad.focus();
+  const was = keep(), isNew = !cur, a = cur || { bal: 0, uses: 0, last: '', own: false }; if (isNew) ACC.push(a); Object.assign(a, { code: c, name: n, t: $('#f-t').value, tax: $('#f-x').value, note: $('#f-d').value.trim() });
+  fresh = c; if (isNew) { q.value = ''; if (tab !== 'all' && tab !== a.t) $(`[data-value="all"]`).click(); } ui.close('ed'); draw(); $(`tr[data-c="${c}"]`)?.scrollIntoView({ block: 'center' }); ui.toast(isNew ? `${c} ${n} is ready to use` : 'Saved', { action: 'Undo', onAction: undoTo(was) }); }
+$('#save').onclick = save; $('#f').onsubmit = (e) => { e.preventDefault(); save(); }; $('#f-t').onchange = suggest; $('#f-c').oninput = () => { typedCode = true; show('#c-e'); }; $('#f-n').onchange = near; $('#f-n').oninput = () => show('#n-e');
+$('#same').onclick = (e) => { const c = e.target.closest('[data-use]')?.dataset.use; if (!c) return; ui.close('ed'); fresh = c; q.value = ''; $('[data-value="all"]').click(); draw(); $(`tr[data-c="${c}"]`).scrollIntoView({ block: 'center' }); };
+$('#add').onclick = () => edit(null); $('#exp').onclick = () => ui.toast(`${ACC.length} accounts are in chart-of-accounts.csv`);
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); }); q.oninput = draw; $('#clear').onclick = () => { q.value = ''; draw(); q.focus(); };
+rows.onclick = (e) => { const tr = e.target.closest('tr'), a = tr && acc(tr.dataset.c); if (!a || e.target.closest('.is-check')) return; if (e.target.closest('[data-back]')) { const was = keep(); a.off = false; draw(); return ui.toast(`${a.name} is back`, { action: 'Undo', onAction: undoTo(was) }); }
+  if (e.target.closest('[data-ui-menu]')) { cur = a; $('[data-do=arch]').hidden = a.own; $('[data-do=del]').hidden = a.own || a.uses > 0 || a.bal !== 0; return; } edit(a); };
+$('#more').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do, a = cur; if (d === 'edit') setTimeout(() => edit(a)); if (d === 'arch') archive([a]); if (d === 'see') ui.toast(a.uses ? `${many(a.uses, 'entry', 'entries')}, the last on ${a.last}` : 'No entries this year'); if (d === 'del') { const was = keep(); ACC = ACC.filter((x) => x !== a); draw(); ui.toast(`${a.name} is deleted`, { action: 'Undo', onAction: undoTo(was) }); } };
+const chosen = () => $$('.is-check input:checked', rows).map((i) => acc(i.closest('tr').dataset.c)); let picked = [];
+$('#b-arch').onclick = () => archive(chosen()); $('#bulk [data-ui-menu]').onclick = () => { picked = chosen(); };
+$('#taxes').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const was = keep(), l = picked.length ? picked : chosen(); l.forEach((a) => { a.tax = b.textContent.trim(); }); draw(); ui.toast(`${many(l.length, 'account')} now ${l.length === 1 ? 'uses' : 'use'} ${b.textContent.trim()}. Old entries keep their tax.`, { action: 'Undo', onAction: undoTo(was) }); };
+$('#begin').onclick = $('#imp').onclick = () => { $('#first').hidden = true; $('#full').hidden = false; $('#add').hidden = $('#exp').hidden = false; draw(); ui.toast('52 accounts are ready. Change them whenever you like.'); };
+document.addEventListener('ui:state', () => { const s = ui.state; ACC = load(); ['6530', '6470', '6330'].forEach((c) => { acc(c).off = s !== 'empty'; }); draw(); $('#first').hidden = s !== 'empty'; $('#full').hidden = $('#add').hidden = $('#exp').hidden = s === 'empty';
+  queueMicrotask(() => { if (s === 'archived') $('[data-value="off"]').click(); if (s === 'costs-only') $('[data-value="C"]').click(); if (s === 'no-match') { q.value = 'subscriptions'; draw(); } if (s === 'adding' || s === 'code-taken') { edit(null, 'C'); $('#f-n').value = 'Oven repairs'; near(); if (s === 'code-taken') { $('#f-n').value = 'Uniforms'; near(); $('#f-c').value = '6130'; save(); } } }); });
+</script>
+</body>
+</html>

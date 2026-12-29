@@ -3,7 +3,7 @@
 
 No list to choose from: the most urgent ticket opens by itself, then the next one.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time.
@@ -85,6 +85,7 @@ Its best form next to the desk: one ticket fills the screen, the reason stands o
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Hand over a conversation](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/hand-over-a-conversation.md): Pass an open chat to a colleague or team, with a note on what is known and what to do.
 
 ## Tested by agents, not by people
 

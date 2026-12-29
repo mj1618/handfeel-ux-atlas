@@ -73,6 +73,7 @@ The price card comes first, the list of what is here under it.
 - phone: The same page in one column. In an app the store takes the payment.
 - tv: "Start again for $48.00" on the profile screen, with the card already saved.
 - desktop: The page after sign-in, or a link to the web account.
+- Equivalent to [Win-back email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/win-back-email.md) in Newsletters and promotion emails: Shows people who stopped buying their last order, with money off and one button to repeat it.
 
 ## Also consider
 

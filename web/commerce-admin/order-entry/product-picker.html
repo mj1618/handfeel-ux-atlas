@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product picker dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic svg { width: 32px; height: 32px; fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  /* ---- this option ---- */
+  .page { max-width: 760px; margin: 0 auto; } .hs { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; } .ln { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .none { padding: 28px 0; border-block: 1px solid var(--line); text-align: center; color: var(--text-muted); }
+  #dlg { width: min(680px, calc(100vw - 32px)); } #dlg .ui-dialog__body { display: block; padding: 0; height: 440px; overflow: auto; }
+  .find { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; padding: 8px var(--sp-6) var(--sp-3); border-bottom: 1px solid var(--line); } .scanbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; } .scanbar[hidden] { display: none; }
+  .pr { display: grid; grid-template-columns: 20px 44px minmax(0, 1fr) auto 30px; gap: 12px; align-items: center; padding: 8px var(--sp-6); border-bottom: 1px solid var(--line); min-height: 60px; cursor: pointer; } .pr:hover { background: var(--wash-1); } .pr b { font-weight: var(--fw-medium); } .pr .r { text-align: right; white-space: nowrap; }
+  .pr.vs { grid-template-columns: 20px minmax(0, 1fr) auto; padding-left: calc(var(--sp-6) + 32px); padding-right: calc(var(--sp-6) + 42px); min-height: 44px; } .pr.in { cursor: default; color: var(--text-muted); } .pr.in:hover { background: none; } .pr.new { background: var(--wash-accent); } .pr .ui-btn { margin: -4px -6px; } .pr [data-open] .ui-icon { transition: transform var(--dur-2); } .pr [data-open][aria-expanded=true] .ui-icon { transform: rotate(180deg); }
+  .ck { display: grid; place-items: center; margin: -12px; padding: 12px; cursor: pointer; }
+  .sorry { padding: 40px var(--sp-6); text-align: center; } #dlg .ui-dialog__foot .is-start { margin-right: auto; }
+  @media (max-width: 640px) { #dlg { width: 100%; } #dlg .ui-dialog__body { height: auto; } .find { padding-inline: 16px; grid-template-columns: minmax(0, 1fr) auto; } .find .cat { grid-column: 1 / -1; grid-row: 2; } .pr { padding-inline: 16px; gap: 10px; } .pr.vs { padding-left: 46px; padding-right: 56px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="page"><div class="hs"><h1 class="h">Products in order #4183</h1><button class="ui-btn" type="button" id="openit"><i data-ui-icon="plus"></i>Add products</button></div><div id="lines"></div></div></main>
+<dialog class="ui-dialog ui-dialog--full" id="dlg" aria-labelledby="dlg-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">Add products</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Search products" placeholder="Name, code or barcode" autofocus autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <button class="ui-btn ui-btn--lg ui-btn--toggle" type="button" id="scan" aria-pressed="false"><i data-ui-icon="barcode"></i>Scan</button><span class="ui-select cat"><select id="cat" aria-label="Category"></select></span>
+    <div class="scanbar" id="scanbar" hidden><span class="ui-small" id="scan-t" role="status">Ready. Scan one item after another.</span><span class="ui-small ui-muted">No scanner here? Try</span><button class="ui-btn ui-btn--sm" type="button" data-code="CUP-12">12 oz cups</button><button class="ui-btn ui-btn--sm" type="button" data-code="DISH-5">Dish liquid</button><button class="ui-btn ui-btn--sm" type="button" data-code="unknown">Unknown code</button></div></div>
+  <div class="ui-dialog__body" id="list" role="group" aria-label="Products"></div>
+  <div class="ui-dialog__foot"><span class="is-start ui-small" id="n" role="status"></span><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="ok">Add</button></div>
+</dialog>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the shop: Northside Supplies sells to cafes, schools and offices */
+  const ART = { cup: '<path d="M11 13h18l-3 20H14z"/><path d="M9 9h22v4H9z"/><path d="M12 19h16l-1 7H13z" fill="none"/>', lid: '<ellipse cx="20" cy="22" rx="14" ry="6"/><path d="M10 18c0-3 4-5 10-5s10 2 10 5"/>', apron: '<path d="M15 8h10l2 9 5 2v15H8V19l5-2z"/><path d="M15 8c0-4 10-4 10 0M14 25h12v6H14z" fill="none"/>', shirt: '<path d="M14 8l-9 5 4 7 4-2v15h14V18l4 2 4-7-9-5c-1 4-11 4-12 0z"/>', bag: '<path d="M11 11h18v23H11z"/><path d="M11 11l2-5h14l2 5M15 18h10v8H15z"/>', carton: '<path d="M12 14h16v20H12z"/><path d="M12 14l4-7h8l4 7M12 14h16" /><path d="M16 21h8" />', box: '<path d="M6 15l14-6 14 6v14l-14 6-14-6z"/><path d="M6 15l14 6 14-6M20 21v14" fill="none"/>', bottle: '<path d="M16 5h8v5l3 5v19H13V15l3-5z"/><path d="M13 20h14v8H13z"/>', towel: '<path d="M9 9h22v23H9z"/><path d="M9 26h22M9 29h22M16 9v17" fill="none"/>', glass: '<path d="M12 8h16l-2 26H14z"/><path d="M13 18h14" fill="none"/>' };
+  const pic = (k) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 40 40">${ART[k] ?? ART.box}</svg></span>`;
+  /* id, name, group, picture, words people use, versions: [code, version, price, in stock] */
+  const PRODUCTS = [
+    ['cup', 'Paper cup, sleeve of 50', 'Cups and packaging', 'cup', 'cups coffee takeaway', [['CUP-08', '8 oz', 9.5, 140], ['CUP-12', '12 oz', 11, 96], ['CUP-16', '16 oz', 12.5, 0]]],
+    ['lid', 'Lid for paper cups, sleeve of 50', 'Cups and packaging', 'lid', 'lids', [['LID-S', '8 oz size', 6, 120], ['LID-L', '12 and 16 oz size', 6.5, 88]]],
+    ['box', 'Takeaway box, pack of 100', 'Cups and packaging', 'box', 'boxes food container', [['BOX-100', '', 27.5, 64]]],
+    ['bean', 'House blend coffee beans, 1 kg', 'Coffee and milk', 'bag', 'espresso bean bags', [['BEAN-1', '', 38, 52]]],
+    ['oat', 'Oat milk, carton of 6', 'Coffee and milk', 'carton', 'oatmilk milk cartons', [['OAT-6', '', 21, 40]]],
+    ['filt', 'Filter papers, pack of 100', 'Coffee and milk', 'towel', 'filters paper', [['FILT-100', '', 12, 35]]],
+    ['apron', 'Canvas apron', 'Staff wear', 'apron', 'aprons', [['APR-BLK', 'Black', 32, 22], ['APR-NVY', 'Navy', 32, 9]]],
+    ['shirt', 'Staff T-shirt, black', 'Staff wear', 'shirt', 't-shirts tshirts tee tees shirts', [['TEE-S', 'S', 18, 30], ['TEE-M', 'M', 18, 41], ['TEE-L', 'L', 18, 26], ['TEE-XL', 'XL', 18, 4]]],
+    ['dish', 'Dish liquid, 5 litres', 'Cleaning', 'bottle', 'detergent soap washing', [['DISH-5', '', 18.9, 27]]],
+    ['towel', 'Cotton tea towels, pack of 10', 'Cleaning', 'towel', 'teatowels cloths', [['TOW-10', '', 24, 33]]],
+    ['glass', 'Water glass 300 ml, box of 12', 'Tableware', 'glass', 'glasses tumblers tumbler', [['GLS-12', '', 44, 14]]]
+  ].map(([id, name, group, art, words, v]) => ({ id, name, group, art, words, versions: v.map(([sku, version, price, stock], i) => ({ sku, version, price, stock, code: '93001' + String(48210 + id.length * 731 + sku.charCodeAt(0) * 97 + i * 13).padStart(8, '0') })) }));
+  const SKU = new Map(PRODUCTS.flatMap((p) => p.versions.map((v) => [v.sku, { ...v, p, name: p.name, art: p.art, full: p.name + (v.version ? ', ' + v.version : '') }])));
+  const stockText = (v) => v.stock ? `${v.stock} in stock` : 'None in stock, more on 11 Jan';
+  const CUSTOMERS = [
+    { id: 'juniper', name: 'Juniper Lane Cafe', person: 'Amara Okafor', mail: 'amara@juniperlane.example', phone: '03 5550 0171', at: '18 Juniper Lane, Brunswick 3056', terms: '30 days', owes: 0 },
+    { id: 'bell', name: 'Bellbird Primary School', person: 'Tom Hadley', mail: 'office@bellbird.example', phone: '03 5550 0126', at: '2 Orchard Road, Preston 3072', terms: '30 days', owes: 412.5 },
+    { id: 'hart', name: 'Hartwell Dental', person: 'Priya Nair', mail: 'reception@hartwell.example', phone: '03 5550 0188', at: 'Level 2, 40 Station Street, Fairfield 3078', terms: 'Pays by card', owes: 0 },
+    { id: 'river', name: 'Riverside Community Centre and Function Rooms Incorporated', person: 'Marguerite Delacroix-Whitfield', mail: 'bookings@riversidecentre.example', phone: '03 5550 0140', at: '101 Esplanade, Warrandyte 3113', terms: '14 days', owes: 1864, late: 1240 }
+  ];
+
+  /* ---- this option ---- */
+  let lines = [], pick = new Map(), open = new Set(), scanning = false, fresh = '';
+  by('cat').innerHTML = '<option value="">All categories</option>' + [...new Set(PRODUCTS.map((p) => p.group))].map((g) => `<option>${g}</option>`).join('');
+  const has = (s) => lines.some((l) => l.sku === s);
+  function page() { by('lines').innerHTML = lines.length ? lines.map((l, i) => { const v = SKU.get(l.sku); return `<div class="ln">${pic(v.art)}<div>${esc(v.full)}<div class="ui-small ui-muted">${l.q} × ${money(v.price)}</div></div><span class="ui-num">${cash(l.q * v.price)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x="${i}" aria-label="Remove ${esc(v.full)}"><i data-ui-icon="x sm"></i></button></div>`; }).join('') : '<p class="none">No products yet.</p>'; }
+  const left = (v) => `<span class="${v.stock ? 'ui-muted' : 'warn'}">${v.stock ? v.stock + ' in stock' : 'None in stock'}</span>`;
+  const vrow = (p, v, only) => { const k = pick.get(v.sku), inn = has(v.sku), tick = `<input class="ui-check" type="checkbox" data-sku="${v.sku}" ${k || inn ? 'checked' : ''} ${inn ? 'disabled' : ''} aria-label="${esc(SKU.get(v.sku).full)}${inn ? ', already in this order' : ''}">`, end = `<span class="r"><span class="ui-num">${money(v.price)}</span><br><span class="ui-small">${inn ? 'In this order' : k > 1 ? `<b>${k} scanned</b>` : left(v)}</span></span>`, cl = `${inn ? ' in' : ''}${fresh === v.sku ? ' new' : ''}`;
+    return only ? `<label class="pr${cl}">${tick}${pic(p.art)}<span><b>${esc(p.name)}</b><br><span class="ui-small ui-muted">${v.sku}</span></span>${end}<span></span></label>` : `<label class="pr vs${cl}">${tick}<span>${v.version} <span class="ui-small ui-muted">${v.sku}</span></span>${end}</label>`; };
+  function draw() {
+    const t = by('find').value.trim(), c = by('cat').value, hit = (p, v) => ui.matches(`${p.name} ${p.words} ${v.version} ${v.sku} ${v.code}`, t); let n = 0;
+    by('list').innerHTML = PRODUCTS.filter((p) => !c || p.group === c).map((p) => { const vs = scanning ? p.versions.filter((v) => pick.has(v.sku)) : p.versions.filter((v) => !t || hit(p, v)); if (!vs.length) return ''; n++; if (p.versions.length === 1) return vrow(p, vs[0], true);
+      const free = p.versions.filter((v) => !has(v.sku)), on = free.filter((v) => pick.has(v.sku)), show = scanning || open.has(p.id) || (t && vs.length < p.versions.length), prices = p.versions.map((v) => v.price), lo = Math.min(...prices), hi = Math.max(...prices);
+      return `<div class="pr" data-p="${p.id}"><label class="ck"><input class="ui-check" type="checkbox" data-all="${p.id}" ${free.length && on.length === free.length ? 'checked' : ''} ${on.length && on.length < free.length ? 'data-ui-some data-half' : ''} ${free.length ? '' : 'disabled checked'} aria-label="All versions of ${esc(p.name)}"></label>${pic(p.art)}<span><b>${esc(p.name)}</b><br><span class="ui-small ui-muted">${on.length ? `${on.length} of ${plural(p.versions.length, 'version')} chosen` : plural(p.versions.length, 'version')}</span></span><span class="r ui-num">${lo === hi ? money(lo) : `${money(lo)} to ${cash(hi)}`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-open="${p.id}" aria-expanded="${!!show}" aria-label="Versions of ${esc(p.name)}">${ui.icon('chevron-down')}</button></div>${show ? vs.map((v) => vrow(p, v)).join('') : ''}`; }).join('') || (scanning ? '<p class="sorry ui-muted">What you scan appears here.</p>' : `<div class="sorry"><p>No product fits ${t ? `“${esc(t)}”` : 'this category'}.</p><button class="ui-btn ui-btn--sm" type="button" id="reset" style="margin-top:12px">Show all products</button></div>`);
+    $$('[data-half]').forEach((x) => { x.indeterminate = true; }); foot();
+  }
+  function foot() { const n = pick.size, q = [...pick.values()].reduce((a, b) => a + b, 0); by('n').textContent = n ? `${n} chosen${q > n ? `, ${q} items` : ''}` : 'Nothing chosen'; by('ok').textContent = n ? `Add ${plural(n, 'product')}` : 'Add'; by('ok').disabled = !n; }
+  const again = (sel) => { const y = by('list').scrollTop; draw(); by('list').scrollTop = y; $(sel, by('list'))?.focus({ preventScroll: true }); };
+  by('list').addEventListener('change', (e) => { const x = e.target; fresh = ''; if (x.dataset.sku) { x.checked ? pick.set(x.dataset.sku, 1) : pick.delete(x.dataset.sku); again(`[data-sku="${x.dataset.sku}"]`); } if (x.dataset.all) { const p = PRODUCTS.find((k) => k.id === x.dataset.all); for (const v of p.versions) if (!has(v.sku)) x.checked ? pick.set(v.sku, 1) : pick.delete(v.sku); open.add(p.id); again(`[data-all="${p.id}"]`); } });
+  by('list').addEventListener('click', (e) => { if (e.target.closest('#reset')) { by('find').value = ''; by('cat').value = ''; draw(); return by('find').focus(); } if (e.target.closest('input, label')) return; const r = e.target.closest('[data-p]'); if (r) { const id = r.dataset.p; open.has(id) ? open.delete(id) : open.add(id); again(`[data-open="${id}"]`); } });
+  by('list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = $$('input:not(:disabled)', by('list')), i = all.indexOf(e.target) + d; i < 0 ? by('find').focus() : all[i]?.focus(); });
+  function scan(code) { const v = [...SKU.values()].find((x) => x.code === code || x.sku.toLowerCase() === code.toLowerCase()), t = by('scan-t'); by('find').value = ''; if (!v) { t.innerHTML = `<span class="bad">No product with the code ${esc(code)}</span>`; return draw(); } if (has(v.sku)) { t.textContent = `${v.full} is already in this order. Change its amount there.`; return draw(); } pick.set(v.sku, (pick.get(v.sku) ?? 0) + 1); fresh = v.sku; t.innerHTML = `<b>${esc(v.full)}</b>, ${pick.get(v.sku)} scanned`; draw(); $('.new', by('list'))?.scrollIntoView({ block: 'nearest' }); }
+  function mode(on) { scanning = on; by('scan').setAttribute('aria-pressed', on); by('scanbar').hidden = !on; by('find').value = ''; by('find').placeholder = on ? 'Scan, or type the number and press Enter' : 'Name, code or barcode'; $('.cat').hidden = on; draw(); }
+  by('scan').addEventListener('click', () => { mode(!scanning); by('find').focus(); });
+  by('scanbar').addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) { scan(SKU.get(b.dataset.code)?.code ?? '9300999000017'); by('find').focus(); } });
+  by('find').addEventListener('input', () => { if (!scanning) { fresh = ''; draw(); by('list').scrollTop = 0; } });
+  by('find').addEventListener('keydown', (e) => { const v = by('find').value.trim(); if (e.key === 'Enter') { e.preventDefault(); if (scanning) return v && scan(v); if (/^\d{8,}$/.test(v)) { mode(true); return scan(v); } const f = $('input:not(:disabled)[data-sku]', by('list')); if (v && f) f.click(); by('find').focus(); by('find').select(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('input:not(:disabled)', by('list'))?.focus(); } });
+  by('cat').addEventListener('change', draw);
+  const show = () => { pick = new Map(); fresh = ''; by('find').value = ''; by('cat').value = ''; mode(false); ui.open('dlg', by('openit')); };
+  by('openit').addEventListener('click', show);
+  by('ok').addEventListener('click', () => { const old = lines, n = pick.size; lines = [...lines, ...[...pick].map(([sku, q]) => ({ sku, q }))]; page(); ui.close('dlg'); ui.toast(`${plural(n, 'product')} added`, { action: 'Undo', onAction() { lines = old; page(); } }); });
+  by('lines').addEventListener('click', (e) => { const x = e.target.closest('[data-x]'); if (!x) return; const old = lines; lines = lines.filter((_, i) => i !== Number(x.dataset.x)); page(); by('openit').focus(); ui.toast(`${SKU.get(old[x.dataset.x].sku).full} removed`, { action: 'Undo', onAction() { lines = old; page(); } }); });
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; lines = [{ sku: 'BEAN-1', q: 4 }]; page(); if (s === 'closed') return; show(); if (s === 'nothing-found') { by('find').value = 'napkins'; return draw(); } if (s === 'scan') { mode(true); for (const c of ['CUP-12', 'CUP-12', 'CUP-12', 'APR-BLK', 'DISH-5']) scan(SKU.get(c).code); return; } open.add('cup'); pick.set('CUP-12', 1).set('LID-L', 1); draw(); }));
+}
+</script>
+</body>
+</html>

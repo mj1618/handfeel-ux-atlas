@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; } .main { min-width: 0; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) var(--sp-8); background: var(--surface); border-bottom: 1px solid var(--line); } .bar > div:first-child { flex: 1 1 200px; min-width: 0; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .bar p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .sheet { padding: var(--sp-5) var(--sp-8) var(--sp-10); }
+  .r { display: grid; grid-template-columns: minmax(132px, 1.4fr) repeat(5, minmax(56px, 1fr)) 56px 36px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); } .r--head { padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); } .r--head span:not(:first-child), .r .sum { text-align: right; } .r--head span:nth-child(n+2):nth-child(-n+6) { padding-right: 10px; } .r--foot { border: 0; font-weight: var(--fw-strong); }
+  .r .day { display: none; } .r label { display: block; min-width: 0; } .r .ui-input { width: 100%; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; } .r .ui-input.is-hit { background: var(--wash-accent); box-shadow: 0 0 0 2px var(--accent); }
+  .hist { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; border-left: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-6); } .hist h2 { padding: 0 var(--sp-2) var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .s { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .s:hover { background: var(--wash-1); } .s[aria-current] { background: var(--wash-accent); } .s[aria-current] .s__t { font-weight: var(--fw-strong); } .s > .ui-icon { margin-top: 2px; color: var(--accent); }
+  .s__t { overflow-wrap: anywhere; } .s time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .s small { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .s.is-off .s__t { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .mark { padding: 6px 8px 2px 38px; color: var(--text-muted); font-size: var(--fs-13); } .off { padding: 0 8px 4px 38px; color: var(--text-muted); font-size: var(--fs-13); }
+  .aside { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin: 4px 0 4px 38px; padding: 6px 0 6px 12px; border: 1px dashed var(--line-press); border-width: 0 0 0 1px; } .aside p { flex: 1 1 120px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .note { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-2) 0; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .foot { display: none; } #open { display: none; }
+  @media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr) 280px; } .bar, .sheet { padding-inline: var(--sp-5); } .r { grid-template-columns: minmax(104px, 1.2fr) repeat(5, minmax(48px, 1fr)) 48px 36px; gap: 6px; } }
+  @media (max-width: 860px) {
+    html { --bar-bottom: 68px; } .page { display: block; padding-bottom: 76px; } .hist { display: none; } .bar { padding: var(--sp-3) var(--sp-4); } .bar .wide { display: none; } .sheet { padding: 0 var(--sp-4) var(--sp-6); }
+    .foot { position: fixed; inset: auto 0 0; z-index: 5; display: flex; gap: var(--sp-2); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot > * { flex: 1; } 
+    .r--head { display: none; } .r { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; padding: 12px 0; } .r > .who { grid-column: 1 / 4; } .r > .sum { grid-column: 4; order: 0; } .r > .more { grid-column: 5; justify-self: end; } .r label { order: 2; } .r .day { display: block; color: var(--text-muted); font-size: var(--fs-12); text-align: right; padding-right: 8px; } .r .ui-input { padding-inline: 6px 8px; } .r--foot > span:empty { display: none; } .r--foot > .sum { grid-column: 4 / 6; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="main">
+    <header class="bar"><div><h1>Roster, 4 to 8 January</h1><p id="saved" role="status"></p></div>
+      <span class="ui-btn-group wide" role="group" aria-label="Undo and redo"><button class="ui-btn ui-btn--icon" data-do="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--icon" data-do="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z"><i data-ui-icon="redo"></i></button></span>
+      <button class="ui-btn ui-btn--primary" id="save">Save roster</button></header>
+    <div class="sheet" id="sheet"></div>
+  </main>
+  <aside class="hist" aria-labelledby="hist-h"><h2 id="hist-h">Undo history</h2><div data-list></div></aside>
+</div>
+<div class="foot" data-ui-foot><button class="ui-btn ui-btn--lg" data-do="undo"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--lg" data-do="redo"><i data-ui-icon="redo"></i>Redo</button><button class="ui-btn ui-btn--lg" data-ui-dialog="steps"><i data-ui-icon="history"></i>History</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="steps" aria-labelledby="steps-h"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="steps-h">Undo history</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" data-list></div></dialog>
+<div class="ui-menu" id="row" popover><div class="ui-menu__label" id="row-l"></div><button class="ui-menu__item" data-row="copy"><i data-ui-icon="copy"></i><span>Copy Monday to all days</span></button><button class="ui-menu__item" data-row="clear"><i data-ui-icon="x"></i><span>Clear the week</span></button></div>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape;
+  /* the same staff as in every option of this type */
+  const STAFF = [['hannah', 'Hannah Whitlock'], ['sofia', 'Sofia Lindgren'], ['chloe', 'Chloe Papadakis'], ['tomasz', 'Tomasz Wieczorek'], ['noah', 'Noah Abara'], ['ella', 'Ella Fitzpatrick']], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const name = (k) => STAFF.find((s) => s[0] === k)[1], first = (k) => name(k).split(' ')[0], show = (n) => n ? String(n) : '';
+  const born = performance.now(), clock = () => { const m = 857 + Math.floor((performance.now() - born) / 60000); return `${Math.floor(m / 60) - 12}:${String(m % 60).padStart(2, '0')} pm`; };
+  const START = Object.fromEntries(STAFF.flatMap(([k]) => DAYS.map((d, i) => [`${k}-${i}`, k === 'ella' ? 6 : k === 'tomasz' && i ? 0 : 7.6])));
+  const LIMIT = 100;
+  let val, steps, pos, asides, savedAt, savedId, uid = 0;
+  /* One step is one act, however many boxes it changes: [box, before, after]. */
+  const row = (k, to) => DAYS.map((d, i) => [`${k}-${i}`, val[`${k}-${i}`], to(i)]).filter(([, a, b]) => a !== b);
+  const paint = (s, back) => s.set.forEach(([c, a, b]) => { val[c] = back ? a : b; });
+  function act(t, set, at = clock(), quiet) {
+    if (!set.length) return; const cut = steps.splice(pos);
+    if (cut.length) asides.push({ after: steps.at(-1)?.id ?? 0, steps: cut });
+    const s = { id: uid += 1, t, set, at }; paint(s); steps.push(s); if (steps.length > LIMIT) steps.shift(); pos = steps.length; if (!quiet) { draw(); if (cut.length) ui.say(`${many(cut.length)} set aside`); }
+  }
+  const many = (n) => `${n} ${n === 1 ? 'step' : 'steps'}`;
+  function go(to) { const was = pos; while (pos > to) paint(steps[pos -= 1], true); while (pos < to) paint(steps[(pos += 1) - 1]); draw(); if (was !== pos) ui.say(was > pos ? `${many(was - pos)} undone` : `${many(pos - was)} done again`); }
+  /* Bring the other line back: the two change places, nothing is lost. */
+  function swap(n) { const a = asides[n], i = a.after ? steps.findIndex((s) => s.id === a.after) + 1 : 0; if (pos > i) go(i); else if (pos < i) go(i); const cut = steps.splice(i); asides.splice(n, 1, ...(cut.length ? [{ after: a.after, steps: cut }] : [])); steps.push(...a.steps); const box = document.activeElement?.closest('[data-list]'); go(steps.length); if (box) $('[aria-current]', box).focus({ preventScroll: true }); }
+  const curId = () => pos ? steps[pos - 1].id : 0;
+  const detail = (s) => s.set.length === 1 ? `${show(s.set[0][1]) || 'Empty'} to ${show(s.set[0][2]) || 'empty'}` : `${s.set.length} days changed`;
+  const asideRow = (id) => asides.map((a, n) => a.after === id ? `<div class="aside"><p>${many(a.steps.length)} set aside: ${h(a.steps.map((s) => s.t).join('; '))}</p><button class="ui-btn ui-btn--sm" data-swap="${n}">Bring back</button></div>` : '').join('');
+  const mark = (id) => savedId === id && savedAt ? `<p class="mark">Saved ${savedAt}</p>` : '';
+  function list() {
+    const li = (i) => { const s = steps[i - 1], here = pos === i, off = i > pos;
+      return `<li>${asideRow(s ? s.id : 0)}${mark(s ? s.id : 0)}<button class="s ${off ? 'is-off' : ''}" data-to="${i}" ${here ? 'aria-current="step"' : ''}>${here ? ui.icon('arrow-right') : '<span></span>'}<span class="s__t">${off ? '<span class="ui-sr">Undone: </span>' : ''}${s ? h(s.t) : 'As it was when you opened it'}</span><time>${s ? s.at : '2:02 pm'}</time>${s ? `<small>${detail(s)}</small>` : ''}</button></li>`; };
+    let html = ''; for (let i = steps.length; i >= 0; i -= 1) { if (i === pos && pos < steps.length) html += `<li class="off">Undone above. Press one to do it again.</li>`; html += li(i); }
+    return `<ol>${html}</ol><p class="note">Press a step to go back to it. The list is kept until you close this page. For earlier days open <a class="ui-link" href="#versions">Saved versions</a>.</p>`;
+  }
+  function draw() {
+    const f = document.activeElement, box = f?.closest?.('[data-list]'), key = f?.dataset?.to, sw = f?.dataset?.swap;
+    $$('.c').forEach((c) => { const v = show(val[c.dataset.c]); if (c.value !== v) c.value = v; });
+    let all = 0; STAFF.forEach(([k]) => { const n = DAYS.reduce((t, d, i) => t + val[`${k}-${i}`], 0); all += n; $(`#sum-${k}`).textContent = `${n.toFixed(1)} h`; }); $('#sum').textContent = `${all.toFixed(1)} h`;
+    $$('[data-list]').forEach((el) => { el.innerHTML = list(); });
+    $$('[data-do="undo"]').forEach((b) => { b.disabled = !pos; }); $$('[data-do="redo"]').forEach((b) => { b.disabled = pos === steps.length; });
+    const same = curId() === savedId; $('#saved').textContent = same ? (savedAt ? `Saved ${savedAt}` : 'Nothing changed yet') : 'You have changes that are not saved'; $('#save').disabled = same;
+    if (box && (key || sw)) ($(`[data-to="${key ?? pos}"]`, box) ?? $('[aria-current]', box)).focus({ preventScroll: true });
+    light();
+  }
+  const light = (i) => { const s = i ? steps[i - 1] : null, on = s ? s.set.map((x) => x[0]) : []; $$('.c').forEach((c) => c.classList.toggle('is-hit', on.includes(c.dataset.c))); };
+  $('#sheet').innerHTML = `<div class="r r--head"><span>Hours a day</span>${DAYS.map((d, i) => `<span>${d} ${i + 4}</span>`).join('')}<span>Week</span><span></span></div>${STAFF.map(([k, n]) => `<div class="r"><span class="who">${n}</span>${DAYS.map((d, i) => `<label><span class="day">${d}</span><input class="ui-input c" data-c="${k}-${i}" inputmode="decimal" autocomplete="off" aria-label="${n}, ${d}"></label>`).join('')}<span class="sum ui-num" id="sum-${k}"></span><button class="ui-btn ui-btn--ghost ui-btn--icon more" data-ui-menu="row" data-ui-align="end" data-who="${k}" aria-label="More for ${n}"><i data-ui-icon="more"></i></button></div>`).join('')}<div class="r r--foot"><span class="who">All</span><span></span><span></span><span></span><span></span><span></span><span class="sum ui-num" id="sum"></span></div>`;
+  let who = 'hannah';
+  $('#sheet').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { who = b.dataset.who; $('#row-l').textContent = name(who); } }, true);
+  $('#row').onclick = (e) => { const b = e.target.closest('[data-row]'); if (!b) return; if (b.dataset.row === 'copy') act(`${first(who)}: Monday copied to all days`, row(who, () => val[`${who}-0`])); else act(`${first(who)}: week cleared`, row(who, () => 0)); };
+  $('#sheet').addEventListener('change', (e) => { const c = e.target, k = c.dataset.c, raw = c.value.trim().replace(',', '.'), n = raw === '' ? 0 : Number(raw);
+    if (!Number.isFinite(n) || n < 0 || n > 24) { ui.toast('Hours are a number from 0 to 24', { kind: 'bad' }); c.value = show(val[k]); return; }
+    const v = Math.round(n * 10) / 10; c.value = show(v); const [p, i] = k.split('-'); act(`${first(p)}, ${DAYS[i]}`, v === val[k] ? [] : [[k, val[k], v]]); });
+  $('#sheet').addEventListener('focusin', (e) => { if (e.target.matches('.c')) e.target.select(); });
+  /* While a box holds typing that is not finished, the browser undoes the letters. After that, we undo steps. */
+  addEventListener('keydown', (e) => {
+    const undo = ui.isKey(e, 'mod+z'), redo = ui.isKey(e, 'mod+shift+z') || (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'y'), c = document.activeElement;
+    if (undo || redo) { if (c?.matches('.c') && c.value.trim() !== show(val[c.dataset.c])) return; e.preventDefault(); if (undo && pos) go(pos - 1); if (redo && pos < steps.length) go(pos + 1); return; }
+    if (e.key === 'Enter' && c?.matches('.c')) { const all = $$('.c'), i = all.indexOf(c); (all[i + 5] ?? c).focus(); if (!all[i + 5]) c.blur(); }
+    if (['ArrowUp', 'ArrowDown'].includes(e.key) && c?.matches('[data-to]')) { e.preventDefault(); const all = $$('[data-to]', c.closest('[data-list]')); all[all.indexOf(c) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); }
+  });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do], [data-to], [data-swap]'); if (!b) return; if (b.dataset.swap) swap(+b.dataset.swap); else go(b.dataset.to ? +b.dataset.to : pos + (b.dataset.do === 'undo' ? -1 : 1)); });
+  for (const [on, off] of [['mouseover', 'mouseout'], ['focusin', 'focusout']]) { document.addEventListener(on, (e) => { const b = e.target.closest?.('[data-to]'); if (b) light(+b.dataset.to); }); document.addEventListener(off, (e) => { if (e.target.closest?.('[data-to]')) light(); }); }
+  $('#save').onclick = () => { savedId = curId(); savedAt = clock(); draw(); ui.toast('Roster saved', { kind: 'good' }); };
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; val = { ...START }; steps = []; asides = []; pos = 0; savedAt = ''; savedId = 0;
+    const one = (k, i, v, at) => act(`${first(k)}, ${DAYS[i]}`, [[`${k}-${i}`, val[`${k}-${i}`], v]], at, true);
+    if (s !== 'nothing-yet') {
+      one('hannah', 4, 5.6, '2:04 pm'); act('Sofia: week cleared', row('sofia', () => 0), '2:06 pm', true); one('chloe', 2, 5, '2:07 pm'); savedId = curId(); savedAt = '2:08 pm';
+      act('Tomasz: Monday copied to all days', row('tomasz', () => 7.6), '2:11 pm', true); act('Chloe: week cleared', row('chloe', () => 0), '2:13 pm', true); one('noah', 3, 9.6, '2:14 pm'); one('ella', 0, 4, '2:15 pm');
+    }
+    if (s === 'stepped-back' || s === 'set-aside') { while (pos > 4) paint(steps[pos -= 1], true); }
+    if (s === 'set-aside') one('noah', 3, 9.6, '2:16 pm');
+    draw(); if (s === 'history-sheet' ) requestAnimationFrame(() => ui.open('steps'));
+  });
+}
+</script>
+</body>
+</html>

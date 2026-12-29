@@ -3,7 +3,7 @@
 
 A list of your own changes today on every record, with "Put back" in each row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
 Rebuild it with the product's own components. 
 
 - Best for: Office work with many small edits on many records: payroll, stock, prices, bookings, contacts.
@@ -96,6 +96,7 @@ One card for each change: time, name and field, then "Before" and "After" below 
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
 - [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Undo history](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
 
 ## Tested by agents, not by people
 

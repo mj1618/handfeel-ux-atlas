@@ -3,7 +3,7 @@
 
 Jobs in a list at the left. Press one and all of it opens at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Reading and comparing many jobs in one sitting at a desk.
@@ -95,6 +95,7 @@ Two pages. The list takes the whole width, with "Email me" beside the number of 
 - [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+- Alternative to [Job advert page](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-advert.md): One job on its own page: pay, hours and place on top, the text below, Apply always in reach.
 - Alternative to [Open roles by department](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 
 ## Tested by agents, not by people

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a payment: notification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .page { max-width: 1120px; margin-inline: auto; gap: var(--sp-6); } .page > section { max-width: 600px; }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); padding: 10px var(--sp-8); border-bottom: 1px solid var(--line); } .bar b { margin-right: auto; font-weight: var(--fw-strong); } .bell { position: relative; } .bell .ui-count { position: absolute; top: -4px; right: -4px; }
+  .stack { position: fixed; top: 64px; right: 24px; width: 420px; max-width: calc(100vw - 24px); display: grid; gap: var(--sp-3); z-index: 5; margin: 0; padding: 0; list-style: none; }
+  .note { background: var(--surface-float); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 14px 16px 16px; display: grid; gap: 4px; animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { transform: translateY(-12px); opacity: 0; } }
+  .note p { margin: 0; } .note__top { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .note__top span:nth-child(2) { flex: 1; } .note__top .ui-btn { margin: -6px -8px -6px 0; } .note h2 { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .note__acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--sp-2); margin-top: var(--sp-3); } .note__acts .ui-btn { min-height: 44px; } .warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .done { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); } .done .g { color: var(--good); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; border-top: 1px solid var(--line); } .rows .ui-two { flex: 1; } h1 { margin: 0; } section h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .try { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .big.big { margin: 0; color: var(--text); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .bar { padding-inline: var(--sp-4); } .stack { top: 60px; right: 8px; left: 8px; width: auto; max-width: none; } .note:nth-child(n + 2) { display: none; } .page { padding-top: var(--sp-4); } .try { order: -1; min-height: 164px; align-content: flex-start; } .try > span { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<header class="bar"><b>Fernway cards</b><button class="ui-btn ui-btn--ghost ui-btn--icon bell" id="bell" aria-label="Payments waiting for you"></button><span class="ui-avatar ui-avatar--sm ui-avatar--4">EP</span></header>
+<ol class="stack" id="stack" aria-label="Notifications"></ol>
+<main class="ui-page page">
+  <h1 class="ui-title">Payments to approve</h1>
+  <section><h2>Waiting for you</h2><ul class="rows" id="wait"></ul></section>
+  <section><h2>Answered today</h2><ul class="rows" id="done"></ul></section>
+  <section class="try"><span class="ui-muted ui-small">Try it: pay online with</span><button class="ui-btn ui-btn--sm" data-new="small">an everyday purchase</button><button class="ui-btn ui-btn--sm" data-new="odd">an unusual one</button></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="full" aria-labelledby="f-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">Approve this payment?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Decide later"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="f-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="no">Not me, stop it</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="f-y"></button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, m = n => ui.money(n);
+let n = 0; const P = (shop, sum, odd, o) => ({ id: 'p' + ++n, shop, sum, odd, st: 'new', left: 10, ...o });
+let list = [P('Paper & Pine', 24.9), P('Harbour Rail', 64.4, '', { st: 'yes', at: '8:40 am' }), P('Corner Bean Cafe', 18, '', { st: 'yes', at: '8:12 am' })], shown = '', frozen = false;
+const by = id => list.find(p => p.id === id), waits = () => list.filter(p => p.st === 'new' || p.st === 'later');
+function draw() {
+  const w = waits(); $('#bell').innerHTML = ui.icon('bell') + (w.length ? `<span class="ui-count ui-count--accent">${w.length}</span>` : ''); $('#bell').setAttribute('aria-label', `${w.length} payment${w.length === 1 ? '' : 's'} waiting for you`);
+  $('#stack').innerHTML = list.filter(p => p.st === 'new' || p.say).slice(0, 3).map(p => `<li class="note" data-id="${p.id}" role="group" aria-labelledby="t-${p.id}"><p class="note__top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">F</span><span>Fernway cards, now</span>${p.say && p.st !== 'no' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="${p.say ? 'close' : 'later'}" aria-label="${p.say ? 'Close' : 'Decide later'}">${ui.icon('x', 'sm')}</button>`}</p>
+    ${p.say ? `<p class="done" id="t-${p.id}"><span class="${p.st === 'yes' ? 'g' : ''}">${ui.icon(p.st === 'yes' ? 'check-circle' : 'x-circle')}</span>${esc(p.say)}</p>${p.st === 'no' && !frozen ? `<p class="ui-muted">Was it somebody else?</p><div class="note__acts"><button class="ui-btn ui-btn--danger-quiet" data-a="freeze">Freeze my card</button><button class="ui-btn" data-a="close">No, all fine</button></div>` : ''}`
+    : `<h2 id="t-${p.id}">Approve ${m(p.sum)} to ${esc(p.shop)}?</h2>${p.odd ? `<p class="warn">${p.odd}</p>` : ''}<p class="ui-muted">Online, card 2284. ${p.left} minutes to answer.</p><div class="note__acts">${p.odd ? '<button class="ui-btn ui-btn--primary" data-a="open">Look at it</button><button class="ui-btn" data-a="no">Not me</button>' : '<button class="ui-btn ui-btn--primary" data-a="yes">Approve</button><button class="ui-btn" data-a="no">Not me</button>'}</div>`}</li>`).join('');
+  $('#wait').innerHTML = w.length ? w.map(p => `<li><span class="ui-two"><span>${esc(p.shop)}</span><small>Until ${p.until || '9:24 am'}</small></span><span class="ui-num">${m(p.sum)}</span><button class="ui-btn ui-btn--sm" data-open="${p.id}">Decide</button></li>`).join('') : '<li class="ui-muted">Nothing. The next online payment turns up here and at the top.</li>';
+  $('#done').innerHTML = list.filter(p => ['yes', 'no', 'late'].includes(p.st)).map(p => `<li><span class="ui-two"><span>${esc(p.shop)}</span><small>${p.st === 'yes' ? 'Approved' : p.st === 'no' ? 'Stopped, not paid' : 'Ended without an answer, not paid'}, ${p.at || '9:14 am'}</small></span><span class="ui-num">${m(p.sum)}</span></li>`).join('');
+}
+function answer(id, yes) { const p = by(id); p.st = yes ? 'yes' : 'no'; p.at = 'just now'; p.say = yes ? `Approved. ${m(p.sum)} to ${p.shop}` : `Stopped. ${m(p.sum)} was not paid`; draw(); const el = $(`.note[data-id="${id}"]`); if (el) ui.settle(el); ui.say(p.say); if (!yes) $(`.note[data-id="${id}"] [data-a="close"]`)?.focus(); if (yes) setTimeout(() => { p.say = ''; const a = document.activeElement === document.body; draw(); if (a) $('#bell').focus({ preventScroll: true }); }, 4000); }
+function see(id) { shown = id; const p = by(id); $('#f-b').innerHTML = `<p class="big">${m(p.sum)}</p><p style="margin:0">to ${esc(p.shop)}</p>${p.odd ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${p.odd}</p><p>If somebody on the phone told you to approve this, do not.</p></div></div>` : ''}<dl class="ui-dl ui-dl--rows"><div><dt>Where</dt><dd>${p.shop.toLowerCase().replace(/ & /g, 'and').replace(/ /g, '')}.example</dd></div><div><dt>Card</dt><dd>Office and client lunches, 2284</dd></div><div><dt>Left after</dt><dd class="ui-num">${m(1187.25 - p.sum)}</dd></div></dl>`; $('#f-y').textContent = 'Approve ' + m(p.sum); $('#f-y').classList.toggle('ui-btn--primary', !p.odd); ui.open('full'); }
+$('#full').addEventListener('close', () => { const v = $('#full').returnValue; $('#full').returnValue = ''; if (v) answer(shown, v === 'yes'); });
+$('#stack').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('li').dataset.id, p = by(id), a = b.dataset.a; if (a === 'yes' || a === 'no') answer(id, a === 'yes'); if (a === 'open') see(id); if (a === 'later') { p.st = 'later'; draw(); $(`[data-open="${id}"]`).focus(); } if (a === 'close') { p.say = ''; draw(); $('#bell').focus(); } if (a === 'freeze') { frozen = true; p.say = 'Card 2284 is frozen. Priya knows'; draw(); $(`.note[data-id="${id}"] [data-a="close"]`).focus(); } };
+$('#wait').onclick = e => { const b = e.target.closest('[data-open]'); if (b) see(b.dataset.open); };
+$('#bell').onclick = () => { const w = waits(); if (!w.length) return ui.toast('No payment is waiting'); w.forEach(p => p.st = 'new'); draw(); $('#stack button').focus(); };
+document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { const o = b.dataset.new === 'odd'; list.unshift(o ? P('Gadget Harbour', 1180, 'First time here, from another country') : P('Paper & Pine', [24.9, 39.5, 12][n % 3])); draw(); ui.say('Payment to approve: ' + $('.note h2').textContent); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.closest?.('.note')) e.target.closest('.note').querySelector('.note__top button')?.click(); });
+document.addEventListener('ui:state', () => { const s = ui.state, a = list[0]; if (s === 'unusual') Object.assign(a, { shop: 'Gadget Harbour', sum: 1180, odd: 'First time here, from another country' }); if (s === 'two-at-once') list.unshift(P('Gadget Harbour', 1180, 'First time here, from another country')); if (s === 'decided-later') a.st = 'later'; if (s === 'stopped') { a.st = 'no'; a.say = 'Stopped. $24.90 was not paid'; a.at = 'just now'; } if (s === 'too-late') { a.st = 'late'; a.at = '9:24 am'; } draw(); if (s === 'opened') { Object.assign(a, { shop: 'Gadget Harbour', sum: 1180, odd: 'First time here, from another country' }); draw(); queueMicrotask(() => see(a.id)); } });
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Watch agenda `watch-agenda` | screen | 50 | reviewed | `calendars-on-watch` | 0 of 2 | The next event and the free time around it |
 | TV confirm and undo `tv-confirm-and-undo` | component | 48 | reviewed | `confirmations-on-tv` | 0 of 0 | Ask before a loss, or undo with the same key, by remote only |
 | Watch messages `watch-messages` | screen | 48 | reviewed | `message-threads-on-watch` | 0 of 0 | Read a conversation from the first new message and answer it |
-| Playback transport bar `playback-transport-bar` | component | 47 | mapped |  | 0 of 3 | Timeline and buttons that appear over video and fade |
+| Playback transport bar `playback-transport-bar` | component | 47 | built | `media-players` | 3 of 3 | Timeline and buttons that appear over video and fade |
 | TV details page `tv-details-page` | page | 47 | reviewed | `record-pages-on-tv` | 0 of 2 | Artwork, synopsis, play buttons, cast and related |
 | TV search with letter grid `tv-search-with-letter-grid` | screen | 47 | reviewed | `search-boxes-on-tv` | 0 of 3 | Type on a grid with results updating beside |
 | Watch confirm and undo `watch-confirm-and-undo` | component | 47 | reviewed | `confirmations-on-watch` | 0 of 2 | One full-screen question, or Undo in the place of the row |

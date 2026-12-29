@@ -3,7 +3,7 @@
 
 Every paragraph, list point and picture is a block you can add with /, move or change.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Help pages, wikis, project notes and web pages that mix text with pictures, tables and notes, and are often rearranged.
@@ -94,9 +94,9 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
-- Alternative to [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
-- Alternative to [Block inserter](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/add-a-block.md) in Page builders and publishing: Press the plus between two parts and pick a block by its picture. It lands right there.
-- Alternative to [Block email editor](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
+- Alternative to [Block email builder](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/block-email-builder.md) in Message and email templates: Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
+- Alternative to [Image with size, caption and alt text](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/picture-in-the-text.md): Press a picture in the text: drag its edge, choose its place, type a caption, describe it.
+- Alternative to [Table with row and column handles](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/table-in-the-text.md): Choose the size on a small grid, then press or drag a handle on a row or column.
 
 ## Tested by agents, not by people
 

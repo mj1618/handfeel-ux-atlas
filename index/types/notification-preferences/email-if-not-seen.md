@@ -3,7 +3,7 @@
 
 News shows in the app first, then on the phone, then by email, only while you have not seen it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that people have open during the day and that also reach them by phone and email
@@ -95,6 +95,7 @@ The same three steps with their line. The sentence and its menu stand under the 
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md): Set the days and hours notifications may arrive; the rest waits.
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/ways-to-reach-me.md): Each way to reach you as a row: whether it works, a test button, and how to repair it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My place in the queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.place { font: var(--fw-strong) 56px/60px var(--font-display); letter-spacing: -.03em; } .place small { font-size: 26px; letter-spacing: -.01em; } .wait { margin-top: 8px; font-size: 18px; line-height: 26px; }
+.line { display: flex; align-items: center; gap: 6px; margin: 24px 0 28px; padding: 0; list-style: none; flex-wrap: wrap; } .line li { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); font-size: 13px; } .line .is-door { border-radius: var(--r-md); border: 1px solid var(--line-strong, var(--border)); background: none; } .line .is-me { width: auto; padding-inline: 14px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: var(--fw-strong); } .line .is-more { width: auto; padding-inline: 10px; border-radius: 16px; }
+.tell { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-block: 1px solid var(--line); }
+.turn { padding: 24px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .turn .place { font-size: 40px; line-height: 46px; }
+</style>
+</head>
+<body>
+<main class="page is-slim"><p class="fine" style="margin-bottom:20px">Elm Street Clinic, walk-in hours. You joined at 10:12 am.</p>
+<div id="view" aria-live="polite"></div>
+<div id="tools"><div class="tell"><div><b id="tell-l">Text me when I am next</b><p class="fine">To the phone ending in 418. You can close this page.</p></div><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" checked aria-labelledby="tell-l"></div>
+<div class="acts"><button class="ui-btn ui-btn--lg" id="later" type="button" data-ui-dialog="let">Let others go first</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-ui-dialog="quit">Leave the queue</button></div></div>
+<p class="fine" id="upd" style="margin-top:20px"></p></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="let"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Need more time?</h2></div><div class="ui-dialog__body"><p style="margin-bottom:12px">Let people go before you. You stay in the queue.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How many people go first" id="ways"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Keep my place</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" type="button">Move me back</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="quit"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Leave the queue?</h2></div><div class="ui-dialog__body"><p>Your place goes to the next person. If you come back, you start at the end.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus type="button">Stay in the queue</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" type="button">Leave</button></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const every = (ms, fn) => setInterval(() => { if (!hf.paused) fn(); }, ms);
+let at = { long: 14, next: 1, 'your-turn': 0, missed: 0 }[s] ?? 4, mode = s === 'missed' ? 'missed' : s === 'left' ? 'left' : 'wait', left = 300, behind = 7;
+const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), clock = (m) => { const t = 10 * 60 + 31 + m, h = Math.floor(t / 60); return `${h > 12 ? h - 12 : h}:${String(t % 60).padStart(2, '0')} ${h > 11 ? 'pm' : 'am'}`; };
+const mins = (n) => n * 7 - 1, five = (n) => Math.round(n / 5) * 5, wait = (n) => n > 10 ? `Between ${five(n * 5)} and ${five(n * 8)} minutes` : `About ${mins(n)} minutes`;
+function draw() {
+  const v = $('#view'); $('#tools').hidden = mode !== 'wait' || at === 0; $('#upd').hidden = mode === 'left';
+  $('#upd').textContent = s === 'offline' ? '' : 'This page updates by itself.';
+  if (mode === 'left') v.innerHTML = '<h1 class="place" style="font-size:32px;line-height:40px">You have left the queue</h1><p class="wait">Nobody waits for you, and you owe nothing.</p><div class="acts"><button class="ui-btn ui-btn--lg" id="again" type="button">Join again as 12th</button></div>';
+  else if (mode === 'missed') v.innerHTML = '<h1 class="place" style="font-size:32px;line-height:40px">We called you at 10:52 am</h1><p class="wait">You did not come, so the next person went in. Your place is kept until 11:10 am.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="back" type="button">I am here now, put me 2nd</button><button class="ui-btn ui-btn--xl" type="button" data-ui-dialog="quit">Leave the queue</button></div>';
+  else if (at === 0) v.innerHTML = `<div class="turn"><h1 class="place">It is your turn</h1><p class="wait"><b>Room 2, through the left door.</b><br>We wait for you until ${clock(5)}: <span class="ui-num" id="hold">${mmss(left)}</span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="come" type="button">I am coming</button><button class="ui-btn ui-btn--xl" type="button" data-ui-dialog="let">Not ready yet</button></div></div>`;
+  else v.innerHTML = `${s === 'offline' ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:24px">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">No connection since 10:31 am</p><p>You keep your place, and the text still comes.</p></div></div>` : ''}<h1 class="place">${at === 1 ? 'You are next' : `${nth(at)} <small>in the queue</small>`}</h1><p class="wait">${at === 1 ? '<b>Please come to the door now.</b> About 5 minutes.' : `<b>${wait(at)}</b>${at > 10 ? '. We say it more exactly when 10 are left.' : `, so around ${clock(mins(at))}. Be back by ${clock(mins(at) - 7)}.`}`}</p><ol class="line" aria-label="${many(at - 1, 'person', 'people')} before you"><li class="is-door" aria-hidden="true">${ui.icon('user', 'sm')}</li>${Array.from({ length: Math.min(at - 1, 5) }, () => '<li aria-hidden="true"></li>').join('')}${at > 6 ? `<li class="is-more">and ${at - 6} more</li>` : ''}<li class="is-me">You</li><li class="is-more">${behind} behind you</li></ol>`;
+}
+const fill = () => $('#ways').innerHTML = [1, 2, 3].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="${n}" ${n === 1 ? 'checked' : ''}><span class="ui-choice__text"><span>${many(n, 'person', 'people')}</span><span class="ui-small ui-muted">Then it is your turn around ${clock(mins(Math.max(1, at) + n))}</span></span></label>`).join('');
+$('#let').addEventListener('ui:open', fill);
+$('#let').addEventListener('close', () => { if ($('#let').returnValue !== 'yes') return; const was = [at, behind], n = +$('[name=n]:checked').value; at = Math.max(1, at) + n; behind -= n; left = 300; draw(); ui.toast(`You are now ${nth(at)}`, { action: 'Undo', onAction() { [at, behind] = was; draw(); } }); });
+$('#quit').addEventListener('close', () => { if ($('#quit').returnValue === 'yes') { mode = 'left'; draw(); } });
+$('#view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'again') { mode = 'wait'; at = 12; behind = 0; draw(); } if (b.id === 'back') { mode = 'wait'; at = 2; draw(); } if (b.id === 'come') { b.outerHTML = `<span class="ui-btn ui-btn--done ui-btn--xl">${ui.icon('check')}The team knows</span>`; } });
+draw();
+every(9000, () => { if (mode === 'wait' && at > 1 && s !== 'offline' && !$('dialog[open]')) { at--; behind++; draw(); } });
+every(1000, () => { if (mode === 'wait' && at === 0 && $('#hold')) { left--; if (left < 1) { mode = 'missed'; draw(); } else $('#hold').textContent = mmss(left); } });
+</script>
+</body>
+</html>

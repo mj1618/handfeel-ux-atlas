@@ -97,3 +97,4 @@ One column. The number pad opens for both fields, and the browser fills the code
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Two-factor setup](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Notification channels](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/ways-to-reach-me.md) in Notification preferences: Each way to reach you as a row: whether it works, a test button, and how to repair it.

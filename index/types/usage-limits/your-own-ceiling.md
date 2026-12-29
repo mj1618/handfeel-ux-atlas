@@ -93,8 +93,8 @@ Labels go above their fields, alerts under each other, and the two lists of what
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/estimate-before-run.md): Beside the button stands what this run will cost, and it changes with every setting.
+- Alternative to [Usage dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/usage-dashboard.md) in Dashboards: How much of a service is used each day, split by service, key or person, with a table below.
 - Alternative to [Budget cards with spending limits](https://mj1618.github.io/handfeel-ui-library/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
-- Alternative to [Priority order at the limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/priority-at-the-limit.md): Put your automations in order. A line shows which ones the remaining runs are enough for.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 One row per site or client with the same figures. A press opens its dashboard.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
 Rebuild it with the product's own components. 
 
 - Best for: Chains, agencies, landlords and bookkeepers who look after five or more

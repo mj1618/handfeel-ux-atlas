@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier confirmation page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .bud { display: grid; gap: 8px; } .meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter span { flex: none; width: var(--v); } .meter .m1 { background: var(--text-muted); } .meter .m2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .meter .m3 { background: var(--primary); } .meter .m3.is-over { background: var(--bad); }
+  /* ---- this option ---- */
+  .wrap { max-width: 800px; } .intro { display: grid; gap: 4px; margin-bottom: 24px; } .po { border: 1px solid var(--line); border-radius: var(--r-lg); margin-bottom: 16px; } .po__h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 20px 12px; } .po__h h2 { font-size: var(--fs-16); line-height: 24px; } .po table { width: 100%; border-collapse: collapse; } .po td { padding: 10px 20px; border-top: 1px solid var(--line); } .po td:last-child { text-align: right; white-space: nowrap; } .po__f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--surface-2); border-radius: 0 0 var(--r-lg) var(--r-lg); } .po__f .ok { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 0; } .po__f .ok .ui-icon { flex: none; }
+  .alt { flex: 1 1 100%; display: grid; gap: 12px; } .alt .l { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 12px; align-items: center; } .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 480px) { .po__h, .po td, .po__f { padding-inline: 16px; } .po__f > .ui-btn { flex: 1 1 100%; } .alt .l { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Fieldhouse IT</h1><div class="top__end ui-small ui-muted">For Kestrel Components</div></header>
+<main class="wrap"><div id="full"><div class="intro"><h2 class="ui-title" id="t"></h2><p class="ui-muted" id="lead"></p></div><div id="list"></div><p class="foot ui-muted">Questions? Theo Brandt, <a class="ui-link" href="tel:0355500119">03 5550 0119</a>. This link is for Kestrel Components only and works until 31 January. No password is needed.</p></div>
+  <section class="done" id="old" hidden><h2 class="ui-title">This link has ended</h2><p>Links work for 60 days. We can send a new one to orders@kestrel.example, the address we have for you.</p><div><button class="ui-btn ui-btn--primary" type="button" id="new">Send a new link</button></div></section></main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the company: Fieldhouse IT, 34 people. Imogen Kerr looks after the money, Ludmila Novak runs it, Theo Brandt leads support */
+  const SUPPLIERS = [
+    { id: 'kestrel', name: 'Kestrel Components', does: 'Computers and parts', person: 'Dana Whitlock', mail: 'orders@kestrel.example', phone: '03 5550 0177', terms: '14 days', spent: 48230, open: 3, onTime: 71, of: 24, last: '2026-12-14', buys: [['Laptop, 14 inch', 1890], ['Laptop dock', 289], ['Memory, 32 GB', 164], ['Monitor, 27 inch', 449]], since: 2021 },
+    { id: 'paper', name: 'Paperbark Office Supplies', does: 'Office supplies', person: 'Sunil Rao', mail: 'hello@paperbark.example', phone: '03 5550 0121', terms: '30 days', spent: 6114, open: 1, onTime: 96, of: 25, last: '2026-12-18', buys: [['Printer toner', 128], ['Paper, box of 5', 42], ['Desk chair', 389], ['Standing desk', 720]], since: 2019 },
+    { id: 'vicfreight', name: 'Victorian Metropolitan Freight and Courier Cooperative Limited', does: 'Couriers', person: 'Bernadette Fitzsimmons-Lau', mail: 'bookings@vmfreight.example', phone: '03 5550 0164', terms: '7 days', spent: 9870, open: 0, onTime: 88, of: 112, last: '2026-12-22', buys: [['Same-day parcel', 34], ['Pallet, metro', 145]], since: 2020 },
+    { id: 'ash', name: 'Ashgrove Electrical', does: 'Cabling and electricians', person: 'Milo Pasternak', mail: '', phone: '03 5550 0109', terms: 'On receipt', spent: 13420, open: 1, onTime: 83, of: 6, last: '2026-12-02', paper: ['Insurance certificate', '2026-12-12'], buys: [['Electrician, per hour', 118], ['Network cabinet, 12 units', 640]], since: 2023 },
+    { id: 'stack', name: 'Stackline Software', does: 'Software', person: 'Support desk', mail: 'billing@stackline.example', phone: '', terms: 'Card, monthly', spent: 27600, open: 0, onTime: null, of: 0, last: '2026-12-10', buys: [['Remote support licence, per seat', 31], ['Backup, per server', 58]], since: 2022 },
+    { id: 'harbour', name: 'Harbour Cleaning', does: 'Cleaning', person: 'Rosa Lindqvist', mail: 'office@harbourclean.example', phone: '03 5550 0142', terms: '14 days', spent: 7920, open: 0, onTime: 100, of: 12, last: '2026-12-04', buys: [['Office clean, per week', 152]], since: 2024 },
+    { id: 'blue', name: 'Bluegum Insurance', does: 'Insurance', person: 'Hugh Tran', mail: 'accounts@bluegum.example', phone: '03 5550 0190', terms: '30 days', spent: 14880, open: 0, onTime: null, of: 0, last: '2026-12-01', buys: [['Business insurance, per month', 1240]], since: 2018 }
+  ];
+  const plain = (n) => Number.isInteger(n) ? money(n).replace('.00', '') : money(n);
+
+  /* ---- this option ---- */
+  const make = () => [
+    { po: 'PO-0431', ask: '2027-01-08', on: '2026-12-28', lines: [['Monitor, 27 inch', 3], ['Laptop dock', 1]], st: '' },
+    { po: 'PO-0412', ask: '2026-12-14', on: '2026-11-24', lines: [['Laptop, 14 inch', 4]], st: '', late: 14 },
+    { po: 'PO-0429', ask: '2027-01-06', on: '2026-12-09', lines: [['Keyboard and mouse', 10]], st: 'yes', dates: ['2027-01-06'] }];
+  let orders = make(), open = '';
+  const todo = () => orders.filter((o) => !o.st).length;
+  function answer(o) {
+    const change = `<button class="ui-btn ui-btn--ghost" type="button" data-b="again">Change</button>`;
+    if (open === o.po) return `<div class="alt"><b>When will it be there?</b>${o.lines.map(([n, q], i) => `<div class="l"><label for="d${o.po}${i}">${q} × ${esc(n)}</label><div class="ui-control" data-ui-date data-i="${i}"><input class="ui-input" id="d${o.po}${i}" data-min="2026-12-28" ${o.dates?.[i] ? `data-value="${o.dates[i]}"` : ''} placeholder="Such as 15 jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>`).join('')}<div class="ui-field"><label class="ui-label" for="why">Anything we should know? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" value="${esc(o.why ?? '')}"></div><p class="ui-error" id="err" hidden>${ui.icon('alert', 'sm')}<span>Give a date for every line.</span></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-b="save">Send ${o.lines.length > 1 ? 'dates' : 'date'}</button><button class="ui-btn" type="button" data-b="cancel">Cancel</button></div></div>`;
+    if (o.st === 'yes') return `<div class="ok">${ui.icon('check-circle')}<span>You confirmed ${day(o.dates[0])}</span></div>${change}${bill(o)}`; if (o.st === 'date') return `<div class="ok">${ui.icon('calendar')}<span>${[...new Set(o.dates)].length > 1 ? o.lines.map(([n], i) => `${esc(n)}: ${day(o.dates[i])}`).join('<br>') : `New date: ${day(o.dates[0])}`}${o.why ? `<br><span class="ui-muted">“${esc(o.why)}”</span>` : ''}</span></div>${change}${bill(o)}`; if (o.st === 'no') return `<div class="ok">${ui.icon('x-circle')}<span>You cannot supply this. Theo has been told.</span></div>${change}`;
+    return o.late ? `<button class="ui-btn ui-btn--primary" type="button" data-b="other">Give a new date</button><button class="ui-btn ui-btn--ghost" type="button" data-b="no">We cannot supply this</button>` : `<button class="ui-btn ui-btn--primary" type="button" data-b="yes">Yes, by ${day(o.ask)}</button><button class="ui-btn" type="button" data-b="other">Another date</button><button class="ui-btn ui-btn--ghost" type="button" data-b="no">We cannot supply this</button>`;
+  }
+  const bill = (o) => o.bill ? `<div class="bill" style="flex:1 1 100%">${ui.icon('file', 'sm')}<span>Invoice ${esc(o.bill)} received</span></div>` : `<label class="ui-drop ui-drop--sm" style="flex:1 1 100%" data-bill>${ui.icon('upload')}<b>Add your invoice</b><input type="file" aria-label="Add your invoice for ${o.po}"></label>`;
+  const card = (o) => `<div class="po__h"><h2 id="h${o.po}">${o.po}</h2><span class="${o.late && !o.st ? 'bad' : 'ui-muted'}">${o.late && !o.st ? `Was due ${day(o.ask)}, ${plural(o.late, 'day')} late` : `Wanted by ${day(o.ask)}`}</span></div><table><tbody>${o.lines.map(([n, q]) => `<tr><td>${esc(n)}</td><td class="ui-num">${q}</td></tr>`).join('')}</tbody></table><div class="po__f">${answer(o)}</div>`;
+  function head() { const n = todo(); by('t').textContent = n ? `${plural(n, 'order')} ${n === 1 ? 'needs' : 'need'} your answer` : 'Thank you, all orders are answered'; by('lead').textContent = n ? 'Tell us when each order will arrive. It takes a minute.' : 'You can close this page. Come back with the same link to change a date or add an invoice.'; }
+  function draw() { by('list').innerHTML = orders.map((o) => `<article class="po" data-po="${o.po}" aria-labelledby="h${o.po}">${card(o)}</article>`).join(''); head(); }
+  const redo = (o, sel) => { const n = $(`[data-po="${o.po}"]`); n.innerHTML = card(o); head(); ui.settle($('.po__f', n)); queueMicrotask(() => { if (sel) $(sel, n)?.focus(); }); };
+  by('list').addEventListener('click', (e) => { const b = e.target.closest('[data-b]')?.dataset.b; if (!b) return; const n = e.target.closest('.po'), o = orders.find((x) => x.po === n.dataset.po), shut = () => { const p = orders.find((x) => x.po === open && x !== o); open = ''; if (p) redo(p); };
+    if (b === 'yes') { shut(); o.st = 'yes'; o.dates = o.lines.map(() => o.ask); redo(o, '[data-b=again]'); ui.say(`Confirmed for ${day(o.ask)}`); } if (b === 'no') { shut(); o.st = 'no'; redo(o, '[data-b=again]'); } if (b === 'other') { shut(); open = o.po; redo(o, '.alt input'); } if (b === 'again') { shut(); o.st = ''; redo(o, '.po__f .ui-btn'); } if (b === 'cancel') { open = ''; redo(o, '[data-b=other]'); }
+    if (b === 'save') { const v = $$('[data-ui-date]', n).map((x) => x.uiValue), miss = v.findIndex((x) => !x); by('err').hidden = miss < 0; if (miss > -1) return $$('[data-ui-date] input', n)[miss].focus(); o.dates = v; o.why = by('why').value.trim(); o.st = 'date'; open = ''; redo(o, '[data-b=again]'); ui.say('New date sent'); } });
+  by('list').addEventListener('ui:change', (e) => { const x = e.target.closest('[data-i="0"]'); if (!x || !e.detail.value) return; $$('[data-ui-date]', x.closest('.alt')).slice(1).forEach((y) => { if (!y.uiValue) y.uiSet(e.detail.value); }); });
+  by('list').addEventListener('ui:files', (e) => { const o = orders.find((x) => x.po === e.target.closest('.po').dataset.po); o.bill = e.detail.files[0]?.name; if (o.bill) redo(o, '[data-b=again]'); });
+  by('new').addEventListener('click', () => { by('new').outerHTML = `<span class="ui-btn ui-btn--done" role="status">${ui.icon('check')}New link sent</span>`; });
+  document.addEventListener('ui:state', () => { const s = ui.state; by('full').hidden = s === 'link-ended'; by('old').hidden = s !== 'link-ended'; if (s === 'another-date') open = 'PO-0431'; if (s === 'all-answered') { orders[0].st = 'yes'; orders[0].dates = ['2027-01-08', '2027-01-08']; orders[1].st = 'date'; orders[1].dates = ['2027-01-05']; orders[1].why = 'The factory sends them on 2 January.'; orders[2].bill = 'KC-5541.pdf'; } draw(); });
+}
+</script>
+</body>
+</html>

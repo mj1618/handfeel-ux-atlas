@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator page with explanation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by all options of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); } .bar nav { margin-inline-start: auto; } .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 56px; }
+.intro { display: grid; gap: 8px; margin-bottom: 28px; } .intro h1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .intro p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); max-width: 90ch; }
+.tool { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .safe { display: flex; gap: 8px; align-items: flex-start; } .safe .ui-icon { flex: none; margin-top: 2px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); } .next > div { flex: 1 1 320px; min-width: 0; } .next h2 { font-size: var(--fs-16); line-height: 24px; } .next p { color: var(--text-muted); }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 24px; font-size: var(--fs-13); } .more a { display: inline-flex; align-items: center; min-height: 32px; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 860px) { .bar { padding-inline: 16px; gap: 12px; } main { width: calc(100% - 32px); padding-block: 24px 40px; } .intro { margin-bottom: 20px; } .intro h1 { font-size: 28px; line-height: 34px; } .more a { min-height: 44px; } }
+/* This option */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .calc form { display: grid; gap: 20px; align-content: start; padding: 28px; } .calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .calc legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); } .calc .ui-segment { display: flex; } .calc .ui-segment button { flex: 1; }
+.out { display: grid; gap: 20px; align-content: space-between; padding: 28px; background: var(--surface-2); border-radius: 0 var(--r-lg) var(--r-lg) 0; min-width: 0; }
+.big { display: block; font-size: 60px; line-height: 64px; letter-spacing: -.035em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .out.is-loss .big { color: var(--bad); }
+.pair { display: flex; flex-wrap: wrap; gap: 12px 40px; } .pair dt { color: var(--text-muted); font-size: var(--fs-13); } .pair dd { font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.split { display: grid; gap: 8px; } .split__bar { display: flex; gap: 2px; height: 20px; } .split__bar span { border-radius: 4px; min-width: 2px; background: var(--c1); } .split__bar span:first-child { background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .split__key { display: flex; justify-content: space-between; gap: 16px; font-size: var(--fs-13); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; margin-top: 48px; } .how h2 { font-size: 20px; line-height: 28px; margin-bottom: 12px; } .how p + p, .how p + .sums { margin-top: 12px; }
+.sums { display: grid; border-top: 1px solid var(--line); } .sums li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 12px; padding-block: 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .sums span { color: var(--text-muted); }
+@media (max-width: 860px) { .calc, .how { grid-template-columns: minmax(0, 1fr); } .calc form, .out { padding: 20px 16px; } .out { border-radius: 0 0 var(--r-lg) var(--r-lg); } .big { font-size: 48px; line-height: 52px; } .how { gap: 32px; margin-top: 32px; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pennyline</a><nav aria-label="Site"><a class="ui-link ui-link--quiet" href="#x">Free tools</a></nav><a class="ui-btn" href="#x">Sign in</a></header>
+<main>
+  <div class="intro"><h1>Profit margin calculator</h1><p>See what you keep from every sale. Free, without an account.</p></div>
+  <section class="tool calc" aria-label="Calculator">
+    <form id="f" novalidate>
+      <fieldset><legend>I know my cost and my</legend><span class="ui-segment" role="group" aria-label="I know my cost and my" id="mode"><button type="button" aria-pressed="true" data-value="price">Price</button><button type="button" aria-pressed="false" data-value="margin">Margin</button><button type="button" aria-pressed="false" data-value="markup">Markup</button></span></fieldset>
+      <div class="ui-field"><label class="ui-label" for="cost">What one item costs you</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cost" inputmode="decimal" autocomplete="off" value="31.50" aria-describedby="cost-h cost-e"></div><p class="ui-help" id="cost-h">Materials, freight and labour, without GST.</p><p class="ui-error" id="cost-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="other" id="other-l">What you sell it for</label><div class="ui-control"><span class="ui-control__affix" id="pre">$</span><input class="ui-input ui-input--num" id="other" inputmode="decimal" autocomplete="off" value="58.00" aria-describedby="other-h other-e"><span class="ui-control__affix" id="post" hidden>%</span></div><p class="ui-help" id="other-h">Your price without GST.</p><p class="ui-error" id="other-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <p class="fine" id="eg">These are example numbers. Type your own.</p>
+    </form>
+    <div class="out" id="out">
+      <div><p class="ui-muted" id="cap">Your profit margin</p><output class="big" id="main" for="cost other"></output><p id="say" role="status"></p></div>
+      <div class="split" id="split"><div class="split__bar" aria-hidden="true"><span id="b1"></span><span id="b2"></span></div><p class="split__key"><span>Cost <b class="ui-num" id="k1"></b></span><span>Profit <b class="ui-num" id="k2"></b></span></p></div>
+      <dl class="pair"><div><dt id="d1">Profit on each</dt><dd id="v1"></dd></div><div><dt id="d2">Markup on cost</dt><dd id="v2"></dd></div></dl>
+      <div class="acts"><button class="ui-btn" type="button" id="copy"><i data-ui-icon="copy"></i>Copy result</button><button class="ui-btn" type="button" id="link"><i data-ui-icon="link"></i>Copy link with these numbers</button><button class="ui-btn ui-btn--ghost" type="button" id="clear">Clear</button></div>
+    </div>
+  </section>
+  <div class="how">
+    <section aria-labelledby="h1"><h2 id="h1">How it is worked out</h2><p>Margin is the part of the price you keep. Markup is what you add to the cost. They use the same profit, so people often mix them up.</p>
+      <ul class="sums" id="sums"></ul></section>
+    <section aria-labelledby="h2"><h2 id="h2">What a discount leaves you</h2><div class="ui-tablewrap"><table class="ui-table ui-table--compact"><thead><tr><th>Discount</th><th class="is-num">Price</th><th class="is-num">Profit</th><th class="is-num">Margin</th></tr></thead><tbody id="disc"></tbody></table></div></section>
+    <section aria-labelledby="h3" style="grid-column:1/-1"><h2 id="h3">Questions</h2><div class="ui-accordion"><details open><summary>Should I use prices with or without GST?</summary><p>Without. The GST you collect is not yours, so it is not part of your profit.</p></details><details><summary>Is a 50% markup the same as a 50% margin?</summary><p>No. A 50% markup is a 33.3% margin. To keep half of the price you have to double the cost, which is a 100% markup.</p></details><details><summary>Do you keep my numbers?</summary><p>No. They are worked out in your browser. Only the link you copy yourself holds them.</p></details></div></section>
+  </div>
+  <section class="next"><div><h2>Every product at once</h2><p>Pennyline works out the margin of each product you sell from your bills and sales.</p></div><a class="ui-btn" href="#x">Try Pennyline free for 30 days</a></section>
+  <nav class="more" aria-label="More free tools"><b>More free tools</b><a class="ui-link" href="#x">Profit margin</a><a class="ui-link" href="#x">Smaller photos</a><a class="ui-link" href="#x">CSV to JSON</a><a class="ui-link" href="#x">Invoice maker</a><a class="ui-link" href="#x">Receipts to PDF</a><a class="ui-link" href="#x">How fast do you get paid?</a></nav>
+</main>
+<script>
+const $ = id => document.getElementById(id), m = n => ui.money(n), pc = n => (Math.round(n * 1000) / 10).toFixed(1) + '%';
+let mode = 'price', last = { cost: 31.5, price: 58 };
+const read = el => { const t = el.value.replace(/[$,%\s]/g, ''); return t === '' ? null : /^\d*\.?\d*$/.test(t) && t !== '.' ? +t : NaN; };
+const ask = { price: ['What you sell it for', 'Your price without GST.'], margin: ['Margin you want', 'The part of the price you keep. Must be under 100.'], markup: ['Markup you use', 'What you add to the cost.'] };
+function fault(id, text) { $(id).setAttribute('aria-invalid', !!text); $(id + '-e').hidden = !text; $(id + '-e').lastElementChild.textContent = text || ''; }
+function why(id) { const v = read($(id)); return Number.isNaN(v) ? 'Use only numbers, such as ' + (id === 'cost' || mode === 'price' ? '31.50' : '40') : id === 'other' && mode === 'margin' && v >= 100 ? 'A margin is always under 100%' : ''; }
+function run() {
+  const c = read($('cost')), o = read($('other')), bad = c === null || o === null || Number.isNaN(c) || Number.isNaN(o) || c === 0 || (mode === 'margin' && o >= 100) || (mode === 'price' && o === 0);
+  for (const id of ['cost', 'other']) if (!why(id)) fault(id, '');
+  $('copy').disabled = $('link').disabled = bad; $('split').hidden = bad;
+  if (bad) { $('out').classList.remove('is-loss'); $('main').textContent = '–'; $('say').textContent = 'Fill in both numbers to see the answer.'; $('v1').textContent = $('v2').textContent = '–'; $('sums').innerHTML = '<li><b>Profit</b><span>price − cost</span></li><li><b>Margin</b><span>profit ÷ price</span></li><li><b>Markup</b><span>profit ÷ cost</span></li>'; $('disc').innerHTML = '<tr><td colspan="4" class="ui-muted">Shown when both numbers are filled in</td></tr>'; return; }
+  const price = Math.round((mode === 'price' ? o : mode === 'margin' ? c / (1 - o / 100) : c * (1 + o / 100)) * 100) / 100, profit = price - c, margin = profit / price, up = profit / c, loss = profit < 0;
+  last = { cost: c, price }; $('out').classList.toggle('is-loss', loss);
+  const isPrice = mode === 'price'; $('cap').textContent = isPrice ? 'Your profit margin' : 'Sell it for'; $('main').textContent = isPrice ? pc(margin).replace('-', '−') : m(price);
+  $('say').textContent = loss ? `You lose ${m(-profit)} on every sale. Ask at least ${m(c)} to break even.` : profit === 0 ? 'You break even: no profit, no loss.' : `You keep ${m(profit)} of every ${m(price)}.`;
+  $('d2').textContent = mode === 'markup' ? 'Margin' : 'Markup on cost'; $('v1').textContent = m(profit); $('v2').textContent = pc(mode === 'markup' ? margin : up).replace('-', '−');
+  $('split').hidden = loss; $('b1').style.flex = c; $('b2').style.flex = Math.max(profit, 0); $('k1').textContent = m(c); $('k2').textContent = m(profit);
+  $('sums').innerHTML = [['Profit', `${m(price)} − ${m(c)}`, m(profit)], ['Margin', `${m(profit)} ÷ ${m(price)}`, pc(margin)], ['Markup', `${m(profit)} ÷ ${m(c)}`, pc(up)]].map(r => `<li><b>${r[0]}</b><div><span>${r[1]} =</span> <b class="ui-num">${r[2].replace('-', '−')}</b></div></li>`).join('');
+  $('disc').innerHTML = [5, 10, 20, 30].map(d => { const p = price * (1 - d / 100), g = p - c; return `<tr><td>${d}%</td><td class="is-num">${m(p)}</td><td class="is-num">${m(g)}</td><td class="is-num">${g < 0 ? '<span class="ui-badge ui-badge--bad">Loss</span>' : pc(g / p)}</td></tr>`; }).join('');
+}
+$('f').addEventListener('input', () => { $('eg').hidden = true; run(); });
+$('f').addEventListener('focusout', e => { if (e.target.matches('input')) { fault(e.target.id, why(e.target.id)); const v = read(e.target); if (v !== null && !Number.isNaN(v) && (e.target.id === 'cost' || mode === 'price')) { const t = v.toFixed(2); if (e.target.value !== t) ui.write(e.target, t); } } });
+$('f').addEventListener('submit', e => e.preventDefault());
+$('mode').addEventListener('ui:change', e => { mode = e.detail.value; const { cost, price } = last, p = price - cost; $('other-l').textContent = ask[mode][0]; $('other-h').textContent = ask[mode][1]; $('pre').hidden = mode !== 'price'; $('post').hidden = mode === 'price';
+  $('other').value = read($('other')) === null ? '' : mode === 'price' ? price.toFixed(2) : Math.max(0, Math.round((mode === 'margin' ? p / price : p / cost) * 1000) / 10); fault('other', ''); run(); });
+const copy = (text, say) => { try { navigator.clipboard.writeText(text).catch(() => {}); } catch { } ui.toast(say); };
+$('copy').onclick = () => copy(`Cost ${m(last.cost)}, price ${m(last.price)}, margin ${pc((last.price - last.cost) / last.price)}`, 'Result copied');
+$('link').onclick = () => copy(`https://pennyline.example/tools/margin?cost=${last.cost}&price=${last.price}`, 'Link copied. It opens with these numbers.');
+$('clear').onclick = () => { const was = [$('cost').value, $('other').value]; $('cost').value = $('other').value = ''; $('eg').hidden = true; fault('cost', ''); fault('other', ''); run(); $('cost').focus(); ui.toast('Numbers cleared', { action: 'Undo', onAction() { [$('cost').value, $('other').value] = was; run(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state, v = { loss: ['62', '58'], empty: ['', ''], error: ['31.50', 'fifty'] }[s]; if (v) { [$('cost').value, $('other').value] = v; $('eg').hidden = true; } run(); if (s === 'error') fault('other', why('other')); if (s === 'target') queueMicrotask(() => $('mode').children[1].click()); });
+run();
+</script>
+</body>
+</html>

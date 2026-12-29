@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo post in full-screen steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  html, body { height: 100%; } .full { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: var(--fs-16); line-height: 22px; text-align: center; outline: 0; } .top h1 small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .top > :last-child { justify-self: end; } .top > :first-child { justify-self: start; }
+  .mid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .stage { min-width: 0; min-height: 0; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+  .frame { position: relative; flex: 0 1 auto; max-width: 100%; max-height: 100%; height: min(100%, 520px); aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; } .frame[data-r="4 / 5"] { aspect-ratio: 4 / 5; } .frame[data-r="16 / 9"] { aspect-ratio: 16 / 9; height: auto; width: min(100%, 680px); } .frame > .ui-btn { position: absolute; top: 50%; margin-top: -18px; } .frame > .l { left: 10px; } .frame > .r { right: 10px; } .dots { display: flex; gap: 6px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-press); } .dots .on { background: var(--accent); }
+  .side { overflow: auto; padding: 20px; display: grid; gap: var(--sp-5); align-content: start; border-left: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .grid button { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; cursor: pointer; background: none; } .grid button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -3px; } .grid b { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); } 
+  .strip { display: flex; gap: 8px; flex-wrap: wrap; } .strip button { width: 64px; height: 64px; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; cursor: pointer; } .strip [aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -3px; }
+  #cap { min-height: 120px; }
+  .done { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; } .done .frame { height: 220px; } .done h2 { font-size: var(--fs-20); line-height: 28px; }
+  @media (max-width: 860px) { .mid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(180px, 44%) minmax(0, 1fr); } .side { border-left: 0; padding: 16px; } .stage { padding: 12px; } .frame > .ui-btn { margin-top: -22px; } .s3 .mid { grid-template-rows: minmax(140px, 32%) minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="p-shop" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 78%, oklch(0.27 0.03 250))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 45%, oklch(0.27 0.03 250))" d="M14 24h92v78H14z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 45%, oklch(0.99 0.003 90))" d="M22 52h34v38H22zM64 52h18v50H64zM88 52h12v38H88z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M14 34h92l4 14H10z"/><path fill="oklch(0.99 0.003 90)" d="M28 34h12l-1 14H26zM54 34h12l1 14H53zM80 34h12l3 14H82z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 60%, oklch(0.27 0.03 250))" d="M29 90V74h8v16zM43 90V68q4-7 8 0v22z"/><path fill="color-mix(in oklab, oklch(0.27 0.03 250) 70%, oklch(0.53 0.1 240))" d="M0 102h120v18H0z"/><circle cx="103" cy="13" r="5" fill="color-mix(in oklab, oklch(0.72 0.08 285) 30%, oklch(0.99 0.003 90))"/></symbol>
+  <symbol id="p-vase" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 24%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 48%, oklch(0.99 0.003 90))" d="M0 88h120v32H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 70%, oklch(0.99 0.003 90))" d="M34 98q-14-22 4-38V48h14v12q18 16 4 38z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 72%, oklch(0.99 0.003 90))" d="M70 100V72q0-10 12-10t12 10v28z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.5 0.11 145) 80%, oklch(0.27 0.03 250))" stroke-width="2.5" d="M45 48q-4-20-14-28M45 48q2-22 12-32M45 48V14"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M26 14q10 0 8 12-10-2-8-12zM60 10q2 10-7 13-2-11 7-13zM45 4q7 7 0 14-7-7 0-14z"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+  <symbol id="p-chair" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 22%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 44%, oklch(0.99 0.003 90))" d="M0 92h120v28H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 50%, oklch(0.27 0.03 250))" stroke-width="5" stroke-linecap="round" d="M40 72l-7 34M80 72l7 34M46 72l-2 26M74 72l2 26"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 72%, oklch(0.99 0.003 90))" d="M36 22q24-8 48 0l-4 40H40z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 58%, oklch(0.27 0.03 250))" d="M32 60h56v12H32z"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 20%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 40%, oklch(0.99 0.003 90))" d="M0 94h120v26H0z"/><path fill="color-mix(in oklab, oklch(0.5 0.11 145) 76%, oklch(0.99 0.003 90))" d="M58 74Q22 66 24 30q34 6 34 44zM62 74q36-8 34-46-34 8-34 46zM60 70Q44 40 60 10q16 30 0 60z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 74%, oklch(0.99 0.003 90))" d="M40 72h40l-6 34H46z"/></symbol>
+</defs></svg>
+<main class="full" id="full">
+  <header class="top"><button class="ui-btn ui-btn--ghost" id="back"></button><h1 id="h" tabindex="-1"></h1><button class="ui-btn ui-btn--primary" id="next"></button></header>
+  <div class="mid" id="mid"><div class="stage" id="stage"></div><div class="side" id="side"></div></div>
+  <div class="done" id="done" hidden></div>
+</main>
+<script>
+(() => {
+  const PICS = { shop: 'Our shop window in the evening', vase: 'Two stoneware vases with branches', lamp: 'Table lamp throwing warm light', mug: 'A large and a small mug', chair: 'Blue reading chair', plant: 'Rubber plant in a clay pot' };
+  const pic = (k, alt) => `<svg class="pic" ${alt === '' ? 'aria-hidden="true"' : `role="img" aria-label="${ui.escape(alt || PICS[k])}"`}><use href="#p-${k}"/></svg>`;
+  const esc = ui.escape, $ = (id) => document.getElementById(id), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const RATIO = { '1 / 1': 'Square', '4 / 5': 'Portrait', '16 / 9': 'Wide' };
+  let step = 1, sel = ['shop', 'mug', 'vase'], at = 0, ratio = '4 / 5', alt = { shop: PICS.shop }, cap = 'Late Thursdays start on 7 January. Open until 8 pm, tea on the house.', place = 'Fernhill Homewares, 8 Station Street';
+  const frame = () => sel.length ? `<div class="frame" data-r="${step === 1 ? '1 / 1' : ratio}">${pic(sel[at], alt[sel[at]] || PICS[sel[at]])}${sel.length > 1 ? `${at ? `<button class="ui-btn ui-btn--icon l" data-go="-1" aria-label="Picture before">${ui.icon('chevron-left')}</button>` : ''}${at < sel.length - 1 ? `<button class="ui-btn ui-btn--icon r" data-go="1" aria-label="Next picture">${ui.icon('chevron-right')}</button>` : ''}` : ''}</div>${sel.length > 1 ? `<div class="dots" role="img" aria-label="Picture ${at + 1} of ${sel.length}">${sel.map((s, i) => `<i class="${i === at ? 'on' : ''}"></i>`).join('')}</div>` : ''}` : `<p class="note">Choose a picture to begin</p>`;
+  const strip = () => `<div class="strip" role="group" aria-label="Pictures">${sel.map((k, i) => `<button data-at="${i}" aria-pressed="${i === at}" aria-label="Picture ${i + 1}: ${esc(PICS[k])}">${pic(k, '')}</button>`).join('')}</div>`;
+  function stage() { $('stage').innerHTML = frame(); }
+  function side() {
+    $('side').innerHTML = step === 1 ? `<div><h2>Your pictures</h2><p class="note">Press them in the order you want, up to 10.</p></div><div class="grid">${Object.keys(PICS).map((k) => { const i = sel.indexOf(k); return `<button data-k="${k}" aria-pressed="${i >= 0}" aria-label="${esc(PICS[k])}${i >= 0 ? `, number ${i + 1}` : ''}">${pic(k, '')}${i >= 0 ? `<b aria-hidden="true">${i + 1}</b>` : ''}</button>`; }).join('')}</div><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Add from this device</b><input type="file" multiple accept="image/*" aria-label="Add pictures"></label>`
+      : step === 2 ? `<div><h2 style="margin-bottom:8px">Shape of all pictures</h2><span class="ui-segment" id="ratio" role="group" aria-label="Shape">${Object.entries(RATIO).map(([k, t]) => `<button data-value="${k}" aria-pressed="${k === ratio}">${t}</button>`).join('')}</span></div>${strip()}<div class="ui-row"><button class="ui-btn ui-btn--sm" data-mv="-1"${at ? '' : ' disabled'}>${ui.icon('arrow-left', 'sm')}Earlier</button><button class="ui-btn ui-btn--sm" data-mv="1"${at < sel.length - 1 ? '' : ' disabled'}>Later${ui.icon('arrow-right', 'sm')}</button><button class="ui-btn ui-btn--sm" data-rm>Take out</button></div><div class="ui-field"><label class="ui-label" for="alt">Describe picture ${at + 1}</label><textarea class="ui-textarea" id="alt" rows="2" placeholder="${esc(PICS[sel[at]])}">${esc(alt[sel[at]] || '')}</textarea><p class="ui-help">Read out to people who cannot see it.</p></div>`
+      : `<div class="ui-field"><label class="ui-label" for="cap">Caption <span class="ui-label__hint" id="capn"></span></label><textarea class="ui-textarea" id="cap" placeholder="Say what is going on">${esc(cap)}</textarea></div><div class="ui-field"><label class="ui-label" for="place">Place <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="place" value="${esc(place)}"></div><div class="ui-field"><label class="ui-label" for="who">Who sees it</label><span class="ui-select"><select id="who"><option>Everyone</option><option>Followers</option></select></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span>People may comment</span></label>${sel.some((k) => !alt[k]) ? `<p class="note">${plural(sel.filter((k) => !alt[k]).length, 'picture')} without a description. <button class="ui-link" id="desc">Describe</button></p>` : ''}`;
+    count();
+  }
+  const count = () => { if ($('capn')) $('capn').textContent = `${$('cap').value.length} of 2,200`; };
+  function draw(focus) {
+    $('full').className = `full s${step}`; $('mid').hidden = step > 3; document.querySelector('.top').hidden = step > 3; $('done').hidden = step < 4;
+    if (step > 3) { $('done').innerHTML = `<div class="frame" data-r="1 / 1">${pic(sel[0], '')}</div><h2 tabindex="-1">Posted</h2><p class="note">${esc(cap.slice(0, 60))}</p><div class="ui-row"><button class="ui-btn" id="again">New post</button><button class="ui-btn ui-btn--ghost" id="undo">Undo</button></div>`; $('again').onclick = () => { step = 1; sel = []; at = 0; cap = ''; alt = {}; draw(true); }; $('undo').onclick = () => { step = 3; draw(true); }; $('done').querySelector('h2').focus(); ui.settle($('done')); return; }
+    $('h').innerHTML = `${['', 'Choose pictures', 'Crop and order', 'Caption'][step]}<small>Step ${step} of 3</small>`; $('back').innerHTML = step === 1 ? 'Cancel' : `${ui.icon('chevron-left')}Back`; $('next').textContent = step === 3 ? 'Post' : 'Next'; $('next').disabled = !sel.length;
+    at = Math.min(at, Math.max(sel.length - 1, 0)); stage(); side(); if (focus) $('h').focus();
+  }
+  $('next').onclick = () => { step++; if (step < 4) at = 0; draw(true); ui.settle($('next')); };
+  $('back').onclick = () => { if (step > 1) { step--; draw(true); } else { const o = [sel, cap]; sel = []; at = 0; draw(); ui.toast('Post left. It is kept as a draft.', { action: 'Continue', onAction() { [sel, cap] = o; draw(true); } }); } };
+  $('stage').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { at += +b.dataset.go; stage(); if (step === 2) side(); ($('stage').querySelector(`[data-go="${b.dataset.go}"]`) || $('stage').querySelector('button')).focus(); } };
+  $('side').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.k) { const i = sel.indexOf(d.k); if (i >= 0) sel.splice(i, 1); else sel.push(d.k); at = i >= 0 ? Math.max(0, Math.min(i, sel.length - 1)) : sel.length - 1; draw(); $('side').querySelector(`[data-k="${d.k}"]`).focus(); }
+    if (d.at) { at = +d.at; stage(); side(); $('side').querySelector(`[data-at="${at}"]`).focus(); }
+    if (d.mv) { const to = at + +d.mv; [sel[at], sel[to]] = [sel[to], sel[at]]; at = to; stage(); side(); const n = $('side').querySelector(`[data-mv="${d.mv}"]`); (n.disabled ? $('side').querySelector(`[data-mv="${-d.mv}"]`) : n).focus(); ui.say(`Now number ${at + 1}`); }
+    if ('rm' in d) { const k = sel[at], i = at; sel.splice(at, 1); if (!sel.length) step = 1; draw(true); ui.toast('Picture taken out', { action: 'Undo', onAction() { sel.splice(i, 0, k); at = i; draw(); } }); }
+    if (b.id === 'desc') { step = 2; at = sel.findIndex((k) => !alt[k]); draw(); $('alt').focus(); }
+  };
+  $('side').addEventListener('ui:change', (e) => { if (e.target.closest('#ratio')) { ratio = e.detail.value; stage(); } });
+  $('side').addEventListener('ui:files', () => ui.toast('In a real product the pictures are added here'));
+  $('side').oninput = (e) => { if (e.target.id === 'cap') { cap = e.target.value; count(); } if (e.target.id === 'alt') alt[sel[at]] = e.target.value; if (e.target.id === 'place') place = e.target.value; };
+  document.addEventListener('ui:state', () => { step = { crop: 2, caption: 3 }[ui.state] || 1; if (ui.state === 'nothing-chosen') sel = []; draw(); });
+})();
+</script>
+</body>
+</html>

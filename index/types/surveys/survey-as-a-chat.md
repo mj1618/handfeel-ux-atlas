@@ -3,7 +3,7 @@
 
 Questions come as chat messages with buttons to press. Every answer can be changed.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Surveys inside a chat window or messaging app that people already have open

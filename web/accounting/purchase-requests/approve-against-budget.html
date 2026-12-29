@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve requests against the budget</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .bud { display: grid; gap: 8px; } .meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter span { flex: none; width: var(--v); } .meter .m1 { background: var(--text-muted); } .meter .m2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .meter .m3 { background: var(--primary); } .meter .m3.is-over { background: var(--bad); }
+  /* ---- this option ---- */
+  .bh { position: sticky; top: 60px; z-index: 5; padding: 0 0 16px; background: var(--surface); border-bottom: 1px solid var(--line-press); } .bh .t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; } .bh .t b { font-size: var(--fs-20); line-height: 28px; } .bh .meter { height: 20px; } .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; } .k1 { background: var(--text-muted); } .k2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .k3 { background: var(--primary); }
+  .rq { display: grid; grid-template-columns: minmax(0, 1fr) 110px 236px; gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); } .rq h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .rq .amt { text-align: right; } .rq .amt b { font-size: var(--fs-16); } .rq .ui-segment { width: 100%; } .rq .ui-segment button { flex: 1; } .rq .why { max-width: 62ch; margin-top: 2px; } .rq textarea { margin-top: 8px; min-height: 64px; } .rq[data-a=yes] { background: var(--wash-accent); } .rq { padding-inline: 12px; margin-inline: -12px; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; background: var(--surface); } html { --bar-bottom: 76px; scroll-padding-top: 220px; } .foot p { min-width: 0; }
+  @media (max-width: 860px) { .bh { top: 56px; } .rq { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; } .rq .act { grid-column: 1 / -1; } .foot { margin: 0 -16px -40px; padding-inline: 16px; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Purchase requests</h1><div class="top__end ui-small ui-muted">Imogen Kerr</div></header>
+<main class="wrap"><div id="form"><section class="bh" aria-label="Budget"><div class="t"><h2 class="h">Support team equipment, January to March</h2><b class="ui-num" id="left" aria-live="polite"></b></div><div class="meter" id="m" role="img"></div><ul class="key" id="key"></ul></section><div id="rows"></div><div class="foot"><p class="ui-small" id="note"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div></div>
+  <section class="done" id="done" hidden></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No requests waiting</h3><p>$4,520.00 of the equipment budget is left until 31 March.</p></div></main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the company: Fieldhouse IT, 34 people. Imogen Kerr looks after the money, Ludmila Novak runs it, Theo Brandt leads support */
+  const SUPPLIERS = [
+    { id: 'kestrel', name: 'Kestrel Components', does: 'Computers and parts', person: 'Dana Whitlock', mail: 'orders@kestrel.example', phone: '03 5550 0177', terms: '14 days', spent: 48230, open: 3, onTime: 71, of: 24, last: '2026-12-14', buys: [['Laptop, 14 inch', 1890], ['Laptop dock', 289], ['Memory, 32 GB', 164], ['Monitor, 27 inch', 449]], since: 2021 },
+    { id: 'paper', name: 'Paperbark Office Supplies', does: 'Office supplies', person: 'Sunil Rao', mail: 'hello@paperbark.example', phone: '03 5550 0121', terms: '30 days', spent: 6114, open: 1, onTime: 96, of: 25, last: '2026-12-18', buys: [['Printer toner', 128], ['Paper, box of 5', 42], ['Desk chair', 389], ['Standing desk', 720]], since: 2019 },
+    { id: 'vicfreight', name: 'Victorian Metropolitan Freight and Courier Cooperative Limited', does: 'Couriers', person: 'Bernadette Fitzsimmons-Lau', mail: 'bookings@vmfreight.example', phone: '03 5550 0164', terms: '7 days', spent: 9870, open: 0, onTime: 88, of: 112, last: '2026-12-22', buys: [['Same-day parcel', 34], ['Pallet, metro', 145]], since: 2020 },
+    { id: 'ash', name: 'Ashgrove Electrical', does: 'Cabling and electricians', person: 'Milo Pasternak', mail: '', phone: '03 5550 0109', terms: 'On receipt', spent: 13420, open: 1, onTime: 83, of: 6, last: '2026-12-02', paper: ['Insurance certificate', '2026-12-12'], buys: [['Electrician, per hour', 118], ['Network cabinet, 12 units', 640]], since: 2023 },
+    { id: 'stack', name: 'Stackline Software', does: 'Software', person: 'Support desk', mail: 'billing@stackline.example', phone: '', terms: 'Card, monthly', spent: 27600, open: 0, onTime: null, of: 0, last: '2026-12-10', buys: [['Remote support licence, per seat', 31], ['Backup, per server', 58]], since: 2022 },
+    { id: 'harbour', name: 'Harbour Cleaning', does: 'Cleaning', person: 'Rosa Lindqvist', mail: 'office@harbourclean.example', phone: '03 5550 0142', terms: '14 days', spent: 7920, open: 0, onTime: 100, of: 12, last: '2026-12-04', buys: [['Office clean, per week', 152]], since: 2024 },
+    { id: 'blue', name: 'Bluegum Insurance', does: 'Insurance', person: 'Hugh Tran', mail: 'accounts@bluegum.example', phone: '03 5550 0190', terms: '30 days', spent: 14880, open: 0, onTime: null, of: 0, last: '2026-12-01', buys: [['Business insurance, per month', 1240]], since: 2018 }
+  ];
+  const plain = (n) => Number.isInteger(n) ? money(n).replace('.00', '') : money(n);
+
+  /* ---- this option ---- */
+  const ALL = 12000, SPENT = 5290, PROMISED = 2190;
+  const RQ = [
+    { id: 118, what: '3 monitors, 27 inch', who: 'Theo Brandt', by: '2027-01-11', amt: 1347, why: 'Three people in support work on laptop screens only.', from: 'Kestrel Components', plus: 'Same price as in December' },
+    { id: 117, what: 'Laptop, 14 inch, for a new colleague', who: 'Malik Osei', by: '2027-01-04', amt: 1890, why: 'Ines starts on 4 January. There is no spare left.', from: 'Kestrel Components', plus: 'Takes 7 days, so it has to go out today', soon: true },
+    { id: 115, what: 'Label printer and 10 rolls', who: 'Priya Raghunathan', by: '2027-02-01', amt: 412, why: 'Labels for returned computers are written by hand now.', from: 'Paperbark Office Supplies', plus: '$60 more than Priya paid in 2025' },
+    { id: 114, what: 'Network test set', who: 'Theo Brandt', by: '2027-03-15', amt: 1680, why: 'We rent one four times a year for $290 each time.', from: 'A new supplier, Tallis Instruments', plus: 'Paid back after a year and a half' },
+    { id: 112, what: '2 desk chairs', who: 'Hanh Pham', by: '2027-01-20', amt: 778, why: 'Two of the old chairs no longer hold their height.', from: 'Paperbark Office Supplies', plus: '' }];
+  let ans = {}, say = {};
+  const sum = () => RQ.reduce((a, r) => a + (ans[r.id] === 'yes' ? r.amt : 0), 0), left = () => ALL - SPENT - PROMISED - sum();
+  function top() {
+    const l = left(), y = RQ.filter((r) => ans[r.id] === 'yes').length, n = RQ.filter((r) => ans[r.id]).length, pc = (x) => x / ALL * 100 + '%'; by('left').textContent = l < 0 ? `${money(-l)} over` : `${money(l)} left`; by('left').classList.toggle('bad', l < 0);
+    by('m').innerHTML = `<span class="m1" style="--v:${pc(SPENT)}"></span><span class="m2" style="--v:${pc(PROMISED)}"></span><span class="m3${l < 0 ? ' is-over' : ''}" style="--v:${pc(Math.min(sum(), ALL - SPENT - PROMISED))}"></span>`; by('m').setAttribute('aria-label', `${plain(SPENT)} paid, ${plain(PROMISED)} ordered, ${plain(sum())} approved now, of ${plain(ALL)}`);
+    by('key').innerHTML = `<li><i class="k1"></i>Paid ${plain(SPENT)}</li><li><i class="k2"></i>Ordered ${plain(PROMISED)}</li><li><i class="k3"${l < 0 ? ' style="background:var(--bad)"' : ''}></i>You approve ${plain(sum())}</li><li class="ui-muted">Budget ${plain(ALL)}</li>`;
+    by('note').innerHTML = l < 0 ? `<span class="bad">The approved requests cost ${plain(-l)} more than is left.</span> Move one to April, or send it and Ludmila decides.` : n ? `${[[y, 'approved'], [RQ.filter((r) => ans[r.id] === 'later').length, 'in April'], [RQ.filter((r) => ans[r.id] === 'no').length, 'refused'], [RQ.length - n, 'not answered']].filter(([c]) => c).map(([c, w]) => `${c} ${w}`).join(', ')}` : '<span class="ui-muted">Nobody hears anything until you send.</span>'; by('go').disabled = !n; by('go').textContent = n ? (l < 0 ? 'Ask Ludmila' : `Send ${plural(n, 'answer')}`) : 'Send answers';
+  }
+  const word = { later: 'Tell them why it waits', no: 'Tell them why not' };
+  const extra = (r) => word[ans[r.id]] ? `<label class="ui-sr" for="t${r.id}">${word[ans[r.id]]}</label><textarea class="ui-textarea" id="t${r.id}" rows="2" placeholder="${word[ans[r.id]]}" aria-describedby="e${r.id}">${esc(say[r.id] ?? '')}</textarea><p class="ui-error" id="e${r.id}" hidden>${ui.icon('alert', 'sm')}<span>A few words, so ${r.who.split(' ')[0]} knows what to do next.</span></p>` : '';
+  function draw() { by('rows').innerHTML = RQ.map((r) => `<article class="rq" data-id="${r.id}" data-a="${ans[r.id] ?? ''}"><div><h3>${esc(r.what)}</h3><p class="why">“${esc(r.why)}”</p><p class="ui-small ui-muted">${r.who}, needed by ${day(r.by)}. ${esc(r.from)}.</p>${r.plus ? `<p class="ui-small${r.soon ? ' warn' : ''}">${r.plus}</p>` : ''}</div><div class="amt"><b class="ui-num">${money(r.amt)}</b></div><div class="act"><span class="ui-segment" role="group" aria-label="Answer for ${esc(r.what)}">${[['yes', 'Approve'], ['later', 'In April'], ['no', 'No']].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${ans[r.id] === v}">${t}</button>`).join('')}</span><div data-x>${extra(r)}</div></div></article>`).join(''); top(); }
+  by('rows').addEventListener('ui:change', (e) => { const n = e.target.closest('.rq'), r = RQ.find((x) => x.id === Number(n.dataset.id)); ans[r.id] = e.detail.value; n.dataset.a = e.detail.value; $('[data-x]', n).innerHTML = extra(r); top(); });
+  by('rows').addEventListener('click', (e) => { const b = e.target.closest('.ui-segment button'); if (b && b.dataset.was === '1') setTimeout(() => { const n = b.closest('.rq'); delete ans[n.dataset.id]; n.dataset.a = ''; b.setAttribute('aria-pressed', 'false'); $('[data-x]', n).innerHTML = ''; top(); }); }); by('rows').addEventListener('click', (e) => { const b = e.target.closest('.ui-segment button'); if (b) b.dataset.was = b.getAttribute('aria-pressed') === 'true' ? '1' : ''; }, true);
+  by('rows').addEventListener('input', (e) => { if (e.target.matches('textarea')) { const id = e.target.closest('.rq').dataset.id; say[id] = e.target.value; if (e.target.value.trim()) { by('e' + id).hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+  function sent() { const l = left(), d = by('done'), g = (a) => RQ.filter((r) => ans[r.id] === a), li = (r) => `<li>${esc(r.what)}, ${r.who.split(' ')[0]}</li>`; by('form').hidden = true; d.hidden = false; scrollTo(0, 0); d.innerHTML = `<div class="done__t">${ui.icon('check-circle')}<h2 class="ui-title">${l < 0 ? 'Ludmila has your list' : 'Answers sent'}</h2></div>${[['yes', l < 0 ? 'Waiting for Ludmila' : 'Being ordered'], ['later', 'Asked again on 1 April'], ['no', 'Not approved']].map(([a, t]) => g(a).length ? `<div><h3 class="h">${t}</h3><ul style="margin:4px 0 0;padding-left:20px">${g(a).map(li).join('')}</ul></div>` : '').join('')}<p>${l < 0 ? `The budget is ${money(-l)} short. Nothing is ordered until she agrees.` : `${money(l)} is left until 31 March.`}</p><div><button class="ui-btn" type="button" id="undo">Change my answers</button></div>`; ui.settle(d); focusOn($('h2', d)); }
+  by('go').addEventListener('click', () => { const bad = RQ.find((r) => word[ans[r.id]] && !(say[r.id] ?? '').trim()); if (bad) { const t = by('t' + bad.id); by('e' + bad.id).hidden = false; t.setAttribute('aria-invalid', 'true'); t.scrollIntoView({ block: 'center' }); return t.focus({ preventScroll: true }); } sent(); });
+  by('done').addEventListener('click', (e) => { if (e.target.closest('#undo')) { by('done').hidden = true; by('form').hidden = false; draw(); $('.ui-segment button').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'none') { by('form').hidden = true; by('none').hidden = false; return; } if (s !== 'unanswered') { ans = { 118: 'yes', 117: 'yes' }; } if (s === 'over-budget') ans = { 118: 'yes', 117: 'yes', 114: 'yes', 112: 'yes' }; if (s === 'sent') { ans = { 118: 'yes', 117: 'yes', 112: 'yes', 114: 'later' }; say = { 114: 'We rent once more in March, then buy it from the new budget.' }; } draw(); if (s === 'sent') sent(); });
+}
+</script>
+</body>
+</html>

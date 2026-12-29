@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcut settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 880px; margin-inline: auto; width: 100%; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .tools .ui-control { flex: 1 1 260px; min-width: 0; } .tools .ui-select { flex: 0 1 auto; }
+.find.is-keys { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.opts { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+.nokeys { display: none; }
+.group { margin: 0; padding: 20px 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); border-bottom: 1px solid var(--line); } .group:first-child { padding-top: 0; }
+.keys { list-style: none; margin: 0; padding: 0; }
+.keys > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 148px; gap: 4px 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.keys > li.is-rec { background: var(--wash-accent); box-shadow: -12px 0 0 var(--wash-accent), 12px 0 0 var(--wash-accent); }
+.k { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .k .ui-kbd { min-width: 28px; height: 28px; padding: 0 8px; font-size: var(--fs-13); } .k .rec { color: var(--accent); font-weight: var(--fw-medium); }
+.k .own { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.b { display: flex; gap: 4px; justify-content: flex-end; }
+.keys .ui-alert { grid-column: 1 / -1; margin: 4px 0 8px; } .keys .ui-alert .ui-row { margin-top: 8px; flex-wrap: wrap; }
+@media (max-width: 640px), (pointer: coarse) { .nokeys { display: flex; } }
+@media (max-width: 640px) { .keys > li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .keys > li > .t { grid-column: 1 / -1; } .tools .ui-control, .tools .ui-select { flex: 1 1 100%; } .tools .ui-select select { width: 100%; } .tools #by { flex: 1; } .tools .ui-segment { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Keyboard shortcuts</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="all" hidden>Reset all</button></div>
+    <p class="ui-pagehead__lead">Only for you, on every computer you sign in to. Press one here to try it.</p>
+  </header>
+  <div class="ui-alert ui-alert--info nokeys"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>Shortcuts need a keyboard. What you set here counts on your computers.</p></div></div>
+  <div class="ui-stack">
+    <div class="tools">
+      <div class="ui-control find" id="box"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find an action" aria-label="Find an action" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <button class="ui-btn ui-btn--toggle" id="by" aria-pressed="false"><i data-ui-icon="command"></i>Find by key</button>
+      <span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="own">Changed <span id="n"></span></button></span>
+      <span class="ui-select"><select id="set" aria-label="Ready-made set"><option value="std">Standard keys</option><option value="left">Left hand only</option><option value="sheet">Like a spreadsheet</option></select></span>
+    </div>
+    <div class="opts"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="single" checked><span class="ui-choice__text"><span>Shortcuts without Ctrl, Alt or Cmd</span><span class="ui-small ui-muted">Turn off if you dictate, or press keys by accident</span></span></label></div>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+/* Northfield, the online shop from the other options. Emma Clarke works through orders all day. All names are invented. */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const CMDS = [
+  ['Anywhere', [['find', 'Search', 'mod+k'], ['new', 'New order', 'c'], ['help', 'Show all shortcuts', '?'], ['save', 'Save the open form', 'mod+s'], ['side', 'Show or hide the menu', 'mod+b']]],
+  ['Go to', [['orders', 'Orders', 'g o'], ['products', 'Products', 'g p'], ['customers', 'Customers', 'g c'], ['settings', 'Settings', 'g s']]],
+  ['List of orders', [['next', 'Next order', 'j'], ['prev', 'Previous order', 'k'], ['mark', 'Select the order', 'x'], ['filter', 'Filter', 'f']]],
+  ['Open order', [['pack', 'Mark as packed', 'p'], ['label', 'Print the shipping label', 'l'], ['note', 'Add a note', 'n'], ['refund', 'Refund', 'shift+r'], ['cancel', 'Cancel the order', '']]],
+];
+const FLAT = CMDS.flatMap(([g, l]) => l.map(([id, name, key]) => ({ g, id, name, key }))), at = (id) => FLAT.find((c) => c.id === id);
+const SETS = { std: {}, left: { next: 's', prev: 'w', mark: 'x', filter: 'f', pack: 'a', label: 'e', note: 'q', new: 'c', orders: 'g a', products: 'g d', customers: 'g c', settings: 'g s', refund: 'shift+r' }, sheet: { next: 'down', prev: 'up', mark: 'shift+space', filter: 'mod+shift+l', new: 'mod+shift+o', note: 'shift+f2', pack: 'mod+enter', label: 'mod+p' } };
+const BROWSER = ['mod+t', 'mod+w', 'mod+n', 'mod+q', 'mod+r', 'mod+l', 'mod+shift+t', 'mod+shift+n'];
+let mine, set, view, byKey, found, rec, buf, timer, clash;
+const base = (c) => SETS[set][c.id] ?? c.key;
+function keyOf(id) { const c = at(id); if (id in mine) return mine[id]; const k = base(c); return k && FLAT.some((x) => x.id !== id && mine[x.id] === k) ? '' : k; }
+const own = (c) => keyOf(c.id) !== base(c);
+const single = (k) => !!k && !/(mod|alt|ctrl)\+/.test(k);
+const word = (k) => k === ' ' ? 'space' : ({ arrowdown: 'down', arrowup: 'up', arrowleft: 'left', arrowright: 'right' })[k] ?? k;
+const chord = (e) => { const k = word(e.key.toLowerCase()), sym = e.key.length === 1 && !/[a-z0-9 ]/i.test(e.key); return `${e.metaKey || e.ctrlKey ? 'mod+' : ''}${e.altKey ? 'alt+' : ''}${e.shiftKey && !sym ? 'shift+' : ''}${k}`; };
+const text = (k) => k.split(' ').map((p) => ui.keyText(p)).join(' then ');
+const caps = (k) => k.split(' ').map((p) => `<kbd class="ui-kbd">${esc(ui.keyText(p))}</kbd>`).join('<span>then</span>');
+
+function draw(focus) {
+  const q = $('q').value.trim(), n = FLAT.filter(own).length, off = !$('single').checked;
+  $('n').textContent = n || ''; $('all').hidden = !n;
+  const hit = (c) => (view !== 'own' || own(c)) && (byKey ? !found || keyOf(c.id) === found || keyOf(c.id).split(' ')[0] === found : ui.matches(`${c.name} ${c.g}`, q));
+  const html = CMDS.map(([g]) => { const l = FLAT.filter((c) => c.g === g && hit(c)); return l.length ? `<h2 class="group">${g}</h2><ul class="keys">${l.map((c) => row(c, q, off)).join('')}</ul>` : ''; }).join('');
+  const free = byKey && found; $('list').innerHTML = html || `<div class="ui-empty">${ui.icon(free ? 'check' : 'search')}<h3>${free ? `${esc(text(found))} is free` : view === 'own' && !q ? 'Nothing changed' : 'No action found'}</h3><p>${free ? 'No action uses it yet.' : view === 'own' && !q ? 'All shortcuts are as they came with the set.' : `Nothing matches “${esc(q)}”.`}</p></div>`;
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+function row(c, q, off) {
+  const k = keyOf(c.id), r = rec === c.id, cl = clash?.id === c.id;
+  return `<li class="${r ? 'is-rec' : ''}"><span class="t">${byKey ? esc(c.name) : ui.mark(c.name, q)}</span>
+    <span class="k">${r ? `<span class="rec" role="status">${buf ? `${esc(text(buf))} then ...` : 'Press the new keys'}</span>` : `${k ? caps(k) : '<span>None</span>'}${off && single(k) ? '<span>off</span>' : ''}${own(c) ? '<span class="own" aria-hidden="true"></span><span>changed</span>' : ''}`}</span>
+    <span class="b">${r ? `${k ? `<button class="ui-btn ui-btn--sm" data-none="${c.id}">No key</button>` : ''}<button class="ui-btn ui-btn--sm" data-stop>Cancel</button>` : `${own(c) ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-reset="${c.id}" aria-label="Reset ${esc(c.name)} to ${esc(base(c) ? text(base(c)) : 'no key')}">Reset</button>` : ''}<button class="ui-btn ui-btn--sm" data-rec="${c.id}" aria-label="Change the key for ${esc(c.name)}">Change</button>`}</span>
+    ${cl ? `<div class="ui-alert ui-alert--warn" role="alert">${ui.icon('alert')}<div class="ui-alert__body"><p>${clash.text}</p><div class="ui-row">${clash.other ? '<button class="ui-btn ui-btn--sm" data-take>Use it here</button>' : ''}<button class="ui-btn ui-btn--sm" data-rec="${c.id}">Choose another</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-keep>Keep it as it was</button></div></div></div>` : ''}</li>`;
+}
+function listen(id) { clearTimeout(timer); rec = id; buf = ''; clash = null; draw('[data-stop]'); }
+function finish(key) {
+  clearTimeout(timer); const id = rec; rec = null; buf = '';
+  const same = FLAT.find((c) => c.id !== id && keyOf(c.id) === key), starts = FLAT.filter((c) => c.id !== id && keyOf(c.id).startsWith(`${key} `)), short = key.includes(' ') && FLAT.find((c) => c.id !== id && keyOf(c.id) === key.split(' ')[0]);
+  if (BROWSER.includes(key)) clash = { id, text: `The browser keeps ${esc(text(key))} for itself, so it would not work here.` };
+  else if (same) clash = { id, key, other: same.id, text: `${esc(text(key))} is already used for “${esc(same.name)}”. That action would have no key.` };
+  else if (starts.length) clash = { id, text: `${esc(text(key))} already starts ${starts.length} others, such as ${esc(text(keyOf(starts[0].id)))} for “${esc(starts[0].name)}”.` };
+  else if (short) clash = { id, text: `${esc(text(key.split(' ')[0]))} alone is already “${esc(short.name)}”, so nothing can follow it.` };
+  if (clash) return draw(clash.other ? '[data-take]' : `.ui-alert [data-rec]`);
+  put(id, key); draw(`[data-rec="${id}"]`); ui.say(`${at(id).name}: ${text(key)}`);
+}
+function put(id, key) { if (key === base(at(id))) delete mine[id]; else mine[id] = key; }
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.rec) return listen(d.rec);
+  if ('stop' in d) { const id = rec; rec = null; clearTimeout(timer); return draw(`[data-rec="${id}"]`); }
+  if ('keep' in d) { const id = clash.id; clash = null; return draw(`[data-rec="${id}"]`); }
+  if ('take' in d) { const c = clash; clash = null; mine[c.other] = ''; put(c.id, c.key); draw(`[data-rec="${c.id}"]`); ui.toast(`${text(c.key)} is now “${at(c.id).name}”. “${at(c.other).name}” has no key`); return; }
+  if (d.none) { rec = null; put(d.none, ''); return draw(`[data-rec="${d.none}"]`); }
+  if (d.reset) { const c = at(d.reset), was = { ...mine }; delete mine[c.id]; for (const x of FLAT) if (x.id !== c.id && mine[x.id] && mine[x.id] === base(c)) delete mine[x.id]; draw(`[data-rec="${c.id}"]`); if (!document.activeElement.dataset.rec) $('q').focus(); ui.toast(`“${c.name}” is ${base(c) ? text(base(c)) : 'without a key'} again`, { action: 'Undo', onAction() { mine = was; draw(); } }); }
+});
+$('all').onclick = () => { const was = { ...mine }; mine = {}; draw(); $('q').focus(); ui.toast('All shortcuts are as they came', { action: 'Undo', ms: 10000, onAction() { mine = was; draw(); } }); };
+$('set').onchange = () => { const old = set; set = $('set').value; rec = clash = null; draw(); ui.toast(`${$('set').selectedOptions[0].text}${Object.keys(mine).length ? '. Your own changes stay' : ''}`, { action: 'Undo', onAction() { set = old; $('set').value = old; draw(); } }); };
+$('single').onchange = () => draw();
+$('q').addEventListener('input', () => { if (!byKey) draw(); });
+document.querySelector('.ui-segment').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+function mode(on) { byKey = on; found = ''; $('by').setAttribute('aria-pressed', on); $('box').classList.toggle('is-keys', on); $('q').value = ''; $('q').readOnly = on; $('q').placeholder = on ? 'Press the keys' : 'Find an action'; $('q').setAttribute('aria-label', on ? 'Press the keys to see what they do' : 'Find an action'); draw(); $('q').focus({ preventScroll: true }); }
+$('by').onclick = () => mode(!byKey);
+
+/* keys: record, look up, or run */
+let run = '', runT;
+addEventListener('keydown', (e) => {
+  if (/^(Shift|Control|Alt|Meta|Tab|CapsLock|Dead)$/.test(e.key) || e.isComposing) return;
+  if (rec) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-stop], [data-none]') && !e.metaKey && !e.ctrlKey) return;
+    e.preventDefault(); e.stopPropagation(); if (e.repeat) return; clearTimeout(timer);
+    if (e.key === 'Escape') { const id = rec; rec = null; return draw(`[data-rec="${id}"]`); }
+    const k = chord(e); if (buf) return finish(single(k) ? `${buf} ${k}` : k);
+    if (!/^[a-z]$/.test(k)) return finish(k);
+    buf = k; document.querySelector('.rec').textContent = `${text(k)} then ...`; timer = setTimeout(() => rec && finish(buf), 1200); return;
+  }
+  if (byKey && document.activeElement === $('q')) {
+    if (e.key === 'Escape') { e.preventDefault(); return mode(false); }
+    if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); if (e.repeat) return;
+    const k = chord(e); clearTimeout(timer); found = buf && single(k) ? `${buf} ${k}` : k; buf = /^[a-z]$/.test(k) && !found.includes(' ') ? k : ''; timer = setTimeout(() => { buf = ''; }, 1200); $('q').value = text(found); return draw();
+  }
+  if (e.target.matches('input:not([type=checkbox]), select, textarea') && !e.metaKey && !e.ctrlKey) return;
+  const k = chord(e); clearTimeout(runT); const full = run && FLAT.find((c) => keyOf(c.id) === `${run} ${k}`), one = FLAT.find((c) => keyOf(c.id) === k), hit = full || one; run = '';
+  if (hit) { if (single(keyOf(hit.id)) && !$('single').checked) return; e.preventDefault(); if (hit.id === 'find' || hit.id === 'filter') { $('q').focus(); } ui.toast(`${text(keyOf(hit.id))}: ${hit.g === 'Go to' ? 'go to ' : ''}${hit.g === 'Go to' ? hit.name.toLowerCase() : hit.name.toLowerCase()}`, { ms: 2500, replace: 'run' }); }
+  else if (FLAT.some((c) => keyOf(c.id).startsWith(`${k} `))) { run = k; runT = setTimeout(() => { run = ''; }, 1200); }
+}, true);
+function start(s) {
+  clearTimeout(timer); mine = {}; set = 'std'; view = 'all'; rec = clash = null; buf = ''; $('set').value = 'std'; $('single').checked = true; byKey = false; $('q').value = ''; $('q').readOnly = false;
+  if (s !== 'default') mine = { pack: 'mod+enter', label: 'mod+p' };
+  if (s === 'recording') rec = 'pack';
+  if (s === 'key-taken') clash = { id: 'note', key: 'x', other: 'mark', text: 'X is already used for “Select the order”. That action would have no key.' };
+  if (s === 'nothing-found') $('q').value = 'gift card';
+  draw(); if (s === 'find-by-key') queueMicrotask(() => { mode(true); found = 'g'; $('q').value = 'G'; draw(); });
+  if (rec || clash) queueMicrotask(() => document.querySelector('.is-rec, .keys .ui-alert').scrollIntoView({ block: 'center' }));
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

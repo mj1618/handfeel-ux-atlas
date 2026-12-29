@@ -84,5 +84,6 @@ The preview is behind a switch: “What you see” and “What they will see”.
 - [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md) in Setup checklists: Every task has a person and a date, and both companies see the same page.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
 - Alternative to [Automatic DNS setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/automatic-dns.md): We find your domain host. You approve the changes there once, and nothing is copied.
 - Alternative to [Single sign-on setup](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/single-sign-on-setup.md): Swap values with your sign-in provider, test with your own account, then switch it on.

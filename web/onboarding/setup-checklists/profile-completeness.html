@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile completeness meter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .pg { width: min(1080px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); display: grid; gap: var(--sp-6); } .pg[hidden] { display: none; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .pg h1:focus { outline: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-6); align-items: start; }
+  .meter { position: sticky; top: var(--sp-5); padding: var(--sp-5); } .meter__top { display: flex; align-items: center; gap: var(--sp-4); } .meter h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .meter p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .ring { position: relative; flex: none; display: grid; place-items: center; width: 88px; height: 88px; } .ring > * { grid-area: 1 / 1; } .ring svg { width: 100%; height: 100%; fill: none; stroke-width: 7; } .ring .t { stroke: var(--surface-2); } .ring .v { stroke: var(--primary); stroke-linecap: round; transition: stroke-dashoffset 500ms var(--ease-out); } .ring .m { stroke: var(--text); stroke-width: 2; } .ring b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; letter-spacing: -.012em; } .ring .ui-avatar { width: 60px; height: 60px; font-size: var(--fs-20); border-radius: 50%; }
+  @media (prefers-reduced-motion: reduce) { .ring .v { transition: none; } }
+  .nxt { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .nxt h3 { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0; font-size: var(--fs-14); line-height: 20px; } .nxt p { margin: 2px 0 var(--sp-3); } .gain { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rest { list-style: none; margin: var(--sp-4) 0 0; padding: 0; } .rest li { border-top: 1px solid var(--line); } .rest button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .rest button:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; } .rest button span:first-child { flex: 1; min-width: 0; }
+  .who { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-5); } .who h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .who p { margin: 0; color: var(--text-muted); } .who > div { flex: 1; min-width: 0; } .logo { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-weight: var(--fw-strong); font-size: var(--fs-16); overflow: hidden; } .logo :is(svg, img) { width: 100%; height: 100%; object-fit: cover; }
+  .part { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); } .part__h { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; } .part h3 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; } .part .val { margin: 2px 0 0; max-width: 60ch; overflow-wrap: anywhere; } .part .none { margin: 2px 0 0; color: var(--text-muted); }
+  .part form { display: grid; gap: var(--sp-4); margin-top: var(--sp-3); max-width: 520px; } .part form .ui-row { flex-wrap: wrap; } .pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-2); max-width: 420px; } .pics :is(svg, img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); }
+  .home { display: flex; align-items: center; gap: var(--sp-5); padding: var(--sp-5); } .home > div:nth-child(2) { flex: 1; min-width: 0; } .home h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .home p { margin: 2px 0 0; color: var(--text-muted); } .home .acts { display: flex; gap: var(--sp-2); }
+  @media (max-width: 860px) { .pg { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); } .meter { position: static; order: -1; } .who { flex-wrap: wrap; } }
+  @media (max-width: 640px) { .home { flex-wrap: wrap; } .home > div:nth-child(2) { flex: 1 1 160px; } .home .acts { flex: 1 1 100%; } .home .acts .ui-btn--primary { flex: 1; } .part { padding-inline: var(--sp-4); } .who { padding: var(--sp-4); } .part .ui-btn--sm { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="pg" id="home" hidden><h1 tabindex="-1">Home</h1><section class="ui-card home" id="hc" aria-label="Your business profile"></section>
+  <dl class="ui-stats"><div class="ui-stat"><dt>Waiting to be paid</dt><dd>$1,840.00</dd></div><div class="ui-stat"><dt>Quotes to answer</dt><dd>3</dd></div><div class="ui-stat"><dt>Jobs this week</dt><dd>6</dd></div></dl></main>
+<main class="pg" id="prof"><h1 tabindex="-1">Business profile</h1>
+  <div class="cols"><section class="ui-card" aria-label="Your profile"><div class="who" id="who"></div><div id="parts"></div></section><aside class="ui-card meter" id="meter" aria-label="How complete your profile is"></aside></div></main>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon, NEED = 70;
+  const PIC = (n) => `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="var(--surface-2)"/>${['<rect x="44" y="18" width="72" height="84" rx="4" fill="var(--surface)" stroke="var(--line-field)" stroke-width="2"/><path d="M56 34h48M56 50h48M56 66h48" stroke="var(--c1)" stroke-width="9"/><path d="M56 84h22" stroke="var(--c3)" stroke-width="9"/>', '<path d="M0 88h160v32H0z" fill="var(--line)"/><path d="M80 0v34" stroke="var(--text-muted)" stroke-width="3"/><path d="M52 62a28 28 0 0 1 56 0z" fill="var(--c3)"/><circle cx="80" cy="66" r="8" fill="var(--c2)"/>', '<path d="M22 84 80 34l58 50v36H22z" fill="var(--surface)" stroke="var(--line-field)" stroke-width="2"/><path d="m56 62 24-21 26 22-8 8-18-15-16 14z" fill="var(--c1)"/><rect x="70" y="86" width="20" height="34" fill="var(--c2)"/>'][n]}</svg>`;
+  const LOGO = '<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="var(--strong)"/><path d="M31 9 16 31h11l-3 16 16-23H29z" fill="var(--on-strong)"/></svg>';
+  const ABOUT = 'Licensed electricians in Preston since 2014. Switchboards, lighting and repairs for homes and small shops, usually within two days.';
+  const ITEMS = [
+    { id: 'photos', n: 'Photos of your work', do: 'Add photos', g: 20, why: 'Customers see what you do before they call.' },
+    { id: 'about', n: 'Description', do: 'Write a description', g: 15, why: 'Two sentences on what you do and where.' },
+    { id: 'services', n: 'Services and prices', do: 'Add a service', g: 10, why: 'You turn up when somebody searches for it.' },
+    { id: 'licence', n: 'Licence number', do: 'Add your licence', g: 10, why: 'Shown with a “Licensed” mark.' },
+    { id: 'logo', n: 'Logo', do: 'Add your logo', g: 5, why: 'Shown beside your name.' },
+    { id: 'name', n: 'Name and trade', g: 20 }, { id: 'phone', n: 'Phone', g: 10 }, { id: 'area', n: 'Area you work in', g: 10 }];
+  let v, open, hidden, tmp;
+  const has = (i) => v[i.id] && (i.id !== 'photos' || v.photos.length >= 3), counts = () => ITEMS.filter((i) => v[i.id] !== 'no');
+  const pct = () => { const c = counts(); return Math.round(100 * c.filter(has).reduce((s, i) => s + i.g, 0) / c.reduce((s, i) => s + i.g, 0)); };
+  const gain = (i) => Math.round(100 * i.g / counts().reduce((s, x) => s + x.g, 0)), left = () => counts().filter((i) => !has(i)).sort((a, b) => b.g - a.g);
+  const C = 2 * Math.PI * 38; let shown = 0;
+  function ring(p, inner) { const a = (NEED / 100) * 2 * Math.PI - Math.PI / 2, q = (r) => `${44 + r * Math.cos(a)} ${44 + r * Math.sin(a)}`; return `<div class="ring" role="img" aria-label="${p}% complete. Customers find you from ${NEED}%."><svg viewBox="0 0 88 88"><circle class="t" cx="44" cy="44" r="38"/><circle class="v" cx="44" cy="44" r="38" transform="rotate(-90 44 44)" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - shown / 100)}" data-p="${p}"/>${p < NEED ? `<path class="m" d="M${q(33)}L${q(43)}"/>` : ''}</svg>${inner}</div>`; }
+  const turn = () => { const p = pct(); document.body.offsetWidth; requestAnimationFrame(() => document.querySelectorAll('.ring .v').forEach((c) => { c.style.strokeDashoffset = C * (1 - c.dataset.p / 100); })); shown = p; };
+  function meter() {
+    const p = pct(), l = left(), [n, ...more] = l, on = p >= NEED;
+    $('meter').innerHTML = `<div class="meter__top">${ring(p, `<b>${p}%</b>`)}<div><h2>${l.length ? (on ? 'Customers can find you' : 'Not listed yet') : 'Your profile is complete'}</h2><p>${l.length ? (on ? 'You are in the directory for Preston. The rest helps them choose you.' : `From ${NEED}% customers in Preston can find you. ${NEED - p}% to go.`) : 'You are in the directory for Preston. This card goes away tomorrow.'}</p></div></div>
+      ${n ? `<div class="nxt"><h3><span>Next: ${n.n.toLowerCase()}</span><span class="gain">+${gain(n)}%</span></h3><p>${n.why}</p><button class="ui-btn ui-btn--primary ui-btn--block" data-open="${n.id}" id="nx">${n.do}</button></div>` : '<div class="nxt"><button class="ui-btn ui-btn--block" id="view">See it as a customer</button></div>'}
+      ${more.length ? `<ul class="rest" aria-label="Also missing">${more.map((i) => `<li><button data-open="${i.id}"><span>${i.n}</span><span class="gain">+${gain(i)}%</span></button></li>`).join('')}</ul>` : ''}`; turn();
+  }
+  const field = (id, label, val, hint, more = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${E(val)}" autocomplete="off" aria-describedby="${id}-h" ${more}><p class="ui-help" id="${id}-h">${hint}</p></div>`;
+  const EDIT = {
+    photos: () => `<div><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop photos here</b><span>or choose files. Three are enough.</span><input type="file" id="e-file" accept="image/*" multiple aria-label="Choose photos"></label><div class="pics">${tmp.join('')}</div><p class="ui-help" id="e-n" style="margin:8px 0 0">${Math.min(tmp.length, 3)} of 3 photos</p></div><button class="ui-btn" type="button" id="e-sample" style="justify-self:start">Use sample photos</button>`,
+    about: () => `<div class="ui-field"><label class="ui-label" for="e-a">What do you do, and where?</label><textarea class="ui-textarea" id="e-a" rows="4" maxlength="400" aria-describedby="e-a-h">${E(v.about || '')}</textarea><p class="ui-help" id="e-a-h"></p></div>`,
+    services: () => `<div class="ui-fields"><div class="is-half">${field('e-s', 'Service', v.services?.n ?? '', 'Such as Switchboard repair')}</div><div class="ui-field is-half"><label class="ui-label" for="e-p">Price from</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="e-p" inputmode="decimal" value="${E(v.services?.p ?? '')}"></div></div></div>`,
+    licence: () => `${field('e-l', 'Licence number', v.licence && v.licence !== 'no' ? v.licence : '', 'As it is on your card, such as REC-20418')}<button class="ui-btn ui-btn--link" type="button" id="e-no" style="justify-self:start">My trade needs no licence</button>`,
+    logo: () => `<label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Choose a logo</b><span>PNG, JPG or SVG</span><input type="file" id="e-logo" accept="image/*" aria-label="Choose a logo"></label><button class="ui-btn" type="button" id="e-slogo" style="justify-self:start">Use a sample logo</button>`,
+    phone: () => field('e-l', 'Phone', v.phone || '', 'Customers see this number', 'inputmode="tel"'), area: () => field('e-l', 'Area you work in', v.area || '', 'Suburb and distance') };
+  const VAL = { photos: () => `<div class="pics">${v.photos.join('')}</div>${v.photos.length < 3 ? `<p class="none">${v.photos.length} of 3 photos. Add ${3 - v.photos.length} more to count.</p>` : ''}`, about: () => `<p class="val">${E(v.about)}</p>`, services: () => `<p class="val">${E(v.services.n)}${v.services.p ? `, from $${E(v.services.p)}` : ''}</p>`, licence: () => `<p class="val">${v.licence === 'no' ? 'Not needed in your trade' : E(v.licence)}</p>` };
+  function page() {
+    const p = pct(); $('who').innerHTML = `<span class="logo">${v.logo || 'BE'}</span><div><h2>Brightwater Electrical</h2><p>Electrician</p></div>${p >= NEED ? `<span class="ui-badge ui-badge--good">Listed</span>` : '<span class="ui-badge">Not listed yet</span>'}`;
+    $('parts').innerHTML = ['photos', 'about', 'services', 'licence', 'logo', 'phone', 'area'].map((id) => { const i = ITEMS.find((x) => x.id === id), full = v[id] && (id !== 'photos' || v.photos.length), ed = open === id;
+      return `<section class="part" id="p-${id}"><div class="part__h"><h3>${i.n}</h3>${ed ? '' : `<button class="ui-btn ui-btn--sm" data-open="${id}" aria-label="${full ? 'Edit' : 'Add'}: ${i.n}">${full ? 'Edit' : 'Add'}</button>`}</div>${ed ? `<form novalidate data-f="${id}">${EDIT[id]()}<p class="ui-error" id="e-err" role="alert" hidden>${I('alert', 'sm')}<span></span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" id="e-x">Cancel</button>${full ? `<button class="ui-btn ui-btn--danger-quiet" type="button" id="e-rm">Remove</button>` : ''}</div></form>` : full ? (VAL[id]?.() ?? (id === 'logo' ? '<p class="val">Shown beside your name</p>' : `<p class="val">${E(v[id])}</p>`)) : '<p class="none">Not added yet</p>'}</section>`; }).join('');
+    if (open === 'about') long();
+  }
+  const long = () => { const n = $('e-a').value.trim().length; $('e-a-h').textContent = n >= 60 ? 'Good length.' : `${n} of at least 60 characters`; };
+  const all = () => { page(); meter(); };
+  function edit(id) { open = id; tmp = [...(v.photos || [])]; $('home').hidden = true; $('prof').hidden = false; page(); const s = $('p-' + id); s.scrollIntoView({ block: 'nearest' }); (s.querySelector('input:not([type=file]), textarea') ?? s.querySelector('input'))?.focus(); }
+  function done(id, was, said) {
+    const p = pct(); open = null; all(); $('p-' + id).querySelector('[data-open]').focus({ preventScroll: true }); if (p === was) return ui.toast(said ?? 'Saved');
+    const n = left()[0], up = was < NEED && p >= NEED; ui.toast(up ? `${p}% complete. Customers can find you now.` : p === 100 ? 'Your profile is complete' : `${p}% complete${p < NEED ? `, ${NEED - p}% to go` : ''}`, { kind: up || p === 100 ? 'good' : undefined, ...(n ? { action: `Next: ${n.n.toLowerCase()}`, onAction: () => edit(n.id) } : {}) });
+  }
+  const no = (t, el) => { $('e-err').hidden = false; $('e-err').querySelector('span').textContent = t; el?.setAttribute('aria-invalid', 'true'); el?.focus(); };
+  const readPics = (files, then) => Promise.all([...files].filter((f) => f.type.startsWith('image/')).map((f) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(`<img src="${r.result}" alt="">`); r.readAsDataURL(f); }))).then(then);
+  function home() { const p = pct(), n = left()[0]; $('home').hidden = false; $('prof').hidden = true; $('hc').hidden = hidden || !n; if (n) $('hc').innerHTML = `${ring(p, '<span class="ui-avatar ui-avatar--1">BE</span>')}<div><h2>Your profile is ${p}% complete</h2><p>Next: ${n.n.toLowerCase()}, +${gain(n)}%. From ${NEED}% customers can find you.</p></div><div class="acts"><button class="ui-btn" id="later">Not now</button><button class="ui-btn ui-btn--primary" data-open="${n.id}">${n.do}</button></div>`; turn(); }
+  $('parts').addEventListener('submit', (e) => {
+    e.preventDefault(); const id = e.target.dataset.f, was = pct();
+    if (id === 'photos') { if (!tmp.length) return no('Choose at least one photo', $('e-file')); v.photos = tmp; }
+    if (id === 'about') { const t = $('e-a').value.trim(); if (t.length < 60) return no(`Write a little more: ${60 - t.length} characters to go`, $('e-a')); v.about = t; }
+    if (id === 'services') { const n = $('e-s').value.trim(), p = $('e-p').value.trim(); if (!n) return no('Name the service', $('e-s')); if (p && !/^\d[\d,]*(\.\d{1,2})?$/.test(p)) return no('Write the price as a number, such as 180', $('e-p')); v.services = { n, p }; }
+    if (['licence', 'phone', 'area'].includes(id)) { const t = $('e-l').value.trim(); if (!t) return no({ licence: 'Enter the number, or say that you need none', phone: 'Enter a phone number', area: 'Enter a suburb' }[id], $('e-l')); v[id] = t; }
+    if (id === 'logo') return no('Choose a file first', $('e-logo')); done(id, was);
+  });
+  $('parts').addEventListener('input', (e) => { if (e.target.type === 'file') return; e.target.removeAttribute('aria-invalid'); $('e-err').hidden = true; if (e.target.id === 'e-a') long(); });
+  $('parts').addEventListener('change', (e) => { if (e.target.id === 'e-file') readPics(e.target.files, (p) => { if (!p.length) return no('Those are not pictures. Choose JPG or PNG files', $('e-file')); tmp = [...tmp, ...p].slice(0, 9); page(); $('e-file').focus(); }); if (e.target.id === 'e-logo') readPics(e.target.files, (p) => { if (!p.length) return no('That is not a picture. Choose a PNG or JPG file', $('e-logo')); const was = pct(); v.logo = p[0]; done('logo', was); }); });
+  $('parts').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); shut(); } });
+  const shut = () => { const id = open; open = null; page(); $('p-' + id).querySelector('[data-open]').focus(); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) return edit(b.dataset.open); const was = pct();
+    if (b.id === 'e-x') shut(); if (b.id === 'e-sample') { tmp = [0, 1, 2].map(PIC); page(); $('parts').querySelector('form .ui-btn--primary').focus(); } if (b.id === 'e-slogo') { v.logo = LOGO; done('logo', was); }
+    if (b.id === 'e-no') { v.licence = 'no'; done('licence', was); }
+    if (b.id === 'e-rm') { const id = open, old = v[id]; v[id] = null; open = null; all(); const p = pct(); $('p-' + id).querySelector('[data-open]').focus(); ui.toast(was >= NEED && p < NEED ? `Removed. At ${p}% customers no longer find you.` : `Removed, ${p}% complete`, { kind: was >= NEED && p < NEED ? 'warn' : undefined, ms: 10000, action: 'Undo', onAction() { v[id] = old; all(); $('p-' + id).querySelector('[data-open]').focus(); } }); }
+    if (b.id === 'later') { hidden = true; home(); $('home').querySelector('h1').focus(); ui.toast('We ask again in two weeks', { action: 'Undo', onAction() { hidden = false; home(); } }); }
+    if (b.id === 'view') ui.toast('Your page in the directory opens here');
+  });
+  function start(s) { v = { name: 'x', phone: '(03) 5550 4417', area: 'Preston, up to 15 km' }; open = null; hidden = false; shown = 0;
+    if (s === 'listed' || s === 'complete') { v.photos = [0, 1, 2].map(PIC); v.about = ABOUT; } if (s === 'complete') Object.assign(v, { services: { n: 'Switchboard repair', p: '180' }, licence: 'REC-20418', logo: LOGO });
+    $('home').hidden = true; $('prof').hidden = false; if (s === 'on-home') return home(); all(); if (s === 'adding') edit('about'); }
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

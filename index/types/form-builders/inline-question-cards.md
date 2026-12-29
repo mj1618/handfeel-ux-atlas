@@ -3,7 +3,7 @@
 
 Press a question and it opens as a card where you edit everything about it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-ups, enquiries, surveys and internal requests made by people who do it a few times a year.
@@ -89,4 +89,5 @@ The same cards at full width. The kind of answer goes under the question, the co
 - [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
 - [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
+- Alternative to [Publish and share a form](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/publish-a-form.md): Link, QR code or website code, when it opens and closes, and what people see now.
 - Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.

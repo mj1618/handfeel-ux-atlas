@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late orders by supplier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .bud { display: grid; gap: 8px; } .meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .meter span { flex: none; width: var(--v); } .meter .m1 { background: var(--text-muted); } .meter .m2 { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .meter .m3 { background: var(--primary); } .meter .m3.is-over { background: var(--bad); }
+  /* ---- this option ---- */
+  .wrap { max-width: 1240px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; } .two > * { min-width: 0; } .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; } .tools .ui-select { width: 210px; }
+  .sup { border: 1px solid var(--line); border-radius: var(--r-lg); margin-bottom: 16px; overflow: clip; } .sup.is { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); } .sup__h { display: flex; align-items: center; gap: 12px; padding: 12px 16px; } .sup__h h2 { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .sup__h > div { flex: 1; min-width: 0; }
+  .ln { display: grid; grid-template-columns: 20px minmax(0, 1fr) 96px 150px; gap: 14px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); } .ln b { font-weight: var(--fw-medium); } .ln .late { text-align: right; } .ln .nd .ui-control { width: 100%; } .hd { font-size: var(--fs-13); color: var(--text-muted); padding-block: 4px; }
+  .mail { scroll-margin-top: 76px; position: sticky; top: 84px; display: grid; gap: 14px; } .mail textarea { min-height: 268px; } .to { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .to span { overflow-wrap: anywhere; }
+  @media (max-width: 980px) { .two { grid-template-columns: minmax(0, 1fr); } .mail { position: static; padding: 0; } } @media (max-width: 560px) { .hd { display: none; } .ln { grid-template-columns: 20px minmax(0, 1fr) auto; } .ln .nd { grid-column: 2 / -1; display: grid; grid-template-columns: auto minmax(0, 170px); gap: 12px; align-items: center; } .nd .m { display: inline; } .sup__h { flex-wrap: wrap; } .tools .ui-select { width: 100%; } } @media (min-width: 561px) { .m { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Late supplier orders</h1></header>
+<main class="wrap"><div class="two" id="two"><section aria-label="Late orders"><div class="tools"><p id="n"></p><span class="ui-select"><select id="min" aria-label="How late"><option value="1">1 day late or more</option><option value="7">7 days late or more</option><option value="14">14 days late or more</option></select></span></div><div id="list"></div></section><aside class="mail" id="mail" aria-labelledby="ml-h"></aside></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No late orders</h3><p id="none-p">The next delivery is due on 30 Dec from Paperbark Office Supplies.</p></div></main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the company: Fieldhouse IT, 34 people. Imogen Kerr looks after the money, Ludmila Novak runs it, Theo Brandt leads support */
+  const SUPPLIERS = [
+    { id: 'kestrel', name: 'Kestrel Components', does: 'Computers and parts', person: 'Dana Whitlock', mail: 'orders@kestrel.example', phone: '03 5550 0177', terms: '14 days', spent: 48230, open: 3, onTime: 71, of: 24, last: '2026-12-14', buys: [['Laptop, 14 inch', 1890], ['Laptop dock', 289], ['Memory, 32 GB', 164], ['Monitor, 27 inch', 449]], since: 2021 },
+    { id: 'paper', name: 'Paperbark Office Supplies', does: 'Office supplies', person: 'Sunil Rao', mail: 'hello@paperbark.example', phone: '03 5550 0121', terms: '30 days', spent: 6114, open: 1, onTime: 96, of: 25, last: '2026-12-18', buys: [['Printer toner', 128], ['Paper, box of 5', 42], ['Desk chair', 389], ['Standing desk', 720]], since: 2019 },
+    { id: 'vicfreight', name: 'Victorian Metropolitan Freight and Courier Cooperative Limited', does: 'Couriers', person: 'Bernadette Fitzsimmons-Lau', mail: 'bookings@vmfreight.example', phone: '03 5550 0164', terms: '7 days', spent: 9870, open: 0, onTime: 88, of: 112, last: '2026-12-22', buys: [['Same-day parcel', 34], ['Pallet, metro', 145]], since: 2020 },
+    { id: 'ash', name: 'Ashgrove Electrical', does: 'Cabling and electricians', person: 'Milo Pasternak', mail: '', phone: '03 5550 0109', terms: 'On receipt', spent: 13420, open: 1, onTime: 83, of: 6, last: '2026-12-02', paper: ['Insurance certificate', '2026-12-12'], buys: [['Electrician, per hour', 118], ['Network cabinet, 12 units', 640]], since: 2023 },
+    { id: 'stack', name: 'Stackline Software', does: 'Software', person: 'Support desk', mail: 'billing@stackline.example', phone: '', terms: 'Card, monthly', spent: 27600, open: 0, onTime: null, of: 0, last: '2026-12-10', buys: [['Remote support licence, per seat', 31], ['Backup, per server', 58]], since: 2022 },
+    { id: 'harbour', name: 'Harbour Cleaning', does: 'Cleaning', person: 'Rosa Lindqvist', mail: 'office@harbourclean.example', phone: '03 5550 0142', terms: '14 days', spent: 7920, open: 0, onTime: 100, of: 12, last: '2026-12-04', buys: [['Office clean, per week', 152]], since: 2024 },
+    { id: 'blue', name: 'Bluegum Insurance', does: 'Insurance', person: 'Hugh Tran', mail: 'accounts@bluegum.example', phone: '03 5550 0190', terms: '30 days', spent: 14880, open: 0, onTime: null, of: 0, last: '2026-12-01', buys: [['Business insurance, per month', 1240]], since: 2018 }
+  ];
+  const plain = (n) => Number.isInteger(n) ? money(n).replace('.00', '') : money(n);
+
+  /* ---- this option ---- */
+  /* order lines past the promised day. asked: reminders already sent */
+  const LATE = [
+    { po: 'PO-0412', s: 'kestrel', item: 'Laptop, 14 inch', q: 4, due: '2026-12-14', asked: ['2026-12-16', '2026-12-21'], for: 'New support team, starts 4 January' },
+    { po: 'PO-0419', s: 'kestrel', item: 'Laptop dock', q: 4, due: '2026-12-18', asked: ['2026-12-21'], for: 'New support team, starts 4 January' },
+    { po: 'PO-0427', s: 'kestrel', item: 'Memory, 32 GB', q: 10, due: '2026-12-23', asked: [], for: 'Stock' },
+    { po: 'PO-0424', s: 'paper', item: 'Standing desk', q: 2, due: '2026-12-21', asked: [], for: 'Reception' },
+    { po: 'PO-0408', s: 'ash', item: 'Network cabinet, 12 units', q: 1, due: '2026-12-11', asked: ['2026-12-14'], for: 'Hartwell Dental, job 2231' }];
+  const DAYSLATE = (iso) => Math.round((D.today() - D.fromIso(iso)) / 864e5), sup = (id) => SUPPLIERS.find((s) => s.id === id);
+  let rows = LATE.map((r) => ({ ...r, on: true, now: '' })), cur = 'kestrel', min = 1, sent = {}, text = {};
+  const live = () => rows.filter((r) => !r.now && DAYSLATE(r.due) >= min), of = (id) => live().filter((r) => r.s === id), ids = () => [...new Set(live().map((r) => r.s))].sort((a, b) => of(b).length - of(a).length || of(a)[0].due.localeCompare(of(b)[0].due));
+  const told = (id) => { const s = sup(id), r = of(id).filter((x) => x.on), again = r.some((x) => x.asked.length); return `Hello ${s.person.split(' ')[0]},\n\n${r.length > 1 ? 'these orders have' : 'this order has'} not arrived yet:\n\n${r.map((x) => `${x.po}: ${x.q} × ${x.item}, promised for ${day(x.due)}`).join('\n')}\n\nPlease tell us the day each one will be here${again ? '. We asked before and need an answer by tomorrow, or we have to buy elsewhere' : ''}.\n\nRegards,\nTheo Brandt, Fieldhouse IT`; };
+  const askedText = (r) => r.asked.length ? `Asked ${r.asked.length > 1 ? `${r.asked.length} times, last ` : ''}${r.asked.at(-1) === '2026-12-28' ? 'today' : day(r.asked.at(-1))}` : 'Not asked yet';
+  function list() {
+    const g = ids(), n = live().length; by('two').hidden = !n && min === 1; by('none').hidden = !(!n && min === 1); by('n').textContent = n ? `${plural(n, 'order')} late, from ${plural(g.length, 'supplier')}` : ''; if (g.length && !g.includes(cur)) cur = g[0];
+    by('list').innerHTML = g.map((id) => { const s = sup(id); return `<article class="sup${id === cur ? ' is' : ''}" data-s="${id}"><div class="sup__h"><div><h2>${esc(s.name)}</h2><p class="ui-small ui-muted">${plural(of(id).length, 'late order')}${s.onTime < 80 ? `, ${s.onTime}% on time this year` : ''}</p></div>${sent[id] ? `<span class="ui-status ui-status--done">${s.mail ? 'Sent today' : 'Called today'}</span>` : `<button class="ui-btn" type="button" data-write aria-pressed="${id === cur}">${s.mail ? 'Write to them' : 'Call them'}</button>`}</div><div class="ln hd" aria-hidden="true"><span></span><span>Order</span><span class="late">Late</span><span>New date</span></div>${of(id).map((r) => `<div class="ln" data-po="${r.po}"><input class="ui-check" type="checkbox" ${r.on ? 'checked' : ''} aria-label="Ask about ${r.po}, ${esc(r.item)}"><div><b>${r.q} × ${esc(r.item)}</b><div class="ui-small ui-muted">${r.po}, for ${esc(r.for[0] === 'N' ? r.for[0].toLowerCase() + r.for.slice(1) : r.for === 'Stock' ? 'stock' : r.for)}</div><div class="ui-small ui-muted">${askedText(r)}</div></div><div class="late ui-num${DAYSLATE(r.due) >= 7 ? ' bad' : ''}">${plural(DAYSLATE(r.due), 'day')}</div><div class="nd"><span class="m ui-small ui-muted">New date</span><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" data-min="2026-12-28" placeholder="Such as fri" aria-label="New date for ${r.po}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>`).join('')}</article>`; }).join('') || '<p class="ui-muted" style="padding:24px 0">Nothing is that late.</p>'; mail();
+  }
+  function mail() {
+    const s = sup(cur), r = of(cur).filter((x) => x.on), m = by('mail'); m.hidden = !live().length; if (m.hidden) return;
+    m.innerHTML = sent[cur] ? `<h2 class="h" id="ml-h" tabindex="-1">${s.mail ? 'Message sent' : 'Call noted'}</h2><p>${s.mail ? `To ${esc(s.person)} at 10:24 am, about ${plural(sent[cur], 'order')}. Type the new dates in the list when the answer comes.` : `With ${esc(s.person)}, about ${plural(sent[cur], 'order')}.`}</p>${ids().some((i) => !sent[i]) ? `<div><button class="ui-btn ui-btn--primary" type="button" id="next">Next: ${esc(sup(ids().find((i) => !sent[i])).name)}</button></div>` : '<p class="ui-muted">Every supplier with late orders has been asked today.</p>'}`
+      : s.mail ? `<h2 class="h" id="ml-h" tabindex="-1">One message about ${plural(r.length, 'order')}</h2><div class="to"><span>To ${esc(s.person)}</span><span class="ui-small ui-muted">${s.mail}</span></div><div class="ui-field"><label class="ui-label" for="tx">Message</label><textarea class="ui-textarea" id="tx">${esc(text[cur] ?? told(cur))}</textarea>${text[cur] !== undefined ? '<p class="ui-help">You changed the text, so ticks no longer change it. <button class="ui-link" type="button" id="fresh">Write it again</button></p>' : ''}</div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send" ${r.length ? '' : 'disabled'}>${r.length ? `Send about ${plural(r.length, 'order')}` : 'Tick an order first'}</button>`
+      : `<h2 class="h" id="ml-h" tabindex="-1">Call about ${plural(r.length, 'order')}</h2><p>${esc(s.name)} has no email address.</p><p><a class="ui-link" href="tel:${s.phone.replace(/ /g, '')}" style="font-size:var(--fs-20)">${s.phone}</a><br><span class="ui-muted">${esc(s.person)}</span></p><ul style="margin:0;padding-left:20px">${r.map((x) => `<li>${x.q} × ${esc(x.item)}, promised for ${day(x.due)}</li>`).join('')}</ul><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send" ${r.length ? '' : 'disabled'}>I called them</button>`;
+  }
+  const pick = (id) => { cur = id; $$('.sup').forEach((x) => { x.classList.toggle('is', x.dataset.s === id); $('[data-write]', x)?.setAttribute('aria-pressed', x.dataset.s === id); }); mail(); by('mail').scrollIntoView({ block: innerWidth > 980 ? 'nearest' : 'start' }); focusOn(by('ml-h')); };
+  by('list').addEventListener('click', (e) => { const b = e.target.closest('[data-write]'); if (b) pick(b.closest('.sup').dataset.s); });
+  by('list').addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const r = rows.find((x) => x.po === e.target.closest('.ln').dataset.po); r.on = e.target.checked; if (cur !== r.s) { cur = r.s; $$('.sup').forEach((x) => x.classList.toggle('is', x.dataset.s === cur)); } mail(); });
+  by('list').addEventListener('ui:change', (e) => { const l = e.target.closest('.ln'), v = e.detail.value; if (!l || !v) return; const r = rows.find((x) => x.po === l.dataset.po); r.now = v; list(); focusOn($('[data-write]') ?? by('n')); ui.toast(`${r.po} now expected ${day(v)}. ${r.for === 'Stock' ? '' : `${r.for.split(',')[0]} is told.`}`, { action: 'Undo', ms: 10000, onAction() { r.now = ''; list(); } }); });
+  by('mail').addEventListener('input', (e) => { if (e.target.id === 'tx') text[cur] = e.target.value; });
+  by('mail').addEventListener('click', (e) => { if (e.target.closest('#fresh')) { delete text[cur]; mail(); by('tx').focus(); } if (e.target.closest('#next')) pick(ids().find((i) => !sent[i])); if (e.target.closest('#send')) { const id = cur, r = of(id).filter((x) => x.on), was = r.map((x) => x.asked); r.forEach((x) => { x.asked = [...x.asked, '2026-12-28']; }); sent[id] = r.length; list(); ui.settle(by('mail')); focusOn(by('ml-h')); ui.toast(sup(id).mail ? `Sent to ${sup(id).name}` : 'Call noted', { action: 'Undo', ms: 10000, onAction() { r.forEach((x, i) => { x.asked = was[i]; }); delete sent[id]; cur = id; list(); } }); } });
+  by('min').addEventListener('change', (e) => { min = Number(e.target.value); list(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'none') rows = []; if (s === 'no-email') cur = 'ash'; if (s === 'sent') { of('kestrel').forEach((r) => { r.asked = [...r.asked, '2026-12-28']; }); sent.kestrel = 3; } list(); });
+}
+</script>
+</body>
+</html>

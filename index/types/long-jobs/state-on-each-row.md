@@ -102,6 +102,7 @@ Each row is a card: name and amount, below it the state with its button. The hea
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
 - [Order list with progress bars](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ui-library/index/types/free-tool-pages/batch-converter.md) in Free tool pages: Drop a pile of files; each has its own row, its own state and its own download.
 
 ## Tested by agents, not by people
 

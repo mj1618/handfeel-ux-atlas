@@ -3,7 +3,7 @@
 
 Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things given out for days: hotel rooms, holiday homes, loan and hire cars, equipment, studios.
@@ -101,5 +101,6 @@ Rows become a list: name, status (“Out until Tue 29 Dec, 5 pm”) and a thin l
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+- Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/all-day-row-and-now-line.md) in Calendar toolbar, mini calendar and events: Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 - Alternative to [Project timeline by team](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
 - Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.

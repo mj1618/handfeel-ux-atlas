@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social media calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .net { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in oklab, var(--n) 22%, var(--surface)); color: var(--text); font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-strong); }
+  .wrap { --w: 1320px; }
+  .nav { display: flex; align-items: center; gap: 4px; } .nav b { min-width: 172px; font-weight: var(--fw-medium); }
+  .cal { display: grid; grid-template-columns: 112px repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .cal > * { border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-width: 0; } .cal > .d { border-top: 0; padding: 10px; font-size: var(--fs-13); line-height: 18px; } .cal > :nth-child(8n+1) { border-left: 0; } .d b { display: block; font-size: var(--fs-14); font-weight: var(--fw-strong); } .d.is-now b { color: var(--accent); } .d small { font-size: var(--fs-12); color: var(--text-muted); }
+  .lane { display: flex; gap: 8px; align-items: center; align-self: stretch; padding: 10px; font-weight: var(--fw-medium); background: var(--surface); align-items: flex-start; }
+  .cell { position: relative; min-height: 88px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-content: start; } .cell.is-past { background: var(--surface-2); } .is-over { background: var(--wash-accent) !important; outline: 2px solid var(--accent); outline-offset: -2px; }
+  .plus { min-height: 28px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: pointer; opacity: 0; display: grid; place-items: center; width: 100%; } .plus:focus-visible, .cell:hover .plus { opacity: 1; } .plus:hover { background: var(--wash-2); }
+  .p { display: block; width: 100%; padding: 6px 7px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font: inherit; font-size: var(--fs-13); line-height: 18px; color: inherit; text-align: left; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .p:hover { border-color: var(--text-muted); } .p .im { display: block; height: 44px; margin-bottom: 5px; border-radius: 4px; overflow: hidden; pointer-events: none; } .p .tm { display: flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: var(--fs-12); } .p .tx { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .p.is-sent { background: none; border-color: transparent; cursor: pointer; } .p.is-draft { border-style: dashed; } .p.is-failed { border-color: var(--bad); } .p.is-failed .tm { color: var(--bad); font-weight: var(--fw-medium); } .is-drag { visibility: hidden; } .ghost { position: fixed; top: 0; left: 0; z-index: 99; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; }
+  .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .month > * { min-width: 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); } .month > :nth-child(7n+1) { border-left: 0; } .month > .d { border-top: 0; padding: 8px 10px; color: var(--text-muted); }
+  .m { min-height: 104px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; align-content: start; } .m > .num { font-size: var(--fs-13); padding: 2px 4px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 4px; justify-self: start; font-family: inherit; } .m.is-off { background: var(--surface-2); } .m.is-now .num { color: var(--accent); font-weight: var(--fw-strong); } .m .p { padding: 2px 5px; display: flex; gap: 5px; align-items: center; } .m .p .tx { display: block; white-space: nowrap; text-overflow: ellipsis; } .m .net { width: 16px; height: 16px; border-radius: 4px; }
+  .tray { margin-top: var(--sp-5); padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface-2); } .tray__in { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; align-items: start; margin-top: 8px; }
+  .days { display: none; } .day h2 { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 6px; } .day h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .day .p { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 12px; padding: 8px; margin-bottom: 8px; } .day .p .im { grid-row: 1 / 3; height: 52px; margin: 0; } .day .p:not(:has(.im)) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 860px) { .cal { display: none; } .days { display: block; } .head .nav { flex: 1 1 100%; justify-content: space-between; } .m { min-height: 58px; } .m .p, .m .more { display: none; } .m .dots { display: flex !important; } .m .num { min-height: 28px; } .month .d { padding: 6px 0; text-align: center; } }
+  .m .dots { display: none; gap: 3px; flex-wrap: wrap; padding: 0 3px; } .m .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--n); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="p-shop" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 78%, oklch(0.27 0.03 250))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 45%, oklch(0.27 0.03 250))" d="M14 24h92v78H14z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 45%, oklch(0.99 0.003 90))" d="M22 52h34v38H22zM64 52h18v50H64zM88 52h12v38H88z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M14 34h92l4 14H10z"/><path fill="oklch(0.99 0.003 90)" d="M28 34h12l-1 14H26zM54 34h12l1 14H53zM80 34h12l3 14H82z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 60%, oklch(0.27 0.03 250))" d="M29 90V74h8v16zM43 90V68q4-7 8 0v22z"/><path fill="color-mix(in oklab, oklch(0.27 0.03 250) 70%, oklch(0.53 0.1 240))" d="M0 102h120v18H0z"/><circle cx="103" cy="13" r="5" fill="color-mix(in oklab, oklch(0.72 0.08 285) 30%, oklch(0.99 0.003 90))"/></symbol>
+  <symbol id="p-vase" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 24%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 48%, oklch(0.99 0.003 90))" d="M0 88h120v32H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 70%, oklch(0.99 0.003 90))" d="M34 98q-14-22 4-38V48h14v12q18 16 4 38z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 72%, oklch(0.99 0.003 90))" d="M70 100V72q0-10 12-10t12 10v28z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.5 0.11 145) 80%, oklch(0.27 0.03 250))" stroke-width="2.5" d="M45 48q-4-20-14-28M45 48q2-22 12-32M45 48V14"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M26 14q10 0 8 12-10-2-8-12zM60 10q2 10-7 13-2-11 7-13zM45 4q7 7 0 14-7-7 0-14z"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+  <symbol id="p-chair" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 22%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 44%, oklch(0.99 0.003 90))" d="M0 92h120v28H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 50%, oklch(0.27 0.03 250))" stroke-width="5" stroke-linecap="round" d="M40 72l-7 34M80 72l7 34M46 72l-2 26M74 72l2 26"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 72%, oklch(0.99 0.003 90))" d="M36 22q24-8 48 0l-4 40H40z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 58%, oklch(0.27 0.03 250))" d="M32 60h56v12H32z"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 20%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 40%, oklch(0.99 0.003 90))" d="M0 94h120v26H0z"/><path fill="color-mix(in oklab, oklch(0.5 0.11 145) 76%, oklch(0.99 0.003 90))" d="M58 74Q22 66 24 30q34 6 34 44zM62 74q36-8 34-46-34 8-34 46zM60 70Q44 40 60 10q16 30 0 60z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 74%, oklch(0.99 0.003 90))" d="M40 72h40l-6 34H46z"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <div class="head"><h1>Social calendar</h1><div class="nav"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><b id="when" aria-live="polite"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Later"><i data-ui-icon="chevron-right"></i></button></div><span class="ui-segment" id="view" role="group" aria-label="View"><button data-value="week" aria-pressed="true">Week</button><button data-value="month" aria-pressed="false">Month</button></span><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New post</button></div>
+  <div class="ui-alert ui-alert--bad" id="fail" hidden style="margin-bottom:16px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">1 post did not go out</p><p>Lumo asks you to sign in again. The next Lumo posts wait too.</p></div><button class="ui-btn ui-btn--sm" id="again">Sign in to Lumo</button></div>
+  <div id="cal"></div>
+  <section class="tray" id="tray" aria-label="Drafts without a day"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields">
+  <div class="ui-field"><label class="ui-label" for="e-tx">Text</label><textarea class="ui-textarea" id="e-tx" rows="3" autofocus></textarea></div>
+  <div class="ui-field"><label class="ui-label" for="e-n">Network</label><span class="ui-select"><select id="e-n"></select></span></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="e-d">Day</label><div class="ui-control" data-ui-date id="e-db"><input class="ui-input" id="e-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="e-h">Time</label><span class="ui-select"><select id="e-h"></select></span><p class="ui-help" id="e-best"></p></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" value="del" id="e-del">Delete</button><button class="ui-btn" value="copy" id="e-copy">Repeat next week</button><button class="ui-btn ui-btn--primary" value="ok">Save</button></div></form></dialog>
+<script>
+(() => {
+  const PICS = { shop: 'Our shop window in the evening', vase: 'Two stoneware vases with branches', lamp: 'Table lamp throwing warm light', mug: 'A large and a small mug', chair: 'Blue reading chair', plant: 'Rubber plant in a clay pot' };
+  const pic = (k, alt) => `<svg class="pic" ${alt === '' ? 'aria-hidden="true"' : `role="img" aria-label="${ui.escape(alt || PICS[k])}"`}><use href="#p-${k}"/></svg>`;
+  const esc = ui.escape, $ = (id) => document.getElementById(id), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // four invented networks: name, what it is, letters allowed, colour
+  const NETS = { lumo: ['Lumo', 'Photos', 2200, 5], quip: ['Quip', 'Short posts', 300, 1], guild: ['Guild', 'Work', 3000, 3], plaza: ['Plaza', 'Neighbourhood', 5000, 2] };
+  const mark = (n) => `<span class="net" style="--n:var(--c${NETS[n][3]})" aria-hidden="true">${NETS[n][0][0]}</span>`;
+  // press and move with a mouse, press and hold with a finger; the drop place is what lies under the pointer
+  function drags(root, { item, spot, drop }) {
+    let d = null;
+    const stop = (ok) => { if (!d) return; const x = d; d = null; clearTimeout(x.t); if (x.ghost) { x.ghost.remove(); x.el.classList.remove('is-drag'); if (x.over) x.over.classList.remove('is-over'); const eat = (e) => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 0); if (ok && x.over) drop(x.el, x.over); } };
+    const lift = () => { const r = d.el.getBoundingClientRect(), g = d.el.cloneNode(true); g.className += ' ghost'; g.style.width = `${r.width}px`; g.removeAttribute('id'); document.body.append(g); d.ghost = g; d.dx = d.x - r.left; d.dy = d.y - r.top; d.el.classList.add('is-drag'); move(d.x, d.y); };
+    const move = (x, y) => { d.ghost.style.transform = `translate(${x - d.dx}px, ${y - d.dy}px)`; const under = document.elementFromPoint(x, y), o = under && under.closest(spot); if (o !== d.over) { if (d.over) d.over.classList.remove('is-over'); if (o) o.classList.add('is-over'); d.over = o; } };
+    root.addEventListener('pointerdown', (e) => { const el = e.target.closest(item); if (!el || e.button || el.dataset.fixed !== undefined || e.target.closest('[data-nodrag]')) return; d = { el, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' }; if (d.touch) d.t = setTimeout(() => d && lift(), 350); });
+    addEventListener('pointermove', (e) => { if (!d) return; const far = Math.hypot(e.clientX - d.x, e.clientY - d.y); if (!d.ghost) { if (d.touch) { if (far > 8) stop(); return; } if (far < 5) return; lift(); } move(e.clientX, e.clientY); });
+    addEventListener('touchmove', (e) => { if (d && d.ghost) e.preventDefault(); }, { passive: false });
+    addEventListener('pointerup', () => stop(true)); addEventListener('pointercancel', () => stop()); addEventListener('keydown', (e) => { if (e.key === 'Escape') stop(); });
+    root.addEventListener('contextmenu', (e) => { if (d && d.touch) e.preventDefault(); });
+  }
+  const D = ui.date, iso = (d) => D.iso(d), add = (s, n) => iso(D.addDays(D.fromIso(s), n)), TODAY = iso(D.today()), NOW = 11;
+  const HOURS = ['7:30 am', '9:00 am', '12:00 pm', '3:00 pm', '5:00 pm', '6:30 pm'], hour = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (.)/); return +h % 12 + (p === 'p' ? 12 : 0) + m / 60; };
+  let id = 0; const P = (n, date, time, text, img, st = '') => ({ id: ++id, n, date, time, text, img, st });
+  let posts = [
+    P('lumo', '2026-12-28', '9:00 am', 'The blue vases, last ones of the year', 'vase', 'sent'), P('quip', '2026-12-28', '12:00 pm', 'Open today and tomorrow, 10 to 5', ''), P('plaza', '2026-12-29', '9:00 am', 'Holiday hours for the neighbourhood', ''), P('lumo', '2026-12-30', '5:00 pm', 'Lamps for long evenings', 'lamp'),
+    P('guild', '2026-12-30', '9:00 am', 'We are looking for a shop assistant from February', ''), P('quip', '2026-12-31', '3:00 pm', 'We close at 3. See you on Saturday', 'shop'), P('lumo', '2027-01-02', '9:00 am', 'First coffee of the year, new mugs', 'mug'), P('plaza', '2027-01-02', '9:00 am', 'Late Thursdays are coming', 'shop'),
+    P('lumo', '2027-01-05', '9:00 am', 'The reading chair in blue', 'chair'), P('lumo', '2027-01-07', '9:00 am', 'Tonight until 8 pm', 'shop'), P('quip', '2027-01-07', '12:00 pm', 'Tonight until 8 pm', ''), P('plaza', '2027-01-07', '9:00 am', 'Tonight until 8 pm', 'shop'), P('guild', '2027-01-07', '9:00 am', 'Why we open late', ''), P('quip', '2027-01-12', '9:00 am', 'Bring a broken lamp on Thursday', 'lamp'), P('lumo', '2027-01-14', '5:00 pm', 'Repair table tonight', 'lamp'), P('plaza', '2027-01-21', '9:00 am', 'Tea and music tonight', 'mug'),
+    P('lumo', '', '9:00 am', 'How the glaze gets its colour', 'vase', 'draft'), P('quip', '', '9:00 am', 'Which plant survives a dark hall?', 'plant', 'draft'), P('guild', '', '9:00 am', 'What we learned from 2026', '', 'draft')];
+  let view = 'week', at = TODAY, editing = null;
+  const monday = (s) => add(s, -((D.fromIso(s).getDay() + 6) % 7)), fmt = (s, o) => D.fromIso(s).toLocaleDateString('en-AU', o), long = (s) => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' }), short = (s) => fmt(s, { day: 'numeric', month: 'short' }), past = (p) => p.date && (p.date < TODAY || (p.date === TODAY && hour(p.time) < NOW));
+  const of = (d, n) => posts.filter((p) => p.date === d && (!n || p.n === n)).sort((a, b) => hour(a.time) - hour(b.time));
+  const FREE = { '2027-01-01': 'New Year, closed', '2027-01-26': 'Public holiday' };
+  const card = (p, small) => { const st = p.st || (past(p) ? 'sent' : ''); return `<button class="p is-${st || 'plan'}" data-id="${p.id}"${st === 'sent' ? ' data-fixed' : ''} aria-label="${NETS[p.n][0]}, ${p.date ? `${long(p.date)}, ${p.time}` : 'draft'}: ${esc(p.text)}${st === 'sent' ? ', posted' : st === 'failed' ? ', not posted' : ''}">${small ? `${mark(p.n)}<span class="tx">${esc(p.text)}</span>` : `${p.img ? `<span class="im">${pic(p.img, '')}</span>` : ''}<span class="tm">${small === 0 || !p.date ? mark(p.n) : ''}${st === 'failed' ? 'Not posted' : st === 'sent' ? `${ui.icon('check', 'sm')}${p.time}` : p.date ? p.time : NETS[p.n][0]}</span><span class="tx">${esc(p.text)}</span>`}</button>`; };
+  function draw() {
+    const nets = Object.keys(NETS);
+    if (view === 'week') {
+      const m = monday(at), days = [...Array(7)].map((_, i) => add(m, i)); $('when').textContent = `${short(days[0])} to ${short(days[6])}`;
+      $('cal').innerHTML = `<div class="cal"><div class="d"></div>${days.map((d) => `<div class="d${d === TODAY ? ' is-now' : ''}"><b>${fmt(d, { weekday: 'short' })} ${D.fromIso(d).getDate()}</b><small>${FREE[d] || (d === TODAY ? 'Today' : '&nbsp;')}</small></div>`).join('')}${nets.map((n) => `<div class="lane">${mark(n)}<span>${NETS[n][0]}</span></div>${days.map((d) => `<div class="cell${d < TODAY ? ' is-past' : ''}" ${d >= TODAY ? `data-d="${d}" data-n="${n}"` : ''}>${of(d, n).map((p) => card(p)).join('')}${d >= TODAY ? `<button class="plus" data-new="${d}" data-n="${n}" aria-label="New post for ${NETS[n][0]} on ${long(d)}">${ui.icon('plus', 'sm')}</button>` : ''}</div>`).join('')}`).join('')}</div>
+      <div class="days">${days.map((d) => `<section class="day" data-d="${d}"><h2><span>${d === TODAY ? 'Today' : fmt(d, { weekday: 'long' })} <small>${short(d)}${FREE[d] ? `, ${FREE[d]}` : ''}</small></span>${d >= TODAY ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-new="${d}" aria-label="New post on ${long(d)}">${ui.icon('plus')}</button>` : ''}</h2>${of(d).map((p) => card(p, 0)).join('') || '<p class="note">Nothing planned</p>'}</section>`).join('')}</div>`;
+    } else {
+      const f = `${at.slice(0, 7)}-01`, s = monday(f), last = iso(D.addDays(D.addMonths(D.fromIso(f), 1), -1)), n = Math.ceil(((D.fromIso(last) - D.fromIso(s)) / 864e5 + 1) / 7) * 7; $('when').textContent = fmt(f, { month: 'long', year: 'numeric' });
+      $('cal').innerHTML = `<div class="month">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((x) => `<div class="d">${x}</div>`).join('')}${[...Array(Math.round(n))].map((_, i) => { const d = add(s, i), l = of(d); return `<div class="m${d.slice(0, 7) !== f.slice(0, 7) ? ' is-off' : ''}${d === TODAY ? ' is-now' : ''}" ${d >= TODAY ? `data-d="${d}"` : ''}><button class="num" data-week="${d}" aria-label="${long(d)}, ${plural(l.length, 'post')}. Open the week">${D.fromIso(d).getDate()}</button>${l.slice(0, 3).map((p) => card(p, 1)).join('')}${l.length > 3 ? `<button class="ui-link more" data-week="${d}" style="font-size:12px;justify-self:start">${l.length - 3} more</button>` : ''}<span class="dots">${l.map((p) => `<i style="--n:var(--c${NETS[p.n][3]})"></i>`).join('')}</span></div>`; }).join('')}</div>`;
+    }
+    const dr = posts.filter((p) => !p.date); $('tray').innerHTML = `<h2>Drafts without a day</h2>${dr.length ? `<div class="tray__in">${dr.map((p) => card(p)).join('')}</div>` : '<p class="note">None. Drag a post here to take it off the calendar.</p>'}`; $('tray').dataset.d = '';
+    $('fail').hidden = !posts.some((p) => p.st === 'failed');
+  }
+  function move(p, d, n) {
+    const old = { ...p }; if (p.date === d && (!n || p.n === n)) return; p.date = d; if (n) p.n = n; p.st = d ? '' : 'draft'; if (d === TODAY && hour(p.time) < NOW) p.time = '5:00 pm'; draw(); focus(p);
+    ui.toast(d ? `${old.date ? 'Moved to' : 'Planned for'} ${long(d)}, ${p.time}${old.n !== p.n ? `, on ${NETS[p.n][0]} now` : ''}` : 'Back in the drafts', { action: 'Undo', onAction() { Object.assign(p, old); draw(); focus(p); } });
+  }
+  const focus = (p) => { const b = [...document.querySelectorAll(`[data-id="${p.id}"]`)].find((x) => x.offsetParent); if (b) b.focus(); };
+  drags(document.querySelector('.wrap'), { item: '.p', spot: '[data-d]', drop: (el, o) => move(posts.find((p) => p.id === +el.dataset.id), o.dataset.d, o.dataset.n) });
+  document.querySelector('.wrap').addEventListener('keydown', (e) => {
+    const b = e.target.closest('.p'); if (!b || !e.altKey || b.dataset.fixed !== undefined) return; const p = posts.find((x) => x.id === +b.dataset.id), by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: view === 'month' ? -7 : 0, ArrowDown: view === 'month' ? 7 : 0 }[e.key]; if (!by) return; e.preventDefault();
+    const d = add(p.date || add(TODAY, -1), by); if (d < TODAY) return ui.say('That day has gone'); if (view === 'week' && monday(d) !== monday(at)) at = d; move(p, d);
+  });
+  function edit(p, by) {
+    editing = p; const isNew = !posts.includes(p), sent = !p.st && past(p) || p.st === 'sent'; $('ed-t').textContent = isNew ? 'New post' : sent ? 'Posted' : 'Change post'; $('e-tx').value = p.text; $('e-tx').readOnly = sent; $('e-n').innerHTML = Object.keys(NETS).map((n) => `<option value="${n}"${n === p.n ? ' selected' : ''}>${NETS[n][0]}, ${NETS[n][1].toLowerCase()}</option>`).join(''); $('e-h').innerHTML = HOURS.map((h) => `<option${h === p.time ? ' selected' : ''}>${h}</option>`).join('');
+    $('e-n').disabled = $('e-h').disabled = $('e-d').disabled = sent; $('e-del').hidden = $('e-copy').hidden = isNew; $('e-best').textContent = p.n === 'lumo' ? 'Most followers look at 5 pm' : ''; ui.open('ed', by); $('e-db').uiSet(p.date || TODAY);
+  }
+  $('ed').addEventListener('close', () => {
+    const v = $('ed').returnValue, p = editing; $('ed').returnValue = ''; if (!v || !p) return; const all = posts, old = { ...p }, back = { action: 'Undo', onAction() { posts = all; Object.assign(p, old); draw(); } };
+    if (v === 'del') { posts = posts.filter((x) => x !== p); draw(); ui.toast('Post deleted', back); return; }
+    if (v === 'copy') { const c = { ...p, id: ++id, date: add(p.date || TODAY, 7), st: '' }; posts = [...posts, c]; draw(); ui.toast(`Also planned for ${long(c.date)}`, back); return; }
+    if ($('e-tx').readOnly) return; const isNew = !posts.includes(p); if (isNew && !$('e-tx').value.trim()) return;
+    Object.assign(p, { text: $('e-tx').value.trim() || p.text, n: $('e-n').value, time: $('e-h').value, date: $('e-db').uiValue || p.date, st: '' }); if (isNew) posts = [...posts, p]; at = p.date || at; draw(); focus(p); ui.toast(`${isNew ? 'Planned' : 'Saved'} for ${long(p.date)}, ${p.time}`, back);
+  });
+  document.querySelector('.wrap').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) return edit(posts.find((p) => p.id === +b.dataset.id), b);
+    if (b.dataset.new) return edit(P(b.dataset.n || 'lumo', b.dataset.new, '5:00 pm', '', ''), b); if (b.dataset.week) { at = b.dataset.week; pick('week'); const c = document.querySelector('.day[data-d="' + at + '"]'); if (c && c.offsetParent) c.scrollIntoView({ block: 'start' }); return; }
+    if (b.id === 'new') edit(P('lumo', at > TODAY ? at : TODAY, '5:00 pm', '', ''), b); if (b.id === 'again') { posts.forEach((p) => { if (p.st === 'failed') { p.st = ''; p.time = '12:00 pm'; } }); draw(); ui.toast('Signed in. The post goes out at 12:00 pm.', { kind: 'good' }); }
+    if (b.id === 'prev' || b.id === 'next') { const s = b.id === 'next' ? 1 : -1; at = view === 'week' ? add(at, 7 * s) : iso(D.addMonths(D.fromIso(`${at.slice(0, 7)}-01`), s)); draw(); }
+  });
+  const pick = (v) => { view = v; $('view').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === v)); draw(); };
+  $('view').addEventListener('ui:change', (e) => pick(e.detail.value));
+  document.addEventListener('ui:state', () => { if (ui.state === 'failed') posts[0].st = 'failed'; if (ui.state === 'empty') posts = []; if (ui.state === 'month') { at = '2027-01-01'; pick('month'); } else draw(); });
+})();
+</script>
+</body>
+</html>

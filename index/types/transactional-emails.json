@@ -3,7 +3,7 @@
  "name": "Transactional emails",
  "section": "messaging",
  "job": "Tell one person by email what happened to their thing, and let them act or stop worrying.",
- "summary": "Resets, receipts, codes, order news, warnings, renewals, tasks, replies, approvals and digests, side by side.",
+ "summary": "Resets, receipts, codes, order news, warnings, renewals, price changes, tasks, replies, approvals and digests.",
  "usefulness": 80,
  "aka": [
   "system emails",
@@ -48,7 +48,11 @@
   "price increase email",
   "task assigned email",
   "assignment notification",
-  "new task email"
+  "new task email",
+  "price change email",
+  "price change notice",
+  "new prices email",
+  "price update email"
  ],
  "tags": [
   "email",
@@ -86,9 +90,14 @@
    "because": "The day, the loss and what is not in danger let people decide calmly and in time."
   },
   {
-   "if": "Something they pay for goes on, ends or gets dearer, and nothing is wrong",
+   "if": "Something they pay for goes on or ends, and nothing is wrong",
    "use": "renewal-email",
    "because": "It gives the day and the sum in time, and lets people change it or cancel it in one place."
+  },
+  {
+   "if": "A price changes for people who already pay it",
+   "use": "price-change-email",
+   "because": "Old and new price stand side by side with the day and the reason, and people can choose before it counts."
   },
   {
    "if": "Somebody has given them work to do",
@@ -201,6 +210,13 @@
     "At once, several in one",
     "When it is moved or done",
     "Medium: incoming replies"
+   ],
+   "price-change-email": [
+    "Compare, then keep or change",
+    "Yes, if you keep it",
+    "30 to 60 days before",
+    "When the new price starts",
+    "Medium: each person’s own sum"
    ]
   }
  },
@@ -229,7 +245,8 @@
   "The same subject every time, so the inbox shows ten equal lines.",
   "Two emails for one event, one from the shop and one from the payment service.",
   "A renewal email that hides the day, the sum or the way out. People find the charge on their card instead, and ask the bank to take it back.",
-  "“You have a new task” and nothing else. Put the task itself, the day and the person in the email."
+  "“You have a new task” and nothing else. Put the task itself, the day and the person in the email.",
+  "A price rise called “an update to your plan”. Put both prices in the subject, or people feel tricked when they see the charge."
  ],
  "usedIn": [
   "account-recovery",
@@ -249,7 +266,9 @@
   "status-trackers",
   "connect-and-verify",
   "extra-checks",
-  "support-inboxes"
+  "support-inboxes",
+  "subscription-changes",
+  "price-displays"
  ],
  "sources": [
   {
@@ -436,6 +455,30 @@
    "url": "https://linear.app/docs/notifications",
    "publisher": "Linear",
    "howUsed": "Being made responsible for an issue subscribes a person to it, and what they are told about follows their settings.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Price change email examples",
+   "url": "https://reallygoodemails.com/categories/price-change",
+   "publisher": "Really Good Emails",
+   "howUsed": "51 price emails: many announce falling prices, some a rise, often with the reason",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Plan price increase: communicating the change",
+   "url": "https://docs.recurly.com/recurly-subscriptions/docs/navigate-acquire-plan-price-increase-communicate",
+   "publisher": "Recurly",
+   "howUsed": "Template with current price, new price, first day and what was added; a short last notice near the renewal",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Change subscription prices",
+   "url": "https://developer.android.com/google/play/billing/price-changes",
+   "publisher": "Google",
+   "howUsed": "30 or 60 days of notice by country; some rises need a yes, and without it the subscription ends",
    "accessed": "2026-12-29",
    "verified": true
   }
@@ -1284,6 +1327,14 @@
    ],
    "linkedFrom": [
     {
+     "ref": "marketing-emails/win-back-email",
+     "as": "alternative"
+    },
+    {
+     "ref": "transactional-emails/price-change-email",
+     "as": "alternative"
+    },
+    {
      "ref": "subscription-changes/renewal-reminder",
      "as": "alternative"
     }
@@ -1706,6 +1757,14 @@
     {
      "ref": "transactional-emails/task-assigned-email",
      "as": "alternative"
+    },
+    {
+     "ref": "message-kinds/card-with-buttons",
+     "as": "alternative"
+    },
+    {
+     "ref": "mail-inbox/invitation-with-answers",
+     "as": "alternative"
     }
    ],
    "path": "web/messaging/transactional-emails/approval-email.html",
@@ -1981,6 +2040,143 @@
     646
    ],
    "previewPhone": "web/messaging/transactional-emails/previews/personal-email-phone.jpg"
+  },
+  {
+   "id": "price-change-email",
+   "name": "Price change email",
+   "usefulness": 49,
+   "idea": "Old and new price side by side, from which day, why, and what you can do about it.",
+   "bestFor": "A new price for people who already pay: rentals, plans, memberships, and shop prices for regular customers.",
+   "avoidWhen": "A plan renews at the same price: that is a renewal email. A sale is a promotion. Prices only for new customers need no email to the others.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody finds the new price on the card first, so fewer complaints and disputes",
+     "People see what it means for them, not for a list",
+     "A choice before the day keeps some who would have left"
+    ],
+    "costs": [
+     "It reminds everybody to compare, and some leave",
+     "Each person’s own sum has to be worked out and right",
+     "Needs to go out weeks before, and once more for those who did not answer"
+    ]
+   },
+   "seenIn": [
+    "Recurly: email template with current price, new price, first day and what was added",
+    "Google Play: email and notification to subscribers 30 or 60 days before a rise"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Inbox line. Subject: what, old price, new price, first day, “Coffee machine rental: $58.00 to $64.00 from 1 February”. Preview: what happens if they do nothing",
+     "Headline: both prices in one sentence. Below it, larger than the text: the first day with weekday and year, and the last payment at the old price",
+     "Table with two columns, Now and From 1 February. First row the price, in large figures. Then what else changes, and what people fear might change but does not",
+     "One line with the difference for this person: “For you that is $72.00 more a year”",
+     "Why: two sentences with the real reason, and when the price last changed",
+     "What you can do: two to four lines, each with a bold name and what it costs. Doing nothing comes first",
+     "One button: “See your choices”. Foot: why they get this, and that it goes out whatever was chosen for other emails"
+    ],
+    "flow": [
+     "A new price is decided. Everybody who pays the old one gets the email 30 to 60 days before, on the same day",
+     "They keep it: they do nothing",
+     "They want something else: the button opens a page with the same choices as equal lines. The button under them says what it does: “Keep the old price”",
+     "The page says what is true now, and an email with the choice arrives as proof",
+     "Whoever has not chosen gets a second, shorter email a week before the day. Then no more"
+    ],
+    "behaviour": [
+     "Several prices at once: a list with only the things this person ordered in the last 6 months, old and new in two columns, and what an order like their last one costs then. The full list is a link",
+     "Shop prices: say until when an order still gets the old price, and let the button open their usual order",
+     "Contract or law needs a yes: the question is the headline, with the last day to answer, two buttons, and what happens without an answer. The buttons open a page, and the press there counts, because mail scanners open links",
+     "A lower price: same table, no choices, and “You do not have to do anything”",
+     "What differs is bold in the new column. What stays the same is not",
+     "Cheaper and dearer stand in the same list, without red or green",
+     "Whoever has chosen gets no reminder. Check right before sending",
+     "An old email opens the page as it is now, with what they chose and a way to change it until the day",
+     "One column, at most 600 px wide, made of tables with inline styles and a system font. No scripts, forms, web fonts or hover. Every fact is text, because many readers block pictures.",
+     "Sent as HTML and as plain text in one message, with the same facts in the same order and each link on its own line.",
+     "When the reader turns it dark, no text sits in a picture, lines and pale boxes still show, and the button keeps its own colour."
+    ],
+    "states": [
+     "Rise (default): both prices, reason, choices",
+     "Several prices: a list with only what this person buys",
+     "Needs your yes: question, last day, two buttons",
+     "Price goes down: table, nothing to do",
+     "Reminder a week before",
+     "Page: four choices",
+     "Old email opened: what was chosen",
+     "Inbox, plain text, dark mode"
+    ],
+    "keyboard": [
+     "Tab: goes through the links in reading order",
+     "Enter: opens the link in the browser",
+     "On the page: arrow keys choose, Enter sends"
+    ],
+    "phone": "The table keeps its three columns, with smaller figures. Names wrap in the first one. The button goes across.",
+    "a11y": [
+     "The table has column headers, Now and the date, and a header in each row, so old and new are never mixed up",
+     "No price is only struck through. The words Now and From say which is which",
+     "Headings in order. Links say what they open without the sentence around them. Buttons are links at least 44 px high",
+     "lang and a title are set. The logo has empty alt text, because the name stands beside it"
+    ],
+    "copy": [
+     "“Your coffee machine rental goes from $58.00 to $64.00 a month”",
+     "“Keep it: do nothing. You pay $64.00 a month from Monday 1 February.”",
+     "“The last change of this price was in March 2024.”",
+     "Not: “We are updating our pricing to serve you better”, “small adjustment”, or a price without the old one"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "notification-centres-on-phone",
+     "how": "One notification with both prices and the day. It opens the same page"
+    },
+    {
+     "formFactor": "web page",
+     "ref": "billing-pages",
+     "how": "A line at the plan with the new price and its first day, until it counts"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The subject alone. Nobody decides this there"
+    },
+    {
+     "formFactor": "post",
+     "ref": "",
+     "how": "A letter where the contract asks for one"
+    }
+   ],
+   "alternatives": [
+    "renewal-email",
+    "subscription-changes/renewal-reminder",
+    "approval-email",
+    "marketing-emails/promotion-with-an-end"
+   ],
+   "states": [
+    "default",
+    "several-prices",
+    "needs-your-yes",
+    "price-goes-down",
+    "reminder",
+    "page",
+    "old-email-opened",
+    "inbox",
+    "plain-text",
+    "dark-mode"
+   ],
+   "height": 1240,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/transactional-emails/price-change-email.html",
+   "preview": "web/messaging/transactional-emails/previews/price-change-email.jpg",
+   "previewSize": [
+    704,
+    1074
+   ],
+   "previewPhone": "web/messaging/transactional-emails/previews/price-change-email-phone.jpg"
   }
  ],
  "created": "2026-12-28",

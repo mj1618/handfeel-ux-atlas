@@ -85,6 +85,7 @@ Tiles two by two. The bar keeps Mute, Stop video, Raise hand, More and Leave; sh
 - watch: Sound only: mute, volume with the crown, hang up.
 - car: Sound only while driving: mute and hang up on the wheel, no picture.
 - kiosk: One person on the screen, one large button to end. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/message-threads-on-kiosk/)
+- Equivalent to [Video visit: device check and waiting room](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/video-visit-waiting-room.md) in Patient registration and requests: Check camera and sound, wait and see how late it is, then the call opens.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 A country menu with its dial code sits in front of the number. Typing + changes it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Contacts, sign-ups, deliveries and text messages in products with customers in several countries.

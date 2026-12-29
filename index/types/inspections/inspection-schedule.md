@@ -3,7 +3,7 @@
 
 Places down, weeks across: each mark says done, due or missed, and opens to act on it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A manager with 5 to 100 places and checks that repeat.
@@ -76,3 +76,4 @@ No table. First To do now as a list, overdue on top. Then each place with a stri
 - [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
 - [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 - [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [Checklist template](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.

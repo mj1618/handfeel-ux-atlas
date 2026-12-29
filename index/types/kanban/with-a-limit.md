@@ -3,7 +3,7 @@
 
 Each column shows its limit, turns red when over it, and says what to finish first.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that start too much and finish too little, and want to see where work piles up.
@@ -90,9 +90,9 @@ Columns are 84% wide and snap, one per swipe. It opens on the first column that 
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
 - [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md): A ranked list of later work sits beside the board. Send tasks over when ready.
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Board column with menu](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/column-with-its-own-menu.md): The head of a column: name, count, total, a plus, and a menu to rename, colour, sort, move or fold it.
 - Alternative to [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md) in Appointment booking pages: Four columns from Expected to To pay show where everybody is and how long they wait.
 - Alternative to [Editorial workflow board](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-workflow-board.md) in Content management pages: One column per step from idea to live; moving a card asks who has it next, and by when.
-- Alternative to [Hill chart](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 
 ## Tested by agents, not by people
 

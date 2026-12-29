@@ -3,7 +3,7 @@
 
 Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Software and accounts that people use often: what is new since last time, and how to start with it.

@@ -3,7 +3,7 @@
 
 A button or a small menu is joined to the box, so both look and work as one thing.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Discount codes, invitations, links to copy, amounts with a currency, weights with a unit, searches in one area.
@@ -93,3 +93,4 @@ Still one row at 360 px, 44 px high, with 16 px text. The box shrinks, the butto
 - [Input with a clear button](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/clear-button.md): A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
+- Alternative to [Field in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/one-text-per-language.md): One field keeps a text for each language, and marks what is missing or out of date.

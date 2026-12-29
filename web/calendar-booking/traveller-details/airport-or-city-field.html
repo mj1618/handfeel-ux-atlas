@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport or city field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.page { width: min(980px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 560px; }
+.top { margin-bottom: 24px; } .top h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+h2 { font: var(--fw-strong) 16px/24px var(--font-display); } .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; } .stack { display: grid; gap: 20px; } .stack > * { min-width: 0; }
+.pairs { padding: 0; list-style: none; } .pairs li { display: flex; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); } .pairs li > :first-child { color: var(--text-muted); } .pairs li > :last-child { text-align: end; min-width: 0; overflow-wrap: anywhere; } .pairs li > .ui-num { flex: none; } .pairs .is-sum > * { color: var(--text); font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 800px) { .page { width: calc(100% - 32px); padding-block: 20px 24px; } .top { margin-bottom: 20px; } .top h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum { position: static; } }
+@media (max-width: 480px) { .acts > .ui-btn { flex: 1 1 100%; } }
+.duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; } .live { min-height: 470px; } .live .ui-control { margin-bottom: 0; } .cap { margin-bottom: 8px; font-size: 13px; color: var(--text-muted); } .spec { display: grid; gap: 24px; }
+.list { margin-top: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-2, 0 8px 24px color-mix(in oklab, var(--text) 14%, transparent)); background: var(--surface); padding: 6px; } .list .ui-listbox { max-height: 380px; overflow: auto; } .list .ui-option.is-in { padding-left: 34px; } .code { font: 13px/20px var(--font-mono); color: var(--text-muted); } .none { padding: 16px 10px; }
+@media (max-width: 800px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 32px; } .live { min-height: 430px; } }
+</style>
+</head>
+<body>
+<main class="page" style="max-width:900px"><div class="duo"><div class="live"><div class="ui-field"><label class="ui-label" for="to">Flying to</label><div class="ui-control ui-control--xl"><i data-ui-icon="map-pin"></i><input class="ui-input" id="to" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="City, airport or code"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+<div class="list" id="box" hidden><div class="ui-listbox" id="list" role="listbox" aria-label="Places"></div></div><p class="ui-help" id="said" style="margin-top:8px"></p></div>
+<div class="spec" aria-label="Usual states">
+<div><p class="cap">Empty</p><div class="ui-field"><label class="ui-label" for="a1">Flying from</label><input class="ui-input" id="a1" placeholder="City, airport or code" readonly></div></div>
+<div><p class="cap">All airports of a city</p><div class="ui-field"><label class="ui-label" for="a2">Flying from</label><div class="ui-control"><input class="ui-input" id="a2" value="London, all airports" readonly><span class="ui-control__affix">LON</span></div></div></div>
+<div><p class="cap">Train station</p><div class="ui-field"><label class="ui-label" for="a5">From</label><div class="ui-control"><input class="ui-input" id="a5" value="Paris Gare du Nord" readonly><span class="ui-control__affix">Station</span></div></div></div>
+<div><p class="cap">Typed, but nothing chosen</p><div class="ui-field"><label class="ui-label" for="a3">Flying from</label><input class="ui-input" id="a3" value="San Jose" readonly aria-invalid="true" aria-describedby="a3e"><p class="ui-error" id="a3e"><i data-ui-icon="alert sm"></i><span>Choose San Jose in Costa Rica or in California</span></p></div></div>
+<div><p class="cap">Fixed by the offer</p><div class="ui-field"><label class="ui-label" for="a4">Flying from</label><input class="ui-input" id="a4" value="Sydney (SYD)" disabled></div></div>
+</div></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, s = ui.state, esc = ui.escape;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const fault = (input, text) => { const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); input.setAttribute('aria-invalid', !!text); if (text) { f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); input.setAttribute('aria-describedby', input.id + '-e'); } return !text; };
+const every = (ms, fn) => setInterval(() => { if (!hf.paused) fn(); }, ms);
+const RAW = `Sydney|Australia|SYD|Sydney Airport|nsw
+Melbourne|Australia|MEL|Melbourne Airport|tullamarine
+Melbourne|Australia|AVV|Avalon Airport|geelong
+Newcastle|Australia|NTL|Newcastle Airport|williamtown
+Newcastle|United Kingdom|NCL|Newcastle International|
+Brisbane|Australia|BNE|Brisbane Airport|
+Perth|Australia|PER|Perth Airport|
+Adelaide|Australia|ADL|Adelaide Airport|
+Auckland|New Zealand|AKL|Auckland Airport|
+London|United Kingdom|LHR|Heathrow|
+London|United Kingdom|LGW|Gatwick|
+London|United Kingdom|STN|Stansted|
+London|United Kingdom|LTN|Luton|
+London|United Kingdom|LCY|London City|docklands
+London|Canada|YXU|London International|ontario
+Londrina|Brazil|LDB|Londrina Airport|
+Paris|France|CDG|Charles de Gaulle|roissy
+Paris|France|ORY|Orly|
+New York|United States|JFK|John F. Kennedy|nyc
+New York|United States|LGA|LaGuardia|nyc
+New York|United States|EWR|Newark|new jersey nyc
+Tokyo|Japan|HND|Haneda|
+Tokyo|Japan|NRT|Narita|
+Singapore|Singapore|SIN|Changi|
+Frankfurt|Germany|FRA|Frankfurt Airport|
+Rome|Italy|FCO|Fiumicino|roma leonardo da vinci
+Rome|Italy|CIA|Ciampino|roma
+San Jose|United States|SJC|San Jose, California|
+San Jose|Costa Rica|SJO|San Jose, Costa Rica|juan santamaria
+Zurich|Switzerland|ZRH|Zurich Airport|zürich
+Copenhagen|Denmark|CPH|Kastrup|kobenhavn københavn
+Los Angeles|United States|LAX|Los Angeles International|
+London|United Kingdom|#|St Pancras International|kings cross eurostar
+London|United Kingdom|#|Paddington|
+Paris|France|#|Gare du Nord|`;
+const CITY = { 'London|United Kingdom': 'LON', 'Paris|France': 'PAR', 'New York|United States': 'NYC', 'Tokyo|Japan': 'TYO', 'Rome|Italy': 'ROM', 'Melbourne|Australia': 'MEL' }, low = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const P = RAW.split('\n').map((l) => { const [city, land, c, name, more] = l.split('|'); return { city, land, c: c === '#' ? '' : c, name, more, rail: c === '#', w: low(`${city} ${name} ${c} ${more} ${land}`) }; }), ALL = Object.entries(CITY).map(([k, c]) => ({ city: k.split('|')[0], land: k.split('|')[1], c, all: true, name: 'All airports' }));
+const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; } return p[b.length]; };
+const input = $('#to'), box = $('#box'), list = $('#list'), said = $('#said'); let shown = [], picked = null, near = s !== 'place-refused', recent = [P[8], P[23]];
+const text = (p) => p.any ? 'Anywhere' : p.all ? `${p.city}, all airports` : p.rail ? `${p.city} ${p.name}` : p.name.startsWith(p.city) ? `${p.city} (${p.c})` : `${p.city} ${p.name} (${p.c})`;
+const TRAIN = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4.5" y="3" width="11" height="11.5" rx="2.5"/><path d="M4.5 9.5h11M7.5 12h0M12.5 12h0M7 17.5l1.2-3M13 17.5l-1.2-3"/></svg>', row = (p, q = '', o = {}) => { const i = shown.push(p) - 1, title = p.any ? 'Anywhere' : p.all ? `${p.city}, all airports` : o.in ? p.name : p.name.startsWith(p.city) || p.rail ? (p.rail ? `${p.city} ${p.name}` : p.name) : `${p.city} ${p.name}`; return `<div class="ui-option ${o.in ? 'is-in' : ''}" role="option" data-i="${i}">${p.rail ? TRAIN : ui.icon(p.any ? 'globe' : p.all ? 'building' : o.icon || 'send', 'sm')}<span class="ui-two"><span>${ui.mark(title, q)}</span><small>${p.any ? 'See the cheapest places from Sydney' : o.sub || (p.rail ? `Train station, ${p.land}` : p.land)}</small></span><span class="ui-option__end code">${p.c || (p.rail ? 'Train' : '')}</span></div>`; };
+function results(q) { shown = []; const k = low(q.trim());
+  if (!k) return `${row({ any: true })}<div class="ui-listbox__label">Recent</div>${recent.map((p) => row(p, '', { icon: 'history' })).join('')}<div class="ui-listbox__label">Near you</div>${near ? row(P[0], '', { sub: 'Australia, 9 km from you' }) + row(P[3], '', { sub: 'Australia, 150 km from you' }) : '<p class="fine" style="padding:6px 10px">We do not know where you are. Type a city.</p>'}`;
+  let h = '', hit = P.filter((p) => k.split(/\s+/).every((w) => p.w.split(/[\s,.]+/).some((x) => x.startsWith(w)))), typo = ''; const cc = ALL.find((a) => low(a.c) === k); if (cc) hit = [...P.filter((p) => p.city === cc.city && p.land === cc.land), ...hit.filter((p) => p.city !== cc.city)];
+  if (!hit.length && k.length > 3) { const best = P.map((p) => [Math.min(far(k, low(p.city)), far(k, low(p.name))), p]).sort((a, b) => a[0] - b[0])[0]; if (best[0] <= 2) { const byName = far(k, low(best[1].name)) < far(k, low(best[1].city)); typo = byName ? best[1].name : best[1].city; hit = byName ? [best[1]] : P.filter((p) => p.city === typo); h = `<div class="ui-listbox__label">Nothing for “${esc(q)}”. Did you mean ${typo}?</div>`; } }
+  if ('anywhere'.startsWith(k) && k.length > 1) h += row({ any: true });
+  const exact = hit.find((p) => low(p.c) === k); if (exact) h += row(exact, q);
+  const groups = new Map(); for (const p of hit) if (p !== exact) { const g = `${p.city}|${p.land}`; groups.set(g, [...groups.get(g) || [], p]); }
+  let n = 0; for (const [g, ps] of [...groups].sort((a, b) => (low(b[0]).startsWith(k) - low(a[0]).startsWith(k)) || (b[1].length - a[1].length))) { if (n > 9) break; const all = ALL.find((a) => `${a.city}|${a.land}` === g), whole = P.filter((p) => `${p.city}|${p.land}` === g && !p.rail).length, planes = ps.filter((p) => !p.rail); if (all && planes.length === whole && whole > 1) h += row(all, typo || q, { sub: `${whole} airports, ${all.land}` }); h += ps.map((p) => row(p, typo || q, { in: !!all && planes.length === whole && whole > 1 })).join(''); n += ps.length + 1; }
+  return h || `<div class="none"><b>No airport or station called “${esc(q)}”</b><p class="fine" style="margin-top:2px">Try the nearest large city, or the three letters on an old ticket.</p></div>`; }
+const nav = ui.listbox(input, list, { first: true, pick(o) { choose(shown[o.dataset.i]); } });
+function show(q = input.value) { list.innerHTML = results(q); box.hidden = false; input.setAttribute('aria-expanded', true); nav.refresh(); }
+function hide() { box.hidden = true; input.setAttribute('aria-expanded', false); }
+function choose(p) { picked = p; ui.write(input, text(p)); hide(); fault(input, ''); said.textContent = p.any ? 'We show the cheapest places for your dates.' : p.all ? `We look at ${P.filter((x) => x.city === p.city && x.land === p.land && !x.rail).map((x) => x.name).join(', ')}.` : `${p.name}, ${p.land}`; if (!p.any) recent = [p, ...recent.filter((x) => text(x) !== text(p))].slice(0, 3); }
+input.addEventListener('input', () => { if (picked && input.value === text(picked)) return; picked = null; said.textContent = ''; fault(input, ''); show(); });
+input.addEventListener('focus', () => { if (picked) { input.select(); show(''); } else show(); });
+input.addEventListener('click', () => { if (box.hidden) show(picked ? '' : input.value); });
+input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); hide(); } else if (e.key === 'ArrowDown' && box.hidden) show(picked ? '' : input.value); });
+input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement === input || box.contains(document.activeElement)) return; hide(); const v = input.value.trim(); if (!picked && v) { results(v); const real = shown.filter((p) => !p.any); if (real.length === 1 || (real.length && low(real[0].c || '') === low(v))) choose(real[0]); else fault(input, real.length ? 'Choose a place from the list' : 'We do not know this place. Try a city nearby'); } }, 150));
+list.addEventListener('mousedown', (e) => e.preventDefault());
+document.addEventListener('ui:state', () => queueMicrotask(() => { const v = { default: 'lon', 'recent-and-near': '', 'place-refused': '', code: 'per', 'typing-error': 'frankfrut', 'not-found': 'middleton', chosen: null }[s]; if (v === null) return choose(ALL[0]); input.value = v; $('[data-ui-clear]').hidden = !v; show(v); }), { once: true });
+</script>
+</body>
+</html>

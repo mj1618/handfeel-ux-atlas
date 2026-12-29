@@ -3,7 +3,7 @@
 
 One level for all projects, and a different one for the few that need it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md
 Rebuild it with the product's own components. 
 
 - Best for: Project tools, chat and code hosts, where people are in ten or more spaces and care about three

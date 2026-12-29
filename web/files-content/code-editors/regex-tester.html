@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern field with live matches</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px; }
+.pat { display: flex; align-items: center; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); font: 16px/24px var(--font-mono); } .pat:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; } .pat.is-bad { border-color: var(--bad); }
+.pat > span { padding: 0 2px 0 12px; color: var(--text-muted); } .pat > span + div + span { padding: 0 12px 0 2px; }
+.in { position: relative; flex: 1; min-width: 0; overflow: hidden; height: 48px; } .in pre, .in input { position: absolute; inset: 0; margin: 0; padding: 12px 0; border: 0; font: inherit; white-space: pre; letter-spacing: 0; } .in input { width: 100%; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: 0; } .in input::placeholder { -webkit-text-fill-color: var(--text-muted); } .in input::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.p1 { color: var(--accent); font-weight: 600; } .p2 { color: var(--accent-2); font-weight: 600; } .p3 { color: var(--good); font-weight: 600; } .pe { background: color-mix(in srgb, var(--bad) 18%, transparent); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 16px; } .row .ui-btn { margin-left: auto; }
+.msg { min-height: 24px; margin: 8px 0 20px; font-size: 13px; line-height: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; } h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; display: flex; gap: 8px; align-items: baseline; } h2 small { font-weight: 400; color: var(--text-muted); font-size: 13px; }
+.lines { border: 1px solid var(--line-field); border-radius: var(--r-md); overflow: hidden; } .ln { display: flex; align-items: center; border-top: 1px solid var(--line); } .ln:first-child { border-top: 0; } .ln .in { height: 40px; font: 14px/20px var(--font-mono); margin-left: 12px; } .ln .in pre, .ln .in input { padding: 10px 0; } .ln:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.ln mark { background: color-mix(in oklab, var(--c4) 22%, var(--surface)); color: var(--text); border-radius: 3px; } .ln mark u { text-decoration: none; border-bottom: 2px solid var(--accent); }
+.ln > span { flex: none; width: 86px; text-align: right; font-size: 12px; color: var(--text-muted); } .ln > span.y { color: var(--good); font-weight: 600; } .ln > .ui-btn { flex: none; }
+.why { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 20px; } .why li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); } .why li:first-child { border-top: 0; } .why code { background: none; padding: 0; font: 600 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 720px) { .wrap { padding: 20px 16px; } .two { grid-template-columns: minmax(0, 1fr); } .ln .in { height: 48px; font-size: 16px; } .ln .in pre, .ln .in input { padding: 14px 0; } .row .ui-btn { margin-left: 0; } }
+button.ui-link { min-height: 24px; min-width: 24px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="row"><span class="ui-segment" role="group" aria-label="Kind of pattern" id="kind"><button aria-pressed="true" data-value="regex">Regular expression</button><button aria-pressed="false" data-value="wild">Wildcards</button></span><button class="ui-btn" data-ui-menu="ready">Start from a common one<i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="ui-menu ui-menu--sheet" id="ready" popover></div>
+  <label class="ui-label" for="p" id="pl">Which part of a bank line is the invoice number?</label>
+  <div class="pat" id="pat" style="margin-top:6px"><span aria-hidden="true" id="s1">/</span><div class="in"><pre aria-hidden="true" id="pp"></pre><input id="p" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="msg"></div><span aria-hidden="true" id="s2">/</span></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <label class="ui-choice" id="caseb" style="margin:-8px 0 20px"><input class="ui-check" type="checkbox" id="ci" checked><span>Capital and small letters count as the same</span></label>
+  <div class="two">
+    <section><h2>Try it on <small id="sum" aria-live="polite"></small></h2><div class="lines" id="lines"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="add" style="margin-top:8px"><i data-ui-icon="plus"></i>Add a line</button></section>
+    <section><h2>What it says</h2><ul class="why" id="why"></ul></section>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), p = $('#p');
+const READY = {
+  regex: [['Invoice number', '\\bINV-?(\\d{4})\\b'], ['Email address', '[\\w.+-]+@[\\w-]+\\.[a-z]{2,}'], ['Amount in dollars', '\\$\\d+(\\.\\d{2})?'], ['Date such as 28/12/2026', '\\d{1,2}/\\d{1,2}/\\d{4}'], ['Australian postcode', '\\b\\d{4}\\b']],
+  wild: [['All CSV files', '*.csv'], ['Orders of one month', 'orders-2026-12-??.csv'], ['Everything in a folder and below', 'exports/**'], ['CSV or XLSX', '*.{csv,xlsx}']]
+};
+const TEXT = { regex: ['Payment INV-2046 Hartwell Property', 'inv2051 thank you', 'INV-2038 and INV-2040, $310.00', 'Refund order 2046', 'INV-20461 wrong number'], wild: ['orders-2026-12-01.csv', 'orders-2026-12-28.csv', 'orders-2026-11-30.csv', 'exports/stock/week-52.xlsx', 'customers.csv'] };
+const LABEL = { regex: 'Which part of a bank line is the invoice number?', wild: 'Which files should be imported each night?' };
+let kind = 'regex', keep = { regex: READY.regex[0][1], wild: READY.wild[1][1] };
+/* cut the pattern into parts, each with a sentence */
+const SAY = { '\\d': 'one digit', '\\w': 'one letter, digit or _', '\\s': 'one space', '\\b': 'the edge of a word', '.': 'any one sign', '^': 'the start of the line', '$': 'the end of the line', '|': 'or', '\\D': 'one sign that is no digit', '\\W': 'one sign that is no letter or digit', '\\S': 'one sign that is no space' };
+const often = (q) => { if (!q) return ''; const l = q.endsWith('?') && q.length > 1 ? ', as few as possible' : ''; if (q[0] === '?') return ', or nothing'; if (q[0] === '*') return ', any number of times or not at all' + l; if (q[0] === '+') return ', once or more' + l; const m = q.match(/\{(\d+)(,(\d*))?\}/); return m[2] === undefined ? `, exactly ${m[1]} times` : m[3] ? `, ${m[1]} to ${m[3]} times` : `, ${m[1]} times or more` + l; };
+const cut = (s) => {
+  if (kind === 'wild') return [...s.matchAll(/\*\*|\*|\?+|\{[^}]*\}|[^*?{]+|./g)].map((m) => { const t = m[0]; return { t, c: /^[*?{]/.test(t) ? 'p1' : '', w: t === '**' ? 'anything, also in folders below' : t === '*' ? 'any letters, but not a /' : t[0] === '?' ? `${t.length === 1 ? 'one letter or digit' : `exactly ${t.length} letters or digits`}` : t[0] === '{' ? t.slice(1, -1).split(',').join(' or ') : 'exactly this' }; });
+  const out = []; let depth = 0, n = 0;
+  for (const m of s.matchAll(/(\\.|\[(?:\\.|[^\]\\])*\]|\((?:\?[:=!]|\?<\w+>)?|\)|[.^$|]|[^\\[\]().^$|*+?{}]+)((?:[*+?]|\{\d+(?:,\d*)?\})\??)?|./g)) {
+    let [t, b, q] = m; if (b && !/^[\\[(.)^$|]/.test(b) && b.length > 1 && q) { out.push({ t: b.slice(0, -1), w: 'exactly this', d: depth }); b = b.slice(-1); t = b + q; }
+    let w, c = 'p1'; if (b === undefined) { w = 'does not belong here'; c = 'pe'; }
+    else if (b[0] === '(') { w = b === '(?:' ? 'a group, not kept' : b.length > 2 && /[=!]/.test(b[2]) ? 'only if what follows ' + (b[2] === '=' ? 'is' : 'is not') : `part ${++n}, which you can use later: from here`; c = 'p2'; depth++; } else if (b === ')') { depth--; w = 'to here' + often(q); c = 'p2'; }
+    else if (b[0] === '[') w = (b[1] === '^' ? 'one sign, but none of ' : 'one of ') + b.slice(b[1] === '^' ? 2 : 1, -1).replace(/\\w/g, ' letter, digit, _ ').replace(/\\d/g, ' digit ').replace(/(\w)-(\w)/g, ' $1 to $2 ').trim() + often(q);
+    else if (SAY[b]) w = SAY[b] + often(q); else if (b[0] === '\\') { w = `the sign “${b[1]}”` + often(q); c = ''; } else { w = (b.length > 1 ? 'exactly this' : `“${b}”`) + often(q); c = q ? 'p3' : ''; }
+    out.push({ t, c, w });
+  } return out;
+};
+const toRe = (s) => { if (kind === 'regex') return new RegExp(s, 'dg' + ($('#ci').checked ? 'i' : '')); let r = '', i = 0; for (; i < s.length; i++) { if (s.startsWith('**', i)) { r += '.*'; i++; } else if (s[i] === '*') r += '[^/]*'; else if (s[i] === '?') r += '[^/]'; else if (s[i] === '{') { const e = s.indexOf('}', i); if (e < 0) throw Error('{'); r += '(?:' + s.slice(i + 1, e).split(',').map((x) => x.replace(/[.+^$()|[\]\\]/g, '\\$&')).join('|') + ')'; i = e; } else r += s[i].replace(/[.+^$()|[\]\\]/g, '\\$&'); } return new RegExp('^' + r + '$', 'dgi'); };
+const trouble = (s, e) => { const o = (s.replace(/\\./g, '..').match(/\((?!\?)/g) || []).length + (s.match(/\(\?/g) || []).length, c = (s.replace(/\\./g, '..').match(/\)/g) || []).length; if (kind === 'wild') return ['“{” needs a closing “}”.', '}']; if (/(^|[^\\])\[[^\]]*$/.test(s)) return ['“[” is never closed.', ']']; if (o > c) return ['“(” is never closed.', ')']; if (c > o) return ['There is a “)” too many.']; if (/\\$/.test(s)) return ['A single \\ at the end does nothing. Add the sign it belongs to.']; if (/^[*+?]|[(|][*+?]/.test(s)) return ['*, + and ? need something in front of them to repeat.']; return ['This pattern cannot be read. Check the brackets and signs.']; };
+const paint = () => {
+  const parts = cut(p.value); $('#pp').innerHTML = parts.map((x) => `<span class="${x.c || ''}">${ui.escape(x.t)}</span>`).join(''); $('#pp').style.transform = `translateX(${-p.scrollLeft}px)`;
+  let re = null, bad = null; if (p.value) try { re = toRe(p.value); } catch (e) { bad = trouble(p.value, e); }
+  $('#pat').classList.toggle('is-bad', !!bad); p.setAttribute('aria-invalid', !!bad); let hits = 0, lines = 0;
+  const ls = [...$('#lines').children];
+  ls.forEach((l) => {
+    const i = l.querySelector('input'), v = i.value; let out = '', at = 0, n = 0;
+    if (re) for (const m of v.matchAll(re)) { if (!m[0]) continue; n++; let inner = '', k = m.index; if (m.indices) for (let g = 1; g < m.length; g++) { const d = m.indices[g]; if (!d || d[0] < k) continue; inner += ui.escape(v.slice(k, d[0])) + `<u>${ui.escape(v.slice(...d))}</u>`; k = d[1]; } inner += ui.escape(v.slice(k, m.index + m[0].length)); out += ui.escape(v.slice(at, m.index)) + `<mark>${inner}</mark>`; at = m.index + m[0].length; }
+    l.querySelector('pre').innerHTML = out + ui.escape(v.slice(at)); l.querySelector('pre').style.transform = `translateX(${-i.scrollLeft}px)`; const t = l.querySelector('.r'); t.textContent = !re || !v ? '' : n ? (kind === 'wild' ? 'Included' : n === 1 ? 'Found' : `${n} found`) : kind === 'wild' ? 'Left out' : 'No match'; t.classList.toggle('y', n > 0); hits += n; lines += n > 0;
+  });
+  $('#sum').textContent = re ? `${lines} of ${ls.length} lines match` : '';
+  $('#msg').innerHTML = bad ? `<span class="ui-error"><i data-ui-icon="alert sm"></i><span>${ui.escape(bad[0])} ${bad[1] ? `<button type="button" class="ui-link" id="fix">Add “${ui.escape(bad[1])}”</button>` : ''}</span></span>` : `<span class="ui-muted">${p.value ? (kind === 'regex' ? 'Yellow is what matches. Underlined is the part you keep.' : 'A file is included when its whole name fits.') : 'Type a pattern, or start from a common one.'}</span>`;
+  if ($('#fix')) $('#fix').onclick = () => ui.write(p, p.value + bad[1]) || paint();
+  $('#why').innerHTML = p.value && !bad ? parts.map((x) => `<li><code class="${x.c || ''}">${ui.escape(x.t)}</code><span>${ui.escape(x.w)}</span></li>`).join('') : `<li style="display:block" class="ui-muted">${bad ? 'Shown when the pattern can be read.' : 'Every part explained in words.'}</li>`;
+};
+const line = (v) => { const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = `<div class="in"><pre aria-hidden="true"></pre><input spellcheck="false" autocomplete="off" aria-label="Line to try"></div><span class="r"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="Remove this line"><i data-ui-icon="x sm"></i></button>`; const i = d.querySelector('input'); i.value = v; i.oninput = paint; i.onscroll = paint; d.querySelector('button').onclick = () => { const n = d.nextElementSibling || d.previousElementSibling; d.remove(); paint(); (n ? n.querySelector('input') : $('#add')).focus(); }; $('#lines').append(d); return i; };
+const start = (k) => { kind = k; $('#lines').innerHTML = ''; TEXT[k].forEach(line); p.value = keep[k]; $('#pl').textContent = LABEL[k]; $('#s1').hidden = $('#s2').hidden = k === 'wild'; $('#pp').parentNode.style.marginLeft = k === 'wild' ? '12px' : ''; $('#caseb').hidden = k === 'wild'; $('#ready').innerHTML = READY[k].map((r, i) => `<button class="ui-menu__item" data-i="${i}"><span>${r[0]}</span><span class="ui-menu__end ui-mono">${ui.escape(r[1])}</span></button>`).join(''); paint(); };
+p.oninput = () => { keep[kind] = p.value; paint(); }; p.onscroll = paint; $('#ci').onchange = paint;
+document.addEventListener('selectionchange', () => document.activeElement === p && ($('#pp').style.transform = `translateX(${-p.scrollLeft}px)`));
+$('#kind').addEventListener('ui:change', (e) => start(e.detail.value));
+$('#ready').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#ready')); ui.write(p, READY[kind][b.dataset.i][1]); keep[kind] = p.value; paint(); p.focus(); } };
+$('#add').onclick = () => { line('').focus(); paint(); };
+document.addEventListener('ui:state', () => { start(ui.state === 'wildcards' ? 'wild' : 'regex'); if (kind === 'wild') document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'wild')); if (ui.state === 'mistake') { p.value = '\\bINV-?(\\d{4}\\b'; paint(); } if (ui.state === 'empty') { p.value = ''; paint(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pros and cons: Halden 140</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+  .demo { max-width: 984px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  h1 { font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); }
+  .thing { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-5); align-items: center; } .thing .desk { display: block; width: 100%; border-radius: var(--r-md); } .thing p { margin-top: var(--sp-1); max-width: 56ch; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .thing .ui-num { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; } .two > section { padding: var(--sp-5) var(--sp-6) var(--sp-6); } .two > section + section { border-left: 1px solid var(--line); }
+  .two h2 { display: flex; align-items: center; gap: 8px; } .two h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .pts { margin-top: var(--sp-2); } .pts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 9px 0; font-size: var(--fs-16); line-height: 24px; } .pts li > .ui-icon { margin-top: 2px; } .pts .is-pro > .ui-icon { color: var(--good); } .pts .is-con > .ui-icon { color: var(--bad); }
+  .pts small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; margin-bottom: var(--sp-2); }
+  .small { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); } .small .pts li { padding: 5px 0; font-size: var(--fs-14); line-height: 20px; gap: 10px; } .small .pts li > .ui-icon { margin-top: 0; } .small h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .small h3 ~ h3 { margin-top: var(--sp-3); }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .two > section + section { border-left: 0; border-top: 1px solid var(--line); } .forms { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .two > section { padding: var(--sp-4); } .thing { grid-template-columns: 96px minmax(0, 1fr); } .thing > :last-child { grid-column: 1 / -1; } .thing h1 { font-size: var(--fs-20); line-height: 28px; } .thing p { font-size: var(--fs-14); line-height: 20px; } .thing .ui-btn { width: 100%; } .top .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="top"><label class="ui-row"><span class="ui-label">Desk</span><span class="ui-select"><select id="which"></select></span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="how"><span>Show how we know</span></label></div>
+  <div class="thing" id="thing"></div>
+  <div class="two"><section aria-labelledby="pro-h"><h2 id="pro-h"></h2><ul class="pts" id="pros"></ul></section><section aria-labelledby="con-h"><h2 id="con-h"></h2><ul class="pts" id="cons"></ul></section></div>
+  <div class="forms">
+    <div><p class="cap">In one list, for a narrow card</p><div class="small"><h3 id="one-h"></h3><ul class="pts" id="one"></ul></div></div>
+    <div><p class="cap">Do and do not, for advice</p><div class="small"><h3>Do</h3><ul class="pts" id="dos"></ul><h3>Do not</h3><ul class="pts" id="donts"></ul></div></div>
+  </div>
+</main>
+<script>
+/* The same seven desks in every option of this type. */
+const DESKS = [
+  { id: 'halden', name: 'Halden 140', price: 749, w: 140, d: 70, low: 62, high: 128, load: 120, steady: 4, top: 'Oak veneer', motors: 2, noise: 44, presets: 4, build: 40, tray: 'Included', years: 10, score: 8.9 },
+  { id: 'tarn', name: 'Tarn Compact', price: 579, w: 100, d: 60, low: 64, high: 126, load: 80, steady: 4, top: 'Laminate', motors: 2, noise: 46, presets: 3, build: 25, tray: 'Included', years: 7, score: 8.6 },
+  { id: 'corrin', name: 'Corrin Pro', price: 1190, w: 160, d: 80, low: 60, high: 132, load: 160, steady: 5, top: 'Solid oak', motors: 2, noise: 41, presets: 4, build: 35, tray: 'Included', years: 15, score: 8.4 },
+  { id: 'merrow', name: 'Merrow Lite', price: 489, w: 120, d: 60, low: 72, high: 118, load: 70, steady: 2, top: 'Laminate', motors: 1, noise: null, presets: 0, build: 55, tray: '$35 extra', years: 5, score: 7.6 },
+  { id: 'sable', name: 'Sable 160', price: 899, w: 160, d: 80, low: 62, high: 127, load: 125, steady: 4, top: 'Bamboo', motors: 2, noise: 49, presets: 4, build: 45, tray: '$49 extra', years: 8, score: 7.9 },
+  { id: 'wexley', name: 'Wexley L-Shape', price: 1340, w: 180, d: 160, low: 63, high: 128, load: 150, steady: 4, top: 'Laminate', motors: 3, noise: 47, presets: 4, build: 90, tray: 'Included', years: 10, score: 8.1 },
+  { id: 'pell', name: 'Pell Crank', price: 329, w: 120, d: 60, low: 71, high: 117, load: 60, steady: 2, top: 'Laminate', motors: 0, noise: null, presets: 0, build: 50, tray: 'None', years: 5, score: 7.0 },
+];
+const desk = (id) => DESKS.find((d) => d.id === id);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const dollars = (n) => `$${n.toLocaleString('en-AU')}`;
+const crank = (d) => d.motors === 0;
+/* Pictures: one drawing for all, to one scale, so a small desk looks small. */
+const INK = { tile: 'oklch(.957 .006 230)', floor: 'oklch(.915 .008 230)', shade: 'oklch(.8 .01 230)', frame: 'oklch(.33 .015 240)', frameLit: 'oklch(.45 .015 240)', frameLow: 'oklch(.62 .012 240)', pale: 'oklch(.97 .004 230)', paleSide: 'oklch(.86 .008 230)', paleLow: 'oklch(.75 .01 230)' };
+const TOPS = { 'Oak veneer': ['oklch(.8 .07 72)', 'oklch(.69 .08 66)'], 'Solid oak': ['oklch(.68 .085 60)', 'oklch(.56 .085 54)'], Bamboo: ['oklch(.86 .075 88)', 'oklch(.75 .08 82)'], Laminate: ['oklch(.985 .003 230)', 'oklch(.87 .008 230)'] };
+function deskPic(d, { up = 1, alt = '', crop = '0 -16 240 166' } = {}) {
+  const L = d.id === 'wexley', s = L ? .86 : .98, W = d.w * s, D = (L ? 75 : d.d) * s, vx = D * .36, vy = -D * .27, th = 4;
+  const floor = 130, h = (d.low + (d.high - d.low) * (up ? .62 : 0)) * .72, x = 120 - (W + vx) / 2 + (L ? 12 : 0), y = floor + vy * .5 - h + D * .13;
+  const [lit, side] = TOPS[d.top], pale = d.id === 'tarn' || d.id === 'pell' || d.id === 'wexley';
+  const [a, b, c] = pale ? [INK.pale, INK.paleSide, INK.paleLow] : [INK.frameLit, INK.frame, INK.frameLow];
+  const p = (...pts) => pts.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+  const leg = (lx) => { const mx = lx + vx / 2, my = y + vy / 2, fl = floor + vy / 2 + D * .13; return `
+    <polygon fill="${b}" points="${p([lx + 2, floor + 1], [lx + 10, floor + 1], [lx + 10 + vx * .94, floor + vy * .94 + 1], [lx + 2 + vx * .94, floor + vy * .94 + 1])}"/><polygon fill="${a}" points="${p([lx + 2, floor - 2], [lx + 10, floor - 2], [lx + 10 + vx * .94, floor + vy * .94 - 2], [lx + 2 + vx * .94, floor + vy * .94 - 2])}"/><rect fill="${b}" x="${lx + 2}" y="${floor - 2}" width="8" height="3.500"/>
+    <rect fill="${c}" x="${mx + 3.4}" y="${my + h * .4}" width="5.200" height="${Math.max(4, floor + vy * .5 - my - h * .4 - 1)}"/><rect fill="${b}" x="${mx + 2}" y="${my}" width="8" height="${h * .55}"/><rect fill="${a}" x="${mx + 2}" y="${my}" width="3" height="${h * .55}"/>`; };
+  const wing = L ? `<polygon fill="${lit}" points="${p([x, y + .5], [x + 52, y + .5], [x + 52 - 27, y + 21], [x - 27, y + 21])}"/><rect fill="${side}" x="${x - 27}" y="${y + 21}" width="52" height="${th}"/><polygon fill="${side}" points="${p([x + 25, y + 21], [x + 52, y], [x + 52, y + th], [x + 25, y + 21 + th])}"/>` : '';
+  return `<svg class="desk" viewBox="${crop}" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}><rect y="-20" width="240" height="170" fill="${INK.tile}"/><rect y="112" width="240" height="38" fill="${INK.floor}"/>
+    <ellipse cx="${120 + 4}" cy="${floor + vy * .4}" rx="${W * .5}" ry="${D * .14}" fill="${INK.shade}" opacity=".55"/>
+    ${leg(x + W * .1)}${leg(x + W * .9 - 12)}${L ? `<rect fill="${c}" x="${x - 10}" y="${y + 40}" width="5" height="${floor + 8 - y - 40}"/><rect fill="${b}" x="${x - 11.500}" y="${y + 22}" width="8" height="${h * .5}"/><rect fill="${b}" x="${x - 20}" y="${floor + 6}" width="26" height="3.500" rx="1"/>` : ''}
+    <polygon fill="${lit}" points="${p([x, y], [x + W, y], [x + W + vx, y + vy], [x + vx, y + vy])}"/><polygon fill="${side}" points="${p([x + W, y], [x + W + vx, y + vy], [x + W + vx, y + vy + th], [x + W, y + th])}"/><rect fill="${side}" x="${x}" y="${y}" width="${W}" height="${th}"/>${wing}
+    ${crank(d) ? `<path d="M${x + W - 12} ${y + 6}h9v7h5" fill="none" stroke="${INK.frame}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect fill="${INK.frame}" x="${x + W - 26}" y="${y + th}" width="16" height="3.600" rx="1"/>`}</svg>`;
+}
+
+/* A point is a fact and what it means for a person. The second text says how we know. */
+const POINTS = {
+  halden: { say: 'The desk for most people. Leave it if your room is small.', pros: [['Stays steady while you type standing up', 'Moves less than 4 mm when pushed with 5 kg'], ['Quiet enough for a shared room', '44 dB, measured at ear height'], ['Fits people from 148 to 203 cm tall', 'Goes from 62 to 128 cm'], ['10 years of warranty, motors included', 'From the warranty papers of December 2026']], cons: [['Needs a wall of at least 1.6 m', 'The tabletop is 140 cm wide'], ['40 minutes to put together, better with two people', 'One person, with the tools in the box'], ['$260 more than the cheapest one with a motor', 'Merrow Lite costs $489']] },
+  tarn: { say: 'The best one for a small room. Two large screens do not fit.', pros: [['Fits where others do not', 'The tabletop is 100 × 60 cm'], ['Quickest to put together', '25 minutes for one person'], ['Steady when standing', 'Moves less than 4 mm when pushed with 5 kg']], cons: [['Room for one screen only', 'Two of 27 inches need 125 cm'], ['Carries 80 kg, not enough for heavy equipment', 'From the maker, not tested by us'], ['Shorter warranty than the Halden', '7 years, the Halden has 10'], ['No drawer to add', 'From the maker’s list of extras']] },
+  merrow: { say: 'Good if you mostly sit. If you stand for hours, pay more for a steadier one.', pros: [['The cheapest one with a motor', '$489, delivery included'], ['Small enough for most rooms', 'The tabletop is 120 × 60 cm']], cons: [['Sways a little when you type standing up', 'Moves more than 4 mm when pushed with 5 kg'], ['Too high for people under 171 cm when sitting', 'It goes down to 72 cm'], ['No saved heights: hold the button each time', 'The control has up and down only'], ['Slow to put together', '55 minutes for one person'], ['The cable tray costs $35 more', 'Included with most others']] },
+};
+const DO = ['stand for 15 to 30 minutes at a time', 'set the top at the height of your elbows', 'leave 5 cm to the wall, so nothing gets caught'], DONT = ['do not stand all day', 'do not load more than the desk can carry', 'do not leave cables tight at the highest point'];
+const li = (pro, t, why = '') => `<li class="${pro ? 'is-pro' : 'is-con'}">${ui.icon(pro ? 'check' : 'x')}<span>${t}${why ? `<small>${why}</small>` : ''}</span></li>`;
+$('#which').innerHTML = Object.keys(POINTS).map((k) => `<option value="${k}">${desk(k).name}</option>`).join('');
+$('#dos').innerHTML = DO.map((t) => li(1, t)).join(''); $('#donts').innerHTML = DONT.map((t) => li(0, t)).join('');
+let cart = false;
+function draw() {
+  const d = desk($('#which').value), p = POINTS[d.id], why = $('#how').checked;
+  $('#thing').innerHTML = `${deskPic(d)}<div><h1>${d.name} <span class="ui-num ui-muted">${dollars(d.price)}</span></h1><p>${p.say}</p></div><button class="ui-btn ui-btn--primary" id="add">Add to cart</button>`;
+  $('#pro-h').innerHTML = `Pros <span>${p.pros.length}</span>`; $('#con-h').innerHTML = `Cons <span>${p.cons.length}</span>`;
+  $('#pros').innerHTML = p.pros.map(([t, w]) => li(1, t, why && w)).join(''); $('#cons').innerHTML = p.cons.map(([t, w]) => li(0, t, why && w)).join('');
+  $('#one-h').textContent = d.name; $('#one').innerHTML = p.pros.slice(0, 2).map(([t]) => li(1, `<span class="ui-sr">Pro: </span>${t}`)).join('') + p.cons.slice(0, 2).map(([t]) => li(0, `<span class="ui-sr">Con: </span>${t}`)).join('');
+}
+$('#which').onchange = () => { draw(); ui.say(`${desk($('#which').value).name}: ${$('#pro-h').textContent}, ${$('#con-h').textContent}`); }; $('#how').onchange = draw;
+$('#thing').onclick = (e) => { if (e.target.closest('#add')) ui.toast(`${desk($('#which').value).name} added to your cart`, { kind: 'good', action: 'Undo', onAction() {} }); };
+document.addEventListener('ui:state', () => { $('#which').value = ui.state === 'more-cons' ? 'merrow' : 'halden'; $('#how').checked = ui.state === 'how-we-know'; draw(); });
+</script>
+</body>
+</html>

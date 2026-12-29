@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a transaction by percent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  body { min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); } main { width: 100%; max-width: 760px; } .pay { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding-bottom: var(--sp-5); } .pay h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .pay p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); } .pay b { font-size: var(--fs-24); line-height: var(--lh-24); }
+  .bar { position: relative; display: flex; height: 56px; margin: var(--sp-4) 0 var(--sp-5); border-radius: var(--r-md); touch-action: pan-y; } .bar .s { flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .bar .s:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .bar .s.last { border-radius: 0 var(--r-md) var(--r-md) 0; } .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .k1 { background: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .k2 { background: color-mix(in oklab, var(--c2) 24%, var(--surface)); } .k3 { background: color-mix(in oklab, var(--c3) 24%, var(--surface)); } .k4 { background: color-mix(in oklab, var(--c4) 24%, var(--surface)); }
+  .h { position: absolute; top: -6px; bottom: -6px; width: 28px; margin-left: -14px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; border-radius: var(--r-sm); } .h::before { content: ""; width: 6px; height: 100%; border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+  .ln { display: grid; grid-template-columns: 12px minmax(0, 1fr) 104px 108px 36px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .ln .a { text-align: right; } .ln .ro { text-align: right; padding-right: 12px; } .sum { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 48px var(--sp-3) 0; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); } .note { margin: 0 0 var(--sp-4); } #err { margin: 0 0 var(--sp-3); }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .end .ui-row { margin-left: auto; } .ways { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  @media (max-width: 640px) { body { place-items: start stretch; } .ln { grid-template-columns: 12px minmax(0, 1fr) 44px; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; } .ln .p { grid-column: 2; grid-row: 2; width: 112px; } .ln .ro { grid-column: 2; grid-row: 2; text-align: left; } .ln .a { grid-column: 2 / 4; grid-row: 2; } .ln .rm { grid-row: 1; grid-column: 3; } .sum { padding-right: 0; } .end .ui-row { width: 100%; } .end .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main><header class="pay"><div><h1>Harbour Energy</h1><p>Bill for shop and flat upstairs, Saturday 12 December</p></div><b class="num">$418.35</b></header>
+  <div id="ed"><div class="ways" role="group" aria-label="Saved splits" id="ways"></div>
+    <div class="bar" id="bar"></div><div id="lines"></div><p class="ui-error" id="err" hidden role="alert"><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="sum"><span>Total 100%</span><span class="num">$418.35</span></div><p class="ui-small ui-muted note" id="cent"></p>
+    <button class="ui-btn" id="add" style="margin-bottom:var(--sp-4)"><i data-ui-icon="plus"></i>Add account</button>
+    <div class="end"><label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"><span>Do this for every Harbour Energy bill</span></label><div class="ui-row"><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save split</button></div></div></div>
+  <div id="view" hidden><div class="bar" id="vb"></div><div id="vl"></div><div class="end"><p class="ui-small ui-muted" style="margin:0" id="auto"></p><div class="ui-row"><button class="ui-btn" id="stop">Stop doing this</button><button class="ui-btn" id="again">Change split</button></div></div></div>
+</main>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+const TOT = 41835, WAYS = [['Shop and flat', [['6220', 80], ['3200', 20]]], ['By floor space', [['6220', 55], ['6240', 15], ['3200', 30]]], ['Half and half', [['6220', 50], ['3200', 50]]]]; let L = [], way = 0, saved = null, always = false, dirty = false;
+const CH = ['6220', '6210', '6240', '6410', '5100', '3200', '6440'], pct = (n) => `${String(Math.round(n * 10) / 10)}%`;
+/* the odd cent goes to the largest share */
+const money = () => { const c = L.map((l) => Math.round(TOT * l.p / 100)), big = L.reduce((b, l, i) => (l.p > L[b].p ? i : b), 0), off = TOT - c.reduce((a, b) => a + b, 0); c[big] += off; return { c, big, off }; };
+const seg = () => L.map((l, i) => `<div class="s k${i % 4 + 1}${i === L.length - 1 ? ' last' : ''}" style="width:${l.p}%">${l.p >= 9 ? pct(l.p) : ''}</div>`).join('');
+function lines() { $('#lines').innerHTML = L.map((l, i) => { const last = i === L.length - 1; return `<div class="ln" data-i="${i}"><span class="sw k${i % 4 + 1}"></span><span class="ui-select"><select aria-label="Account ${i + 1}">${CH.map((c) => `<option value="${c}"${c === l.code ? ' selected' : ''}>${c} ${E(acc(c).name)}</option>`).join('')}</select></span>${last ? '<span class="ro num"></span>' : `<div class="ui-control p"><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Percent for account ${i + 1}" value="${l.p}"><span class="ui-control__affix">%</span></div>`}<span class="a num"></span>${L.length > 2 && !last ? `<button class="ui-btn ui-btn--ghost ui-btn--icon rm" aria-label="Remove this account">${ui.icon('x', 'sm')}</button>` : '<span></span>'}</div>`; }).join('');
+  let x = 0; $('#bar').innerHTML = seg() + L.slice(0, -1).map((l, i) => { x += l.p; return `<div class="h" role="slider" tabindex="0" data-h="${i}" aria-label="Border between account ${i + 1} and ${i + 2}" style="left:${x}%"></div>`; }).join(''); nums(); }
+function nums(skip) { const m = money(); let x = 0; $$('#bar .s').forEach((s, i) => { s.style.width = `${L[i].p}%`; s.textContent = L[i].p >= 9 ? pct(L[i].p) : ''; }); $$('.h').forEach((h, i) => { x += L[i].p; h.style.left = `${x}%`; h.setAttribute('aria-valuemin', 0); h.setAttribute('aria-valuemax', 100); h.setAttribute('aria-valuenow', Math.round(x * 10) / 10); h.setAttribute('aria-valuetext', `${acc(L[i].code).name} ${pct(L[i].p)}, ${acc(L[i + 1].code).name} ${pct(L[i + 1].p)}`); });
+  $$('#lines .ln').forEach((r, i) => { $('.a', r).textContent = M(m.c[i] / 100); const p = $('.p input', r); if (p && p !== skip) p.value = Math.round(L[i].p * 10) / 10; if (!p) $('.ro', r).textContent = `Rest: ${pct(L[i].p)}`; });
+  $('#cent').textContent = m.off ? `${many(Math.abs(m.off), 'cent')} of rounding ${m.off > 0 ? 'went to' : 'came off'} ${acc(L[m.big].code).name}.` : ''; $('#cent').hidden = !m.off; $$('#ways button').forEach((b, i) => b.setAttribute('aria-pressed', !dirty && i === way)); }
+function ways() { $('#ways').innerHTML = WAYS.map((w, i) => `<button class="ui-btn ui-btn--toggle" data-w="${i}" aria-pressed="${!dirty && i === way}">${w[0]} <span class="ui-muted">${w[1].map((x) => x[1]).join('/')}</span></button>`).join(''); }
+function use(i) { way = i; dirty = false; L = WAYS[i][1].map(([code, p]) => ({ code, p })); $('#err').hidden = true; ways(); lines(); }
+$('#ways').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { use(+b.dataset.w); $(`[data-w="${way}"]`).focus(); } };
+const err = (t) => { $('#err').hidden = !t; $('#err span').textContent = t || ''; };
+$('#lines').oninput = (e) => { if (!e.target.matches('.p input')) return; const i = +e.target.closest('.ln').dataset.i, n = parseFloat(e.target.value.replace('%', '')), room = L[i].p + L[L.length - 1].p; if (Number.isNaN(n)) return; if (n < 0 || n > room) { e.target.setAttribute('aria-invalid', 'true'); return err(`Only ${pct(room)} is free here. Lower another account first.`); } e.target.removeAttribute('aria-invalid'); err(); L[i].p = Math.round(n * 10) / 10; L[L.length - 1].p = Math.round((room - L[i].p) * 10) / 10; dirty = true; nums(e.target); };
+$('#lines').onchange = (e) => { const i = +e.target.closest('.ln').dataset.i; if (e.target.matches('select')) { L[i].code = e.target.value; dirty = true; nums(); } else { e.target.removeAttribute('aria-invalid'); err(); nums(); } };
+$('#lines').onclick = (e) => { const b = e.target.closest('.rm'); if (!b) return; const i = +b.closest('.ln').dataset.i; L[L.length - 1].p += L[i].p; L.splice(i, 1); dirty = true; lines(); $('#lines select').focus(); };
+$('#add').onclick = () => { const r = L[L.length - 1], h = Math.floor(r.p / 2), c = CH.find((x) => !L.some((l) => l.code === x)); if (!c || h < 1) return err('Nothing is left to share out. Lower another account first.'); L.splice(-1, 0, { code: c, p: h }); r.p = Math.round((r.p - h) * 10) / 10; dirty = true; lines(); $(`[data-i="${L.length - 2}"] select`).focus(); };
+const shift = (i, by) => { const d = Math.max(-L[i].p, Math.min(L[i + 1].p, by)); L[i].p = Math.round((L[i].p + d) * 10) / 10; L[i + 1].p = Math.round((L[i + 1].p - d) * 10) / 10; dirty = true; err(); nums(); };
+$('#bar').onkeydown = (e) => { const h = e.target.closest('.h'), s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (!h || !s) return; e.preventDefault(); shift(+h.dataset.h, e.shiftKey ? s * 5 : s); };
+$('#bar').onpointerdown = (e) => { const h = e.target.closest('.h'); if (!h) return; h.setPointerCapture(e.pointerId); h.focus(); const i = +h.dataset.h, box = $('#bar').getBoundingClientRect(), before = L.slice(0, i).reduce((n, l) => n + l.p, 0), mv = (v) => { let x = (v.clientX - box.left) / box.width * 100; x = Math.abs(x - Math.round(x / 5) * 5) < 0.8 ? Math.round(x / 5) * 5 : Math.round(x); shift(i, x - before - L[i].p); }; h.onpointermove = mv; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; }; };
+function view() { $('#ed').hidden = true; $('#view').hidden = false; const m = money(); $('#vb').innerHTML = seg(); $('#vl').innerHTML = L.map((l, i) => `<div class="ln"><span class="sw k${i % 4 + 1}"></span><span>${l.code} ${E(acc(l.code).name)}</span><span class="ro num">${pct(l.p)}</span><span class="a num">${M(m.c[i] / 100)}</span><span></span></div>`).join(''); $('#stop').hidden = !always; $('#auto').textContent = always ? 'New Harbour Energy bills are split like this by themselves.' : ''; }
+$('#save').onclick = () => { if ($('#lines [aria-invalid="true"]')) return $('#lines [aria-invalid="true"]').focus(); if (L.some((l) => !l.p)) return err('One account has 0%. Remove it, or give it a share.'); if (new Set(L.map((l) => l.code)).size < L.length) return err('The same account is there twice.'); always = $('#keep').checked; saved = structuredClone(L); view(); $('#again').focus(); ui.toast(always ? 'Saved, and used for the next bills too' : 'Split saved'); };
+const edit = () => { $('#ed').hidden = false; $('#view').hidden = true; $('#keep').checked = always; ways(); lines(); }; $('#again').onclick = () => { edit(); $('.h').focus(); }; $('#cancel').onclick = () => { if (saved) { L = structuredClone(saved); view(); $('#again').focus(); } else { use(0); ui.toast('Nothing is saved'); } }; $('#stop').onclick = () => { always = false; view(); $('#again').focus(); ui.toast('New bills wait for you again', { action: 'Undo', onAction() { always = true; view(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; use(s === 'three-accounts' ? 1 : 0); if (s === 'rounding') { L = [{ code: '6220', p: 33.3 }, { code: '6240', p: 33.3 }, { code: '3200', p: 33.4 }]; dirty = true; lines(); } if (s === 'too-much') queueMicrotask(() => { use(1); const p = $('.p input'); p.value = '95'; p.dispatchEvent(new Event('input', { bubbles: true })); }); if (s === 'saved' || s === 'every-time') { always = s === 'every-time'; saved = structuredClone(L); view(); } });
+</script>
+</body>
+</html>

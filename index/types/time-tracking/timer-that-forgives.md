@@ -88,6 +88,7 @@ What, job, then the time beside a wide button, one under the other. The three an
 - desktop: Start a timer from the keyboard, without opening the page. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
 - voice: "Stop the timer", or "I stopped at half past four".
 - Equivalent to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
+- Equivalent to [Time log by day](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/time-log-by-day.md) in Hours reports and unbilled work: All entries under their day with a total; change text, project or time right in the row.
 
 ## Also consider
 

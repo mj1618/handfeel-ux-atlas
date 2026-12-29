@@ -81,6 +81,7 @@ Name above, six weeks below it as squares of 44 px, with Earlier and Later. "+8"
 - tablet: The same table with the panel at the side, squares pressed by finger. See [Dashboard on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/component.json): Touch a card and it opens beside the dashboard, which folds into one column and stays in view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/dashboards-on-tablet/)
 - tv: Next two weeks for the Monday meeting: names and too much, no tasks.
 - voice: "Who has room next week?" answered with two names and their free hours.
+- Equivalent to [Billable hours by person against a target](https://mj1618.github.io/handfeel-ui-library/index/types/hours-reports/billable-share.md) in Hours reports and unbilled work: Each person as a bar of working hours: billable, not billable and not logged, with a target.
 
 ## Also consider
 

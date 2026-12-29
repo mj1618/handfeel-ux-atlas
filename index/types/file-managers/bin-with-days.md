@@ -3,7 +3,7 @@
 
 A list of deleted files with the days left, and Put back on every row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where people delete files, records or pages that others may miss later
@@ -91,9 +91,10 @@ Each file is a card: name and old folder, then the days left with Put back at th
 ## Also consider
 
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
-- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
+- Alternative to [Removed content page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/page-gone.md) in Error and no-access pages: Says what was here, who removed it, when and why, and opens what replaced it.
 - Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people

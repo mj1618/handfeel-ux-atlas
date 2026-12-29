@@ -3,7 +3,7 @@
 
 The words light up as they are spoken; press a word to hear it, search to jump there.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone calls, meetings and interviews without a picture, where somebody looks for one thing that was said.
@@ -94,7 +94,7 @@ The lanes and the player stay at the bottom, under the thumb. Find and the four 
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
 - Alternative to [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
-- Alternative to [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/listen-player-bar.md) in Parts of an article: Press Listen and a player reads the article to you; a small bar stays while you scroll away.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
 
 ## Tested by agents, not by people
 

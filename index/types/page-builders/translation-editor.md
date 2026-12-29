@@ -84,6 +84,7 @@ One column: the original above, the field under it. The tabs scroll sideways. Tw
 - phone: One text at a time: the original above, the field below, Next to do at the bottom. Good for checking drafts.
 - tablet: Two columns without the page, which opens on demand.
 - email: Two texts changed in English, with a link that opens exactly these two.
+- Equivalent to [Field in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/one-text-per-language.md) in Text fields: One field keeps a text for each language, and marks what is missing or out of date.
 
 ## Also consider
 

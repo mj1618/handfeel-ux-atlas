@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project progress set by hand, with a reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; max-width: 1040px; margin: 0 auto; width: 100%; }
+.set { display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .set h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+.big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .big output { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); font-variant-numeric: tabular-nums; }
+.sl { display: grid; gap: 2px; } .sl .ui-range { width: 100%; margin: 0; } .mk { position: relative; height: 40px; margin: 0 10px; font-size: var(--fs-13); color: var(--text-muted); } .mk span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; } .mk span::before { content: ""; position: absolute; left: 50%; top: -8px; height: 8px; width: 2px; background: var(--line-field); }
+.hint { display: flex; gap: 8px; } .hint svg { flex: none; margin-top: 0; color: var(--warn); }
+.hist h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .hist ol { margin: 0; padding: 0; list-style: none; } .hist li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 0 0 var(--sp-5); position: relative; } .hist b { font-variant-numeric: tabular-nums; font-size: var(--fs-16); line-height: 22px; text-align: right; } .hist li > div { display: grid; gap: 2px; } .hist small { color: var(--text-muted); font-size: var(--fs-13); }
+.now { display: grid; gap: var(--sp-2); } .now .b { height: 10px; border-radius: 5px; background: color-mix(in oklab, var(--text) 10%, var(--surface)); overflow: hidden; } .now .b i { display: block; height: 100%; background: var(--primary); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .set { padding: 0; border: 0; } #save { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg"><div class="two">
+  <form class="set" id="f" novalidate><div class="now"><h1>New customer portal</h1><p class="ui-muted" id="last"></p></div>
+    <div id="old" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>Nobody has said anything for 5 weeks. Is it still 40%?</p></div><button class="ui-btn ui-btn--sm" type="button" id="same">Still 40%</button></div>
+    <div class="sl"><div class="big"><label for="r" class="ui-label">How far is it?</label><output id="o" for="r" data-text="{}%"></output><span class="ui-muted" id="diff"></span></div>
+      <input class="ui-range" type="range" id="r" min="0" max="100" step="5" aria-describedby="hint"><div class="mk"><span style="left:54%" id="mkt">26 of 48 tasks: 54%</span></div></div>
+    <p class="hint" id="hint" hidden><i data-ui-icon="alert sm"></i><span id="hintt"></span></p>
+    <div class="ui-field"><label class="ui-label" for="w"><span id="wl">What has changed?</span> <span class="ui-label__hint" id="wo">Optional</span></label><textarea class="ui-textarea" id="w" rows="3" aria-describedby="we"></textarea><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span id="wet"></span></p></div>
+    <div class="do"><button class="ui-btn ui-btn--primary" id="save">Save progress</button></div></form>
+  <section class="hist" aria-labelledby="hh"><h2 id="hh">What was said before</h2><ol id="hist"></ol></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+let H = state === 'old' ? [[40, '23 Nov', 'Imogen Kerr', 'Sign-in and invoices work.'], [20, '9 Nov', 'Imogen Kerr', '']] : [[60, '14 Dec', 'Imogen Kerr', 'Orders and invoices work on the phone too. Payments are next.'], [45, '7 Dec', 'Imogen Kerr', 'Went down from 50%: refunds were forgotten in the plan.'], [50, '30 Nov', 'Imogen Kerr', 'Invoices are ready to try.'], [20, '9 Nov', 'Jonah Weiss', '']];
+if (state === 'finished') H.unshift([100, 'Today', 'Imogen Kerr', 'Live since this morning. The 22 open tasks moved to the next version.']);
+const r = $('#r'), TASKS = 54; let touched = false;
+const need = v => v < H[0][0] ? 'low' : v === 100 && TASKS < 100 ? 'all' : Math.abs(v - TASKS) > 15 ? 'far' : '';
+function look() {
+  const v = +r.value, d = v - H[0][0], n = need(v); $('#diff').textContent = d ? `${d > 0 ? 'up' : 'down'} ${Math.abs(d)} since ${H[0][1].replace('Today', 'earlier today')}` : H[0][1] === 'Today' ? 'said today' : `as on ${H[0][1]}`; r.setAttribute('aria-valuetext', `${v} percent`);
+  $('#hint').hidden = !n || !d; $('#hintt').textContent = n === 'low' ? 'It goes down. Say why, so nobody has to ask.' : n === 'all' ? '22 tasks are still open. Say why it is finished all the same.' : `That is ${Math.abs(v - TASKS)} ${v > TASKS ? 'more' : 'less'} than the ticked tasks say. Tell people why.`;
+  $('#wo').hidden = !!n && !!d; $('#wl').textContent = n && d ? 'Why?' : 'What has changed?'; if (!n) err('');
+}
+function err(t) { $('#we').hidden = !t; $('#wet').textContent = t; t ? $('#w').setAttribute('aria-invalid', 'true') : $('#w').removeAttribute('aria-invalid'); }
+function draw() {
+  const [v, d, w] = H[0]; $('#last').textContent = `${w} said ${v}% ${d === 'Today' ? 'today' : 'on ' + d}.`;
+  $('#hist').innerHTML = H.map(([v, d, w, t], i) => { const p = H[i + 1]?.[0]; return `<li><b>${v}%</b><div><span>${h(t) || '<span class="ui-muted">No reason given</span>'}</span><small>${d}, ${h(w)}${p === undefined ? '' : v === p ? ', no change' : v > p ? `, up ${v - p}` : `, down ${p - v}`}</small></div></li>`; }).join('');
+}
+function save(v, t) { const old = H; H = [[v, 'Today', 'Imogen Kerr', t], ...H]; $('#w').value = ''; $('#old').hidden = true; draw(); look(); ui.toast(`Saved: ${v}%`, { action: 'Undo', onAction() { H = old; r.value = H[0][0]; r.dispatchEvent(new Event('input')); draw(); } }); }
+r.addEventListener('input', look); $('#w').addEventListener('input', () => { if ($('#w').value.trim()) err(''); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); const v = +r.value, t = $('#w').value.trim(); if (need(v) && v !== H[0][0] && !t) { err(v < H[0][0] ? 'Write why it went down' : 'Write why this differs from the tasks'); $('#w').focus(); return; } if (v === H[0][0] && !t) { err('Move the slider, or write what is new'); $('#w').focus(); return; } save(v, t); });
+$('#same').addEventListener('click', () => { save(40, 'Nothing has changed.'); r.focus(); });
+r.value = state === 'goes-down' ? 45 : state === 'default' ? 75 : H[0][0]; $('#old').hidden = state !== 'old'; draw(); look();
+if (state === 'missing-reason') { r.value = 80; look(); err('Write why this differs from the tasks'); }
+</script>
+</body>
+</html>

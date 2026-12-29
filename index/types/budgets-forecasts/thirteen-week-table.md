@@ -80,6 +80,7 @@ No table. One row per week with in, out and the balance at the end, and the lowe
 - phone: A list of weeks, each opens to its kinds.
 - tablet: Fewer weeks, with the bills as blocks to drag. See [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.
 - print: One page on its side, for the bank.
+- Equivalent to [Cash flow chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/money-in-and-out.md) in Bar and share charts: Two bars a month, money in and money out, with what is left written under them.
 
 ## Also consider
 

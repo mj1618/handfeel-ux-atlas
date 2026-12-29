@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean up: merge and archive</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1:focus, h2:focus, h3:focus { outline: 0; } .ui-page > * { min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .ui-page { gap: var(--sp-6); } h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0; } .sec > p { margin: 2px 0 var(--sp-3); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 216px; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) 0; border-top: 1px solid var(--line); align-items: start; } .side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); cursor: pointer; } .side input { margin-top: 2px; } .side b { font-weight: var(--fw-medium); } .side small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .side .why { color: var(--text); } .side i { font-style: normal; color: var(--text-muted); font-size: var(--fs-13); }
+  .do { display: grid; gap: var(--sp-2); justify-items: stretch; } .after { grid-column: 1 / 3; margin: 0; font-size: var(--fs-13); } .after .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  .gone { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: var(--sp-3); } .old { list-style: none; margin: 0; padding: 0; } .old li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; border-top: 1px solid var(--line); } .old label { display: contents; cursor: pointer; } .foot { display: flex; gap: var(--sp-3); align-items: center; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .pair:not(.gone) { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .after { grid-column: auto; order: 1; } .do { order: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Clean up your accounts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="own"><i data-ui-icon="layers"></i>Merge two others</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <section class="sec" id="s-same" aria-labelledby="h1"><h2 id="h1"></h2><p class="ui-small ui-muted">Choose which one stays. The entries of the other move to it.</p><div id="pairs"></div></section>
+  <section class="sec" id="s-old" aria-labelledby="h2"><h2 id="h2"></h2><p class="ui-small ui-muted">Archived accounts leave the lists people choose from. Earlier reports do not change.</p><ul class="old" id="olds"></ul><div class="foot"><button class="ui-btn" id="arch"></button></div></section>
+  <div class="ui-empty" id="clean" hidden><i data-ui-art="done"></i><h2></h2><p>No two accounts look the same, and all were used in the last year.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="two" aria-labelledby="two-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="two-t">Merge two accounts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="m-a">This one goes</label><span class="ui-select"><select id="m-a" autofocus></select></span></div><div class="ui-field"><label class="ui-label" for="m-b">This one stays</label><span class="ui-select"><select id="m-b"></select></span><p class="ui-help">Only accounts of the same type. Accounts kept by the software are left out.</p></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="m-go">Compare them</button></div></dialog>
+<script>
+/* One bakery, its accounts since 1 July 2026. Every option of this type shows the same ones. */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape, M = (n) => ui.money(n), N = (n) => ui.money(n, '');
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`, round = (n) => Math.round(n * 100) / 100, sum = (list, f = (a) => a.bal) => round(list.reduce((n, a) => n + f(a), 0));
+const TYPES = { A: 'Asset', L: 'Liability', Q: 'Equity', I: 'Income', C: 'Cost' }, MANY = { A: 'Assets', L: 'Liabilities', Q: 'Equity', I: 'Income', C: 'Costs' }, FIRST = { A: 1000, L: 2000, Q: 3000, I: 4000, C: 6000 };
+const TAX = ['GST', 'GST-free', 'No GST'];
+/* code | name | type | tax | balance | entries since July | last used | kept by the software */
+const START = `1110|Everyday account 4471|A|No GST|48210.66|612|28 Dec|1
+1120|Tax savings 2216|A|No GST|21400|12|15 Dec|1
+1130|Cash in the till|A|No GST|350|26|27 Dec|
+1210|Owed by customers|A|No GST|9846|94|24 Dec|1
+1220|Stock of ingredients|A|No GST|6120|6|30 Nov|
+1230|Rental bond|A|No GST|8700|1|1 Jul|
+1510|Ovens and mixers|A|GST|64500|2|14 Oct|
+1520|Delivery van|A|GST|38900|1|1 Jul|
+1590|Depreciation so far|A|No GST|-27450|6|30 Nov|
+2110|Business card 8830|L|No GST|1284.35|88|26 Dec|1
+2120|Owed to suppliers|L|No GST|7412.9|131|23 Dec|1
+2130|GST to pay|L|No GST|6105.2|718|28 Dec|1
+2140|Tax held back from wages|L|No GST|8214|13|16 Dec|1
+2150|Super to pay|L|No GST|1902.4|13|16 Dec|
+2210|Van loan|L|No GST|22640|6|15 Dec|
+3100|Money put in by the owner|Q|No GST|60000|1|1 Jul|
+3200|Money taken out by the owner|Q|No GST|-24000|6|15 Dec|
+3900|Profit from earlier years|Q|No GST|0|1|1 Jul|1
+4110|Bread|I|GST-free|98420.5|178|27 Dec|
+4120|Cakes and pastries|I|GST|74316.2|178|27 Dec|
+4130|Coffee and drinks|I|GST|31208.75|178|27 Dec|
+4200|Wholesale sales|I|GST-free|62480|67|24 Dec|
+4300|Event catering|I|GST|8940|5|19 Dec|
+4900|Interest|I|No GST|112.36|6|30 Nov|
+5100|Ingredients|C|GST-free|71842.15|142|23 Dec|
+5200|Packaging|C|GST|8316.4|24|21 Dec|
+6110|Wages|C|No GST|96480|13|16 Dec|1
+6120|Super|C|No GST|11095.2|13|16 Dec|
+6130|Staff meals|C|GST-free|842.3|19|20 Dec|
+6140|Training|C|GST|380|2|9 Sep|
+6210|Rent|C|GST|17400|6|1 Dec|
+6220|Power and gas|C|GST|2486.15|6|12 Dec|
+6230|Repairs and maintenance|C|GST|1964.8|11|8 Dec|
+6235|Repairs|C|GST|642.5|3|2 Nov|
+6240|Cleaning|C|GST|1128|12|18 Dec|
+6310|Van fuel|C|GST|1486.9|28|22 Dec|
+6315|Fuel|C|GST|212.4|4|6 Oct|
+6320|Parking and tolls|C|GST|318.6|37|22 Dec|
+6330|Van repairs|C|GST|0|0|Mar 2025|
+6410|Phone and internet|C|GST|654|6|10 Dec|
+6420|Software|C|GST|741|18|15 Dec|
+6430|Office supplies|C|GST|486.25|14|11 Dec|
+6435|Office expenses|C|GST-free|94.1|2|19 Aug|
+6440|Insurance|C|GST|2165|6|20 Dec|
+6450|Bank fees|C|No GST|284.35|24|30 Nov|
+6460|Licences and permits|C|No GST|620|2|4 Jul|
+6470|Printing for market stall signs and price cards|C|GST|0|0|Nov 2024|
+6510|Advertising|C|GST|1340|7|3 Dec|
+6520|Market stall fees|C|GST|860|4|13 Dec|
+6530|Trade show 2024|C|GST|0|0|May 2024|
+6610|Interest on the van loan|C|No GST|986.12|6|15 Dec|
+6620|Depreciation|C|No GST|3250|6|30 Nov|`;
+const NOTES = { 6230: 'Fixing ovens, plumbing and the shop. Not the van.', 5100: 'Flour, butter, eggs, fruit', 6310: 'Diesel for the delivery van', 6430: 'Paper, ink, stamps', 4200: 'Bread to cafes, shops and schools', 1590: 'Counts against ovens, mixers and the van' };
+const load = () => { const list = START.split('\n').map((l) => { const [code, name, t, tax, bal, uses, last, own] = l.split('|'); return { code, name, t, tax, bal: +bal, uses: +uses, last, own: !!own, note: NOTES[code] || '' }; });
+  const of = (t) => sum(list.filter((a) => a.t === t)); list.find((a) => a.code === '3900').bal = round(of('A') - of('L') - of('Q') - of('I') + of('C')); return list; };
+let ACC = load(); const acc = (code) => ACC.find((a) => a.code === String(code)), byCode = (a, b) => a.code.localeCompare(b.code);
+const free = (from) => { let n = +from; while (acc(n)) n += 10; return String(n); };
+/* names that share a real word, for "is it one of these?" */
+const words = (t) => t.toLowerCase().match(/[a-z]{4,}/g) || [], alike = (name, not) => ACC.filter((a) => a.code !== not && !a.off && words(a.name).some((w) => words(name).some((v) => v === w || v.startsWith(w) || w.startsWith(v))));
+const PAIRS = [['6230', '6235', 'Same words, same suppliers: Coldfix Refrigeration is in both'], ['6310', '6315', 'Same supplier: Orchard Fuel is in both'], ['6430', '6435', 'Same words and similar amounts']], OLD = ['6330', '6470', '6530'];
+let pairs, olds, before; const start = () => { ACC = load(); before = ACC.length; pairs = PAIRS.map(([a, b, why]) => ({ a, b, why, stay: a })); olds = OLD.map((c) => ({ c, on: true, rule: c === '6470' })); };
+const live = () => ACC.filter((a) => !a.off).length, ent = (n) => many(n, 'entry', 'entries');
+const side = (p, c, i) => { const a = acc(c); return `<label class="side"><input class="ui-radio" type="radio" name="p${i}" value="${c}"${p.stay === c ? ' checked' : ''}><span><b><span class="code">${c}</span> ${E(a.name)}</b><small>${ent(a.uses)} since July, ${M(a.bal)}</small><small>${a.tax}, last used ${a.last}</small>${p.stay === c ? '<i>Stays</i>' : '<i>Goes</i>'}</span></label>`; };
+function pairHtml(p, i) { if (p.done) return `<div class="pair gone" data-i="${i}"><span>${ui.icon('check', 'sm').replace('class="', 'style="display:inline-block;vertical-align:-3px;margin-right:6px" class="')}${p.done}</span><button class="ui-btn ui-btn--sm" data-undo>Undo</button></div>`; const s = acc(p.stay), g = acc(p.stay === p.a ? p.b : p.a);
+  return `<div class="pair" data-i="${i}" role="group" aria-label="${E(s.name)} and ${E(g.name)}">${side(p, p.a, i)}${side(p, p.b, i)}<div class="do"><button class="ui-btn" data-merge>Merge into ${p.stay}</button><button class="ui-btn ui-btn--ghost" data-keep>Keep both</button></div>
+    <p class="after">${p.why ? `${p.why}. ` : ''}${s.name} will have ${ent(s.uses + g.uses)}, ${M(round(s.bal + g.bal))}.${s.tax !== g.tax ? ` <b class="ui-strong">${ui.icon('alert', 'sm')}Their tax differs.</b> The ${ent(g.uses)} from ${g.code} keep ${g.tax}; new ones get ${s.tax}.` : ''}</p></div>`; }
+const drawPair = (i) => { const el = $(`.pair[data-i="${i}"]`); el.outerHTML = pairHtml(pairs[i], i); };
+function heads() { const n = pairs.filter((p) => !p.done).length, o = olds.length, saved = before - live(); $('#h1').textContent = n ? `${many(n, 'pair')} look${n === 1 ? 's' : ''} the same` : 'No pairs left'; $('#h2').textContent = `${o} not used for more than a year`; $('#s-same').hidden = !pairs.length; $('#s-same > p').hidden = !n; $('#s-old').hidden = !o;
+  $('#lead').textContent = `${live()} accounts${saved ? `, ${before} when you started` : ''}. ${n || o ? 'These could go, so people have fewer to choose from.' : ''}`; $('#clean').hidden = !!(pairs.length || o); $('#clean h2').textContent = `${live()} accounts, all in use`; const c = olds.filter((x) => x.on && !x.rule).length; $('#arch').textContent = c ? `Archive ${c === 1 ? '1 account' : `${c} accounts`}` : 'Choose accounts to archive'; $('#arch').setAttribute('aria-disabled', !c); }
+function drawOld() { $('#olds').innerHTML = olds.map((o) => { const a = acc(o.c); return `<li><label><input class="ui-check" type="checkbox" value="${o.c}"${o.on && !o.rule ? ' checked' : ''}${o.rule ? ' disabled' : ''}><span class="ui-two ui-two--wrap"><span><span class="code">${o.c}</span> ${E(a.name)}</span><small>${o.rule ? 'A bank rule for Signwright Print still uses it' : `Last used ${a.last}`}</small></span></label>${o.rule ? `<button class="ui-btn ui-btn--sm" data-rule="${o.c}">Change the rule</button>` : ''}</li>`; }).join(''); heads(); }
+const all = () => { $('#pairs').innerHTML = pairs.map(pairHtml).join(''); drawOld(); };
+$('#pairs').onchange = (e) => { const i = +e.target.closest('.pair').dataset.i; pairs[i].stay = e.target.value; drawPair(i); $(`.pair[data-i="${i}"] input:checked`).focus(); };
+$('#pairs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.pair').dataset.i, p = pairs[i], s = acc(p.stay), g = acc(p.stay === p.a ? p.b : p.a);
+  if ('merge' in b.dataset) { p.was = structuredClone([s, g]); s.uses += g.uses; s.bal = round(s.bal + g.bal); g.off = true; p.done = `${E(g.name)} is now part of ${E(s.name)}. ${ent(p.was[1].uses)} moved.`; }
+  if ('keep' in b.dataset) p.done = `${E(s.name)} and ${E(g.name)} both stay. You will not be asked again.`;
+  if ('undo' in b.dataset) { p.done = ''; (p.was || []).forEach((w) => Object.assign(acc(w.code), w, { off: false })); p.was = null; } drawPair(i); heads(); const el = $(`.pair[data-i="${i}"]`); if ($('[data-undo]', el)) ui.say(p.done); ui.settle(el); $('button', el).focus({ preventScroll: true }); };
+$('#olds').onchange = (e) => { olds.find((o) => o.c === e.target.value).on = e.target.checked; heads(); };
+$('#olds').onclick = (e) => { const c = e.target.closest('[data-rule]')?.dataset.rule; if (!c) return; olds.find((o) => o.c === c).rule = false; drawOld(); $(`#olds [value="${c}"]`).focus(); ui.toast('The rule for Signwright Print now uses 6510 Advertising', { action: 'Undo', onAction() { olds.find((o) => o.c === c).rule = true; drawOld(); } }); };
+$('#arch').onclick = () => { const go = olds.filter((o) => o.on && !o.rule); if (!go.length) return; const was = olds; go.forEach((o) => { acc(o.c).off = true; }); olds = olds.filter((o) => !go.includes(o)); drawOld(); ui.toast(`${many(go.length, 'account')} archived`, { action: 'Undo', onAction() { go.forEach((o) => { acc(o.c).off = false; }); olds = was; drawOld(); } }); };
+const opts = (l) => l.map((a) => `<option value="${a.code}">${a.code} ${E(a.name)}</option>`).join(''), others = () => ACC.filter((a) => !a.off && !a.own).sort(byCode), fillB = () => { const a = acc($('#m-a').value); $('#m-b').innerHTML = opts(others().filter((x) => x.t === a.t && x !== a)); };
+$('#own').onclick = () => { $('#m-a').innerHTML = opts(others()); $('#m-a').value = '6130'; fillB(); $('#m-b').value = '6140'; ui.open('two'); }; $('#m-a').onchange = fillB;
+$('#m-go').onclick = () => { const a = $('#m-a').value, b = $('#m-b').value; pairs = pairs.filter((p) => p.done || !(p.a === b && p.b === a)); pairs.unshift({ a: b, b: a, why: '', stay: b }); ui.close('two'); all(); setTimeout(() => $('#pairs [data-merge]').focus()); };
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'clean') { pairs = []; olds = []; ['6235', '6315', '6435', ...OLD].forEach((c) => { acc(c).off = true; }); before = live(); } if (s === 'only-unused') { pairs = []; } all(); if (s === 'one-merged') $('.pair [data-merge]').click(); if (s === 'choosing') queueMicrotask(() => $('#own').click()); });
+</script>
+</body>
+</html>

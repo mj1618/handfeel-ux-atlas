@@ -91,6 +91,7 @@ One person at a time: a menu with the names, then seven rows with date and hours
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - Alternative to [Bookable services](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/bookable-services.md): A list of what people can book, each with length, price and a switch, beside what customers see.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+- Alternative to [Time zone planner](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/hour-that-suits-all-zones.md) in Team and resource planners: Everyone’s day as a bar of 24 hours, stacked. One handle moves all clocks to find an hour that suits.
 
 ## Tested by agents, not by people
 

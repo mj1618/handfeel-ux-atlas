@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a payment: full screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface-2); min-height: 100vh; }
+  [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+  .stage { display: grid; grid-template-columns: minmax(0, 440px) 372px; gap: 64px; justify-content: center; align-items: center; min-height: 100vh; padding: var(--sp-6); margin: 0 auto; }
+  .shop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); } .shop p, .shop h2 { margin: 0; } .shop h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .shop .wait { display: flex; gap: var(--sp-3); align-items: flex-start; } .shop .wait > :first-child { flex: none; margin-top: 2px; }
+  .phone { position: relative; background: var(--surface); border: 8px solid var(--strong); border-radius: 40px; height: 740px; overflow: hidden; display: grid; } .scr { display: flex; flex-direction: column; padding: 28px 20px 20px; min-width: 0; min-height: 0; overflow-y: auto; } .scr > * { margin: 0; }
+  .scr h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); outline: 0; } .top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); } .top span { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scr > .ui-progress { width: 100%; margin-top: 10px; } .sum { font-size: 44px; line-height: 52px; letter-spacing: -.03em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-top: 36px; } .to { font-size: var(--fs-20); line-height: 28px; } .scr dl { margin-top: var(--sp-6); } .scr .ui-alert { margin-top: var(--sp-5); }
+  .end { margin-top: auto; padding-top: var(--sp-5); display: grid; gap: var(--sp-2); } .end .ui-btn { min-height: 52px; font-size: var(--fs-16); } .end p { margin: 0 0 var(--sp-2); text-align: center; }
+  .res { display: grid; gap: var(--sp-3); margin: auto 0; justify-items: start; } .res h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .res p { margin: 0; } .res .ui-icon { width: 40px; height: 40px; } .res .g { color: var(--good); } .res .q { color: var(--text-muted); }
+  .dots { display: flex; justify-content: center; gap: 16px; margin: 28px 0 8px; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; } .msg { min-height: 40px; text-align: center; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; } .keys button { min-height: 60px; border: 0; border-radius: var(--r-lg); background: var(--surface-2); color: inherit; font: inherit; font-size: 24px; cursor: pointer; display: grid; place-items: center; } .keys button:hover { background: var(--wash-3); } .keys .t { background: none; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  .wrong { color: var(--bad); }
+  @media (max-width: 860px) { body { background: var(--surface); } .stage { display: block; padding: 0; min-height: 0; } .shopside, .phone + .cap, .phoneside > .cap { display: none; } .phone { border: 0; border-radius: 0; height: 100dvh; min-height: 560px; } .scr { padding: 24px 20px 24px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="shopside"><p class="cap" id="s-cap"></p><section class="shop" aria-label="Checkout in the shop"><h2 id="s-name"></h2><dl class="ui-totals" id="s-sum"></dl><div class="wait" id="wait" role="status"></div></section></div>
+  <div class="phoneside"><p class="cap">On the phone: the whole screen asks one question</p><section class="phone" aria-label="Phone"><div class="scr" id="scr"></div></section></div>
+</main>
+<script>
+const $ = s => document.querySelector(s); let at = 'ask', pin = '', tries = 0, end = 581, odd = false, tick, bad = '';
+const shop = { wait: `<span class="ui-spinner" aria-hidden="true"></span><p><b>Approve this in your card app</b><br><span class="ui-muted">We sent it to your phone. Keep this page open.</span></p>`, ok: `${ui.icon('check-circle')}<p><b>Order placed</b><br><span class="ui-muted">The confirmation is in your email.</span></p>`, no: `${ui.icon('x-circle')}<p><b>The payment was not approved</b><br><span class="ui-muted">Nothing was charged. Your basket is still here.</span></p>` };
+const time = () => Math.floor(end / 60) + ':' + String(end % 60).padStart(2, '0');
+const head = t => `<div class="top"><h1 id="h" tabindex="-1">${t}</h1><span id="time">${time()} left</span></div><progress class="ui-progress ${end < 60 ? 'ui-progress--warn' : ''}" id="bar" max="600" value="${end}" aria-label="Time left to answer"></progress>`;
+const V = {
+  ask: () => head('Approve this payment?') + `<p class="sum">${odd ? '$1,180.00' : '$249.00'}</p><p class="to">to ${odd ? 'Gadget Harbour' : 'Paper & Pine'}</p>
+    ${odd ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">First time here, from another country</p><p>If somebody on the phone told you to approve this, do not. We never call to ask for that.</p></div></div>` : ''}
+    <dl class="ui-dl ui-dl--rows"><div><dt>Where</dt><dd>${odd ? 'gadgetharbour.example' : 'paperandpine.example'}</dd></div><div><dt>Card</dt><dd>Office and client lunches, 2284</dd></div><div><dt>Left after</dt><dd class="ui-num">${odd ? '$7.25' : '$938.25'}</dd></div></dl>
+    <div class="end"><button class="ui-btn ui-btn--block ${odd ? '' : 'ui-btn--primary'}" data-go="pin">Approve ${odd ? '$1,180.00' : '$249.00'}</button><button class="ui-btn ui-btn--block" data-go="stop">I am not buying this</button></div>`,
+  pin: () => head('Enter your passcode') + `<div class="dots" role="img" aria-label="${pin.length} of 4 digits">${[0, 1, 2, 3].map(i => `<i class="${i < pin.length ? 'on' : ''}"></i>`).join('')}</div><p class="msg ${bad ? 'wrong' : 'ui-muted'} ui-small" role="status">${bad || 'It confirms that this is you. In this demo: 2580.'}</p>
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button class="t" data-go="ask">Back</button><button data-n="0">0</button><button class="t" data-del aria-label="Delete the last digit">${ui.icon('arrow-left')}</button></div>`,
+  ok: () => `<div class="res"><span class="g">${ui.icon('check-circle')}</span><h1 id="h" tabindex="-1">Approved</h1><p>${odd ? '$1,180.00 to Gadget Harbour' : '$249.00 to Paper & Pine'}. Go back to the shop: it finishes your order.</p></div><div class="end"><button class="ui-btn ui-btn--block" data-again>Close</button></div>`,
+  stop: () => `<div class="res"><span class="q">${ui.icon('x-circle')}</span><h1 id="h" tabindex="-1">Stopped. Nothing was paid.</h1><p>Did somebody else try to use your card?</p></div><div class="end"><button class="ui-btn ui-btn--danger ui-btn--block" data-go="frozen">Yes, freeze my card</button><button class="ui-btn ui-btn--block" data-go="mind">No, I changed my mind</button></div>`,
+  frozen: () => `<div class="res"><span class="q">${ui.icon('shield')}</span><h1 id="h" tabindex="-1">Card 2284 is frozen</h1><p>Nobody can pay with it. Priya knows, and calls you today about a new card.</p></div><div class="end"><button class="ui-btn ui-btn--block" data-un>Unfreeze, it was me</button></div>`,
+  mind: () => `<div class="res"><span class="q">${ui.icon('check')}</span><h1 id="h" tabindex="-1">Fine. Your card still works.</h1><p>Nothing was paid to ${odd ? 'Gadget Harbour' : 'Paper & Pine'}.</p></div><div class="end"><button class="ui-btn ui-btn--block" data-again>Close</button></div>`,
+  late: () => `<div class="res"><span class="q">${ui.icon('clock')}</span><h1 id="h" tabindex="-1">Too late, the request has ended</h1><p>Nothing was paid. Press Pay again in the shop and a new request comes here.</p></div><div class="end"><button class="ui-btn ui-btn--block" data-again>Close</button></div>`,
+  locked: () => `<div class="res"><span class="q">${ui.icon('lock')}</span><h1 id="h" tabindex="-1">Three wrong passcodes</h1><p>We stopped this payment. Set a new passcode in the app, then pay again.</p></div><div class="end"><button class="ui-btn ui-btn--block" data-again>Close</button></div>` };
+function till() { $('#s-cap').textContent = odd ? 'On a computer, maybe not yours: the shop waits' : 'On the computer: the shop waits'; $('#s-name').textContent = odd ? 'Gadget Harbour' : 'Paper & Pine';
+  $('#s-sum').innerHTML = (odd ? [['Camera', '$1,140.00'], ['Delivery', '$40.00']] : [['Label printer', '$229.00'], ['Delivery', '$20.00']]).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('') + `<div class="ui-totals__sum"><dt>Total</dt><dd>${odd ? '$1,180.00' : '$249.00'}</dd></div>`; }
+function draw(focus) { $('#scr').innerHTML = V[at](); $('#wait').innerHTML = shop[at === 'ok' ? 'ok' : at === 'ask' || at === 'pin' ? 'wait' : 'no']; if (focus) $('#h').focus({ preventScroll: true }); }
+function go(v) { at = v; bad = ''; pin = ''; draw(true); if (v === 'stop' || v === 'ok') ui.settle($('.end')); }
+function digit(n) { if (pin.length > 3) return; bad = ''; pin += n; const had = document.activeElement?.dataset?.n; draw(); (had && $(`[data-n="${had}"]`) || $('#h')).focus({ preventScroll: true });
+  if (pin.length === 4) setTimeout(() => { if (at !== 'pin') return; if (pin === '2580') return go('ok'); pin = ''; if (++tries > 2) return go('locked'); bad = `That is not your passcode. ${3 - tries} ${tries === 2 ? 'try' : 'tries'} left.`; draw(true); }, 250); }
+$('#scr').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) go(b.dataset.go); if (b.dataset.n) digit(b.dataset.n); if ('del' in b.dataset) { pin = pin.slice(0, -1); draw(); $('[data-del]').focus(); }
+  if ('un' in b.dataset) { go('mind'); } if ('again' in b.dataset) { end = 600; tries = 0; go('ask'); } };
+document.addEventListener('keydown', e => { if (at !== 'pin' || e.metaKey || e.ctrlKey) return; if (/^\d$/.test(e.key)) digit(e.key); if (e.key === 'Backspace') { pin = pin.slice(0, -1); draw(true); } if (e.key === 'Escape') go('ask'); });
+setInterval(() => { if ((at !== 'ask' && at !== 'pin') || hf.paused) return; if (--end <= 0) return go('late'); $('#time').textContent = time() + ' left'; $('#bar').value = end; if (end === 60) ui.say('One minute left to answer'); }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; odd = s === 'unusual'; at = { passcode: 'pin', approved: 'ok', 'not-me': 'stop', 'card-frozen': 'frozen', 'too-late': 'late' }[s] || 'ask'; till(); draw(); });
+</script>
+</body>
+</html>

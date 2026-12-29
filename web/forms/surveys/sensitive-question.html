@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitive questions in a survey</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 680px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 28px; } .page > header { display: grid; gap: 8px; }
+  .facts { margin: 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); display: grid; gap: 8px; } .facts > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+  form { display: grid; gap: 28px; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .q { display: grid; gap: 4px; } .q > legend { display: contents; } .q__top { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; } .q__top b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .q__top .ui-btn { flex: none; margin-block: -6px; } .q > .ui-help { margin: 0 0 8px; } .q + .q { padding-top: 28px; border-top: 1px solid var(--line); }
+  .list { display: grid; gap: 8px; } .list--two { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 8px 24px; }
+  .way-out { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line-press); }
+  .then { margin: 2px 0 4px 28px; display: grid; gap: 10px; } .then p { max-width: 52ch; }
+  .detail { grid-column: 1 / -1; margin: 4px 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); display: grid; gap: 10px; animation: in var(--dur-2) var(--ease-out); } .detail > p { font-weight: var(--fw-medium); } @keyframes in { from { opacity: 0; transform: translateY(-4px); } }
+  .end { display: grid; gap: 12px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; gap: 24px; } .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .list, .list--two { gap: 0; } .list .ui-choice { min-height: 44px; align-items: center; } .then { margin-bottom: 10px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<section class="page" id="ask" hidden>
+  <header><p class="ui-small ui-muted">Staff survey 2027</p><h1 class="ui-title" id="ask-t" tabindex="-1">Your survey answers are in. May we ask three questions about you?</h1><p>They are about gender, background and health. You can skip any of them, or all three.</p></header>
+  <dl class="facts" data-facts></dl>
+  <div class="ui-row ui-row--wrap acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="yes">Yes, show me the questions</button><button class="ui-btn ui-btn--lg" type="button" id="no">No, finish here</button></div>
+</section>
+<section class="page" id="qs" aria-labelledby="qs-t">
+  <header><p class="ui-small ui-muted">Staff survey 2027. Your survey answers are already in.</p><h1 class="ui-title" id="qs-t" tabindex="-1">Three questions about you</h1><p>All optional. Leave out what you like.</p></header>
+  <dl class="facts" data-facts></dl>
+  <form id="form" novalidate>
+    <fieldset class="q" id="q-gender" aria-describedby="g-h"><legend><span class="q__top"><b>What is your gender?</b><button class="ui-btn ui-btn--link" type="button" data-clear hidden>Clear</button></span></legend>
+      <p class="ui-help" id="g-h">We ask because we compare pay and promotions between groups once a year.</p>
+      <div class="list"><label class="ui-choice"><input class="ui-radio" type="radio" name="gender" value="Woman"><span>Woman</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="gender" value="Man"><span>Man</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="gender" value="Non-binary"><span>Non-binary</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="gender" value="own"><span>In my own words</span></label><div class="then" id="g-own" hidden><input class="ui-input" id="g-text" aria-label="Your gender, in your own words" maxlength="80" autocomplete="off"></div>
+        <label class="ui-choice way-out"><input class="ui-radio" type="radio" name="gender" value="no"><span>Prefer not to say</span></label></div></fieldset>
+    <fieldset class="q" id="q-origin" aria-describedby="o-h"><legend><span class="q__top"><b>How would you describe your background?</b><button class="ui-btn ui-btn--link" type="button" data-clear hidden>Clear</button></span></legend>
+      <p class="ui-help" id="o-h">We ask because we want to know if people of every background get hired here.</p>
+      <div class="list list--two" id="groups"></div>
+      <div class="detail" id="detail" hidden><p id="detail-t"></p><div class="list list--two" role="group" aria-labelledby="detail-t" id="detail-l"></div><div id="detail-own"><label class="ui-label" for="o-text" style="margin-bottom:6px">Or in your own words</label><input class="ui-input" id="o-text" maxlength="80" autocomplete="off"></div></div></fieldset>
+    <fieldset class="q" id="q-health" aria-describedby="h-h"><legend><span class="q__top"><b>Do you have a disability or a health condition that affects your working day?</b><button class="ui-btn ui-btn--link" type="button" data-clear hidden>Clear</button></span></legend>
+      <p class="ui-help" id="h-h">We ask because it decides how much we put aside for equipment and changes to work places. Please do not name the condition.</p>
+      <div class="list"><label class="ui-choice"><input class="ui-radio" type="radio" name="health" value="Yes"><span>Yes</span></label><div class="then" id="h-then" hidden><p class="ui-small">We cannot see who answers yes. If you need something at work, write to <a class="ui-link" href="mailto:people@harrowoffice.example">people@harrowoffice.example</a>.</p></div><label class="ui-choice"><input class="ui-radio" type="radio" name="health" value="No"><span>No</span></label>
+        <label class="ui-choice way-out"><input class="ui-radio" type="radio" name="health" value="no"><span>Prefer not to say</span></label></div></fieldset>
+    <div class="end"><div class="ui-row ui-row--wrap acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Finish without answering</button></div><p class="ui-small ui-muted" id="how" role="status"></p></div>
+  </form>
+</section>
+<section class="page" id="end" hidden><header><h1 class="ui-title" id="end-t" tabindex="-1"></h1><p id="end-p"></p></header><div class="ui-row"><button class="ui-btn" type="button" id="back"></button></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const $ = (id) => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], NO = 'Prefer not to say';
+$$('[data-facts]').forEach((d) => { d.innerHTML = [['Who sees it', 'Only totals. A group of fewer than 10 people is never shown.'], ['Kept apart', 'Without your name, and not joined to your survey answers.'], ['How long', 'Deleted when the report is out, on Friday 30 April 2027.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); });
+/* Background in two steps: a short list first, the detail only for the group that was chosen. Take both lists from your national statistics office. */
+const GROUPS = { 'Aboriginal or Torres Strait Islander': ['Aboriginal', 'Torres Strait Islander', 'Both'], 'African or Black': ['Ethiopian', 'Nigerian', 'Somali', 'South Sudanese'], Asian: ['Chinese', 'Filipino', 'Indian', 'Sri Lankan', 'Vietnamese'], 'European or white': ['Australian', 'English', 'Greek', 'Irish', 'Italian'], 'Latin American': ['Brazilian', 'Chilean', 'Colombian'], 'Middle Eastern or North African': ['Egyptian', 'Iranian', 'Lebanese', 'Turkish'], 'Pacific Islander or Māori': ['Fijian', 'Māori', 'Samoan', 'Tongan'], 'More than one of these': null, 'Something else': [] };
+$('groups').innerHTML = Object.keys(GROUPS).map((g) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="origin" value="${g}"><span>${g}</span></label>`).join('') + `<label class="ui-choice way-out" style="grid-column:1/-1"><input class="ui-radio" type="radio" name="origin" value="no"><span>${NO}</span></label>`;
+$('groups').lastElementChild.before($('detail')); // the detail opens above the way out, close to the choice
+const form = $('form'), picked = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value ?? '';
+let shown = '';
+function detail(g) {
+  const has = g in GROUPS; $('detail').hidden = !has; if (!has || g === shown) return; shown = g; $('o-text').value = '';
+  const more = GROUPS[g] === null, list = more ? Object.keys(GROUPS).slice(0, -2) : GROUPS[g];
+  $('detail-t').textContent = more ? 'Which ones? Choose all that fit' : list.length ? `${g}: which of these, if you want to say?` : 'How would you put it?';
+  $('detail-l').hidden = !list.length; $('detail-l').innerHTML = list.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="part" value="${x}"><span>${x}</span></label>`).join('');
+}
+function draw() {
+  $('g-own').hidden = picked('gender') !== 'own'; $('h-then').hidden = picked('health') !== 'Yes'; detail(picked('origin'));
+  let said = 0, kept = 0; for (const n of ['gender', 'origin', 'health']) { const v = picked(n); said += v && v !== 'no' ? 1 : 0; kept += v === 'no' ? 1 : 0; $('q-' + n).querySelector('[data-clear]').hidden = !v; }
+  $('send').textContent = said ? `Send ${said === 1 ? '1 answer' : said + ' answers'}` : 'Finish without answering';
+  $('how').textContent = said || kept ? `${3 - said - kept ? `${3 - said - kept} left open, that is fine. ` : ''}You cannot change them later, because we will not know which ones are yours.` : 'Nothing is sent about you.';
+  return said;
+}
+let mouse = false; addEventListener('pointerdown', () => { mouse = true; }, true); addEventListener('keydown', () => { mouse = false; }, true); // a press goes on into the box, arrow keys stay in the list
+form.addEventListener('change', (e) => { draw(); if (mouse && e.target.value === 'own') $('g-text').focus(); });
+form.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-clear]'); if (c) { const q = c.closest('.q'), first = q.querySelector('input[type="radio"]'); $$('input', q).forEach((i) => { i.type === 'text' || i.id.endsWith('text') ? (i.value = '') : (i.checked = false); }); shown = ''; draw(); first.focus(); ui.say('Answer cleared'); return; }
+});
+const go = (id) => { for (const s of ['ask', 'qs', 'end']) $(s).hidden = s !== id; ui.settle($(id)); scrollTo(0, 0); };
+function end(n) {
+  $('end-t').textContent = 'Thank you, you are done'; $('end-p').textContent = n ? `Your ${n === 1 ? 'answer is' : n + ' answers are'} stored without your name, apart from the survey. The report comes out on Friday 30 April.` : 'We sent nothing about you. Your survey answers are in, and count just the same.';
+  $('back').hidden = !!n; $('back').textContent = 'Show the questions after all'; go('end'); $('end-t').focus();
+}
+form.addEventListener('submit', (e) => { e.preventDefault(); end(draw()); });
+$('yes').onclick = $('back').onclick = () => { go('qs'); $('qs-t').focus(); }; $('no').onclick = () => end(0);
+const set = (n, v) => { const i = form.querySelector(`input[name="${n}"][value="${v}"]`); if (i) i.checked = true; };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; form.reset(); shown = ''; go('qs');
+  if (s === 'before') go('ask');
+  if (s === 'own-words') { set('gender', 'own'); $('g-text').value = 'Genderfluid'; set('health', 'no'); }
+  if (s === 'group-then-detail') { set('origin', 'Asian'); draw(); set('part', 'Indian'); set('part', 'Sri Lankan'); }
+  if (s === 'answered') { set('gender', 'Woman'); set('origin', 'no'); set('health', 'Yes'); }
+  draw(); if (s === 'sent') end(2); if (s === 'skipped') end(0);
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Each folder opens as a new column to the right, so the whole way stays in view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Deep folders on a wide screen, by people who look through them all day and like the keyboard
@@ -85,13 +85,13 @@ One column at a time over the full width, with the folder name and a back arrow 
 - terminal: Three columns in text: the folder above, this one, and a preview, moved through with h j k l.
 - console: Left and Right walk through the levels, and the shoulder buttons jump a page.
 - Equivalent to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
+- Equivalent to [Folder and file grid](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-as-icons.md): Folders and files as large icons in a grid. Two presses open, dragging moves.
 
 ## Also consider
 
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - Alternative to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
-- Alternative to [Folder size map (treemap)](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/folder-size-map.md) in Storage, backups and deletion: Folders as blocks: the larger, the more space. Press one to look inside.
 
 ## Tested by agents, not by people
 

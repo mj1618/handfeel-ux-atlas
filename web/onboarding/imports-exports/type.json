@@ -4,7 +4,7 @@
   "section": "onboarding",
   "usefulness": 70,
   "job": "Bring a list of records in, or take it out, without damage or surprises.",
-  "summary": "Column mapping, import preview, changes by kind, paste, another app, export dialog, visual export, scheduled export.",
+  "summary": "Column mapping, import preview, import result, changes by kind, paste, another app, export dialog, scheduled export.",
   "aka": [
     "CSV import",
     "import wizard",
@@ -30,7 +30,17 @@
     "save as PNG",
     "export settings",
     "export presets",
-    "download options"
+    "download options",
+    "import result",
+    "import summary",
+    "import complete",
+    "import report",
+    "import history",
+    "undo import",
+    "revert import",
+    "rows skipped",
+    "failed rows",
+    "import log"
   ],
   "tags": [
     "csv",
@@ -58,6 +68,11 @@
       "if": "A file updates hundreds of records you already have",
       "use": "changes-by-kind",
       "because": "An emptied column or swapped date is one line with a count, and stays out until ticked."
+    },
+    {
+      "if": "The import is done, and people ask what happened to their rows",
+      "use": "what-came-in",
+      "because": "Each count opens its rows, failed ones are fixed there, and one press takes it all back. Put it after every import."
     },
     {
       "if": "The list is short and already open in a spreadsheet",
@@ -171,6 +186,14 @@
         "Three yes answers, then Import",
         "Good, one record at a time",
         "High"
+      ],
+      "what-came-in": [
+        "In, after the import",
+        "20 rows or more",
+        "Added, updated, skipped, left out",
+        "None: fix, or leave",
+        "Good, figures two by two",
+        "Medium, plus keeping old values"
       ]
     }
   },
@@ -400,6 +423,14 @@
       "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design",
       "publisher": "Figma",
       "howUsed": "Export settings beside the design, with type and scale.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Import history",
+      "url": "https://help.zoho.com/portal/en/kb/bigin/data-administration/articles/import-history",
+      "publisher": "Bigin by Zoho",
+      "howUsed": "List of imports with what was added, updated and skipped and why, a download of the skipped rows, and undo for 30 days that leaves updated records alone.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -772,6 +803,138 @@
         "choose",
         "done",
         "same-file"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "what-came-in",
+      "name": "Import result page",
+      "usefulness": 58,
+      "origin": "sourced",
+      "idea": "See how many rows were added, updated, skipped or left out, open each list, or undo it all.",
+      "bestFor": "Every import of more than about 20 rows, whatever way the rows came in",
+      "avoidWhen": "A handful of pasted rows: they are in view already, and a short message with Undo is enough",
+      "tradeoffs": {
+        "gains": [
+          "Answers “did it work?” in one line",
+          "Every number leads to its rows",
+          "What failed can be put right on the spot",
+          "A mistake is no disaster: the whole import can be taken back",
+          "Can be found again weeks later"
+        ],
+        "costs": [
+          "Every import has to be kept as one thing, with the old values",
+          "The undo needs rules for what was changed since",
+          "One more page after an import people think is finished"
+        ]
+      },
+      "seenIn": [
+        "HubSpot",
+        "Bigin"
+      ],
+      "spec": {
+        "anatomy": [
+          "Path: Customers, Imports, the file",
+          "Title with the result: “622 customers imported, 12 left out”",
+          "Line below: file, time, who, and until when it can be undone",
+          "“Undo import” and the main button “See these customers”",
+          "Four figures that are tabs: Not imported, New, Updated, Skipped",
+          "Below them the rows of the chosen figure",
+          "Not imported: grouped by cause; per row its number in the file, who it is, the value in a field, what is wrong, Import. Above: download these rows. Per group: import without that value",
+          "New: a table with search. Updated: old value struck out, new value beside it. Skipped: why"
+        ],
+        "flow": [
+          "The import ends and this page opens, or people come from the email or from Imports",
+          "With rows left out that list is open, otherwise New",
+          "Correct a value and press Import: the row says Imported, title and figures change, the cursor goes to the next one",
+          "Or download them, with one more column that says what is wrong, and import that file later",
+          "Undo import: a question says exactly what goes and what stays. Then “Import undone”, with “Put it back”"
+        ],
+        "behaviour": [
+          "The four figures add up to the rows of the file",
+          "Skipped means nothing was different. It is not an error and has no colour. Only what was left out is red, and only while there is some",
+          "A corrected row stays where it is until the list is opened again, so nothing jumps",
+          "Rows brought in from here belong to the same import and are undone with it",
+          "All new records carry a label with the date, so the list can be filtered by it",
+          "“See these customers” opens the normal list, filtered to this import",
+          "Undo for 30 days: new records are removed, updated ones get their old values back. A record with an order or a change since then stays, and the question says how many",
+          "If your system cannot bring old values back, say so before the import, not here",
+          "“Put it back” works for the same 30 days",
+          "Long imports go on in the background. The page counts rows, may be closed, and an email with a link comes at the end. It goes to whoever started it",
+          "Imports lists every import with file, time, person, what came in, what is left to look at and whether it can still be undone. Files are kept for 30 days, the figures for good",
+          "25 rows at a time"
+        ],
+        "states": [
+          "Rows left out: that figure in red, its list open",
+          "All in: no red, New open",
+          "Running: bar, “280 of 640 rows”, “You can close this page”, switch for the email",
+          "Updated: old and new value per customer",
+          "Undone: what was removed and put back, two buttons",
+          "Imports: the list, with undone and too old ones",
+          "A search without a hit says what was searched"
+        ],
+        "keyboard": [
+          "Left and right: between the figures",
+          "Enter in a field: checks it and imports the row, then the next field",
+          "Tab: field, Import, next field",
+          "Escape in the question: keep the import"
+        ],
+        "phone": "The figures stand two by two. Every row becomes a block: who and Import on one line, the field below. The two buttons stand under the title.",
+        "a11y": [
+          "The figures are tabs with the number in their name",
+          "The end of the import puts the focus on the title, which is the result",
+          "Every field is named after what it holds and its row: “Email, row 47”; the reason is tied to it",
+          "“Row 47 imported. 11 rows left.” is announced",
+          "Old and new value are read as “Bendigo is now Geelong”"
+        ],
+        "copy": [
+          "The result in the title, with numbers, not “Import complete”",
+          "“Left out” or “not imported”, not “failed” or “rejected”",
+          "“Skipped, no change”: say why in the figure itself",
+          "Reasons say what to do: “Two addresses. Keep one”",
+          "“Undo until 27 January 2027”: a date, not “30 days”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification “622 customers imported, 12 left out”, which opens this page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A message from the system when the app is behind other windows"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "The four counts, the name of the file with rejected rows, and the command that undoes this import"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“622 customers came in. 12 need a look. Shall I send you the link?”"
+        }
+      ],
+      "alternatives": [
+        "match-check-import",
+        "see-the-result-first",
+        "long-jobs/partly-done",
+        "long-jobs/ready-later",
+        "toasts"
+      ],
+      "states": [
+        "default",
+        "updated",
+        "all-in",
+        "running",
+        "undone",
+        "history"
       ],
       "height": 860,
       "width": "full",

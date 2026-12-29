@@ -3,7 +3,7 @@
 
 Everything counts as fine until you report a problem; then confirm each area with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/inspections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Daily rounds, vehicle checks and cleaning, where 19 of 20 things are fine every day.

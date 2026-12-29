@@ -3,7 +3,7 @@
 
 Create a named key with limits, copy it once, and replace it without a gap.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that developers and scripts talk to.
@@ -90,6 +90,7 @@ Rows become cards with rights, last use and end below each other. The grid of ri
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
+- Alternative to [Developer quickstart](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/developer-quickstart.md) in First-run questions and templates: Copy three short steps with your key filled in; the page shows when your first request arrives.
 - Alternative to [Code with your values filled in](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/fill-in-your-values.md) in Code blocks and snippets: Type your key and account name once, and every example is ready to run.
 
 ## Tested by agents, not by people

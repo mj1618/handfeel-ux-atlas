@@ -97,7 +97,7 @@ One column. Status comes first, then name, pictures, price and versions. A bar w
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - Alternative to [Main column with sidebar (2/3 and 1/3)](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts/main-with-side-column.md) in Page layouts, grids and sections: Work in the wide column, facts to look up in the narrow one beside it.
 - Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
-- Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
+- Alternative to [Sell an item form](https://mj1618.github.io/handfeel-ui-library/index/types/selling-forms/sell-an-item-form.md) in Selling something: One page with photos, title, condition, price and delivery, and the buyer's view beside it.
 
 ## Tested by agents, not by people
 

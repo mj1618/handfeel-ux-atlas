@@ -3,7 +3,7 @@
 
 Choose which rows, columns and file type, and see the first lines of the file.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list or report that people take into a spreadsheet, print or hand to somebody.

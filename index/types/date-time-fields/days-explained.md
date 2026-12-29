@@ -86,7 +86,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - [Availability troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/why-not-this-time.md) in Opening hours and booking rules: Press a time and see every rule that closes it, each with a control to change it.
 - Alternative to [Price calendar](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
-- Alternative to [Viewing request listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/viewing-request-listing.md) in Property and rental listing pages: Free viewing times stand beside the picture: pick one, and it is booked.
+- Alternative to [Viewing request listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/viewing-request-listing.md) in Property and rental listings: search and pages: Free viewing times stand beside the picture: pick one, and it is booked.
 - Alternative to [Check-in and check-out picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
 
 ## Tested by agents, not by people

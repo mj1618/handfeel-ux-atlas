@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel directory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 24px; background: var(--bg); }
+  .stage { display: flex; flex-direction: column; width: min(820px, 100%); height: min(720px, calc(100dvh - 48px)); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage--wide { width: min(1160px, 100%); }
+  .top { display: flex; flex: none; align-items: center; gap: var(--sp-2); min-height: 56px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .top > .ui-two { flex: 1; min-width: 0; } .top h1 { margin: 0; overflow: hidden; font-size: var(--fs-16); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+  .feed { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-2) 0 var(--sp-4); } .feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .day { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-12); } .day::before, .day::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+  .msg { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; padding: 8px var(--sp-4); }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; } .who b { font-weight: var(--fw-strong); } .who time, .who small { color: var(--text-muted); font-size: var(--fs-12); white-space: nowrap; }
+  .txt { margin: 0; overflow-wrap: anywhere; }
+  .att { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 6px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .att span { min-width: 0; overflow-wrap: anywhere; } .att svg { flex: none; }
+  .pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .pics .pic { width: 88px; height: 66px; border-radius: var(--r-md); }
+  .pic .a { fill: color-mix(in oklab, var(--k) 14%, var(--surface)); } .pic .b { fill: color-mix(in oklab, var(--k) 28%, var(--surface)); } .pic .c { fill: color-mix(in oklab, var(--k) 78%, var(--surface)); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--k) 78%, var(--surface)); stroke-width: 4; }
+  .msg.is-hit { background: var(--wash-accent); } .msg.flash { animation: flash 1.8s var(--ease-out); } @keyframes flash { 0%, 45% { background: var(--wash-accent); } }
+  .write { display: flex; flex: none; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; min-width: 0; }
+  .split { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) var(--side, 380px); min-height: 0; } .chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); } .side__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3) var(--sp-4) var(--sp-5); }
+  .side .top h2 { flex: 1; margin: 0; font-size: var(--fs-16); }
+  @media (max-width: 860px) {
+    body { display: block; padding: 0; } .stage { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+    .split { grid-template-columns: minmax(0, 1fr); } .split > .side { border-left: 0; } .split:not(.is-side) > .side, .split.is-side > .chat { display: none; }
+  }
+.stage { height: auto; min-height: min(720px, calc(100dvh - 48px)); } .page { padding: var(--sp-5) var(--sp-6) var(--sp-6); } .headline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-4); } .headline h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); } .tools .ui-control { flex: 1 1 280px; } .sub { margin: 0 0 var(--sp-2); font-size: var(--fs-14); }
+  .sug { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-6); padding: 0; list-style: none; } .sug li { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .sug p { margin: 0; } .sug .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-2); }
+  .chan { display: grid; grid-template-columns: minmax(0, 1fr) 84px 120px 116px; align-items: center; gap: 4px var(--sp-4); padding: 12px 4px; border-top: 1px solid var(--line); } .chan .ui-btn:not(.name) { justify-self: end; } .name { display: inline-flex; min-height: 24px; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .name:hover { text-decoration: underline; } .name svg { flex: none; color: var(--text-muted); } .chan p { margin: 0; color: var(--text-muted); }
+  .chan small { color: var(--text-muted); font-size: var(--fs-13); } .joined { display: inline-flex; justify-self: end; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); } #chans { margin: 0; padding: 0; list-style: none; }
+  .last { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; } .last li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; } .last p { margin: 0; }
+  @media (max-width: 860px) { .stage { height: auto; min-height: 100dvh; } .page { padding: var(--sp-4); } .sug { grid-template-columns: none; display: flex; overflow-x: auto; margin-right: calc(var(--sp-4) * -1); padding-right: var(--sp-4); } .sug li { flex: 0 0 78%; } .chan { grid-template-columns: minmax(0, 1fr) auto; } .chan > :first-child { grid-row: 1 / 3; } .chan > small:nth-of-type(2) { display: none; } .chan > small { grid-column: 2; grid-row: 2; justify-self: end; } .chan > :last-child { grid-column: 2; grid-row: 1; } .name { min-height: 32px; } .tools .ui-segment, .tools .ui-select { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="stage stage--wide"><div class="page">
+  <div class="headline"><h1>Channels</h1><button class="ui-btn" id="make"><i data-ui-icon="plus"></i>New channel</button></div>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a channel by name or purpose" placeholder="Find by name or purpose" autocomplete="off"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="new">Not joined</button><button aria-pressed="false" data-value="mine">Joined</button></span>
+    <span class="ui-select"><select id="sort" aria-label="Sort"><option value="use">Most active</option><option value="size">Most people</option><option value="name">A to Z</option></select></span></div>
+  <section id="sug-s" aria-labelledby="sug-h"><h2 class="sub" id="sug-h">Suggested for you</h2><ul class="sug" id="sug"></ul></section>
+  <h2 class="sub" id="n" aria-live="polite"></h2><ul id="chans"></ul><div id="none"></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="look" aria-labelledby="l-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="l-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="l-b"></div><div class="ui-dialog__foot" id="l-f"></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const P = { me: ['Imogen Kerr', 'IK', 1], malik: ['Malik Osei', 'MO', 2], rosa: ['Rosa Lind', 'RL', 3], tom: ['Tom Whitaker', 'TW', 4], priya: ['Priya Raman', 'PR', 5] };
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${P[p][2]} ${size}" aria-hidden="true">${P[p][1]}</span>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => (d === '2026-12-28' ? 'Today' : `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`);
+const SHAPE = {
+  lamp: '<path class="c" d="M46 20h28l9 24H37z"/><path class="c" d="M58 44h4v20h-4zM47 64h26v4H47z"/>', bowl: '<path class="c" d="M32 40h56a28 27 0 0 1-56 0z"/>',
+  jug: '<path class="l" d="M74 36c14 0 14 20 0 20"/><path class="c" d="M46 24h26l-2 9c7 6 8 13 7 21a13 13 0 0 1-13 13H55a13 13 0 0 1-13-13c-1-8 0-15 6-21z"/>', cushion: '<rect class="c" x="34" y="26" width="52" height="41" rx="13"/>',
+  cup: '<circle class="l" cx="74" cy="48" r="8"/><rect class="c" x="42" y="33" width="31" height="34" rx="5"/>', cover: '<rect class="c" x="42" y="12" width="40" height="58" rx="2"/><path class="a" d="M48 20h28v4H48zM48 28h18v3H48z"/>' };
+const pic = (k, c = 1) => `<svg class="pic" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--k:var(--c${c})"><path class="a" d="M0 0h120v90H0z"/><path class="b" d="M0 66h120v24H0z"/>${SHAPE[k]}</svg>`;
+const M = [
+  { p: 'rosa', d: '2026-11-02', t: '9:10 am', x: 'This is the channel for the spring catalogue. We print 4,000 copies and they have to be with customers by 1 February.' },
+  { p: 'malik', d: '2026-11-02', t: '9:24 am', x: 'The budget is $18,600 including freight. The split is in this sheet.', link: ['Catalogue budget', 'sheets.fieldhouse.example'] },
+  { p: 'priya', d: '2026-11-05', t: '2:05 pm', x: 'The page plan is up: 48 pages, lighting first, then kitchen, then textiles.', file: ['Page-plan.pdf', '1.2 MB'] },
+  { p: 'tom', d: '2026-11-12', t: '10:40 am', x: 'First photos from the lighting shoot.', pics: [['lamp', 4], ['lamp', 1], ['cup', 4]] },
+  { p: 'me', d: '2026-11-12', t: '10:52 am', x: 'These are lovely. Can we have the brass lamp without the plant?' },
+  { p: 'tom', d: '2026-11-12', t: '11:15 am', x: 'Yes, I will shoot the lamp again on Monday.' },
+  { p: 'rosa', d: '2026-11-18', t: '3:30 pm', x: 'We have quotes from two printers. Halden Print asks $7,420. Merrin Press asks $8,150 but is four days faster.', file: ['Quotes-printers.pdf', '640 KB'] },
+  { p: 'malik', d: '2026-11-18', t: '3:41 pm', x: 'The faster printer is worth it in case the proof slips. Let us book Merrin Press.' },
+  { p: 'rosa', d: '2026-11-19', t: '9:05 am', x: 'Booked. Merrin Press need the final files by 8 January.' },
+  { p: 'priya', d: '2026-11-26', t: '4:12 pm', x: 'The textiles copy is done. Kitchen is waiting for prices from the suppliers.' },
+  { p: 'tom', d: '2026-12-01', t: '11:20 am', x: 'The kitchen photos are in.', pics: [['bowl', 2], ['jug', 1], ['cup', 3], ['bowl', 5]] },
+  { p: 'malik', d: '2026-12-03', t: '8:48 am', x: 'New prices for the kitchen range. Please use these and not the October list.', file: ['Kitchen-prices-2027.xlsx', '88 KB'] },
+  { p: 'priya', d: '2026-12-03', t: '9:02 am', x: 'Thanks. That changes 11 pages, I will update them this week.' },
+  { p: 'me', d: '2026-12-08', t: '1:15 pm', x: 'The cover options are ready. I prefer the blue one.', pics: [['cover', 3], ['cover', 1], ['cover', 5]], link: ['Cover designs', 'design.fieldhouse.example'] },
+  { p: 'malik', d: '2026-12-08', t: '1:32 pm', x: 'Blue. Let us use that one on the web as well.' },
+  { p: 'priya', d: '2026-12-14', t: '10:05 am', x: 'The first proof from the printer is here. The colours on page 12 look too warm.', file: ['Proof-1.pdf', '24 MB'] },
+  { p: 'tom', d: '2026-12-14', t: '10:21 am', x: 'I can correct the lamp photos today and send them to the printer.', pics: [['lamp', 5], ['cushion', 2]] },
+  { p: 'rosa', d: '2026-12-17', t: '2:40 pm', x: 'The second proof is approved apart from the back cover: it still has the old phone number.', file: ['Proof-2.pdf', '24 MB'] },
+  { p: 'me', d: '2026-12-17', t: '3:08 pm', x: 'Fixed. The new back cover is attached.', file: ['Back-cover.pdf', '3.1 MB'] },
+  { p: 'malik', d: '2026-12-21', t: '9:30 am', x: 'Freight is booked for 27 January. The pallets go to the Harbour Road warehouse.', link: ['Freight booking 88213', 'freight.fieldhouse.example'] },
+  { p: 'rosa', d: '2026-12-21', t: '9:44 am', x: 'The printer is closed from 24 December to 3 January.' },
+  { p: 'priya', d: '2026-12-28', t: '8:50 am', x: 'Good morning. The final files are nearly ready, only the index is missing.' },
+  { p: 'tom', d: '2026-12-28', t: '9:02 am', x: 'I can do the index after lunch.' },
+  { p: 'me', d: '2026-12-28', t: '9:14 am', x: 'Great. Then I send everything to the printer on 4 January.' }].map((m, i) => ({ id: i + 1, ...m }));
+const row = (m, { q = '', end = '' } = {}) => `<article class="msg" data-id="${m.id}">${face(m.p)}<div><div class="who"><b>${P[m.p][0]}</b><time>${m.t}</time></div><p class="txt">${q ? ui.mark(m.x, q) : esc(m.x)}</p>${m.file ? `<span class="att">${ui.icon('file', 'sm')}<span>${m.file[0]}</span></span>` : ''}${m.link ? `<span class="att">${ui.icon('external', 'sm')}<span>${m.link[0]}</span></span>` : ''}${m.pics ? `<div class="pics">${m.pics.map((x) => pic(...x)).join('')}</div>` : ''}</div>${end}</article>`;
+const rows = (list, o = () => ({})) => list.map((m, i) => (m.d !== list[i - 1]?.d ? `<div class="day">${day(m.d)}</div>` : '') + row(m, o(m))).join('');
+const toMsg = (feed, id, flash = true) => { const el = $(`[data-id="${id}"]`, feed); if (!el) return; feed.scrollTop = el.offsetTop - (feed.clientHeight - el.offsetHeight) / 2; if (flash) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return el; };
+const toEnd = (feed) => { feed.scrollTop = feed.scrollHeight; };
+const small = () => matchMedia('(max-width: 860px)').matches;
+const START = () => [
+  ['everybody', 'News for the whole company. Only leads write here.', 46, 'today', 90, 1], ['spring-catalogue', 'Photos, texts and print of the 2027 spring catalogue.', 8, 'today', 88, 1], ['warehouse', 'Deliveries, bays and stock questions.', 14, 'today', 86, 1],
+  ['lighting', 'Everything about lamps: suppliers, samples, prices and complaints.', 11, 'today', 80, 0, '5 of the people you work with are here'], ['customer-questions', 'Ask here when a customer wants to know something you cannot answer.', 23, 'today', 84, 0, 'Most people in your team are here'], ['trade-fair-2027', 'Stand, travel and samples for the fair in March.', 5, '18 Dec', 40, 1],
+  ['photo-shoots', 'Dates and lists for product photos.', 6, 'yesterday', 60, 0, 'Named 4 times in #spring-catalogue'], ['freight-and-customs', 'Containers, customs papers and delays on the way to us.', 9, 'today', 72, 0], ['web-shop', 'Changes and problems in the web shop.', 12, 'today', 78, 0],
+  ['price-changes', 'Every change of a list price, posted by itself from the price list.', 19, 'yesterday', 58, 0], ['returns', 'Broken and returned goods: what happened and what we do.', 7, '23 Dec', 44, 0], ['new-people', 'Questions of the first weeks. No question is too small.', 16, '21 Dec', 30, 0],
+  ['management', 'Leads only.', 6, '', 20, 'ask'], ['office-harbour-road', 'Heating, keys, parking and lunch at Harbour Road.', 21, 'today', 55, 0]].map(([n, w, size, t, use, j, why]) => ({ n, w, size, t, use, in: j === 1, lock: j === 'ask', why }));
+let C = START(), show = 'all', cur = null; const q = $('#q'), sort = $('#sort'), of = (n) => C.find((c) => c.n === n);
+const act = (c, big = '') => (c.in ? `<span class="joined">${ui.icon('check', 'sm')}Joined</span>` : `<button class="ui-btn ${big || 'ui-btn--sm'}" data-join="${c.n}" aria-label="${c.asked ? 'Take back the request for' : c.lock ? 'Ask to join' : 'Join'} ${c.n}">${c.asked ? 'Asked' : c.lock ? 'Ask to join' : 'Join'}</button>`);
+function draw() {
+  const w = q.value.trim(), s = C.filter((c) => c.why && !c.in); $('#sug-s').hidden = !s.length || !!w || show === 'mine';
+  $('#sug').innerHTML = s.map((c) => `<li><button class="name" data-look="${c.n}">${ui.icon('hash', 'sm')}${c.n}</button><p>${c.w}</p><p class="ui-small ui-muted">${c.why}</p><div class="foot"><span class="ui-small ui-muted">${c.size} people</span>${act(c)}</div></li>`).join('');
+  const list = C.filter((c) => ui.matches(`${c.n.replaceAll('-', ' ')} ${c.n} ${c.w}`, w) && (show === 'all' || (show === 'mine') === c.in)).sort({ use: (a, b) => b.use - a.use, size: (a, b) => b.size - a.size, name: (a, b) => a.n.localeCompare(b.n) }[sort.value]);
+  $('#n').textContent = w ? `${list.length} ${list.length === 1 ? 'channel' : 'channels'} for “${w}”` : `${{ all: 'All', new: 'Not joined', mine: 'Joined' }[show]}, ${list.length}`;
+  $('#chans').innerHTML = list.map((c) => `<li class="chan"><div><button class="name" data-look="${c.n}">${ui.icon(c.lock ? 'lock' : 'hash', 'sm')}<span>${ui.mark(c.n, w)}</span></button><p>${ui.mark(c.w, w)}</p></div><small>${c.size} people</small><small>${c.t ? `Active ${c.t}` : ''}</small>${act(c)}</li>`).join('');
+  $('#none').innerHTML = list.length ? '' : `<div class="ui-empty"><h3>No channel for this yet</h3><p>Ask in #everybody, or start one.</p><div class="ui-empty__actions"><button class="ui-btn" data-make>New channel “${esc(w.toLowerCase().replace(/\s+/g, '-'))}”</button></div></div>`;
+}
+function join(c) { const back = () => { c.in = false; c.asked = false; draw(); }; if (c.asked) { c.asked = false; ui.toast('Request taken back'); } else if (c.lock) { c.asked = true; ui.toast(`Asked to join ${c.n}. Rosa Lind decides.`, { action: 'Undo', onAction: back }); } else { c.in = true; ui.toast(`You joined #${c.n}`, { action: 'Undo', onAction: back }); } draw(); if ($('#look').open) look(c); }
+function look(c) { cur = c; $('#l-h').textContent = (c.lock ? '' : '#') + c.n; const L = [['tom', 'The second sample is brighter. I put it next to the first one.'], ['priya', 'Can somebody send me the new list?'], ['malik', 'Here it is. The old one is archived.']];
+  $('#l-b').innerHTML = `<p>${c.w}</p><dl class="ui-dl ui-dl--start"><dt>People</dt><dd>${c.size}</dd><dt>Run by</dt><dd>Rosa Lind</dd>${c.t ? `<dt>Last active</dt><dd>${c.t}</dd>` : ''}</dl>` + (c.lock ? '<p class="ui-muted">Its messages are only shown to members.</p>' : `<h3 class="sub">Last messages</h3><ul class="last">${L.map(([p, x]) => `<li>${face(p, 'ui-avatar--xs')}<div><b>${P[p][0]}</b><p>${x}</p></div></li>`).join('')}</ul>`);
+  $('#l-f').innerHTML = c.in ? '<button class="ui-btn ui-btn--ghost is-start" data-out>Leave</button><button class="ui-btn ui-btn--primary" data-open>Open channel</button>' : act(c, 'ui-btn--primary'); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.join) { const inSug = b.closest('.sug'); join(of(d.join)); if (!$('#look').open) (inSug ? $('.sug [data-join]') ?? q : $(`[data-look="${d.join}"]`, $('#chans')))?.focus({ preventScroll: true }); else $('#l-f button:last-child').focus(); }
+  if (d.look) { look(of(d.look)); ui.open('look', b); } if ('out' in d) { cur.in = false; draw(); look(cur); $('#l-f button').focus(); ui.say('You left'); } if ('open' in d) { ui.close('look'); ui.toast(`Opens #${cur.n}`); } if (b.id === 'make' || 'make' in d) ui.toast('Opens the form for a new channel'); });
+q.addEventListener('input', draw); sort.addEventListener('change', draw); $('#seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; C = START(); show = 'all'; q.value = { searching: 'price', 'no-result': 'parking spaces' }[s] ?? ''; if (s === 'all-joined') C.forEach((c) => { c.in = !c.lock; }); draw(); if (s === 'looking-in') queueMicrotask(() => { look(of('lighting')); ui.open('look'); }); if (s === 'asked') { of('management').asked = true; sort.value = 'name'; draw(); } });
+</script>
+</body>
+</html>

@@ -90,6 +90,7 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 - [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md): Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+- Alternative to [Account balance card](https://mj1618.github.io/handfeel-ui-library/index/types/send-money/balance-card.md) in Sending and asking for money: One large figure: what you can really spend. Balance, pending and overdraft stand under it.
 
 ## Tested by agents, not by people
 

@@ -73,6 +73,7 @@ One card under the other: facts first, then the time left and Accept beside Decl
 - phone: A message with Accept and Decline on the lock screen, then the same card.
 - watch: Name, time and “free”, with Accept and Later.
 - voice: Reads one request at a time and asks for yes or no.
+- Equivalent to [Appointment request form](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/appointment-request.md) in Patient registration and requests: Say what is wrong and mark every part of a day that suits you. The clinic answers.
 
 ## Also consider
 

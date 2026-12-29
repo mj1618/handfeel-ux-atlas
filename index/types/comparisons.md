@@ -3,8 +3,8 @@
 
 Let someone see how two or more things differ, and pick one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page, head to head, merge conflict.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comparisons/pros-and-cons.
+9 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page, head to head, merge conflict, pros and cons, advantages and disadvantages, for and against, pros and cons box, do and do not list, dos and donts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team must agree and be able to explain why: **Weighted scoring comparison** (`weighted-scoring`). It writes down what matters first, so the discussion is about that and not about favourites.
 - If people already search for you against one named rival: **Us versus them page** (`us-versus-them-page`). It answers both sides, says where the rival is ahead, and gives the price of switching.
 - If you have tested five or more and can defend the order: **Ranked roundup page** (`ranked-roundup-page`). The whole order fits on one screen, and each place links to its review.
+- If you describe one thing and it has a real downside: **Pros and cons** (`pros-and-cons`). Good and bad points are read in seconds and the bad ones earn trust. Not tested yet.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Verdict-first comparison page | 3 to 5 picks | You, for each need | Ten seconds | Good, answers become a list | Tests and a date | One button, for the winner |
 | Two-item comparison | 2, from any number | The reader | Under a minute | Best, made for it | The same facts for each | One cart button per side |
 | Conflicting record comparison | 2 versions of one | The reader, and it is saved | Seconds per question | Good, answers stay side by side | Where each value came from | Saved values, with Undo |
+| Pros and cons | 1 at a time | The reader, with your points | Ten seconds | Very good, one below the other | 2 to 5 honest points each | A button for that one |
 | Before and after comparison | 1, at two moments | Nobody, it only shows | At once | Good, drag with a thumb | Two pictures, same spot | Nothing to choose |
 | Us versus them page | 2, one is yours | The reader, with your advice | Half a minute | Good, two short columns | Checked facts about the other | Your cart or their site |
 | Weighted scoring comparison | 3 to 10 | The reader, by what matters | One or two minutes | Fair, list below the settings | Facts turned into points | One marked as chosen |
@@ -53,22 +55,27 @@ Two stay on screen; swipe or press a name to change either one. Best for: Phones
 Two sources disagree: pick the right value for each fact that differs. Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step. Avoid when: Nothing has to be changed, or one source is always right: then use it and show what changed. In the test: A short form that asks fair questions and says what each answer causes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/which-one-is-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/which-one-is-right-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/which-one-is-right.html)
 
-### 5. Before and after comparison (`before-and-after`)
+### 5. Pros and cons (`pros-and-cons`)
+
+Good points in one list, bad points in the other, for one thing at a time. Best for: Reviews, product pages, plan and tool descriptions, and any proposal with a real downside. Avoid when: People compare several things on the same facts: a table shows them on one line. And when you have no honest con, leave it out.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/pros-and-cons.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/pros-and-cons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/pros-and-cons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/pros-and-cons.html)
+
+### 6. Before and after comparison (`before-and-after`)
 
 One place at two moments; drag the divider or read the list of changes. Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed. Avoid when: The things are different, or the pictures were not taken from the same spot. In the test: Understood at once. The list turns a nice picture into facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/before-and-after.html)
 
-### 6. Us versus them page (`us-versus-them-page`)
+### 7. Us versus them page (`us-versus-them-page`)
 
 Your product against one named rival, also where the rival is better. Best for: People who search for "you or them", and customers who want to leave the other product. Avoid when: You cannot check the facts about the other one, or would have to hide where it is better. In the test: Advertising that you can believe, because it says when to buy the other one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/us-versus-them-page.html)
 
-### 7. Weighted scoring comparison (`weighted-scoring`)
+### 8. Weighted scoring comparison (`weighted-scoring`)
 
 Say how much each point matters, and the list sorts itself by score. Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice. Avoid when: One person buys something small, or the facts cannot be turned into points fairly. In the test: Playful and honest at once. Every press moves the list, and close calls are called close.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/weighted-scoring.html)
 
-### 8. Ranked roundup page (`ranked-roundup-page`)
+### 9. Ranked roundup page (`ranked-roundup-page`)
 
 A numbered list with scores on top, then a short review of each. Best for: Review sites, shop magazines and lists of tools, with five to fifteen things. Avoid when: There are only two or three, or you cannot say why number 2 is not number 1. In the test: Easy to skim, pleasant to read. Good for finding candidates, weak for the last decision.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/ranked-roundup-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/ranked-roundup-page.html)
@@ -85,6 +92,7 @@ A numbered list with scores on top, then a short review of each. Best for: Revie
 - Technical facts without meaning. "62 to 128 cm" says little, "for people from 148 to 203 cm tall" decides.
 - The comparison ends in nothing. Put the next step at the top and at the end of every column.
 - No date. Prices and features change. Say when it was checked.
+- Cons that are praise in disguise, such as “so good you will want two”. Name who should not buy it.
 
 ## Test results
 

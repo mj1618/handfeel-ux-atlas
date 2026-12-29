@@ -81,6 +81,7 @@ The recording bar puts its three buttons in a row under the time. Waveform and s
 - phone: Hold to talk, slide to lock or bin. See [Hold, Slide, Lock Voice Recorder](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/component.json): Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/hold-slide-lock-voice-note/)
 - watch: One press records; words and sound are on the phone. See [Chat on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/component.json): Opens at the first new message. Turn the crown to read, then answer with a ready phrase, your voice or a thumbs up. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/message-threads-on-watch/)
 - car: Listen to notes as a list while driving, record one between visits.
+- Equivalent to [Quick note over any page](https://mj1618.github.io/handfeel-ui-library/index/types/notes-apps/quick-note.md) in Notes: A small note opens in the corner of any page and remembers what you were looking at.
 
 ## Also consider
 
@@ -89,3 +90,4 @@ The recording bar puts its three buttons in a row under the time. Waveform and s
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - Alternative to [Voice to form](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/speak-then-check.md): Tell it once in your own words. The fields fill in, and you check them before saving.
+- Alternative to [Audio player](https://mj1618.github.io/handfeel-ui-library/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.

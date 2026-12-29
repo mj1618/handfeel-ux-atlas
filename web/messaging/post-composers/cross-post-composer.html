@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-post composer with a preview per network</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); } .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; } h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .net { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in oklab, var(--n) 22%, var(--surface)); color: var(--text); font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-strong); }
+  .wrap { --w: 1200px; }
+  .two { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .ed { display: grid; gap: var(--sp-4); min-width: 0; }
+  .to { display: flex; flex-wrap: wrap; gap: 8px; } .to .ui-btn[aria-pressed="false"] { color: var(--text-muted); } .to .ui-btn[aria-pressed="false"] .net { background: var(--surface-2); color: var(--text-muted); }
+  .box { border: 1px solid var(--line-field); border-radius: var(--r-lg); min-width: 0; } .box:focus-within { border-color: var(--accent); }
+  .box .ui-tabs { padding: 0 14px; } .box .ui-tab .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); } .box .ui-tab .dot--bad { background: var(--bad); }
+  .own { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; padding: 10px 14px 0; font-size: var(--fs-13); color: var(--text-muted); min-height: 38px; }
+  #txt { display: block; width: 100%; min-height: 168px; field-sizing: content; padding: 8px 14px; border: 0; background: none; outline: 0; resize: none; font: inherit; font-size: 16px; line-height: 24px; color: inherit; }
+  .bot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px 12px; } .bot .left { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .left.is-over { color: var(--bad); font-weight: var(--fw-medium); } .thumb { width: 56px; height: 56px; border-radius: var(--r-md); overflow: hidden; }
+  .go { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; } .v h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; } .v h3 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-13); line-height: 19px; } .card .by { display: flex; gap: 8px; align-items: center; padding: 10px 12px; } .card .by b { font-weight: var(--fw-strong); } .card p { margin: 0; padding: 0 12px 12px; white-space: pre-wrap; overflow-wrap: anywhere; } .card .im { height: 130px; } .card .im--sq { height: 210px; } .card .im + p { padding-top: 10px; } .card mark { background: color-mix(in oklab, var(--bad) 18%, var(--surface)); color: inherit; } .card .in { margin: 0 12px 12px; border-radius: var(--r-md); overflow: hidden; } .card .more { color: var(--text-muted); } .hash { color: var(--accent); }
+  .fix { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; font-size: var(--fs-13); color: var(--bad); }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .views { grid-template-columns: minmax(0, 1fr); } .go { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; } .go .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="p-shop" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 78%, oklch(0.27 0.03 250))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 45%, oklch(0.27 0.03 250))" d="M14 24h92v78H14z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 45%, oklch(0.99 0.003 90))" d="M22 52h34v38H22zM64 52h18v50H64zM88 52h12v38H88z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M14 34h92l4 14H10z"/><path fill="oklch(0.99 0.003 90)" d="M28 34h12l-1 14H26zM54 34h12l1 14H53zM80 34h12l3 14H82z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 60%, oklch(0.27 0.03 250))" d="M29 90V74h8v16zM43 90V68q4-7 8 0v22z"/><path fill="color-mix(in oklab, oklch(0.27 0.03 250) 70%, oklch(0.53 0.1 240))" d="M0 102h120v18H0z"/><circle cx="103" cy="13" r="5" fill="color-mix(in oklab, oklch(0.72 0.08 285) 30%, oklch(0.99 0.003 90))"/></symbol>
+  <symbol id="p-vase" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 24%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.08 285) 48%, oklch(0.99 0.003 90))" d="M0 88h120v32H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 70%, oklch(0.99 0.003 90))" d="M34 98q-14-22 4-38V48h14v12q18 16 4 38z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 72%, oklch(0.99 0.003 90))" d="M70 100V72q0-10 12-10t12 10v28z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.5 0.11 145) 80%, oklch(0.27 0.03 250))" stroke-width="2.5" d="M45 48q-4-20-14-28M45 48q2-22 12-32M45 48V14"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 70%, oklch(0.99 0.003 90))" d="M26 14q10 0 8 12-10-2-8-12zM60 10q2 10-7 13-2-11 7-13zM45 4q7 7 0 14-7-7 0-14z"/></symbol>
+  <symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+  <symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+  <symbol id="p-chair" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 22%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 44%, oklch(0.99 0.003 90))" d="M0 92h120v28H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 50%, oklch(0.27 0.03 250))" stroke-width="5" stroke-linecap="round" d="M40 72l-7 34M80 72l7 34M46 72l-2 26M74 72l2 26"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 72%, oklch(0.99 0.003 90))" d="M36 22q24-8 48 0l-4 40H40z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 58%, oklch(0.27 0.03 250))" d="M32 60h56v12H32z"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 20%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.53 0.1 240) 40%, oklch(0.99 0.003 90))" d="M0 94h120v26H0z"/><path fill="color-mix(in oklab, oklch(0.5 0.11 145) 76%, oklch(0.99 0.003 90))" d="M58 74Q22 66 24 30q34 6 34 44zM62 74q36-8 34-46-34 8-34 46zM60 70Q44 40 60 10q16 30 0 60z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 74%, oklch(0.99 0.003 90))" d="M40 72h40l-6 34H46z"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <div class="head"><h1>New post</h1><button class="ui-btn" data-ui-menu="from"><i data-ui-icon="sparkle"></i>Start from something you have</button></div>
+  <div class="two">
+    <section class="ed" aria-label="Write">
+      <div class="to" id="to" role="group" aria-label="Post to"></div>
+      <div class="box">
+        <div class="ui-tabs" id="tabs" role="tablist" aria-label="Text for"></div>
+        <div id="pane"><div class="own" id="own"></div>
+        <textarea id="txt" aria-label="Text"></textarea>
+        <div class="bot"><span class="thumb" id="thumb"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="pb"></button><span class="left" id="left" role="status"></span></div></div>
+      </div>
+      <div class="go" data-ui-foot><button class="ui-btn ui-btn--primary" id="post"></button><button class="ui-btn" id="later"><i data-ui-icon="clock"></i>Schedule</button><span class="note" id="why"></span></div>
+    </section>
+    <section aria-label="Preview per network"><div class="views" id="views"></div></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="from" popover aria-label="Start from"><div class="ui-menu__label">Products</div><button class="ui-menu__item" data-f="lamp"><i data-ui-icon="tag"></i><span>Table lamp Orla</span><span class="ui-menu__end">$89</span></button><button class="ui-menu__item" data-f="vase"><i data-ui-icon="tag"></i><span>Stoneware vase, set of two</span><span class="ui-menu__end">$64</span></button><div class="ui-menu__sep"></div><div class="ui-menu__label">Pages and events</div><button class="ui-menu__item" data-f="shop"><i data-ui-icon="calendar"></i><span>Late Thursdays from 7 January</span></button><button class="ui-menu__item" data-f="chair"><i data-ui-icon="file"></i><span>Article: How to care for wool</span></button></div>
+<script>
+(() => {
+  const PICS = { shop: 'Our shop window in the evening', vase: 'Two stoneware vases with branches', lamp: 'Table lamp throwing warm light', mug: 'A large and a small mug', chair: 'Blue reading chair', plant: 'Rubber plant in a clay pot' };
+  const pic = (k, alt) => `<svg class="pic" ${alt === '' ? 'aria-hidden="true"' : `role="img" aria-label="${ui.escape(alt || PICS[k])}"`}><use href="#p-${k}"/></svg>`;
+  const esc = ui.escape, $ = (id) => document.getElementById(id), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // four invented networks: name, what it is, letters allowed, colour
+  const NETS = { lumo: ['Lumo', 'Photos', 2200, 5], quip: ['Quip', 'Short posts', 300, 1], guild: ['Guild', 'Work', 3000, 3], plaza: ['Plaza', 'Neighbourhood', 5000, 2] };
+  const mark = (n) => `<span class="net" style="--n:var(--c${NETS[n][3]})" aria-hidden="true">${NETS[n][0][0]}</span>`;
+  const SHARED = 'Late Thursdays start on 7 January. We stay open until 8 pm every week, so you can come by after work.\n\nThe first evening is about stoneware: two potters show how the blue glaze is made. On the 14th our repair table is open for lamps that no longer work. Tea is on the house, and there is no need to book.\n\n#fernhill #lateopening';
+  const FROM = {
+    lamp: ['The Orla table lamp is back: linen shade, warm light, $89.\n\nSee it switched on in the shop, or order at fernhill.example/orla\n\n#fernhill #lighting', 'Orla table lamp'], vase: ['Two stoneware vases, thrown and glazed by hand, $64 for the set.\n\nNo two are quite the same. fernhill.example/vases\n\n#fernhill #stoneware', 'Stoneware vase, set of two'],
+    shop: [SHARED, 'Late Thursdays'], chair: ['Wool wants air, not water. Three things that keep a chair good for twenty years.\n\nRead them all: fernhill.example/wool\n\n#fernhill #care', 'How to care for wool'] };
+  let on = ['lumo', 'quip', 'guild', 'plaza'], shared = SHARED, own = {}, img = 'shop', tab = 'all';
+  const len = (s) => [...s].length, text = (n) => own[n] ?? shared, over = (n) => len(text(n)) - NETS[n][2], bad = (n) => over(n) > 0 || (n === 'lumo' && !img);
+  const hash = (s) => esc(s).replace(/(^|\s)(#\w+)/g, '$1<span class="hash">$2</span>');
+  function top() {
+    $('to').innerHTML = Object.keys(NETS).map((n) => `<button class="ui-btn ui-btn--toggle" data-n="${n}" aria-pressed="${on.includes(n)}">${mark(n)}${NETS[n][0]}</button>`).join('');
+    if (tab !== 'all' && !on.includes(tab)) tab = 'all';
+    $('tabs').innerHTML = [['all', 'All'], ...on.map((n) => [n, NETS[n][0]])].map(([v, t]) => `<button class="ui-tab" role="tab" aria-controls="pane" id="t-${v}" data-value="${v}" aria-selected="${v === tab}">${t}<span class="s"></span></button>`).join('');
+  }
+  function load() { $('txt').value = tab === 'all' ? shared : text(tab); $('txt').setAttribute('aria-label', tab === 'all' ? 'Text for all networks' : `Text for ${NETS[tab][0]}`); draw(); }
+  function draw() {
+    const mine = on.filter((n) => own[n] !== undefined);
+    $('own').innerHTML = tab === 'all' ? `<span>${mine.length ? `Changes here do not reach ${mine.map((n) => NETS[n][0]).join(' and ')}: own text` : 'One text for all. Open a tab to change it for one network.'}</span>` : own[tab] !== undefined ? `<span>Own text for ${NETS[tab][0]}</span><button class="ui-link" id="same">Use the shared text again</button>` : `<span>Same as all. Type to change it only for ${NETS[tab][0]}.</span>`;
+    for (const n of on) { const s = $(`t-${n}`).querySelector('.s'); s.className = `s${bad(n) ? ' dot dot--bad' : own[n] !== undefined ? ' dot' : ''}`; s.innerHTML = bad(n) ? '<span class="ui-sr">, has a problem</span>' : own[n] !== undefined ? '<span class="ui-sr">, own text</span>' : ''; }
+    const lim = tab === 'all' ? Math.min(...on.map((n) => NETS[n][2]), 1e4) : NETS[tab][2], l = len($('txt').value), who = tab === 'all' ? on.find((n) => NETS[n][2] === lim) : tab;
+    $('left').textContent = who ? tab === 'all' && own[who] !== undefined ? `${l} letters` : `${l} of ${lim} for ${NETS[who][0]}` : ''; $('left').classList.toggle('is-over', l > lim && !(tab === 'all' && own[who] !== undefined));
+    $('thumb').hidden = !img; $('thumb').innerHTML = img ? pic(img) : ''; $('pb').innerHTML = img ? 'Take out picture' : `${ui.icon('image', 'sm')}Add picture`;
+    $('views').innerHTML = on.map((n) => {
+      const t = text(n), o = over(n), by = `<div class="by"><span class="ui-avatar ui-avatar--2" aria-hidden="true">FH</span><span class="ui-two"><b>Fernhill Homewares</b><small>${n === 'guild' ? '1,204 follow this company' : 'Just now'}</small></span></div>`, a = [...t], fold = { guild: 140, lumo: 90 }[n];
+      const body = o > 0 ? `${hash(a.slice(0, NETS[n][2]).join(''))}<mark>${esc(a.slice(NETS[n][2]).join(''))}</mark>` : fold && a.length > fold ? `${hash(a.slice(0, fold).join('').trimEnd())}<span class="more"> ... more</span>` : hash(t);
+      const im = img ? `<div class="im${n === 'lumo' ? ' im--sq' : ''}">${pic(img)}</div>` : '';
+      return `<article class="v"><h3>${mark(n)}${NETS[n][0]}<small>${NETS[n][1]}</small></h3><div class="card">${by}${n === 'lumo' ? `${im}<p>${body}</p>` : n === 'quip' ? `<p>${body}</p>${im ? `<div class="in">${im}</div>` : ''}` : `<p>${body}</p>${im}`}</div>${n === 'lumo' && !img ? `<div class="fix"><span>${NETS[n][0]} needs a picture</span><button class="ui-btn ui-btn--sm" data-fix="pic">Add one</button></div>` : o > 0 ? `<div class="fix"><span>${o} letters too long</span><button class="ui-btn ui-btn--sm" data-fix="${n}">Shorten for ${NETS[n][0]}</button></div>` : ''}</article>`;
+    }).join('') || '<p class="note">Choose at least one network to see the post.</p>';
+    const b = on.filter(bad), empty = !$('txt').value.trim(); $('post').textContent = on.length === 1 ? `Post to ${NETS[on[0]][0]}` : `Post to ${on.length}`; $('post').disabled = $('later').disabled = !!b.length || !on.length || empty;
+    $('why').textContent = !on.length ? 'Choose where to post' : b.length ? `Fix ${b.map((n) => NETS[n][0]).join(' and ')} first` : '';
+  }
+  $('to').onclick = (e) => { const b = e.target.closest('[data-n]'); if (!b) return; const n = b.dataset.n; on = on.includes(n) ? on.filter((x) => x !== n) : Object.keys(NETS).filter((x) => on.includes(x) || x === n); top(); load(); $('to').querySelector(`[data-n="${n}"]`).focus(); };
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; load(); });
+  $('txt').oninput = () => { if (tab === 'all') shared = $('txt').value; else if ($('txt').value === shared) delete own[tab]; else own[tab] = $('txt').value; draw(); };
+  $('own').onclick = (e) => { if (e.target.id !== 'same') return; const was = own[tab], n = tab; delete own[n]; load(); $('txt').focus(); ui.toast(`${NETS[n][0]} uses the shared text again`, { action: 'Undo', onAction() { own[n] = was; load(); } }); };
+  $('pb').onclick = () => { img = img ? '' : 'shop'; draw(); };
+  $('views').onclick = (e) => {
+    const b = e.target.closest('[data-fix]'); if (!b) return; const n = b.dataset.fix; if (n === 'pic') { img = 'shop'; draw(); $('pb').focus(); return; }
+    // whole sentences that fit, then the tags
+    const t = text(n), tags = (t.match(/#\w+/g) || []).slice(0, 1).join(' '), max = NETS[n][2] - tags.length - 2; let out = ''; for (const s of t.replace(/#\w+/g, '').trim().split(/(?<=[.!?])\s+/)) { if (len(out) + len(s) + 1 > max) break; out += (out ? ' ' : '') + s; }
+    own[n] = `${out || [...t].slice(0, max).join('')}\n\n${tags}`.trim(); tab = n; top(); load(); $('txt').focus(); ui.toast(`Shortened for ${NETS[n][0]} only. Check the text.`, { action: 'Undo', onAction() { delete own[n]; load(); } });
+  };
+  $('from').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const old = [shared, own, img]; [shared] = FROM[b.dataset.f]; own = {}; img = b.dataset.f; tab = 'all'; top(); load(); $('txt').focus(); ui.toast(`Filled in from “${FROM[b.dataset.f][1]}”`, { action: 'Undo', onAction() { [shared, own, img] = old; load(); } }); };
+  $('post').onclick = () => ui.toast(`Posted to ${on.map((n) => NETS[n][0]).join(', ')}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { ui.toast('Taken down everywhere'); } });
+  $('later').onclick = () => ui.toast(`Planned for Thu 7 Jan, 9:00 am, on ${plural(on.length, 'network')}`);
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state, short = 'Late Thursdays start on 7 January: open until 8 pm every week. First up, two potters show how the blue glaze is made. Tea is on the house.\n\n#fernhill';
+    if (s === 'default' || s === 'own-text') own = { quip: short }; if (s === 'own-text') tab = 'quip'; if (s === 'no-picture') { img = ''; own = { quip: short }; } if (s === 'from-product') { [shared] = FROM.lamp; img = 'lamp'; own = {}; }
+    top(); load();
+  }));
+})();
+</script>
+</body>
+</html>

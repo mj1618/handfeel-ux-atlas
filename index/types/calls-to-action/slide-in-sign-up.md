@@ -84,6 +84,7 @@ A strip of one line at the bottom, about 60 px: what comes, Sign up, cross. Only
 - [Sticky CTA bar](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/sticky-cta-bar.md): A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
 - [Dismissible announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
+- Alternative to [Pop-up builder with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/popup-builder.md) in Customer journey builders: Choose a shape, write the words in the pop-up itself, and see it on a page for computer and phone.
 
 ## Tested by agents, not by people
 

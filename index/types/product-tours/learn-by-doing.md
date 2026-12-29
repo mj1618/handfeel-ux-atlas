@@ -85,3 +85,4 @@ The card sits at the bottom of the screen and the current field is scrolled abov
 - [Tooltip tour](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
 - [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md): Help for this page opens beside it and stays open while you follow the steps.
 - [Set up from your first entries](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/set-up-from-first-entries.md) in First-run questions and templates: Type your next few jobs, one per line; clients, services and team come from them.
+- Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/swipe-through-intro.md) in First-run questions and templates: Swipe through three pages that show what the app does, or skip them at any time.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project progress against time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.ls { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .ls > li { border-bottom: 1px solid var(--line); padding: var(--sp-4) 0; }
+.p { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 210px); gap: 4px var(--sp-6); align-items: center; }
+.p__n { display: grid; } .p__n .plainbtn { font-weight: var(--fw-strong); } .p small { color: var(--text-muted); font-size: var(--fs-13); }
+.p__s { display: grid; text-align: right; } .p__s b { font-weight: var(--fw-strong); }
+.pt { position: relative; margin: 22px 0 20px; height: 16px; border-radius: 8px; background: color-mix(in oklab, var(--text) 10%, var(--surface)); }
+.pt > i { display: block; height: 100%; min-width: 3px; border-radius: 8px; background: var(--primary); } .pt.is-late > i { background: var(--bad); }
+.pt > em { position: absolute; top: 0; height: 100%; background: repeating-linear-gradient(135deg, var(--bad) 0 2px, transparent 2px 6px); }
+.pt > u { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+.pt > span { position: absolute; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; } .pt > .now { top: -23px; transform: translateX(-50%); font-weight: var(--fw-medium); } .pt > .now.l { transform: none; margin-left: -2px; } .pt > .now.r { transform: translateX(-100%); margin-left: 2px; } .pt > .dn { top: 19px; color: var(--text-muted); } .pt > .dn.r { transform: translateX(-100%); }
+.op { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--sp-4) var(--sp-6); align-items: end; margin-top: var(--sp-2); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .op dl { display: contents; } .op dl div { display: grid; align-self: start; } .op dt { color: var(--text-muted); font-size: var(--fs-13); } .op dd { margin: 0; }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 22px; height: 8px; border-radius: 4px; background: var(--primary); } .key u { width: 3px; height: 16px; background: var(--text); border-radius: 2px; } .key em { width: 22px; height: 8px; background: repeating-linear-gradient(135deg, var(--bad) 0 2px, transparent 2px 6px); }
+@media (max-width: 860px) { .p { grid-template-columns: minmax(0, 1fr); gap: 0; } .p__s { text-align: left; grid-row: 2; } .op { grid-template-columns: minmax(0, 1fr); } .pt { margin-top: 28px; } .p__n .plainbtn { min-height: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Are the projects on time?</h1><p id="sum"></p></div><div class="do"><span class="ui-segment" role="group" aria-label="Order" id="ord"><button aria-pressed="true" data-value="late">Latest first</button><button aria-pressed="false" data-value="due">By end date</button></span></div></header>
+  <div class="key" id="key"><span><i></i>Work done</span><span><u></u>Today: time gone</span><span><em></em>Work that is missing</span></div>
+  <ul class="ls" id="ls"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="mv"><form method="dialog" id="mvf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Move the end date</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-stack"><p class="ui-muted" id="mvt" style="margin:0"></p><div class="ui-field"><label class="ui-label" for="mvd">New end date</label><div class="ui-control" data-ui-date id="mvb"><input class="ui-input" id="mvd" data-min="2026-12-28" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Move it</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const day = s => { const [y, m, d] = s.split('-'); return Date.UTC(y, m - 1, d) / 864e5; }, NOW = day('2026-12-28'), M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), say = n => { const d = new Date(n * 864e5); return `${d.getUTCDate()} ${M[d.getUTCMonth()]}`; }, isoOf = n => new Date(n * 864e5).toISOString().slice(0, 10);
+let P = [
+  { id: 'portal', name: 'New customer portal', who: 'Imogen Kerr', a: '2026-11-02', b: '2027-01-26', d: 26, n: 48, week: 4 },
+  { id: 'pay', name: 'Change of payment provider', who: 'Nadia Farouk', a: '2026-10-12', b: '2026-12-18', d: 31, n: 34, week: 3 },
+  { id: 'help', name: 'Rewrite the help centre', who: 'Rosa Lindqvist', a: '2026-11-16', b: '2027-02-26', d: 9, n: 40, week: 2 },
+  { id: 'price', name: 'Price list 2027', who: 'Tomás Rivera', a: '2026-12-07', b: '2027-01-08', d: 14, n: 21, week: 5 },
+  { id: 'office', name: 'Move to the new office', who: 'Priya Raghunathan', a: '2026-12-01', b: '2027-01-29', d: 13, n: 22, week: 4 },
+  { id: 'survey', name: 'Yearly customer survey', who: 'Malik Osei', a: '2027-01-11', b: '2027-02-19', d: 0, n: 12, week: 0 }].map(p => ({ ...p, a: day(p.a), b: day(p.b) }));
+if (state === 'all-on-time') P = P.filter(p => ['price', 'office', 'survey'].includes(p.id)); if (state === 'empty') P = [];
+let open = state === 'opened' ? 'portal' : null, order = 'late', now;
+function calc(p) {
+  const t = Math.max(0, Math.min(100, Math.round((NOW - p.a) / (p.b - p.a) * 100))), d = Math.round(p.d / p.n * 100), gone = NOW - p.a, end = p.d === p.n ? NOW : p.d ? Math.round(p.a + gone / (p.d / p.n)) : null, over = end === null ? 0 : end - p.b;
+  if (NOW < p.a) return { t, d, w: `Starts ${say(p.a)}`, s: `${p.n} tasks planned`, late: 0, k: -999, end };
+  if (NOW > p.b) return { t: 100, d, w: `${NOW - p.b} days overdue`, s: `${p.n - p.d} tasks left`, late: 1, k: 1000 + NOW - p.b, end };
+  if (gone < 7 || d < 10) return { t, d, w: 'Too early to say', s: `${p.n - p.d} tasks left`, late: 0, k: 0, end };
+  if (over > 5) return { t, d, w: `About ${over} days late`, s: `At this pace done on ${say(end)}`, late: 1, k: over, end };
+  return { t, d, w: over < -5 ? `About ${-over} days early` : 'On time', s: `At this pace done on ${say(end)}`, late: 0, k: over, end };
+}
+function draw() {
+  const list = P.map(p => ({ p, c: calc(p) })).sort((x, y) => order === 'due' ? x.p.b - y.p.b : y.c.k - x.c.k), bad = list.filter(x => x.c.late).length;
+  $('#sum').innerHTML = !P.length ? 'No projects with an end date yet.' : bad ? `<b>${bad} of ${P.length}</b> have less work done than time gone.` : `All ${P.length} are on time.`; $('#key').hidden = $('#ord').hidden = !P.length;
+  $('#ls').innerHTML = list.map(({ p, c }) => { const o = open === p.id, edge = c.t < 8 ? 'l' : c.t > 92 ? 'r' : '', need = Math.ceil((p.n - p.d) / Math.max(1, (p.b - NOW) / 7));
+    return `<li><div class="p"><div class="p__n"><button class="plainbtn" data-o="${p.id}" data-k="o-${p.id}" aria-expanded="${o}">${h(p.name)}</button><small>${say(p.a)} to ${say(p.b)}, ${h(p.who)}</small></div>
+      <div class="pt ${c.late ? 'is-late' : ''}" role="img" aria-label="${c.d}% of the work done, ${c.t}% of the time gone"><i style="width:${c.d}%"></i>${c.late && c.t > c.d ? `<em style="left:${c.d}%;width:${c.t - c.d}%"></em>` : ''}${NOW >= p.a ? `<u style="left:${c.t}%"></u><span class="now num ${edge}" style="left:${c.t}%">${NOW > p.b ? `Ended ${say(p.b)}` : `${c.t}% of the time`}</span>` : ''}<span class="dn num ${c.d > 60 ? 'r' : ''}" style="left:${c.d}%">${c.d}% done</span></div>
+      <div class="p__s"><b class="${c.late ? 'is-bad' : ''}">${c.w}</b><small>${c.s}</small></div></div>
+      ${o ? `<div class="op"><dl><div><dt>Tasks left</dt><dd>${p.n - p.d} of ${p.n}</dd></div><div><dt>Done in the last 7 days</dt><dd>${p.week}</dd></div><div><dt>Needed each week to be on time</dt><dd class="${need > p.week && c.late ? 'is-bad' : ''}">${NOW > p.b ? 'The date has passed' : NOW < p.a ? Math.ceil(p.n / ((p.b - p.a) / 7)) : need}</dd></div></dl><button class="ui-btn" data-mv="${p.id}">Move the end date</button></div>` : ''}</li>`; }).join('') || `<li><div class="ui-empty"><h3>Nothing to compare</h3><p>A project shows up here once it has a start, an end and at least one task.</p></div></li>`;
+}
+document.addEventListener('click', e => { const o = e.target.closest('[data-o]'), m = e.target.closest('[data-mv]'); if (o) { open = open === o.dataset.o ? null : o.dataset.o; keep(draw); }
+  if (m) { now = P.find(p => p.id === m.dataset.mv); const c = calc(now); $('#mvt').textContent = `Now ${say(now.b)}.${c.late ? ` At this pace the work is done on ${say(c.end)}.` : ''}`; $('#mvb').uiSet(isoOf(Math.max(NOW + 1, c.late ? c.end : now.b))); ui.open('mv'); } });
+$('#mvf').addEventListener('submit', e => { const v = $('#mvb').uiValue; if (!v) { e.preventDefault(); return; } const p = now, old = p.b; p.b = day(v); draw(); ui.toast(`${p.name} now ends on ${say(p.b)}`, { action: 'Undo', onAction() { p.b = old; draw(); } }); });
+$('#ord').addEventListener('ui:change', e => { order = e.detail.value; draw(); });
+draw();
+</script>
+</body>
+</html>

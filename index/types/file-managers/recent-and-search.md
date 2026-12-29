@@ -3,7 +3,7 @@
 
 One search field and the files you are likely to want now, whatever folder they are in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: The first page of Files when most visits are to fetch one file: people know a word, a person or a day, but not the folder
@@ -91,6 +91,7 @@ Nearly the same. Search and chips stay under the top bar while scrolling, and th
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - Alternative to [Documents by type and date](https://mj1618.github.io/handfeel-ui-library/index/types/file-lists/documents-by-type-and-date.md) in File and document lists: Statements, contracts and letters under their year, with tabs per type and new ones marked.
+- Alternative to [Shared with me, with properties panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/shared-with-me.md): What others gave you, newest first or by person, with a panel of facts about each file.
 
 ## Tested by agents, not by people
 

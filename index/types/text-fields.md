@@ -3,8 +3,8 @@
 
 Let someone type text, with help and clear errors.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-fields/field-with-attached-button, text-fields/clear-button.
-10 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response, phone input, international phone number, country code picker, dial code, input with button, input addon, input with dropdown, unit select, joined fields, clearable input, clear button, reset input, x in input.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: text-fields/field-with-attached-button, text-fields/clear-button, text-fields/one-text-per-language.
+11 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response, phone input, international phone number, country code picker, dial code, input with button, input addon, input with dropdown, unit select, joined fields, clearable input, clear button, reset input, x in input, translated field, localized input, localised text field, translatable field, multilingual field, field in several languages, language tabs, i18n field.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If only the server knows whether the answer will do: **Live availability check** (`checks-while-you-type`). People hear that a name is taken while they are still choosing.
 - If the same message is written many times a day: **Textarea with templates** (`filled-from-a-template`). Filling blanks is faster than typing, and a forgotten blank cannot be sent.
 - If your design system already uses floating labels, and the form is short with well-known fields: **Floating label** (`floating-label`). In the test it matched the plain field on four goals. Reading back was worse: labels are small, and long ones are cut off.
+- If the same text is needed in several languages, such as a product description: **Field in several languages** (`one-text-per-language`). Missing and outdated translations are seen where the text is written.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Phone field with country code | Above the box | While typing, and on leaving | Digits kept, code moved out | Phone numbers from several countries | High: rules per country |
 | Floating label | Inside, then at the top | After you leave the box | Kept exactly | Short labels, few fields | Low |
 | Textarea with templates | Above the box | When you send | Yours once inserted | Messages you repeat | Medium |
+| Field in several languages | Above, languages on the box | At once, marks per language | Kept, one for each language | Names and descriptions, 2 to 10 languages | Medium: remembers the original |
 
 ## Options
 
@@ -87,6 +89,11 @@ The label sits in the empty box and moves to its top edge when you type. Best fo
 Pick a ready-made text, then press Tab to jump from blank to blank. Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers. Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing. In the test: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html)
 
+### 11. Field in several languages (`one-text-per-language`)
+
+One field keeps a text for each language, and marks what is missing or out of date. Best for: Product names and descriptions, categories, emails and page titles in a shop or site with 2 to 10 languages. Avoid when: Whole pages are translated by a team: give them a page with both columns. Or the interface itself is translated: that belongs in files.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/one-text-per-language.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/one-text-per-language.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/one-text-per-language-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/one-text-per-language.html)
+
 ## Pitfalls
 
 - A placeholder as the label or the hint: it is gone with the first key, just when it is needed
@@ -104,6 +111,7 @@ Pick a ready-made text, then press Tab to jump from blank to blank. Best for: Th
 - Emptying the phone number when the country is changed
 - A button beside a field that Enter does not press: Enter sends the whole form instead
 - A cross that takes the focus with it, so the keyboard of a phone closes
+- A translation that is out of date and looks finished, because nobody noted which original it was made from
 
 ## Test results
 
@@ -145,6 +153,6 @@ Goals:
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ui-library/index/types/field-labels.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=text-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.json

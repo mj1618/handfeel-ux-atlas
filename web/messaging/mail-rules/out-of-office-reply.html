@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-office reply</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1080px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .sheet { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .sheet__head { display: grid; gap: 2px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; overflow-wrap: anywhere; } .sheet__head b { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .sheet__body { padding: 18px; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--sp-10); align-items: start; }
+  .form { display: grid; gap: var(--sp-5); min-width: 0; }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .dates + .note { margin-top: -12px; }
+  .tx { display: grid; gap: 8px; } .tx__top { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; } .tx .ui-textarea { min-height: 148px; line-height: 21px; }
+  .ins { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); }
+  .stand { display: grid; gap: 10px; }
+  .prev { position: sticky; top: var(--sp-6); display: grid; gap: 10px; } .prev .sheet__body { white-space: pre-wrap; min-height: 200px; } .prev mark { background: var(--wash-accent); color: inherit; border-radius: 3px; padding: 0 2px; }
+  .prev__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .live { margin-bottom: var(--sp-5); } .got { margin-top: var(--sp-2); } .got li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); } .got time { color: var(--text-muted); white-space: nowrap; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .prev { position: static; } }
+  @media (max-width: 400px) { .dates { grid-template-columns: 1fr; } .dates + .note { margin-top: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-alert ui-alert--info live" id="live" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="live-t"></p><p id="live-n"></p></div><button class="ui-btn ui-btn--sm" id="end">End now</button></div>
+  <div class="head"><h1>Out-of-office reply</h1></div>
+  <div class="two">
+    <form class="form" id="form" novalidate>
+      <div><div class="dates">
+        <div class="ui-field"><label class="ui-label" for="d1">First day away</label><div class="ui-control" data-ui-date id="b1"><input class="ui-input" id="d1" data-value="2027-01-04" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="d2">Back at work</label><div class="ui-control" data-ui-date id="b2"><input class="ui-input" id="d2" data-value="2027-01-18" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      </div><p class="ui-help" id="span" style="margin-top:6px"></p></div>
+      <div class="stand">
+        <div class="ui-field"><label class="ui-label" for="who">Who stands in for you</label><span class="ui-select"><select id="who"><option value="">Nobody</option><option value="priya" selected>Priya Raman, orders and deliveries</option><option value="owen">Owen Castellano, accounts</option><option value="team">office@harlow.example, shared mailbox</option></select></span><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Owen is away 11 to 15 January. Choose somebody else, or change the dates.</span></p></div>
+        <label class="ui-choice" id="fwd-l"><input class="ui-check" type="checkbox" id="fwd"><span class="ui-choice__text"><span>Also forward my mail to <span id="fwd-n">Priya</span></span><span class="ui-small ui-muted">A copy stays in your inbox. Mail marked private is not forwarded.</span></span></label>
+      </div>
+      <div class="tx">
+        <div class="tx__top"><label class="ui-label" for="txt" id="txt-l" style="margin:0">Reply</label><span class="ui-segment" id="side" role="group" aria-label="Reply for"><button type="button" data-value="out" aria-pressed="true">Outside</button><button type="button" data-value="in" aria-pressed="false">Colleagues</button></span></div>
+        <textarea class="ui-textarea" id="txt" aria-describedby="txt-h"></textarea>
+        <div class="ins"><span>Insert</span><button class="ui-btn ui-btn--sm" type="button" data-ins="[return date]">Return date</button><button class="ui-btn ui-btn--sm" type="button" data-ins="[stand-in]">Stand-in</button></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="one"><span>Same reply for everybody</span></label>
+      </div>
+      <div class="ui-field" id="only"><label class="ui-label" for="to">People outside who get it</label><span class="ui-select"><select id="to"><option>Everybody who writes</option><option>Only my contacts</option><option>Nobody outside</option></select></span><p class="ui-help">Once per person every 4 days. Never to newsletters or mailing lists.</p></div>
+      <div class="ui-row"><button class="ui-btn ui-btn--primary" id="on">Turn on</button><button class="ui-btn ui-btn--ghost" type="button" id="test">Send me a test</button></div>
+    </form>
+    <section class="prev" aria-label="Preview">
+      <div class="prev__top"><h2 id="p-h"></h2></div>
+      <div class="sheet"><div class="sheet__head"><b id="p-s"></b><span>From Nora Whitfield, nora@harlow.example</span><span id="p-to"></span></div><div class="sheet__body" id="p-b"></div></div>
+      <div id="sent" hidden><h2 style="margin-top:12px">Got your reply</h2><ul class="plain got"><li><span>Tom Ashdown</span><time>today, 9:40 am</time></li><li><span>Dana Whitlock</span><time>today, 9:12 am</time></li><li><span>Telford Paper</span><time>today, 8:40 am</time></li></ul></div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const WHO = { priya: ['Priya Raman', 'priya@harlow.example', 'Priya'], owen: ['Owen Castellano', 'owen@harlow.example', 'Owen'], team: ['our office', 'office@harlow.example', 'the shared mailbox'] };
+  const TEXT = { out: 'Hello,\n\nThank you for your message. I am away and will answer when I am back on [return date].\n\nIf it cannot wait, please write to [stand-in].\n\nKind regards,\nNora Whitfield\nHarlow Supplies', in: 'Hi,\n\nI am on leave until [return date]. For orders and keys ask [stand-in].\n\nNora' };
+  let side = 'out', live = false;
+  const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[(d.getDay() + 6) % 7] || ''}`.length ? d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }) : D.text(d); };
+  const v = (id) => $(id).uiValue || $(id === 'b1' ? 'd1' : 'd2').dataset.value;
+  const bad = () => v('b2') <= v('b1');
+  function draw() {
+    const a = v('b1'), b = v('b2'), who = WHO[$('who').value], last = D.iso(D.addDays(D.fromIso(b), -1)), days = Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5);
+    $('span').textContent = bad() ? 'Choose a day after the first day away.' : `Replies go out from ${day(a)}, 12 am, until ${day(last)}, midnight: ${days} days.`;
+    $('span').className = bad() ? 'ui-error' : 'ui-help'; $('d2').setAttribute('aria-invalid', bad());
+    const clash = $('who').value === 'owen' && a <= '2027-01-15' && b > '2027-01-11'; $('who-e').hidden = !clash; $('who').setAttribute('aria-invalid', clash);
+    $('fwd-l').hidden = !who; if (who) $('fwd-n').textContent = who[2];
+    const one = $('one').checked; $('side').hidden = one; $('txt-l').textContent = one ? 'Reply' : side === 'out' ? 'Reply to people outside' : 'Reply to colleagues';
+    const s = one ? 'out' : side, name = s === 'out' ? 'Dana' : 'Priya';
+    $('p-h').textContent = `What ${name} gets`; $('p-s').textContent = s === 'out' ? 'Away until ' + day(b).replace(/^\w+ /, '') + ': Order #4182' : 'Away until ' + day(b).replace(/^\w+ /, '') + ': Roster for January';
+    $('p-to').textContent = s === 'out' ? 'To Dana Whitlock, Banksia Dental Group' : 'To Priya Raman';
+    const off = s === 'out' && $('to').value === 'Nobody outside';
+    $('p-b').innerHTML = off ? '<span class="ui-muted">People outside get no reply.</span>' : esc($('txt').value).replace(/\[return date\]/g, `<mark>${day(b)}</mark>`).replace(/\[stand-in\]/g, who ? `<mark>${esc(who[0])}, ${who[1]}</mark>` : '<mark>nobody chosen</mark>');
+    $('live').hidden = !live; $('sent').hidden = !live;
+    if (live) { $('live-t').textContent = `Replies are on until ${day(last)}`; $('live-n').textContent = `3 people got one so far.${$('fwd').checked && who ? ` Mail goes to ${who[2]} as well.` : ''}`; }
+    $('on').textContent = live ? 'Save changes' : a > D.iso(D.today()) ? `Turn on from ${day(a).replace(/^\w+ /, '')}` : 'Turn on now';
+  }
+  $('txt').value = TEXT.out;
+  $('txt').oninput = () => { TEXT[side] = $('txt').value; draw(); };
+  $('side').addEventListener('ui:change', (e) => { side = e.detail.value; $('txt').value = TEXT[side]; draw(); });
+  $('one').onchange = () => { side = 'out'; $('side').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'out')); $('txt').value = TEXT.out; draw(); };
+  document.querySelectorAll('[data-ins]').forEach((b) => { b.onclick = () => { const t = $('txt'); t.focus(); if (!document.execCommand('insertText', false, b.dataset.ins)) t.setRangeText(b.dataset.ins, t.selectionStart, t.selectionEnd, 'end'); TEXT[side] = t.value; draw(); }; });
+  $('b1').addEventListener('ui:change', draw); $('b2').addEventListener('ui:change', draw);
+  ['who', 'fwd', 'to'].forEach((id) => $(id).addEventListener('change', draw));
+  $('test').onclick = () => ui.toast('A test is on its way to nora@harlow.example');
+  $('form').onsubmit = (e) => {
+    e.preventDefault(); if (bad()) { $('d2').focus(); return; }
+    if (/\[stand-in\]/.test(TEXT.out + ($('one').checked ? '' : TEXT.in)) && !$('who').value) { ui.toast('The reply names a stand-in. Choose one, or take it out of the text.', { kind: 'bad' }); $('who').focus(); return; }
+    if (live) { ui.toast('Saved. People who already got a reply get the new one if they write again.', { kind: 'good' }); return; }
+    const later = v('b1') > D.iso(D.today()); if (!later) { live = true; draw(); $('end').focus(); }
+    ui.toast(later ? `Set. Replies start on ${day(v('b1'))} by themselves.` : 'Replies are on', { kind: 'good', action: 'Undo', onAction() { live = false; draw(); } });
+    if (later) { $('on').textContent = 'Set'; }
+  };
+  $('end').onclick = () => { live = false; draw(); $('on').focus(); ui.toast('Ended. Nobody gets a reply any more.', { action: 'Undo', onAction() { live = true; draw(); } }); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    if (ui.state === 'on') { live = true; $('b1').uiSet('2026-12-28'); $('b2').uiSet('2027-01-04'); $('fwd').checked = true; }
+    if (ui.state === 'one-reply') { $('one').checked = true; }
+    if (ui.state === 'stand-in-away') $('who').value = 'owen';
+    draw();
+  }));
+})();
+</script>
+</body>
+</html>

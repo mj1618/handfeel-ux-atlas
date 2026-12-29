@@ -78,7 +78,7 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - tv: In the meeting room: only the goals that are behind, large. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
 - watch: Your own goals only, one per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
 - email: Before the weekly meeting: goals that are behind, each with a link to add a note.
-- Equivalent to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+- Equivalent to [Goals and key results list (OKR)](https://mj1618.github.io/handfeel-ui-library/index/types/goals-pages/goals-and-key-results.md) in Goals and project progress: Each goal lists its measured results: from, to, now, and whether it is on track.
 
 ## Also consider
 

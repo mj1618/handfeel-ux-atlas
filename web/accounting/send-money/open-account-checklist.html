@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open an account: checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; } .page { max-width: 1000px; margin-inline: auto; }
+  h1, h2 { margin: 0; } .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .acc { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .acc > * { margin: 0; } .acc h2, .list h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; margin: 0; }
+  .can { margin: 0; padding: 0; list-style: none; } .can li { display: flex; gap: var(--sp-2); padding: 7px 0; } .can .ui-icon { flex: none; margin-top: 0; } .can .y .ui-icon { color: var(--good); } .can .n { color: var(--text-muted); }
+  .st { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .st > li { border-bottom: 1px solid var(--line); } .st__h { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 68px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } button.st__h { cursor: pointer; } button.st__h:hover b { text-decoration: underline; text-underline-offset: 3px; } .st__h > span:nth-child(2) { flex: 1; min-width: 0; } .st__h b { font-weight: var(--fw-strong); } .st__h small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .mk { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-field); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .mk.ok { background: var(--text); color: var(--surface); box-shadow: none; } .mk.bad { box-shadow: inset 0 0 0 1.5px var(--bad); color: var(--bad); } .is-ok b { font-weight: var(--fw-medium); }
+  .in { padding: 0 0 var(--sp-5) 40px; display: grid; gap: var(--sp-4); } .in > * { margin: 0; min-width: 0; } .in .ui-row { flex-wrap: wrap; } .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); } .shots .ui-drop { width: 100%; font: inherit; color: inherit; } .shots .is-in { border-style: solid; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .in { padding-left: 0; } .in .ui-btn--primary { width: 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page"><header><h1 class="ui-title" id="t"></h1><p class="ui-muted" id="l" style="margin:4px 0 0"></p></header>
+  <div class="two"><section class="acc" aria-label="Your account"><div><h2>Everyday account</h2><p class="ui-muted ui-num" style="margin:2px 0 0">670 000, 1048 2277</p></div><p class="big" id="bal"></p><ul class="can" id="can"></ul><button class="ui-btn" data-ui-copy="670 000 1048 2277"><i data-ui-icon="copy"></i>Copy account number</button></section>
+  <section class="list"><h2 id="s-h" tabindex="-1"></h2><ol class="st" id="st"></ol></section></div></main>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape; let open = 'id', S = { id: '', addr: '', money: '' }, got = [0, 0], bal = 0, addr = '', timer;
+const steps = () => [{ k: 'phone', n: 'Phone number', d: '0412 555 018', ok: 1 }, { k: 'name', n: 'Name and birth date', d: 'Priya Nair, 7 March 1994', ok: 1 },
+  { k: 'id', n: 'Show your ID and take a selfie', d: S.id === 'ok' ? 'Passport, checked today' : S.id === 'wait' ? 'We are checking. Usually under 10 minutes' : S.id === 'bad' ? 'The photo was too dark. Take it again' : '2 minutes. Opens sending and removes the limit' },
+  { k: 'addr', n: 'Add your address', d: S.addr === 'ok' ? addr : '1 minute. We send your card there' }, { k: 'money', n: 'Put money in', d: S.money === 'ok' ? '$100.00 from your other bank' : 'From another bank or a card' }].map(s => ({ ...s, st: s.ok ? 'ok' : S[s.k] }));
+const body = { id: () => `${S.id === 'bad' ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The photo of your ID is too dark</p><p>Put it on a table near a window, without flash.</p></div></div>` : ''}<div class="shots">${['Passport or licence', 'Selfie'].map((t, i) => `<button class="ui-drop ${got[i] ? 'is-in' : ''}" type="button" data-shot="${i}">${ui.icon(got[i] ? 'check' : i ? 'smile' : 'image')}<b>${t}</b><span>${got[i] ? 'Photo is sharp. Press to redo' : 'Take a photo'}</span></button>`).join('')}</div><p class="ui-error" id="e" role="alert" hidden>${ui.icon('alert', 'sm')}<span>Take both photos first</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-go="id">Send for checking</button></div><p class="ui-small ui-muted">We compare the two and delete the selfie after 30 days.</p>`,
+  addr: () => `<div class="ui-field"><label class="ui-label" for="a">Home address</label><input class="ui-input" id="a" autocomplete="street-address" placeholder="18 Harrow Street, Fitzroy VIC 3065"><p class="ui-error" id="e" role="alert" hidden>${ui.icon('alert', 'sm')}<span>Write street, suburb and postcode at the end</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-go="addr">Save address</button></div>`,
+  money: () => `<div class="ui-field"><label class="ui-label" for="m">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="m" inputmode="decimal" value="100"></div><p class="ui-error" id="e" role="alert" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-go="money">Put money in</button></div>` };
+function draw() {
+  const l = steps(), left = l.filter(s => s.st !== 'ok' && s.st !== 'wait').length, id = S.id === 'ok', on = open && l.find(s => s.k === open).st !== 'ok' && l.find(s => s.k === open).st !== 'wait' ? open : '';
+  $('#t').textContent = left || S.id === 'wait' ? 'Your account is open' : 'Everything is ready'; $('#l').textContent = left ? 'You can use it now. The steps below open the rest.' : S.id === 'wait' ? 'Nothing more to do. We tell you when your ID is checked.' : 'All steps are done. Nothing is limited.';
+  $('#s-h').textContent = left ? `${left} step${left > 1 ? 's' : ''} left, in any order` : 'No steps left'; $('#bal').textContent = ui.money(bal);
+  $('#can').innerHTML = [[1, id ? 'Receive any amount' : 'Receive up to $1,000 a month'], [id, id ? 'Send money to anybody' : 'Send money: after your ID is checked'], [S.addr === 'ok' && id, S.addr === 'ok' && id ? 'Card on its way, here by Tue 5 January' : S.addr === 'ok' ? 'Card: sent as soon as your ID is checked' : 'Card: needs ID and address']].map(c => `<li class="${c[0] ? 'y' : 'n'}">${ui.icon(c[0] ? 'check' : 'lock')}<span>${c[1]}</span></li>`).join('');
+  $('#st').innerHTML = l.map((s, i) => { const ok = s.st === 'ok', w = s.st === 'wait', mk = `<span class="mk ${ok ? 'ok' : s.st === 'bad' ? 'bad' : ''}">${ok ? ui.icon('check', 'sm') : w ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Checking"></span>' : i + 1}</span><span><b>${s.n}</b><small>${esc(s.d)}</small></span>`;
+    return `<li class="${ok ? 'is-ok' : ''}">${ok || w ? `<div class="st__h">${mk}${ok ? '<span class="ui-small ui-muted">Done</span>' : ''}</div>` : `<button class="st__h" data-k="${s.k}" aria-expanded="${on === s.k}">${mk}${ui.icon(on === s.k ? 'chevron-up' : 'chevron-down', 'sm')}</button>`}${on === s.k ? `<div class="in">${body[s.k]()}</div>` : ''}</li>`; }).join('');
+}
+const next = () => { open = ['id', 'addr', 'money'].find(k => !S[k] || S[k] === 'bad') || ''; draw(); $('#s-h').focus({ preventScroll: true }); if ($('.in')) ui.settle($('.in')); };
+const bad = (id, t) => { const e = $('#e'); e.hidden = false; if (t) e.lastElementChild.textContent = t; if (id) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); } };
+$('#st').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { const k = b.dataset.k; open = open === k ? '' : k; draw(); $(`[data-k="${k}"]`).focus(); }
+  if (b.dataset.shot) { got[b.dataset.shot] = 1; draw(); $(`[data-shot="${b.dataset.shot}"]`).focus(); ui.say('Photo taken, it is sharp'); }
+  if (b.dataset.go === 'id') { if (!got[0] || !got[1]) return bad(); S.id = 'wait'; next(); clearTimeout(timer); timer = setTimeout(() => { S.id = 'ok'; const a = document.activeElement?.id, v = $('#a')?.value ?? $('#m')?.value, keep = a === 'a' || a === 'm'; draw(); const f = $('#a') || $('#m'); if (f && v != null) f.value = v; if (keep && f) f.focus(); ui.toast('Your ID is checked. You can send money now', { kind: 'good' }); }, 6000); }
+  if (b.dataset.go === 'addr') { const v = $('#a').value.trim(); if (!/\d.*\b\d{4}$/.test(v)) return bad('#a'); addr = v; S.addr = 'ok'; next(); }
+  if (b.dataset.go === 'money') { const n = parseFloat($('#m').value.replace(/[$,\s]/g, '')); if (!(n > 0)) return bad('#m', 'Write an amount, such as 100'); if (S.id !== 'ok' && n > 1000) return bad('#m', 'Up to $1,000 until your ID is checked'); bal = n; S.money = 'ok'; next(); ui.toast(`${ui.money(n)} is in your account`, { kind: 'good' }); } };
+$('#st').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.closest('.in').querySelector('[data-go]').click(); } });
+$('#st').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); if ($('#e')) $('#e').hidden = true; });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'id-being-checked') { S.id = 'wait'; open = 'addr'; } if (s === 'id-refused') S.id = 'bad'; if (s === 'photos-taken') got = [1, 1]; if (s === 'add-address') open = 'addr'; if (s === 'all-done') { S = { id: 'ok', addr: 'ok', money: 'ok' }; addr = '18 Harrow Street, Fitzroy VIC 3065'; bal = 100; } draw(); });
+</script>
+</body>
+</html>

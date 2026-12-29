@@ -3,7 +3,7 @@
 
 One column per total, split into the same few parts, stacked or side by side.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two questions at once: sales by category and channel, tickets by team and kind, hours by project and person.
@@ -89,8 +89,8 @@ The columns become rows: name, part and total ($178k of $318k) on one line, the 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md) in Line charts and trends: Coloured bands add up to the total; press a band to put it at the bottom.
+- Alternative to [Cash flow chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/money-in-and-out.md): Two bars a month, money in and money out, with what is left written under them.
 - Alternative to [Break down by menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/break-down-by.md) in Chart controls: type, time step, breakdown and records: One menu splits the bars by channel, product, country or device; press a part to look inside.
-- Alternative to [Funnel breakdown table](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/funnel-breakdown-table.md) in Funnels and retention: One row per group, one column per step; cells far below the others are red.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The whole receipt is in the email: items, total, tax and address. No click needed.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Payments, orders, bookings, refunds and monthly charges: anything a person files, forwards or claims back.

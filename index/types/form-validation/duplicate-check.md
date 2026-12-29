@@ -100,9 +100,11 @@ The box stands under the field that brought the match and stays there as long as
 
 ## Also consider
 
-- [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+- [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
 - [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [New patient form at the front desk](https://mj1618.github.io/handfeel-ui-library/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Match check before adding a patient](https://mj1618.github.io/handfeel-ui-library/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
 
 ## Tested by agents, not by people
 

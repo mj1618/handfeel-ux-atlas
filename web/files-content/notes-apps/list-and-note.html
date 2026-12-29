@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes list and editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; }
+.n-title, .n-body { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: var(--text); font: inherit; resize: none; field-sizing: content; overflow: hidden; outline: none; overflow-wrap: anywhere; }
+.n-title { font-size: var(--fs-24); line-height: 1.3; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+.n-body { font-size: 16px; line-height: 1.6; min-height: 8em; }
+.n-title::placeholder, .n-body::placeholder { color: var(--text-muted); opacity: 1; }
+.n-row { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 10px 12px; border-radius: var(--r-md); cursor: pointer; }
+.n-row:hover { background: var(--wash-1); }
+.n-row[aria-current="true"] { background: var(--wash-accent); }
+.n-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.n-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.n-row small { display: flex; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); margin-top: 2px; }
+.n-row small > span:last-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n-row time { white-space: nowrap; color: var(--text); }
+.app { display: grid; grid-template-columns: 336px minmax(0, 1fr); height: 100dvh; background: var(--surface); }
+.app.with-folders { grid-template-columns: 216px 336px minmax(0, 1fr); }
+.folders, .listpane { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.folders { background: var(--bg); padding: 12px 8px; overflow: auto; }
+.folders .ui-nav__item, #fbody .ui-nav__item { width: 100%; box-sizing: border-box; }
+button.ui-nav__item { appearance: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+button.ui-nav__item:not([aria-current="page"]):not(:hover) { background: none; }
+button.ui-nav__item > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folders .is-over { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--wash-accent); }
+.listhead { padding: 12px 12px 8px; display: grid; gap: 10px; }
+.listhead h1 { font-size: var(--fs-16); font-weight: var(--fw-strong); margin: 0; flex: 1; min-width: 0; }
+.rows { flex: 1; overflow: auto; padding: 0 8px 24px; }
+.rows ul { list-style: none; margin: 0; padding: 0; }
+.rows h2 { font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text-muted); margin: 14px 12px 4px; }
+.notepane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.notehead { display: flex; align-items: center; gap: 4px; padding: 10px 16px; min-height: 56px; flex-wrap: wrap; }
+.notehead .saved { flex: 1; min-width: 60px; text-align: right; padding-right: 8px; }
+.sheet { flex: 1; overflow: auto; padding: 16px 40px 80px; }
+.sheet > div { max-width: 680px; margin: 0 auto; display: grid; gap: 12px; }
+.onlyphone { display: none; }
+@media (max-width: 859px) {
+  .app, .app.with-folders { grid-template-columns: minmax(0, 1fr); }
+  .app > .folders, .app:not(.reading) .notepane, .app.reading .listpane { display: none; }
+  .listpane { border: 0; }
+  .onlyphone { display: inline-flex; }
+  .notehead { padding: 8px; flex-wrap: nowrap; gap: 0; } .notehead .saved { min-width: 0; }
+  .sheet { padding: 8px 16px 96px; }
+  .n-title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="folders" id="folders" aria-label="Folders" hidden></nav>
+  <section class="listpane" aria-label="Notes">
+    <div class="listhead">
+      <div class="ui-row">
+        <button class="ui-btn ui-btn--ghost ui-btn--icon" id="fold" data-ui-tip="Folders" aria-expanded="false"><i data-ui-icon="folder"></i></button>
+        <h1 class="ui-truncate" id="where">All notes</h1>
+        <button class="ui-btn ui-btn--primary" id="new" data-ui-key="n" data-ui-tip="New note" data-ui-tip-key="n"><i data-ui-icon="edit"></i>New</button>
+      </div>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Search all notes" placeholder="Search all notes" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <main class="notepane" id="pane" aria-label="Note"></main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="fdrawer" aria-label="Folders"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Folders</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="fbody"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="newfolder"><form method="dialog" id="nf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New folder</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nfname">Name</label><input class="ui-input" id="nfname" autofocus autocomplete="off"><p class="ui-error" id="nferr" hidden></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add folder</button></div></form></dialog>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move to a folder"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="copy"><i data-ui-icon="copy"></i><span>Copy the text</span></button><button class="ui-menu__item ui-menu__item--danger" id="del"><i data-ui-icon="trash"></i><span>Delete note</span></button></div>
+<script>
+// ---- the same notes in every option ----
+const TODAY = ui.date.today();
+const NOTES = [
+  ['Stocktake on Saturday 2 January', 'Shop closes at 1 pm, we start at 1.30. Count the back room first.', 'How-tos', 'stock team', '2026-12-28 08:40', { pin: 1, tint: 1, list: [['Print the count sheets, one per shelf', 1], ['Charge both scanners overnight', 1], ['Move the returned lamps off shelf C', 0], ['Ask Malik to bring the second ladder', 0], ['Put a note on the door: closed from 1 pm', 0], ['Order lunch for five, one without nuts', 0]] }],
+  ['Card machine: when it says “No connection”', 'Hold the green and yellow keys for five seconds. It restarts by itself and takes about a minute.\n\nStill nothing? Plug the white cable into the lower socket behind the till. The upper one is only for the phone.\n\nLast resort: take the order by payment link and send it to the customer from the counter.', 'How-tos', 'how-to shop', '2026-11-30 16:05', { pin: 1 }],
+  ['Bellbird Primary School, deliveries', 'Goods go in through the Wattle Street gate, not the front office. Ask for Dermot. The gate is locked from 12.30 to 1.30.\n\nThey pay on the 20th of the month after the invoice. Send it to accounts@bellbird.example, not to the principal.\n\nNext order: 40 lunch bowls, wanted before term starts on 27 January.', 'Customers', 'customer delivery', '2026-12-28 09:12'],
+  ['Ring Priya back about Thursday', '', 'Personal', '', '2026-12-28 08:15'],
+  ['Freight prices compared', 'For a 12 kg box to the city:\nCourier we use now $18.40, next day\nParcel post $14.10, three to five days\nPallet share $62 for up to 20 boxes, Tuesdays only\n\nPallet share wins from five boxes on.', 'Suppliers', 'supplier delivery prices', '2026-12-27 11:20'],
+  ['Orana Ceramics: new prices from February', 'Call with Tomas. Bowls go up 6%, plates stay as they are. Orders placed before 31 January keep the old price.\n\nHe can hold stock for us until March if we pay a third now. Ask for that in writing.', 'Suppliers', 'supplier prices', '2026-12-24 15:32', { tint: 2 }],
+  ['Penrose Lane Café, trial order', '24 mugs and 12 side plates, all in chalk white. Wants them stacked, no single boxes.\n\nDeliver before 7.30 am or after 3 pm. If the mugs survive a month of the dishwasher they order 120.', 'Customers', 'customer delivery', '2026-12-23 10:48'],
+  ['Team meeting, Monday 21 December', 'Imogen takes the shop on 2 January, Malik the back room.\nReturns: we refund without asking when it is under $50.\nThe new roster starts on 11 January. Everybody checks their Saturdays by Friday.', 'Meetings', 'team', '2026-12-21 17:10'],
+  ['Everything Marlow & Finch Interiors asked for before they place the spring order, with the answers so far', 'Can we match a paint sample? Yes, from 50 pieces.\nCan we store their stock? Up to two pallets.\nTrade discount on lamps? Not decided. Imogen wants to see volumes first.', 'Customers', 'customer prices', '2026-12-18 14:02', { tint: 4 }],
+  ['Photos to take again', '', 'Ideas', 'website', '2026-12-17 09:30', { list: [['Linen lamp, too yellow', 1], ['Large bowl beside a hand, for size', 0], ['Side plates, stacked', 0], ['Gift boxes, open', 0]] }],
+  ['What customers call our sizes', '“Cereal bowl” is our Medium. “Pasta bowl” is our Wide 24. Nobody has ever asked for a “Wide 24”.\n\nPut their words in the product names.', 'Ideas', 'website customer', '2026-12-16 12:25', { tint: 3 }],
+  ['Returned lamps, batch 0388', 'Nine back so far, all with a loose switch. Supplier sends 30 new switches and pays for the postage.\n\nDo not sell the last 14 from this batch. They are on shelf C with a red sticker.', 'Suppliers', 'supplier returns stock', '2026-12-14 16:44'],
+  ['Packing fragile orders', 'Two layers of paper, then the corner pieces, then the box. If it moves when you shake it, add paper.\n\nPlates stand on their edge, never flat.', 'How-tos', 'how-to delivery', '2026-12-10 10:05'],
+  ['Questions for the accountant', 'Can we claim the van for the days it is at my place?\nDoes the workshop rent go under Rent or Production?\nWhat do we do with gift cards nobody has used for three years?', 'Meetings', 'money', '2026-12-09 19:20'],
+  ['Meeting with the landlord, 3 December', 'New gutter before March, he pays. Rent stays the same until July.\nHe wants a date for the sign over the door. Told him February.', 'Meetings', 'shop money', '2026-12-03 13:15'],
+  ['Okafor and Daughters, trade terms', '15% off from $500, 20% from $2,000. Thirty days to pay.\nAlways talk to Chidera about orders and to Ngozi about money.', 'Customers', 'customer prices', '2026-12-02 11:40'],
+  ['Gift wrapping: what it costs us', 'Paper $0.60, ribbon $0.35, card $0.20, four minutes of work. We charge $5 and that is about right.', 'Ideas', 'prices shop', '2026-11-26 15:00'],
+  ['Alarm: what to do when it goes off', 'Type the code within 30 seconds. The company rings the shop first, then my mobile.\n\nIf it was us, tell them the word on the card in the till drawer.', 'How-tos', 'how-to shop', '2026-11-19 18:30'],
+  ['Saturday assistant, what we need', 'From 9 to 5, every second Saturday. Can lift 15 kg and likes talking to people. Till experience is a bonus.', 'Ideas', 'team', '2026-11-12 08:50'],
+  ['Window for autumn', 'One table laid for six, warm light, nothing hanging. Borrow the oak table from Marlow & Finch.', 'Ideas', 'shop', '2026-11-05 17:45', { tint: 5 }],
+  ['Books people told me to read', 'The one about small shops, from Imogen. The one with the red cover, ask Dad.', 'Personal', '', '2026-10-22 21:10']
+].map(([title, body, folder, tags, at, x = {}], i) => ({ id: 'n' + (i + 1), title, body, folder, tags: tags ? tags.split(' ') : [], at, pin: !!x.pin, tint: x.tint || 0, list: x.list ? x.list.map(([t, done]) => ({ t, done: !!done })) : null }));
+let nextId = 100;
+const esc = ui.escape, $ = (id) => document.getElementById(id);
+const CLOCK = '2026-12-28 09:41';                       // the time in the demo
+const dayOf = (n) => ui.date.fromIso(n.at.slice(0, 10));
+const daysAgo = (n) => Math.round((TODAY - dayOf(n)) / 864e5);
+const clock = (at) => { const [h, m] = at.slice(11).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayMonth = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+const when = (n) => { const a = daysAgo(n); return a === 0 ? clock(n.at) : a === 1 ? 'Yesterday' : `${dayOf(n).getDate()} ${ui.date.MONTHS[dayOf(n).getMonth()].slice(0, 3)}`; };
+const whenLong = (n) => { const a = daysAgo(n); return `${a === 0 ? 'today' : a === 1 ? 'yesterday' : 'on ' + dayMonth(dayOf(n))}, ${clock(n.at)}`; };
+const group = (n) => { const a = daysAgo(n); return a === 0 ? 'Today' : a === 1 ? 'Yesterday' : a <= 7 ? 'Last 7 days' : ui.date.MONTHS[dayOf(n).getMonth()]; };
+const textOf = (n) => [n.body, ...(n.list || []).map((i) => i.t)].filter(Boolean).join('\n');
+const nameOf = (n) => n.title.trim() || textOf(n).split('\n')[0].slice(0, 80) || 'New note';
+const newest = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/** The words around the first hit, so a result shows why it is there. */
+function snippet(n, q) {
+  let s = textOf(n).replace(/\s*\n+\s*/g, ' ');
+  if (q) { const w = q.trim().toLowerCase().split(/\s+/)[0], i = s.toLowerCase().indexOf(w); if (i > 40) s = '…' + s.slice(s.lastIndexOf(' ', i - 24) + 1); }
+  return s.slice(0, 160);
+}
+/** A text box as high as its text. */
+const fits = CSS.supports('field-sizing', 'content');
+const grow = (t) => { if (!fits) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
+const phone = matchMedia('(max-width: 859px)');
+// ---- this option ----
+let notes = NOTES, folders = ['Customers', 'Suppliers', 'Meetings', 'How-tos', 'Ideas', 'Personal'];
+let folder = 'All notes', openId = null, query = '', offline = false;
+const BIN = 'Recently deleted';
+const get = (id) => notes.find((n) => n.id === id);
+const alive = () => notes.filter((n) => !n.gone);
+const inFolder = (f) => f === BIN ? notes.filter((n) => n.gone) : alive().filter((n) => f === 'All notes' || n.folder === f);
+const shown = () => (query ? alive().filter((n) => ui.matches(n.title + ' ' + textOf(n), query)) : inFolder(folder)).sort(newest);
+
+function foldersHtml() {
+  const row = (f, icon) => `<li><button class="ui-nav__item" data-folder="${esc(f)}" ${f === folder && !query ? 'aria-current="page"' : ''}><i data-ui-icon="${icon}"></i><span>${esc(f)}</span><span class="ui-muted ui-small ui-num">${inFolder(f).length}</span></button></li>`;
+  return `<ul class="ui-nav">${row('All notes', 'file')}${folders.map((f) => row(f, 'folder')).join('')}${row(BIN, 'trash')}</ul><button class="ui-btn ui-btn--ghost ui-btn--sm" data-newfolder style="margin-top:8px"><i data-ui-icon="folder-plus sm"></i>New folder</button>`;
+}
+function drawFolders() { $('folders').innerHTML = foldersHtml(); $('fbody').innerHTML = foldersHtml(); }
+
+function rowHtml(n) {
+  const q = query, t = snippet(n, q);
+  return `<li><button class="n-row" data-id="${n.id}" draggable="${!n.gone}" ${n.id === openId ? 'aria-current="true"' : ''}><b>${q ? ui.mark(nameOf(n), q) : esc(nameOf(n))}</b><small><time>${when(n)}</time><span>${t ? (q ? ui.mark(t, q) : esc(t)) : 'No more text'}</span></small></button></li>`;
+}
+function drawList() {
+  const list = shown(), box = $('rows'), top = box.scrollTop;
+  $('where').textContent = query ? 'Search' : folder;
+  if (!list.length) {
+    box.innerHTML = query ? `<div class="ui-empty"><h3>No note has “${esc(query)}” in it</h3><p>Try one word, or part of a word.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Clear the search</button></div></div>`
+      : folder === BIN ? '<div class="ui-empty"><h3>Nothing deleted</h3><p>Deleted notes stay here for 30 days.</p></div>'
+      : `<div class="ui-empty"><h3>${alive().length ? `No notes in ${esc(folder)}` : 'No notes yet'}</h3><p>Write down the first thing you do not want to forget.</p><div class="ui-empty__actions"><button class="ui-btn" data-new>New note</button></div></div>`;
+    return;
+  }
+  let html = '', last = '';
+  if (query) html = `<h2 aria-live="polite">${plural(list.length, 'note')} in all folders</h2><ul>${list.map(rowHtml).join('')}</ul>`;
+  else {
+    const parts = [...list.filter((n) => n.pin && !n.gone).map((n) => ['Pinned', n]), ...list.filter((n) => !n.pin || n.gone).map((n) => [group(n), n])];
+    for (const [g, n] of parts) { if (g !== last) { html += `${last ? '</ul>' : ''}<h2>${g}</h2><ul>`; last = g; } html += rowHtml(n); }
+    html += '</ul>';
+  }
+  box.innerHTML = html; box.scrollTop = top;
+}
+const savedText = () => (offline ? 'No connection. Kept on this computer' : 'Saved');
+function drawNote() {
+  const n = get(openId), p = $('pane');
+  if (!n) { p.innerHTML = `<div class="ui-empty" style="margin:auto"><h3>${alive().length ? 'Choose a note' : 'Your note opens here'}</h3><p>It saves itself while you write.</p></div>`; return; }
+  const back = '<button class="ui-btn ui-btn--ghost onlyphone" id="back"><i data-ui-icon="chevron-left"></i>Notes</button>';
+  p.innerHTML = `<div class="notehead">${back}${n.gone ? `<span class="ui-small ui-muted" style="flex:1">Deleted today. Gone for good on 27 January.</span><button class="ui-btn" id="putback">Put back</button>`
+    : `<button class="ui-btn ui-btn--ghost" data-ui-menu="move" aria-label="Folder: ${esc(n.folder)}. Move"><i data-ui-icon="folder"></i>${esc(n.folder)}<i data-ui-icon="chevron-down sm"></i></button><span class="saved ui-small ui-muted" id="saved" role="status"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="pin" aria-pressed="${n.pin}" data-ui-tip="${n.pin ? 'Take off the top' : 'Keep at the top'}"><i data-ui-icon="pin"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button>`}</div>
+    <div class="sheet"><div><textarea class="n-title" id="title" rows="1" aria-label="Title" placeholder="Title" ${n.gone ? 'readonly' : ''}></textarea><textarea class="n-body" id="body" aria-label="Note text" placeholder="Write here" ${n.gone ? 'readonly' : ''}></textarea><p class="ui-small ui-muted" id="edited"></p></div></div>`;
+  $('title').value = n.title; $('body').value = textOf(n);
+  $('edited').textContent = 'Last changed ' + whenLong(n);
+  if (offline) $('saved').textContent = savedText();
+  for (const t of [$('title'), $('body')]) { grow(t); }
+}
+/** A note without a word in it is not kept. */
+function dropBlank(except) { notes = notes.filter((n) => n.id === except || n.title.trim() || textOf(n).trim()); }
+function open(id, focus) {
+  openId = id; dropBlank(id); drawFolders(); drawList(); drawNote();
+  $('app').classList.toggle('reading', !!id);
+  if (focus) $(focus)?.focus();
+}
+let timer;
+function edited() {
+  const n = get(openId); if (!n || n.gone) return;
+  n.title = $('title').value.replace(/\n/g, ' '); n.body = $('body').value; n.list = null; n.at = CLOCK;
+  $('edited').textContent = 'Last changed ' + whenLong(n);
+  $('saved').textContent = offline ? savedText() : 'Saving';
+  clearTimeout(timer); timer = setTimeout(() => { if ($('saved')) $('saved').textContent = savedText(); }, 600);
+  drawList(); drawFolders();
+}
+function create() {
+  if (query) { query = ''; $('find').value = ''; }
+  if (folder === BIN) folder = 'All notes';
+  const n = { id: 'n' + nextId++, title: '', body: '', folder: folder === 'All notes' ? 'Personal' : folder, tags: [], at: CLOCK, pin: false, list: null };
+  notes.push(n); open(n.id, 'title'); $('rows').scrollTop = 0;
+}
+function remove(id) {
+  const n = get(id), list = shown(), i = list.indexOf(n), next = list[i + 1] || list[i - 1];
+  n.gone = true;
+  open(phone.matches ? null : next?.id || null);
+  (next && document.querySelector(`[data-id="${next.id}"]`))?.focus();
+  ui.toast('Note deleted', { action: 'Undo', onAction() { n.gone = false; open(n.id); } });
+}
+function moveTo(id, f) {
+  const n = get(id), was = n.folder; if (was === f) return;
+  n.folder = f; drawFolders(); drawList(); if (id === openId) drawNote();
+  ui.toast(`Moved to ${f}`, { action: 'Undo', onAction() { n.folder = was; drawFolders(); drawList(); drawNote(); } });
+}
+function showFolders(on) {
+  $('folders').hidden = !on; $('app').classList.toggle('with-folders', on);
+  $('fold').setAttribute('aria-expanded', on);
+}
+$('fold').onclick = () => (phone.matches ? ui.open('fdrawer', $('fold')) : showFolders($('folders').hidden));
+$('new').onclick = create;
+$('find').oninput = () => { query = $('find').value.trim(); drawList(); drawFolders(); };
+$('find').onkeydown = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); $('rows').querySelector('.n-row')?.focus(); } if (e.key === 'Enter') { const r = $('rows').querySelector('.n-row'); if (r && query) { e.preventDefault(); open(r.dataset.id, 'body'); } } if (e.key === 'Escape' && query) { e.preventDefault(); $('find').value = ''; $('find').oninput(); } };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.id) open(t.dataset.id);
+  else if (t.dataset.folder) { folder = t.dataset.folder; query = ''; $('find').value = ''; ui.close('fdrawer'); const f = shown()[0]; open(phone.matches ? null : f?.id || null); $('rows').scrollTop = 0; $('folders').querySelector('[aria-current]')?.focus(); }
+  else if ('newfolder' in t.dataset) { ui.close('fdrawer'); $('nfname').value = ''; $('nferr').hidden = true; ui.open('newfolder', t); }
+  else if ('new' in t.dataset) create();
+  else if ('clear' in t.dataset) { $('find').value = ''; $('find').oninput(); $('find').focus(); }
+  else if (t.dataset.move) { ui.hide($('move')); moveTo(openId, t.dataset.move); }
+  else if (t.id === 'back') { const id = openId; open(null); document.querySelector(`[data-id="${id}"]`)?.focus(); }
+  else if (t.id === 'pin') { const n = get(openId); n.pin = !n.pin; drawList(); drawNote(); $('pin').focus(); ui.say(n.pin ? 'Kept at the top' : 'Taken off the top'); }
+  else if (t.id === 'del') { ui.hide($('more')); remove(openId); }
+  else if (t.id === 'copy') { ui.hide($('more')); navigator.clipboard?.writeText(nameOf(get(openId)) + '\n\n' + textOf(get(openId))).catch(() => {}); ui.toast('Text copied'); }
+  else if (t.id === 'putback') { const n = get(openId); n.gone = false; folder = 'All notes'; open(n.id); ui.toast(`Back in ${n.folder}`); }
+});
+$('pane').addEventListener('input', edited);
+$('pane').addEventListener('keydown', (e) => {
+  if (e.target.id === 'title' && (e.key === 'Enter' || (e.key === 'ArrowDown' && e.target.selectionStart === e.target.value.length))) { e.preventDefault(); $('body').focus(); $('body').setSelectionRange(0, 0); }
+  if (e.target.id === 'body' && e.key === 'Backspace' && !e.target.selectionEnd) { e.preventDefault(); $('title').focus(); }
+  if (e.key === 'Escape' && !phone.matches && /title|body/.test(e.target.id)) document.querySelector(`[data-id="${openId}"]`)?.focus();
+});
+$('rows').addEventListener('keydown', (e) => {
+  const r = e.target.closest('.n-row'); if (!r) return;
+  const all = [...$('rows').querySelectorAll('.n-row')], i = all.indexOf(r);
+  const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); if (to < 0) return $('find').focus(); const n = all[to]; if (!n) return; const id = n.dataset.id; if (!phone.matches) open(id); document.querySelector(`[data-id="${id}"]`).focus(); }
+  if (e.key === 'Enter') { e.preventDefault(); open(r.dataset.id, 'body'); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !get(r.dataset.id).gone) { e.preventDefault(); remove(r.dataset.id); }
+});
+$('move').addEventListener('ui:open', () => { $('move').innerHTML = folders.map((f) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f === get(openId).folder}" data-move="${esc(f)}"><i data-ui-icon="check"></i><span>${esc(f)}</span></button>`).join(''); });
+$('nf').onsubmit = (e) => {
+  const v = $('nfname').value.trim(), dup = folders.some((f) => f.toLowerCase() === v.toLowerCase());
+  if (!v || dup) { e.preventDefault(); $('nferr').hidden = false; $('nferr').textContent = v ? `There is already a folder called ${v}` : 'Give the folder a name'; $('nfname').setAttribute('aria-invalid', 'true'); $('nfname').focus(); return; }
+  $('nfname').removeAttribute('aria-invalid'); folders.push(v); folder = v; showFolders(!phone.matches); open(null);
+};
+// drag a note on to a folder
+let dragged;
+$('rows').addEventListener('dragstart', (e) => { const r = e.target.closest('.n-row'); if (!r) return; dragged = r.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', nameOf(get(dragged))); if ($('folders').hidden) setTimeout(() => showFolders(true)); });
+const target = (e) => { const f = e.target.closest?.('[data-folder]'); return f && dragged && f.dataset.folder !== 'All notes' ? f : null; };
+$('folders').addEventListener('dragover', (e) => { const f = target(e); $('folders').querySelectorAll('.is-over').forEach((x) => x !== f && x.classList.remove('is-over')); if (f) { e.preventDefault(); f.classList.add('is-over'); } });
+$('folders').addEventListener('drop', (e) => { const f = target(e); if (!f) return; e.preventDefault(); const id = dragged; dragged = null; f.dataset.folder === BIN ? remove(id) : moveTo(id, f.dataset.folder); drawFolders(); });
+$('rows').addEventListener('dragend', () => { dragged = null; $('folders').querySelectorAll('.is-over').forEach((x) => x.classList.remove('is-over')); });
+
+const s = ui.state || 'default';
+if (s === 'folders') { showFolders(!phone.matches); folder = 'Customers'; if (phone.matches) addEventListener('load', () => ui.open('fdrawer')); }
+if (s === 'search' || s === 'nothing-found') { query = s === 'search' ? 'gate' : 'umbrella'; $('find').value = query; }
+if (s === 'empty') notes = [];
+if (s === 'offline') offline = true;
+if (s === 'deleted') { get('n12').gone = true; get('n19').gone = true; folder = BIN; showFolders(!phone.matches); }
+if (s === 'many') { showFolders(!phone.matches); const base = NOTES.slice(2); for (let i = 0; i < 220; i++) { const b = base[i % base.length], d = ui.date.addDays(TODAY, -60 - i); notes.push({ ...b, id: 'm' + i, pin: false, at: ui.date.iso(d) + b.at.slice(10), title: b.title.slice(0, 60) + (i > 18 ? `, ${dayMonth(d)}` : '') }); } }
+const reading = s === 'reading' || s === 'offline';
+const first = s === 'default' || reading ? 'n3' : s === 'empty' ? null : shown()[0]?.id;
+open(phone.matches && !reading ? null : first || null);
+if (offline) edited();
+</script>
+</body>
+</html>

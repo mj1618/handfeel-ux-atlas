@@ -74,6 +74,7 @@ Plan with short names on top, the list below it. The seats of a wide area scroll
 - phone: The list of areas first, the plan above it as a picture.
 - kiosk: Areas as large buttons with price, then the seats.
 - tv: The remote goes from area to area; the seats are chosen on the phone.
+- Equivalent to [Seats first, then pay on one page](https://mj1618.github.io/handfeel-ui-library/index/types/traveller-details/seats-first-then-pay.md) in Traveller details and places: The seating plan is the page. Set your highest price, press seats, then pay in one sheet.
 
 ## Also consider
 

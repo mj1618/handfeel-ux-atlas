@@ -2,8 +2,8 @@
   "id": "organisation-settings",
   "name": "Organisation and branch settings",
   "section": "settings",
-  "job": "Keep a company’s name, address, tax details and branches correct.",
-  "summary": "Company details page, live invoice preview, branch list with map, comparison table and bulk edit.",
+  "job": "Keep a company’s name, address, tax details and branches correct, and leave or close it cleanly.",
+  "summary": "Company details, invoice preview, branches in a list, table or bulk edit, web address, leaving and closing.",
   "usefulness": 73,
   "aka": [
     "company settings",
@@ -20,7 +20,18 @@
     "branding settings",
     "legal entity details",
     "office locations admin",
-    "workspace settings"
+    "workspace settings",
+    "leave workspace",
+    "leave team",
+    "delete organisation",
+    "delete workspace",
+    "close company account",
+    "transfer ownership",
+    "workspace URL",
+    "change subdomain",
+    "change username",
+    "slug",
+    "handle"
   ],
   "tags": [
     "settings",
@@ -56,6 +67,16 @@
       "if": "The same change has to reach many branches",
       "use": "bulk-edit-branches",
       "because": "It shows now and after for every branch before anything is saved."
+    },
+    {
+      "if": "Somebody wants to go, or the whole company account has to end",
+      "use": "leave-or-close",
+      "because": "Leaving and closing are told apart first, and what blocks each can be settled in the same place."
+    },
+    {
+      "if": "The company, shop or profile has its own name in the link, and the name changes",
+      "use": "change-the-address",
+      "because": "It shows what breaks before the change, and leaves a list to tick off after it."
     }
   ],
   "compare": {
@@ -107,6 +128,22 @@
         "Yes, now and after",
         "Good, rows become cards",
         "High: part failures and undo"
+      ],
+      "leave-or-close": [
+        "What still has to be settled",
+        "One",
+        "Who is in, or everything",
+        "Yes, three dated lines",
+        "Good, one column",
+        "Medium: checks what is open"
+      ],
+      "change-the-address": [
+        "Old and new web address",
+        "One",
+        "The address everywhere",
+        "Yes, what follows and what breaks",
+        "Good, one column",
+        "Medium: old links lead on"
       ]
     }
   },
@@ -130,7 +167,10 @@
     "Deleting a branch. Its invoices and reports need it: close it, and ask where open orders go.",
     "A branch that quietly keeps its own value after the main setting changed. Name the branches that do not follow.",
     "A bulk change that reports “Done” when some branches failed.",
-    "Asking for the tax number in one fixed format. Take it with or without spaces, and say how many digits are missing."
+    "Asking for the tax number in one fixed format. Take it with or without spaces, and say how many digits are missing.",
+    "Letting the last owner leave. Ask for a new owner on the same page instead of only refusing.",
+    "Giving an old web address to somebody else at once. Links in old emails then lead to a stranger.",
+    "One red button for leaving and for closing. Say first who is affected: only you, or all 23 people."
   ],
   "usedIn": [
     "settings-pages",
@@ -146,7 +186,11 @@
     "workspace-setup",
     "switchers",
     "rates-zones",
-    "saving-changes"
+    "saving-changes",
+    "storage-and-backups",
+    "confirmations",
+    "action-panels",
+    "personal-details-fields"
   ],
   "sources": [
     {
@@ -200,6 +244,46 @@
       "product": "Google Business Profile",
       "publisher": "Google",
       "howUsed": "Many places are changed with a spreadsheet, where an empty cell under a heading deletes what was there. Shows the risk that now and after columns take away.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Username changes",
+      "url": "https://docs.github.com/en/account-and-profile/concepts/username-changes",
+      "publisher": "GitHub",
+      "howUsed": "Links to projects lead on after a rename, some links to the profile do not, and the old name can be taken by others. Basis for the two lists and for keeping the old address.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Change your workspace or org name and URL",
+      "url": "https://slack.com/help/articles/201663443-Change-your-workspace-or-org-name-and-URL",
+      "publisher": "Slack",
+      "howUsed": "Owners may change the address at any time, members should be told, and single sign-on and some apps have to be changed by hand. Basis of “You have to change”.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Deactivate your Slack account",
+      "url": "https://slack.com/help/articles/203953146-Leave-a-Slack-workspace",
+      "publisher": "Slack",
+      "howUsed": "A primary owner has to hand over ownership before leaving, messages stay, and installed apps may stop. Basis of the list before leaving.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Create, join & leave Notion workspaces",
+      "url": "https://www.notion.com/help/create-delete-and-switch-workspaces",
+      "publisher": "Notion",
+      "howUsed": "Leaving is under Danger zone in the general settings, and people are told to export what they want to keep first. Informed “Save what is yours”.",
+      "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Deleting an organization account",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/deleting-an-organization-account",
+      "publisher": "GitHub",
+      "howUsed": "Only owners can delete, billing ends, everything goes at once, and the name is kept back for 90 days. Basis for who may close, and a reason for the 30 days here.",
       "accessed": "2026-12-29",
       "verified": true
     }
@@ -790,6 +874,234 @@
         "health",
         "logistics",
         "hr"
+      ]
+    },
+    {
+      "id": "leave-or-close",
+      "name": "Leave or close a workspace",
+      "usefulness": 45,
+      "idea": "Choose to leave alone or close it for all, settle what is still open, then go.",
+      "bestFor": "Any product where people share a workspace, company account or team.",
+      "avoidWhen": "An account has one person only. Then deleting the account is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Leaving and closing stand side by side, so nobody closes it for 23 people by mistake",
+          "What blocks you is a short list with the remedy in each row",
+          "The last owner names a new one on the spot"
+        ],
+        "costs": [
+          "You have to know everything that hangs on a person or a company",
+          "Longer than one button for somebody with nothing open"
+        ]
+      },
+      "seenIn": [
+        "Slack",
+        "Notion",
+        "GitHub"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the name of the workspace",
+          "Two large choices side by side: Leave it (“Only you go. The workspace and 22 others stay”) and Close it for everyone (“All 23 people lose access, and the data is deleted”)",
+          "“Before you go” or “Before it can close”: numbered things to settle, each with one line and its remedy in the row: a list to choose from, or a button",
+          "“What happens then”: three dated lines",
+          "For closing: a field to type the name",
+          "One red button that names the act: “Leave Marlowe Office Supplies”, “Close for all 23 people”"
+        ],
+        "flow": [
+          "The page opens on Leave it. Choosing the other one changes the list, the lines and the button",
+          "To leave: choose a new owner when you are the only one, choose who takes over your orders and reports, and download private notes if you want",
+          "To close: pay the open bill, finish or cancel open orders, have a copy sent to you, type the name",
+          "A settled row gets a green tick and says what was done. The count above falls, up to “Everything is settled.”",
+          "Press the red button. Leaving counts at once and shows a page with your other workspaces",
+          "Closing opens a waiting page: the day of deletion, “Open it again”, and what comes next"
+        ],
+        "behaviour": [
+          "The red button is never grey. Pressed too early it goes to the first open row, which then says “Still to do.”",
+          "The new owner is chosen from admins first. The person is told, and becomes owner only when you leave",
+          "Closing makes everything read only and stops the plan at once. Deletion follows after 30 days",
+          "Any owner can open it again until that day. Owners are reminded one week before",
+          "Somebody who left can be invited again and gets the old work back within 30 days",
+          "The name is compared without capitals",
+          "A person who is not an owner sees Close it greyed, with the name of the owner to ask"
+        ],
+        "states": [
+          "Default: you are the only owner and want to leave",
+          "Member: no owner to name, closing is not yours to do",
+          "Close: three things open",
+          "Ready: all settled, only the name is missing",
+          "Closing: closed today, deleted on 27 January, one button to open it again",
+          "Left: who is owner now, and your other workspaces"
+        ],
+        "keyboard": [
+          "Arrow keys: change between leave and close",
+          "Tab: each remedy in order, then the name, then the red button",
+          "After a button in a row is done, the focus goes to the next open one, and last to the name"
+        ],
+        "phone": "The two choices stand below each other. Each remedy goes under its text, lists at full width. The red button is full width.",
+        "a11y": [
+          "The two choices are radio buttons with their consequence in the label",
+          "The count of open things is a status",
+          "A refused press reads out the first open thing and moves the focus to it"
+        ],
+        "copy": [
+          "Say how many: “Close for all 23 people”, not “Delete workspace”",
+          "“Leave” is for one person, “Close” is for everybody. Never “Delete account” for both",
+          "Give days as dates: “Until 27 January any owner can open it again”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Leaving works in full. Closing for everybody is shown, and handed to a computer when files have to be copied"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To everybody: closed today, by whom, the day of deletion, and a link for owners to open it again"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A leave command that stops with the list of open things. Closing asks for the name"
+        }
+      ],
+      "alternatives": [
+        "storage-and-backups/delete-workspace-data",
+        "team-members/someone-is-leaving",
+        "action-panels/danger-zone-panel",
+        "billing-pages/leave-without-a-fight",
+        "confirmations/say-what-it-does"
+      ],
+      "states": [
+        "default",
+        "member",
+        "close",
+        "ready",
+        "closing",
+        "left"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "projects",
+        "crm",
+        "accounting",
+        "support",
+        "any"
+      ]
+    },
+    {
+      "id": "change-the-address",
+      "name": "Change the workspace address",
+      "usefulness": 41,
+      "idea": "Type a new web address, see if it is free, what follows by itself and what you must change.",
+      "bestFor": "Workspaces, shops and profiles that have their own name in the link.",
+      "avoidWhen": "The address is made of a number nobody reads, or was shared with nobody yet: then one field is enough.",
+      "tradeoffs": {
+        "gains": [
+          "People know before they press what breaks and what does not",
+          "The list of things to change stays afterwards, to tick off",
+          "The old address leads on and can be taken back"
+        ],
+        "costs": [
+          "You have to keep old addresses for a long time",
+          "You must know which scripts and sign-ins use the address",
+          "Too much for a new workspace with one person"
+        ]
+      },
+      "seenIn": [
+        "GitHub",
+        "Slack"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line: where your team signs in, and the start of every link",
+          "One field between fixed parts: https:// and .tallyroom.example",
+          "Right under it one line with the verdict, and free suggestions as buttons when it is taken",
+          "Now and New side by side with an arrow",
+          "Two lists: “Follows by itself” (old links, people signed in, payment links, phone app) and “You have to change” (company sign-in, scripts with a key, incoming messages, printed codes), each with one line that says until when or what stops",
+          "Change address, and beside it “It counts at once. You can change back for a year.”"
+        ],
+        "flow": [
+          "Type. Capitals and spaces are tidied when you leave the field",
+          "After a pause of about half a second: free, taken, or what is wrong",
+          "When taken, press a suggestion",
+          "Read the two lists, press Change address",
+          "The page says the new address, until when the old one leads on, and offers Change back. The second list now has boxes to tick"
+        ],
+        "behaviour": [
+          "3 to 40 letters, numbers and hyphens, starting and ending with a letter or number. A pasted full link is cut to its name",
+          "A sign that is not allowed is named at once: “&” cannot be in an address. Too short is not an error, only a hint",
+          "The old address leads to the new one for a year, and nobody else can take it in that time. The date is written out",
+          "Pages lead on. Requests by scripts and incoming messages do not: they are refused, so that nobody sends data to an old address unnoticed",
+          "It can be changed once more within 30 days, and changed back at any time in the year",
+          "All people get one email with the new address. Nobody is signed out"
+        ],
+        "states": [
+          "Default: a free address typed",
+          "Taken: with three suggestions that are free",
+          "Wrong: names the sign that is not allowed",
+          "Changed: verdict, Change back, and the list to tick off",
+          "View only: the address to copy, and who can change it"
+        ],
+        "keyboard": [
+          "Tab: field, suggestions, Change address",
+          "Enter in the field: Change address, when the address is free",
+          "After the change the focus is on the title. Tab goes to Change back"
+        ],
+        "phone": "One column. Now stands above New. After the change, the list of what you have to change moves above the other. The button is full width.",
+        "a11y": [
+          "The verdict is a status, read out after the pause and not at every key",
+          "The field is marked invalid only when it cannot be used",
+          "Every list has its heading. The boxes have their explanation in the label"
+        ],
+        "copy": [
+          "“marlowe.tallyroom.example is free.” with the whole address, not “Available”",
+          "“leads here until 28 December 2027”, not “redirects may stop working”",
+          "“You have to change”, not “Breaking changes”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. Most of what has to be changed waits for a computer, so the list can be sent by email"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "To everybody: the new address, that the old one works until a date, and that nobody has to do anything"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A rename command with a dry run that lists what still points to the old name"
+        }
+      ],
+      "alternatives": [
+        "personal-details-fields/web-address-field",
+        "personal-details-fields/username-field",
+        "connect-and-verify/automatic-dns",
+        "action-panels/panel-with-current-value"
+      ],
+      "states": [
+        "default",
+        "taken",
+        "wrong",
+        "changed",
+        "view-only"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "projects",
+        "content",
+        "analytics"
       ]
     }
   ],

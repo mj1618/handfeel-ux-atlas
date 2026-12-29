@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New order form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  h2[tabindex]:focus, h1[tabindex]:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .done { max-width: 520px; margin: 6vh auto 0; display: grid; gap: var(--sp-5); }
+  .done__t { display: flex; gap: 12px; align-items: center; } .done__t .ui-icon { color: var(--good); flex: none; }
+  .bar { display: none; }
+  .bar[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    html:has(.bar:not([hidden])) { --bar-bottom: 92px; }
+    .bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px calc(var(--sp-4) * -1) calc(var(--sp-10) * -1); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+    .bar > div { min-width: 0; } .bar small { display: block; font-size: var(--fs-13); line-height: 20px; }
+    .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); }
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  .pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic svg { width: 32px; height: 32px; fill: color-mix(in oklab, var(--text) 10%, var(--surface)); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  /* ---- this option ---- */
+  .main, .side { display: grid; gap: var(--sp-6); } .side { position: sticky; top: 84px; }
+  .cust { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border-block: 1px solid var(--line); }
+  .cust p { overflow-wrap: anywhere; }
+  .line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 96px 116px 84px 32px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .line b { font-weight: var(--fw-medium); } .line .tot { text-align: right; } .line .ui-control, .line .ui-stepper { width: 100%; min-width: 0; }
+  .none { padding: 28px 0; border-block: 1px solid var(--line); color: var(--text-muted); text-align: center; }
+  .side .ui-btn--primary { white-space: normal; height: auto; min-height: var(--h-lg); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+  @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { position: static; } }
+  @media (max-width: 640px) { .line { grid-template-columns: 44px minmax(0, 1fr) 44px; row-gap: 8px; } .line .what { grid-column: 2; } .line .x { grid-column: 3; grid-row: 1; } .line .pr { grid-column: 1 / 3; grid-row: 2; width: 120px; } .line .qty { grid-column: 1 / 3; grid-row: 2; justify-self: end; width: 140px; } .line .tot { grid-column: 3; grid-row: 2; justify-self: end; white-space: nowrap; } .line .pr { grid-column: 1 / 3; } .line { grid-template-columns: 44px minmax(0, 1fr) 76px; } .line .x { justify-self: end; } }
+  @media (max-width: 860px) { .side #go { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#orders" aria-label="Back to orders"><i data-ui-icon="arrow-left"></i></a><h1 id="h1">New order</h1><div class="top__end" id="tools"><button class="ui-btn" type="button" id="draft">Save draft</button></div></header>
+<main class="wrap">
+  <div class="grid" id="form">
+    <div class="main">
+      <section class="ui-stack" aria-labelledby="h-c"><h2 class="h" id="h-c">Customer</h2>
+        <div id="c-pick"><div class="ui-combo" data-ui-combo id="cust"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="cust-i" aria-label="Customer" aria-describedby="c-e" placeholder="Name, phone or email"></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="cust-l"></div></div></div>
+        <p class="ui-error" id="c-e" hidden><i data-ui-icon="alert sm"></i><span>Choose who the order is for.</span></p>
+        <div id="c-card" hidden></div></section>
+      <section aria-labelledby="h-p"><div class="ui-stack"><h2 class="h" id="h-p">Products</h2>
+        <div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a one-off item" id="add"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="add-i" aria-label="Add a product" aria-describedby="p-e" placeholder="Add a product by name or code"></div><div class="ui-listbox" role="listbox" aria-label="Products" id="add-l"></div></div>
+        <p class="ui-error" id="p-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div id="lines" style="margin-top:16px"></div></section>
+    </div>
+    <aside class="side" aria-label="Delivery and payment">
+      <section class="ui-stack"><h2 class="h">Delivery</h2><div class="two">
+        <div class="ui-field"><label class="ui-label" for="ship">How</label><span class="ui-select"><select id="ship"><option value="12">Our van, $12</option><option value="0">Pick up, free</option><option value="24.5">Courier, $24.50</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="when">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div></section>
+      <dl class="ui-totals" id="sums"></dl>
+      <fieldset class="ui-choices" id="pay"><legend>Payment</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="link" checked><span class="ui-choice__text"><span>Send a link to pay</span><span class="ui-small ui-muted" id="to"></span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="account"><span class="ui-choice__text"><span>On account</span><span class="ui-small ui-muted" id="acc"></span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="paid"><span class="ui-choice__text"><span>Already paid</span><span class="ui-small ui-muted">Cash or card at the counter</span></span></label></fieldset>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" id="go"></button>
+    </aside>
+  </div>
+  <div class="bar" id="bar"><div><b class="ui-num" id="bar-t"></b><small class="ui-muted" id="bar-n"></small></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go2"></button></div>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, ''), day = (iso) => D.text(D.fromIso(iso), false), plus = (n) => D.iso(D.addDays(D.today(), n));
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  /* the shop: Northside Supplies sells to cafes, schools and offices */
+  const ART = { cup: '<path d="M11 13h18l-3 20H14z"/><path d="M9 9h22v4H9z"/><path d="M12 19h16l-1 7H13z" fill="none"/>', lid: '<ellipse cx="20" cy="22" rx="14" ry="6"/><path d="M10 18c0-3 4-5 10-5s10 2 10 5"/>', apron: '<path d="M15 8h10l2 9 5 2v15H8V19l5-2z"/><path d="M15 8c0-4 10-4 10 0M14 25h12v6H14z" fill="none"/>', shirt: '<path d="M14 8l-9 5 4 7 4-2v15h14V18l4 2 4-7-9-5c-1 4-11 4-12 0z"/>', bag: '<path d="M11 11h18v23H11z"/><path d="M11 11l2-5h14l2 5M15 18h10v8H15z"/>', carton: '<path d="M12 14h16v20H12z"/><path d="M12 14l4-7h8l4 7M12 14h16" /><path d="M16 21h8" />', box: '<path d="M6 15l14-6 14 6v14l-14 6-14-6z"/><path d="M6 15l14 6 14-6M20 21v14" fill="none"/>', bottle: '<path d="M16 5h8v5l3 5v19H13V15l3-5z"/><path d="M13 20h14v8H13z"/>', towel: '<path d="M9 9h22v23H9z"/><path d="M9 26h22M9 29h22M16 9v17" fill="none"/>', glass: '<path d="M12 8h16l-2 26H14z"/><path d="M13 18h14" fill="none"/>' };
+  const pic = (k) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 40 40">${ART[k] ?? ART.box}</svg></span>`;
+  /* id, name, group, picture, words people use, versions: [code, version, price, in stock] */
+  const PRODUCTS = [
+    ['cup', 'Paper cup, sleeve of 50', 'Cups and packaging', 'cup', 'cups coffee takeaway', [['CUP-08', '8 oz', 9.5, 140], ['CUP-12', '12 oz', 11, 96], ['CUP-16', '16 oz', 12.5, 0]]],
+    ['lid', 'Lid for paper cups, sleeve of 50', 'Cups and packaging', 'lid', 'lids', [['LID-S', '8 oz size', 6, 120], ['LID-L', '12 and 16 oz size', 6.5, 88]]],
+    ['box', 'Takeaway box, pack of 100', 'Cups and packaging', 'box', 'boxes food container', [['BOX-100', '', 27.5, 64]]],
+    ['bean', 'House blend coffee beans, 1 kg', 'Coffee and milk', 'bag', 'espresso bean bags', [['BEAN-1', '', 38, 52]]],
+    ['oat', 'Oat milk, carton of 6', 'Coffee and milk', 'carton', 'oatmilk milk cartons', [['OAT-6', '', 21, 40]]],
+    ['filt', 'Filter papers, pack of 100', 'Coffee and milk', 'towel', 'filters paper', [['FILT-100', '', 12, 35]]],
+    ['apron', 'Canvas apron', 'Staff wear', 'apron', 'aprons', [['APR-BLK', 'Black', 32, 22], ['APR-NVY', 'Navy', 32, 9]]],
+    ['shirt', 'Staff T-shirt, black', 'Staff wear', 'shirt', 't-shirts tshirts tee tees shirts', [['TEE-S', 'S', 18, 30], ['TEE-M', 'M', 18, 41], ['TEE-L', 'L', 18, 26], ['TEE-XL', 'XL', 18, 4]]],
+    ['dish', 'Dish liquid, 5 litres', 'Cleaning', 'bottle', 'detergent soap washing', [['DISH-5', '', 18.9, 27]]],
+    ['towel', 'Cotton tea towels, pack of 10', 'Cleaning', 'towel', 'teatowels cloths', [['TOW-10', '', 24, 33]]],
+    ['glass', 'Water glass 300 ml, box of 12', 'Tableware', 'glass', 'glasses tumblers tumbler', [['GLS-12', '', 44, 14]]]
+  ].map(([id, name, group, art, words, v]) => ({ id, name, group, art, words, versions: v.map(([sku, version, price, stock], i) => ({ sku, version, price, stock, code: '93001' + String(48210 + id.length * 731 + sku.charCodeAt(0) * 97 + i * 13).padStart(8, '0') })) }));
+  const SKU = new Map(PRODUCTS.flatMap((p) => p.versions.map((v) => [v.sku, { ...v, p, name: p.name, art: p.art, full: p.name + (v.version ? ', ' + v.version : '') }])));
+  const stockText = (v) => v.stock ? `${v.stock} in stock` : 'None in stock, more on 11 Jan';
+  const CUSTOMERS = [
+    { id: 'juniper', name: 'Juniper Lane Cafe', person: 'Amara Okafor', mail: 'amara@juniperlane.example', phone: '03 5550 0171', at: '18 Juniper Lane, Brunswick 3056', terms: '30 days', owes: 0 },
+    { id: 'bell', name: 'Bellbird Primary School', person: 'Tom Hadley', mail: 'office@bellbird.example', phone: '03 5550 0126', at: '2 Orchard Road, Preston 3072', terms: '30 days', owes: 412.5 },
+    { id: 'hart', name: 'Hartwell Dental', person: 'Priya Nair', mail: 'reception@hartwell.example', phone: '03 5550 0188', at: 'Level 2, 40 Station Street, Fairfield 3078', terms: 'Pays by card', owes: 0 },
+    { id: 'river', name: 'Riverside Community Centre and Function Rooms Incorporated', person: 'Marguerite Delacroix-Whitfield', mail: 'bookings@riversidecentre.example', phone: '03 5550 0140', at: '101 Esplanade, Warrandyte 3113', terms: '14 days', owes: 1864, late: 1240 }
+  ];
+
+  /* ---- this option ---- */
+  let who = null, lines = [], pay = 'link', no = 4183;
+  const L = (sku, q) => { const v = SKU.get(sku); return { sku, name: v.name, sub: `${v.version ? v.version + ', ' : ''}${sku}`, art: v.art, price: v.price, q, stock: v.stock }; };
+  by('cust-l').innerHTML = CUSTOMERS.map((c) => `<div class="ui-option" role="option" data-value="${c.id}" data-label="${esc(c.name)}"><span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.person)}, ${c.phone}, ${c.mail}</small></span></div>`).join('');
+  by('add-l').innerHTML = [...SKU.values()].map((v) => `<div class="ui-option" role="option" data-value="${v.sku}" data-label="${esc(v.full)}"><span class="ui-two"><span>${esc(v.full)}</span><small>${v.sku}, ${stockText(v)}</small></span><span class="ui-option__end">${money(v.price)}</span></div>`).join('');
+  const sub = () => lines.reduce((a, l) => a + l.price * l.q, 0), total = () => (sub() + Number(by('ship').value)) * 1.1;
+  function customer() {
+    by('c-pick').hidden = !!who; by('c-card').hidden = !who; if (who) by('c-e').hidden = true;
+    by('c-card').innerHTML = who ? `<div class="cust"><div><p><b>${esc(who.name)}</b></p><p class="ui-small ui-muted">${esc(who.person)}, ${who.phone}<br>${who.at}</p>${who.late ? `<p class="ui-small bad">${money(who.late)} is overdue. Ask for payment first.</p>` : ''}</div><button class="ui-btn ui-btn--sm" type="button" id="change">Change</button></div>` : '';
+    by('to').textContent = who ? `To ${who.mail}` : 'By email, or copy it into a text message';
+    const card = who?.terms === 'Pays by card'; $('[value=account]').disabled = card || !!who?.late; by('acc').textContent = !who ? 'Invoice with the goods' : who.late ? 'Not while an invoice is overdue' : card ? 'This customer has no account' : `Invoice with the goods, due in ${who.terms}`;
+    if ($('[value=account]').disabled && pay === 'account') { pay = 'link'; $('[value=link]').checked = true; }
+  }
+  function sums() {
+    by('sums').innerHTML = `<dt>${plural(lines.reduce((a, l) => a + l.q, 0), 'item')}</dt><dd>${cash(sub())}</dd><dt>Delivery</dt><dd>${cash(Number(by('ship').value))}</dd><dt>GST 10%</dt><dd>${cash(total() - total() / 1.1)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${money(total())}</dd></div>`;
+    by('go').textContent = pay === 'link' ? `Create and send link for ${money(total())}` : pay === 'account' ? 'Create order on account' : `Create order, ${money(total())} paid`; by('bar-t').textContent = money(total()); by('bar-n').textContent = plural(lines.reduce((a, l) => a + l.q, 0), 'item'); by('go2').textContent = pay === 'link' ? 'Create and send link' : 'Create order';
+  }
+  const note = (l) => l.stock === undefined ? 'One-off item' : l.q > l.stock ? `${l.sku ? esc(SKU.get(l.sku).version) + ' ' : ''}<span class="warn">${l.stock ? `Only ${l.stock} in stock, the rest on 11 Jan` : 'None in stock, comes on 11 Jan'}</span>` : esc(l.sub);
+  function draw() {
+    by('lines').innerHTML = lines.length ? lines.map((l, i) => `<div class="line" data-i="${i}">${pic(l.art)}<div class="what"><b>${esc(l.name)}</b><div class="ui-small ui-muted" data-note>${note(l)}</div></div>
+      <div class="pr ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-price inputmode="decimal" value="${cash(l.price)}" aria-label="Price of ${esc(l.name)}"></div>
+      <div class="qty ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="1" max="999" value="${l.q}" data-q aria-label="Amount of ${esc(l.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div>
+      <div class="tot ui-num" data-t>${cash(l.price * l.q)}</div><button class="x ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x aria-label="Remove ${esc(l.name)}"><i data-ui-icon="x sm"></i></button></div>`).join('') : '<p class="none">Nothing added yet. Type a name or a code above.</p>';
+    sums();
+  }
+  by('cust').addEventListener('ui:change', (e) => { const c = CUSTOMERS.find((x) => x.id === e.detail.value); if (!c) return; who = c; customer(); sums(); by('add-i').focus(); });
+  by('c-card').addEventListener('click', (e) => { if (e.target.closest('#change')) { who = null; by('cust').uiSet(''); customer(); by('cust-i').focus(); } });
+  by('add').addEventListener('ui:change', (e) => {
+    const v = e.detail.value; if (!v) return; const made = e.detail.chosen?.[0]?.created; let i = made ? -1 : lines.findIndex((l) => l.sku === v);
+    if (i > -1) lines[i].q++; else { lines.push(made ? { name: e.detail.chosen[0].label, sub: 'One-off item', art: 'box', price: 0, q: 1 } : L(v, 1)); i = lines.length - 1; }
+    by('p-e').hidden = true; draw(); queueMicrotask(() => { by('add').uiSet(''); const f = $(`[data-i="${i}"] ${made ? '[data-price]' : '[data-q]'}`); f.focus(); f.select(); });
+  });
+  by('lines').addEventListener('input', (e) => { const r = e.target.closest('.line'), l = lines[r.dataset.i]; if (e.target.matches('[data-q]')) l.q = Math.max(0, Math.round(Number(e.target.value)) || 0); else { const n = parseFloat(e.target.value.replace(/[$,\s]/g, '')); l.price = n >= 0 ? n : 0; } $('[data-t]', r).textContent = cash(l.price * l.q); $('[data-note]', r).innerHTML = note(l); sums(); });
+  by('lines').addEventListener('change', (e) => { const r = e.target.closest('.line'), l = lines[r.dataset.i]; if (e.target.matches('[data-price]')) ui.write(e.target, cash(l.price)); else if (!l.q) { l.q = 1; e.target.value = 1; $('[data-t]', r).textContent = cash(l.price); sums(); } });
+  by('lines').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); by('add-i').focus(); } });
+  by('lines').addEventListener('click', (e) => { const x = e.target.closest('[data-x]'); if (!x) return; const i = Number(x.closest('.line').dataset.i), [l] = lines.splice(i, 1); draw(); by('add-i').focus(); ui.toast(`${l.name} removed`, { action: 'Undo', onAction() { lines.splice(i, 0, l); draw(); } }); });
+  by('ship').addEventListener('change', sums);
+  by('pay').addEventListener('change', (e) => { pay = e.target.value; sums(); });
+  by('draft').addEventListener('click', () => ui.toast('Draft saved. Find it under Orders, Drafts.'));
+  function check() { by('c-e').hidden = !!who; const zero = lines.find((l) => !l.price); by('p-e').hidden = lines.length && !zero; $('#p-e span').textContent = zero ? `Give ${zero.name} a price.` : 'Add at least one product.'; if (!who) return by('cust-i').focus(), false; if (!lines.length) return by('add-i').focus(), false; if (zero) return $(`[data-i="${lines.indexOf(zero)}"] [data-price]`).focus(), false; return true; }
+  function sent() {
+    const n = '#' + no, link = `northside.example/pay/${no}-k7q2`; by('form').hidden = by('tools').hidden = by('bar').hidden = true; by('h1').textContent = 'Order ' + n; const d = by('done'); d.hidden = false; scrollTo(0, 0);
+    d.innerHTML = `<div class="done__t">${ui.icon('check-circle')}<h2 class="ui-title">Order ${n} created</h2></div>${pay === 'link' ? `<p>The link was sent to ${esc(who.mail)}. The order waits until ${money(total())} is paid, and the stock is kept for 3 days.</p><div class="ui-field"><label class="ui-label" for="lk">Link to pay</label><div class="ui-row"><div class="ui-control" style="flex:1;min-width:0"><input class="ui-input" id="lk" readonly value="${link}"></div><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="#lk">Copy</button></div></div>` : `<p>${pay === 'account' ? `${esc(who.name)} gets the invoice for ${money(total())} with the goods.` : `${money(total())} is marked as paid.`} It is now in the list to pack.</p>`}<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="again">New order</button><button class="ui-btn" type="button" id="open">Change this order</button></div>`;
+    ui.settle(d); focusOn($('h2', d));
+  }
+  for (const id of ['go', 'go2']) by(id).addEventListener('click', () => { if (check()) sent(); });
+  const back = () => { by('done').hidden = true; by('form').hidden = by('tools').hidden = by('bar').hidden = false; by('h1').textContent = 'New order'; };
+  by('done').addEventListener('click', (e) => { if (e.target.closest('#again')) { no++; who = null; lines = []; pay = 'link'; $('[value=link]').checked = true; by('cust').uiSet(''); back(); customer(); draw(); by('cust-i').focus(); } if (e.target.closest('#open')) { back(); by('h1').textContent = 'Change order #' + no; by('add-i').focus(); } });
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; who = s === 'empty' || s === 'missing' ? null : CUSTOMERS[s === 'overdue' ? 3 : 0]; lines = s === 'empty' ? [] : [L('CUP-12', 6), L('LID-L', 6), L('BEAN-1', 4), L('CUP-16', 2)]; customer(); draw(); if (s === 'sent') sent(); if (s === 'missing') { check(); }
+  }));
+}
+</script>
+</body>
+</html>

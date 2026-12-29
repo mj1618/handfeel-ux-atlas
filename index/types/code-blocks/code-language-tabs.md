@@ -77,3 +77,4 @@ A select with the language name replaces the tabs, so all languages are one pres
 - [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md): A box with code and a Copy button that takes the code only, not the $ or line numbers.
 - [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
+- Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ui-library/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.

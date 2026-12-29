@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time log as a timeline, with gaps and overlaps marked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by the options of this type */
+body { background: var(--surface); }
+.pg { gap: var(--sp-5); overflow-wrap: anywhere; }
+.pg p { margin: 0; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-4); }
+.head > div:first-child { flex: 1 1 340px; min-width: 0; display: grid; gap: 2px; }
+.head h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.head p { color: var(--text-muted); }
+.head p b { color: var(--text); font-weight: var(--fw-strong); }
+.do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.plainbtn { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 4px 0; margin: 0; cursor: pointer; border-radius: 3px; min-width: 0; text-wrap: pretty; }
+.plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+.is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .head h1 { font-size: 22px; line-height: 28px; } .pg { gap: var(--sp-4); } .do { width: 100%; } .plainbtn { min-height: 44px; } }
+.tl { display: grid; } .ax, .dy { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; gap: 0 var(--sp-4); align-items: center; } .ax { color: var(--text-muted); font-size: var(--fs-12); height: 24px; } .ax > div { grid-column: 2; position: relative; height: 16px; } .ax div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.dy { border-top: 1px solid var(--line); padding: 14px 0; } .dy h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .dy h2 small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .dy > b { text-align: right; font-variant-numeric: tabular-nums; }
+.tk { position: relative; height: 56px; border-radius: var(--r-md); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--n) 100%, var(--surface-2); }
+.b { position: absolute; top: 0; height: 100%; padding: 6px 8px; border: 1px solid var(--surface); border-radius: 6px; background: color-mix(in oklab, var(--primary) 16%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; overflow: hidden; cursor: pointer; display: grid; align-content: start; min-width: 4px; } .b:hover { background: color-mix(in oklab, var(--primary) 26%, var(--surface)); } .b.own { background: color-mix(in oklab, var(--text) 13%, var(--surface)); } .b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .b small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); } .b.nar { padding: 6px 2px; } .b.nar > * { visibility: hidden; }
+.g { position: absolute; z-index: 1; display: grid; place-items: center; border: 1.5px dashed var(--warn); border-radius: 6px; background: var(--surface); color: var(--warn); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: 16px; cursor: pointer; padding: 0 2px; top: 0; height: 100%; } .g:hover { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+.g.ov { top: -8px; height: calc(100% + 16px); border: 1.5px solid var(--bad); color: var(--bad); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 26%, var(--surface)) 0 3px, var(--surface) 3px 7px); } .g.ov span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--surface); padding: 1px 4px; } .has-ov { padding-bottom: 32px; } .g.nar span { position: absolute; top: 100%; white-space: nowrap; }
+.br { position: absolute; top: 50%; transform: translate(-50%, -50%); color: var(--text-muted); font-size: var(--fs-12); }
+.fx { display: grid; gap: var(--sp-3); } .fx h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .fx p { margin: 0; } .fx .ui-btn { height: auto; min-height: 36px; padding-block: 6px; white-space: normal; text-align: left; justify-content: flex-start; } .fx .r { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .fx hr { margin: 0; }
+#fix { width: min(360px, calc(100vw - 24px)); }
+.vl { margin: 6px 0 0; padding: 0; list-style: none; } .vl li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 var(--sp-3); } .vl time { color: var(--text-muted); font-size: var(--fs-13); padding-top: 12px; font-variant-numeric: tabular-nums; text-align: right; } .vl .b { position: static; width: 100%; height: auto; min-height: 44px; padding: 8px 12px; margin: 1px 0; } .vl .b > * { white-space: normal; } .vl .g, .vl .g.ov { position: static; width: 100%; height: auto; min-height: 44px; margin: 3px 0; } .vl .g span { position: static !important; transform: none !important; } .vl p { padding: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { .ax { display: none; } .dy { grid-template-columns: minmax(0, 1fr) auto; } .dy > .vl { grid-column: 1 / -1; } .dy h2 small { display: inline; margin-left: 6px; } .has-ov { padding-bottom: 14px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide pg">
+  <header class="head"><div><h1>Your hours, 21 to 28 December</h1><p id="sum" aria-live="polite"></p></div><div class="do"><button class="ui-btn ui-btn--primary" id="next"></button></div></header>
+  <div class="tl"><div class="ax" aria-hidden="true"><span></span><div id="ax"></div></div><div id="days"></div></div>
+  <p class="ui-small ui-muted">A gap is 15 minutes or more between two entries. Up to an hour around lunch is a break and is not marked.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fix" popover aria-label="Put it right"><div class="fx" id="fx"></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = ui.escape, icon = ui.icon, state = ui.state;
+// draw again and keep the focus on the same control
+function keep(draw) {
+  const k = document.activeElement?.dataset?.k; draw();
+  if (k) { const n = $(`[data-k="${CSS.escape(k)}"]`); if (n && n !== document.activeElement) n.focus({ preventScroll: true }); }
+}
+const PEOPLE = { ik: ['Imogen Kerr', 'IK', 1], jw: ['Jonah Weiss', 'JW', 2], am: ['Ailsa McKinnon', 'AM', 5], mo: ['Malik Osei', 'MO', 4], rl: ['Rosa Lindqvist', 'RL', 3], pr: ['Priya Raghunathan', 'PR', 6] };
+const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`, hrs = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const words = m => { const a = Math.floor(m / 60), b = Math.round(m % 60); return [a && `${a} h`, (b || !a) && `${b} min`].filter(Boolean).join(' '); };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+// 1:30, 1.5, 1h 30m, 90m
+function readTime(t) { t = t.trim().toLowerCase().replace(',', '.'); let m; if ((m = t.match(/^(\d+):([0-5]\d)$/))) return +m[1] * 60 + +m[2]; if ((m = t.match(/^(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\s*(?:(\d+)\s*(?:m\w*)?)?$/))) return Math.round(m[1] * 60) + +(m[2] || 0); if ((m = t.match(/^(\d+)\s*m\w*$/))) return +m[1]; if ((m = t.match(/^\d+(?:\.\d+)?$/))) return Math.round(+t * 60); return null; }
+const PROJ = { bell: ['Website redesign', 'Bellbird Primary School', 140], okaf: ['Online shop', 'Okafor and Daughters', 140], north: ['Booking site', 'Northside Dental Group', 140], harb: ['Care plan', 'Harbour Bakery', 120], meet: ['Meetings', 'Our own time', 0], admin: ['Office work', 'Our own time', 0] };
+const E = (id, day, a, b, p, what, o = {}) => ({ id, day, a: a * 60, b: b * 60, p, what, bill: PROJ[p][2] > 0, ...o });
+const DAYS = [['2026-12-28', 'Today', 'Monday 28 December'], ['2026-12-24', 'Thursday', '24 December'], ['2026-12-23', 'Wednesday', '23 December'], ['2026-12-22', 'Tuesday', '22 December'], ['2026-12-21', 'Monday', '21 December']];
+let LOG = [
+  E(1, 0, 9, 9.5, 'meet', 'Weekly planning'), E(2, 0, 9.5, 11.75, 'bell', 'Enrolment form: fix the errors from testing'), E(3, 0, 11.75, 12.5, 'okaf', 'Call about delivery prices'),
+  E(4, 1, 9, 12, 'north', 'Move the old appointments'), E(5, 1, 12, 12 + 1 / 3, 'admin', 'Invoices and email'),
+  E(6, 2, 8.75, 10.5, 'bell', 'Photo pages'), E(7, 2, 10.25, 12, 'okaf', 'Import of 340 products'), E(8, 2, 13, 15.5, 'north', 'Test bookings with the reception'), E(9, 2, 15.5, 17 + 1 / 12, 'okaf', 'Delivery prices by postcode'),
+  E(10, 3, 9, 9 + 1 / 3, 'meet', 'Stand-up'), E(11, 3, 9 + 1 / 3, 12.5, 'bell', 'Enrolment form'), E(12, 3, 13.25, 14 + 1 / 6, 'harb', 'Opening hours for the holidays', { billed: 'INV-2041' }), E(13, 3, 15 + 1 / 3, 17, 'bell', 'Answer the comments from the school'),
+  E(14, 4, 9, 9.5, 'meet', 'Weekly planning'), E(15, 4, 9.5, 12, 'okaf', 'Product pages'), E(16, 4, 12.75, 16.5, 'okaf', 'Product pages, second part'), E(17, 4, 16.5, 17.25, 'north', 'Call with the practice manager')].map(e => ({ ...e, a: Math.round(e.a), b: Math.round(e.b) }));
+let A = 480, Z = 1080; const small = matchMedia('(max-width: 860px)'), pc = m => (m - A) / (Z - A) * 100, find = id => LOG.find(e => e.id === +id), OK = new Set(); let nid = 50, cur = null;
+if (state === 'nothing-to-check') { find(6).b = 615; find(12).b = 920; }
+const dayName = i => DAYS[i][1] === 'Today' ? 'today' : DAYS[i][1];
+function checks(i) {
+  const l = LOG.filter(e => e.day === i).sort((x, y) => x.a - y.a), out = []; let end = null;
+  l.forEach(e => { if (end) { const d = e.a - end.b, lunch = d <= 60 && end.b >= 690 && e.a <= 840; if (d >= 15) out.push({ kind: lunch || OK.has(end.b + '-' + i) ? 'break' : 'gap', a: end.b, b: e.a, x: end, y: e, day: i }); if (d < 0 && !OK.has(end.id + '+' + e.id)) out.push({ kind: 'over', a: e.a, b: Math.min(end.b, e.b), x: end, y: e, day: i }); } if (!end || e.b > end.b) end = e; }); return out;
+}
+const all = () => [4, 3, 2, 1, 0].flatMap(checks).filter(c => c.kind !== 'break'), key = c => `${c.kind}-${c.day}-${c.a}`;
+function draw() {
+  A = Math.min(480, ...LOG.map(e => Math.floor(e.a / 60) * 60)); Z = Math.max(1080, ...LOG.map(e => Math.ceil(e.b / 60) * 60)); const H = (Z - A) / 60; $('.tl').style.setProperty('--n', 100 / H + '%');
+  const list = all(), g = list.filter(c => c.kind === 'gap'), o = list.filter(c => c.kind === 'over'), t = LOG.reduce((s, e) => s + e.b - e.a, 0);
+  $('#sum').innerHTML = `<b>${words(t)}</b> logged. ` + (list.length ? [g.length && `${words(g.reduce((s, c) => s + c.b - c.a, 0))} not logged`, o.length && `${words(o.reduce((s, c) => s + c.b - c.a, 0))} counted twice`].filter(Boolean).join(', ') + '.' : 'No gaps and nothing counted twice.');
+  $('#next').hidden = !list.length; $('#next').textContent = `Check ${list.length}`;
+  $('#ax').innerHTML = Array.from({ length: H + 1 }, (_, i) => `<span style="left:${i / H * 100}%">${(A / 60 + i + 11) % 12 + 1} ${A / 60 + i < 12 ? 'am' : 'pm'}</span>`).join('');
+  const blk = (e, st = '') => { const w = pc(e.b) - pc(e.a), p = PROJ[e.p], ov = st && checks(e.day).find(c => c.kind === 'over' && c.y === e); return `<button class="b ${p[2] ? '' : 'own'} ${st && w < 5 ? 'nar' : ''}" ${st ? `style="left:${pc(e.a)}%;width:${w}%${ov ? `;padding-left:calc(${pc(ov.b) - pc(ov.a)}% + 6px)` : ''}"` : ''} data-e="${e.id}" data-k="e${e.id}" aria-label="${h(e.what)}, ${h(p[1])}, ${clock(e.a)} to ${clock(e.b)}" ${st ? `data-ui-tip="${h(e.what)}, ${words(e.b - e.a)}"` : ''}><span>${h(e.what)}</span><small>${st ? h(p[1]) : `${h(p[1])}, ${words(e.b - e.a)}`}</small></button>`; };
+  const gap = (c, st) => c.kind === 'break' ? (st ? `<span class="br" style="left:${pc((c.a + c.b) / 2)}%">Break</span>` : `<p>Break, ${words(c.b - c.a)}</p>`) : `<button class="g ${c.kind === 'over' ? 'ov' : ''} ${st && pc(c.b) - pc(c.a) < 5 ? 'nar' : ''}" ${st ? `style="left:${pc(c.a)}%;width:${pc(c.b) - pc(c.a)}%"` : ''} data-c="${key(c)}" data-k="${key(c)}"><span>${c.kind === 'over' ? `${words(c.b - c.a)} twice` : small.matches ? `${words(c.b - c.a)} not logged` : words(c.b - c.a)}</span></button>`;
+  $('#days').innerHTML = DAYS.map((d, i) => { const l = LOG.filter(e => e.day === i).sort((x, y) => x.a - y.a), c = checks(i), s = l.reduce((n, e) => n + e.b - e.a, 0);
+    const head = `<h2>${d[1]} <small>${d[2].replace('Monday ', '')}</small></h2>`;
+    if (!small.matches) return `<section class="dy ${c.some(x => x.kind === 'over') ? 'has-ov' : ''}">${head}<div class="tk">${l.map(e => blk(e, 1)).join('')}${c.map(x => gap(x, 1)).join('')}</div><b>${hm(s)}</b></section>`;
+    return `<section class="dy">${head}<b>${hm(s)}</b><ul class="vl">${l.map(e => { const x = c.find(q => q.y === e); return `${x ? `<li><time></time>${gap(x)}</li>` : ''}<li><time>${clock(e.a)}</time>${blk(e)}</li>`; }).join('')}</ul></section>`; }).join('');
+}
+function done(text, fn, focusNext = true) { const old = LOG.map(e => ({ ...e })), ok = [...OK]; fn(); ui.hide($('#fix')); draw(); const n = all()[0]; if (focusNext) (n ? $(`[data-c="${key(n)}"]`) : $('.b'))?.focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', onAction() { LOG = old; OK.clear(); ok.forEach(k => OK.add(k)); draw(); } }); }
+function openFix(c, by) {
+  cur = c; const m = words(c.b - c.a), q = e => `“${h(e.what)}”`, at = `${dayName(c.day)[0].toUpperCase() + dayName(c.day).slice(1)}, ${clock(c.a)} to ${clock(c.b)}`;
+  $('#fx').innerHTML = c.kind === 'gap' ? `<div><h3>${m} not logged</h3><p class="ui-small ui-muted">${at}</p></div>${c.x.billed ? '' : `<button class="ui-btn" data-do="x">It was still ${q(c.x)}</button>`}<button class="ui-btn" data-do="y">It was already ${q(c.y)}</button><button class="ui-btn" data-do="ok">It was a break</button><hr class="ui-divider"><form class="fx" id="nf"><div class="ui-field"><label class="ui-label" for="nw">Something else</label><input class="ui-input" id="nw" placeholder="Call with a customer"></div><span class="ui-select"><select id="np" aria-label="Project">${Object.entries(PROJ).map(([k, p]) => `<option value="${k}">${p[0]}, ${h(p[1])}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" style="justify-content:center">Add ${m}</button></form>`
+    : `<div><h3>${m} counted twice</h3><p class="ui-small ui-muted">${at}</p></div><button class="ui-btn" data-do="x">End ${q(c.x)} at ${clock(c.y.a)}</button><button class="ui-btn" data-do="y">Start ${q(c.y)} at ${clock(c.x.b)}</button><button class="ui-btn" data-do="ok">Both are right</button>`;
+  ui.show($('#fix'), by, { align: 'start' });
+}
+function openEdit(e, by) {
+  $('#fx').innerHTML = `<div><h3>${h(e.what)}</h3><p class="ui-small ui-muted">${PROJ[e.p][0]}, ${h(PROJ[e.p][1])}</p></div>` + (e.billed ? `<p>On invoice ${e.billed}, so it cannot be changed.</p>` : `<form class="fx" id="ef"><div class="r">${[['ea', 'From', e.a], ['eb', 'To', e.b]].map(([i, l, v]) => `<div class="ui-field"><label class="ui-label" for="${i}">${l}</label><div class="ui-combo" data-ui-time="5" id="${i}w"><div class="ui-control"><input class="ui-input" id="${i}" data-value="${clock(v)}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>`).join('')}</div><p class="ui-error" id="ee" hidden>${icon('alert', 'sm')}<span>The end has to be after the start</span></p><button class="ui-btn ui-btn--primary" style="justify-content:center">Save</button></form>`);
+  cur = e; ui.show($('#fix'), by, { align: 'start' });
+}
+const mins = t => { const m = String(t).toLowerCase().match(/(\d+)(?::(\d+))?\s*(am|pm)?/); return m ? (m[3] ? +m[1] % 12 + (m[3] === 'pm' ? 12 : 0) : +m[1]) * 60 + +(m[2] || 0) : null; };
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('[data-c]'), e = ev.target.closest('[data-e]'), d = ev.target.closest('[data-do]');
+  if (c) openFix(all().find(x => key(x) === c.dataset.c), c); else if (e) openEdit(find(e.dataset.e), e);
+  else if (ev.target.closest('#next')) { const n = all()[0], b = $(`[data-c="${key(n)}"]`); b.scrollIntoView({ block: 'center' }); openFix(n, b); }
+  if (d) { const { kind, x, y, day } = cur, w = d.dataset.do; if (kind === 'gap') done(w === 'ok' ? 'Marked as a break' : `Added ${words(cur.b - cur.a)} to “${(w === 'x' ? x : y).what}”`, () => { if (w === 'x') x.b = y.a; else if (w === 'y') y.a = x.b; else OK.add(x.b + '-' + day); }); else done(w === 'ok' ? 'Kept both' : `Took ${words(cur.b - cur.a)} off “${(w === 'x' ? x : y).what}”`, () => { if (w === 'x') x.b = y.a; else if (w === 'y') y.a = x.b; else OK.add(x.id + '+' + y.id); }); }
+});
+$('#fx').addEventListener('submit', ev => { ev.preventDefault();
+  if (ev.target.id === 'nf') { const c = cur, p = $('#np').value, w = $('#nw').value.trim() || PROJ[p][0]; done(`Added “${w}”`, () => LOG.push({ id: nid++, day: c.day, a: c.a, b: c.b, p, what: w, bill: PROJ[p][2] > 0 })); }
+  else { const a = mins($('#ea').value), b = mins($('#eb').value), e = cur; $('#ee').hidden = b > a; if (!(b > a)) return; done(`“${e.what}”: ${clock(a)} to ${clock(b)}`, () => { e.a = a; e.b = b; }, false); $(`[data-e="${e.id}"]`)?.focus(); } });
+small.addEventListener('change', draw); draw();
+if (state === 'fix-a-gap' || state === 'fix-an-overlap') addEventListener('load', () => setTimeout(() => { const c = all().find(x => x.kind === (state === 'fix-a-gap' ? 'gap' : 'over')); openFix(c, $(`[data-c="${key(c)}"]`)); }, 60));
+</script>
+</body>
+</html>

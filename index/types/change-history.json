@@ -2,8 +2,8 @@
  "id": "change-history",
  "name": "Change history and audit logs",
  "section": "data-display",
- "job": "Find out who changed what and when, see the old value, and put it back if needed.",
- "summary": "History panel, field popover, audit log, your own changes, versions, undo for imports, visible corrections.",
+ "job": "Find out who changed what and when, see the old value, and go back if needed.",
+ "summary": "History panel, field popover, audit log, own changes, versions, undo steps, import undo, corrections.",
  "usefulness": 60,
  "aka": [
   "audit log",
@@ -23,7 +23,14 @@
   "diff",
   "my changes",
   "my activity",
-  "undo my changes"
+  "undo my changes",
+  "undo history",
+  "history panel",
+  "undo list",
+  "undo stack",
+  "step history",
+  "undo tree",
+  "redo"
  ],
  "tags": [
   "history",
@@ -33,7 +40,8 @@
   "undo",
   "diff",
   "compliance",
-  "before and after"
+  "before and after",
+  "redo"
  ],
  "decide": [
   {
@@ -80,6 +88,11 @@
    "if": "A figure was already approved, sent or signed",
    "use": "visible-corrections",
    "because": "The first figure stays readable next to the new one, with the reason."
+  },
+  {
+   "if": "People take many steps in an editor before they save",
+   "use": "undo-list",
+   "because": "They see each step by name and go back to any one with one press. Not tested yet."
   }
  ],
  "compare": {
@@ -163,6 +176,14 @@
     "One value, or one bulk edit",
     "Good, one card per change",
     "Medium: needs a full log"
+   ],
+   "undo-list": [
+    "What did I just do?",
+    "Your steps since opening",
+    "Panel beside the editor",
+    "Everything after a step",
+    "Good, as a sheet",
+    "Medium: name every act"
    ]
   }
  },
@@ -174,7 +195,9 @@
   "\"Today, 10:42 am\" or \"2 hours ago\", as long as the exact time is shown too",
   "Naming a version (\"Before the pay review\") and showing named versions only",
   "A reason field that is optional, or required for a few sensitive fields",
-  "Long text: mark the changed words instead of showing the whole text twice"
+  "Long text: mark the changed words instead of showing the whole text twice",
+  "Undo steps with a small picture each, in editors for images and drawings",
+  "Undo steps oldest first, as in image editors, or newest first, as everywhere else in this list"
  ],
  "pitfalls": [
   "Field names and codes from the database, such as emp_rate_v2 or status 3. Use the words on the screen.",
@@ -190,7 +213,8 @@
   "The name of whoever saved a version shown over values that somebody else set. Name the person at each value.",
   "Searching for a person finds an import, but not that person's old and new values.",
   "One save with six fields shown as six separate events.",
-  "Putting back your own value over what a colleague set after you. Name the colleague and their value first."
+  "Putting back your own value over what a colleague set after you. Name the colleague and their value first.",
+  "Stepping back and then changing one thing throws away every later step without a word. Set them aside and offer them back."
  ],
  "usedIn": [
   "record-pages",
@@ -200,7 +224,9 @@
   "invoice-editors",
   "product-editors",
   "description-lists",
-  "editable-grids"
+  "editable-grids",
+  "rosters",
+  "image-editors"
  ],
  "goesWith": [
   "timelines",
@@ -213,7 +239,8 @@
   "imports-exports",
   "permissions",
   "notification-centres",
-  "switchers"
+  "switchers",
+  "editable-grids"
  ],
  "sources": [
   {
@@ -348,6 +375,22 @@
    "publisher": "Wikipedia",
    "howUsed": "All edits of one person on all pages, newest first. \"(current)\" shows that nobody has changed the page since. Informed how later changes are shown before anything is pressed.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "QUndoView",
+   "url": "https://doc.qt.io/qt-6/qundoview.html",
+   "publisher": "Qt",
+   "howUsed": "Selecting a command rolls the document back or forward to it; the saved state has a mark; the first row is the untouched document. Basis for undo-list.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "History stack",
+   "url": "https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/darkroom/history-stack/",
+   "publisher": "darktable",
+   "howUsed": "Press a point to return to it. Warns that later steps are thrown away after a new change, which is why undo-list sets them aside.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -751,6 +794,10 @@
      "as": "alternative"
     },
     {
+     "ref": "change-history/undo-list",
+     "as": "alternative"
+    },
+    {
      "ref": "storage-and-backups/restore-selected-records",
      "as": "alternative"
     }
@@ -1023,7 +1070,12 @@
     "booking",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "change-history/undo-list",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/change-history/what-i-changed-today.html",
    "preview": "web/data-display/change-history/previews/what-i-changed-today.jpg",
    "previewSize": [
@@ -1288,6 +1340,124 @@
     780
    ],
    "previewPhone": "web/data-display/change-history/previews/undo-bulk-change-phone.jpg"
+  },
+  {
+   "id": "undo-list",
+   "name": "Undo history",
+   "usefulness": 46,
+   "idea": "A list of every step since you opened the page. Press one to go back to it.",
+   "bestFor": "Editors where people take many small steps before they save: rosters, budgets, layouts, images, page builders.",
+   "avoidWhen": "Each change is saved at once and others see it: then stepping back changes the work of others. Use the history of the record.",
+   "tradeoffs": {
+    "gains": [
+     "Ten steps back is one press, and you see what each step was",
+     "People try things out, because every state can be had again",
+     "Nothing is lost when you go back and take another way"
+    ],
+    "costs": [
+     "Every act needs a name and a way back",
+     "Gone when the page is closed",
+     "Goes back in order: one step in the middle cannot be taken out alone"
+    ]
+   },
+   "seenIn": [
+    "darktable: history stack, press a step to return to it",
+    "Qt applications: a list of commands with a mark at the saved one"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The thing being edited, with Undo and Redo and Save at the top",
+     "Panel at the right: “Undo history”",
+     "Newest step first. Each: what was done, its time, and old to new value or how many boxes",
+     "The step you are at: tinted, bold, with an arrow",
+     "Steps above it: undone, struck through and still there to press",
+     "“Saved 2:08 pm” above the step that was saved last",
+     "Set-aside steps: a quiet row at the place where the ways part, with Bring back",
+     "Last row: “As it was when you opened it”. Under it: how long the list is kept, and a link to the saved versions"
+    ],
+    "flow": [
+     "Work. Every act adds one row on top",
+     "Something is wrong: point at rows, and the boxes they changed light up",
+     "Press the last good row. Everything after it is undone and stays in the list, struck through",
+     "Press a later row to do it again, or go on working",
+     "Go on working, and the undone steps move to a set-aside row. Bring back changes the two ways over"
+    ],
+    "behaviour": [
+     "One step is one act, however many boxes it changed: “Tomasz: Monday copied to all days”",
+     "A box counts when it is left, not at every letter. While somebody types, Ctrl+Z undoes letters; after that, steps",
+     "Undo, Redo and the list are one thing: each moves the arrow",
+     "Stepping back does not save. Save writes what is shown and moves the mark",
+     "Keep the last 100 steps, and say so when the first ones go",
+     "Set-aside steps are kept in full until the page is closed",
+     "What went out, such as a message or a payment, is no step. Show it as a line that cannot be passed",
+     "When others edit the same thing, list and undo only your own steps"
+    ],
+    "states": [
+     "Many steps, at the newest",
+     "Stepped back: later steps struck through",
+     "Another way taken: steps set aside",
+     "Nothing done yet: only the first row, Undo off",
+     "At the saved step: Save off"
+    ],
+    "keyboard": [
+     "Ctrl+Z and Ctrl+Shift+Z (or Ctrl+Y): one step",
+     "Tab to the list, Up and Down: from step to step, the boxes light up",
+     "Enter: go to that step, the focus stays on it"
+    ],
+    "phone": "Undo, Redo and History stand in a bar at the bottom. History opens the same list as a sheet, which stays open while you step.",
+    "a11y": [
+     "The list is an ordered list of buttons, the current one has aria-current=\"step\"",
+     "Undone steps begin with “Undone” for screen readers",
+     "After a press: “3 steps undone”"
+    ],
+    "copy": [
+     "Name the thing and the act: “Chloe: week cleared”, not “Edit 5”",
+     "“Set aside”, never “lost” or “discarded”",
+     "“As it was when you opened it”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Undo and Redo at the thumb, a long press on Undo opens the list."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Tap with two fingers for undo, with three for redo, and the list as a panel at the side."
+    }
+   ],
+   "alternatives": [
+    "restore-previous-version",
+    "what-i-changed-today",
+    "confirmations/do-it-and-offer-undo",
+    "toasts/toast-with-undo",
+    "versions-suggestions"
+   ],
+   "states": [
+    "default",
+    "stepped-back",
+    "set-aside",
+    "nothing-yet"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any",
+    "hr",
+    "content",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/change-history/undo-list.html",
+   "preview": "web/data-display/change-history/previews/undo-list.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/data-display/change-history/previews/undo-list-phone.jpg"
   },
   {
    "id": "compare-versions",

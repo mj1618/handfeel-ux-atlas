@@ -3,7 +3,7 @@
 
 A cross at the end of the box, only while there is text. Press it, or Escape, to empty the box.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Filters, lookups and search boxes, and values that people try one after the other.

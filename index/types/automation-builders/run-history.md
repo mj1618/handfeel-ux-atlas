@@ -94,6 +94,7 @@ Each person is one row with the name at the left and only the step they are at n
 - [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
 - [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
+- Alternative to [Journey report with people per step](https://mj1618.github.io/handfeel-ui-library/index/types/journey-builders/journey-people-report.md) in Customer journey builders: A table of steps with who waits, who went on and who left; open a step to see the people.
 
 ## Tested by agents, not by people
 
