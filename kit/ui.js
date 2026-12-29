@@ -736,8 +736,8 @@
     el.addEventListener('keydown', (e) => {
       if (!e.target.matches('[data-day]')) return; at = fromIso(e.target.dataset.day); const m = e.shiftKey ? 12 : 1, wd = (at.getDay() + 6) % 7;
       let d = { ArrowLeft: () => addDays(at, -1), ArrowRight: () => addDays(at, 1), ArrowUp: () => addDays(at, -7), ArrowDown: () => addDays(at, 7), PageUp: () => addMonths(at, -m), PageDown: () => addMonths(at, m), Home: () => addDays(at, -wd), End: () => addDays(at, 6 - wd) }[e.key]?.();
-      if (!d) return; e.preventDefault(); const to = d, way = d < at ? -1 : 1; // over the days that cannot be chosen, or back to the last one that can
-      for (let n = 0; blocked(d) && n < 62; n++) d = addDays(d, way); if (blocked(d)) for (d = to; blocked(d) && iso(d) !== iso(at);) d = addDays(d, -way);
+      if (!d) return; e.preventDefault(); const wish = d, way = d < at ? -1 : 1; // over the days that cannot be chosen, or back to the last one that can
+      for (let n = 0; blocked(d) && n < 62; n++) d = addDays(d, way); if (blocked(d)) for (d = wish; blocked(d) && iso(d) !== iso(at);) d = addDays(d, -way);
       go(d); if (half) [from, to] = d < half ? [d, half] : [half, d]; draw(true);
     });
     el.uiSet = (v) => { el.dataset.value = v ?? ''; [from, to] = read(); half = null; go(from ?? today()); draw(); };

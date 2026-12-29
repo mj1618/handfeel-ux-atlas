@@ -18,6 +18,8 @@ Nobody has fixed these, because every demo depends on `kit/`. Do it as its own c
 - **`ui.show()`** with any `side` places the element to the right. A menu opened with an arrow key fires no click on its button.
 - **Sticky bottom bars** get no scroll padding, so Tab moves focus behind them.
 - **No fixed content colours:** `--c1` to `--c8` change hue between themes, so water turns brown and "Navy" is not navy.
+- **Date field without a calendar button** throws and leaves the later pickers on the page dead.
+- **`ui-pagehead`** with three buttons covers its title at 390 px; no check sees it.
 - **Dialogs** do not close with the browser's Back button.
 
 Met while building wave 2 (2026-12-29), each by two or more builders:
