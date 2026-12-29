@@ -5,27 +5,27 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Inbox page `email-inbox` | page | 79 | reviewed | `mail-inbox` `mail-inbox-on-home` | 6 of 7 | Read, answer and clear incoming messages in one place |
-| Transactional email `transactional-email` | page | 78 | built | `transactional-emails` | 3 of 3 | Tell one person what happened and what to do next |
-| File upload `file-upload` | component | 74 | built | `uploads` | 5 of 10 | Give files to a page and see that they arrived |
-| Chat message box `message-composer` | component | 74 | built | `message-composers` | 2 of 4 | Write and send a short message, with extras close by |
+| Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 3 of 3 | Tell one person what happened and what to do next |
+| File upload `file-upload` | component | 74 | reviewed | `uploads` | 5 of 10 | Give files to a page and see that they arrived |
+| Chat message box `message-composer` | component | 74 | reviewed | `message-composers` | 2 of 4 | Write and send a short message, with extras close by |
 | Article page `article-page` | page | 72 | reviewed | `article-pages` | 4 of 4 | Read one text in comfort from title to end |
 | Password reset email `password-reset-email` | page | 71 | built | `transactional-emails` | 0 of 0 | Link to set a new password |
-| Rich text editor `rich-text-editor` | component | 71 | built | `text-editors` | 3 of 9 | Write with bold, lists and links inside a form or page |
+| Rich text editor `rich-text-editor` | component | 71 | reviewed | `text-editors` | 3 of 9 | Write with bold, lists and links inside a form or page |
 | Chat thread `chat-thread` | screen | 70 | reviewed | `message-threads` `message-threads-on-phone` `message-threads-on-tablet` `message-threads-on-watch` | 3 of 3 | Follow and continue one running conversation |
-| Verification email `verification-email` | page | 70 | built | `transactional-emails` | 2 of 2 | Prove an address belongs to somebody |
+| Verification email `verification-email` | page | 70 | reviewed | `transactional-emails` | 2 of 2 | Prove an address belongs to somebody |
 | FAQ page `faq-page` | page | 68 | reviewed | `faq-pages` | 5 of 5 | Answers the questions most people ask, before they write to you |
 | Blog front page `blog-index` | page | 66 | reviewed | `blog-index-pages` | 4 of 4 | Find something worth reading among all posts |
 | Documentation site `docs-site` | page | 66 | reviewed | `docs-pages` | 4 of 4 | Look up how a product works |
-| Email compose window `email-composer` | screen | 66 | built | `message-composers` | 1 of 3 | Write a mail with recipients, subject, text and files |
-| Receipt and billing email `receipt-email` | page | 66 | built | `transactional-emails` | 1 of 1 | Give proof of a payment inside the mail |
-| Conversation list `conversation-list` | component | 64 | built | `mail-inbox` | 1 of 4 | Pick a talk from people and groups, unread first |
+| Email compose window `email-composer` | screen | 66 | reviewed | `message-composers` | 1 of 3 | Write a mail with recipients, subject, text and files |
+| Receipt and billing email `receipt-email` | page | 66 | reviewed | `transactional-emails` | 1 of 1 | Give proof of a payment inside the mail |
+| Conversation list `conversation-list` | component | 64 | reviewed | `mail-inbox` | 1 of 4 | Pick a talk from people and groups, unread first |
 | Article card `article-card` | component | 62 | built | `article-cards` | 3 of 3 | One post as a teaser with picture, title and date |
 | Changelog `changelog` | page | 62 | reviewed | `changelog-pages` | 3 of 7 | What changed in a product, newest first |
-| Comment section `comment-section` | section | 61 | built | `comments` | 1 of 4 | Readers discuss below an article, post or record |
-| Document editor `document-editor` | screen | 61 | built | `text-editors` | 3 of 3 | Write a formatted document with headings and pages |
-| Welcome email `welcome-email` | page | 61 | built | `transactional-emails` | 2 of 2 | Greet a new customer and give one first step |
-| Reactions `message-reactions` | component | 60 | built | `comments` `emoji-icon-pickers` | 2 of 5 | Answer a message or post with one symbol |
-| Order and shipping emails `order-emails` | page | 60 | built | `transactional-emails` | 2 of 2 | Tell the buyer where the order stands |
+| Comment section `comment-section` | section | 61 | reviewed | `comments` | 1 of 4 | Readers discuss below an article, post or record |
+| Document editor `document-editor` | screen | 61 | reviewed | `text-editors` | 3 of 3 | Write a formatted document with headings and pages |
+| Welcome email `welcome-email` | page | 61 | reviewed | `transactional-emails` | 2 of 2 | Greet a new customer and give one first step |
+| Reactions `message-reactions` | component | 60 | reviewed | `comments` `emoji-icon-pickers` | 2 of 5 | Answer a message or post with one symbol |
+| Order and shipping emails `order-emails` | page | 60 | reviewed | `transactional-emails` | 2 of 2 | Tell the buyer where the order stands |
 | Public profile page `public-profile-page` | page | 60 | reviewed | `public-profile-pages` | 5 of 7 | What others see of a person or account |
 | Open email `email-reading-view` | screen | 59 | reviewed | `message-threads` | 1 of 3 | Read one mail with sender, attachments and actions |
 | Attachments on a record `file-attachments` | component | 59 | reviewed | `uploads` `file-viewers` `file-lists` | 2 of 3 | See, add and open the files of a record or post |
@@ -36,9 +36,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | File preview `file-preview` | component | 58 | reviewed | `file-viewers` | 1 of 3 | Look into a file without opening its app |
 | Share sheet `share-sheet` | component | 58 | reviewed | `share-dialogs` | 3 of 6 | Pick a person, app or link to pass something on |
 | Article list `article-list` | component | 57 | built | `article-cards` | 0 of 0 | Stories with title, picture and first lines |
-| Block editor `block-editor` | screen | 57 | built | `text-editors` | 1 of 1 | Build a page from blocks you add and move |
+| Block editor `block-editor` | screen | 57 | reviewed | `text-editors` | 1 of 1 | Build a page from blocks you add and move |
 | File list `file-list` | component | 57 | built | `file-lists` | 2 of 3 | Files with name, size and actions |
-| Invitation email `invitation-email` | page | 57 | built | `transactional-emails` | 1 of 1 | Ask someone to join, saying who asks and for what |
+| Invitation email `invitation-email` | page | 57 | reviewed | `transactional-emails` | 1 of 1 | Ask someone to join, saying who asks and for what |
 | Media library `media-library` | screen | 57 | reviewed | `media-library-pages` | 3 of 4 | All pictures and films a team may use |
 | Mentions `mentions` | component | 57 | built | `comments` | 0 of 5 | Name a person so they are told and can answer |
 | Newsletter email `newsletter-email` | page | 57 | mapped |  | 0 of 0 | Regular news |
@@ -56,15 +56,15 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Formatting toolbar `formatting-toolbar` | component | 55 | reviewed | `text-editors` `toolbars` | 1 of 4 | Bold, headings, lists and links close at hand |
 | Message actions menu `message-actions` | component | 55 | mapped, brief ready |  | 0 of 3 | Reply, copy, forward, pin or delete one message |
 | PDF viewer `pdf-viewer` | screen | 55 | reviewed | `file-viewers` | 1 of 5 | Read a document with pages, search and zoom |
-| Saved replies and snippets `saved-replies` | component | 55 | built | `message-composers` | 1 of 6 | Insert ready answers with the details filled in |
-| Security alert email `security-email` | page | 55 | built | `transactional-emails` | 1 of 1 | Tell of a new sign-in or changed password, and what if it was not you |
+| Saved replies and snippets `saved-replies` | component | 55 | reviewed | `message-composers` | 1 of 6 | Insert ready answers with the details filled in |
+| Security alert email `security-email` | page | 55 | reviewed | `transactional-emails` | 1 of 1 | Tell of a new sign-in or changed password, and what if it was not you |
 | Video call screen `video-call` | screen | 55 | reviewed | `message-threads` | 4 of 6 | See and hear people, with one row of controls |
 | Content editor with fields `content-editor` | screen | 54 | built | `content-screen` | 2 of 2 | Write an entry and fill its fields |
 | Content list for editors `content-list` | page | 54 | built | `content-screen` | 3 of 3 | All posts and pages with state, author and date |
 | Delivery and read receipts `delivery-read-receipts` | element | 54 | mapped |  | 0 of 3 | Show whether a message was sent, arrived and was read |
 | Document list `document-list` | component | 54 | built | `file-lists` | 2 of 3 | List of files or pages with type and date |
 | Group chat `group-chat` | screen | 54 | reviewed | `message-threads` | 0 of 3 | Talk with several people, see who is in and what the group is for |
-| Comments on a passage `inline-comments` | component | 54 | built | `comments` | 1 of 3 | Comment on marked words, with the talk beside them |
+| Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 1 of 3 | Comment on marked words, with the talk beside them |
 | Promotion email `promotion-email` | page | 54 | mapped |  | 0 of 0 | Offer with an end |
 | Publish and schedule `publish-panel` | component | 54 | built | `page-builders` | 1 of 3 | Put something live now or later, or take it down |
 | Related articles `related-articles` | section | 54 | built | `article-cards` | 5 of 7 | Offer the next thing to read |
@@ -72,24 +72,24 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Last updated and review date `last-updated` | element | 53 | built | `content-freshness` | 3 of 3 | Tell how fresh a page is and who checked it |
 | Mail folders and labels `mail-folders-labels` | component | 53 | built | `mail-inbox` | 2 of 4 | File messages under one place or several tags and find them there |
 | Send for signature `send-for-signature` | flow | 53 | mapped |  | 0 of 4 | Put fields on a contract and send it to people in order |
-| Requested documents checklist `document-request-list` | component | 52 | built | `uploads` | 3 of 3 | Show which papers are still missing and take each one |
+| Requested documents checklist `document-request-list` | component | 52 | reviewed | `uploads` | 3 of 3 | Show which papers are still missing and take each one |
 | File picker `file-picker` | screen | 52 | reviewed | `file-managers` | 1 of 3 | Choose an existing file for the place you are in |
 | Follow button `follow-button` | component | 52 | built | `buttons` | 0 of 3 | Get news from a person, topic or page |
-| Inbox split by kind `inbox-categories` | component | 52 | built | `mail-inbox` | 1 of 3 | Keep people apart from newsletters, receipts and updates |
+| Inbox split by kind `inbox-categories` | component | 52 | reviewed | `mail-inbox` | 1 of 3 | Keep people apart from newsletters, receipts and updates |
 | Mark as read or unread `mark-read-unread` | element | 52 | mapped |  | 0 of 3 | Set one thing, a few or all to read, or back to unread to return to it later |
 | Start a new conversation `new-conversation` | flow | 52 | built | `message-composers` | 2 of 3 | Choose one or more people and begin a chat |
-| Comment and activity email `notification-email` | page | 52 | built | `transactional-emails` | 1 of 2 | Bring a reply to someone who is not in the product |
+| Comment and activity email `notification-email` | page | 52 | reviewed | `transactional-emails` | 1 of 2 | Bring a reply to someone who is not in the product |
 | Page builder `page-builder` | screen | 52 | built | `page-builders` | 4 of 4 | Make a page without code |
 | Quoted reply `quote-reply` | component | 52 | mapped |  | 0 of 3 | Answer one message in the running chat, with a jump back to it |
 | Recent files `recent-files` | component | 52 | reviewed | `file-managers` `wayfinding` | 1 of 2 | Go on with what you had open |
-| Renewal, trial and expiry email `renewal-expiry-email` | page | 52 | built | `transactional-emails` | 1 of 1 | Warn before something ends or is charged |
-| Send later `send-later` | component | 52 | built | `message-composers` | 1 of 3 | Write now, deliver at a better time |
+| Renewal, trial and expiry email `renewal-expiry-email` | page | 52 | reviewed | `transactional-emails` | 1 of 1 | Warn before something ends or is charged |
+| Send later `send-later` | component | 52 | reviewed | `message-composers` | 1 of 3 | Write now, deliver at a better time |
 | Shared mailbox with assignment `shared-mailbox-assign` | screen | 52 | reviewed | `support-inboxes` | 2 of 3 | Let a team answer one address without two people replying |
 | Snooze a message `snooze-message` | component | 52 | reviewed | `triage-queues` | 1 of 3 | Put a message away until a time or until somebody answers |
 | Task assigned message `task-assigned-message` | page | 52 | built | `transactional-emails` | 0 of 0 | Tells someone about work given to them |
 | New messages line and jump `unread-divider` | component | 52 | mapped |  | 0 of 3 | Show where you stopped and go to the newest |
-| Digest email `digest-email` | page | 51 | built | `transactional-emails` | 1 of 2 | Many updates in one mail a day or week |
-| Invitation reply `event-reply` | component | 51 | built | `event-pages` | 1 of 7 | Say yes, no or maybe to an invitation, for yourself and guests |
+| Digest email `digest-email` | page | 51 | reviewed | `transactional-emails` | 1 of 2 | Many updates in one mail a day or week |
+| Invitation reply `event-reply` | component | 51 | reviewed | `event-pages` | 1 of 7 | Say yes, no or maybe to an invitation, for yourself and guests |
 | Renewal or cancelled email `renewal-or-cancelled-email` | page | 51 | built | `transactional-emails` | 0 of 0 | Says a plan ends or renews |
 | Suggested edits `suggesting-mode` | component | 51 | reviewed | `versions-suggestions` `comments` | 2 of 3 | Change someone's text as a proposal they can accept |
 | Typing indicator `typing-indicator` | element | 51 | mapped |  | 0 of 3 | Show that somebody is writing an answer right now |
@@ -100,7 +100,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | How-to with steps `how-to-guide` | page | 50 | reviewed | `docs-pages` `help-centres` | 2 of 3 | Do something in order, with a picture per step |
 | Member profile page `member-profile` | page | 50 | reviewed | `public-profile-pages` | 0 of 2 | A public page about one member |
 | Page tree and publish state `page-tree-and-publish-state` | screen | 50 | built | `page-builders` | 0 of 0 | Pages, draft, live, order |
-| Undo send `undo-send` | component | 50 | built | `message-composers` | 1 of 2 | A few seconds to stop a message after pressing Send |
+| Undo send `undo-send` | component | 50 | reviewed | `message-composers` | 1 of 2 | A few seconds to stop a message after pressing Send |
 | Voice message `voice-message` | component | 50 | reviewed | `voice-input-fields` `hold-slide-lock-voice-note` | 1 of 3 | Speak instead of typing; the other person plays it when it suits |
 | Design template picker `design-template-picker` | page | 49 | reviewed | `template-gallery-pages` | 2 of 3 | Choose a ready design to start from |
 | Restore a draft `draft-restore` | component | 49 | reviewed | `saving-changes` | 0 of 5 | Offer back what was typed before a crash, a reload or a break |
@@ -126,13 +126,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Document approval `document-approval` | flow | 47 | reviewed | `approvals` | 0 of 2 | Get a yes from the right people before it goes out |
 | Content calendar `editorial-calendar` | screen | 47 | built | `content-screen` `campaigns` | 2 of 2 | See what comes out when, and where the gaps are |
 | Email designer `email-designer` | screen | 47 | built | `campaigns` | 1 of 2 | Lay out a mail from blocks that work in every mailbox |
-| Markdown editor `markdown-editor` | component | 47 | built | `text-editors` | 1 of 5 | Write with plain signs and see the result |
+| Markdown editor `markdown-editor` | component | 47 | reviewed | `text-editors` | 1 of 5 | Write with plain signs and see the result |
 | News front page `news-front-page` | page | 47 | reviewed | `blog-index-pages` | 1 of 3 | Rank today's news by weight |
-| Newsletter and sender clean-up `newsletter-clean-up` | screen | 47 | built | `mail-inbox` | 1 of 3 | See who mails you most, unsubscribe or clear a sender at once |
-| Online and last seen `online-presence` | element | 47 | built | `avatars` | 1 of 6 | Shows who is there, busy or away, and when they were last seen |
+| Newsletter and sender clean-up `newsletter-clean-up` | screen | 47 | reviewed | `mail-inbox` | 1 of 3 | See who mails you most, unsubscribe or clear a sender at once |
+| Online and last seen `online-presence` | element | 47 | reviewed | `avatars` | 1 of 6 | Shows who is there, busy or away, and when they were last seen |
 | Draft, review, publish `publishing-workflow` | flow | 47 | built | `content-screen` | 1 of 3 | Move content through people until it is live |
 | Question and answers page `question-answer-page` | page | 47 | reviewed | `discussion-pages` `forum-home-pages` | 2 of 2 | One question, the best answer first |
-| Resolve comments `resolve-comments` | component | 47 | built | `comments` | 2 of 3 | Close what is done and still find it later |
+| Resolve comments `resolve-comments` | component | 47 | reviewed | `comments` | 2 of 3 | Close what is done and still find it later |
 | Search and sharing settings `seo-settings` | page | 47 | mapped |  | 0 of 8 | Title, words and picture shown in search and when shared |
 | Website menu editor `site-menu-editor` | screen | 47 | mapped |  | 0 of 4 | Arrange the links of a site's menu |
 | Spreadsheet `spreadsheet` | screen | 47 | built | `editable-grids` | 0 of 3 | Rows and columns with formulas |
@@ -150,7 +150,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Featured posts `featured-posts` | section | 46 | reviewed | `blog-index-pages` | 0 of 4 | Lift a few articles above the rest |
 | Survey or review request email `feedback-request-email` | page | 46 | reviewed | `ratings` | 1 of 1 | Ask for an opinion after the event |
 | File details panel `file-details` | component | 46 | reviewed | `file-viewers` | 1 of 2 | Size, owner, sharing and history of one file |
-| Find and replace `find-and-replace` | component | 46 | built | `search-boxes` | 1 of 4 | Find words in a text and change some or all |
+| Find and replace `find-and-replace` | component | 46 | reviewed | `search-boxes` | 1 of 4 | Find words in a text and change some or all |
 | Picture inside a text `image-in-text` | component | 46 | mapped |  | 0 of 3 | Place, size and describe a picture in an editor |
 | Lesson page `lesson-player` | page | 46 | reviewed | `lesson-pages` `education-screen` | 5 of 5 | Work through one lesson and go to the next |
 | Mentions and replies list `mention-inbox` | screen | 46 | mapped |  | 0 of 3 | Everything that was addressed to you, in one list |
@@ -169,7 +169,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Folder grid `folder-grid` | component | 45 | mapped |  | 0 of 0 | Files as icons with names |
 | Forum home page `forum-home` | page | 45 | reviewed | `forum-home-pages` | 4 of 4 | Find the right board or the newest topics |
 | Layers panel `layers-panel` | component | 45 | mapped |  | 0 of 3 | What lies on top of what: order, hide, lock, name |
-| Comments on a spot `pinned-comments` | component | 45 | built | `comments` | 1 of 5 | Leave a remark on the exact place of a picture or design |
+| Comments on a spot `pinned-comments` | component | 45 | reviewed | `comments` | 1 of 5 | Leave a remark on the exact place of a picture or design |
 | Print version of a page `print-version` | component | 45 | mapped |  | 0 of 5 | Make a page come out well on paper |
 | Responsive preview switch `responsive-preview` | component | 45 | mapped |  | 0 of 0 | See the page at phone, tablet and desktop size |
 | Back in stock email `back-in-stock-email` | page | 44 | mapped |  | 0 of 0 | The thing you wanted is here |
@@ -209,7 +209,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Listen to this page `read-aloud` | component | 42 | mapped |  | 0 of 3 | Hear a text while doing something else |
 | Formatted text on a page `rich-text-view` | component | 42 | built | `content-sections` `text-styles` | 0 of 0 | Show text people wrote, safely and readable |
 | Screen sharing picker `screen-share-picker` | component | 42 | mapped |  | 0 of 3 | Choose what others will see: screen, window or area |
-| Check before sending `send-check` | component | 42 | built | `message-composers` | 1 of 3 | Catch a missing file, a wrong recipient or harsh words |
+| Check before sending `send-check` | component | 42 | reviewed | `message-composers` | 1 of 3 | Catch a missing file, a wrong recipient or harsh words |
 | Table inside a text `table-in-text` | component | 42 | mapped |  | 0 of 2 | Add rows and columns within a document |
 | Image description prompt `alt-text-prompt` | component | 41 | mapped |  | 0 of 3 | Ask for a text for people who cannot see it |
 | Channel directory `channel-browser` | screen | 41 | mapped |  | 0 of 2 | Find and join rooms you are not in yet |
@@ -229,7 +229,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Reading time `reading-time` | element | 41 | mapped |  | 0 of 0 | How long a text takes |
 | Secure message box `secure-message-box` | screen | 41 | mapped |  | 0 of 3 | Official letters and messages behind a sign-in |
 | Short video feed `short-video-feed` | screen | 41 | reviewed | `social-feeds` | 1 of 2 | One upright clip fills the screen; swipe for the next |
-| Suggested replies `suggested-replies` | component | 41 | built | `message-composers` | 1 of 2 | Short answers that fit, one press to send |
+| Suggested replies `suggested-replies` | component | 41 | reviewed | `message-composers` | 1 of 2 | Short answers that fit, one press to send |
 | Translate a message `translate-message` | component | 41 | mapped |  | 0 of 3 | Read and write in your language in one conversation |
 | Unknown sender screening `unknown-sender-screening` | screen | 41 | mapped |  | 0 of 3 | Decide once whether a first-time sender may reach you |
 | Accessible picture description `accessible-picture-description` | component | 40 | mapped |  | 0 of 0 | Make and hear a description of a picture |
@@ -290,7 +290,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Learning path `learning-path` | component | 37 | reviewed | `course-home-pages` | 1 of 3 | The way from start to goal, with what is open next |
 | Live blog `live-blog` | page | 37 | reviewed | `article-pages` | 1 of 3 | Follow an event minute by minute |
 | Meeting waiting room `meeting-waiting-room` | screen | 37 | mapped |  | 0 of 3 | Hold guests until the host lets them in |
-| Merge duplicate contacts `merge-contacts` | flow | 37 | built | `customer-profiles` | 1 of 2 | Join two entries for the same person |
+| Merge duplicate contacts `merge-contacts` | flow | 37 | reviewed | `customer-profiles` | 1 of 2 | Join two entries for the same person |
 | Playback speed `playback-speed` | component | 37 | mapped |  | 0 of 3 | Slower or faster, remembered |
 | Playlist `playlist` | page | 37 | mapped |  | 0 of 3 | A list of songs or videos in an order |
 | Podcast page `podcast-show` | page | 37 | reviewed | `video-pages` | 1 of 1 | Read about a show and play its episodes |

@@ -48,8 +48,9 @@ function readMap(types, components, briefs) {
   const areas = files.map((f) => {
     const pieces = arr(read(`map/${f}`)?.pieces).filter((p) => p?.id && p.name).map((p) => {
       const at = arr(p.in).filter((id) => types.has(id) || components.has(id));
-      const done = at.some((id) => types.get(id)?.test === 'done' || components.get(id)?.final === 'done');
       const ways = arr(p.ways).map((w) => { const [t, o] = String(w.in ?? '').split('/'), type = types.get(t); return { name: w.name, in: w.in || '', status: type && o && existsSync(path.join(ROOT, 'web', type.section, t, `${o}.html`)) ? (type.untested.includes(o) ? 'built' : 'reviewed') : 'mapped' }; });
+      // Reviewed: the type is tested as a whole, or, when options were added since, one of the options that do this piece is.
+      const done = at.some((id) => types.get(id)?.test === 'done' || components.get(id)?.final === 'done') || ways.some((w) => w.status === 'reviewed' && at.includes(w.in.split('/')[0]));
       return { ...p, at, ways, status: done ? 'reviewed' : at.length ? 'built' : 'mapped', brief: !at.length && arr(p.in).concat(p.id).some((id) => briefs.has(id)) };
     }).sort(byUse);
     return { id: f.replace(/\.json$/, ''), pieces };

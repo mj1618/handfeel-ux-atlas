@@ -38,7 +38,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Need help block `get-help-block` | component | 61 | built | `help-blocks` | 3 of 4 | Says who to ask, right where people get stuck |
 | Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
 | Maintenance page `maintenance-page` | page | 60 | reviewed | `error-pages` | 1 of 3 | The site is closed for now, with the time it comes back |
-| Success or failure dialog `result-dialog` | component | 60 | built | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
+| Success or failure dialog `result-dialog` | component | 60 | reviewed | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
 | Progress ring `progress-ring` | element | 59 | reviewed | `loading` | 0 of 7 | Progress as a circle, often with a number inside |
 | Feedback form `feedback-form` | flow | 58 | built | `feedback-forms` | 3 of 3 | Say what is good, wrong or missing |
 | Help panel beside the page `help-panel` | component | 58 | built | `product-tours` `help-blocks` | 2 of 3 | Help for this page opens at the side and stays while you work |
@@ -47,7 +47,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 1 of 3 | Two people changed the same thing; choose or merge |
 | Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 3 of 5 | Says a limit is met and what can be done |
 | Sync status `sync-status` | element | 56 | built | `sync-presence` | 2 of 3 | Tells whether changes have been sent and are the same everywhere |
-| Reason why something is unavailable `disabled-reason` | element | 55 | built | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
+| Reason why something is unavailable `disabled-reason` | element | 55 | reviewed | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
 | Outage and maintenance banner `outage-banner` | component | 55 | reviewed | `banners` | 1 of 3 | Says a service is or will be down, on every page |
 | Top loading bar `top-loading-bar` | element | 55 | reviewed | `loading` | 0 of 2 | Thin line across the top while the next page loads |
 | Callout `callout` | element | 54 | reviewed | `inline-messages` | 0 of 8 | Sets a note, tip or warning apart from the reading text |
@@ -56,8 +56,8 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Browser permission prompt `permission-prompt` | component | 53 | reviewed | `device-permission-prompts` | 1 of 3 | The browser asks to use camera, place, notices or files |
 | While you were away `while-you-were-away` | component | 53 | reviewed | `notification-centres` | 2 of 2 | Sums up what happened since the last visit |
 | Long wait message `long-wait-message` | component | 52 | reviewed | `loading` | 2 of 3 | Says how long it takes, and lets people leave or cancel |
-| New items button `new-items-pill` | element | 52 | built | `sync-presence` `stacked-lists` | 3 of 3 | New content waits behind a button so the page does not jump |
-| Back in stock alert `notify-me` | component | 52 | built | `buttons` `stock-delivery-messages` | 4 of 7 | Leave an address and hear when it can be bought again |
+| New items button `new-items-pill` | element | 52 | reviewed | `sync-presence` `stacked-lists` | 3 of 3 | New content waits behind a button so the page does not jump |
+| Back in stock alert `notify-me` | component | 52 | reviewed | `buttons` `stock-delivery-messages` | 4 of 7 | Leave an address and hear when it can be bought again |
 | Refresh without losing the page `refresh-in-place` | component | 52 | reviewed | `loading` | 1 of 3 | Old content stays, marked, while new content loads |
 | New ticket form `new-ticket-form` | flow | 51 | reviewed | `contact-pages` | 2 of 6 | Topic, text and files |
 | Retry `retry-prompt` | component | 51 | reviewed | `error-pages` `alert-watch` | 3 of 4 | Try again, by hand or by itself after a failure |
@@ -69,7 +69,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Expandable alert `expandable-alert` | component | 49 | reviewed | `inline-messages` | 1 of 1 | Short message with the full list or text behind a press |
 | Blocking wait `busy-dialog` | component | 48 | mapped |  | 0 of 3 | Stops the screen until a job is done |
 | Countdown `countdown` | element | 48 | built | `countdowns` | 4 of 7 | Time left until a moment |
-| Status change message `status-change-message` | component | 48 | built | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
+| Status change message `status-change-message` | component | 48 | reviewed | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
 | Processing page `waiting-page` | page | 48 | reviewed | `loading` | 2 of 3 | Holds people while a check or payment runs |
 | Act from the notification `notification-actions` | component | 47 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 5 | Answer, approve or snooze without opening the app |
 | What happens next `what-happens-next` | section | 47 | reviewed | `order-confirmation-pages` `form-sent-pages` | 1 of 2 | Who does what, and by when, after sending something |
@@ -78,7 +78,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Alert and alarm list `alert-list` | screen | 45 | reviewed | `alert-watch` `notification-centres-on-panel` | 3 of 4 | Open problems by priority, to take on and solve |
 | All caught up `all-done` | component | 45 | reviewed | `empty-states` | 1 of 5 | Says there is nothing left to do |
 | Celebration `celebration` | component | 44 | mapped |  | 0 of 4 | Marks a goal reached or a job finished with some joy |
-| Error log with fixes `error-log` | screen | 44 | built | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
+| Error log with fixes `error-log` | screen | 44 | reviewed | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
 | Explained word `glossary-term` | element | 44 | mapped |  | 0 of 11 | A term in the text opens its meaning in place |
 | Suggested next step `nudge` | component | 44 | reviewed | `attention-insights` | 1 of 3 | Points at the most useful thing to do now |
 | Offline drafts `offline-drafts` | screen | 44 | mapped |  | 0 of 0 | Keeps work made without signal and sends later |
@@ -86,7 +86,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Sign in to see this `sign-in-needed` | page | 44 | built | `sign-in-walls` | 3 of 3 | The page exists, but you have to be signed in |
 | Undo history list `undo-history` | component | 44 | mapped |  | 2 of 6 | Every step taken, to go back to any; saved versions exist, session steps do not |
 | Help menu `help-menu` | component | 43 | built | `help-blocks` | 1 of 3 | One menu to docs, support, shortcuts and what is new |
-| Notification digest `notification-digest` | component | 43 | built | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
+| Notification digest `notification-digest` | component | 43 | reviewed | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
 | Question after buying `after-purchase-question` | component | 42 | mapped |  | 0 of 2 | One question right after an order |
 | Alert rules `alert-rules` | screen | 42 | built | `alert-watch` | 3 of 7 | Decide when to be told, on past data |
 | Offline page `offline-page` | page | 42 | reviewed | `error-pages` | 0 of 3 | Shown when a page cannot load without a connection |

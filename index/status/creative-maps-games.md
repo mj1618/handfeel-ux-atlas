@@ -6,7 +6,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 |---|---|---|---|---|---|---|
 | Canvas editor `canvas-editor` | screen | 58 | reviewed | `app-shells` | 1 of 3 | One big work surface with tools around it, for pictures, plans or boards |
 | Map with list `map-with-list` | component | 58 | reviewed | `maps` `map-search-pages` | 9 of 11 | Find a place on a map and in a list that stay in step |
-| Crop tool `crop-tool` | component | 56 | built | `image-editors` `uploads` | 2 of 4 | Cut a picture to a shape |
+| Crop tool `crop-tool` | component | 56 | reviewed | `image-editors` `uploads` | 2 of 4 | Cut a picture to a shape |
 | Photo editor `photo-editor` | screen | 52 | built | `image-editors` | 3 of 6 | Crop, light, filters and words on a picture, with a way back |
 | Embedded map `embedded-map` | component | 51 | reviewed | `maps` | 1 of 3 | Shows where one business or meeting is |
 | Photo library `photo-library` | page | 48 | reviewed | `media-library-pages` | 1 of 5 | All pictures by time, from years to days |
@@ -22,7 +22,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Film strip `film-strip` | component | 42 | reviewed | `file-viewers` | 1 of 1 | Row of small pictures to move between |
 | Map pop-up `map-pop-up` | component | 42 | mapped |  | 0 of 3 | Facts on a pressed place |
 | Place card `place-card` | component | 42 | reviewed | `detent-place-sheet` | 0 of 3 | Name, photo, hours and what to do at a place |
-| Place search box `place-search-box` | component | 42 | built | `address-fields` | 1 of 3 | Suggests addresses and places |
+| Place search box `place-search-box` | component | 42 | reviewed | `address-fields` | 1 of 3 | Suggests addresses and places |
 | Print preview and options `print-preview` | screen | 42 | reviewed | `printed-documents` | 1 of 5 | See the pages before paper is used |
 | Smart guides `smart-guides` | component | 42 | mapped |  | 0 of 3 | Lines and gaps that appear when things line up while dragging |
 | Stock media search `stock-media-search` | component | 42 | mapped |  | 0 of 3 | Find licensed photos, video or sounds from inside the editor |
@@ -100,7 +100,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Annotation on a live screen `annotation-on-a-live-screen` | component | 30 | mapped |  | 0 of 0 | Draw on what is being shown in a call |
 | Auto layout controls `auto-layout-controls` | component | 30 | mapped |  | 0 of 2 | Direction, gap, padding and alignment of a group that sizes itself |
 | Batch export `batch-export` | component | 30 | built | `image-editors` | 1 of 4 | Many files with one recipe |
-| Before and after photo pair `before-and-after-photo-pair` | component | 30 | built | `comments` | 1 of 1 | Two photos of the same spot, taken for a report |
+| Before and after photo pair `before-and-after-photo-pair` | component | 30 | reviewed | `comments` | 1 of 1 | Two photos of the same spot, taken for a report |
 | Color extraction palette `color-extraction-palette` | component | 30 | reviewed | `colour-pickers` | 1 of 1 | Pull the main colours out of a picture |
 | Comparison snapshots `comparison-snapshots` | component | 30 | mapped |  | 0 of 2 | Keep several states of the work to compare or return to |
 | Component library in design tools `component-library-in-design-tools` | component | 30 | mapped |  | 0 of 2 | Reusable parts that update everywhere |

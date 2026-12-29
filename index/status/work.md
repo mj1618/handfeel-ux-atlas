@@ -19,7 +19,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Repeat rule editor `repeat-rule` | component | 64 | reviewed | `event-editors` | 1 of 9 | Say how often something repeats, on which days and when it stops |
 | Project list `project-list` | page | 63 | reviewed | `projects-screen` `index-pages` | 3 of 4 | All projects with state, owner and dates |
 | Mini calendar `mini-calendar` | component | 62 | built | `calendar-parts` | 3 of 3 | Small month beside a calendar to jump to a day |
-| Working hours editor `opening-hours-editor` | component | 62 | built | `working-hours` | 5 of 5 | Set the hours of each weekday, with breaks |
+| Working hours editor `opening-hours-editor` | component | 62 | reviewed | `working-hours` | 5 of 5 | Set the hours of each weekday, with breaks |
 | My bookings `my-bookings` | page | 61 | reviewed | `my-bookings-pages` | 5 of 5 | Everything I have booked, coming and past |
 | Add to calendar button `add-to-calendar` | element | 60 | built | `event-pages` | 3 of 4 | Puts an event or booking in the person's own calendar; now one line in booking and event pages |
 | Approvals inbox `approval-inbox` | screen | 60 | reviewed | `approvals` | 7 of 9 | See what needs my yes, decide, and say why |
@@ -37,7 +37,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Calendar list with overlay `calendar-layers` | component | 57 | reviewed | `calendars` | 0 of 3 | Turn people, rooms and calendars on or off and see them together in one grid |
 | Process checklist `checklist` | component | 57 | reviewed | `task-lists` `inspections` | 3 of 4 | Fixed steps to tick so that nothing is forgotten |
 | Due date chip and menu `due-date` | component | 57 | mapped |  | 1 of 4 | When something is due, red when late, changed on the spot |
-| Event page `event-page` | page | 57 | built | `event-pages` `event-page-designs` | 5 of 5 | What, when, where and how to get a place |
+| Event page `event-page` | page | 57 | reviewed | `event-pages` `event-page-designs` | 5 of 5 | What, when, where and how to get a place |
 | Today view `today-view` | screen | 57 | reviewed | `task-lists` `projects-screen` | 2 of 4 | Only what should be done today, with the calendar beside it |
 | Booking card `booking-card` | component | 56 | reviewed | `my-bookings-pages` | 2 of 3 | One booking with its time, place and the actions that make sense now |
 | Create a project `create-project` | flow | 56 | mapped |  | 1 of 4 | Name, people, dates and first tasks, from nothing or a template |
@@ -56,7 +56,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Arrival window picker `arrival-window` | component | 53 | reviewed | `slot-pickers` | 1 of 3 | Choose a part of the day for a visit or delivery, not an exact time |
 | Issue tracker `issue-tracker` | screen | 53 | reviewed | `task-lists` | 2 of 6 | Bugs and requests by state, person and weight |
 | Meeting notes `meeting-notes` | page | 53 | built | `meeting-notes` | 5 of 5 | What was said, decided and who does what |
-| Special hours and blocked time `special-days` | component | 53 | built | `working-hours` | 1 of 3 | Closed days, holidays and time that nobody can book |
+| Special hours and blocked time `special-days` | component | 53 | reviewed | `working-hours` | 1 of 3 | Closed days, holidays and time that nobody can book |
 | Project status update `status-update` | component | 53 | reviewed | `project-home-pages` `projects-screen` | 3 of 5 | On track or not, in a few words, on a regular day |
 | Bookable services and event types `booking-types` | screen | 52 | built | `working-hours` | 2 of 3 | Set up what can be booked: name, length, price, place, questions and who does it |
 | Project card `project-card` | component | 52 | mapped |  | 0 of 3 | Name, progress, people and due date of one project |
@@ -65,9 +65,9 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Backlog `backlog` | screen | 51 | reviewed | `task-lists` `kanban` | 2 of 3 | Work waiting in order, to be dragged into a period |
 | Booking widget on a website `booking-embed` | section | 51 | mapped |  | 1 of 3 | A scheduler placed inside somebody else's page |
 | Group date poll `date-poll` | page | 51 | mapped |  | 0 of 3 | Everybody marks which times suit, and the best one is chosen |
-| Event card `event-card` | component | 51 | built | `event-discovery-pages` | 2 of 3 | One event in a list or grid with date, place and price |
+| Event card `event-card` | component | 51 | reviewed | `event-discovery-pages` | 2 of 3 | One event in a list or grid with date, place and price |
 | Approve or reject `approve-or-reject` | flow | 50 | reviewed | `approvals` | 1 of 3 | Records a decision and tells the person |
-| Booking rules `booking-rules` | screen | 50 | built | `working-hours` | 2 of 2 | Notice, gaps, limits and how far ahead people can book |
+| Booking rules `booking-rules` | screen | 50 | reviewed | `working-hours` | 2 of 2 | Notice, gaps, limits and how far ahead people can book |
 | Priority picker `priority-picker` | component | 50 | mapped |  | 0 of 3 | Say how urgent something is |
 | Repeating task `repeating-tasks` | component | 50 | mapped |  | 0 of 3 | Finishing it brings the next one with a new date |
 | Roadmap `roadmap` | screen | 50 | reviewed | `gantt` `changelog-pages` | 4 of 7 | What comes when, in broad terms |
@@ -89,7 +89,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Workload view `workload` | component | 47 | reviewed | `gantt` `projects-screen` | 2 of 4 | Hours per person and week against what they have |
 | Book a place in a class `class-booking` | flow | 46 | mapped |  | 0 of 4 | Take, give up or wait for a place in a group class |
 | Create event from plain words `event-from-text` | flow | 46 | reviewed | `event-editors` | 1 of 3 | One line of text or a pasted message becomes an event to check |
-| What's on list `event-list` | page | 46 | built | `event-discovery-pages` | 6 of 6 | Find something to go to |
+| What's on list `event-list` | page | 46 | reviewed | `event-discovery-pages` | 6 of 6 | Find something to go to |
 | Guest and attendee list `guest-list` | page | 46 | mapped |  | 0 of 3 | Who is coming, who has not answered, and a message to some of them |
 | Join meeting prompt `join-meeting-prompt` | component | 46 | mapped |  | 0 of 3 | Shows up just before a meeting with one button to join |
 | Events at the same time and "3 more" `overlapping-events` | component | 46 | built | `calendar-parts` | 2 of 3 | Shows clashing or too many events so that none is lost |
@@ -98,7 +98,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Sprint planning `sprint-planning` | screen | 46 | reviewed | `task-lists` | 1 of 3 | Fill the next weeks without taking too much |
 | Team space `team-space` | page | 46 | reviewed | `project-home-pages` | 1 of 2 | People, links, work and news of one team |
 | Time blocking planner `time-blocking` | screen | 46 | reviewed | `calendars` | 1 of 3 | Give each task its own hours in the day |
-| Course or workshop sign-up `workshop-sign-up` | flow | 46 | built | `event-pages` | 2 of 7 | Choose a date, say who is coming, pay or ask a manager, and get a place |
+| Course or workshop sign-up `workshop-sign-up` | flow | 46 | reviewed | `event-pages` | 2 of 7 | Choose a date, say who is coming, pay or ask a manager, and get a place |
 | Board column with menu `board-column` | component | 45 | mapped |  | 0 of 4 | Head of a column: name, count, total, add, sort, fold |
 | Class timetable `class-timetable` | component | 45 | reviewed | `calendars-on-tv` | 0 of 4 | See which classes run this week and which have places |
 | Goals and key results `goals-okr` | page | 45 | mapped |  | 2 of 4 | Aims with measures, owners and how it goes |
@@ -116,13 +116,13 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Job sheet `job-sheet` | page | 44 | mapped |  | 0 of 4 | One job on site: customer, tasks, parts, photos, time and signature |
 | Meeting transcript with AI notes `meeting-transcript-with-ai-notes` | screen | 44 | built | `meeting-notes` | 0 of 0 | Who said what, summary, decisions and tasks |
 | Now line `now-line` | element | 44 | mapped |  | 0 of 2 | Line at the present moment in a day, timeline or plan; a detail inside several types today |
-| Project team `project-members` | page | 44 | built | `team-members` | 1 of 3 | Who works on it, their part and what they may do |
+| Project team `project-members` | page | 44 | reviewed | `team-members` | 1 of 3 | Who works on it, their part and what they may do |
 | Time held while you finish `slot-hold` | component | 44 | built | `countdowns` | 1 of 1 | Keeps the chosen time for some minutes and says what happens after |
 | Task dependencies `task-dependencies` | component | 44 | reviewed | `task-lists` `gantt` | 2 of 3 | Shows what must be finished before something can start |
 | Year calendar `year-calendar` | component | 44 | reviewed | `calendars` | 1 of 2 | All twelve months at once, to plan or to spot marked days |
 | Boards overview `board-list` | page | 43 | reviewed | `app-home-pages` | 1 of 2 | Find, star and open one of many boards |
 | Extras for a booking `booking-extras` | component | 43 | mapped |  | 0 of 2 | Add things to a booking, such as breakfast, longer time or gear |
-| Conference schedule `conference-schedule` | component | 43 | built | `event-pages` `event-page-designs` | 2 of 5 | Talks by time and room, to find and choose |
+| Conference schedule `conference-schedule` | component | 43 | reviewed | `event-pages` `event-page-designs` | 2 of 5 | Talks by time and room, to find and choose |
 | Meeting agenda `meeting-agenda` | component | 43 | built | `meeting-notes` | 2 of 3 | Topics with owner and minutes, used while meeting |
 | Meeting recording page `meeting-recording` | page | 43 | built | `meeting-notes` | 1 of 3 | Video with words, chapters and tasks from a call |
 | Project budget `project-budget` | page | 43 | mapped |  | 0 of 3 | Planned, spent and left, with what is still to come |
@@ -165,7 +165,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Who is in the office this week `in-office-week` | screen | 38 | mapped |  | 0 of 3 | Say which days you come in and see who else does |
 | Multi-month calendar `multi-month-calendar` | component | 38 | mapped |  | 1 of 2 | Two or more months side by side, for stays and long plans |
 | Next event banner `next-event-banner` | section | 38 | mapped |  | 0 of 3 | The next date, how soon it is and how to join |
-| Offer times to book `open-slots` | flow | 38 | built | `working-hours` | 1 of 3 | Staff or teachers open certain times that others can take |
+| Offer times to book `open-slots` | flow | 38 | reviewed | `working-hours` | 1 of 3 | Staff or teachers open certain times that others can take |
 | Portfolio of projects `portfolio` | page | 38 | mapped |  | 1 of 3 | Many projects by health, date, cost and owner for those who steer |
 | Project brief `project-brief` | page | 38 | reviewed | `project-home-pages` | 1 of 3 | What will be made and why, agreed before the work starts |
 | Team booking page `team-booking-page` | page | 38 | mapped |  | 0 of 3 | One link that finds the right or next free person of a team |

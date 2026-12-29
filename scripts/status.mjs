@@ -28,5 +28,5 @@ if (ids.length) {
   out({ types, components }, [...types.map((t) => `${String(t.usefulness).padStart(3)}  ${t.id}  ${t.test === 'none' ? 'not tested' : `not tested: ${t.untested.join(', ')}`}`), ...components.map((c) => `${String(c.usefulness).padStart(3)}  ${c.id}  ${c.test === 'none' ? 'not tested' : c.final === 'none' ? 'no final test' : 'no first-use test'}`)].join('\n'));
 } else {
   const all = s.map.flatMap((a) => a.pieces).filter((p) => !p.showy), c = pieceCounts(all);
-  out(s, `${all.length ? `pieces: ${c.mapped} mapped, ${c.built} built, ${c.reviewed} reviewed\n` : ''}web: ${s.types.length} types built, ${s.types.filter((t) => t.test === 'done').length} reviewed; other devices: ${s.components.length} built, ${s.components.filter((x) => x.final === 'done').length} reviewed\nDetails: index/status.md, --build, --review, or an id`);
+  out(s, `${all.length ? `pieces: ${c.mapped} mapped, ${c.built} built, ${c.reviewed} reviewed\n` : ''}web: ${s.types.length} types built, ${s.types.filter((t) => t.test === 'done').length} reviewed, ${s.types.filter((t) => t.test === 'part').length} with new options to review; other devices: ${s.components.length} built, ${s.components.filter((x) => x.final === 'done').length} reviewed\nDetails: index/status.md, --build, --review, or an id`);
 }
