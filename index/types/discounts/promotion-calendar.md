@@ -90,6 +90,7 @@ A list instead of bars: On now, Coming up, Always on, Ended, each with dates and
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [Promotion with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
 
 ## Tested by agents, not by people
 

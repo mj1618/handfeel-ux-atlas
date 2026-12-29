@@ -80,6 +80,7 @@ Two columns, 12 px apart. Save is always visible, as a round 44 px button on the
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
 - [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md): One post or film fills the screen; swipe up for the next.
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
+- Alternative to [Picture post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/picture-post.md) in Social posts and likes: The picture fills the width, one or up to four in a grid, with the text below.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template in several languages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 1160px; } .cols { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .langs { margin: 0; padding: 0; list-style: none; } .lang { display: grid; width: 100%; gap: 0 var(--sp-2); grid-template-columns: minmax(0, 1fr) auto; padding: 9px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lang:hover { background: var(--wash-1); } .lang[aria-current=true] { background: var(--wash-2); font-weight: var(--fw-strong); } .lang small { grid-column: 1 / -1; font-weight: var(--fw-regular); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .lang .w { color: var(--warn); } .lang .b { color: var(--bad); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-6); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .pair:last-of-type { border-bottom: 1px solid var(--line); } .pair--head { padding: 0 0 var(--sp-2); border: 0; font-weight: var(--fw-strong); }
+  .src { padding-top: 1px; overflow-wrap: anywhere; } .src small { display: block; margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .src p { padding: 8px 0; font-size: 15px; line-height: 23px; } .src del { color: var(--text-muted); } .src ins { text-decoration: none; background: color-mix(in oklab, var(--good) 18%, var(--surface)); border-radius: 3px; box-shadow: 0 0 0 2px color-mix(in oklab, var(--good) 18%, var(--surface)); }
+  .dst label { display: block; margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .dst textarea { min-height: 42px; field-sizing: content; font-size: 15px; line-height: 23px; } .dst .old { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 6px; color: var(--warn); font-size: var(--fs-13); line-height: 20px; } .dst .old .ui-btn { color: var(--text); }
+  .phone-pick { display: none; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { display: none; } .phone-pick { display: grid; } }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair--head { display: none; } .src p { padding: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-popover="test">Send a test</button></div>
+    <p class="ui-pagehead__lead">Each customer gets the language in their record, or English if it is missing.</p>
+  </header>
+  <div class="cols">
+    <nav class="side" aria-label="Languages"><ul class="langs" id="langs"></ul></nav>
+    <div class="ui-field phone-pick"><label class="ui-label" for="pl">Language</label><span class="ui-select"><select id="pl"></select></span></div>
+    <section class="ui-stack" id="work" aria-live="off"></section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p>Not saved. The next reminders go out tomorrow at 9:00 am.</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+</main>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const PARTS = ['Subject', 'Greeting and visit', 'What to prepare', 'Another day'];
+const OLD = 'Please make sure that somebody is home.';
+const EN = ['Your visit on {Day}', 'Hi {First name}, {Technician} comes on {Day}, {Time window}.', 'Somebody over 18 has to be home.', 'Do you need another day? Reply to this email or call {Our phone}.'];
+const DRAFT = { ar: ['موعدك يوم {Day}', 'مرحبًا {First name}، سيصل {Technician} يوم {Day}، {Time window}.', 'يجب أن يكون شخص بالغ في المنزل.', 'هل تحتاج إلى يوم آخر؟ رد على هذا البريد أو اتصل على {Our phone}.'] };
+const START = [
+  { id: 'en', n: 'English', own: 'English', people: 251, t: EN, main: true },
+  { id: 'it', n: 'Italian', own: 'Italiano', people: 24, t: ['La sua visita di {Day}', 'Buongiorno {First name}, {Technician} arriva {Day}, {Time window}.', 'In casa deve esserci una persona maggiorenne.', 'Le serve un altro giorno? Risponda a questa email o chiami il {Our phone}.'], old: [] },
+  { id: 'vi', n: 'Vietnamese', own: 'Tiếng Việt', people: 19, t: ['Lịch hẹn của bạn vào {Day}', 'Chào {First name}, {Technician} sẽ đến vào {Day}, {Time window}.', 'Vui lòng đảm bảo có người ở nhà.', 'Bạn cần đổi ngày? Hãy trả lời email này hoặc gọi {Our phone}.'], old: [2] },
+  { id: 'el', n: 'Greek', own: 'Ελληνικά', people: 12, t: ['Η επίσκεψή σας: {Day}', 'Γεια σας {First name}, ο τεχνικός μας {Technician} έρχεται {Day}, {Time window}.', 'Παρακαλούμε να είναι κάποιος στο σπίτι.', 'Χρειάζεστε άλλη ημέρα; Απαντήστε σε αυτό το email ή καλέστε στο {Our phone}.'], old: [2] },
+  { id: 'ar', n: 'Arabic', own: 'العربية', people: 6, t: ['', '', '', ''], old: [], rtl: true },
+];
+let saved = structuredClone(START), L = structuredClone(START), at = 'vi', draft = false;
+const cur = () => L.find((l) => l.id === at), missing = (l) => l.t.filter((x) => !x.trim()).length;
+const status = (l) => (l.main ? 'The original' : missing(l) === 4 ? '<span class="b">Missing, they get English</span>' : missing(l) ? `<span class="b">${missing(l)} of 4 parts missing</span>` : l.old.length ? '<span class="w">Out of date, 1 part</span>' : 'Up to date');
+const statusText = (l) => status(l).replace(/<[^>]+>/g, '');
+const lost = (i, text) => (text.trim() ? [...EN_NOW(i).matchAll(TOKEN)].map((m) => m[0]).filter((t) => !text.includes(t)) : []);
+const EN_NOW = (i) => L[0].t[i];
+function side() {
+  $('#langs').innerHTML = L.map((l) => `<li><button class="lang" type="button" data-l="${l.id}" aria-current="${l.id === at}"><span lang="${l.id}">${l.own}</span><span class="ui-small ui-muted ui-num">${l.people}<span class="ui-sr"> customers</span></span><small>${l.main ? '' : `${l.n}. `}${status(l)}</small></button></li>`).join('');
+  $('#pl').innerHTML = L.map((l) => `<option value="${l.id}"${l.id === at ? ' selected' : ''}>${l.own}, ${statusText(l).toLowerCase()}</option>`).join('');
+}
+const box = (i, l) => { const isOld = l.old?.includes(i), gone = lost(i, l.t[i]); return `<div class="dst"><label for="t${i}">${PARTS[i]}${l.main ? '' : ` in ${l.n}`}</label><textarea class="ui-textarea" id="t${i}" data-i="${i}" rows="2" lang="${l.id}"${l.rtl ? ' dir="rtl"' : ''} aria-describedby="s${i}">${esc(l.t[i])}</textarea><div id="s${i}">${note(i, l, isOld, gone)}</div></div>`; };
+const note = (i, l, isOld = l.old?.includes(i), gone = l.main ? [] : lost(i, l.t[i])) => `${isOld ? `<div class="old"><span>English changed on 14 December</span><button class="ui-btn ui-btn--sm" type="button" data-ok="${i}">Still right</button></div>` : ''}${gone.length ? `<p class="ui-error"><i data-ui-icon="alert sm"></i><span>${gone.map(esc).join(' and ')} ${gone.length > 1 ? 'are' : 'is'} in the English, but not here.</span></p>` : ''}`;
+function work() {
+  const l = cur();
+  $('#work').innerHTML = l.main ? `<div class="ui-heading"><h2>English</h2></div><p class="ui-muted">Change a part here, and the other languages are marked as out of date for that part.</p>${PARTS.map((p, i) => box(i, l)).join('')}` : `<div class="ui-heading"><h2>${l.n}</h2>${missing(l) === 4 ? `<button class="ui-btn" type="button" id="draft"><i data-ui-icon="globe"></i>Fill in a machine translation</button>` : ''}</div>${draft ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Translated by a machine, checked by nobody</p><p>Let somebody who reads Arabic look at it before you save.</p></div></div>' : ''}<div><div class="pair pair--head"><span>English</span><span>${l.n}</span></div>${PARTS.map((p, i) => `<div class="pair"><div class="src"><small>${p}</small><p>${i === 2 && l.old.includes(2) ? `<del>${OLD}</del> <ins>${esc(EN_NOW(2))}</ins>` : esc(EN_NOW(i))}</p></div>${box(i, l)}</div>`).join('')}</div>`;
+  if ($('#draft')) $('#draft').onclick = () => { l.t = [...DRAFT.ar]; draft = true; side(); work(); bar(); $('#t0').focus(); };
+}
+const bar = () => { $('#bar').hidden = JSON.stringify(L) === JSON.stringify(saved); };
+const go = (id, focus) => { at = id; draft = false; side(); work(); if (focus) $(`[data-l="${id}"]`)?.focus(); };
+$('#langs').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) go(b.dataset.l, true); }; $('#pl').onchange = (e) => go(e.target.value);
+$('#work').addEventListener('input', (e) => { const i = +e.target.dataset.i, l = cur(); if (Number.isNaN(i)) return; l.t[i] = e.target.value; const was = saved.find((x) => x.id === at);
+  if (l.main) L.forEach((o) => { if (o.main || !o.t[i].trim()) return; const s = saved.find((x) => x.id === o.id).old.includes(i); o.old = l.t[i] !== saved[0].t[i] || s ? [...new Set([...o.old, i])] : o.old.filter((x) => x !== i); }); else l.old = l.t[i] === was.t[i] ? [...was.old] : l.old.filter((x) => x !== i);
+  $(`#s${i}`).innerHTML = note(i, l); side(); bar(); });
+$('#work').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (!b) return; const i = +b.dataset.ok, l = cur(); l.old = l.old.filter((x) => x !== i); $(`#s${i}`).innerHTML = note(i, l); $(`#t${i}`).focus(); side(); bar(); });
+$('#save').onclick = () => { const l = cur(), i = l.main ? -1 : l.t.findIndex((x, n) => lost(n, x).length); if (i >= 0) { $(`#t${i}`).focus(); return ui.toast(`Not saved. ${lost(i, l.t[i])[0]} is missing in “${PARTS[i]}”.`, { kind: 'bad', replace: true }); }
+  const was = saved; saved = structuredClone(L); draft = false; side(); work(); bar(); ui.toast(missing(l) ? `Saved. ${l.n} is not complete, so ${l.people} customers still get English.` : `Saved. ${l.people} customers get the new words.`, { replace: true, action: 'Undo', onAction() { saved = was; L = structuredClone(was); side(); work(); bar(); } }); ($(`[data-l="${at}"]`).offsetParent ? $(`[data-l="${at}"]`) : $('#pl')).focus(); };
+$('#drop').onclick = () => { L = structuredClone(saved); draft = false; side(); work(); bar(); $('#t0').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; at = { 'up-to-date': 'it', missing: 'ar', 'machine-draft': 'ar', original: 'en' }[s] || 'vi';
+  if (s === 'field-lost') cur().t[1] = 'Chào {First name}, {Technician} sẽ đến vào {Day}.';
+  side(); work(); bar(); testBox('all five languages'); if (s === 'machine-draft') $('#draft').click(); });
+</script>
+</body>
+</html>

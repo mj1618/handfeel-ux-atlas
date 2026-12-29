@@ -87,3 +87,4 @@ One column: time, who for, who comes, you, reminder. "What happens next" stands 
 - [Booking details form with the time held](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms/details-with-time-held.md): Name, contact and a few questions beside the chosen time, with how long it is kept for you.
 - [Name, email, username and web address fields](https://mj1618.github.io/handfeel-ui-library/index/types/personal-details-fields.md): Give your name and addresses without being turned away or making a typo.
 - [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md): See what I have booked, get there, and change it if I must.
+- Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.

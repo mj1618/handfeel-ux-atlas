@@ -75,6 +75,7 @@ Text first, then the picture. The button is as wide as the page. The end date st
 - phone: The same, text above picture, button across the page.
 - email: Heading, end date and button at the top, three products with both prices below.
 - tv: A quiet card in the first row with a code to open the list on the phone.
+- Equivalent to [Promotion with an end date](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/promotion-with-an-end.md) in Newsletters and promotion emails: A large headline with the offer, the last day right below it, one button and the terms.
 
 ## Also consider
 
@@ -83,4 +84,3 @@ Text first, then the picture. The button is as wide as the page. The end date st
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/deal-product-row.md): A row of reduced products, each with old price, new price and an Add button.
 - Alternative to [Featured item](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/featured-item.md) in Text and content sections on marketing pages: One story, event or product stands large with a picture, one line and one link.
-- Alternative to [Promo code banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promo-code-banner.md): Shows a discount code with one button that puts it on your basket.

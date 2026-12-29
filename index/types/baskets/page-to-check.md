@@ -85,6 +85,7 @@ One column. The summary follows the lines. A bar at the bottom keeps "Total with
 - tablet: Same two columns when wide; upright, the summary goes below and the bar appears.
 - kiosk: Large lines with plus and minus, the total always in view, and the cart is emptied after a minute without a touch.
 - voice: Read the number of items and the total first, then lines on request: "Four items, 155 dollars 50 with delivery".
+- Equivalent to [Abandoned cart email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
 
 ## Also consider
 
@@ -95,7 +96,6 @@ One column. The summary follows the lines. A bar at the bottom keeps "Total with
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
 - Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
-- Alternative to [Promo code field](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/promo-code-field.md): A quiet link opens the field, which says what the code took off or exactly why not.
 
 ## Tested by agents, not by people
 

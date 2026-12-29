@@ -95,6 +95,8 @@ The panel is a sheet from the bottom with the title "Guests", 44 px buttons and 
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Check-in and check-out picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
+- Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- Alternative to [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
 
 ## Tested by agents, not by people
 

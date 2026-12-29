@@ -77,4 +77,5 @@ Text first, loop below at full width. The background band gets taller, with the 
 - [Video with still picture and play button](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/still-with-play-button.md): A chosen picture with a play button and the length; press it and it plays right there.
 - [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
 - [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- Alternative to [Video post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
 - Alternative to [Video that plays as you scroll](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages/plays-as-you-scroll.md): The film stands still in the window and moves on as far as you scroll, step by step.

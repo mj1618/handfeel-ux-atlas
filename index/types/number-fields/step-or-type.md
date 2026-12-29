@@ -88,7 +88,7 @@ The same control with larger buttons. The number keypad opens only when the numb
 - [Guest and passenger picker](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/guest-picker.md): One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 - Alternative to [Add button that becomes a stepper](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons/add-button-to-stepper.md) in Add to cart, buy now and pay buttons: After the first press the button turns into minus, number and plus.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
-- Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md) in Stock and receiving: Remove, add or set the count, say why, and see the new number before you save.
+- Alternative to [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/rows-with-counters.md) in Ticket type and quantity pickers: One row for each kind: who it is for, the price, and minus and plus. The total follows.
 
 ## Tested by agents, not by people
 

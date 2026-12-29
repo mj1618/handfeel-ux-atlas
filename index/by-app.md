@@ -31,7 +31,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, page-builders, rewards-referrals, point-of-sale, availability-results-pages
-- Parts: address-fields, price-displays, ratings, working-hours, team-schedulers, discounts, payouts, payment-disputes
+- Parts: address-fields, price-displays, working-hours, discounts, payouts, travel-search-forms, ticket-pickers, payment-disputes
 
 ## Banking: accounts, payments, cards
 
@@ -61,12 +61,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, share-dialogs, getting-paid, working-hours, content-moderation, hiring, quizzes, course-builders
+- Parts: text-editors, getting-paid, working-hours, social-posts, content-moderation, hiring, quizzes, course-builders
 
 ## Property: listings, tenants, viewings
 
 - Screens: slot-pickers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: uploads, getting-paid, bills-expenses, pipelines, file-viewers, maps, gantt, inspections
+- Parts: getting-paid, bills-expenses, pipelines, file-viewers, maps, travel-search-forms, gantt, inspections
 
 ## Logistics: shipments, routes, warehouse
 

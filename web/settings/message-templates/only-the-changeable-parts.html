@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked layout with editable parts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 760px; }
+  .frame { padding: var(--sp-6) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .sheet { max-width: 600px; margin: 0 auto; padding: 26px 32px 30px; border-radius: var(--r-md); background: var(--surface); font-size: 16px; line-height: 25px; overflow-wrap: anywhere; } .sheet > * + * { margin-top: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: 15px; } .brand svg { width: 28px; height: 28px; border-radius: 5px; background: var(--primary); color: var(--on-primary); }
+  .sheet h2 { font-size: 22px; line-height: 29px; font-weight: var(--fw-strong); letter-spacing: -.014em; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; } .facts th, .facts td { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .facts tr:last-child > * { border-bottom: 1px solid var(--line); } .facts th { width: 32%; padding-right: 12px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .fake { display: inline-block; padding: 10px 20px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .lock { position: relative; border-radius: 6px; cursor: not-allowed; } .lock.is-told { outline: 1px solid var(--line-press); outline-offset: 6px; } .why { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .part { display: grid; gap: 4px; margin-inline: -14px; padding: 8px 14px 10px; border: 1px dashed var(--line-field); border-radius: 8px; } .part:hover { background: var(--wash-1); } .part:focus-within { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--surface); } .part.is-over { border-color: var(--bad); }
+  .part__top { display: flex; align-items: center; gap: var(--sp-2); min-height: 28px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .part__top label { color: var(--accent); font-weight: var(--fw-medium); } .part__top .n { margin-left: auto; font-variant-numeric: tabular-nums; } .part.is-over .n { color: var(--bad); } .part__top .ui-btn { margin-right: -8px; }
+  .part textarea { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; resize: none; outline: 0; overflow: hidden; field-sizing: content; min-height: 25px; } .part textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { .frame { margin-inline: calc(-1 * var(--sp-4)); padding: var(--sp-4) 0; border-radius: 0; } .sheet { padding: 20px 26px 26px; border-radius: 0; } .part__top { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-popover="test">Send a test</button></div>
+    <p class="ui-pagehead__lead">You can change the three parts with a dashed line. The rest is filled in from the booking.</p>
+  </header>
+  <div class="frame"><article class="sheet" id="sheet"></article></div>
+  <div class="ui-savebar" id="bar" hidden><p>Not saved. The next reminders go out tomorrow at 9:00 am.</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+</main>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const w = WHO[0], MARK = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 0 2 1 3 2 3 2-2 2-4 1-7z"/></svg>';
+const PART = { hello: { n: 'Greeting', max: 60, first: 'Hi there,', now: 'Hi, this is Imogen from Coburn Heating.', ph: 'No greeting' }, note: { n: 'Your note', max: 240, first: '', now: 'Please keep the space around the heater clear. The dog is welcome, but not in the same room.', ph: 'Add a note, such as where to park. Left empty, the email has no gap here.' }, end: { n: 'Sign-off', max: 80, first: 'Coburn Heating and Cooling', now: 'See you soon,\nImogen and the team at Coburn Heating', ph: 'No sign-off' } };
+let saved = Object.fromEntries(Object.entries(PART).map(([k, p]) => [k, p.now])), now = { ...saved };
+const part = (k) => `<div class="part" data-k="${k}"><div class="part__top"><label for="p-${k}">${PART[k].n}</label><span class="n" id="n-${k}"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-first="${k}">Use original</button></div><textarea id="p-${k}" rows="1" placeholder="${PART[k].ph}" aria-describedby="n-${k}"></textarea></div>`;
+const lock = (why, html) => `<div class="lock" data-why="${why}">${html}</div>`;
+$('#sheet').innerHTML = `<div class="brand">${MARK}<span>Coburn Heating and Cooling</span></div>${part('hello')}
+  ${lock('The day, time and people come from the booking. Change them there.', `<h2>Your visit is on ${w.Day}</h2><table class="facts" style="margin-top:14px"><tbody><tr><th scope="row">Time</th><td>${w['Time window']}</td></tr><tr><th scope="row">Who comes</th><td>${w.Technician}</td></tr><tr><th scope="row">For</th><td>${w.Service[0].toUpperCase() + w.Service.slice(1)}</td></tr><tr><th scope="row">Where</th><td>${w.Address}</td></tr></tbody></table>`)}
+  ${part('note')}${lock('Without this button customers cannot change the day, so it stays.', '<span class="fake">Change or cancel the visit</span>')}${part('end')}`;
+const grow = (t) => { if (!CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; } };
+const over = () => Object.keys(PART).find((k) => now[k].length > PART[k].max);
+function tell() {
+  Object.keys(PART).forEach((k) => { const n = now[k].length, m = PART[k].max, box = $(`[data-k=${k}]`), out = n > m; box.classList.toggle('is-over', out); $(`#n-${k}`).textContent = out ? `${n - m} too many` : n > m * .75 || document.activeElement?.id === `p-${k}` ? `${n} of ${m}` : ''; $(`#p-${k}`).setAttribute('aria-invalid', out); $(`[data-first=${k}]`).hidden = now[k] === PART[k].first; });
+  $('#bar').hidden = !Object.keys(now).some((k) => now[k] !== saved[k]);
+}
+const load = () => { Object.keys(PART).forEach((k) => { const t = $(`#p-${k}`); t.value = now[k]; grow(t); }); tell(); };
+$('#sheet').addEventListener('input', (e) => { const k = e.target.closest('.part')?.dataset.k; if (!k) return; now[k] = e.target.value; grow(e.target); tell(); });
+$('#sheet').addEventListener('focusin', tell); $('#sheet').addEventListener('focusout', () => queueMicrotask(tell));
+$('#sheet').addEventListener('click', (e) => {
+  const f = e.target.closest('[data-first]'); if (f) { const t = $(`#p-${f.dataset.first}`); t.focus(); t.select(); document.execCommand(PART[f.dataset.first].first ? 'insertText' : 'delete', false, PART[f.dataset.first].first); return; }
+  const p = e.target.closest('.part'); if (p && e.target.tagName !== 'TEXTAREA') return $('textarea', p).focus();
+  const l = e.target.closest('.lock'); $$('.lock.is-told').forEach((x) => { x.classList.remove('is-told'); $('.why', x).remove(); }); if (l) { l.classList.add('is-told'); l.insertAdjacentHTML('beforeend', `<p class="why">${ui.icon('lock', 'sm')}<span>${l.dataset.why}</span></p>`); ui.say(l.dataset.why); }
+});
+$('#save').onclick = () => { const o = over(); if (o) { $(`#p-${o}`).focus(); return ui.say(`${PART[o].n} is ${now[o].length - PART[o].max} characters too long`); } const was = saved; saved = { ...now }; tell(); $('#p-note').focus({ preventScroll: true }); ui.toast('Saved. Tomorrow’s 12 reminders use the new words.', { action: 'Undo', onAction() { saved = was; now = { ...was }; load(); } }); };
+$('#drop').onclick = () => { now = { ...saved }; load(); $('#p-note').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; testBox();
+  if (s === 'original-words') { Object.keys(PART).forEach((k) => { now[k] = PART[k].first; }); saved = { ...now }; }
+  if (s === 'note-too-long') now.note = `${now.note} Our van is 2.6 metres high, so please tell us before Wednesday if your driveway or garage has a lower gate, a chain, a code or anything else in front of it that we should know about.`;
+  if (s === 'edited') now.note = 'Please park your own car on the street. We need the driveway for about an hour.';
+  load(); if (s === 'locked-part-pressed') queueMicrotask(() => $('.lock').click()); });
+</script>
+</body>
+</html>

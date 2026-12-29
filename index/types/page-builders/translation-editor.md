@@ -90,3 +90,4 @@ One column: the original above, the field under it. The tabs scroll sideways. Tw
 - [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md): Let someone read in their language, with the right country, currency and time zone.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change or add many values right in the table, and know that they are saved.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.

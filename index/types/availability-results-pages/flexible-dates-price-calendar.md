@@ -91,6 +91,7 @@ The search folds into one row, “Sydney to Hobart, Any day in February, 2 trave
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
 
 ## Tested by agents, not by people
 

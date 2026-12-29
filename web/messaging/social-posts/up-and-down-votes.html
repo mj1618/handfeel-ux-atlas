@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Up and down votes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 36px; align-items: start; max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+  .stage > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+  .form { margin: 0; min-width: 0; } .form > figcaption { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-wrap: anywhere; }
+  .post__by { display: flex; align-items: center; gap: 10px; min-width: 0; } .post__by > .ui-two { flex: 1; min-width: 0; } .post__by > .ui-btn { margin: -4px -8px -4px 0; color: var(--text-muted); }
+  .post__by a { display: inline-block; padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; } .post__by a:hover { text-decoration: underline; }
+  .post__text { margin: 0; font-size: 15px; line-height: 23px; white-space: pre-line; text-wrap: pretty; } .post__text.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  .post__text--big { font-size: var(--fs-16); line-height: 25px; }
+  .post__more { justify-self: start; margin-top: -8px; }
+  .post__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 -10px; } .post__foot .ui-btn:not(.ui-btn--primary) { color: var(--text-muted); font-variant-numeric: tabular-nums; } .post__foot .is-end { margin-left: auto; }
+  .like[aria-pressed="true"], .save[aria-pressed="true"] { color: var(--accent) !important; } .like[aria-pressed="true"]:not(:hover), .save[aria-pressed="true"]:not(:hover) { background: none; } .like[aria-pressed="true"] .ui-icon, .save[aria-pressed="true"] .ui-icon { fill: currentColor; } .like[aria-pressed="true"].is-new .ui-icon { animation: pop var(--dur-3) var(--ease-spring); }
+  @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.2); } }
+  .like b, .n { font-weight: inherit; min-width: 1ch; }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 0 10px; border-top: 1px solid var(--line); } .thread .ui-comment__body { margin: 0; }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-lg); height: auto; max-height: 140px; padding-block: 7px; resize: none; field-sizing: content; }
+  .edit { display: grid; gap: 10px; } .edit .ui-textarea { width: 100%; min-height: 96px; field-sizing: content; } .edit > div { display: flex; gap: 8px; justify-content: flex-end; }
+  .gone { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-muted); } .gone p { flex: 1; margin: 0; }
+  .people { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 10px; padding: 7px 0; min-width: 0; }
+  /* drawn pictures */
+  .sc { display: block; width: 100%; height: 100%; --m: light-dark(var(--surface), color-mix(in oklab, var(--text) 78%, var(--surface))); --ink: light-dark(var(--text), var(--bg)); --wall: color-mix(in oklab, var(--c3) 13%, var(--m)); --wall2: color-mix(in oklab, var(--c3) 24%, var(--m)); --floor: color-mix(in oklab, var(--c4) 20%, var(--m)); --box: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 48%, var(--m)); --box2: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 64%, var(--m)); --box3: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 34%, var(--m)); --blue: color-mix(in oklab, var(--c1) 62%, var(--m)); --blue2: color-mix(in oklab, var(--c1) 30%, var(--m)); --green: color-mix(in oklab, var(--c3) 62%, var(--m)); --paper: color-mix(in oklab, var(--c4) 4%, var(--m)); --dark: color-mix(in oklab, var(--ink) 72%, var(--m)); --mid: color-mix(in oklab, var(--ink) 26%, var(--m)); }
+  @media (max-width: 859px) { .stage { grid-template-columns: minmax(0, 1fr); max-width: 640px; padding: 20px 16px 40px; gap: 24px; } }
+  @media (max-width: 639px) { .post { padding-inline: 16px; } .post__foot { gap: 0; } .post__foot .ui-btn { min-height: 44px; padding-inline: 10px; } }
+  .q { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .q__top { padding: 18px 20px 14px; } .q__top h1 { margin: 0 0 4px; font-size: var(--fs-20); line-height: 27px; } .q__top p { margin: 0; }
+  .sortbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px 8px 20px; border-top: 1px solid var(--line); background: var(--surface-2); min-height: 48px; }
+  .ans { list-style: none; margin: 0; padding: 0; } .ans > li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; padding: 16px 20px 16px 12px; border-top: 1px solid var(--line); } .ans p { margin: 0 0 8px; line-height: 22px; } .ans li.is-low { grid-template-columns: minmax(0, 1fr); padding: 6px 12px 6px 20px; }
+  .vote { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; } .vote b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; min-width: 3ch; text-align: center; } .vote .ui-btn { color: var(--text-muted); } .vote .ui-btn[aria-pressed="true"] { color: var(--on-primary); background: var(--primary); } .vote .ui-btn[aria-disabled="true"] { color: var(--text-muted); background: none; }
+  .vote--row { flex-direction: row; border: 1px solid var(--line-press); border-radius: 999px; padding: 2px; } .vote--row .ui-btn { border-radius: 50%; }
+  .who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); }
+  .kinds { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .kinds > div { display: flex; align-items: center; gap: 16px; padding: 16px 20px; min-width: 0; } .kinds > div + div { border-top: 1px solid var(--line); } .kinds .ui-two { flex: 1; } .kinds > div > span:last-child { flex: none; } .kinds .ui-btn { font-variant-numeric: tabular-nums; }
+  .up[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 639px) { .q__top { padding-inline: 16px; } .ans > li { gap: 8px; padding-inline: 6px 16px; } .vote .ui-btn, .up { min-width: 44px; min-height: 44px; } .kinds > div { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div><section class="q" aria-label="Question and answers"><div class="q__top"><h1>How do you stop returns from getting mixed up with new orders?</h1><p class="ui-small ui-muted">Asked by Tess Lindqvist, yesterday. <span id="total"></span></p></div>
+    <div class="sortbar"><span class="ui-segment" role="group" aria-label="Order of the answers"><button aria-pressed="true" data-value="best">Best first</button><button aria-pressed="false" data-value="new">Newest first</button></span><button class="ui-btn ui-btn--sm" id="again" hidden>Put in order again</button></div>
+    <ol class="ans" id="ans"></ol></section></div>
+  <div><figure class="form"><figcaption>Other usual forms</figcaption><div class="kinds" id="kinds"></div></figure></div>
+</main>
+<script>
+const el = id => document.getElementById(id), esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const P = {
+  imogen: { n: 'Imogen Kerr', i: 'IK', c: 1, r: 'Owner, Harrow Street' },
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, r: 'Operations lead, Pellrowe Supplies' },
+  malik: { n: 'Malik Osei', i: 'MO', c: 2, r: 'Warehouse manager, Brightside Trading' },
+  tess: { n: 'Tess Lindqvist', i: 'TL', c: 3, r: 'Customer care, Harrow Street' },
+  jonah: { n: 'Jonah Featherstonehaugh-Whitcombe', i: 'JF', c: 4, r: 'Regional purchasing coordinator, Whitcombe and Daughters' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 6, r: 'Online shop, Bellbird Office' } };
+const count = n => n < 10000 ? n.toLocaleString('en-AU') : n < 1e6 ? Math.floor(n / 100) / 10 + 'K' : Math.floor(n / 1e5) / 10 + 'M';
+const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${p.i}</span>`;
+const LIKERS = ['malik', 'mei', 'tess', 'jonah', 'priya'];
+const posts = new Map(), LONG = `We moved the packing table next to the door last Monday. It saves about two minutes per order, because nobody walks back for tape and labels any more.
+
+What we did:
+1. Timed 20 orders before the move and 20 after.
+2. Put boxes, tape and labels within one arm's reach.
+3. Kept one shelf only for orders that wait for a part.
+
+The third one was the surprise. Waiting orders used to stand on the table, and twice a week one of them went out half empty. That has not happened since.
+
+If you want to try it, start with the timing. We were sure that the printer was the slow part, and it was the walk to the tape. I am happy to share the floor plan.`;
+const TALK = () => [{ p: 'malik', t: '1 h', x: 'Did you keep the printer on the same table? Ours shakes when somebody tapes a box.' }, { p: 'priya', t: '48 min', x: 'It is on a small shelf above. No shaking since.' }];
+/* ---- one post ---- */
+function byline(o) {
+  const p = P[o.by];
+  return `<header class="post__by">${face(p)}<span class="ui-two"><span><a href="#who" data-do="who"><b>${esc(p.n)}</b></a></span><small>${o.failed ? 'Not posted yet' : `<time title="${o.full || 'Mon 28 Dec 2026, 12:10 pm'}">${o.when || '2 h ago'}</time>${o.edited ? ', edited' : ''} · ${esc(p.r)}`}</small></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="menu" aria-haspopup="menu" aria-label="More about this post by ${esc(p.n)}">${ic('more')}</button></header>`;
+}
+const textPart = o => o.text ? `<p class="post__text ${o.big ? 'post__text--big' : ''} ${o.text.length > 380 && !o.open ? 'is-cut' : ''}" id="t-${o.id}">${esc(o.text)}</p>${o.text.length > 380 ? `<button class="ui-btn ui-btn--link post__more" data-do="more" aria-expanded="${!!o.open}" aria-controls="t-${o.id}">${o.open ? 'Show less' : 'Show more'}</button>` : ''}` : '';
+const likeBtn = o => `<button class="ui-btn ui-btn--ghost like" data-do="like" aria-pressed="${!!o.liked}" aria-label="Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}">${ic('heart')}<b>${o.likes ? count(o.likes) : 'Like'}</b></button>`;
+function foot(o) {
+  if (o.failed) return `<div class="post__foot" style="margin:0 0 8px;gap:8px"><span class="ui-small" style="color:var(--bad);flex:1;min-width:140px">${o.why || 'No connection when you pressed Post.'}</span><button class="ui-btn" data-do="edit">Edit</button><button class="ui-btn ui-btn--primary" data-do="retry">Try again</button></div>`;
+  return `<div class="post__foot">${likeBtn(o)}<button class="ui-btn ui-btn--ghost" data-do="talk" aria-expanded="${!!o.talking}" aria-label="Comments, ${o.talk.length}">${ic('chat')}<b class="n">${o.talk.length || 'Comment'}</b></button>${o.share === false ? '' : `<button class="ui-btn ui-btn--ghost" data-do="share">${ic(o.repost ? 'refresh' : 'send')}<span>${o.repost ? 'Repost' : 'Share'}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon is-end save" data-do="save" aria-pressed="${!!o.saved}" aria-label="Save for later">${ic('bookmark')}</button></div>`;
+}
+const comment = c => `<div class="ui-comment">${face(P[c.p], 'ui-avatar--sm')}<div class="ui-comment__head"><b>${esc(P[c.p].n)}</b><time>${c.t}</time></div><p class="ui-comment__body">${esc(c.x)}</p></div>`;
+const talkPart = o => `<section class="thread" aria-label="Comments" ${o.talking ? '' : 'hidden'}><div class="thread" style="padding:0;border:0" data-list>${o.talk.map(comment).join('')}</div>
+  <form class="answer">${face(P.imogen, 'ui-avatar--sm')}<textarea class="ui-textarea" rows="1" placeholder="Add a comment" aria-label="Add a comment"></textarea><button class="ui-btn ui-btn--lg" type="submit">Send</button></form></section>`;
+function inside(o) {
+  const media = o.media ? o.media(o) : '';
+  return byline(o) + (o.mediaFirst ? media + (o.failed ? '' : foot(o)) + textPart(o) : textPart(o) + media + foot(o)) + (o.failed ? '' : talkPart(o));
+}
+function put(where, o) {
+  o = Object.assign({ likes: 0, talk: [] }, o); posts.set(o.id, o);
+  const a = document.createElement('article'); a.className = 'post'; a.id = 'p-' + o.id; a.dataset.id = o.id; a.setAttribute('aria-label', 'Post by ' + P[o.by].n); a.innerHTML = inside(o);
+  (typeof where === 'string' ? el(where) : where).append(a); return a;
+}
+const redraw = o => { const a = el('p-' + o.id); a.innerHTML = inside(o); return a; };
+let online = true; const fails = () => !online, clear = () => { online = !['offline', 'failed'].includes(ui.state); posts.clear(); document.querySelectorAll('.form > .post, .form > .gone').forEach(x => x.remove()); };
+function setLike(o, on, btn) {
+  if (o.liked === on) return; o.liked = on; o.likes += on ? 1 : -1;
+  btn.setAttribute('aria-pressed', on); btn.classList.toggle('is-new', on);
+  btn.setAttribute('aria-label', `Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}`);
+  const b = btn.querySelector('b'); if (b) b.textContent = o.likes ? count(o.likes) : 'Like';
+}
+function pressLike(o, btn) {
+  const on = !o.liked; setLike(o, on, btn); clearTimeout(o.wait);
+  if (fails()) o.wait = setTimeout(() => { setLike(o, !on, btn); ui.toast(on ? 'Your like was not saved. You are offline.' : 'Your like is still there. You are offline.', { kind: 'bad', action: 'Try again', onAction() { online = true; setLike(o, on, btn); btn.focus(); } }); }, 900);
+}
+function swap(o, words, done) {
+  const a = el('p-' + o.id), g = document.createElement('div'); g.className = 'gone'; g.innerHTML = `<p>${words}</p><button class="ui-btn ui-btn--ghost">Undo</button>`;
+  a.replaceWith(g); g.querySelector('button').onclick = () => { g.replaceWith(a); a.querySelector('[data-do="menu"]').focus(); }; g.querySelector('button').focus(); ui.say(words); if (done) done();
+}
+function editPost(o) {
+  const a = el('p-' + o.id), f = document.createElement('form'); f.className = 'edit';
+  f.innerHTML = `<textarea class="ui-textarea" aria-label="Text of your post">${esc(o.text)}</textarea><div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">${o.failed ? 'Post' : 'Save'}</button></div>`;
+  a.querySelector('.post__text').replaceWith(f); a.querySelectorAll('.post__more,.post__foot').forEach(x => x.hidden = true);
+  const t = f.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const back = () => redraw(o).querySelector('[data-do="menu"]').focus();
+  f.querySelector('button').onclick = back; f.onkeydown = e => { if (e.key === 'Escape') back(); };
+  f.onsubmit = e => { e.preventDefault(); if (!t.value.trim()) { t.focus(); return; } const was = o.failed; o.text = t.value.trim(); if (was) { o.failed = false; o.when = 'Just now'; } else o.edited = true; back(); ui.toast(was ? 'Posted' : 'Saved', { kind: 'good' }); };
+}
+/* ---- menu, one for all posts ---- */
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="postmenu" popover aria-label="This post"></div>
+<div class="ui-popover ui-popover--sheet" id="likers" popover aria-label="People who like this"></div>`);
+let menuFor = null;
+const item = (k, i, w, d) => `<button class="ui-menu__item ${d ? 'ui-menu__item--danger' : ''}" role="menuitem" data-m="${k}">${ic(i)}<span>${w}</span></button>`;
+function openMenu(o, btn) {
+  menuFor = o; const first = P[o.by].n.split(' ')[0];
+  el('postmenu').innerHTML = o.by === 'imogen'
+    ? item('edit', 'edit', 'Edit') + item('copy', 'link', 'Copy link') + '<div class="ui-menu__sep"></div>' + item('del', 'trash', 'Delete post', 1)
+    : (o.likes ? item('likers', 'heart', 'See who likes this') : '') + item('copy', 'link', 'Copy link') + item('hide', 'eye-off', 'Hide this post') + item('mute', 'bell-off', `Mute ${esc(first)}`) + '<div class="ui-menu__sep"></div>' + item('report', 'flag', 'Report to the community team', 1);
+  ui.show(el('postmenu'), btn, { align: 'end' });
+}
+function showLikers(o, by) {
+  const names = LIKERS.filter(k => k !== o.by).slice(0, 4), rest = o.likes - (o.liked ? 1 : 0) - names.length, row = (p, me) => `<li>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${me ? 'You' : esc(p.n)}</span><small>${esc(p.r)}</small></span></li>`;
+  el('likers').innerHTML = `<h3 class="ui-heading" style="margin:0 0 6px"><span>${count(o.likes)} ${o.likes === 1 ? 'like' : 'likes'}</span></h3><ul class="people">${o.liked ? row(P.imogen, 1) : ''}${names.map(k => row(P[k])).join('')}</ul>${rest > 0 ? `<p class="ui-small ui-muted" style="margin:8px 0 0">and ${count(rest)} more</p>` : ''}`;
+  el('likers').tabIndex = -1; ui.show(el('likers'), by, { width: 300 });
+}
+el('postmenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const o = menuFor, k = b.dataset.m, btn = el('p-' + o.id).querySelector('[data-do="menu"]'); ui.hide(el('postmenu'));
+  if (k === 'edit') editPost(o); if (k === 'copy') ui.toast('Link copied');
+  if (k === 'likers') showLikers(o, btn);
+  if (k === 'hide') swap(o, 'You will not see this post again.'); if (k === 'mute') swap(o, `${esc(P[o.by].n)} is muted. They are not told.`);
+  if (k === 'report') swap(o, 'Reported. The community team looks at it within a day.'); if (k === 'del') swap(o, 'Your post is deleted.');
+});
+const act = {
+  like: pressLike, menu: openMenu, edit: editPost,
+  more(o, b) { o.open = !o.open; const t = el('t-' + o.id); t.classList.toggle('is-cut', !o.open); b.textContent = o.open ? 'Show less' : 'Show more'; b.setAttribute('aria-expanded', o.open); if (!o.open) el('p-' + o.id).scrollIntoView({ block: 'nearest' }); },
+  talk(o, b) { o.talking = !o.talking; const s = b.closest('.post').querySelector('section.thread'); s.hidden = !o.talking; b.setAttribute('aria-expanded', o.talking); if (o.talking) s.querySelector('textarea').focus(); },
+  save(o, b) { o.saved = !o.saved; b.setAttribute('aria-pressed', o.saved); ui.toast(o.saved ? 'Saved for later' : 'No longer saved'); },
+  share() { ui.toast('Link copied', { kind: 'good' }); },
+  who(o) { ui.toast(`Opens the page of ${P[o.by].n}`); },
+  retry(o, b) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (fails()) { online = true; b.focus(); ui.toast('Still no connection. Your text is kept.', { kind: 'bad' }); return; } o.failed = false; o.when = 'Just now'; redraw(o).querySelector('.like').focus(); ui.toast('Posted', { kind: 'good' }); }, 700); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); const a = b.closest('.post'); if (act[b.dataset.do]) act[b.dataset.do](a && posts.get(a.dataset.id), b, e); });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.answer'); if (!f) return; e.preventDefault(); const t = f.querySelector('textarea'), o = posts.get(f.closest('.post').dataset.id), x = t.value.trim(); if (!x) { t.focus(); return; }
+  if (fails()) { online = true; ui.toast('Your comment was not sent. It is still in the box.', { kind: 'bad' }); return; }
+  const c = { p: 'imogen', t: 'Just now', x }; o.talk.push(c); f.previousElementSibling.insertAdjacentHTML('beforeend', comment(c)); t.value = ''; t.focus();
+  const b = f.closest('.post').querySelector('[data-do="talk"]'); b.querySelector('b').textContent = o.talk.length; b.setAttribute('aria-label', 'Comments, ' + o.talk.length); ui.say('Comment sent');
+});
+document.addEventListener('keydown', e => { if (e.target.matches('.answer textarea') && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
+const DATA = () => [
+  { id: 'r1', by: 'priya', x: 'Give them another door. Returns arrive at the side table, get a red sticker, and only leave it when somebody has opened them.', s: 38, m: 0, age: 1, t: '18 h ago' },
+  { id: 'r2', by: 'malik', x: 'One hour a day only for returns, after the last courier. Until then they stay in the cage.', s: 21, m: 0, age: 2, t: '15 h ago' },
+  { id: 'r3', by: 'imogen', x: 'We scan them on arrival, so the order is marked as returned before anybody touches the box.', s: 20, m: 0, age: 3, t: '9 h ago' },
+  { id: 'r4', by: 'mei', x: 'Number the return labels from 9000. You see at once that it is not an order.', s: 4, m: 0, age: 4, t: '40 min ago', fresh: true },
+  { id: 'r5', by: 'jonah', x: 'Just do not accept returns.', s: -7, m: 0, age: 5, t: '12 h ago' }];
+let list, order = 'best', closed = false, shown = new Set(), wait2 = {};
+const score = r => `${r.s < 0 ? '−' : ''}${count(Math.abs(r.s))}`;
+const votes = (r, row) => `<span class="vote ${row ? 'vote--row' : ''}" role="group" aria-label="Vote on this answer"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-v="1" aria-pressed="${r.m === 1}" aria-label="Vote up" ${r.by === 'imogen' || closed ? 'aria-disabled="true"' : ''}>${ic('arrow-up')}</button><b aria-label="Score ${r.s}">${score(r)}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-v="-1" aria-pressed="${r.m === -1}" aria-label="Vote down" ${r.by === 'imogen' || closed ? 'aria-disabled="true"' : ''}>${ic('arrow-down')}</button></span>`;
+const sorted = () => [...list].sort((a, b) => order === 'best' ? b.s - a.s || a.age - b.age : ['r4', 'r3', 'r5', 'r2', 'r1'].indexOf(a.id) - ['r4', 'r3', 'r5', 'r2', 'r1'].indexOf(b.id));
+function drawList() {
+  el('ans').innerHTML = sorted().map(r => r.s <= -5 && !shown.has(r.id) ? `<li class="is-low" data-r="${r.id}"><span class="who"><span style="flex:1;min-width:150px">Folded away: score ${score(r)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-low>Show answer</button></span></li>`
+    : `<li data-r="${r.id}">${votes(r)}<div><p>${esc(r.x)}</p><span class="who">${face(P[r.by], 'ui-avatar--xs')}<span>${r.by === 'imogen' ? 'You' : esc(P[r.by].n)}, ${r.t}</span></span></div></li>`).join('');
+  el('again').hidden = true; el('total').textContent = `${list.length} answers`;
+}
+function cast(r, v, host) {
+  const was = r.m, now = was === v ? 0 : v; r.s += now - was; r.m = now;
+  host.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === r.m)); const b = host.querySelector('b'); b.textContent = score(r); b.setAttribute('aria-label', 'Score ' + r.s); ui.say(`Score ${r.s}`);
+  return () => { r.s += was - now; r.m = was; host.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === r.m)); b.textContent = score(r); };
+}
+el('ans').addEventListener('click', e => {
+  const li = e.target.closest('li'), r = list.find(r => r.id === li.dataset.r); if (e.target.closest('[data-low]')) { shown.add(r.id); drawList(); el('ans').querySelector(`[data-r="${r.id}"] button`).focus(); return; }
+  const b = e.target.closest('[data-v]'); if (!b) return; if (closed) { ui.toast('Voting has ended. The question was closed on Sunday.'); return; } if (r.by === 'imogen') { ui.toast('You cannot vote on your own answer'); return; }
+  const back = cast(r, +b.dataset.v, li); const check = () => { el('again').hidden = order !== 'best' || sorted().map(x => x.id).join() === [...el('ans').children].map(x => x.dataset.r).join(); }; check();
+  if (!online) { clearTimeout(wait2[r.id]); wait2[r.id] = setTimeout(() => { back(); check(); ui.toast('Your vote was not saved. You are offline.', { kind: 'bad', action: 'Try again', onAction() { online = true; cast(r, +b.dataset.v, li); check(); } }); }, 900); }
+});
+el('again').onclick = () => { drawList(); document.querySelector('.ui-segment [aria-pressed="true"]').focus(); ui.say('In order again'); };
+document.querySelector('.ui-segment').addEventListener('ui:change', e => { order = e.detail.value; drawList(); });
+const K = { side: { id: 'k', by: 'malik', s: 142, m: 0 }, up: { s: 57, on: false } };
+function drawKinds() {
+  el('kinds').innerHTML = `<div id="k1"><span class="ui-two ui-two--wrap"><span>In one row</span><small>Under a post, where height is short</small></span>${votes(K.side, 1)}</div>
+  <div><span class="ui-two ui-two--wrap"><span>Up only</span><small>For requests and helpful answers</small></span><span><button class="ui-btn up" id="k2" aria-pressed="${K.up.on}" aria-label="Vote up, ${K.up.s}">${ic('arrow-up')}<b class="n">${K.up.s}</b></button></span></div>
+  <div><span class="ui-two ui-two--wrap"><span>Score kept back</span><small>Shows after one hour or your vote, so nobody follows the crowd</small></span><span id="k3">${votes({ id: 'k3', by: 'mei', s: 0, m: 0 }, 1)}</span></div>
+  <div><span class="ui-two ui-two--wrap"><span>Your own answer</span><small>The score shows, the arrows do not answer</small></span>${votes({ id: 'k4', by: 'imogen', s: 20, m: 0 }, 1)}</div>`;
+  const h = el('k3').querySelector('b'); h.textContent = '•'; h.setAttribute('aria-label', 'Score not shown yet');
+}
+const hid = { by: 'mei', s: 9, m: 0 };
+el('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'k2') { K.up.on = !K.up.on; K.up.s += K.up.on ? 1 : -1; b.setAttribute('aria-pressed', K.up.on); b.setAttribute('aria-label', 'Vote up, ' + K.up.s); b.querySelector('b').textContent = K.up.s; return; }
+  if (b.getAttribute('aria-disabled')) { ui.toast('You cannot vote on your own answer'); return; } cast(b.closest('#k3') ? hid : K.side, +b.dataset.v, b.closest('.vote')); });
+document.addEventListener('ui:state', () => { const s = ui.state; online = s !== 'failed'; closed = s === 'closed'; list = DATA(); shown.clear(); drawList(); drawKinds();
+  if (s === 'voted') { const b = el('ans').querySelector('[data-r="r4"] [data-v="1"]'), r3 = el('ans').querySelector('[data-r="r2"] [data-v="-1"]'); b.click(); r3.click(); }
+  if (closed) document.querySelector('.q__top p').innerHTML = 'Asked by Tess Lindqvist. Voting ended on Sunday, the scores are final.'; if (s === 'failed') el('ans').querySelector('[data-r="r1"] [data-v="1"]').click(); });
+</script>
+</body>
+</html>

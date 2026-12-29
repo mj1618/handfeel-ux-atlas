@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live preview with a real customer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 1200px; } .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); align-items: start; } .two > section { display: grid; gap: var(--sp-4); }
+  #body { min-height: 372px; font-size: 15px; line-height: 23px; } .see { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); }
+  .for { display: flex; align-items: end; gap: var(--sp-2); } .for .ui-field { flex: 1; min-width: 0; }
+  .got { border-radius: 4px; background: var(--wash-accent); box-shadow: 0 0 0 2px var(--wash-accent); } .lost { border-bottom: 2px solid var(--warn); } .wrong { border-bottom: 2px solid var(--bad); }
+  .sms { display: grid; gap: var(--sp-2); justify-items: start; } .sms .ui-bubble { white-space: pre-line; font-size: 15px; line-height: 22px; } .only-phone { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .only-phone { display: flex; } .only-phone > button { flex: 1; } body:not(.is-see) .see, body.is-see .write { display: none !important; } .see { padding: 0; background: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-segment" id="way" role="group" aria-label="Sent by"><button aria-pressed="true" data-value="email">Email</button><button aria-pressed="false" data-value="text">Text</button></span></div>
+    <p class="ui-pagehead__lead">2 days before the visit at 9:00 am.</p>
+  </header>
+  <span class="ui-segment only-phone" id="side" role="group" aria-label="Show"><button aria-pressed="true" data-value="write">Write</button><button aria-pressed="false" data-value="see">See it</button></span>
+  <div class="two">
+    <section class="write" aria-label="Words">
+      <div class="ui-field" id="sub-f"><label class="ui-label" for="subject">Subject</label><input class="ui-input" id="subject"></div>
+      <div class="ui-field"><label class="ui-label" for="body">Message</label><textarea class="ui-textarea" id="body" aria-describedby="err size"></textarea>
+        <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="size" hidden></p></div>
+      <div><button class="ui-btn" type="button" data-ui-menu="fields"><i data-ui-icon="plus"></i>Insert field</button></div>
+    </section>
+    <section class="see" aria-label="As the customer gets it">
+      <div class="for"><div class="ui-field"><label class="ui-label" for="cust">As this customer gets it</label><div class="ui-combo" data-ui-combo id="who"><div class="ui-control"><input class="ui-input" id="cust"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="opts"></div></div></div>
+        <button class="ui-btn ui-btn--lg" type="button" id="next">Next</button></div>
+      <div id="out"></div>
+      <div class="ui-spread"><p class="ui-small ui-muted" id="note"></p><button class="ui-btn" type="button" data-ui-popover="test" data-ui-align="end">Send a test</button></div>
+    </section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p>Not saved. The next reminders go out tomorrow at 9:00 am.</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="fields" popover></div>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const SMS = 'Hi {First name}, {Technician} comes on {Day}, {Time window}. Somebody over 18 has to be home. Another day? Call {Our phone}. Coburn Heating';
+let saved = { subject: TEXT.subject, body: TEXT.body, sms: SMS }, now = { ...saved }, way = 'email', who = WHO[0], field = $('#body');
+const key = () => (way === 'email' ? 'body' : 'sms'), GAP = { 'First name': 'there', Technician: 'One of our team' };
+$('#opts').innerHTML = `<div class="ui-listbox__label">Tomorrow’s reminders</div>${WHO.map((w) => `<div class="ui-option" role="option" data-value="${w.id}" data-label="${esc(w['Full name'])}"${w === who ? ' aria-selected="true"' : ''}><span class="ui-two"><span>${esc(w['Full name'])}</span>${w.why ? `<small>${w.why}</small>` : ''}</span></div>`).join('')}`;
+let g = ''; $('#fields').innerHTML = Object.keys(FIELD).map((f) => `${FIELD[f].of !== g ? `<div class="ui-menu__label">${(g = FIELD[f].of)}</div>` : ''}<button class="ui-menu__item" type="button" data-f="${f}"><span>${f}</span></button>`).join('');
+const put = (t, w) => esc(t).replace(TOKEN, (all, f) => (!FIELD[f] ? `<span class="wrong">${all}</span>` : w[f] ? `<span class="got">${esc(w[f])}</span>` : `<span class="lost">${esc(GAP[f] || '')}</span>`));
+const plain = (t, w) => t.replace(TOKEN, (all, f) => (FIELD[f] ? w[f] || GAP[f] || '' : all));
+function see() {
+  $('#out').innerHTML = way === 'email' ? `<article class="mail"><div class="mail__head"><b>${put(now.subject, who) || '<span class="ui-muted">No subject</span>'}</b>Coburn Heating and Cooling, to ${who.mail || '<span class="lost">no email address</span>'}</div><div class="mail__body">${put(now.body, who).split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div></article>` : `<div class="sms"><div class="ui-bubble">${put(now.sms, who)}</div></div>`;
+  const miss = way === 'email' && !who.mail ? `${who['Full name']} has no email address and gets nothing. ` : '', gaps = ['First name', 'Technician'].filter((f) => !who[f] && (now.subject + now[key()]).includes(`{${f}}`));
+  $('#note').textContent = miss + (gaps.length ? `${gaps.join(' and ')} ${gaps.length > 1 ? 'are' : 'is'} empty, so it says “${gaps.map((f) => GAP[f]).join('” and “')}”.` : miss ? '' : 'The marked words come from the booking.');
+  const n = plain(now.sms, who).length; $('#size').hidden = way !== 'text'; $('#size').textContent = `${n} characters for ${who['First name'] || who['Full name']}. ${n > 160 ? `Sent and charged as ${Math.ceil(n / 153)} texts.` : 'One text, up to 160.'}`;
+  const bad = [...`${way === 'email' ? now.subject : ''}\n${now[key()]}`.matchAll(TOKEN)].map((m) => m[1]).find((f) => !FIELD[f]), like = bad && near(bad), e = $('#err');
+  if (e.dataset.bad !== (bad ?? '')) { e.dataset.bad = bad ?? ''; e.hidden = bad === undefined; if (bad !== undefined) e.lastElementChild.innerHTML = `“{${esc(bad)}}” is not a field. ${like ? `<button class="ui-link" type="button" id="fix">Change it to {${like}}</button>` : 'Take it out, or insert a field.'}`; $('#body').setAttribute('aria-invalid', bad !== undefined); const b = $('#fix'); if (b) b.onclick = () => { const f = $('#body').value.includes(`{${bad}}`) ? $('#body') : $('#subject'), i = f.value.indexOf(`{${bad}}`); f.focus(); f.setSelectionRange(i, i + bad.length + 2); document.execCommand('insertText', false, `{${like}}`); }; }
+  $('#bar').hidden = !Object.keys(saved).some((k) => saved[k] !== now[k]); return bad === undefined;
+}
+const load = () => { $('#subject').value = now.subject; $('#body').value = now[key()]; $('#sub-f').hidden = way !== 'email'; see(); };
+$('#subject').oninput = (e) => { now.subject = e.target.value; see(); }; $('#body').oninput = (e) => { now[key()] = e.target.value; see(); };
+[$('#subject'), $('#body')].forEach((f) => f.addEventListener('focus', () => { field = f; }));
+$('#fields').addEventListener('click', (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; ui.hide($('#fields')); setTimeout(() => { field.focus(); document.execCommand('insertText', false, `{${f}}`); }); });
+const pick = (w) => { who = w; $('#who').uiSet?.(w.id); see(); };
+$('#who').addEventListener('ui:change', (e) => { const w = WHO.find((x) => x.id === e.detail.value); if (w) { who = w; see(); } });
+$('#next').onclick = () => { pick(WHO[(WHO.indexOf(who) + 1) % WHO.length]); ui.say(`${who['Full name']}. ${$('#note').textContent}`); };
+$('#way').addEventListener('ui:change', (e) => { way = e.detail.value; field = $('#body'); load(); });
+$('#side').addEventListener('ui:change', (e) => document.body.classList.toggle('is-see', e.detail.value === 'see'));
+$('#save').onclick = () => { if (!see()) { $('#fix')?.focus(); return ui.say($('#err').textContent); } const was = saved; saved = { ...now }; see(); $('#body').focus({ preventScroll: true }); ui.toast('Saved. Tomorrow’s 12 reminders use the new words.', { action: 'Undo', onAction() { saved = was; now = { ...was }; load(); } }); };
+$('#drop').onclick = () => { now = { ...saved }; load(); $('#body').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; testBox();
+  if (s === 'text-message') { way = 'text'; $$('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'text')); }
+  if (s === 'unknown-field') now.body = now.body.replace('{First name}', '{Frist name}');
+  if (s === 'edited') now.body = now.body.replace('Somebody over 18 has to be home.', 'Somebody over 18 has to be home, and pets stay in another room.');
+  const w = { 'no-first-name': 1, 'long-name': 2, 'no-email': 3 }[s]; if (w) { who = WHO[w]; document.body.classList.add('is-see'); $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'see')); }
+  load(); queueMicrotask(() => $('#who').uiSet?.(who.id)); });
+</script>
+</body>
+</html>

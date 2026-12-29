@@ -89,8 +89,8 @@ The same screen. Bubbles up to 88% wide. Three dots beside every bubble open its
 - [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 - Alternative to [Chat message with files and photos](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/with-attachments.md) in Message composers: Photos and files stand above the text while they upload, and show in the conversation once sent.
+- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
 - Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
-- Alternative to [Read receipts](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/sent-and-read-marks.md) in Message actions, replies and read receipts: Ticks, words or small faces show whether your message was sent, delivered and read.
 
 ## Tested by agents, not by people
 

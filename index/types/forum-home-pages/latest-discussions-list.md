@@ -92,6 +92,7 @@ Same page. Views and faces go. A row is the title over two lines, then replies, 
 - [Categories with latest topics](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/categories-with-latest-topics.md): Boards stay at the left, the newest topics at the right; a board narrows the list.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md) in Feed pages: One text line per post with votes and answers, about 22 on a screen.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Recent topics table](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/recent-topics-table.md) in Team chat home pages: Topics from all channels in one table: who wrote, how many are unread, when.
 - Alternative to [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
 - Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md): A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 

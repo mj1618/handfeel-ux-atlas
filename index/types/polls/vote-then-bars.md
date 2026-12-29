@@ -86,4 +86,5 @@ The same card at full width. Rows are at least 44 px high, and long answers wrap
 - [Ranked choice poll](https://mj1618.github.io/handfeel-ui-library/index/types/polls/put-in-order.md): Press the choices in your order. If your first cannot win, your vote goes to your second.
 - [Surveys](https://mj1618.github.io/handfeel-ui-library/index/types/surveys.md): Ask people a set of questions, and get them to the end.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
+- Alternative to [Up and down votes](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/up-and-down-votes.md) in Social posts and likes: Two arrows and one score. The score decides the order of the answers.
 - Alternative to [Live audience poll](https://mj1618.github.io/handfeel-ui-library/index/types/polls/live-on-a-big-screen.md): People enter a code on their phone and vote. The bars grow on the big screen.

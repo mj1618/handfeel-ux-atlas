@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video post</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 36px; align-items: start; max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+  .stage > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+  .form { margin: 0; min-width: 0; } .form > figcaption { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-wrap: anywhere; }
+  .post__by { display: flex; align-items: center; gap: 10px; min-width: 0; } .post__by > .ui-two { flex: 1; min-width: 0; } .post__by > .ui-btn { margin: -4px -8px -4px 0; color: var(--text-muted); }
+  .post__by a { display: inline-block; padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; } .post__by a:hover { text-decoration: underline; }
+  .post__text { margin: 0; font-size: 15px; line-height: 23px; white-space: pre-line; text-wrap: pretty; } .post__text.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  .post__text--big { font-size: var(--fs-16); line-height: 25px; }
+  .post__more { justify-self: start; margin-top: -8px; }
+  .post__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 -10px; } .post__foot .ui-btn:not(.ui-btn--primary) { color: var(--text-muted); font-variant-numeric: tabular-nums; } .post__foot .is-end { margin-left: auto; }
+  .like[aria-pressed="true"], .save[aria-pressed="true"] { color: var(--accent) !important; } .like[aria-pressed="true"]:not(:hover), .save[aria-pressed="true"]:not(:hover) { background: none; } .like[aria-pressed="true"] .ui-icon, .save[aria-pressed="true"] .ui-icon { fill: currentColor; } .like[aria-pressed="true"].is-new .ui-icon { animation: pop var(--dur-3) var(--ease-spring); }
+  @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.2); } }
+  .like b, .n { font-weight: inherit; min-width: 1ch; }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 0 10px; border-top: 1px solid var(--line); } .thread .ui-comment__body { margin: 0; }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-lg); height: auto; max-height: 140px; padding-block: 7px; resize: none; field-sizing: content; }
+  .edit { display: grid; gap: 10px; } .edit .ui-textarea { width: 100%; min-height: 96px; field-sizing: content; } .edit > div { display: flex; gap: 8px; justify-content: flex-end; }
+  .gone { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-muted); } .gone p { flex: 1; margin: 0; }
+  .people { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 10px; padding: 7px 0; min-width: 0; }
+  /* drawn pictures */
+  .sc { display: block; width: 100%; height: 100%; --m: light-dark(var(--surface), color-mix(in oklab, var(--text) 78%, var(--surface))); --ink: light-dark(var(--text), var(--bg)); --wall: color-mix(in oklab, var(--c3) 13%, var(--m)); --wall2: color-mix(in oklab, var(--c3) 24%, var(--m)); --floor: color-mix(in oklab, var(--c4) 20%, var(--m)); --box: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 48%, var(--m)); --box2: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 64%, var(--m)); --box3: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 34%, var(--m)); --blue: color-mix(in oklab, var(--c1) 62%, var(--m)); --blue2: color-mix(in oklab, var(--c1) 30%, var(--m)); --green: color-mix(in oklab, var(--c3) 62%, var(--m)); --paper: color-mix(in oklab, var(--c4) 4%, var(--m)); --dark: color-mix(in oklab, var(--ink) 72%, var(--m)); --mid: color-mix(in oklab, var(--ink) 26%, var(--m)); }
+  @media (max-width: 859px) { .stage { grid-template-columns: minmax(0, 1fr); max-width: 640px; padding: 20px 16px 40px; gap: 24px; } }
+  @media (max-width: 639px) { .post { padding-inline: 16px; } .post__foot { gap: 0; } .post__foot .ui-btn { min-height: 44px; padding-inline: 10px; } }
+  .film { position: relative; margin: 0 -20px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--strong); color: var(--on-strong); } .film .sc { position: absolute; inset: 0; }
+  .film__hit { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; color: inherit; display: grid; place-items: center; } .film__hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .film__hit > span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--strong); } .film.is-on .film__hit > span { visibility: hidden; }
+  .film__cap { position: absolute; inset: auto 16px 58px; margin: 0; text-align: center; pointer-events: none; } .film__cap span { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--strong); font-size: 15px; line-height: 21px; text-wrap: balance; }
+  .film__bar { position: absolute; inset: auto 8px 8px; display: flex; align-items: center; gap: 2px; padding: 0 4px; border-radius: 8px; background: var(--strong); } .film__bar .ui-btn { color: inherit; } .film__bar .ui-btn:hover, .film__bar .ui-btn[aria-pressed="true"] { background: color-mix(in oklab, var(--on-strong) 20%, transparent); color: inherit; }
+  .film__bar input { flex: 1; min-width: 30px; height: 32px; margin: 0 8px; accent-color: var(--on-strong); cursor: pointer; } .film__time { font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 6px; }
+  .film__bar .cc { font-size: var(--fs-12); font-weight: var(--fw-strong); min-width: 36px; padding: 0 6px; }
+  .film__end { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; padding: 16px; text-align: center; background: color-mix(in oklab, var(--strong) 88%, transparent); } .film__end p { margin: 0; max-width: 32ch; } .film__end .ui-btn { color: var(--text); background: var(--surface); }
+  .film__sound { position: absolute; top: 10px; right: 10px; color: inherit; background: var(--strong); } .film__sound:hover { background: var(--strong); text-decoration: underline; }
+  .film:fullscreen { margin: 0; aspect-ratio: auto; }
+  @media (max-width: 639px) { .film { margin-inline: -16px; } .film__cap { inset-block-end: 64px; } .film__bar { padding: 0; } .film__bar input { margin: 0 4px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div><figure class="form" id="f1"><figcaption>Plays without sound while it is in view, with captions</figcaption></figure></div>
+  <div>
+    <figure class="form" id="f2"><figcaption>Waits for a press: autoplay is off, or motion is reduced</figcaption></figure>
+    <figure class="form" id="f3"><figcaption>Played to the end</figcaption></figure>
+  </div>
+</main>
+<script>
+const el = id => document.getElementById(id), esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const P = {
+  imogen: { n: 'Imogen Kerr', i: 'IK', c: 1, r: 'Owner, Harrow Street' },
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, r: 'Operations lead, Pellrowe Supplies' },
+  malik: { n: 'Malik Osei', i: 'MO', c: 2, r: 'Warehouse manager, Brightside Trading' },
+  tess: { n: 'Tess Lindqvist', i: 'TL', c: 3, r: 'Customer care, Harrow Street' },
+  jonah: { n: 'Jonah Featherstonehaugh-Whitcombe', i: 'JF', c: 4, r: 'Regional purchasing coordinator, Whitcombe and Daughters' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 6, r: 'Online shop, Bellbird Office' } };
+const count = n => n < 10000 ? n.toLocaleString('en-AU') : n < 1e6 ? Math.floor(n / 100) / 10 + 'K' : Math.floor(n / 1e5) / 10 + 'M';
+const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${p.i}</span>`;
+const LIKERS = ['malik', 'mei', 'tess', 'jonah', 'priya'];
+const posts = new Map(), LONG = `We moved the packing table next to the door last Monday. It saves about two minutes per order, because nobody walks back for tape and labels any more.
+
+What we did:
+1. Timed 20 orders before the move and 20 after.
+2. Put boxes, tape and labels within one arm's reach.
+3. Kept one shelf only for orders that wait for a part.
+
+The third one was the surprise. Waiting orders used to stand on the table, and twice a week one of them went out half empty. That has not happened since.
+
+If you want to try it, start with the timing. We were sure that the printer was the slow part, and it was the walk to the tape. I am happy to share the floor plan.`;
+const TALK = () => [{ p: 'malik', t: '1 h', x: 'Did you keep the printer on the same table? Ours shakes when somebody tapes a box.' }, { p: 'priya', t: '48 min', x: 'It is on a small shelf above. No shaking since.' }];
+/* ---- one post ---- */
+function byline(o) {
+  const p = P[o.by];
+  return `<header class="post__by">${face(p)}<span class="ui-two"><span><a href="#who" data-do="who"><b>${esc(p.n)}</b></a></span><small>${o.failed ? 'Not posted yet' : `<time title="${o.full || 'Mon 28 Dec 2026, 12:10 pm'}">${o.when || '2 h ago'}</time>${o.edited ? ', edited' : ''} · ${esc(p.r)}`}</small></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="menu" aria-haspopup="menu" aria-label="More about this post by ${esc(p.n)}">${ic('more')}</button></header>`;
+}
+const textPart = o => o.text ? `<p class="post__text ${o.big ? 'post__text--big' : ''} ${o.text.length > 380 && !o.open ? 'is-cut' : ''}" id="t-${o.id}">${esc(o.text)}</p>${o.text.length > 380 ? `<button class="ui-btn ui-btn--link post__more" data-do="more" aria-expanded="${!!o.open}" aria-controls="t-${o.id}">${o.open ? 'Show less' : 'Show more'}</button>` : ''}` : '';
+const likeBtn = o => `<button class="ui-btn ui-btn--ghost like" data-do="like" aria-pressed="${!!o.liked}" aria-label="Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}">${ic('heart')}<b>${o.likes ? count(o.likes) : 'Like'}</b></button>`;
+function foot(o) {
+  if (o.failed) return `<div class="post__foot" style="margin:0 0 8px;gap:8px"><span class="ui-small" style="color:var(--bad);flex:1;min-width:140px">${o.why || 'No connection when you pressed Post.'}</span><button class="ui-btn" data-do="edit">Edit</button><button class="ui-btn ui-btn--primary" data-do="retry">Try again</button></div>`;
+  return `<div class="post__foot">${likeBtn(o)}<button class="ui-btn ui-btn--ghost" data-do="talk" aria-expanded="${!!o.talking}" aria-label="Comments, ${o.talk.length}">${ic('chat')}<b class="n">${o.talk.length || 'Comment'}</b></button>${o.share === false ? '' : `<button class="ui-btn ui-btn--ghost" data-do="share">${ic(o.repost ? 'refresh' : 'send')}<span>${o.repost ? 'Repost' : 'Share'}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon is-end save" data-do="save" aria-pressed="${!!o.saved}" aria-label="Save for later">${ic('bookmark')}</button></div>`;
+}
+const comment = c => `<div class="ui-comment">${face(P[c.p], 'ui-avatar--sm')}<div class="ui-comment__head"><b>${esc(P[c.p].n)}</b><time>${c.t}</time></div><p class="ui-comment__body">${esc(c.x)}</p></div>`;
+const talkPart = o => `<section class="thread" aria-label="Comments" ${o.talking ? '' : 'hidden'}><div class="thread" style="padding:0;border:0" data-list>${o.talk.map(comment).join('')}</div>
+  <form class="answer">${face(P.imogen, 'ui-avatar--sm')}<textarea class="ui-textarea" rows="1" placeholder="Add a comment" aria-label="Add a comment"></textarea><button class="ui-btn ui-btn--lg" type="submit">Send</button></form></section>`;
+function inside(o) {
+  const media = o.media ? o.media(o) : '';
+  return byline(o) + (o.mediaFirst ? media + (o.failed ? '' : foot(o)) + textPart(o) : textPart(o) + media + foot(o)) + (o.failed ? '' : talkPart(o));
+}
+function put(where, o) {
+  o = Object.assign({ likes: 0, talk: [] }, o); posts.set(o.id, o);
+  const a = document.createElement('article'); a.className = 'post'; a.id = 'p-' + o.id; a.dataset.id = o.id; a.setAttribute('aria-label', 'Post by ' + P[o.by].n); a.innerHTML = inside(o);
+  (typeof where === 'string' ? el(where) : where).append(a); return a;
+}
+const redraw = o => { const a = el('p-' + o.id); a.innerHTML = inside(o); return a; };
+let online = true; const fails = () => !online, clear = () => { online = !['offline', 'failed'].includes(ui.state); posts.clear(); document.querySelectorAll('.form > .post, .form > .gone').forEach(x => x.remove()); };
+function setLike(o, on, btn) {
+  if (o.liked === on) return; o.liked = on; o.likes += on ? 1 : -1;
+  btn.setAttribute('aria-pressed', on); btn.classList.toggle('is-new', on);
+  btn.setAttribute('aria-label', `Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}`);
+  const b = btn.querySelector('b'); if (b) b.textContent = o.likes ? count(o.likes) : 'Like';
+}
+function pressLike(o, btn) {
+  const on = !o.liked; setLike(o, on, btn); clearTimeout(o.wait);
+  if (fails()) o.wait = setTimeout(() => { setLike(o, !on, btn); ui.toast(on ? 'Your like was not saved. You are offline.' : 'Your like is still there. You are offline.', { kind: 'bad', action: 'Try again', onAction() { online = true; setLike(o, on, btn); btn.focus(); } }); }, 900);
+}
+function swap(o, words, done) {
+  const a = el('p-' + o.id), g = document.createElement('div'); g.className = 'gone'; g.innerHTML = `<p>${words}</p><button class="ui-btn ui-btn--ghost">Undo</button>`;
+  a.replaceWith(g); g.querySelector('button').onclick = () => { g.replaceWith(a); a.querySelector('[data-do="menu"]').focus(); }; g.querySelector('button').focus(); ui.say(words); if (done) done();
+}
+function editPost(o) {
+  const a = el('p-' + o.id), f = document.createElement('form'); f.className = 'edit';
+  f.innerHTML = `<textarea class="ui-textarea" aria-label="Text of your post">${esc(o.text)}</textarea><div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">${o.failed ? 'Post' : 'Save'}</button></div>`;
+  a.querySelector('.post__text').replaceWith(f); a.querySelectorAll('.post__more,.post__foot').forEach(x => x.hidden = true);
+  const t = f.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const back = () => redraw(o).querySelector('[data-do="menu"]').focus();
+  f.querySelector('button').onclick = back; f.onkeydown = e => { if (e.key === 'Escape') back(); };
+  f.onsubmit = e => { e.preventDefault(); if (!t.value.trim()) { t.focus(); return; } const was = o.failed; o.text = t.value.trim(); if (was) { o.failed = false; o.when = 'Just now'; } else o.edited = true; back(); ui.toast(was ? 'Posted' : 'Saved', { kind: 'good' }); };
+}
+/* ---- menu, one for all posts ---- */
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="postmenu" popover aria-label="This post"></div>
+<div class="ui-popover ui-popover--sheet" id="likers" popover aria-label="People who like this"></div>`);
+let menuFor = null;
+const item = (k, i, w, d) => `<button class="ui-menu__item ${d ? 'ui-menu__item--danger' : ''}" role="menuitem" data-m="${k}">${ic(i)}<span>${w}</span></button>`;
+function openMenu(o, btn) {
+  menuFor = o; const first = P[o.by].n.split(' ')[0];
+  el('postmenu').innerHTML = o.by === 'imogen'
+    ? item('edit', 'edit', 'Edit') + item('copy', 'link', 'Copy link') + '<div class="ui-menu__sep"></div>' + item('del', 'trash', 'Delete post', 1)
+    : (o.likes ? item('likers', 'heart', 'See who likes this') : '') + item('copy', 'link', 'Copy link') + item('hide', 'eye-off', 'Hide this post') + item('mute', 'bell-off', `Mute ${esc(first)}`) + '<div class="ui-menu__sep"></div>' + item('report', 'flag', 'Report to the community team', 1);
+  ui.show(el('postmenu'), btn, { align: 'end' });
+}
+function showLikers(o, by) {
+  const names = LIKERS.filter(k => k !== o.by).slice(0, 4), rest = o.likes - (o.liked ? 1 : 0) - names.length, row = (p, me) => `<li>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${me ? 'You' : esc(p.n)}</span><small>${esc(p.r)}</small></span></li>`;
+  el('likers').innerHTML = `<h3 class="ui-heading" style="margin:0 0 6px"><span>${count(o.likes)} ${o.likes === 1 ? 'like' : 'likes'}</span></h3><ul class="people">${o.liked ? row(P.imogen, 1) : ''}${names.map(k => row(P[k])).join('')}</ul>${rest > 0 ? `<p class="ui-small ui-muted" style="margin:8px 0 0">and ${count(rest)} more</p>` : ''}`;
+  el('likers').tabIndex = -1; ui.show(el('likers'), by, { width: 300 });
+}
+el('postmenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const o = menuFor, k = b.dataset.m, btn = el('p-' + o.id).querySelector('[data-do="menu"]'); ui.hide(el('postmenu'));
+  if (k === 'edit') editPost(o); if (k === 'copy') ui.toast('Link copied');
+  if (k === 'likers') showLikers(o, btn);
+  if (k === 'hide') swap(o, 'You will not see this post again.'); if (k === 'mute') swap(o, `${esc(P[o.by].n)} is muted. They are not told.`);
+  if (k === 'report') swap(o, 'Reported. The community team looks at it within a day.'); if (k === 'del') swap(o, 'Your post is deleted.');
+});
+const act = {
+  like: pressLike, menu: openMenu, edit: editPost,
+  more(o, b) { o.open = !o.open; const t = el('t-' + o.id); t.classList.toggle('is-cut', !o.open); b.textContent = o.open ? 'Show less' : 'Show more'; b.setAttribute('aria-expanded', o.open); if (!o.open) el('p-' + o.id).scrollIntoView({ block: 'nearest' }); },
+  talk(o, b) { o.talking = !o.talking; const s = b.closest('.post').querySelector('section.thread'); s.hidden = !o.talking; b.setAttribute('aria-expanded', o.talking); if (o.talking) s.querySelector('textarea').focus(); },
+  save(o, b) { o.saved = !o.saved; b.setAttribute('aria-pressed', o.saved); ui.toast(o.saved ? 'Saved for later' : 'No longer saved'); },
+  share() { ui.toast('Link copied', { kind: 'good' }); },
+  who(o) { ui.toast(`Opens the page of ${P[o.by].n}`); },
+  retry(o, b) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (fails()) { online = true; b.focus(); ui.toast('Still no connection. Your text is kept.', { kind: 'bad' }); return; } o.failed = false; o.when = 'Just now'; redraw(o).querySelector('.like').focus(); ui.toast('Posted', { kind: 'good' }); }, 700); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); const a = b.closest('.post'); if (act[b.dataset.do]) act[b.dataset.do](a && posts.get(a.dataset.id), b, e); });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.answer'); if (!f) return; e.preventDefault(); const t = f.querySelector('textarea'), o = posts.get(f.closest('.post').dataset.id), x = t.value.trim(); if (!x) { t.focus(); return; }
+  if (fails()) { online = true; ui.toast('Your comment was not sent. It is still in the box.', { kind: 'bad' }); return; }
+  const c = { p: 'imogen', t: 'Just now', x }; o.talk.push(c); f.previousElementSibling.insertAdjacentHTML('beforeend', comment(c)); t.value = ''; t.focus();
+  const b = f.closest('.post').querySelector('[data-do="talk"]'); b.querySelector('b').textContent = o.talk.length; b.setAttribute('aria-label', 'Comments, ' + o.talk.length); ui.say('Comment sent');
+});
+document.addEventListener('keydown', e => { if (e.target.matches('.answer textarea') && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
+/* pictures, drawn here */
+const R = (x, y, w, h, f, r = 0, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--${f})" ${more}/>`;
+const carton = (x, y, w, h, f = 'box') => R(x, y, w, h, f, 3) + R(x + w * .42, y, w * .16, h * .42, 'box3') + R(x + w * .1, y + h * .62, w * .3, h * .22, 'paper', 1.5);
+const frame = (inner, w = 600, h = 400) => `<svg class="sc" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+const SC = {
+  table: () => frame(R(0, 0, 600, 400, 'wall') + R(0, 318, 600, 82, 'floor')
+    + R(40, 34, 168, 150, 'mid', 4) + R(48, 42, 72, 134, 'blue2') + R(128, 42, 72, 134, 'blue2') + `<path d="M48 176 L84 120 L120 176Z M128 176 L170 104 L200 150 V176Z" fill="var(--green)" opacity=".5"/>`
+    + R(258, 92, 300, 9, 'dark', 2) + carton(272, 44, 56, 48) + carton(334, 58, 44, 34, 'box2') + R(396, 50, 12, 42, 'blue') + R(412, 44, 14, 48, 'green') + R(430, 54, 10, 38, 'box2') + `<circle cx="480" cy="72" r="20" fill="var(--box2)"/><circle cx="480" cy="72" r="9" fill="var(--wall)"/><circle cx="526" cy="76" r="16" fill="var(--blue)"/><circle cx="526" cy="76" r="7" fill="var(--wall)"/>`
+    + R(66, 246, 470, 18, 'box2', 3) + R(90, 264, 14, 96, 'dark') + R(498, 264, 14, 96, 'dark') + R(104, 318, 394, 8, 'mid')
+    + carton(118, 150, 128, 96) + carton(258, 184, 84, 62, 'box2') + `<path d="M364 246 v-44 h20 l8 -10 h48 l8 10 h20 v44z" fill="var(--dark)"/>` + R(378, 214, 76, 6, 'mid', 3) + R(388, 220, 56, 30, 'paper', 1) + R(394, 228, 30, 3, 'dark') + R(394, 235, 40, 3, 'mid')
+    + carton(136, 326, 92, 58) + carton(240, 338, 74, 46, 'box2')),
+  shelf: () => { let s = R(0, 0, 600, 400, 'wall') + R(0, 356, 600, 44, 'floor'); [70, 164, 258, 352].forEach((y, r) => { let x = 66; [[72, 50], [54, 66], [88, 44], [60, 58], [76, 62], [50, 40]].forEach((b, i) => { const k = (i + r * 2) % 6, w = [72, 54, 88, 60, 76, 50][k], h = [50, 62, 44, 58, 64, 40][k]; if (!(r === 2 && i > 3)) s += carton(x, y - h, w, h, ['box', 'box2', 'box3'][(i + r) % 3] === 'box3' ? 'box' : 'box2'); x += w + 12; }); s += R(46, y, 508, 8, 'dark', 1) + R(286, y + 1, 54, 6, 'paper', 1); }); return frame(s + R(42, 20, 9, 352, 'dark') + R(549, 20, 9, 352, 'dark')); },
+  label: () => frame(R(0, 0, 600, 400, 'floor') + `<g transform="rotate(-5 300 200)">` + R(70, 40, 470, 330, 'box', 6) + R(275, 40, 62, 330, 'box3') + R(102, 128, 260, 180, 'paper', 4) + R(122, 150, 96, 9, 'dark', 2) + R(122, 170, 150, 7, 'mid', 2) + R(122, 184, 128, 7, 'mid', 2) + [0, 9, 14, 24, 30, 42, 47, 58, 68, 74, 84, 96, 102, 112, 124, 130, 142, 150, 160, 172, 180, 188, 200].map((x, i) => R(122 + x, 222, i % 3 ? 3 : 6, 62, 'dark')).join('') + `<path d="M430 250 v-56 m0 0 l-14 16 m14 -16 l14 16 M478 250 v-56 m0 0 l-14 16 m14 -16 l14 16 M414 266 h80" stroke="var(--dark)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`),
+  door: () => frame(R(0, 0, 600, 400, 'wall2') + R(0, 340, 600, 60, 'floor') + R(60, 60, 480, 282, 'paper', 4) + R(84, 78, 432, 40, 'dark', 3) + R(204, 92, 192, 12, 'paper', 2) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${76 + i * 56} 126 h56 v34 q-28 18 -56 0z" fill="var(--${i % 2 ? 'paper' : 'blue'})" stroke="var(--mid)" stroke-width="1"/>`).join('') + R(92, 186, 216, 116, 'blue2', 2) + carton(112, 246, 64, 56) + carton(184, 258, 48, 44, 'box2') + R(252, 224, 30, 78, 'green', 3) + R(342, 182, 124, 160, 'blue', 3) + R(356, 196, 96, 96, 'blue2', 2) + `<circle cx="446" cy="312" r="5" fill="var(--paper)"/>` + carton(480, 300, 70, 54) + carton(488, 256, 52, 44, 'box2')),
+  plan: () => frame(R(0, 0, 600, 400, 'paper') + `<g fill="none" stroke="var(--dark)" stroke-width="7"><path d="M60 50 H540 V350 H400 M320 350 H60 Z"/></g><path d="M320 350 a80 80 0 0 1 80 -80 V350" fill="var(--wall)" stroke="var(--dark)" stroke-width="2.5"/>` + R(80, 72, 40, 200, 'box', 3) + R(140, 72, 40, 200, 'box', 3) + R(248, 252, 56, 76, 'blue', 3) + R(430, 72, 88, 44, 'box3', 3) + R(430, 130, 88, 44, 'box3', 3) + `<path d="M196 170 C250 170 276 190 276 236 M312 290 C330 296 344 300 356 320" fill="none" stroke="var(--blue)" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M266 228 l10 14 10 -14 M346 310 l12 14 4 -18" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`),
+  van: () => frame(R(0, 0, 600, 400, 'wall') + R(0, 300, 600, 100, 'mid') + `<path d="M0 300 V190 h90 v-50 h70 v80 h110 v-60 h90 v40 h120 v-70 h120 v170z" fill="var(--wall2)"/>` + `<path d="M120 128 h250 a10 10 0 0 1 10 10 v170 h-270 v-170 a10 10 0 0 1 10 -10z" fill="var(--paper)"/><path d="M380 178 h62 l48 66 v64 h-110z" fill="var(--blue)"/><path d="M396 194 h38 l30 44 h-68z" fill="var(--blue2)"/>` + R(140, 200, 180, 14, 'blue', 2) + `<circle cx="178" cy="312" r="32" fill="var(--dark)"/><circle cx="178" cy="312" r="13" fill="var(--mid)"/><circle cx="424" cy="312" r="32" fill="var(--dark)"/><circle cx="424" cy="312" r="13" fill="var(--mid)"/>`)
+};
+const LEN = 32, CAPS = [[0, 5, 'The item goes in first, with the label side up.'], [5, 9, 'One sheet of paper on top. More does not help.'], [9, 16, 'Close the short sides, then the long ones.'], [16, 23, 'One strip of tape, from the back to the front.'], [23, 28, 'The address goes on the largest side.'], [28, 32, 'Done. That took 32 seconds.']];
+const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), clock = t => `0:${String(Math.floor(t)).padStart(2, '0')}`;
+function scene(t) {
+  const drop = part(t, .5, 4), paper = part(t, 5, 8), shut = part(t, 9.5, 15), tape = part(t, 16.5, 22), lab = part(t, 23.5, 26), out = part(t, 28.5, 31.5), e = x => x * x * (3 - 2 * x);
+  return R(0, 0, 640, 400, 'wall') + R(0, 300, 640, 100, 'box2') + R(0, 300, 640, 8, 'mid') + R(440, 60, 160, 8, 'dark', 2) + carton(456, 14, 56, 46) + carton(522, 26, 48, 34, 'box2') + `<circle cx="80" cy="282" r="24" fill="var(--blue)"/><circle cx="80" cy="282" r="10" fill="var(--wall)"/>`
+    + `<g transform="translate(${e(out) * 420} 0)">` + R(210, 150, 220, 40, 'dark', 2) + `<g transform="translate(0 ${-190 + e(drop) * 190})" ${t > 9 && shut > .6 ? 'visibility="hidden"' : ''}><rect x="270" y="118" width="96" height="78" rx="6" fill="var(--green)"/><rect x="286" y="132" width="64" height="20" rx="3" fill="var(--paper)"/></g>`
+    + (paper > 0 && shut < .7 ? `<path d="M222 ${60 + e(paper) * 84} q50 -26 98 -6 t104 -4 v34 h-202z" fill="var(--paper)" stroke="var(--mid)"/>` : '')
+    + `<path d="M210 160 L${210 - 78 * (1 - e(shut)) + 110 * e(shut)} ${160 + 34 * (1 - e(shut)) - 14 * e(shut)} L${210 - 78 * (1 - e(shut)) + 110 * e(shut)} ${176 + 34 * (1 - e(shut)) - 14 * e(shut)} L210 176Z" fill="var(--box3)" stroke="var(--box2)"/><path d="M430 160 L${430 + 78 * (1 - e(shut)) - 110 * e(shut)} ${160 + 34 * (1 - e(shut)) - 14 * e(shut)} L${430 + 78 * (1 - e(shut)) - 110 * e(shut)} ${176 + 34 * (1 - e(shut)) - 14 * e(shut)} L430 176Z" fill="var(--box3)" stroke="var(--box2)"/>`
+    + R(210, 170, 220, 150, 'box', 3) + (tape > 0 ? `<rect x="300" y="146" width="40" height="${e(tape) * 110}" fill="var(--paper)" opacity=".85"/>` : '')
+    + (lab > 0 ? `<g transform="translate(0 ${(1 - e(lab)) * -60})" opacity="${lab}">` + R(232, 262, 62, 42, 'paper', 2) + R(238, 270, 30, 4, 'dark') + R(238, 278, 44, 3, 'mid') + R(238, 288, 48, 10, 'dark') + '</g>' : '') + '</g>';
+}
+const films = new Map(); let sound = false;
+const film = o => `<div class="film" data-film="${o.id}"><svg class="sc" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A box is packed, closed, taped and labelled on a table"></svg>
+  <button class="film__hit" data-f="play" aria-label="Play"><span>${ic('play')}</span></button><p class="film__cap" aria-hidden="true"></p><button class="ui-btn ui-btn--ghost ui-btn--sm film__sound" data-f="sound">Sound on</button>
+  <div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-f="play" aria-label="Play"></button><span class="film__time"></span><input type="range" min="0" max="${LEN}" step="1" value="0" aria-label="Position in the video"><button class="ui-btn ui-btn--ghost cc" data-f="cc" aria-pressed="true" aria-label="Captions">CC</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-f="full" aria-label="Full screen">${ic('maximize')}</button></div>
+  <div class="film__end" hidden></div></div>`;
+const MUTE = off => `<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>${off ? '<path d="M13.5 8l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' : '<path d="M13 7.5a4 4 0 0 1 0 5M15.5 5.5a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'}</svg>`;
+function paint(f) {
+  const n = f.node, c = CAPS.find(c => f.t >= c[0] && f.t < c[1]), left = Math.max(0, LEN - f.t);
+  n.querySelector('.sc').innerHTML = scene(f.t); n.classList.toggle('is-on', f.on);
+  const cap = c && f.cc && !f.over && !f.bad && (f.on || f.t > 0) ? `<span>${c[2]}</span>` : '', cb = n.querySelector('.film__cap'); if (f.cap !== cap) { cb.innerHTML = cap; f.cap = cap; }
+  const r = n.querySelector('input'); if (document.activeElement !== r || f.on) r.value = Math.round(f.t); r.setAttribute('aria-valuetext', `${Math.floor(f.t)} of ${LEN} seconds`);
+  n.querySelector('.film__time').textContent = f.on || f.t ? clock(left) + ' left' : clock(LEN);
+}
+function face2(f) {
+  const n = f.node; n.querySelectorAll('[data-f="play"]').forEach((b, i) => { b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); if (i) b.innerHTML = ic(f.on ? 'pause' : 'play'); });
+  const s = n.querySelector('.film__sound'); s.innerHTML = MUTE(!sound) + (sound ? 'Sound off' : 'Sound on'); s.hidden = !f.on;
+  n.querySelector('[data-f="cc"]').setAttribute('aria-pressed', f.cc);
+  const e = n.querySelector('.film__end'); e.hidden = !(f.over || f.bad); n.querySelector('.film__bar').hidden = f.over || f.bad; n.querySelector('.film__hit').hidden = f.over || f.bad;
+  if (f.over) e.innerHTML = `<button class="ui-btn" data-f="again">${ic('undo')}Watch again</button>`; if (f.bad) e.innerHTML = '<p>The video cannot be played. The connection was lost.</p><button class="ui-btn" data-f="fix">Try again</button>'; paint(f);
+}
+function play(f, on, byHand) { if (on) films.forEach(g => { if (g !== f && g.on) { g.on = false; face2(g); } }); f.on = on; if (byHand) f.held = !on; face2(f); }
+let last = 0; function tick(now) { const d = Math.min(.1, (now - last) / 1000); last = now; if (!(window.hf && hf.paused)) films.forEach(f => { if (!f.on) return; f.t += d; if (f.t >= LEN) { f.t = LEN; f.on = false; f.over = true; face2(f); } else paint(f); }); requestAnimationFrame(tick); } requestAnimationFrame(tick);
+document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const f = films.get(b.closest('.film').dataset.film), k = b.dataset.f;
+  if (k === 'play') play(f, !f.on, true); if (k === 'sound') { sound = !sound; face2(f); ui.say(sound ? 'Sound on' : 'Sound off'); } if (k === 'cc') { f.cc = !f.cc; face2(f); }
+  if (k === 'again') { f.t = 0; f.over = false; play(f, true, true); f.node.querySelector('.film__hit').focus(); } if (k === 'fix') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { f.bad = false; play(f, true, true); f.node.querySelector('.film__hit').focus(); }, 700); }
+  if (k === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else if (f.node.requestFullscreen) f.node.requestFullscreen().catch(() => ui.toast('Full screen is not allowed here')); } });
+document.addEventListener('input', e => { const n = e.target.closest('.film'); if (n && e.target.type === 'range') { const f = films.get(n.dataset.film); f.t = +e.target.value; f.over = false; paint(f); } });
+document.addEventListener('keydown', e => { const n = e.target.closest && e.target.closest('.film'); if (!n || e.metaKey || e.ctrlKey) return; const f = films.get(n.dataset.film); if (e.key === 'm') { sound = !sound; face2(f); } if (e.key === 'c') { f.cc = !f.cc; face2(f); } });
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const eye = new IntersectionObserver(l => l.forEach(x => { const f = films.get(x.target.dataset.film); if (!f || f.node !== x.target) return; if (x.intersectionRatio >= .6) { if (f.auto && !f.held && !f.over && !f.bad && !still.matches && ![...films.values()].some(g => g.on)) play(f, true); } else if (f.on) play(f, false); }), { threshold: [0, .6] });
+function add(where, o, f) { const a = put(where, Object.assign(o, { mediaFirst: true, media: film })); f = Object.assign({ t: 0, cc: true, on: false, over: false }, f, { node: a.querySelector('.film') }); films.set(o.id, f); face2(f); eye.observe(f.node); }
+document.addEventListener('ui:state', () => {
+  clear(); films.clear(); eye.disconnect(); const s = ui.state; sound = s === 'sound-on';
+  add('f1', { id: 'a', by: 'priya', text: 'How we close a box in 32 seconds, with one strip of tape. We show this to everybody on their first day.', likes: 76, talk: TALK() }, { auto: s !== 'paused', bad: s === 'not-playing', t: s === 'sound-on' || s === 'paused' ? 12 : 1.5, over: false });
+  if (s === 'paused') { films.get('a').held = true; face2(films.get('a')); }
+  add('f2', { id: 'b', by: 'malik', text: 'The same box, packed at our place.', when: 'Yesterday', likes: 18, talk: [] }, { t: 0 });
+  add('f3', { id: 'c', by: 'mei', text: 'One minute saved per box.', when: 'Fri 25 Dec', likes: 40, talk: [] }, { t: LEN, over: true });
+});
+</script>
+</body>
+</html>

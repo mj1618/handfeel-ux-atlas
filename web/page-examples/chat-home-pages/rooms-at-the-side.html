@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel sidebar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { background: var(--surface); overflow: hidden; }
+  .chat { display: grid; grid-template-columns: 284px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; } .chat > .off { grid-column: 1 / -1; }
+  .off { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; padding: 6px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .off p { margin: 0; }
+  .side { grid-row: 2; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; background: var(--bg); border-right: 1px solid var(--line); position: relative; }
+  .side__top { display: grid; gap: 10px; padding: 12px 12px 10px; } .side__name { display: flex; align-items: center; gap: 8px; min-height: 32px; } .side__name h1 { flex: 1; min-width: 0; margin: 0; padding-left: 4px; font-size: var(--fs-16); line-height: 22px; }
+  .find { position: relative; display: block; } .find .ui-icon { position: absolute; left: 10px; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; } .find .ui-input { width: 100%; padding-left: 34px; }
+  .rows { overflow: auto; padding: 2px 8px 16px; min-height: 0; overscroll-behavior: contain; } .rows ul { list-style: none; margin: 0; padding: 0; }
+  .grp { display: flex; align-items: center; gap: 4px; margin: 14px 0 2px; } .rows > .grp:first-child { margin-top: 4px; } .grp > button:first-child { flex: 1; display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: var(--fs-13); color: var(--text-muted); text-align: left; cursor: pointer; } .grp > button:first-child:hover { color: var(--text); } .grp .ui-icon { transition: rotate var(--dur-1); } .grp [aria-expanded="false"] .ui-icon { rotate: -90deg; }
+  .grp--plain { padding: 4px 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .row { position: relative; } .row__b { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row__b:hover { background: var(--wash-1); } .row__b[aria-current="true"] { background: var(--wash-accent); }
+  .row__n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .is-new .row__n { font-weight: var(--fw-strong); } .is-muted .row__n, .row__b > .ui-icon { color: var(--text-muted); } .is-new .row__b > .ui-icon:first-child { color: var(--text); }
+  .hash { flex: none; width: 24px; display: grid; place-items: center; color: var(--text-muted); } .row .ui-avatar { flex: none; }
+  .row__m { position: absolute; right: 4px; top: 50%; translate: 0 -50%; opacity: 0; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line); } .row:hover .row__m, .row__m:focus-visible, .row__m[aria-expanded="true"] { opacity: 1; }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .talk { grid-row: 2; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; background: var(--surface); }
+  .talk__top { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--line); } .talk__top .ui-two { flex: 1; min-width: 0; } .talk__top h2 { margin: 0; font-size: var(--fs-16); line-height: 21px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .back { display: none; margin-left: -10px; }
+  .log { overflow: auto; padding: 16px 20px 12px; overscroll-behavior: contain; position: relative; } .log > * { max-width: 760px; }
+  .m { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: 7px 8px; margin: 0 -8px; border-radius: var(--r-md); overflow-wrap: anywhere; } .m p { margin: 0; line-height: 21px; } .m.is-more { padding-top: 1px; } .m.is-more > div { grid-column: 2; } .m__by { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } .m__by b { font-weight: var(--fw-strong); } .m__by time { font-size: var(--fs-12); color: var(--text-muted); } .m.is-you { background: var(--wash-accent); } .m .wait { font-size: var(--fs-12); color: var(--text-muted); }
+  .day { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; font-size: var(--fs-12); color: var(--text-muted); } .day::before, .day::after { content: ""; flex: 1; border-top: 1px solid var(--line); } .day--new { color: var(--accent); font-weight: var(--fw-strong); } .day--new::before, .day--new::after { border-color: var(--accent); } .day--new::after { flex: 0 0 12px; }
+  .write { display: flex; align-items: flex-end; gap: 8px; padding: 0 20px 16px; max-width: 800px; } .write .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-lg); height: auto; max-height: 160px; padding-block: 7px; resize: none; field-sizing: content; }
+  .none { display: grid; place-items: center; align-content: center; padding: 24px; }
+  @media (max-width: 859px) {
+    .chat { grid-template-columns: minmax(0, 1fr); } .chat[data-view="list"] > .talk, .chat[data-view="talk"] > .side { display: none; } .side { border-right: 0; background: var(--surface); } .back { display: inline-flex; } .talk__top { padding: 6px 8px 6px 14px; } .log { padding: 12px 16px; } .write { padding: 0 12px 12px; }
+    .row__b { min-height: 44px; } .side .row__m { display: none; } .grp > button:first-child { min-height: 40px; }
+  }
+  .below { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; box-shadow: var(--shadow); border-radius: 99px; background: var(--surface-float); }
+  .side { grid-template-rows: auto minmax(0, 1fr); }
+  .calm { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 8px 8px; font-size: var(--fs-13); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="chat" data-view="list">
+  <aside class="side" aria-label="Channels and people"><div class="side__top"><div class="side__name"><h1 class="ui-truncate">Harrow Street</h1><button class="ui-btn ui-btn--sm ui-btn--toggle" id="only" aria-pressed="false">Unread</button></div><label class="find"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" placeholder="Find people and channels" aria-label="Find people and channels" data-ui-key="mod+k"></label></div>
+    <nav class="rows" id="rows" aria-label="Conversations"></nav><button class="ui-btn ui-btn--sm below" id="below" hidden></button></aside>
+  <main class="talk" id="talk"></main>
+</div>
+<script>
+const el = id => document.getElementById(id), esc = ui.escape, ic = (n, s) => ui.icon(n, s), NOW = 860;
+const P = { me: { n: 'Imogen Kerr', i: 'IK', c: 1 }, priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, on: 1 }, malik: { n: 'Malik Osei', i: 'MO', c: 2 }, tess: { n: 'Tess Lindqvist', i: 'TL', c: 3, on: 1 }, jonah: { n: 'Jonah Featherstonehaugh-Whitcombe', i: 'JF', c: 4 }, mei: { n: 'Mei Tanaka', i: 'MT', c: 6, on: 1 }, ravi: { n: 'Ravi Menon', i: 'RM', c: 3, on: 1 }, ada: { n: 'Ada Kowalczyk', i: 'AK', c: 5 } };
+const WS = { harrow: { n: 'Harrow Street', l: 'H', c: 0 }, pellrowe: { n: 'Pellrowe Web Agency', l: 'P', c: 5 }, brightside: { n: 'Brightside Couriers', l: 'B', c: 2 } };
+/* day (0 today, 4 Thursday), minute, who, topic, text, u = unread */
+const M = (d, t, p, topic, x, u) => ({ d, t, p, topic, x, un: !!u, id: ++M.n }); M.n = 0;
+const ROOM = (id, about, people, msgs, o) => Object.assign({ id, kind: 'room', ws: 'harrow', n: id, about, people, msgs, more: 0 }, o);
+const DM = (id, who, msgs, o) => Object.assign({ id, kind: 'dm', ws: 'harrow', who, n: who.map(k => who.length > 1 ? P[k].n.split(' ')[0] : P[k].n).join(', '), msgs, more: 0 }, o);
+function seed() {
+  M.n = 0; return [
+    ROOM('announcements', 'News for everybody', 48, [M(4, 610, 'priya', 'Holiday hours', 'We close at 2 pm on Thursday and open again on Monday at 8 am.'), M(4, 655, 'malik', 'Holiday hours', 'The last courier comes at 1 pm that day.')]),
+    ROOM('customer-care', 'Questions from customers', 9, [M(4, 790, 'tess', 'Gift vouchers', 'Can a voucher be used for two orders?'), M(4, 802, 'me', 'Gift vouchers', 'Yes. What is left stays on it for three years.'), M(0, 742, 'mei', 'Late parcels', 'Eleven people have asked about late parcels since 9 am.', 1), M(0, 748, 'tess', 'Late parcels', 'I answer them all with the same text and the tracking link.', 1), M(0, 801, 'tess', 'Late parcels', 'Down to three. All of them are in Hobart.', 1)]),
+    ROOM('marketing', 'Newsletter, shop pictures and offers', 12, [M(4, 560, 'mei', 'January newsletter', 'First draft of the January newsletter is in the shared folder.'), M(4, 584, 'me', 'January newsletter', 'I like it. Please put the returns form at the end.'), M(0, 575, 'mei', 'January newsletter', 'Done. It goes out on Tuesday at 10 am.')]),
+    ROOM('orders', 'What has to go out today', 16, [M(4, 830, 'malik', 'Order 10482', 'Order 10482 waits for one lamp. The rest is packed.'), M(4, 838, 'me', 'Order 10482', 'Send what we have and the lamp later. I will tell the customer.'), M(0, 520, 'priya', 'Courier times', 'Couriers come at 3 pm today, one hour early.'), M(0, 531, 'malik', 'Courier times', 'Then we pack the large orders first.'), M(0, 815, 'malik', 'Order 10482', 'The lamp for 10482 has arrived.', 1), M(0, 818, 'malik', 'Order 10482', '@Imogen can it go out today, or do you want to check it first?', 1), M(0, 836, 'priya', 'Courier times', 'Forty minutes until the courier. 12 orders are still open.', 1), M(0, 841, 'jonah', 'Courier times', 'I can help to pack until 3 pm.', 1)], { pin: 1 }),
+    ROOM('returns', 'Parcels that come back', 7, [M(4, 700, 'tess', 'New returns form', 'The new form asks for the reason first. Two fields fewer.'), M(0, 545, 'me', 'New returns form', 'Good. We start with it on 4 January.')]),
+    ROOM('suppliers', 'Prices, deliveries and problems', 8, [M(4, 640, 'jonah', 'Mailing boxes', 'Three offers for mailing boxes are in. The prices are close.'), M(0, 690, 'jonah', 'Mailing boxes', '@Imogen the best offer is $0.42 per box and ends today at 5 pm. Do I take it?', 1)]),
+    ROOM('warehouse', 'Stock, shelves and packing', 14, [M(4, 505, 'malik', 'Packing table', 'The packing table is beside the door now.'), M(0, 500, 'priya', 'Packing table', 'Two minutes less per order. I timed 20.'), M(0, 512, 'malik', 'Stock count', 'Stock count is on Wednesday from 7 am. Four people are enough.')]),
+    ROOM('website-launch', 'The new shop, live on 11 January', 11, [M(4, 880, 'ravi', 'Checkout', 'The new checkout works with all cards now.'), M(4, 886, 'me', 'Checkout', 'Very good. Who tests it on a phone?'), M(0, 556, 'mei', 'Checkout', 'I tested it on two phones. The Pay button is under the keyboard on the small one.', 1), M(0, 562, 'ravi', 'Checkout', 'I see it. Fixed in an hour.', 1), M(0, 633, 'ravi', 'Checkout', 'Fixed. Please reload.', 1), M(0, 655, 'mei', 'Checkout', 'Works on both.', 1), M(0, 730, 'priya', 'Launch day', 'The list for launch day has 14 tasks and 9 are done.', 1), M(0, 795, 'tess', 'Launch day', 'I will answer the chat on launch day from 7 am.', 1)]),
+    ROOM('lunch', 'Who eats what', 31, [M(0, 668, 'mei', 'Monday', 'Soup or sandwiches?', 1), M(0, 671, 'malik', 'Monday', 'Soup.', 1), M(0, 676, 'jonah', 'Monday', 'Soup, and a sandwich for later.', 1)], { muted: 1, more: 20 }),
+    DM('priya', ['priya'], [M(4, 845, 'me', '', 'Do you have the times for the packing table?'), M(4, 851, 'priya', '', 'On Monday. I want to time 20 orders first.'), M(0, 822, 'priya', '', 'Here they are: 6 minutes 10 before, 4 minutes 5 now.', 1), M(0, 823, 'priya', '', 'Do you have ten minutes at 4 pm to look at the plan for the second table?', 1)], { pin: 1 }),
+    DM('malik', ['malik'], [M(0, 540, 'malik', '', 'I have the keys for the side door.'), M(0, 544, 'me', '', 'Thank you. Leave them on my desk, please.')]),
+    DM('tess', ['tess'], [M(0, 610, 'tess', '', 'Can I take Friday off? Mei covers for me.'), M(0, 640, 'me', '', 'I will check the plan and tell you today.')], { draft: 'Friday is fine, please' }),
+    DM('group', ['tess', 'jonah', 'mei'], [M(4, 760, 'mei', '', 'Shall we meet about the January prices?'), M(0, 770, 'jonah', '', 'Tuesday at 11 am suits all four of us.', 1)]),
+    DM('jonah', ['jonah'], [M(4, 600, 'jonah', '', 'I sent you the contract for the mailing boxes.'), M(4, 622, 'me', '', 'Signed and sent back.')]),
+    ROOM('shop-project', 'Harrow Street and Pellrowe', 6, [M(4, 540, 'ravi', 'Hosting', 'Hosting is paid until December 2027.'), M(0, 784, 'ravi', 'Launch', '@Imogen please confirm 11 January, 6 am. I need your yes by tomorrow.', 1)], { ws: 'pellrowe' }),
+    ROOM('design-files', 'Drawings and pictures', 5, [M(0, 512, 'mei', 'Pictures', 'All product pictures are in the new size.')], { ws: 'pellrowe' }),
+    DM('ravi', ['ravi'], [M(4, 700, 'ravi', '', 'I am away from 24 to 27 December.'), M(4, 705, 'me', '', 'Enjoy it.')], { ws: 'pellrowe' }),
+    ROOM('pickup-times', 'Changes to pickups', 40, [M(0, 480, 'ada', 'Today', 'Fitzroy and Carlton: pickup is one hour earlier today.'), M(0, 760, 'ada', 'Tomorrow', 'Tomorrow all pickups are at the usual time again.', 1)], { ws: 'brightside' }),
+    ROOM('claims', 'Lost and damaged parcels', 22, [M(4, 530, 'ada', 'Claims in December', 'Claims from December are paid by 15 January.')], { ws: 'brightside' })];
+}
+const MANY = ['accounts-payable', 'accounts-receivable', 'b2b-customers', 'brisbane-store', 'data-and-reports', 'design', 'facilities', 'finance', 'fitzroy-store', 'gift-wrapping-and-seasonal-packaging-2026', 'health-and-safety', 'hiring', 'hobart-store', 'it-help', 'legal', 'new-starters', 'packaging', 'partners', 'payroll-questions', 'photo-studio', 'prices', 'product-ideas', 'quality', 'security', 'store-managers', 'subscriptions', 'tax', 'training', 'vouchers', 'wholesale'];
+let convs, cur = null, topic = null, offline = false, lineAt = null;
+const by = id => convs.find(c => c.id === id);
+const narrow = () => innerWidth < 860;
+const clock = t => { const h = Math.floor(t / 60) % 12 || 12; return `${h}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`; };
+const when = m => m.d ? 'Thu' : clock(m.t), stamp = m => m.t - m.d * 1440;
+const msgs = (c, t = null) => t === null ? c.msgs : c.msgs.filter(m => m.topic === t);
+const last = (c, t = null) => { const l = msgs(c, t); return l[l.length - 1]; };
+const unread = (c, t = null) => msgs(c, t).filter(m => m.un).length + (t === null && msgs(c).some(m => m.un) ? c.more : 0);
+const forMe = m => m.un && /@Imogen/.test(m.x);
+const calls = c => c.kind === 'dm' ? (c.muted ? 0 : unread(c)) : c.msgs.filter(forMe).length;
+const loud = c => unread(c) > 0 && (!c.muted || calls(c) > 0);
+const read = (c, t = null) => { msgs(c, t).forEach(m => { m.un = false; }); if (t === null) c.more = 0; };
+const words = x => esc(x).replace(/@Imogen/g, '<span class="ui-mention">@Imogen</span>');
+const face = (k, s = 'ui-avatar--sm', dot) => `<span class="ui-avatar ${s} ui-avatar--${P[k].c}" aria-hidden="true">${P[k].i}${dot ? `<span class="ui-avatar__dot ${P[k].on ? '' : 'ui-avatar__dot--away'}"></span>` : ''}</span>`;
+const sign = c => c.kind === 'room' ? `<span class="hash">${ic('hash', 'sm')}</span>` : c.who.length > 1 ? `<span class="ui-avatar ui-avatar--sm" aria-hidden="true">${c.who.length + 1}</span>` : face(c.who[0], 'ui-avatar--sm', 1);
+const first = k => k === 'me' ? 'You' : P[k].n.split(' ')[0];
+const name = c => esc(c.n), marks = c => { const n = calls(c); return n ? `<span class="ui-count ui-count--accent">${n}</span>` : c.muted ? ic('bell-off', 'sm') : c.draft && c !== cur ? ic('edit', 'sm') : ''; };
+const spoken = c => `${c.kind === 'room' ? 'Channel ' : ''}${esc(c.n)}${unread(c) ? `, ${unread(c)} unread` : ''}${c.kind === 'room' && calls(c) ? `, ${calls(c)} for you` : ''}${c.muted ? ', muted' : ''}${c.draft ? ', draft' : ''}`;
+const row = c => `<li class="row ${loud(c) ? 'is-new' : ''} ${c.muted ? 'is-muted' : ''}"><button class="row__b" data-row="${c.id}" aria-label="${spoken(c)}" ${c === cur ? 'aria-current="true"' : ''}>${sign(c)}<span class="row__n">${name(c)}</span>${marks(c)}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm row__m" data-more="${c.id}" tabindex="-1" aria-haspopup="menu" aria-label="More for ${name(c)}">${ic('more', 'sm')}</button></li>`;
+/* ---- the open talk ---- */
+const bubble = (m, prev, lit) => { const more = prev && prev.p === m.p && prev.d === m.d && m.t - prev.t < 6; return `<div class="m ${more ? 'is-more' : ''} ${/@Imogen/.test(m.x) || lit ? 'is-you' : ''}" data-msg="${m.id}">${more ? '' : face(m.p, '')}<div>${more ? '' : `<div class="m__by"><b>${esc(P[m.p].n)}</b><time>${clock(m.t)}</time></div>`}<p>${words(m.x)}</p>${m.wait ? '<span class="wait">Waits for the connection</span>' : ''}</div></div>`; };
+function logHTML(c, t, lit) {
+  const l = msgs(c, t); let day = null, prev = null, h = '';
+  if (c.more && lineAt) h += `<p class="ui-small ui-muted" style="margin:0 0 4px">${c.more} earlier unread messages are not loaded in this demo.</p>`;
+  l.forEach(m => { if (m.d !== day) { day = m.d; prev = null; h += `<div class="day">${day ? 'Thursday 24 December' : 'Today'}</div>`; } if (m === lineAt) { prev = null; h += `<div class="day day--new" id="newline">New</div>`; } h += bubble(m, prev, lit === m); prev = m; });
+  return h;
+}
+const where = c => c.kind === 'room' ? '#' + c.n : c.n;
+function openTalk(c, o = {}) {
+  const t = o.topic === undefined ? null : o.topic; cur = c; topic = t; const host = o.host || el('talk'); lineAt = msgs(c, t).find(m => m.un) || null;
+  const sub = t ? `${esc(where(c))} · ${new Set(msgs(c, t).map(m => m.p)).size} people wrote` : c.kind === 'room' ? `${c.people === 1 ? 'Only you' : c.people + ' people'} · ${esc(c.about)}` : c.who.length > 1 ? `${c.who.length + 1} people` : P[c.who[0]].on ? 'Here now' : 'Away';
+  host.innerHTML = `<header class="talk__top">${o.noBack ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon back" data-back aria-label="Back to the list">${ic('arrow-left')}</button>`}${sign(c)}<span class="ui-two"><h2 id="tname">${t ? esc(t) : name(c)}</h2><small>${sub}</small></span>${c.muted ? '<span class="ui-badge">Muted</span>' : ''}${o.extra || ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${c.id}" aria-haspopup="menu" aria-label="More for ${name(c)}">${ic('more')}</button></header>
+    <div class="log" role="log" aria-labelledby="tname" tabindex="0">${c.msgs.length ? logHTML(c, t, o.lit) : `<div class="none">${o.empty || ''}</div>`}</div>
+    <form class="write" data-ui-foot><textarea class="ui-textarea" rows="1" aria-label="Message to ${esc(t || where(c))}" placeholder="${t ? "Answer in " + esc(t) : "Message " + esc(where(c))}${o.place ? ' at ' + esc(o.place) : ''}">${esc(t ? '' : c.draft || '')}</textarea><button class="ui-btn ui-btn--lg ui-btn--primary" type="submit">Send</button></form>`;
+  const log = host.querySelector('.log'), target = o.lit ? log.querySelector(`[data-msg="${o.lit.id}"]`) : log.querySelector('#newline'); log.scrollTop = target ? target.offsetTop - 90 : log.scrollHeight;
+  read(c, t); const chat = document.querySelector('.chat'); if (chat && !o.quiet) chat.dataset.view = 'talk'; if (window.afterOpen) afterOpen(c);
+  if (!o.quiet) { const b = host.querySelector('textarea'); if (narrow()) (host.querySelector('[data-back]') || b).focus({ preventScroll: true }); else { b.focus({ preventScroll: true }); b.setSelectionRange(b.value.length, b.value.length); } }
+}
+const redrawLog = () => { const l = document.querySelector('.log'); if (!l || !cur) return; l.innerHTML = logHTML(cur, topic); l.scrollTop = l.scrollHeight; };
+/* somebody else writes, a moment after you do */
+const NEXT = [['warehouse', 'malik', 'Stock count', 'The label printer is out of paper. I will get some.'], ['tess', 'tess', '', 'Great, thank you.'], ['returns', 'tess', 'New returns form', 'First parcel with the new form has arrived.']]; let nx = 0;
+function arrive() { const n = NEXT[nx++ % NEXT.length], c = by(n[0]); if (!c) return; const m = M(0, NOW + nx, n[1], n[2], n[3], c !== cur || (topic !== null && topic !== n[2])); c.msgs.push(m); if (c === cur) redrawLog(); if (window.changed) changed(c); ui.say(`New message in ${where(c)}`); }
+document.addEventListener('submit', e => { const f = e.target.closest('.write'); if (!f) return; e.preventDefault(); const t = f.querySelector('textarea'), x = t.value.trim(); if (!x) { t.focus(); return; }
+  const m = M(0, NOW, 'me', topic || (last(cur) || {}).topic || '', x); m.wait = offline; cur.msgs.push(m); cur.draft = ''; t.value = ''; lineAt = null; const none = document.querySelector('.log .none'); if (none) none.remove(); redrawLog(); t.focus(); if (window.changed) changed(cur); if (!offline && ui.state !== 'empty') setTimeout(arrive, 2200); });
+document.addEventListener('input', e => { if (e.target.matches('.write textarea') && cur && topic === null) cur.draft = e.target.value; });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('.write textarea') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); }
+  const r = e.target.closest && e.target.closest('[data-row]');
+  if (r && !e.altKey && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const a = [...document.querySelectorAll('[data-row]')].filter(x => x.offsetParent), i = a.indexOf(r), to = a[e.key === 'Home' ? 0 : e.key === 'End' ? a.length - 1 : Math.max(0, Math.min(a.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; a.forEach(x => { x.tabIndex = x === to ? 0 : -1; }); to.focus(); }
+  if (e.altKey && ['ArrowDown', 'ArrowUp'].includes(e.key) && window.step) { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1, e.shiftKey); }
+});
+/* ---- one menu for every talk ---- */
+document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu ui-menu--sheet" id="cmenu" popover aria-label="This conversation"></div>'); let menuFor = null;
+const mi = (k, i, w) => `<button class="ui-menu__item" role="menuitem" data-m="${k}">${ic(i)}<span>${w}</span></button>`;
+function cmenu(c, btn, at) { menuFor = c; el('cmenu').innerHTML = (unread(c) ? mi('read', 'check', 'Mark as read') : mi('unread', 'circle', 'Mark as unread')) + mi('pin', 'star', c.pin ? 'Remove from favourites' : 'Add to favourites') + mi('mute', c.muted ? 'bell' : 'bell-off', c.muted ? 'Unmute' : 'Mute'); ui.show(el('cmenu'), btn, at ? { at } : { align: 'end' }); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (b) { e.stopPropagation(); cmenu(by(b.dataset.more), b); } if (e.target.closest('[data-back]')) goBack(); if (e.target.closest('[data-online]')) online(); });
+document.addEventListener('contextmenu', e => { const r = e.target.closest('[data-row]'); if (r && by(r.dataset.row)) { e.preventDefault(); cmenu(by(r.dataset.row), r, { x: e.clientX, y: e.clientY }); } });
+el('cmenu').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; const c = menuFor, k = b.dataset.m; ui.hide(el('cmenu'));
+  if (k === 'read') read(c); if (k === 'unread') { const o = [...c.msgs].reverse().find(m => m.p !== 'me'); if (o) { o.un = true; ui.toast(`${where(c)} is unread again`); } } if (k === 'pin') c.pin = !c.pin;
+  if (k === 'mute') { c.muted = !c.muted; ui.toast(c.muted ? `${where(c)} is muted. You are told only when somebody names you.` : `${where(c)} is no longer muted`, { action: 'Undo', onAction() { c.muted = !c.muted; if (window.changed) changed(c); } }); }
+  if (window.changed) changed(c); });
+function goBack() { const c = cur; cur = null; document.querySelector('.chat').dataset.view = 'list'; if (window.changed) changed(); const r = c && document.querySelector(`[data-row="${c.id}"]`); if (r) r.focus(); }
+const offBar = () => offline ? '<div class="off" role="status"><p>You are offline. What you write is sent when the connection is back.</p><button class="ui-btn ui-btn--sm" data-online>Connect again</button></div>' : '';
+function online() { offline = false; document.querySelectorAll('.off').forEach(x => x.remove()); let n = 0; convs.forEach(c => c.msgs.forEach(m => { if (m.wait) { m.wait = false; n++; } })); redrawLog(); ui.toast(n ? `Connected. ${n} ${n === 1 ? 'message' : 'messages'} sent.` : 'Connected', { kind: 'good' }); if (window.changed) changed(); }
+/* fill the list again without losing the focus or the place */
+function fill(host, html) { const f = document.activeElement, k = f && host.contains(f) ? f.dataset.row || f.dataset.grp : null, top = host.scrollTop; host.innerHTML = html; host.scrollTop = top; const a = [...host.querySelectorAll('[data-row]')], c = a.find(x => x.getAttribute('aria-current')) || a[0]; a.forEach(x => { x.tabIndex = x === c ? 0 : -1; }); if (k) { const b = host.querySelector(`[data-row="${k}"],[data-grp="${k}"]`); if (b) { b.tabIndex = 0; b.focus({ preventScroll: true }); } } }
+function begin(main = true) {
+  const s = ui.state; convs = seed(); if (main) convs = convs.filter(c => c.ws === 'harrow'); offline = s === 'offline'; cur = null; topic = null; nx = 0; document.querySelectorAll('.off').forEach(x => x.remove());
+  if (s === 'all-read') convs.forEach(c => read(c));
+  if (s === 'empty') convs = [ROOM('general', 'For everything, to begin with', 1, [])];
+  if (s === 'many') { MANY.forEach((n, i) => convs.push(ROOM(n, 'About ' + n.replace(/-/g, ' '), 6 + i, [M(i % 3 ? 4 : 0, 500 + i * 9, ['mei', 'malik', 'tess', 'jonah'][i % 4], 'General', ['The list is in the shared folder.', 'Finished, thank you all.', 'Please look at the last version.'][i % 3], i % 7 === 5)], { muted: i % 11 === 3 }))); [['ravi', 0], ['mei', 1], ['ada', 0]].forEach(([k, u], i) => convs.push(DM(k, [k], [M(0, 505 + i * 40, k, '', 'Thank you, that helps.', u)]))); convs.push(DM('ops', ['priya', 'malik', 'jonah', 'ravi', 'ada'], [M(0, 780, 'malik', '', 'I will bring the plan for the stock count.', 1)])); }
+  const chat = document.querySelector('.chat'); if (chat) { chat.dataset.view = 'list'; chat.insertAdjacentHTML('afterbegin', offBar()); }
+}
+const EMPTY = '<div class="ui-empty">' + ui.art('people') + '<h3>Nobody else is here yet</h3><p>Invite your team. They join this channel and see what you have written.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" onclick="invite(this)">Copy invitation link</button></div></div>';
+const invite = b => { b.textContent = 'Link copied'; ui.toast('Link copied. It works for 7 days.', { kind: 'good' }); };
+const shut = new Set(); let only = false;
+const GROUPS = [['pin', 'Favourites', c => c.pin], ['room', 'Channels', c => !c.pin && c.kind === 'room'], ['dm', 'Direct messages', c => !c.pin && c.kind === 'dm']];
+const order = (a, b) => (a.muted ? 1 : 0) - (b.muted ? 1 : 0) || a.kind.localeCompare(b.kind) * -1 || (a.kind === 'dm' ? stamp(last(b)) - stamp(last(a)) : a.n.localeCompare(b.n));
+function draw() {
+  const q = el('find').value.trim(); let h = '';
+  if (q) { const hit = convs.filter(c => ui.matches(c.n + ' ' + (c.about || '') + ' ' + (c.who || []).map(k => P[k].n).join(' '), q)).sort((a, b) => b.n.startsWith(q) - a.n.startsWith(q) || order(a, b)); h = hit.length ? `<ul>${hit.map(row).join('')}</ul>` : `<p class="grp--plain">Nobody and no channel with “${esc(q)}”.</p>`; }
+  else { const busy = convs.some(loud); if (!busy && ui.state !== 'empty') h += `<p class="calm">${ic('check', 'sm')}You are up to date</p>`;
+    GROUPS.forEach(([k, n, f]) => { const all = convs.filter(f).sort(order), closed = shut.has(k), vis = all.filter(c => c === cur || (!only || loud(c)) && (!closed || loud(c))); if (!all.length && k === 'pin' || only && !vis.length) return; h += `<div class="grp"><button data-grp="${k}" aria-expanded="${!closed}">${ic('chevron-down', 'sm')}${n}</button></div><ul aria-label="${n}">${vis.map(row).join('')}</ul>${all.length ? '' : '<p class="grp--plain">People you write to stand here.</p>'}`; }); }
+  fill(el('rows'), h); below();
+}
+function below() { const r = el('rows'), b = r.getBoundingClientRect(), hid = [...r.querySelectorAll('.is-new')].filter(x => x.getBoundingClientRect().top > b.bottom - 16); el('below').hidden = !hid.length; if (hid.length) { el('below').innerHTML = `${ic('arrow-down', 'sm')}${hid.length} more unread`; el('below').onclick = () => { hid[0].scrollIntoView({ block: 'center' }); hid[0].querySelector('button').focus({ preventScroll: true }); below(); }; } }
+el('rows').addEventListener('scroll', below, { passive: true }); addEventListener('resize', below);
+window.changed = draw; window.afterOpen = draw;
+const go = c => { el('find').value = ''; openTalk(c, { empty: EMPTY }); };
+el('rows').addEventListener('click', e => { const g = e.target.closest('[data-grp]'); if (g) { shut.has(g.dataset.grp) ? shut.delete(g.dataset.grp) : shut.add(g.dataset.grp); draw(); return; } const r = e.target.closest('[data-row]'); if (r) go(by(r.dataset.row)); });
+el('only').onclick = () => { only = !only; el('only').setAttribute('aria-pressed', only); draw(); };
+el('find').addEventListener('input', draw);
+el('find').addEventListener('keydown', e => { const f = el('rows').querySelector('[data-row]'); if (e.key === 'Enter' && f) go(by(f.dataset.row)); if (e.key === 'ArrowDown' && f) { e.preventDefault(); f.focus(); } if (e.key === 'Escape') { el('find').value = ''; draw(); } });
+window.step = (d, un) => { const a = [...el('rows').querySelectorAll('[data-row]')].map(x => by(x.dataset.row)), n = a.length; let i = a.indexOf(cur); for (let k = 0; k < n; k++) { i = (i + d + n) % n; if (!un || loud(a[i])) { if (a[i] !== cur) go(a[i]); return; } } if (un) ui.toast('Nothing else is unread'); };
+document.addEventListener('ui:state', () => { shut.clear(); only = false; el('only').setAttribute('aria-pressed', false); el('find').value = ''; begin(); draw(); if (!narrow()) { openTalk(by(ui.state === 'empty' ? 'general' : 'orders'), { quiet: true, empty: EMPTY }); draw(); } });
+</script>
+</body>
+</html>

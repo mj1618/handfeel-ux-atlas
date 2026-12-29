@@ -79,6 +79,7 @@ The home of this layout. The stage fills everything under the top bar, the four 
 - tv: The remote: up and down change the film, the middle button pauses. See [Trick-Play Filmstrip](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/component.json): Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/trick-play-filmstrip/)
 - phone: The same page; a swipe to the side opens the shop that posted.
 - car: Not while driving. Offer the titles as audio, or nothing.
+- Equivalent to [Video post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/video-post.md) in Social posts and likes: The video plays without sound when it is in view, with captions and the time left.
 
 ## Also consider
 

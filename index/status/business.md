@@ -650,7 +650,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Tap phone to pay or get paid `tap-phone-to-pay-or-get-paid` | flow | 26 | mapped |  | 0 of 3 | Holding devices together to move money |
 | Tax and social number display `tax-and-social-number-display` | component | 26 | mapped |  | 0 of 0 | Shows only the last digits until asked |
 | Tender notice list `tender-notice-list` | screen | 26 | mapped |  | 0 of 0 | Notices, lots, due date, send bid |
-| Timed entry tickets `timed-entry-tickets` | screen | 26 | mapped |  | 0 of 0 | Day, slot, people |
+| Timed entry tickets `timed-entry-tickets` | screen | 26 | built | `ticket-pickers` | 0 of 0 | Day, slot, people |
 | Sign a wallet transaction `transaction-signing` | screen | 26 | mapped |  | 0 of 3 | Show what an app asks before agreeing |
 | Transfer fee and rate breakdown `transfer-fee-and-rate-breakdown` | component | 26 | mapped |  | 0 of 2 | Shows fee, rate and arrival before sending abroad |
 | Move investments from another provider `transfer-investments-in` | flow | 26 | mapped |  | 0 of 3 | Brings shares or a pension over from another firm: find it, choose all or part, follow it |

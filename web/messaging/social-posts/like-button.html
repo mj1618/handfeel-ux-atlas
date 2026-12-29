@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Like button with a count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 36px; align-items: start; max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+  .stage > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+  .form { margin: 0; min-width: 0; } .form > figcaption { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-wrap: anywhere; }
+  .post__by { display: flex; align-items: center; gap: 10px; min-width: 0; } .post__by > .ui-two { flex: 1; min-width: 0; } .post__by > .ui-btn { margin: -4px -8px -4px 0; color: var(--text-muted); }
+  .post__by a { display: inline-block; padding: 3px 0; margin: -3px 0; color: inherit; text-decoration: none; } .post__by a:hover { text-decoration: underline; }
+  .post__text { margin: 0; font-size: 15px; line-height: 23px; white-space: pre-line; text-wrap: pretty; } .post__text.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  .post__text--big { font-size: var(--fs-16); line-height: 25px; }
+  .post__more { justify-self: start; margin-top: -8px; }
+  .post__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 -10px; } .post__foot .ui-btn:not(.ui-btn--primary) { color: var(--text-muted); font-variant-numeric: tabular-nums; } .post__foot .is-end { margin-left: auto; }
+  .like[aria-pressed="true"], .save[aria-pressed="true"] { color: var(--accent) !important; } .like[aria-pressed="true"]:not(:hover), .save[aria-pressed="true"]:not(:hover) { background: none; } .like[aria-pressed="true"] .ui-icon, .save[aria-pressed="true"] .ui-icon { fill: currentColor; } .like[aria-pressed="true"].is-new .ui-icon { animation: pop var(--dur-3) var(--ease-spring); }
+  @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.2); } }
+  .like b, .n { font-weight: inherit; min-width: 1ch; }
+  .thread { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 0 10px; border-top: 1px solid var(--line); } .thread .ui-comment__body { margin: 0; }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; width: 0; min-width: 0; min-height: var(--h-lg); height: auto; max-height: 140px; padding-block: 7px; resize: none; field-sizing: content; }
+  .edit { display: grid; gap: 10px; } .edit .ui-textarea { width: 100%; min-height: 96px; field-sizing: content; } .edit > div { display: flex; gap: 8px; justify-content: flex-end; }
+  .gone { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-muted); } .gone p { flex: 1; margin: 0; }
+  .people { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; } .people li { display: flex; align-items: center; gap: 10px; padding: 7px 0; min-width: 0; }
+  /* drawn pictures */
+  .sc { display: block; width: 100%; height: 100%; --m: light-dark(var(--surface), color-mix(in oklab, var(--text) 78%, var(--surface))); --ink: light-dark(var(--text), var(--bg)); --wall: color-mix(in oklab, var(--c3) 13%, var(--m)); --wall2: color-mix(in oklab, var(--c3) 24%, var(--m)); --floor: color-mix(in oklab, var(--c4) 20%, var(--m)); --box: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 48%, var(--m)); --box2: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 64%, var(--m)); --box3: color-mix(in oklab, color-mix(in oklab, var(--c4) 58%, var(--c2)) 34%, var(--m)); --blue: color-mix(in oklab, var(--c1) 62%, var(--m)); --blue2: color-mix(in oklab, var(--c1) 30%, var(--m)); --green: color-mix(in oklab, var(--c3) 62%, var(--m)); --paper: color-mix(in oklab, var(--c4) 4%, var(--m)); --dark: color-mix(in oklab, var(--ink) 72%, var(--m)); --mid: color-mix(in oklab, var(--ink) 26%, var(--m)); }
+  @media (max-width: 859px) { .stage { grid-template-columns: minmax(0, 1fr); max-width: 640px; padding: 20px 16px 40px; gap: 24px; } }
+  @media (max-width: 639px) { .post { padding-inline: 16px; } .post__foot { gap: 0; } .post__foot .ui-btn { min-height: 44px; padding-inline: 10px; } }
+  .lk { max-width: 1000px; margin: 0 auto; padding: 40px 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero { display: grid; justify-items: center; gap: 14px; padding: 40px 16px 32px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-align: center; }
+  .like { font-variant-numeric: tabular-nums; } .like .ui-icon { transition: fill var(--dur-1); } .like b { font-weight: inherit; }
+  .hero .pair { display: inline-flex; align-items: stretch; border: 1px solid var(--line-press); border-radius: 999px; background: var(--surface); } .hero .like { height: 64px; padding: 0 22px 0 26px; border: 0; border-radius: 999px 0 0 999px; background: none; font-size: var(--fs-20); gap: 12px; } .hero .like .ui-icon { width: 30px; height: 30px; } .hero .like:hover, .tally:hover { background: var(--wash-1); }
+  .tally { min-width: 76px; padding: 0 26px 0 20px; border: 0; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; background: none; font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer; }
+  .hero p { margin: 0; color: var(--text-muted); min-height: 22px; }
+  .forms { width: 100%; border-collapse: collapse; table-layout: fixed; } .forms th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); padding: 0 12px 10px 0; } .forms tbody th { width: 190px; color: var(--text); padding: 12px 16px 12px 0; vertical-align: middle; } .forms thead th:first-child { width: 190px; } .forms td { padding: 12px 12px 12px 0; } .forms tbody tr { border-top: 1px solid var(--line); }
+  .forms .like { color: var(--text-muted); } .forms .round { border-radius: 50%; }
+  .forms small { display: none; }
+  @media (max-width: 719px) { .lk { padding: 20px 16px 40px; gap: 28px; } .forms, .forms tbody, .forms tr, .forms td, .forms tbody th { display: block; width: auto; } .forms thead { display: none; } .forms tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; } .forms tbody th { grid-column: 1 / -1; padding: 0 0 8px; } .forms td { padding: 4px 0; } .forms small { display: block; font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 2px; } .forms .like { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="lk">
+  <section class="hero" aria-label="Like button"><div class="pair"><button class="ui-btn like" id="big" aria-pressed="false" aria-label="Like"><i data-ui-icon="heart"></i><span>Like</span></button><button class="tally" id="tally" aria-haspopup="dialog"></button></div><p id="line"></p></section>
+  <table class="forms"><thead><tr><th>Usual forms</th><th>Not liked</th><th>Liked by you</th><th>Nobody yet</th><th>Very many</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+const el = id => document.getElementById(id), esc = ui.escape, ic = (n, s) => ui.icon(n, s);
+const P = {
+  imogen: { n: 'Imogen Kerr', i: 'IK', c: 1, r: 'Owner, Harrow Street' },
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, r: 'Operations lead, Pellrowe Supplies' },
+  malik: { n: 'Malik Osei', i: 'MO', c: 2, r: 'Warehouse manager, Brightside Trading' },
+  tess: { n: 'Tess Lindqvist', i: 'TL', c: 3, r: 'Customer care, Harrow Street' },
+  jonah: { n: 'Jonah Featherstonehaugh-Whitcombe', i: 'JF', c: 4, r: 'Regional purchasing coordinator, Whitcombe and Daughters' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 6, r: 'Online shop, Bellbird Office' } };
+const count = n => n < 10000 ? n.toLocaleString('en-AU') : n < 1e6 ? Math.floor(n / 100) / 10 + 'K' : Math.floor(n / 1e5) / 10 + 'M';
+const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${p.i}</span>`;
+const LIKERS = ['malik', 'mei', 'tess', 'jonah', 'priya'];
+const posts = new Map(), LONG = `We moved the packing table next to the door last Monday. It saves about two minutes per order, because nobody walks back for tape and labels any more.
+
+What we did:
+1. Timed 20 orders before the move and 20 after.
+2. Put boxes, tape and labels within one arm's reach.
+3. Kept one shelf only for orders that wait for a part.
+
+The third one was the surprise. Waiting orders used to stand on the table, and twice a week one of them went out half empty. That has not happened since.
+
+If you want to try it, start with the timing. We were sure that the printer was the slow part, and it was the walk to the tape. I am happy to share the floor plan.`;
+const TALK = () => [{ p: 'malik', t: '1 h', x: 'Did you keep the printer on the same table? Ours shakes when somebody tapes a box.' }, { p: 'priya', t: '48 min', x: 'It is on a small shelf above. No shaking since.' }];
+/* ---- one post ---- */
+function byline(o) {
+  const p = P[o.by];
+  return `<header class="post__by">${face(p)}<span class="ui-two"><span><a href="#who" data-do="who"><b>${esc(p.n)}</b></a></span><small>${o.failed ? 'Not posted yet' : `<time title="${o.full || 'Mon 28 Dec 2026, 12:10 pm'}">${o.when || '2 h ago'}</time>${o.edited ? ', edited' : ''} · ${esc(p.r)}`}</small></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="menu" aria-haspopup="menu" aria-label="More about this post by ${esc(p.n)}">${ic('more')}</button></header>`;
+}
+const textPart = o => o.text ? `<p class="post__text ${o.big ? 'post__text--big' : ''} ${o.text.length > 380 && !o.open ? 'is-cut' : ''}" id="t-${o.id}">${esc(o.text)}</p>${o.text.length > 380 ? `<button class="ui-btn ui-btn--link post__more" data-do="more" aria-expanded="${!!o.open}" aria-controls="t-${o.id}">${o.open ? 'Show less' : 'Show more'}</button>` : ''}` : '';
+const likeBtn = o => `<button class="ui-btn ui-btn--ghost like" data-do="like" aria-pressed="${!!o.liked}" aria-label="Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}">${ic('heart')}<b>${o.likes ? count(o.likes) : 'Like'}</b></button>`;
+function foot(o) {
+  if (o.failed) return `<div class="post__foot" style="margin:0 0 8px;gap:8px"><span class="ui-small" style="color:var(--bad);flex:1;min-width:140px">${o.why || 'No connection when you pressed Post.'}</span><button class="ui-btn" data-do="edit">Edit</button><button class="ui-btn ui-btn--primary" data-do="retry">Try again</button></div>`;
+  return `<div class="post__foot">${likeBtn(o)}<button class="ui-btn ui-btn--ghost" data-do="talk" aria-expanded="${!!o.talking}" aria-label="Comments, ${o.talk.length}">${ic('chat')}<b class="n">${o.talk.length || 'Comment'}</b></button>${o.share === false ? '' : `<button class="ui-btn ui-btn--ghost" data-do="share">${ic(o.repost ? 'refresh' : 'send')}<span>${o.repost ? 'Repost' : 'Share'}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon is-end save" data-do="save" aria-pressed="${!!o.saved}" aria-label="Save for later">${ic('bookmark')}</button></div>`;
+}
+const comment = c => `<div class="ui-comment">${face(P[c.p], 'ui-avatar--sm')}<div class="ui-comment__head"><b>${esc(P[c.p].n)}</b><time>${c.t}</time></div><p class="ui-comment__body">${esc(c.x)}</p></div>`;
+const talkPart = o => `<section class="thread" aria-label="Comments" ${o.talking ? '' : 'hidden'}><div class="thread" style="padding:0;border:0" data-list>${o.talk.map(comment).join('')}</div>
+  <form class="answer">${face(P.imogen, 'ui-avatar--sm')}<textarea class="ui-textarea" rows="1" placeholder="Add a comment" aria-label="Add a comment"></textarea><button class="ui-btn ui-btn--lg" type="submit">Send</button></form></section>`;
+function inside(o) {
+  const media = o.media ? o.media(o) : '';
+  return byline(o) + (o.mediaFirst ? media + (o.failed ? '' : foot(o)) + textPart(o) : textPart(o) + media + foot(o)) + (o.failed ? '' : talkPart(o));
+}
+function put(where, o) {
+  o = Object.assign({ likes: 0, talk: [] }, o); posts.set(o.id, o);
+  const a = document.createElement('article'); a.className = 'post'; a.id = 'p-' + o.id; a.dataset.id = o.id; a.setAttribute('aria-label', 'Post by ' + P[o.by].n); a.innerHTML = inside(o);
+  (typeof where === 'string' ? el(where) : where).append(a); return a;
+}
+const redraw = o => { const a = el('p-' + o.id); a.innerHTML = inside(o); return a; };
+let online = true; const fails = () => !online, clear = () => { online = !['offline', 'failed'].includes(ui.state); posts.clear(); document.querySelectorAll('.form > .post, .form > .gone').forEach(x => x.remove()); };
+function setLike(o, on, btn) {
+  if (o.liked === on) return; o.liked = on; o.likes += on ? 1 : -1;
+  btn.setAttribute('aria-pressed', on); btn.classList.toggle('is-new', on);
+  btn.setAttribute('aria-label', `Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}`);
+  const b = btn.querySelector('b'); if (b) b.textContent = o.likes ? count(o.likes) : 'Like';
+}
+function pressLike(o, btn) {
+  const on = !o.liked; setLike(o, on, btn); clearTimeout(o.wait);
+  if (fails()) o.wait = setTimeout(() => { setLike(o, !on, btn); ui.toast(on ? 'Your like was not saved. You are offline.' : 'Your like is still there. You are offline.', { kind: 'bad', action: 'Try again', onAction() { online = true; setLike(o, on, btn); btn.focus(); } }); }, 900);
+}
+function swap(o, words, done) {
+  const a = el('p-' + o.id), g = document.createElement('div'); g.className = 'gone'; g.innerHTML = `<p>${words}</p><button class="ui-btn ui-btn--ghost">Undo</button>`;
+  a.replaceWith(g); g.querySelector('button').onclick = () => { g.replaceWith(a); a.querySelector('[data-do="menu"]').focus(); }; g.querySelector('button').focus(); ui.say(words); if (done) done();
+}
+function editPost(o) {
+  const a = el('p-' + o.id), f = document.createElement('form'); f.className = 'edit';
+  f.innerHTML = `<textarea class="ui-textarea" aria-label="Text of your post">${esc(o.text)}</textarea><div><button type="button" class="ui-btn">Cancel</button><button class="ui-btn ui-btn--primary">${o.failed ? 'Post' : 'Save'}</button></div>`;
+  a.querySelector('.post__text').replaceWith(f); a.querySelectorAll('.post__more,.post__foot').forEach(x => x.hidden = true);
+  const t = f.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const back = () => redraw(o).querySelector('[data-do="menu"]').focus();
+  f.querySelector('button').onclick = back; f.onkeydown = e => { if (e.key === 'Escape') back(); };
+  f.onsubmit = e => { e.preventDefault(); if (!t.value.trim()) { t.focus(); return; } const was = o.failed; o.text = t.value.trim(); if (was) { o.failed = false; o.when = 'Just now'; } else o.edited = true; back(); ui.toast(was ? 'Posted' : 'Saved', { kind: 'good' }); };
+}
+/* ---- menu, one for all posts ---- */
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="postmenu" popover aria-label="This post"></div>
+<div class="ui-popover ui-popover--sheet" id="likers" popover aria-label="People who like this"></div>`);
+let menuFor = null;
+const item = (k, i, w, d) => `<button class="ui-menu__item ${d ? 'ui-menu__item--danger' : ''}" role="menuitem" data-m="${k}">${ic(i)}<span>${w}</span></button>`;
+function openMenu(o, btn) {
+  menuFor = o; const first = P[o.by].n.split(' ')[0];
+  el('postmenu').innerHTML = o.by === 'imogen'
+    ? item('edit', 'edit', 'Edit') + item('copy', 'link', 'Copy link') + '<div class="ui-menu__sep"></div>' + item('del', 'trash', 'Delete post', 1)
+    : (o.likes ? item('likers', 'heart', 'See who likes this') : '') + item('copy', 'link', 'Copy link') + item('hide', 'eye-off', 'Hide this post') + item('mute', 'bell-off', `Mute ${esc(first)}`) + '<div class="ui-menu__sep"></div>' + item('report', 'flag', 'Report to the community team', 1);
+  ui.show(el('postmenu'), btn, { align: 'end' });
+}
+function showLikers(o, by) {
+  const names = LIKERS.filter(k => k !== o.by).slice(0, 4), rest = o.likes - (o.liked ? 1 : 0) - names.length, row = (p, me) => `<li>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${me ? 'You' : esc(p.n)}</span><small>${esc(p.r)}</small></span></li>`;
+  el('likers').innerHTML = `<h3 class="ui-heading" style="margin:0 0 6px"><span>${count(o.likes)} ${o.likes === 1 ? 'like' : 'likes'}</span></h3><ul class="people">${o.liked ? row(P.imogen, 1) : ''}${names.map(k => row(P[k])).join('')}</ul>${rest > 0 ? `<p class="ui-small ui-muted" style="margin:8px 0 0">and ${count(rest)} more</p>` : ''}`;
+  el('likers').tabIndex = -1; ui.show(el('likers'), by, { width: 300 });
+}
+el('postmenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const o = menuFor, k = b.dataset.m, btn = el('p-' + o.id).querySelector('[data-do="menu"]'); ui.hide(el('postmenu'));
+  if (k === 'edit') editPost(o); if (k === 'copy') ui.toast('Link copied');
+  if (k === 'likers') showLikers(o, btn);
+  if (k === 'hide') swap(o, 'You will not see this post again.'); if (k === 'mute') swap(o, `${esc(P[o.by].n)} is muted. They are not told.`);
+  if (k === 'report') swap(o, 'Reported. The community team looks at it within a day.'); if (k === 'del') swap(o, 'Your post is deleted.');
+});
+const act = {
+  like: pressLike, menu: openMenu, edit: editPost,
+  more(o, b) { o.open = !o.open; const t = el('t-' + o.id); t.classList.toggle('is-cut', !o.open); b.textContent = o.open ? 'Show less' : 'Show more'; b.setAttribute('aria-expanded', o.open); if (!o.open) el('p-' + o.id).scrollIntoView({ block: 'nearest' }); },
+  talk(o, b) { o.talking = !o.talking; const s = b.closest('.post').querySelector('section.thread'); s.hidden = !o.talking; b.setAttribute('aria-expanded', o.talking); if (o.talking) s.querySelector('textarea').focus(); },
+  save(o, b) { o.saved = !o.saved; b.setAttribute('aria-pressed', o.saved); ui.toast(o.saved ? 'Saved for later' : 'No longer saved'); },
+  share() { ui.toast('Link copied', { kind: 'good' }); },
+  who(o) { ui.toast(`Opens the page of ${P[o.by].n}`); },
+  retry(o, b) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (fails()) { online = true; b.focus(); ui.toast('Still no connection. Your text is kept.', { kind: 'bad' }); return; } o.failed = false; o.when = 'Just now'; redraw(o).querySelector('.like').focus(); ui.toast('Posted', { kind: 'good' }); }, 700); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); const a = b.closest('.post'); if (act[b.dataset.do]) act[b.dataset.do](a && posts.get(a.dataset.id), b, e); });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.answer'); if (!f) return; e.preventDefault(); const t = f.querySelector('textarea'), o = posts.get(f.closest('.post').dataset.id), x = t.value.trim(); if (!x) { t.focus(); return; }
+  if (fails()) { online = true; ui.toast('Your comment was not sent. It is still in the box.', { kind: 'bad' }); return; }
+  const c = { p: 'imogen', t: 'Just now', x }; o.talk.push(c); f.previousElementSibling.insertAdjacentHTML('beforeend', comment(c)); t.value = ''; t.focus();
+  const b = f.closest('.post').querySelector('[data-do="talk"]'); b.querySelector('b').textContent = o.talk.length; b.setAttribute('aria-label', 'Comments, ' + o.talk.length); ui.say('Comment sent');
+});
+document.addEventListener('keydown', e => { if (e.target.matches('.answer textarea') && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
+const FORMS = [['Heart with count', 'heart', ''], ['Thumb with word and count', 'thumb-up', 'Like'], ['With a line around it', 'thumb-up', '', 'line'], ['Heart only, on a picture or product', 'heart', null, 'round']];
+const CASES = [['Not liked', 23, 0], ['Liked by you', 24, 1], ['Nobody yet', 0, 0], ['Very many', 12438, 0]];
+const small = new Map(), big = { id: 'big', by: 'priya', likes: 23, liked: false };
+function drawSmall(b, o) { b.setAttribute('aria-pressed', o.liked); b.setAttribute('aria-label', o.word === null ? 'Like' : `Like, ${o.likes} ${o.likes === 1 ? 'like' : 'likes'}`); b.innerHTML = ic(o.icon) + (o.word === null ? '' : `<b>${o.word ? 'Like' + (o.likes ? ' ' + count(o.likes) : '') : o.likes ? count(o.likes) : 'Like'}</b>`); }
+el('rows').innerHTML = FORMS.map((f, r) => `<tr><th scope="row">${f[0]}</th>${CASES.map((c, i) => `<td><small>${c[0]}</small><button class="ui-btn ${f[3] === 'line' ? '' : 'ui-btn--ghost'} ${f[3] === 'round' ? 'ui-btn--icon round' : ''} like" style="${f[3] === 'line' ? '' : 'margin-left:-10px'}" data-s="${r}-${i}"></button></td>`).join('')}</tr>`).join('');
+document.querySelectorAll('[data-s]').forEach(b => { const [r, i] = b.dataset.s.split('-'), o = { icon: FORMS[r][1], word: FORMS[r][2], likes: CASES[i][1], liked: !!CASES[i][2] }; small.set(b.dataset.s, o); drawSmall(b, o); });
+const line = () => { const o = big.likes - (big.liked ? 1 : 0); el('line').textContent = out ? 'Sign in to like. Everybody can see the number.' : big.liked ? (o ? `You and ${count(o)} others like this` : 'You like this') : o ? `Malik Osei and ${count(o - 1)} others like this` : 'Be the first'; };
+let out = false, wait;
+function drawBig(fresh) { el('big').setAttribute('aria-pressed', big.liked); el('big').classList.toggle('is-new', !!fresh); el('tally').textContent = count(big.likes); el('tally').setAttribute('aria-label', `${big.likes} likes: see who`); line(); }
+function flip() { big.liked = !big.liked; big.likes += big.liked ? 1 : -1; drawBig(big.liked); }
+el('big').onclick = () => { if (out) { ui.toast('Sign in to like this post', { action: 'Sign in', onAction() { out = false; flip(); el('big').focus(); } }); return; }
+  flip(); clearTimeout(wait); if (!online) wait = setTimeout(() => { flip(); el('line').textContent = 'Not saved. No connection.'; ui.toast('Your like was not saved', { kind: 'bad', action: 'Try again', onAction() { online = true; flip(); el('big').focus(); } }); }, 900); };
+el('tally').onclick = () => showLikers(big, el('tally'));
+el('rows').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const o = small.get(b.dataset.s); o.liked = !o.liked; o.likes += o.liked ? 1 : -1; b.classList.toggle('is-new', o.liked); drawSmall(b, o); });
+document.addEventListener('ui:state', () => { const s = ui.state; online = s !== 'failed'; out = s === 'signed-out'; big.liked = s === 'liked'; big.likes = s === 'liked' ? 24 : 23; drawBig();
+  if (s === 'who-likes-it') queueMicrotask(() => setTimeout(() => showLikers(big, el('tally')), 60)); if (s === 'failed') setTimeout(() => el('big').click(), 100); });
+</script>
+</body>
+</html>

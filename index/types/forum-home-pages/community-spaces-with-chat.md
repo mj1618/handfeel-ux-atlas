@@ -87,6 +87,7 @@ Three screens: rooms with their last line, the room, the thread. Each has a way 
 - [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 - [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Channel sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/rooms-at-the-side.md) in Team chat home pages: Channels and people in groups at the left, the open conversation beside them.
 
 ## Tested by agents, not by people
 

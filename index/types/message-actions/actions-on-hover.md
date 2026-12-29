@@ -87,3 +87,4 @@ No bar. Hold a message for half a second, or press the dots at its right: a shee
 - [Quoted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/quoted-reply.md): The message you answer stands above your reply. Press it to jump to the original and back.
 - [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.

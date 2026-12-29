@@ -92,6 +92,7 @@ One column. Date and version stand in one line above the entry. Kind and part of
 - phone: A sheet after the app was updated, at most once, with one picture, three lines and Continue. The full list is under Settings, About.
 - tv: Releases at the left, the chosen one at the right, three lines each, no search. See [List on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/component.json): Pick a day on the left, move down big rows on the right. Only the row in focus opens up to show its details. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stacked-lists-on-tv/)
 - terminal: Print the newest three releases, and page through the rest. See [List in a terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/component.json): One line per record under pinned day headings. Move with j and k, filter with /, open details in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/stacked-lists-on-terminal/)
+- Equivalent to [Product update email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
 ## Also consider
 
@@ -101,7 +102,6 @@ One column. Date and version stand in one line above the entry. Kind and part of
 - [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
 - Alternative to [What’s new panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/what-is-new.md) in Product tours, hints and what’s new: A count in the top bar opens a short dated list of changes, each with Try it.
 - Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md): Ideas, plans, current work and shipped items stand side by side, and people vote.
-- Alternative to [Release story page](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/release-story-page.md): One big release gets its own page: why it changed, pictures, and parts you can try.
 
 ## Tested by agents, not by people
 

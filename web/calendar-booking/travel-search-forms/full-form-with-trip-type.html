@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight, stay and car search form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } h1, h2 { text-wrap: balance; }
+  .site { display: flex; align-items: center; gap: 8px 24px; min-height: 60px; width: min(1080px, 100% - 48px); margin-inline: auto; } .site b { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: 15px; } .site .ui-avatar:last-child { margin-left: auto; }
+  .sitebar { border-bottom: 1px solid var(--line); }
+  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; padding-block: 40px 56px; }
+  h1 { font: var(--fw-strong) 30px/38px var(--font-display); letter-spacing: -.02em; } h1:focus, h2:focus { outline: 0; }
+  .who { width: 340px; } .who__row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .who__row > div:first-child { flex: 1; min-width: 0; display: grid; } .who__row b { font-weight: var(--fw-medium); } .who__row small { font-size: var(--fs-13); color: var(--text-muted); }
+  .who__foot, .cal__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; } .who__foot p, .cal__foot p { flex: 1 1 140px; min-width: 0; }
+  .grip { display: none; } .ui-popover:focus { outline: 0; }
+  .found { margin-top: 32px; } .found h2 { font: var(--fw-strong) 20px/28px var(--font-display); } .found > p { margin: 2px 0 12px; } .found li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); } .found li > .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) {
+    .site, .wrap { width: calc(100% - 32px); } .wrap { padding-block: 24px 40px; } .site span.to { display: none; } h1 { font-size: 24px; line-height: 32px; }
+    .ui-popover--sheet .grip { display: grid; } .ui-popover--sheet[popover] { padding-top: 0; } .who { width: auto; } .ui-popover--sheet .ui-cal { margin-inline: auto; justify-content: center; } .ui-popover--sheet .cal__foot { position: sticky; bottom: calc(-1 * var(--sp-4)); margin-inline: calc(-1 * var(--sp-4)); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-float); } .ui-popover--sheet :is(.who__foot, .cal__foot) p { flex-basis: 100%; } .ui-popover--sheet :is(.who__foot, .cal__foot) .ui-btn { flex: 1; }
+  }
+  .box { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .box > .ui-tabs { padding-inline: 20px; } form { padding: 20px; }
+  .trip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 16px; align-items: start; } .grid > * { grid-column: span 3; min-width: 0; } .grid > .w6 { grid-column: span 6; } .grid > .w4 { grid-column: span 4; } .grid > .w2 { grid-column: span 2; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) var(--h-lg) minmax(0, 1fr); gap: 8px; align-items: start; } .pair > .ui-btn { margin-top: 26px; width: var(--h-lg); height: var(--h-lg); }
+  button.ui-control { width: 100%; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; } button.ui-control span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #drop:not([hidden]) + label { grid-column: 1 / -1; }
+  .grid > .stops { grid-column: 1 / -1; display: grid; gap: 12px; justify-items: start; } .grid > .stops[hidden] { display: none; } #stop-list { display: grid; gap: 12px; width: 100%; } .stop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--h-lg); gap: 12px; max-width: 560px; align-items: start; } .stop > .ui-btn { margin-top: 26px; }
+  .last { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px; } .last .ui-btn { min-width: 180px; }
+  .when2 { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: 8px; align-items: end; }
+  @media (max-width: 860px) { .grid > *, .grid > .w4 { grid-column: span 6; } .grid > .w6 { grid-column: 1 / -1; } }
+  @media (max-width: 640px) {
+    form { padding: 16px; } .stop { grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; } .stop > :nth-child(2) { grid-area: 2 / 1; } .stop > .ui-btn { grid-area: 1 / 2; } .box > .ui-tabs { padding-inline: 12px; } .grid { gap: 16px 12px; } .grid > .w4:not(.half) { grid-column: 1 / -1; } .last .ui-btn { width: 100%; }
+    .pair { grid-template-columns: minmax(0, 1fr) 44px; } .pair > :nth-child(1) { grid-area: 1 / 1; } .pair > :nth-child(3) { grid-area: 2 / 1; margin-top: 8px; } .pair > .ui-btn { grid-area: 1 / 2 / 3; align-self: center; width: 44px; height: 44px; margin: 14px 0 0; } .pair > .ui-btn svg { rotate: 90deg; }
+  }
+</style>
+</head>
+<body>
+<header class="sitebar"><div class="site"><b><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span>Northgate Travel</b><span class="ui-avatar ui-avatar--3" aria-label="Signed in as Dana Whitlock" role="img">DW</span></div></header>
+<main class="wrap">
+  <h1>Plan a trip</h1>
+  <div class="box">
+    <div class="ui-tabs" role="tablist" aria-label="What to search for"><button class="ui-tab" role="tab" aria-controls="p-flights" data-value="flights">Flights</button><button class="ui-tab" role="tab" aria-controls="p-stays" data-value="stays">Stays</button><button class="ui-tab" role="tab" aria-controls="p-cars" data-value="cars">Cars</button></div>
+    <div id="p-flights"><form data-kind="flights" novalidate>
+      <div class="trip"><span class="ui-segment" role="group" aria-label="Trip type" id="type"><button type="button" aria-pressed="true" data-value="return">Return</button><button type="button" aria-pressed="false" data-value="one">One way</button><button type="button" aria-pressed="false" data-value="stops">Several stops</button></span></div>
+      <div class="grid">
+        <div class="w6 pair">
+          <div class="ui-field"><label class="ui-label" for="f-from">From</label><div class="ui-combo" data-ui-combo id="from"><div class="ui-control"><input class="ui-input" id="f-from" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places" data-places></div></div></div>
+          <button class="ui-btn ui-btn--icon" type="button" id="swap" data-ui-tip="Swap from and to"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg></button>
+          <div class="ui-field"><label class="ui-label" for="f-to">To</label><div class="ui-combo" data-ui-combo data-share="place"><div class="ui-control"><input class="ui-input" id="f-to" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places" data-places></div></div></div>
+        </div>
+        <div class="ui-field"><label class="ui-label" for="f-out">Leave</label><div class="ui-control" data-ui-date data-share="start"><input class="ui-input" id="f-out" data-min="2026-12-28" placeholder="Fri 15 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field" id="back"><label class="ui-label" for="f-back">Return</label><div class="ui-control" data-ui-date data-share="end"><input class="ui-input" id="f-back" data-min="2026-12-28" placeholder="Fri 22 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="stops" id="stops" hidden><div id="stop-list"></div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a stop</button></div>
+        <div class="ui-field"><span class="ui-label" id="l-f">Travellers</span><button class="ui-control" type="button" data-ui-popover="who" aria-labelledby="l-f f-who"><span id="f-who" data-who></span><i data-ui-icon="chevron-down sm"></i></button></div>
+        <div class="ui-field"><label class="ui-label" for="cabin">Cabin</label><span class="ui-select"><select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option></select></span></div>
+      </div>
+      <div class="last"><label class="ui-choice"><input class="ui-check" type="checkbox" id="direct"><span>Direct flights only</span></label><button class="ui-btn ui-btn--primary ui-btn--xl">Search flights</button></div>
+    </form></div>
+    <div id="p-stays"><form data-kind="stays" novalidate>
+      <div class="grid">
+        <div class="ui-field w4"><label class="ui-label" for="s-where">Where</label><div class="ui-combo" data-ui-combo data-share="place"><div class="ui-control"><input class="ui-input" id="s-where" placeholder="City or region"></div><div class="ui-listbox" role="listbox" aria-label="Places" data-places></div></div></div>
+        <div class="ui-field w4 half"><label class="ui-label" for="s-in">Check in</label><div class="ui-control" data-ui-date data-share="start"><input class="ui-input" id="s-in" data-min="2026-12-28" placeholder="Fri 15 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field w4 half"><label class="ui-label" for="s-out">Check out</label><div class="ui-control" data-ui-date data-share="end"><input class="ui-input" id="s-out" data-min="2026-12-28" placeholder="Fri 22 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field w4"><span class="ui-label" id="l-s">Guests</span><button class="ui-control" type="button" data-ui-popover="who" aria-labelledby="l-s s-who"><span id="s-who" data-who></span><i data-ui-icon="chevron-down sm"></i></button></div>
+        <div class="ui-field w4"><label class="ui-label" for="rooms">Rooms</label><span class="ui-select"><select id="rooms"><option>1 room</option><option>2 rooms</option><option>3 rooms</option></select></span></div>
+      </div>
+      <div class="last"><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Free cancellation only</span></label><button class="ui-btn ui-btn--primary ui-btn--xl">Search stays</button></div>
+    </form></div>
+    <div id="p-cars"><form data-kind="cars" novalidate>
+      <div class="grid">
+        <div class="ui-field w6"><label class="ui-label" for="c-get">Pick up at</label><div class="ui-combo" data-ui-combo data-share="place"><div class="ui-control"><input class="ui-input" id="c-get" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places" data-places></div></div></div>
+        <div class="ui-field w6" id="drop" hidden><label class="ui-label" for="c-drop">Return at</label><div class="ui-combo" data-ui-combo id="dropat"><div class="ui-control"><input class="ui-input" id="c-drop" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places" data-places></div></div></div>
+        <label class="ui-choice w6" id="other-l" style="align-self:end;min-height:var(--h-lg)"><input class="ui-check" type="checkbox" id="other"><span>Return it somewhere else</span></label>
+        <div class="w4 when2"><div class="ui-field"><label class="ui-label" for="c-in">Pick up</label><div class="ui-control" data-ui-date data-share="start"><input class="ui-input" id="c-in" data-min="2026-12-28" placeholder="Fri 15 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><span class="ui-select"><select aria-label="Pick-up time"><option>9:00 am</option><option selected>10:00 am</option><option>12:00 pm</option><option>3:00 pm</option><option>6:00 pm</option></select></span></div>
+        <div class="w4 when2"><div class="ui-field"><label class="ui-label" for="c-out">Return</label><div class="ui-control" data-ui-date data-share="end"><input class="ui-input" id="c-out" data-min="2026-12-28" placeholder="Fri 22 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><span class="ui-select"><select aria-label="Return time"><option>9:00 am</option><option selected>10:00 am</option><option>12:00 pm</option><option>3:00 pm</option><option>6:00 pm</option></select></span></div>
+        <div class="ui-field w4"><label class="ui-label" for="age">Age of the driver</label><span class="ui-select"><select id="age"><option>21 to 24</option><option selected>25 to 69</option><option>70 and over</option></select></span></div>
+      </div>
+      <div class="last"><span class="ui-small ui-muted" style="flex:1 1 200px">Younger drivers often pay more.</span><button class="ui-btn ui-btn--primary ui-btn--xl">Search cars</button></div>
+    </form></div>
+  </div>
+  <section class="found" id="found" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet who" id="who" popover aria-label="People"><button class="ui-sheet__grip grip" type="button" data-ui-close aria-label="Close"></button><div id="who-rows"></div><div class="who__foot"><p class="ui-small ui-muted" id="who-say" aria-live="polite">Up to 9 people</p><button class="ui-btn" type="button" data-ui-close>Done</button></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date;
+const PLACES = [['auckland', 'Auckland', 'New Zealand', 'AKL'], ['adelaide', 'Adelaide', 'South Australia', 'ADL'], ['brisbane', 'Brisbane', 'Queensland', 'BNE'], ['cairns', 'Cairns', 'Queensland', 'CNS'], ['christchurch', 'Christchurch', 'New Zealand', 'CHC'], ['gold-coast', 'Gold Coast', 'Queensland', 'OOL'], ['hobart', 'Hobart', 'Tasmania', 'HBA'], ['melbourne', 'Melbourne', 'Victoria', 'MEL'], ['perth', 'Perth', 'Western Australia', 'PER'], ['queenstown', 'Queenstown', 'New Zealand', 'ZQN'], ['singapore', 'Singapore', 'Singapore', 'SIN'], ['sydney', 'Sydney', 'New South Wales', 'SYD'], ['wellington', 'Wellington', 'New Zealand', 'WLG']].map(([id, name, sub, code]) => ({ id, name, sub, code }));
+const place = (id) => PLACES.find((p) => p.id === id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const placeOption = (p) => `<div class="ui-option" role="option" data-value="${p.id}"><i data-ui-icon="map-pin"></i><span class="ui-two"><span>${p.name}</span><small>${p.sub}</small></span><span class="ui-option__end">${p.code}</span></div>`;
+const placeOptions = (recent = ['auckland', 'sydney']) => `<div class="ui-listbox__label">Searched before</div>${recent.map((id) => placeOption(place(id))).join('')}<div class="ui-listbox__label">All places</div>${PLACES.filter((p) => !recent.includes(p.id)).map(placeOption).join('')}<p class="ui-listbox__none">No place by that name. Check the spelling, or try the nearest city.</p>`;
+const nights = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), plus = (a, n) => D.iso(D.addDays(D.fromIso(a), n));
+const short = (a) => { const d = D.fromIso(a); return `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const span = (a, b) => { const x = D.fromIso(a), y = D.fromIso(b); return x.getMonth() === y.getMonth() ? `${x.getDate()} to ${D.text(y, false)}` : `${D.text(x, false)} to ${D.text(y, false)}`; };
+const people = (w) => [many(w.adults, 'adult'), w.children && many(w.children, 'child', 'children'), w.babies && many(w.babies, 'baby', 'babies')].filter(Boolean).join(', ');
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true }); // after the kit has set up its pickers
+/* While typing, names that start with the letters come before names that only contain them: "queens" is Queenstown, not Brisbane in Queensland. */
+document.addEventListener('input', (e) => { const list = $('[role="listbox"]', e.target.closest?.('[data-ui-combo]') ?? document.createElement('i')); if (!list) return; const q = e.target.value.trim().toLowerCase(), first = (o) => (o.textContent.trim().toLowerCase().startsWith(q) ? 0 : 1); list.all ??= [...list.children]; list.append(...(q ? [...$$('.ui-listbox__label', list), ...$$('.ui-option', list).sort((a, b) => first(a) - first(b)), $('.ui-listbox__none', list)] : list.all)); }, true);
+/* Arrow keys between the first and the last day of a range: the kit's calendar stops there, so the move is made here. */
+document.addEventListener('ui:change', (e) => { if (e.target.matches('.ui-cal')) e.target.isHalf = !e.detail.done; }, true);
+document.addEventListener('keydown', (e) => {
+  const cal = e.target.closest?.('.ui-cal'), day = e.target.dataset?.day; if (!cal?.isHalf || !day) return; const d = D.fromIso(day), wd = (d.getDay() + 6) % 7;
+  const to = { ArrowLeft: () => plus(day, -1), ArrowRight: () => plus(day, 1), ArrowUp: () => plus(day, -7), ArrowDown: () => plus(day, 7), PageUp: () => D.iso(D.addMonths(d, -1)), PageDown: () => D.iso(D.addMonths(d, 1)), Home: () => plus(day, -wd), End: () => plus(day, 6 - wd) }[e.key]?.(); if (!to) return;
+  e.preventDefault(); e.stopPropagation(); if (to < (cal.dataset.min ?? '')) return; const find = () => $(`[data-day="${to}"]`, cal); if (!find()) $(`[data-go="${to < day ? -1 : 1}"]`, cal).click(); find()?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+}, true);
+/* People: a counter per kind with one shared limit. The rows stay; only numbers change. */
+const KINDS = [['adults', 'Adults', '18 and over', 1], ['children', 'Children', '2 to 17', 0], ['babies', 'Babies', 'Under 2, no bed or seat', 0]], MOST = 9;
+function whoPanel(el, value, changed) {
+  el.innerHTML = KINDS.map(([k, name, sub, min]) => `<div class="who__row"><div><b id="${el.id}-${k}">${name}</b><small>${sub}</small></div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer ${name.toLowerCase()}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" data-kind="${k}" min="${min}" max="${MOST}" value="${value[k]}" aria-labelledby="${el.id}-${k}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More ${name.toLowerCase()}"><i data-ui-icon="plus sm"></i></button></div></div>`).join('');
+  const inputs = $$('[data-kind]', el), limits = () => { const all = inputs.reduce((n, i) => n + (+i.value || 0), 0); inputs.forEach((i) => { i.max = (+i.value || 0) + MOST - all; $$('[data-ui-step]', i.parentNode).forEach((b) => b.setAttribute('aria-disabled', +b.dataset.uiStep > 0 ? all >= MOST : +i.value <= +i.min)); }); return all; };
+  const read = () => Object.fromEntries(inputs.map((i) => [i.dataset.kind, +i.value || 0]));
+  el.addEventListener('input', () => { if (inputs.some((i) => i.value === '')) return; limits(); changed(read(), limits()); });
+  el.addEventListener('change', (e) => { const i = e.target; if (!i.dataset?.kind) return; const n = Math.max(+i.min, Math.min(+i.max || MOST, Math.floor(+i.value || 0))); if (String(n) !== i.value) i.value = n; changed(read(), limits()); });
+  queueMicrotask(limits);
+  return { set(v) { inputs.forEach((i) => { i.value = v[i.dataset.kind]; }); limits(); } };
+}
+/* Where the form leads: the first rows of the results. */
+const STAYS = [['Quayside Apartments', 'Kitchen, free cancellation', 212], ['The Mercer Hotel', 'Breakfast included', 248], ['Albert Park Rooms', '6 minutes to the station', 169]];
+const FLIGHTS = [['7:05 am to 12:40 pm', 'Direct, 3 h 35', 318], ['11:30 am to 5:10 pm', 'Direct, 3 h 40', 284], ['2:15 pm to 10:05 pm', '1 stop in Sydney', 236]];
+const rows = (list, times, unit) => `<ul class="ui-list">${list.map(([a, b, p]) => `<li><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-two" style="text-align:right"><b class="ui-num">$${(p * times).toLocaleString('en-AU')}</b><small>${unit}</small></span></li>`).join('')}</ul>`;
+function found(el, title, line, html) { el.innerHTML = `<h2 tabindex="-1">${title}</h2><p class="ui-muted">${line}</p>${html}`; el.hidden = false; ui.settle(el); }
+const trip = { from: 'melbourne', place: null, start: null, end: null, type: 'return', who: { adults: 2, children: 0, babies: 0 } };
+$$('[data-places]').forEach((l) => { l.innerHTML = placeOptions(); });
+const people2 = whoPanel($('#who-rows'), trip.who, (w, all) => { trip.who = w; $('#who-say').textContent = all >= MOST ? 'That is the most for one search' : 'Up to 9 people'; draw(); });
+const shares = (k) => $$(`[data-share="${k}"]`), draw = () => $$('[data-who]').forEach((e) => { e.textContent = people(trip.who); });
+/* One answer, three tabs: what is given in one is there in the others. */
+const put = (k, v) => { trip[k] = v; shares(k).forEach((e) => { if ((e.uiValue || null) !== (v || null)) e.uiSet(v ?? (k === 'place' ? [] : '')); }); };
+function error(el, text) { const field = el.closest('.ui-field'), input = $('input', el); $('.ui-error', field)?.remove(); input.setAttribute('aria-invalid', !!text); if (!text) { input.removeAttribute('aria-describedby'); return; } const p = document.createElement('p'); p.className = 'ui-error'; p.id = `${input.id}-e`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; field.append(p); input.setAttribute('aria-describedby', p.id); }
+document.addEventListener('ui:change', (e) => {
+  const el = e.target, k = el.dataset?.share; if (e.detail.bad) return;
+  if (el.closest('#type')) { trip.type = e.detail.value; $('#back').hidden = trip.type !== 'return'; $('#stops').hidden = trip.type !== 'stops'; if (trip.type === 'stops' && !stops.length) addStop(); return; }
+  const stop = stops.find((x) => x.li.contains(el)); if (stop) { stop[el === stop.t ? 'to' : 'date'] = e.detail.value || null; error(el); return; }
+  if (el.id === 'from') trip.from = e.detail.value; if (!k) { if (el.matches('.ui-combo')) error(el); return; }
+  const gap = trip.start && trip.end ? nights(trip.start, trip.end) : 0; error(el); put(k, e.detail.value || null);
+  if (k === 'start' && trip.start) { shares('end').forEach((x) => { $('input', x).dataset.min = trip.start; }); if (trip.end && trip.end <= trip.start) { put('end', plus(trip.start, gap || 7)); ui.say(`Return moved to ${short(trip.end)}`); } }
+});
+/* Several stops: each one starts where the last one ended, so only the place and the date are asked. */
+const stops = []; let serial = 0;
+function addStop() { const n = ++serial, li = document.createElement('div'); li.className = 'stop'; li.innerHTML = `<div class="ui-field"><label class="ui-label" for="x${n}">Then to</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="x${n}" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places">${placeOptions()}</div></div></div><div class="ui-field"><label class="ui-label" for="y${n}">Leave</label><div class="ui-control" data-ui-date><input class="ui-input" id="y${n}" data-min="${stops.at(-1)?.date ?? trip.start ?? '2026-12-28'}" placeholder="Fri 22 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" aria-label="Remove this stop">${ui.icon('x', 'sm')}</button>`; $('#stop-list').append(li); ui.enhance(li); const s = { li, to: null, date: null, t: $('.ui-combo', li), d: $('[data-ui-date]', li) }; stops.push(s); li.lastElementChild.onclick = () => { if (stops.length === 1) { $('#type [data-value="one"]').click(); $('#type [data-value="one"]').focus(); } stops.splice(stops.indexOf(s), 1); li.remove(); limit(); }; limit(); return s; }
+const limit = () => $('#add').setAttribute('aria-disabled', stops.length >= 4); $('#add').onclick = () => { if (stops.length < 4) $('input', addStop().t).focus(); };
+$('#swap').onclick = () => { const a = trip.from, b = trip.place; trip.from = b; $('#from').uiSet(b ?? []); put('place', a); ui.say(`From ${b ? place(b).name : 'nowhere yet'} to ${a ? place(a).name : 'nowhere yet'}`); };
+$('.ui-tabs').addEventListener('ui:change', () => { $('#found').hidden = true; }); // results belong to the tab they came from
+$('#other').onchange = (e) => { $('#drop').hidden = !e.target.checked; if (e.target.checked) $('#c-drop').focus(); };
+$$('form').forEach((f) => { f.onsubmit = (e) => {
+  e.preventDefault(); const kind = f.dataset.kind, bad = [], need = (el, ok, text) => { if (!el || el.closest('[hidden]')) return; if (!ok && $('input', el).uiBad) { bad.push(el); return; } error(el, ok ? '' : text); if (!ok) bad.push(el); };
+  if (kind === 'flights') need($('#from'), trip.from, 'Choose where you leave from');
+  need($('[data-share="place"]', f), trip.place && !(kind === 'flights' && trip.place === trip.from), trip.place && trip.place === trip.from ? 'Choose another place than From' : { flights: 'Choose where you fly to', stays: 'Choose a city or region', cars: 'Choose where you pick it up' }[kind]);
+  if (kind === 'cars') need($('#dropat'), $('#dropat').uiValue, 'Choose where you return it');
+  need($('[data-share="start"]', f), trip.start, 'Add this date'); if (kind !== 'flights' || trip.type === 'return') need($('[data-share="end"]', f), trip.end, 'Add this date');
+  if (kind === 'flights' && trip.type === 'stops') { let from = trip.place, day = trip.start; stops.forEach((x) => { need(x.t, x.to && x.to !== from, x.to ? 'The same as the place before' : 'Choose the next place'); need(x.d, x.date && (!day || x.date >= day), x.date ? 'Before the flight above' : 'Add this date'); from = x.to; day = x.date ?? day; }); }
+  if (bad.length) { $('#found').hidden = true; $('input', bad[0]).focus(); return; }
+  const n = trip.end ? Math.max(1, nights(trip.start, trip.end)) : 1, seats = trip.who.adults + trip.who.children, to = place(trip.place).name, dates = kind === 'flights' && trip.type !== 'return' ? short(trip.start) : span(trip.start, trip.end);
+  if (kind === 'flights') found($('#found'), trip.type === 'stops' ? `Flight 1 of ${stops.length + 1}: ${place(trip.from).name} to ${to}` : `Flights from ${place(trip.from).name} to ${to}`, `${dates}, ${people(trip.who)}, ${$('#cabin').value.toLowerCase()}. ${{ one: 'One way.', return: 'Choose the flight out first.', stops: 'Choose this one first, then the next.' }[trip.type]}`, rows($('#direct').checked ? FLIGHTS.slice(0, 2) : FLIGHTS, seats, 'for all travellers'));
+  if (kind === 'stays') found($('#found'), `Stays in ${to}`, `${dates}, ${people(trip.who)}, ${$('#rooms').value}.`, rows(STAYS, n, many(n, 'night')));
+  if (kind === 'cars') found($('#found'), `Cars in ${to}`, `${dates}, driver aged ${$('#age').value}.`, rows([['Small hatchback', '5 seats, automatic', 58], ['Family wagon', '5 seats, 3 large bags', 84], ['People mover', '8 seats', 132]], n, many(n, 'day')));
+  $('#found h2').focus({ preventScroll: true }); $('#found').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}; });
+draw();
+ready(() => {
+  $('#from').uiSet('melbourne'); const s = ui.state, full = () => { put('place', 'auckland'); put('start', '2027-01-18'); put('end', '2027-01-22'); trip.who = { adults: 2, children: 1, babies: 0 }; people2.set(trip.who); draw(); };
+  if (s !== 'default' && s !== 'missing') full(); if (s === 'one-way') $('#type [data-value="one"]').click(); if (s === 'several-stops') { $('#type [data-value="stops"]').click(); const x = stops[0]; x.to = 'queenstown'; x.t.uiSet('queenstown'); x.date = '2027-01-22'; x.d.uiSet('2027-01-22'); }
+  if (s === 'stays' || s === 'cars') $(`[role="tab"][data-value="${s}"]`).click();
+  if (s === 'missing' || s === 'results') $('#p-flights form').requestSubmit();
+});
+</script>
+</body>
+</html>

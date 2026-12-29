@@ -90,9 +90,9 @@ The list takes the full width under the text; the preview becomes one line under
 - [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md): The reply is already written. You read it, say what to change, and send it.
 - [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 - [Guided template editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/guided-template.md) in Text and block editors: The headings are there; each asks a question, and your answer becomes the text.
+- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
-- Alternative to [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
 
 ## Tested by agents, not by people
 

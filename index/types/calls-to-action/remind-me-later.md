@@ -87,6 +87,7 @@ One column: main call to action first, the panel below. Days wrap two in a row. 
 - [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md): One email field that says what comes and how often, and confirms in the same place.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Abandoned cart email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/left-cart-reminder.md) in Newsletters and promotion emails: Shows the things left in the cart with the total, and one button back to it.
 
 ## Tested by agents, not by people
 

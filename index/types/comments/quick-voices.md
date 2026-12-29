@@ -87,6 +87,7 @@ Pills are 40 px high. The palette comes up from the bottom, three signs in a row
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
 - [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md) in Ratings and reviews: Yes and No under the content. Only No opens a short question.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Like button with a count](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/like-button.md) in Social posts and likes: One press to like, one to take it back. The number changes at once.
 - Alternative to [Quick reaction bar](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/quick-reactions.md) in Emoji and icon pickers: Five common emoji appear on the message. One press reacts, the plus opens all.
 - Alternative to [Feature request board with votes](https://mj1618.github.io/handfeel-ui-library/index/types/feedback-forms/feature-request-board.md) in Feedback widgets and forms: Type what you miss and see who asked before. Vote for it, or post it as a new idea.
 

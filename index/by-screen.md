@@ -68,7 +68,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Messaging
 
 - mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists, status-labels, trees-reordering
+- marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
+- chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
 - discussion-pages (thread page; forum topic): message-composers, comments
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes

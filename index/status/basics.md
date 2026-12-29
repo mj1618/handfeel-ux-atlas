@@ -150,12 +150,12 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Barcode and QR scan field `scan-fields` | component | 50 | reviewed | `comboboxes` | 1 of 9 | Read a code with the camera or a scanner, into a field or on its own |
 | Search with filter tokens `search-tokens` | component | 50 | reviewed | `search-boxes` `table-filters` | 3 of 3 | Filters typed into the search box as chips |
 | Show date in full on hover `show-date-in-full-on-hover` | element | 50 | built | `date-time-text` | 0 of 0 | Short time text with the full date behind it |
-| Text with merge fields `template-field` | component | 50 | mapped |  | 0 of 4 | Put names and values into a text others will get |
+| Text with merge fields `template-field` | component | 50 | built | `message-templates` | 4 of 4 | Put names and values into a text others will get |
 | Preset amounts `tip-shares` | component | 50 | reviewed | `number-fields` | 1 of 1 | A few ready amounts and your own |
 | Tree select `tree-select` | component | 50 | reviewed | `selects` | 1 of 6 | Pick one or more places in a tree |
 | Weekday picker `weekday-picker` | component | 50 | built | `repeat-rules` | 2 of 2 | Pick days of the week |
 | Guest and passenger picker `guest-picker` | component | 49 | reviewed | `number-fields` | 1 of 3 | Counts adults, children and rooms |
-| Link preview card `link-preview` | component | 49 | reviewed | `popovers-tooltips` `avatars` | 2 of 6 | Shows title and picture of the page behind a link |
+| Link preview card `link-preview` | component | 49 | reviewed | `popovers-tooltips` `avatars` `social-posts` | 3 of 6 | Shows title and picture of the page behind a link |
 | Recommend score (NPS) `nps-question` | component | 49 | reviewed | `ratings` | 2 of 4 | Asks 0 to 10 how likely someone recommends you |
 | Amount keypad `amount-keypad` | component | 48 | reviewed | `point-of-sale` `number-fields-on-phone` | 1 of 5 | Big digits for money or a count |
 | Archive `archive` | flow | 48 | mapped |  | 0 of 3 | Take things out of sight without deleting them. Only mentioned in confirmations and mail |
@@ -166,7 +166,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Who is here now `presence-avatars` | component | 48 | reviewed | `avatars` `sync-presence` | 4 of 5 | Shows who has the same page open, live |
 | Wheel picker `wheel-picker` | component | 48 | reviewed | `date-time-fields-on-phone` | 0 of 2 | Columns of values turn and settle |
 | Emoji picker `emoji-icon-pickers` | component | 47 | built | `emoji-icon-pickers` | 4 of 4 | Find and insert an emoji |
-| Where, when and who bar `joined-search-bar` | component | 46 | mapped |  | 0 of 2 | Two to four fields joined into one search |
+| Where, when and who bar `joined-search-bar` | component | 46 | built | `travel-search-forms` | 2 of 2 | Two to four fields joined into one search |
 | Keyboard key hint `keyboard-key` | element | 46 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a key or combination beside an action |
 | Lead paragraph and line above `lead-text` | element | 46 | mapped |  | 1 of 3 | Opens a text: a small line above and a larger first paragraph |
 | Level mark `level-mark` | element | 46 | mapped |  | 0 of 3 | Shows low, medium or high, such as signal, stock or difficulty |
@@ -209,7 +209,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Person or company name text `name-text` | element | 42 | mapped |  | 0 of 3 | Shows names whole, short or gone, by the reader's customs |
 | Play and pause button `play-button` | element | 42 | mapped |  | 0 of 3 | Starts and stops sound, video or motion |
 | Week picker `week-picker` | component | 42 | reviewed | `date-ranges` | 0 of 2 | Pick a whole week |
-| Up and down vote `vote-control` | component | 41 | mapped |  | 0 of 4 | Push good things up and poor ones down |
+| Up and down vote `vote-control` | component | 41 | built | `social-posts` | 3 of 4 | Push good things up and poor ones down |
 | Approximate date field `approximate-date-field` | component | 40 | mapped |  | 0 of 2 | Give only a year or month when the day is unknown |
 | Code field `code-field` | component | 40 | mapped |  | 0 of 3 | Type a few lines of code or settings with checks |
 | Location question `location-question` | component | 40 | mapped |  | 0 of 3 | Say where something happened |

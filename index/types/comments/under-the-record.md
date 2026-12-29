@@ -97,8 +97,8 @@ The same list, edge to edge with 16 px at the sides. Buttons are 44 px high. Thr
 - [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md) in Message composers: One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
+- Alternative to [Text post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/text-post.md) in Social posts and likes: Person, time and text, cut after six lines, with like, comment and share below.
 - Alternative to [Comment box, for members and guests](https://mj1618.github.io/handfeel-ui-library/index/types/comments/comment-box.md): One line that opens into a text box with Comment and Cancel. Guests add their name below it.
-- Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
 
 ## Tested by agents, not by people
 

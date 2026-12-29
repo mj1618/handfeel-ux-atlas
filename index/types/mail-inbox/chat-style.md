@@ -86,6 +86,7 @@ The people list is the first screen, a conversation the second, with Back, Later
 - [Kanban inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
+- Alternative to [One chat list, latest first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/one-chat-list.md) in Team chat home pages: Channels and people mixed in one list, newest on top, with the last line of each.
 - Alternative to [New message: choose people, then write](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/start-a-conversation.md) in Message composers: Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
 ## Tested by agents, not by people

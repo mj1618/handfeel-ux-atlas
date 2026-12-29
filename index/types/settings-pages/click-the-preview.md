@@ -103,8 +103,8 @@ The invoice is on top, redrawn in one column so that it stays readable. Every pa
 - [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/write-on-the-invoice.md) in Invoice editors: Click any part of the finished invoice and type there. There is no separate form.
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - Alternative to [Details with invoice preview](https://mj1618.github.io/handfeel-ui-library/index/types/organisation-settings/details-with-invoice-preview.md) in Organisation and branch settings: Type a detail and see it change on a sample invoice, email or packing slip.
+- Alternative to [Live preview with a real customer](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/edit-beside-a-real-record.md) in Message and email templates: Write on the left, and see on the right what one chosen customer gets, as you type.
 - Alternative to [Section-based page builder](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/section-builder.md) in Page builders and publishing: Build a page from ready sections: a list at the left, the page in the middle, settings at the right.
-- Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 
 ## Tested by agents, not by people
 

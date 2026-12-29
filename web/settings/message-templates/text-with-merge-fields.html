@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text with merge fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 760px; }
+  .ed { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .ed:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .ed__tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); padding: 6px; border-bottom: 1px solid var(--line); } .ed__tools .ui-small { margin-left: 4px; }
+  .in { padding: 9px 12px; font-size: 15px; line-height: 26px; outline: 0; overflow-wrap: anywhere; white-space: pre-wrap; } #body { min-height: 300px; padding: 14px 16px 18px; } #body p + p { margin-top: 14px; }
+  .mf { display: inline-block; padding: 0 7px; margin: 0 1px; border: 1px solid color-mix(in oklab, var(--accent) 34%, var(--surface)); border-radius: 5px; background: var(--wash-accent); color: var(--text); line-height: 22px; white-space: nowrap; cursor: pointer; } .mf.is-sel { outline: 2px solid var(--accent); outline-offset: 1px; } .mf.has-gap::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 2px 5px; border-radius: 50%; background: var(--warn); }
+  .gaps { display: grid; gap: 0; } .gap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .gap:last-child { border-bottom: 1px solid var(--line); }
+  .reads { white-space: pre-line; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; }
+  #hits { max-height: 300px; min-width: 280px; } @media (max-width: 640px) { #hits { max-height: 190px; } }
+  @media (max-width: 640px) { .gap { grid-template-columns: minmax(0, 1fr); } .in { font-size: 16px; line-height: 28px; } .ed__tools .ui-small { flex-basis: 100%; margin: 0 6px 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-popover="test">Send a test</button></div>
+    <p class="ui-pagehead__lead">Email, 2 days before the visit at 9:00 am.</p>
+  </header>
+  <div class="ui-field"><span class="ui-label" id="l-s">Subject</span><div class="ed"><div class="in" id="subject" contenteditable="true" role="textbox" aria-labelledby="l-s" aria-haspopup="listbox" aria-expanded="false" aria-controls="hits" spellcheck="false"></div></div></div>
+  <div class="ui-field"><span class="ui-label" id="l-b">Message</span><div class="ed"><div class="ed__tools"><button class="ui-btn ui-btn--sm" type="button" id="add" aria-haspopup="listbox"><i data-ui-icon="plus sm"></i>Insert field</button><span class="ui-small ui-muted">or type <kbd class="ui-kbd">{</kbd> in the text</span></div><div class="in" id="body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="l-b" aria-describedby="err" aria-haspopup="listbox" aria-expanded="false" aria-controls="hits" spellcheck="false"></div></div>
+    <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <section class="ui-stack ui-stack--sm" id="gapbox"><div class="ui-heading"><h2>When a field is empty</h2></div><div class="gaps" id="gaps"></div><p class="reads" id="reads" aria-live="off"></p></section>
+  <div class="ui-savebar" id="bar" hidden><p>Not saved. The next reminders go out tomorrow at 9:00 am.</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="menu" popover="manual"><div class="ui-listbox" id="hits" role="listbox" aria-label="Fields"></div></div>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const subject = $('#subject'), body = $('#body'), menu = $('#menu'), hits = $('#hits');
+document.execCommand('defaultParagraphSeparator', false, 'p');
+let saved = { ...TEXT, gap: { 'First name': 'there', Technician: 'One of our team' } }, gap = { ...saved.gap }, box = body, last = null;
+const chip = (f) => `<span class="mf${gap[f] === '' ? ' has-gap' : ''}" contenteditable="false" data-f="${f}">${f}</span>`;
+const chips = (t) => esc(t).replace(TOKEN, (all, f) => (FIELD[f] ? chip(f) : all));
+const fill = (el, text) => { el.innerHTML = el === subject ? chips(text) : text.split('\n\n').map((p) => `<p>${chips(p).replace(/\n/g, '<br>')}</p>`).join(''); };
+/* Back to plain text: {First name} for every field. */
+const read = (el) => { const one = (n) => [...n.childNodes].map((c) => (c.nodeType === 3 ? c.data.replace(/\u200b/g, '').replace(/\u00a0/g, ' ') : c.dataset?.f ? `{${c.dataset.f}}` : c.nodeName === 'BR' ? (c.nextSibling ? '\n' : '') : one(c))).join(''); return el === subject || !el.querySelector('p, div') ? one(el) : [...el.children].map(one).join('\n\n'); };
+
+/* ---- Typing a brace opens the list at the cursor ---- */
+const caret = () => { const s = getSelection(); return s.rangeCount && s.isCollapsed && box.contains(s.anchorNode) ? s.getRangeAt(0) : null; };
+const typed = () => { const r = caret(), n = r?.startContainer; if (n?.nodeType !== 3) return null; const m = n.data.slice(0, r.startOffset).match(/\{([^{}\n]{0,24})$/); return m ? { node: n, from: r.startOffset - m[0].length, to: r.startOffset, q: m[1] } : null; };
+const isOpen = () => menu.matches(':popover-open'), shut = () => { if (isOpen()) ui.hide(menu); [subject, body].forEach((b) => { b.setAttribute('aria-expanded', false); b.removeAttribute('aria-activedescendant'); }); };
+const nav = [subject, body].map((b) => ui.listbox(b, hits, { pick: (o) => put(o.dataset.value) }));
+function list(q, at) {
+  const l = Object.keys(FIELD).filter((f) => ui.matches(`${f} ${FIELD[f].of}`, q)); if (!l.length) return shut();
+  let g = ''; hits.innerHTML = l.map((f) => `${!q && FIELD[f].of !== g ? `<div class="ui-listbox__label">${(g = FIELD[f].of)}</div>` : ''}<div class="ui-option" role="option" data-value="${f}"><span class="ui-option__text">${ui.mark(f, q)}</span><span class="ui-option__end">${esc(WHO[0][f].length > 20 ? `${WHO[0][f].slice(0, 19)}…` : WHO[0][f])}</span></div>`).join('');
+  if (!isOpen()) ui.show(menu, box, { manual: true, at }); box.setAttribute('aria-expanded', true); nav[box === body ? 1 : 0].refresh();
+}
+/* A field goes in front of an empty character. Without it the browser puts a field at the end of a line into a line of its own, and shows no cursor beside it. */
+function drop(f) {
+  const s = getSelection(); if (!s.isCollapsed) document.execCommand('delete'); document.execCommand('insertText', false, '\u200b'); s.modify('move', 'backward', 'character'); if (s.anchorNode.nodeType === 3 && s.anchorNode.data[s.anchorOffset] !== '\u200b' && s.anchorNode.data.includes('\u200b')) s.collapse(s.anchorNode, s.anchorNode.data.indexOf('\u200b'));
+  document.execCommand('insertHTML', false, chip(f).replace(' data-f', ' data-new data-f'));
+  const c = box.querySelector('[data-new]'), n = c?.nextSibling; c?.removeAttribute('data-new'); if (n?.nodeType === 3) s.collapse(n, n.data[0] === '\u200b' ? 1 : 0);
+}
+/* The field right before the cursor, looking past the empty character. */
+const before = () => { const r = caret(); if (!r) return null; let n = r.startContainer, o = r.startOffset; if (n.nodeType === 3) { if (n.data.slice(0, o).replace(/\u200b/g, '')) return null; n = n.previousSibling; while (n?.nodeType === 3 && !n.data.replace(/\u200b/g, '')) n = n.previousSibling; } else n = n.childNodes[o - 1]; return n?.dataset?.f ? n : null; };
+function put(f) {
+  box.focus(); const t = typed(), s = getSelection();
+  if (t) s.setBaseAndExtent(t.node, t.from, t.node, t.to); else if (last && box.contains(last.startContainer)) { s.removeAllRanges(); s.addRange(last); }
+  shut(); drop(f); last = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : null; changed();
+}
+const at = () => { const r = caret()?.cloneRange(); let b = r?.getClientRects()[0]; if (!b || (!b.top && !b.left)) b = (caret()?.startContainer.nodeType === 1 ? caret().startContainer : caret()?.startContainer.parentElement || box).getBoundingClientRect(); return { x: b.left, y: b.bottom }; };
+[subject, body].forEach((el) => {
+  el.addEventListener('focus', () => { box = el; });
+  el.addEventListener('input', () => { const t = typed(); if (t) { const low = innerHeight - at().y - ($('#bar').hidden ? 0 : 60); if (!isOpen() && low < 220) scrollBy(0, 220 - low); list(t.q, at()); } else shut(); const s = getSelection();
+    if (s.anchorNode?.nodeType === 3) { const m = s.anchorNode.data.slice(0, s.anchorOffset).match(/\{([^{}\n]+)\}$/), f = m && Object.keys(FIELD).find((x) => x.toLowerCase() === m[1].trim().toLowerCase()); if (f) { const n = s.anchorNode, o = s.anchorOffset; s.setBaseAndExtent(n, o - m[0].length, n, o); drop(f); } } changed(); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !e.altKey && !e.metaKey) { const c = before(); if (c) { e.preventDefault(); const r = caret(), x = document.createRange(), s = getSelection(); x.setStartBefore(c); x.setEnd(r.startContainer, r.startOffset); s.removeAllRanges(); s.addRange(x); document.execCommand('delete'); } }
+    else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); } else if (e.key === 'Tab' && isOpen()) { e.preventDefault(); put(nav[box === body ? 1 : 0].active?.dataset.value); } else if (e.key === 'Enter' && el === subject && !e.defaultPrevented) { e.preventDefault(); body.focus(); } });
+  el.addEventListener('paste', (e) => { e.preventDefault(); const t = e.clipboardData.getData('text/plain'); document.execCommand('insertHTML', false, chips(el === subject ? t.replace(/\s+/g, ' ') : t).replace(/\n/g, '<br>')); });
+  el.addEventListener('click', (e) => { const c = e.target.closest('.mf'); if (c && FIELD[c.dataset.f].gap !== undefined) { const i = document.getElementById(`g-${c.dataset.f}`); i?.focus({ preventScroll: true }); i?.select(); i?.scrollIntoView({ block: 'nearest' }); } });
+});
+document.addEventListener('selectionchange', () => { const r = getSelection().rangeCount && getSelection().getRangeAt(0); if (r && box.contains(r.startContainer)) { last = r.cloneRange(); if (isOpen() && !typed() && !fromButton) shut(); } $$('.mf').forEach((c) => c.classList.toggle('is-sel', !!r && !r.collapsed && r.intersectsNode(c) && document.activeElement === box)); });
+let fromButton = false;
+$('#add').addEventListener('pointerdown', (e) => e.preventDefault());
+$('#add').onclick = () => { if (isOpen()) return shut(); fromButton = true; box.focus(); if (!last || !box.contains(last.startContainer)) { const s = getSelection(); s.selectAllChildren(box); s.collapseToEnd(); } const b = $('#add').getBoundingClientRect(); box = document.activeElement === subject ? subject : body; list('', { x: b.left, y: b.bottom + 4 }); setTimeout(() => { fromButton = false; }, 60); };
+document.addEventListener('pointerdown', (e) => { if (isOpen() && !e.target.closest('#menu, #add')) shut(); });
+
+/* ---- What stands there when a field is empty ---- */
+function gaps() {
+  const used = [...new Set($$('.mf').map((c) => c.dataset.f))].filter((f) => FIELD[f].gap !== undefined), now = $$('.gap').map((g) => g.dataset.f).join();
+  $('#gapbox').hidden = !used.length;
+  if (used.join() !== now) $('#gaps').innerHTML = used.map((f) => `<div class="gap" data-f="${f}"><label for="g-${f}" class="ui-two ui-two--wrap"><span>${f}</span><small>Empty for ${FIELD[f].empty} of 312 ${FIELD[f].of === 'Customer' ? 'customers' : 'bookings'}</small></label><input class="ui-input" id="g-${f}" value="${esc(gap[f])}" placeholder="Say something else"></div>`).join('');
+  $$('.mf').forEach((c) => c.classList.toggle('has-gap', gap[c.dataset.f] === ''));
+  const line = read(body).split('\n').filter((l) => used.some((f) => l.includes(`{${f}}`))).slice(0, 2).join('\n'), some = { ...WHO[1], Technician: '' };
+  $('#reads').innerHTML = `<span class="ui-muted">Then it reads:</span>\n${esc(line).replace(TOKEN, (a, f) => { const v = some[f] || gap[f]; return v === '' || v === undefined ? '<b class="ui-muted">(nothing)</b>' : esc(v); })}`;
+}
+$('#gaps').addEventListener('input', (e) => { gap[e.target.closest('.gap').dataset.f] = e.target.value.trim(); changed(); });
+const dirty = () => read(subject) !== saved.subject || read(body) !== saved.body || Object.keys(gap).some((k) => gap[k] !== saved.gap[k]);
+function changed() { $('#bar').hidden = !dirty(); if (!$('#err').hidden) check(); gaps(); }
+
+/* ---- Saving: a field that does not exist is found here ---- */
+function check() {
+  const bad = [...`${read(subject)}\n${read(body)}`.matchAll(TOKEN)].map((m) => m[1]).find((f) => !FIELD[f]), open = !bad && /\{[^{}]*$/m.test(`${read(subject)}\n${read(body)}`), e = $('#err'), like = bad && near(bad);
+  e.hidden = !(bad !== undefined || open || !read(body).trim());
+  if (!e.hidden) e.lastElementChild.innerHTML = bad !== undefined ? `“{${esc(bad)}}” is not a field, customers would see it like that. ${like ? `<button class="ui-link" type="button" id="fix">Change it to ${like}</button>` : 'Take it out, or insert a field.'}` : open ? 'There is a “{” without an end. Choose a field, or take it out.' : 'The message is empty.';
+  const fix = $('#fix'); if (fix) fix.onclick = () => { for (const el of [subject, body]) { const w = document.createTreeWalker(el, 4); while (w.nextNode()) { const i = w.currentNode.data.indexOf(`{${bad}}`); if (i >= 0) { box = el; el.focus(); getSelection().setBaseAndExtent(w.currentNode, i, w.currentNode, i + bad.length + 2); drop(like); return changed(); } } } };
+  body.setAttribute('aria-invalid', !e.hidden); return e.hidden;
+}
+$('#save').onclick = () => { if (!check()) { ui.say($('#err').textContent); $('#err').scrollIntoView({ block: 'center' }); return $('#fix')?.focus(); } const was = saved; saved = { subject: read(subject), body: read(body), gap: { ...gap } }; changed(); body.focus({ preventScroll: true }); ui.toast('Saved. Tomorrow’s 12 reminders use the new words.', { action: 'Undo', onAction() { saved = was; load(); } }); };
+$('#drop').onclick = () => { load(); body.focus({ preventScroll: true }); };
+function load() { gap = { ...saved.gap }; fill(subject, saved.subject); fill(body, saved.body); $('#gaps').innerHTML = ''; $('#err').hidden = true; body.removeAttribute('aria-invalid'); changed(); }
+document.addEventListener('ui:state', () => { load(); testBox(); const s = ui.state;
+  if (s === 'typing-a-field') queueMicrotask(() => { const p = $('#body p:nth-child(3)'); p.append(' Our address: {'); body.focus(); box = body; const n = p.lastChild; getSelection().collapse(n, n.length); changed(); list('', at()); });
+  if (s === 'unknown-field') { $('#body p').innerHTML = 'Hi {Frist name},'; changed(); check(); }
+  if (s === 'no-words-for-empty') { gap['First name'] = ''; $('#gaps').innerHTML = ''; changed(); }
+  if (s === 'no-fields') { fill(subject, 'Your visit'); fill(body, 'Hello,\n\nWe see you soon.\n\nCoburn Heating and Cooling'); changed(); } });
+</script>
+</body>
+</html>

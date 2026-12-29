@@ -96,7 +96,7 @@ Always one column, with old and new line under each other and both numbers at th
 - [Code diff](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
 - Alternative to [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
-- Alternative to [Two-sided performance review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/two-sided-performance-review.md) in Hiring and performance reviews: Employee and manager answer the same questions, then see both answers side by side.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
 
 ## Tested by agents, not by people
 

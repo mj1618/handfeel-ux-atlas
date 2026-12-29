@@ -74,9 +74,9 @@ The same list, edge to edge with 16 px margins. Examples may take two lines. “
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+- Alternative to [List of automatic messages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/list-by-event.md) in Message and email templates: All messages in the order a customer gets them, each with a switch, last sent and edited.
 - Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.
 - Alternative to [Consent settings page](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/consent-settings-page.md) in Privacy settings and data requests: Each use of your data has a Yes and a No, with what is stored and for how long.
-- Alternative to [Notify by email only if not seen](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/email-if-not-seen.md): News shows in the app first, then on the phone, then by email, only while you have not seen it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List of automatic messages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 1040px; } .find { width: 280px; }
+  .name { padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  tbody tr:not(.ui-table__group) { cursor: pointer; } tbody tr:not(.ui-table__group):hover { background: var(--wash-1); }
+  .onoff { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); min-height: 32px; } td .bad { color: var(--bad); }
+  .words { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; line-height: 23px; } .words b { font-weight: var(--fw-strong); display: block; margin-bottom: var(--sp-3); } .words mark { font-weight: inherit; text-decoration: none; padding: 1px 4px; border-radius: 4px; background: var(--wash-accent); color: inherit; }
+  #m .ui-textarea { min-height: 260px; } #m .ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+  .on-phone { display: none; }
+  @media (max-width: 640px) { .on-phone { display: inline; } .find { width: 100%; } .name { padding: 6px 0; } .onoff { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Settings</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Messages to customers</h1></div>
+    <p class="ui-pagehead__lead">Sent by themselves when something happens. In the order a customer gets them.</p>
+  </header>
+  <div class="ui-toolbar"><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a message" placeholder="Find a message or a word in it"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="edited">Edited</button><button aria-pressed="false" data-value="off">Off</button></span></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Message</th><th>Sent by</th><th>Last sent</th><th>Words</th><th class="is-num">On</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clear" type="button">Show all messages</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="m" aria-labelledby="m-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="m-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="m-b"></div><div class="ui-dialog__foot" id="m-f"></div></dialog>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const bye = '\n\nCoburn Heating and Cooling';
+const FIRST = [
+  ['Bookings', 'booked', 'Booking confirmed', 'As soon as a booking is made', 'Email and text', 'Today, 1:48 pm', 1, '', 'Your visit is booked: {Day}', 'Hi {First name},\n\nYour {Service} is booked for {Day}, {Time window}, at {Address}.'],
+  ['Bookings', 'reminder', 'Booking reminder', '2 days before the visit, at 9:00 am', 'Email', 'Today, 9:00 am', 1, '3 Dec', TEXT.subject, TEXT.body.replace(bye, '')],
+  ['Bookings', 'way', 'Technician on the way', 'When the technician presses Start driving', 'Text', 'Today, 1:15 pm', 1, '', '', '{Technician} is on the way to {Address} and arrives in about 20 minutes.'],
+  ['Bookings', 'moved', 'Booking moved', 'When the day or time changes', 'Email and text', '22 Dec', 1, '', 'New time for your visit: {Day}', 'Hi {First name},\n\nYour {Service} is now on {Day}, {Time window}.'],
+  ['Bookings', 'cancelled', 'Booking cancelled', 'When a booking is cancelled, by either side', 'Email', '18 Dec', 1, '', 'Your visit on {Day} is cancelled', 'Hi {First name},\n\nYour {Service} on {Day} is cancelled. You pay nothing.'],
+  ['Quotes and invoices', 'quote', 'Quote sent', 'When you press Send on a quote', 'Email', 'Today, 11:02 am', 1, '12 Nov', 'Your quote for {Service}', 'Hi {First name},\n\nHere is your quote. It is valid for 30 days.'],
+  ['Quotes and invoices', 'quote7', 'Quote not answered', '7 days after the quote', 'Email', '21 Dec', 1, '', 'Do you have a question about your quote?', 'Hi {First name},\n\nWe sent you a quote for {Service} last week. Is anything unclear?'],
+  ['Quotes and invoices', 'invoice', 'Invoice sent', 'When you press Send on an invoice', 'Email', 'Today, 12:20 pm', 1, '', 'Invoice for {Service}', 'Hi {First name},\n\nYour invoice is attached. It is due in 14 days.'],
+  ['Quotes and invoices', 'late', 'Invoice late', '3 days after the due day, then every 7 days', 'Email', 'Today, 9:00 am', 1, '', 'Your invoice is 3 days late', 'Hi {First name},\n\nWe have not seen your payment for {Service} yet. Have you paid already? Then ignore this email.', 3],
+  ['Quotes and invoices', 'paid', 'Payment received', 'When a payment arrives', 'Email', 'Today, 10:31 am', 2, '', 'Receipt for {Service}', 'Hi {First name},\n\nThank you. Your payment has arrived. The receipt is attached.'],
+  ['After the job', 'review', 'Ask for a review', '1 day after the job is done', 'Email', 'Never', 0, '', 'How was {Technician}?', 'Hi {First name},\n\nHow did it go yesterday? Two minutes of your time help other people to choose.'],
+  ['After the job', 'yearly', 'Yearly service due', '11 months after the last service', 'Email', '14 Dec', 1, '', 'Time for your yearly service', 'Hi {First name},\n\nYour last {Service} was 11 months ago. Shall we book the next one?'],
+].map(([g, id, n, when, by, last, on, edited, subject, body, fail]) => ({ g, id, n, when, by, last, on, edited, subject, body: body + (by === 'Text' ? '' : bye), fail, first: { subject, body: body + (by === 'Text' ? '' : bye) } }));
+let LIST = structuredClone(FIRST), show = 'all', open = null, editing = false;
+const marked = (t) => esc(t).replace(/\{([^{}]+)\}/g, '<mark>$1</mark>');
+const EFFECT = { reminder: '12 customers with a visit this week get no reminder.', late: '4 customers with late invoices get no more reminders.', booked: 'Customers see their booking only on the website.' };
+
+function draw() {
+  const q = $('#q').value, list = LIST.filter((m) => ui.matches(`${m.n} ${m.when} ${m.subject} ${m.body}`, q) && (show === 'all' || (show === 'edited' ? m.edited : !m.on)));
+  let g = '';
+  $('#rows').innerHTML = list.map((m) => `${m.g !== g ? `<tr class="ui-table__group"><td colspan="5"><b>${(g = m.g)}</b></td></tr>` : ''}<tr data-id="${m.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="name" type="button" data-open="${m.id}">${ui.mark(m.n, q)}</button><small>${ui.mark(m.when, q)}</small></span></td><td>${m.by}</td><td data-m="meta">${m.fail ? `<span class="bad">${m.fail} not delivered</span>` : m.last === 'Never' ? '<span class="ui-muted">Never</span>' : m.last}${m.edited ? `<span class="on-phone">, edited ${m.edited}</span>` : ''}</td><td>${m.edited ? `Edited ${m.edited}` : '<span class="ui-muted">Original</span>'}</td><td class="is-num" data-m="end">${m.on === 2 ? '<span class="onoff ui-small ui-muted">Always on</span>' : `<span class="onoff"><input class="ui-switch" type="checkbox" role="switch" data-on="${m.id}" aria-label="${m.n}"${m.on ? ' checked' : ''}></span>`}</td></tr>`).join('');
+  $('#wrap').hidden = !list.length; $('#none').hidden = !!list.length;
+  $('#none-t').textContent = q ? `No message with “${q}”` : show === 'edited' ? 'All messages have their original words' : 'No message is off';
+}
+function panel() {
+  const m = LIST.find((x) => x.id === open); $('#m-t').textContent = m.n;
+  $('#m-b').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Sent</dt><dd>${m.when}</dd><dt>By</dt><dd>${m.by}</dd><dt>In 30 days</dt><dd>${m.last === 'Never' ? 'Never sent' : `${{ booked: 61, reminder: 54, late: 9 }[m.id] || 23} times`}</dd></dl>
+    ${m.fail ? '<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">3 not delivered since Friday</p><p>Tom Reyes and Glenroy Motors have no email address. The address of Dee Lindqvist does not exist.</p></div></div>' : ''}
+    ${editing ? `<form id="f" class="ui-stack">${m.subject ? `<div class="ui-field"><label class="ui-label" for="su">Subject</label><input class="ui-input" id="su"></div>` : ''}<div class="ui-field"><label class="ui-label" for="bo">Message</label><textarea class="ui-textarea" id="bo" aria-describedby="bo-h"></textarea><p class="ui-help" id="bo-h">Leave the words in braces, such as {First name}. They are filled in for each customer.</p></div></form>` : `<div class="words">${m.subject ? `<b>${marked(m.subject)}</b>` : ''}${marked(m.body)}</div>`}`;
+  $('#m-f').innerHTML = editing ? '<button class="ui-btn" type="button" data-do="stop">Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-do="save">Save</button>' : `${m.edited ? '<button class="ui-btn ui-btn--ghost is-start" type="button" data-do="reset">Use the original words</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" data-do="edit">Edit words</button>`;
+  if (editing) { if (m.subject) $('#su').value = m.subject; $('#bo').value = m.body; }
+}
+function go(id, edit) { open = id; editing = !!edit; panel(); if (!$('#m').open) ui.open('m', $(`[data-open="${id}"]`)); }
+$('#q').oninput = draw;
+$('.ui-segment').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+$('#clear').onclick = () => { $('#q').value = ''; $('.ui-segment [data-value=all]').click(); draw(); $('#q').focus(); };
+$('#rows').addEventListener('click', (e) => { if (e.target.closest('.onoff')) return; const r = e.target.closest('[data-id]'); if (r) go(r.dataset.id); });
+$('#rows').addEventListener('change', (e) => { const m = LIST.find((x) => x.id === e.target.dataset.on); if (!m) return; m.on = +e.target.checked;
+  ui.toast(m.on ? `“${m.n}” is on. It goes out from now on, not for the past.` : `“${m.n}” is off. ${EFFECT[m.id] || ''}`, { action: 'Undo', onAction() { m.on = m.on ? 0 : 1; draw(); } }); if (show === 'off') draw(); });
+$('#m').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const m = LIST.find((x) => x.id === open), was = { subject: m.subject, body: m.body, edited: m.edited };
+  if (d === 'edit') { editing = true; panel(); $('#bo').focus(); $('#bo').setSelectionRange(0, 0); return; }
+  if (d === 'save') { if (!$('#bo').value.trim()) { $('#bo').setAttribute('aria-invalid', true); $('#bo-h').textContent = 'The message is empty. Write something, or switch it off in the list.'; return $('#bo').focus(); } if (m.subject) m.subject = $('#su').value; m.body = $('#bo').value; if (m.subject !== was.subject || m.body !== was.body) m.edited = 'today'; }
+  if (d === 'reset') { Object.assign(m, m.first, { edited: '' }); if (m.id === 'reminder') m.body = m.body.replace(' Please keep the space around the heater clear.', ''); }
+  editing = false; panel(); draw(); $('[data-do=edit]').focus();
+  if (d === 'reset' || (d === 'save' && m.edited === 'today' && was.body + was.subject !== m.body + m.subject)) ui.toast(d === 'save' ? 'Saved. The next customer gets the new words.' : 'Original words are back.', { action: 'Undo', onAction() { Object.assign(m, was); panel(); draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state;
+  LIST = structuredClone(FIRST); if (s === 'nothing-sent-yet') LIST.forEach((m) => { m.last = 'Never'; m.edited = ''; delete m.fail; });
+  if (s === 'nothing-found') $('#q').value = 'warranty';
+  draw(); if (['message-open', 'editing', 'not-delivered'].includes(s)) queueMicrotask(() => go(s === 'not-delivered' ? 'late' : 'reminder', s === 'editing')); });
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@ One side at a time: Write or Preview. The buttons sit at the bottom above the ke
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - Alternative to [Rich text styles for editor content](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/styled-editor-content.md) in Text styles and lists: One container that makes plain HTML from an editor look right, without classes.
 - Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
-- Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md): All buttons fade away while you type, and only the current paragraph stays dark.
+- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
 
 ## Tested by agents, not by people
 

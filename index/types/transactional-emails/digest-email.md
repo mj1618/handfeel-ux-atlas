@@ -92,6 +92,7 @@ Same order in one column. Each link has at least 44 px with its line, and the bo
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
+- Alternative to [Newsletter with several stories](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/newsletter-with-stories.md) in Newsletters and promotion emails: One large story on top, then three short ones with a small picture and a link each.
 - Alternative to [Task assigned email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/task-assigned-email.md): Says who gave you which task and until when, shows its text, and has one button to open it.
 
 ## Tested by agents, not by people

@@ -92,6 +92,7 @@ The list comes up from the bottom, with rows of 48 px. The button keeps the full
 - [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- Alternative to [Template in several languages](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/several-languages.md) in Message and email templates: Original and translation side by side, with missing and out-of-date languages marked.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip search, one question at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } h1, h2 { text-wrap: balance; }
+  .site { display: flex; align-items: center; gap: 8px 24px; min-height: 60px; width: min(1080px, 100% - 48px); margin-inline: auto; } .site b { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: 15px; } .site .ui-avatar:last-child { margin-left: auto; }
+  .sitebar { border-bottom: 1px solid var(--line); }
+  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; padding-block: 40px 56px; }
+  h1 { font: var(--fw-strong) 30px/38px var(--font-display); letter-spacing: -.02em; } h1:focus, h2:focus { outline: 0; }
+  .who { width: 340px; } .who__row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .who__row > div:first-child { flex: 1; min-width: 0; display: grid; } .who__row b { font-weight: var(--fw-medium); } .who__row small { font-size: var(--fs-13); color: var(--text-muted); }
+  .who__foot, .cal__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; } .who__foot p, .cal__foot p { flex: 1 1 140px; min-width: 0; }
+  .grip { display: none; } .ui-popover:focus { outline: 0; }
+  .found { margin-top: 32px; } .found h2 { font: var(--fw-strong) 20px/28px var(--font-display); } .found > p { margin: 2px 0 12px; } .found li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); } .found li > .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) {
+    .site, .wrap { width: calc(100% - 32px); } .wrap { padding-block: 24px 40px; } .site span.to { display: none; } h1 { font-size: 24px; line-height: 32px; }
+    .ui-popover--sheet .grip { display: grid; } .ui-popover--sheet[popover] { padding-top: 0; } .who { width: auto; } .ui-popover--sheet .ui-cal { margin-inline: auto; justify-content: center; } .ui-popover--sheet .cal__foot { position: sticky; bottom: calc(-1 * var(--sp-4)); margin-inline: calc(-1 * var(--sp-4)); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-float); } .ui-popover--sheet :is(.who__foot, .cal__foot) p { flex-basis: 100%; } .ui-popover--sheet :is(.who__foot, .cal__foot) .ui-btn { flex: 1; }
+  }
+  body { background: var(--surface-2); } .phone { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 420px; min-height: 100dvh; margin-inline: auto; background: var(--surface); border-inline: 1px solid var(--line); }
+  @media (max-width: 440px) { .phone { border: 0; } }
+  .phone .site { width: auto; margin: 0; padding-inline: 16px; border-bottom: 1px solid var(--line); } .home { padding: 24px 16px; } .home h1 { font-size: 26px; line-height: 34px; margin-bottom: 16px; }
+  .start { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); text-align: left; cursor: pointer; } .start span { flex: 1; min-width: 0; } .start:hover { background: var(--wash-1); } .start .ui-icon { flex: none; }
+  .home h2 { margin: 28px 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .plain { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ask { position: sticky; top: 0; z-index: 3; padding: 8px 16px 12px; background: var(--surface); } .ask__top { display: flex; align-items: center; justify-content: space-between; margin-inline: -10px; min-height: 44px; } .ask h1 { font-size: 26px; line-height: 34px; margin-top: 4px; }
+  .so-far { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .so-far:empty { display: none; }
+  .step { flex: 1; padding: 4px 16px 16px; } .step .ui-control { height: 52px; border-radius: 12px; margin-bottom: 12px; } .places { margin-inline: -16px; } .places .ui-list__row { padding-inline: 16px; min-height: 60px; } .places [aria-selected="true"] { background: var(--wash-2); }
+  .month h2 { margin: 16px 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); scroll-margin-top: 200px; } .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } .week { position: sticky; top: var(--askh, 140px); z-index: 2; padding-block: 4px; background: var(--surface); border-bottom: 1px solid var(--line); text-align: center; font-size: var(--fs-12); color: var(--text-muted); }
+  .day { height: 46px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; cursor: pointer; } .day span { display: grid; place-items: center; height: 42px; border-radius: 10px; } .day:hover span { background: var(--wash-2); } .day.is-in span { border-radius: 0; background: var(--wash-accent); } .day.is-end span { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .day:focus-visible { outline: 0; } .day:focus-visible span { outline: 2px solid var(--accent); outline-offset: -1px; } .day.is-end:focus-visible span { outline-offset: 2px; }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: grid; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot p { min-height: 20px; }
+  .who { width: auto; } .who__row b { font-size: var(--fs-16); } .who__row { padding-block: 14px; }
+  .phone .found { margin: 0; padding: 16px; } .line { display: flex; align-items: center; gap: 8px; margin: 12px 16px 0; padding: 6px 6px 6px 16px; border: 1px solid var(--line-press); border-radius: 14px; } .line .ui-two { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="site" id="site"><b><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span>Northgate Travel</b><span class="ui-avatar ui-avatar--3" role="img" aria-label="Signed in as Dana Whitlock">DW</span></div>
+  <main class="home" id="home"><h1>Where to next?</h1><button class="start" type="button" id="start"><i data-ui-icon="search"></i><span>Search for a stay</span></button><h2>Search again</h2><ul class="ui-list ui-list--flush" id="again"></ul></main>
+  <header class="ask" id="ask" hidden><div class="ask__top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back"><i data-ui-icon="chevron-left"></i></button><span class="ui-small ui-muted" id="count"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="close" aria-label="Close the search"><i data-ui-icon="x"></i></button></div><h1 id="q" tabindex="-1"></h1><div class="so-far" id="sofar"></div></header>
+  <main class="step" id="s-where" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="City or region" placeholder="City or region" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="places"></div><div class="places" id="places" role="listbox" aria-label="Places"></div></main>
+  <main class="step" id="s-when" hidden><div class="week days" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div id="months"></div></main>
+  <main class="step who" id="s-who" hidden><div id="who-rows"></div><p class="ui-small ui-muted" id="who-say" aria-live="polite" style="margin-top:12px">Up to 9 people</p></main>
+  <footer class="foot" id="foot" hidden><p id="foot-say" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="next"></button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="skip">I do not know the dates yet</button></footer>
+  <main id="end" hidden><div class="line"><span class="ui-two"><span id="l1"></span><small id="l2"></small></span><button class="ui-btn ui-btn--ghost" type="button" id="change">Change</button></div><section class="found" id="found"></section></main>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date;
+const PLACES = [['auckland', 'Auckland', 'New Zealand', 'AKL'], ['adelaide', 'Adelaide', 'South Australia', 'ADL'], ['brisbane', 'Brisbane', 'Queensland', 'BNE'], ['cairns', 'Cairns', 'Queensland', 'CNS'], ['christchurch', 'Christchurch', 'New Zealand', 'CHC'], ['gold-coast', 'Gold Coast', 'Queensland', 'OOL'], ['hobart', 'Hobart', 'Tasmania', 'HBA'], ['melbourne', 'Melbourne', 'Victoria', 'MEL'], ['perth', 'Perth', 'Western Australia', 'PER'], ['queenstown', 'Queenstown', 'New Zealand', 'ZQN'], ['singapore', 'Singapore', 'Singapore', 'SIN'], ['sydney', 'Sydney', 'New South Wales', 'SYD'], ['wellington', 'Wellington', 'New Zealand', 'WLG']].map(([id, name, sub, code]) => ({ id, name, sub, code }));
+const place = (id) => PLACES.find((p) => p.id === id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const placeOption = (p) => `<div class="ui-option" role="option" data-value="${p.id}"><i data-ui-icon="map-pin"></i><span class="ui-two"><span>${p.name}</span><small>${p.sub}</small></span><span class="ui-option__end">${p.code}</span></div>`;
+const placeOptions = (recent = ['auckland', 'sydney']) => `<div class="ui-listbox__label">Searched before</div>${recent.map((id) => placeOption(place(id))).join('')}<div class="ui-listbox__label">All places</div>${PLACES.filter((p) => !recent.includes(p.id)).map(placeOption).join('')}<p class="ui-listbox__none">No place by that name. Check the spelling, or try the nearest city.</p>`;
+const nights = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), plus = (a, n) => D.iso(D.addDays(D.fromIso(a), n));
+const short = (a) => { const d = D.fromIso(a); return `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const span = (a, b) => { const x = D.fromIso(a), y = D.fromIso(b); return x.getMonth() === y.getMonth() ? `${x.getDate()} to ${D.text(y, false)}` : `${D.text(x, false)} to ${D.text(y, false)}`; };
+const people = (w) => [many(w.adults, 'adult'), w.children && many(w.children, 'child', 'children'), w.babies && many(w.babies, 'baby', 'babies')].filter(Boolean).join(', ');
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true }); // after the kit has set up its pickers
+/* While typing, names that start with the letters come before names that only contain them: "queens" is Queenstown, not Brisbane in Queensland. */
+document.addEventListener('input', (e) => { const list = $('[role="listbox"]', e.target.closest?.('[data-ui-combo]') ?? document.createElement('i')); if (!list) return; const q = e.target.value.trim().toLowerCase(), first = (o) => (o.textContent.trim().toLowerCase().startsWith(q) ? 0 : 1); list.all ??= [...list.children]; list.append(...(q ? [...$$('.ui-listbox__label', list), ...$$('.ui-option', list).sort((a, b) => first(a) - first(b)), $('.ui-listbox__none', list)] : list.all)); }, true);
+/* Arrow keys between the first and the last day of a range: the kit's calendar stops there, so the move is made here. */
+document.addEventListener('ui:change', (e) => { if (e.target.matches('.ui-cal')) e.target.isHalf = !e.detail.done; }, true);
+document.addEventListener('keydown', (e) => {
+  const cal = e.target.closest?.('.ui-cal'), day = e.target.dataset?.day; if (!cal?.isHalf || !day) return; const d = D.fromIso(day), wd = (d.getDay() + 6) % 7;
+  const to = { ArrowLeft: () => plus(day, -1), ArrowRight: () => plus(day, 1), ArrowUp: () => plus(day, -7), ArrowDown: () => plus(day, 7), PageUp: () => D.iso(D.addMonths(d, -1)), PageDown: () => D.iso(D.addMonths(d, 1)), Home: () => plus(day, -wd), End: () => plus(day, 6 - wd) }[e.key]?.(); if (!to) return;
+  e.preventDefault(); e.stopPropagation(); if (to < (cal.dataset.min ?? '')) return; const find = () => $(`[data-day="${to}"]`, cal); if (!find()) $(`[data-go="${to < day ? -1 : 1}"]`, cal).click(); find()?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+}, true);
+/* People: a counter per kind with one shared limit. The rows stay; only numbers change. */
+const KINDS = [['adults', 'Adults', '18 and over', 1], ['children', 'Children', '2 to 17', 0], ['babies', 'Babies', 'Under 2, no bed or seat', 0]], MOST = 9;
+function whoPanel(el, value, changed) {
+  el.innerHTML = KINDS.map(([k, name, sub, min]) => `<div class="who__row"><div><b id="${el.id}-${k}">${name}</b><small>${sub}</small></div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer ${name.toLowerCase()}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" data-kind="${k}" min="${min}" max="${MOST}" value="${value[k]}" aria-labelledby="${el.id}-${k}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More ${name.toLowerCase()}"><i data-ui-icon="plus sm"></i></button></div></div>`).join('');
+  const inputs = $$('[data-kind]', el), limits = () => { const all = inputs.reduce((n, i) => n + (+i.value || 0), 0); inputs.forEach((i) => { i.max = (+i.value || 0) + MOST - all; $$('[data-ui-step]', i.parentNode).forEach((b) => b.setAttribute('aria-disabled', +b.dataset.uiStep > 0 ? all >= MOST : +i.value <= +i.min)); }); return all; };
+  const read = () => Object.fromEntries(inputs.map((i) => [i.dataset.kind, +i.value || 0]));
+  el.addEventListener('input', () => { if (inputs.some((i) => i.value === '')) return; limits(); changed(read(), limits()); });
+  el.addEventListener('change', (e) => { const i = e.target; if (!i.dataset?.kind) return; const n = Math.max(+i.min, Math.min(+i.max || MOST, Math.floor(+i.value || 0))); if (String(n) !== i.value) i.value = n; changed(read(), limits()); });
+  queueMicrotask(limits);
+  return { set(v) { inputs.forEach((i) => { i.value = v[i.dataset.kind]; }); limits(); } };
+}
+/* Where the form leads: the first rows of the results. */
+const STAYS = [['Quayside Apartments', 'Kitchen, free cancellation', 212], ['The Mercer Hotel', 'Breakfast included', 248], ['Albert Park Rooms', '6 minutes to the station', 169]];
+const FLIGHTS = [['7:05 am to 12:40 pm', 'Direct, 3 h 35', 318], ['11:30 am to 5:10 pm', 'Direct, 3 h 40', 284], ['2:15 pm to 10:05 pm', '1 stop in Sydney', 236]];
+const rows = (list, times, unit) => `<ul class="ui-list">${list.map(([a, b, p]) => `<li><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-two" style="text-align:right"><b class="ui-num">$${(p * times).toLocaleString('en-AU')}</b><small>${unit}</small></span></li>`).join('')}</ul>`;
+function found(el, title, line, html) { el.innerHTML = `<h2 tabindex="-1">${title}</h2><p class="ui-muted">${line}</p>${html}`; el.hidden = false; ui.settle(el); }
+const AGAIN = [{ where: 'auckland', from: '2027-01-18', to: '2027-01-22', who: { adults: 2, children: 1, babies: 0 } }, { where: 'sydney', from: '2027-02-12', to: '2027-02-14', who: { adults: 2, children: 0, babies: 0 } }];
+const STEPS = ['where', 'when', 'who'], Q = { where: 'Where do you want to stay?', when: 'Which dates?', who: 'Who is coming?' };
+let trip = { where: null, from: null, to: null, nodates: false, who: { adults: 2, children: 0, babies: 0 } }, at = 'home', single = false;
+$('#again').innerHTML = AGAIN.map((a, n) => `<li><button class="ui-list__row plain" type="button" data-again="${n}"><i data-ui-icon="clock"></i><span class="ui-two"><span>${place(a.where).name}</span><small>${span(a.from, a.to)}, ${people(a.who)}</small></span></button></li>`).join('');
+const rowsWho = whoPanel($('#who-rows'), trip.who, (w, all) => { trip.who = w; $('#who-say').textContent = all >= MOST ? 'That is the most for one search' : 'Up to 9 people'; });
+const dates = () => (trip.from && trip.to ? `${span(trip.from, trip.to)}, ${many(nights(trip.from, trip.to), 'night')}` : trip.nodates ? 'Any dates' : '');
+/* where */
+const list = $('#places'), find = $('#find');
+const nav = ui.listbox(find, list, { first: true, pick(o) { trip.where = o.dataset.value; on(); } });
+function drawPlaces() { const q = find.value.trim(), starts = (p) => p.name.toLowerCase().startsWith(q.toLowerCase()), hit = PLACES.filter((p) => ui.matches(`${p.name} ${p.sub} ${p.code}`, q)).sort((a, b) => starts(b) - starts(a)), row = (p) => `<div class="ui-list__row ui-list__row--link ui-option" role="option" aria-selected="${p.id === trip.where}" data-value="${p.id}">${ui.icon('map-pin')}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${p.sub}</small></span></div>`;
+  list.innerHTML = q ? hit.map(row).join('') || `<div class="ui-empty"><h3>No place called “${ui.escape(q)}”</h3><p>Check the spelling, or try the nearest city.</p></div>` : `<div class="ui-listbox__label" style="padding-inline:16px;position:static">Searched before</div>${['auckland', 'sydney'].map((i) => row(place(i))).join('')}<div class="ui-listbox__label" style="padding-inline:16px;position:static">All places</div>${PLACES.filter((p) => !['auckland', 'sydney'].includes(p.id)).map(row).join('')}`; nav.refresh(); }
+find.oninput = drawPlaces;
+/* when: twelve months under each other. The first press is the first day, the second the last. */
+$('#months').innerHTML = Array.from({ length: 12 }, (_, n) => {
+  const f = D.addMonths(D.fromIso('2026-12-01'), n), count = D.addDays(D.addMonths(f, 1), -1).getDate(), first = n ? 1 : 28; // this month starts at today's week
+  return `<section class="month"><h2>${D.MONTHS[f.getMonth()]} ${f.getFullYear()}</h2><div class="days">${Array.from({ length: count - first + 1 }, (_, i) => { const d = D.addDays(f, first - 1 + i); return `<button class="day" type="button" data-day="${D.iso(d)}"${i ? '' : ` style="grid-column-start:${(d.getDay() + 6) % 7 + 1}"`} tabindex="-1" aria-label="${D.DAYS[d.getDay()]} ${D.text(d)}"><span>${d.getDate()}</span></button>`; }).join('')}</div></section>`;
+}).join('');
+const days = $$('.day');
+function drawDays(focus) { const { from, to } = trip; for (const b of days) { const v = b.dataset.day; b.classList.toggle('is-end', v === from || v === to); b.classList.toggle('is-in', !!(from && to && v > from && v < to)); b.setAttribute('aria-pressed', !!(v === from || v === to || (to && v > from && v < to))); b.tabIndex = -1; } const stop = days.find((b) => b.dataset.day === (focus ?? from)) ?? days.find((b) => !b.disabled); stop.tabIndex = 0; if (focus) stop.focus(); foot(); }
+$('#months').addEventListener('click', (e) => { const v = e.target.closest('.day')?.dataset.day; if (!v) return; trip.nodates = false; if (!trip.from || trip.to || v <= trip.from) { trip.from = v; trip.to = null; } else trip.to = v; drawDays(v); });
+$('#months').addEventListener('keydown', (e) => { const v = e.target.dataset?.day, by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!v || !by) return; e.preventDefault(); const b = days.find((x) => x.dataset.day === plus(v, by)); if (b && !b.disabled) { e.target.tabIndex = -1; b.tabIndex = 0; b.focus(); b.scrollIntoView({ block: 'center' }); } });
+/* moving between the questions */
+function foot() { const n = $('#next'); $('#foot').hidden = !['when', 'who'].includes(at); $('#skip').hidden = at !== 'when' || !!trip.from; n.hidden = at === 'when' && !trip.from; n.textContent = single || at === 'who' ? 'Show stays' : 'Next'; n.setAttribute('aria-disabled', at === 'when' && !trip.to); $('#foot-say').hidden = at !== 'when'; $('#foot-say').textContent = trip.from && !trip.to ? `From ${short(trip.from)}. Now the day you leave` : dates() && dates() !== 'Any dates' ? dates() : 'Press the day you arrive'; }
+function go(to, push = true) {
+  at = to; const asking = STEPS.includes(to); $('#home').hidden = $('#site').hidden = true; if (to === 'home') $('#home').hidden = $('#site').hidden = false; if (to === 'end') $('#site').hidden = false; $('#ask').hidden = !asking; $('#end').hidden = to !== 'end'; STEPS.forEach((s) => { $(`#s-${s}`).hidden = s !== to; });
+  if (push && top === window) { history.pushState({ at: to }, ''); }
+  if (asking) { const n = STEPS.indexOf(to); $('#q').textContent = Q[to]; $('#count').textContent = single ? '' : `${n + 1} of 3`; const had = { where: trip.where && place(trip.where).name, when: dates() }; $('#sofar').innerHTML = single ? '' : STEPS.slice(0, n).filter((s) => had[s]).map((s) => `<button class="ui-btn ui-btn--sm ui-btn--soft" type="button" data-to="${s}" aria-label="Change ${had[s]}">${had[s]}</button>`).join(''); document.documentElement.style.setProperty('--askh', `${$('#ask').offsetHeight}px`); }
+  foot(); scrollTo(0, 0);
+  if (to === 'where') { find.value = ''; drawPlaces(); if (push) find.focus(); } if (to === 'when') { drawDays(); const m = days.find((b) => b.dataset.day === trip.from)?.closest('.month'); if (m && m !== $('.month')) m.scrollIntoView({ block: 'center' }); }
+  if (asking) ui.settle($(`#s-${to}`), 400), ui.settle($('#foot'), 400); if (to === 'when' || to === 'who') $('#q').focus({ preventScroll: true });
+  if (to === 'end') { const n = trip.to ? nights(trip.from, trip.to) : 1; $('#l1').textContent = place(trip.where).name; $('#l2').textContent = `${dates()}, ${people(trip.who)}`; found($('#found'), `Stays in ${place(trip.where).name}`, trip.to ? 'Prices are for the whole stay.' : 'Add dates to see what is free. Prices are for one night.', rows(STAYS, n, many(n, 'night'))); $('#found h2').focus({ preventScroll: true }); }
+}
+const on = () => (single ? go('end') : go({ where: 'when', when: 'who', who: 'end' }[at]));
+const back = () => { const n = STEPS.indexOf(at); if (single) go('end'); else go(n > 0 ? STEPS[n - 1] : 'home'); if (at === 'home') $('#start').focus(); };
+$('#start').onclick = () => { single = false; go('where'); }; $('#back').onclick = back; $('#close').onclick = () => { const e = single; single = false; go(e ? 'end' : 'home'); if (!e) $('#start').focus(); };
+$('#next').onclick = (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') on(); }; $('#skip').onclick = () => { trip.from = trip.to = null; trip.nodates = true; on(); };
+$('#sofar').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to); };
+$('#change').onclick = () => { single = false; go('where'); };
+const fill = (t) => { trip = { nodates: false, ...structuredClone(t) }; rowsWho.set(trip.who); };
+$('#again').onclick = (e) => { const b = e.target.closest('[data-again]'); if (b) { fill(AGAIN[b.dataset.again]); go('end'); } };
+addEventListener('popstate', (e) => { go(e.state?.at ?? 'home', false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && STEPS.includes(at) && !(at === 'where' && find.value)) back(); });
+ready(() => {
+  const s = ui.state; if (s === 'start') return; if (s === 'default') return go('where', false); if (s === 'not-found') { go('where', false); find.value = 'Rotorooa'; drawPlaces(); return; }
+  fill(AGAIN[0]); if (s === 'no-dates') { trip.from = trip.to = null; trip.nodates = true; go('end', false); } else go({ when: 'when', who: 'who', results: 'end' }[s], false);
+});
+</script>
+</body>
+</html>

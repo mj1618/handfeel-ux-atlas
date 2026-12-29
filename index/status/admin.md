@@ -38,7 +38,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 5 of 5 | How long the trial lasts and what comes after |
 | Admin panel `admin-panel` | page | 62 | built | `admin-panels` | 3 of 4 | The staff side of a product: find, check and correct records |
 | Sharing settings of an item `shared-item-access` | component | 62 | reviewed | `share-dialogs` | 4 of 4 | Who may open this thing and how |
-| Unsubscribe and email preferences page `unsubscribe-page` | page | 62 | reviewed | `notification-preferences` | 1 of 6 | Stop or reduce mails from a link, without signing in |
+| Unsubscribe and email preferences page `unsubscribe-page` | page | 62 | reviewed | `notification-preferences` `marketing-emails` | 3 of 6 | Stop or reduce mails from a link, without signing in |
 | Danger zone `danger-zone` | section | 61 | built | `action-panels` | 1 of 2 | Keep acts that cannot be undone apart from the rest |
 | Connected service status `connection-status` | component | 60 | reviewed | `integrations` | 1 of 2 | Is the link working, when did it last sync, and how to repair it |
 | Download my data `data-export-request` | flow | 60 | reviewed | `privacy-choices` | 1 of 2 | Ask for a copy of everything held about me and collect it later |
@@ -67,7 +67,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Consent choices in a form `consent-choices` | component | 55 | reviewed | `privacy-choices` `terms-consent` | 4 of 9 | Say yes or no to messages and each use of data, separately |
 | Customer account admin page `customer-account-admin` | page | 54 | built | `admin-panels` | 6 of 7 | One customer in our back office: plan, users, use, and safe actions |
 | Document template settings `document-template-settings` | page | 54 | reviewed | `settings-pages` `printed-documents` | 2 of 3 | Choose the look and contents of invoices, quotes and labels |
-| Notification and email templates `message-templates` | page | 54 | mapped, brief ready |  | 0 of 5 | Change the words of messages the product sends by itself |
+| Notification and email templates `message-templates` | page | 54 | built | `message-templates` | 5 of 5 | Change the words of messages the product sends by itself |
 | Tax settings `taxes-settings` | page | 54 | reviewed | `rates-zones` | 4 of 4 | Which taxes apply, by place and product |
 | User groups `user-groups` | page | 54 | reviewed | `team-members` | 3 of 5 | Give rights to a group, not to each person |
 | Payment methods for customers `payment-provider-setup` | page | 53 | built | `integrations` | 4 of 6 | Turn ways to be paid on or off and connect the provider |

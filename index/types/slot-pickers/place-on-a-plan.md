@@ -89,6 +89,7 @@ The plan fills the width, with places at least 60 px. The number of people, the 
 
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+- Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
 
 ## Tested by agents, not by people
 

@@ -102,6 +102,7 @@ The foot sits above the keyboard with the count at the left and Fill in later at
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - [Publish checklist](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Text with merge fields](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/text-with-merge-fields.md) in Message and email templates: Type a brace to insert First name or Day as a small tile, and say what stands there if it is empty.
 
 ## Tested by agents, not by people
 

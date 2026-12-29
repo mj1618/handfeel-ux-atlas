@@ -86,3 +86,4 @@ Swipe a message to the right, about 60 px, or press the arrow at its right. The 
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 - [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md) in Conversations and threads: Every message belongs to a named topic; read one topic at a time.
 - [Message actions bar](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/actions-on-hover.md): Point at a message and a small bar offers react, reply, copy and more. On a phone, hold it.
+- Alternative to [Link preview and quoted post](https://mj1618.github.io/handfeel-ui-library/index/types/social-posts/link-or-quoted-post.md) in Social posts and likes: A page, or another person's post, stands as a card inside the post.

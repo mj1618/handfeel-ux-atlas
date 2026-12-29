@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML template editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; } .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .mail__head { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .mail__head b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .mail__body { padding: var(--sp-5) var(--sp-5) var(--sp-6); font-size: 15px; line-height: 24px; overflow-wrap: anywhere; } .mail__body p + p { margin-top: 14px; }
+  @media (max-width: 640px) { .mail__head, .mail__body { padding-inline: var(--sp-4); } }
+  .page { max-width: 1320px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .two > section { display: grid; gap: var(--sp-3); }
+  .code { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); height: 500px; overflow: auto; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); font-family: var(--font-mono); font-size: 13px; line-height: 21px; } .code:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .nums { padding: 10px 8px 10px 0; color: var(--text-muted); text-align: right; user-select: none; white-space: pre; font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); min-height: max-content; } .nums .is-bad { color: var(--bad); font-weight: 700; }
+  .pad { position: relative; min-width: max-content; min-height: max-content; } .pad pre, .pad textarea { margin: 0; padding: 10px 14px; border: 0; font: inherit; line-height: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; } .pad pre { min-height: 478px; color: var(--text); } .pad textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; outline: 0; overflow: hidden; background: none; color: transparent; caret-color: var(--text); } .pad textarea::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  .t { color: var(--c1); color: color-mix(in oklab, var(--c1) 66%, var(--text)); } .v { border-radius: 3px; background: var(--wash-accent); } .c { color: var(--text-muted); } .e { text-decoration: underline wavy var(--bad); text-underline-offset: 4px; }
+  .out { display: block; width: 100%; height: 446px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .probs { margin: 0; padding: 0; list-style: none; } .probs button { display: flex; gap: var(--sp-3); width: 100%; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { text-decoration: underline; } .probs b { flex: none; color: var(--bad); font-weight: var(--fw-strong); }
+  .only-phone { display: none; } .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 32px; } .row .end { margin-left: auto; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .only-phone { display: flex; } .only-phone > button { flex: 1; } body:not(.is-see) .see, body.is-see .write { display: none !important; } .code { height: 420px; } }
+  @media (max-width: 640px) { .ui-pagehead__title, .ui-pagehead__actions { flex: 0 0 100%; } .code { font-size: 16px; line-height: 25px; } .probs button { padding: 12px 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Messages</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Booking reminder</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-menu="vers"><i data-ui-icon="history"></i>Versions</button><button class="ui-btn" type="button" data-ui-popover="test">Send a test</button><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s" data-ui-tip="Publish" data-ui-tip-side="bottom">Publish</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <span class="ui-segment only-phone" id="side" role="group" aria-label="Show"><button aria-pressed="true" data-value="write">Code</button><button aria-pressed="false" data-value="see">Preview</button></span>
+  <div class="two">
+    <section class="write" aria-label="Code"><div class="row"><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="vars"><i data-ui-icon="plus sm"></i>Insert variable</button><span class="end ui-small ui-muted" id="state" role="status"></span></div>
+      <div class="code"><div class="nums" id="nums" aria-hidden="true"></div><div class="pad"><pre id="hl" aria-hidden="true"></pre><textarea id="src" aria-label="HTML of the message" aria-describedby="probs" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>
+      <ul class="probs" id="probs" aria-label="Problems"></ul></section>
+    <section class="see" aria-label="Preview"><div class="row"><label class="ui-small ui-muted" for="data">With the data of</label><span class="ui-select ui-select--sm"><select id="data"></select></span></div><iframe class="out" id="out" title="Preview of the email" sandbox=""></iframe></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="vars" popover></div><div class="ui-menu ui-menu--sheet" id="vers" popover></div>
+<div class="ui-popover" id="test" popover></div>
+<script>
+/* ---- The same business, message and customers in every option ---- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const FIELD = { 'First name': { of: 'Customer', gap: 'there', empty: 14 }, 'Full name': { of: 'Customer' }, Day: { of: 'Booking' }, 'Time window': { of: 'Booking' }, Service: { of: 'Booking' }, Technician: { of: 'Booking', gap: 'One of our team', empty: 3 }, Address: { of: 'Booking' }, 'Our phone': { of: 'Business' } };
+const WHO = [
+  { id: 'priya', why: '', 'Full name': 'Priya Raghunathan', 'First name': 'Priya', mail: 'priya.raghunathan@mail.example', Day: 'Wednesday 30 December', 'Time window': '8 to 10 am', Service: 'yearly heater service', Technician: 'Malik Osei', Address: '12 Gilbert Street, Coburn', 'Our phone': '03 5550 0177' },
+  { id: 'bakery', why: 'No first name', 'Full name': 'Harrow Street Bakery', 'First name': '', mail: 'office@harrowstreet.example', Day: 'Wednesday 30 December', 'Time window': '6 to 7 am', Service: 'cool room repair', Technician: 'Ailsa McKinnon', Address: '88 Harrow Street, Brunswick', 'Our phone': '03 5550 0177' },
+  { id: 'long', why: 'Long name and address', 'Full name': 'Maximiliano Oyelaran-Featherstone', 'First name': 'Maximiliano', mail: 'maximiliano.oyelaran-featherstone@mail.example', Day: 'Wednesday 30 December', 'Time window': '12 noon to 2 pm', Service: 'replacement of a ducted heating unit and two floor vents', Technician: 'Bartholomew Vandersteen', Address: 'Unit 14, 203 to 211 Upper Heidelberg Road, Ivanhoe East', 'Our phone': '03 5550 0177' },
+  { id: 'tom', why: 'No technician yet, no email', 'Full name': 'Tom Reyes', 'First name': 'Tom', mail: '', Day: 'Thursday 31 December', 'Time window': '1 to 3 pm', Service: 'thermostat repair', Technician: '', Address: '5 Loch Street, Coburn', 'Our phone': '03 5550 0177' },
+];
+const TEXT = { subject: 'Your visit on {Day}', body: 'Hi {First name},\n\n{Technician} comes on {Day}, {Time window}, for your {Service}.\n\nSomebody over 18 has to be home. Please keep the space around the heater clear.\n\nDo you need another day? Reply to this email or call {Our phone}.\n\nCoburn Heating and Cooling' };
+const TOKEN = /\{([^{}\n]*)\}/g;
+const near = (word) => { const w = word.toLowerCase().replace(/[^a-z]/g, ''), d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; };
+  return Object.keys(FIELD).map((f) => [f, d(w, f.toLowerCase().replace(' ', ''))]).sort((a, b) => a[1] - b[1]).filter(([f, n]) => n <= Math.max(2, f.length / 3))[0]?.[0]; };
+/* Sending yourself a test: the same small box everywhere. */
+const testBox = (what = 'the reminder') => { const b = $('#test'); if (!b) return; b.innerHTML = `<form class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="to">Send a test to</label><input class="ui-input" id="to" type="email" value="imogen@coburnheating.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span>Write the whole address, such as name@business.example</span></p></div><button class="ui-btn ui-btn--primary">Send test</button><p class="ui-small ui-muted" id="to-s" role="status">No customer gets it. The subject starts with “Test”.</p></form>`;
+  $('form', b).onsubmit = (e) => { e.preventDefault(); const i = $('#to'), ok = /^\S+@\S+\.\S+$/.test(i.value.trim()); i.setAttribute('aria-invalid', !ok); $('#to-e').hidden = ok; if (!ok) return i.focus(); $('#to-s').textContent = `Sent ${what} to ${i.value.trim()} at 2:31 pm.`; }; };
+
+/* ---- The option ---- */
+const VAR = { 'customer.first_name': 'First name', 'customer.name': 'Full name', 'booking.day': 'Day', 'booking.time': 'Time window', 'booking.service': 'Service', 'booking.technician': 'Technician', 'booking.address': 'Address', 'shop.phone': 'Our phone' };
+const ORIGINAL = `<!-- Subject: Your visit on {{ booking.day }} -->
+<table role="presentation" width="100%">
+  <tr>
+    <td style="padding: 24px">
+      <h1>Your visit on {{ booking.day }}</h1>
+      <p>Hi {{ customer.first_name | default: "there" }},</p>
+      {% if booking.technician %}
+        <p>{{ booking.technician }} comes for your
+        {{ booking.service }}, {{ booking.time }}.</p>
+      {% else %}
+        <p>We come for your
+        {{ booking.service }}, {{ booking.time }}.</p>
+      {% endif %}
+      <p>Somebody over 18 has to be home.</p>
+      <p>Another day? Call {{ shop.phone }}.</p>
+      <p>Coburn Heating and Cooling</p>
+    </td>
+  </tr>
+</table>`;
+const LIVE = ORIGINAL.replace('Somebody over 18 has to be home.', 'Somebody over 18 has to be home. Please\n        keep the space around the heater clear.');
+let live = LIVE, liveFrom = '3 December', who = WHO[0]; const src = $('#src');
+const VERS = [['Today’s live version', '3 Dec, by Imogen', LIVE], ['Version 2', '9 Oct, by Tom', ORIGINAL.replace('Hi {{', 'Dear {{')], ['Original', 'As delivered', ORIGINAL]];
+$('#data').innerHTML = WHO.map((w, i) => `<option value="${i}">${esc(w['Full name'])}${w.why ? ` (${w.why.toLowerCase()})` : ''}</option>`).join('');
+$('#vars').innerHTML = Object.keys(VAR).map((v) => `<button class="ui-menu__item" type="button" data-v="${v}"><span class="ui-mono">${v}</span><span class="ui-menu__end">${VAR[v]}</span></button>`).join('');
+$('#vers').innerHTML = VERS.map(([n, d], i) => `<button class="ui-menu__item" type="button" data-ver="${i}"><span class="ui-two"><span>${n}</span><small>${d}</small></span></button>`).join('');
+/* A small part of a template language: variables with a default, and if, else, endif. */
+const TAG = /\{\{([^{}]*)\}\}|\{%([^{}%]*)%\}/g, lineOf = (t, i) => t.slice(0, i).split('\n').length;
+function problems(t) {
+  const p = [], open = [];
+  t.split('\n').forEach((l, i) => { const rest = l.replace(TAG, ''), m = rest.match(/\{\{|\{%|\}\}|%\}/); if (m) p.push([i + 1, m[0][0] === '{' ? `“${m[0]}” is not closed on this line` : `“${m[0]}” has no start on this line`]); });
+  for (const m of t.matchAll(TAG)) { const n = lineOf(t, m.index);
+    if (m[1] !== undefined) { const v = m[1].split('|')[0].trim(); if (!VAR[v]) { const like = Object.keys(VAR).find((x) => x.replace(/[a-z]+\./, '').slice(0, 4) === v.replace(/[a-z]+\./, '').slice(0, 4)); p.push([n, `“${v || 'empty'}” is not a variable.${like ? ` Did you mean ${like}?` : ''}`]); } }
+    else { const w = m[2].trim().split(/\s+/); if (w[0] === 'if') { open.push(n); if (!VAR[w[1]]) p.push([n, `“${w[1] || ''}” is not a variable`]); } else if (w[0] === 'endif') { if (!open.pop()) p.push([n, '“endif” without an “if”']); } else if (w[0] !== 'else') p.push([n, `“${w[0]}” is not known. Use if, else or endif`]); } }
+  open.forEach((n) => p.push([n, 'This “if” has no “endif”'])); return p.sort((a, b) => a[0] - b[0]);
+}
+const fillIn = (t, w) => t.replace(/\{%\s*if ([\w.]+)\s*%\}([\s\S]*?)(?:\{%\s*else\s*%\}([\s\S]*?))?\{%\s*endif\s*%\}/g, (a, v, yes, no = '') => (w[VAR[v]] ? yes : no)).replace(/\{\{([^{}|]*)(?:\|\s*default:\s*"([^"]*)")?[^{}]*\}\}/g, (a, v, d = '') => esc(w[VAR[v.trim()]] || d));
+const paint = (t) => esc(t).replace(/(&lt;!--[\s\S]*?--&gt;)|(\{\{[^{}\n]*\}\}|\{%[^{}%\n]*%\})|(&lt;\/?[a-z][a-z0-9]*|\/?&gt;)/g, (a, c, v, g) => (c ? `<span class="c">${c}</span>` : v ? `<span class="v">${v}</span>` : `<span class="t">${g}</span>`));
+let good = '', wait;
+function draw(now) {
+  const t = src.value, p = problems(t), bad = new Set(p.map((x) => x[0]));
+  $('#hl').innerHTML = `${paint(t)}\n`; $('#nums').innerHTML = t.split('\n').map((_, i) => (bad.has(i + 1) ? `<span class="is-bad">${i + 1}</span>` : i + 1)).join('\n');
+  const show = () => { $('#probs').innerHTML = p.map(([n, w]) => `<li><button type="button" data-line="${n}"><b>Line ${n}</b><span>${esc(w)}</span></button></li>`).join(''); $('#state').textContent = p.length ? `${p.length} ${p.length > 1 ? 'problems' : 'problem'}. The preview shows the last text that worked.` : t === live ? '' : 'Not published';
+    if (!p.length) good = t; const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue(n); $('#out').srcdoc = `<style>body{margin:0;font:15px/1.55 system-ui,sans-serif;color:${c('--text')};background:${c('--surface')}}h1{font-size:22px;line-height:1.3;margin:0 0 12px}p{margin:0 0 12px}</style>${fillIn(good || ORIGINAL, who)}`; };
+  clearTimeout(wait); if (now) show(); else wait = setTimeout(show, 350);
+  $('#lead').textContent = t === live ? `Customers get this version since ${liveFrom}.` : `Draft. Customers still get the version of ${liveFrom}.`; return p;
+}
+src.oninput = () => draw();
+src.onkeydown = (e) => { if (e.key === 'Tab' && !e.shiftKey && !src.dataset.leave) { e.preventDefault(); document.execCommand('insertText', false, '  '); } src.dataset.leave = e.key === 'Escape' ? '1' : ''; if (!src.dataset.leave) delete src.dataset.leave; };
+const jump = (n) => { const l = src.value.split('\n'), i = l.slice(0, n - 1).join('\n').length + (n > 1 ? 1 : 0); src.focus(); src.setSelectionRange(i, i + l[n - 1].length); const c = $('.code'); c.scrollTop = Math.max(0, (n - 5) * 21); c.scrollLeft = 0; };
+$('#probs').onclick = (e) => { const b = e.target.closest('[data-line]'); if (b) jump(+b.dataset.line); };
+$('#data').onchange = (e) => { who = WHO[e.target.value]; draw(true); };
+$('#side').addEventListener('ui:change', (e) => document.body.classList.toggle('is-see', e.detail.value === 'see'));
+const insert = (t) => setTimeout(() => { src.focus(); document.execCommand('insertText', false, t); });
+$('#vars').addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (v) { ui.hide($('#vars')); insert(v === 'customer.first_name' ? `{{ ${v} | default: "there" }}` : `{{ ${v} }}`); } });
+$('#vers').addEventListener('click', (e) => { const i = e.target.closest('[data-ver]')?.dataset.ver; if (i === undefined) return; ui.hide($('#vers')); setTimeout(() => { src.focus(); src.select(); document.execCommand('insertText', false, VERS[i][2]); $('.code').scrollTop = 0; draw(true); ui.toast(`${VERS[i][0]} is in the editor. Nothing is sent until you publish.`, { action: 'Undo', onAction() { src.focus(); document.execCommand('undo'); } }); }); });
+$('#save').onclick = () => { const p = draw(true); if (p.length) { jump(p[0][0]); return ui.toast(`Not published. Line ${p[0][0]}: ${p[0][1]}`, { kind: 'bad', replace: true }); } if (src.value === live) return ui.toast('This version is live already.'); const was = [live, liveFrom]; live = src.value; liveFrom = 'today, 2:31 pm'; draw(true); ui.toast('Published. Tomorrow’s 12 reminders use it.', { replace: true, action: 'Undo', onAction() { [live, liveFrom] = was; draw(true); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; testBox('the draft'); src.value = good = LIVE;
+  if (s === 'with-problems') src.value = LIVE.replace('customer.first_name', 'customer.firstname').replace('      {% endif %}\n', '');
+  if (s === 'draft') src.value = LIVE.replace('Another day?', 'Is this day not good for you?');
+  if (s === 'no-technician') { who = WHO[3]; $('#data').value = 3; document.body.classList.add('is-see'); $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'see')); }
+  draw(true); });
+window.hf?.on?.('theme', () => draw(true));
+</script>
+</body>
+</html>

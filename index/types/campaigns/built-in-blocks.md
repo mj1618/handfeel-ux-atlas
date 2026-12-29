@@ -91,3 +91,4 @@ The email fills the screen. Pressing a block shows its toolbar with a gear that 
 - [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md) in Text and block editors: Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ui-library/index/types/page-builders.md): Make a web page without code, and put it online.
 - [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ui-library/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.

@@ -85,7 +85,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Media list `media-list` | component | 50 | built | `stacked-lists` | 3 of 3 | Rows led by a picture, for products, songs or articles |
 | Sort by several columns `multi-sort` | component | 50 | built | `sorting` | 2 of 3 | Order by one fact, then by another |
 | Merge duplicate records `merge-duplicates` | flow | 49 | reviewed | `customer-profiles` `comparisons` | 3 of 5 | Find doubles and keep the best of both |
-| One-at-a-time review `one-at-a-time-review` | screen | 49 | reviewed | `triage-queues` | 2 of 3 | One case fills the screen; decide, then the next one comes |
+| One-at-a-time review `one-at-a-time-review` | screen | 49 | reviewed | `triage-queues` | 3 of 3 | One case fills the screen; decide, then the next one comes |
 | Changes since your last visit `changes-since-visit` | component | 48 | reviewed | `saved-views` `change-history` | 3 of 3 | Marks what is new, changed or gone since someone last looked |
 | Column groups `column-groups` | component | 48 | mapped |  | 0 of 3 | One heading over several columns that belong together |
 | Compare chosen items `compare-selected` | flow | 48 | reviewed | `product-listings` `saved-items-pages` | 2 of 5 | Tick two or more; a bar collects them, then see them side by side |

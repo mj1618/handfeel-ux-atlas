@@ -97,6 +97,7 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md): Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Full search form with trip type](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/full-form-with-trip-type.md) in Travel search forms: Tabs for flights, stays and cars. Return or one way on top, and every field in view.
 - Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
 
 ## Tested by agents, not by people

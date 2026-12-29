@@ -89,6 +89,7 @@ The year line goes away, because the list has the same order. Day and days left 
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Upgrade guide between versions](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upgrade-guide-between-versions.md): Pick the version you have and the one you want, and get one checklist for the jump.
 - [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
+- Alternative to [Product update email](https://mj1618.github.io/handfeel-ui-library/index/types/marketing-emails/product-update-email.md) in Newsletters and promotion emails: Each new feature gets a picture of the screen, two sentences and a link that opens it.
 
 ## Tested by agents, not by people
 

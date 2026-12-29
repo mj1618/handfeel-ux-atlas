@@ -137,7 +137,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | mapped |  | 0 of 3 | Set the look and greeting, copy the code and see it live |
 | Form made from a table `form-made-from-a-table` | screen | 34 | mapped |  | 0 of 0 | Choose fields to ask and share a link |
 | Formula from words `formula-from-words` | component | 34 | mapped |  | 0 of 2 | Say what to work out and get a formula with an explanation |
-| Insert a value from elsewhere `insert-variable` | component | 34 | mapped |  | 0 of 3 | Put live data into a text field as a chip |
+| Insert a value from elsewhere `insert-variable` | component | 34 | built | `message-templates` | 3 of 3 | Put live data into a text field as a chip |
 | Link or video to summary `link-summary` | flow | 34 | mapped |  | 0 of 2 | Paste an address and get the main points |
 | Low-code app builder `low-code-app-builder` | screen | 34 | built | `page-builders` | 0 of 3 | Make an internal tool from parts and data |
 | AI model library `model-library` | page | 34 | mapped |  | 0 of 3 | Find a model by job, price, size and score |

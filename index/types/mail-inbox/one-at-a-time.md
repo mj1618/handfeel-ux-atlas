@@ -80,7 +80,6 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 - phone: One message with large actions, from the lock screen. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
 - watch: One message for each screen, two buttons.
 - car: Reads one, asks "Reply, later or next?".
-- Equivalent to [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md) in Support inboxes and tickets: No list to choose from: the most urgent ticket opens by itself, then the next one.
 
 ## Also consider
 
@@ -88,6 +87,7 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Catch up one by one](https://mj1618.github.io/handfeel-ui-library/index/types/chat-home-pages/catch-up-one-by-one.md) in Team chat home pages: Unread conversations come one after another: mark as read, or keep for later.
 - Alternative to [Review inbox](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/review-inbox.md) in Answering the reviews you receive: Reviews in a list, low and unanswered first; open one, see the booking, answer.
 
 ## Tested by agents, not by people

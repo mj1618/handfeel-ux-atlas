@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-city flight search form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } h1, h2 { text-wrap: balance; }
+  .site { display: flex; align-items: center; gap: 8px 24px; min-height: 60px; width: min(1080px, 100% - 48px); margin-inline: auto; } .site b { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: 15px; } .site .ui-avatar:last-child { margin-left: auto; }
+  .sitebar { border-bottom: 1px solid var(--line); }
+  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; padding-block: 40px 56px; }
+  h1 { font: var(--fw-strong) 30px/38px var(--font-display); letter-spacing: -.02em; } h1:focus, h2:focus { outline: 0; }
+  .who { width: 340px; } .who__row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .who__row > div:first-child { flex: 1; min-width: 0; display: grid; } .who__row b { font-weight: var(--fw-medium); } .who__row small { font-size: var(--fs-13); color: var(--text-muted); }
+  .who__foot, .cal__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; } .who__foot p, .cal__foot p { flex: 1 1 140px; min-width: 0; }
+  .grip { display: none; } .ui-popover:focus { outline: 0; }
+  .found { margin-top: 32px; } .found h2 { font: var(--fw-strong) 20px/28px var(--font-display); } .found > p { margin: 2px 0 12px; } .found li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); } .found li > .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) {
+    .site, .wrap { width: calc(100% - 32px); } .wrap { padding-block: 24px 40px; } .site span.to { display: none; } h1 { font-size: 24px; line-height: 32px; }
+    .ui-popover--sheet .grip { display: grid; } .ui-popover--sheet[popover] { padding-top: 0; } .who { width: auto; } .ui-popover--sheet .ui-cal { margin-inline: auto; justify-content: center; } .ui-popover--sheet .cal__foot { position: sticky; bottom: calc(-1 * var(--sp-4)); margin-inline: calc(-1 * var(--sp-4)); padding: 12px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-float); } .ui-popover--sheet :is(.who__foot, .cal__foot) p { flex-basis: 100%; } .ui-popover--sheet :is(.who__foot, .cal__foot) .ui-btn { flex: 1; }
+  }
+  .legs { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; } .leg { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) var(--h-lg); gap: 4px 12px; align-items: center; padding: 10px 0; } .leg > b { font-weight: var(--fw-medium); color: var(--text-muted); font-variant-numeric: tabular-nums; } .leg > .rid { grid-column: 5; grid-row: 1; }
+  .names { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) var(--h-lg); gap: 12px; margin: 24px 0 -14px; font-weight: var(--fw-medium); } .leg__say { grid-column: 2 / 5; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .leg__say:empty { display: none; } .leg__say.is-bad { color: var(--bad); }
+  .cell > span { display: none; }
+  .more { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 36px; } .rest { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); } .rest > .ui-field { flex: 0 1 220px; } .rest > .ui-btn { margin-left: auto; }
+  button.ui-control { width: 100%; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; } button.ui-control span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sum { margin-top: 16px; }
+  @media (max-width: 760px) {
+    .names { display: none; } .legs { gap: 12px; } .leg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); } .leg > b { grid-area: 1 / 1; color: var(--text); font-weight: var(--fw-strong); min-height: 32px; display: flex; align-items: center; } .leg > b::before { content: "Flight\00a0"; } .leg > .rid { grid-area: 1 / 2; justify-self: end; }
+    .leg > .cell { grid-row: 2; } .leg > .cell.date { grid-row: 3; grid-column: 1 / -1; } .leg__say { grid-column: 1 / -1; } .cell > span { display: block; margin-bottom: 4px; font-weight: var(--fw-medium); }
+    .more { margin-left: 0; margin-top: 12px; } .rest > .ui-field { flex: 1 1 140px; } .rest > .ui-btn { width: 100%; }
+  }
+  @media (min-width: 761px) { .leg > b { grid-area: 1 / 1; } .leg > .cell { grid-area: 1 / 2; } .leg > .cell + .cell { grid-column: 3; } .leg > .cell.date { grid-column: 4; } }
+</style>
+</head>
+<body>
+<header class="sitebar"><div class="site"><b><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span>Northgate Travel</b><span class="ui-avatar ui-avatar--3" aria-label="Signed in as Dana Whitlock" role="img">DW</span></div></header>
+<main class="wrap">
+  <h1>Flights with several stops</h1>
+  <form id="form" novalidate>
+    <div class="names" aria-hidden="true"><span></span><span>From</span><span>To</span><span>Date</span><span></span></div>
+    <ol class="legs" id="legs"></ol>
+    <div class="more"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a flight</button><button class="ui-btn ui-btn--ghost" type="button" id="home" hidden></button></div>
+    <div class="rest"><div class="ui-field"><span class="ui-label" id="who-l">Travellers</span><button class="ui-control" type="button" data-ui-popover="who" aria-labelledby="who-l who-t"><span id="who-t"></span><i data-ui-icon="chevron-down sm"></i></button></div><div class="ui-field"><label class="ui-label" for="cabin">Cabin</label><span class="ui-select"><select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Search flights</button></div>
+    <p class="ui-muted sum" id="sum" aria-live="polite"></p>
+  </form>
+  <section class="found" id="found" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet who" id="who" popover aria-label="People"><button class="ui-sheet__grip grip" type="button" data-ui-close aria-label="Close"></button><div id="who-rows"></div><div class="who__foot"><p class="ui-small ui-muted" id="who-say" aria-live="polite">Up to 9 people</p><button class="ui-btn" type="button" data-ui-close>Done</button></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date;
+const PLACES = [['auckland', 'Auckland', 'New Zealand', 'AKL'], ['adelaide', 'Adelaide', 'South Australia', 'ADL'], ['brisbane', 'Brisbane', 'Queensland', 'BNE'], ['cairns', 'Cairns', 'Queensland', 'CNS'], ['christchurch', 'Christchurch', 'New Zealand', 'CHC'], ['gold-coast', 'Gold Coast', 'Queensland', 'OOL'], ['hobart', 'Hobart', 'Tasmania', 'HBA'], ['melbourne', 'Melbourne', 'Victoria', 'MEL'], ['perth', 'Perth', 'Western Australia', 'PER'], ['queenstown', 'Queenstown', 'New Zealand', 'ZQN'], ['singapore', 'Singapore', 'Singapore', 'SIN'], ['sydney', 'Sydney', 'New South Wales', 'SYD'], ['wellington', 'Wellington', 'New Zealand', 'WLG']].map(([id, name, sub, code]) => ({ id, name, sub, code }));
+const place = (id) => PLACES.find((p) => p.id === id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const placeOption = (p) => `<div class="ui-option" role="option" data-value="${p.id}"><i data-ui-icon="map-pin"></i><span class="ui-two"><span>${p.name}</span><small>${p.sub}</small></span><span class="ui-option__end">${p.code}</span></div>`;
+const placeOptions = (recent = ['auckland', 'sydney']) => `<div class="ui-listbox__label">Searched before</div>${recent.map((id) => placeOption(place(id))).join('')}<div class="ui-listbox__label">All places</div>${PLACES.filter((p) => !recent.includes(p.id)).map(placeOption).join('')}<p class="ui-listbox__none">No place by that name. Check the spelling, or try the nearest city.</p>`;
+const nights = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), plus = (a, n) => D.iso(D.addDays(D.fromIso(a), n));
+const short = (a) => { const d = D.fromIso(a); return `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const span = (a, b) => { const x = D.fromIso(a), y = D.fromIso(b); return x.getMonth() === y.getMonth() ? `${x.getDate()} to ${D.text(y, false)}` : `${D.text(x, false)} to ${D.text(y, false)}`; };
+const people = (w) => [many(w.adults, 'adult'), w.children && many(w.children, 'child', 'children'), w.babies && many(w.babies, 'baby', 'babies')].filter(Boolean).join(', ');
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true }); // after the kit has set up its pickers
+/* While typing, names that start with the letters come before names that only contain them: "queens" is Queenstown, not Brisbane in Queensland. */
+document.addEventListener('input', (e) => { const list = $('[role="listbox"]', e.target.closest?.('[data-ui-combo]') ?? document.createElement('i')); if (!list) return; const q = e.target.value.trim().toLowerCase(), first = (o) => (o.textContent.trim().toLowerCase().startsWith(q) ? 0 : 1); list.all ??= [...list.children]; list.append(...(q ? [...$$('.ui-listbox__label', list), ...$$('.ui-option', list).sort((a, b) => first(a) - first(b)), $('.ui-listbox__none', list)] : list.all)); }, true);
+/* Arrow keys between the first and the last day of a range: the kit's calendar stops there, so the move is made here. */
+document.addEventListener('ui:change', (e) => { if (e.target.matches('.ui-cal')) e.target.isHalf = !e.detail.done; }, true);
+document.addEventListener('keydown', (e) => {
+  const cal = e.target.closest?.('.ui-cal'), day = e.target.dataset?.day; if (!cal?.isHalf || !day) return; const d = D.fromIso(day), wd = (d.getDay() + 6) % 7;
+  const to = { ArrowLeft: () => plus(day, -1), ArrowRight: () => plus(day, 1), ArrowUp: () => plus(day, -7), ArrowDown: () => plus(day, 7), PageUp: () => D.iso(D.addMonths(d, -1)), PageDown: () => D.iso(D.addMonths(d, 1)), Home: () => plus(day, -wd), End: () => plus(day, 6 - wd) }[e.key]?.(); if (!to) return;
+  e.preventDefault(); e.stopPropagation(); if (to < (cal.dataset.min ?? '')) return; const find = () => $(`[data-day="${to}"]`, cal); if (!find()) $(`[data-go="${to < day ? -1 : 1}"]`, cal).click(); find()?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+}, true);
+/* People: a counter per kind with one shared limit. The rows stay; only numbers change. */
+const KINDS = [['adults', 'Adults', '18 and over', 1], ['children', 'Children', '2 to 17', 0], ['babies', 'Babies', 'Under 2, no bed or seat', 0]], MOST = 9;
+function whoPanel(el, value, changed) {
+  el.innerHTML = KINDS.map(([k, name, sub, min]) => `<div class="who__row"><div><b id="${el.id}-${k}">${name}</b><small>${sub}</small></div><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer ${name.toLowerCase()}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" data-kind="${k}" min="${min}" max="${MOST}" value="${value[k]}" aria-labelledby="${el.id}-${k}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More ${name.toLowerCase()}"><i data-ui-icon="plus sm"></i></button></div></div>`).join('');
+  const inputs = $$('[data-kind]', el), limits = () => { const all = inputs.reduce((n, i) => n + (+i.value || 0), 0); inputs.forEach((i) => { i.max = (+i.value || 0) + MOST - all; $$('[data-ui-step]', i.parentNode).forEach((b) => b.setAttribute('aria-disabled', +b.dataset.uiStep > 0 ? all >= MOST : +i.value <= +i.min)); }); return all; };
+  const read = () => Object.fromEntries(inputs.map((i) => [i.dataset.kind, +i.value || 0]));
+  el.addEventListener('input', () => { if (inputs.some((i) => i.value === '')) return; limits(); changed(read(), limits()); });
+  el.addEventListener('change', (e) => { const i = e.target; if (!i.dataset?.kind) return; const n = Math.max(+i.min, Math.min(+i.max || MOST, Math.floor(+i.value || 0))); if (String(n) !== i.value) i.value = n; changed(read(), limits()); });
+  queueMicrotask(limits);
+  return { set(v) { inputs.forEach((i) => { i.value = v[i.dataset.kind]; }); limits(); } };
+}
+/* Where the form leads: the first rows of the results. */
+const STAYS = [['Quayside Apartments', 'Kitchen, free cancellation', 212], ['The Mercer Hotel', 'Breakfast included', 248], ['Albert Park Rooms', '6 minutes to the station', 169]];
+const FLIGHTS = [['7:05 am to 12:40 pm', 'Direct, 3 h 35', 318], ['11:30 am to 5:10 pm', 'Direct, 3 h 40', 284], ['2:15 pm to 10:05 pm', '1 stop in Sydney', 236]];
+const rows = (list, times, unit) => `<ul class="ui-list">${list.map(([a, b, p]) => `<li><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-two" style="text-align:right"><b class="ui-num">$${(p * times).toLocaleString('en-AU')}</b><small>${unit}</small></span></li>`).join('')}</ul>`;
+function found(el, title, line, html) { el.innerHTML = `<h2 tabindex="-1">${title}</h2><p class="ui-muted">${line}</p>${html}`; el.hidden = false; ui.settle(el); }
+const legs = [], box = $('#legs'), LEAST = 2, LIMIT = 6; let who = { adults: 2, children: 0, babies: 0 }, serial = 0, tried = false;
+const rowsWho = whoPanel($('#who-rows'), who, (w, all) => { who = w; $('#who-say').textContent = all >= MOST ? 'That is the most for one search' : 'Up to 9 people'; draw(); });
+/* own: the start was chosen by hand, so it no longer follows the end of the flight before. */
+function add(from = null, to = null, date = null, at = legs.length, own = false) {
+  const n = ++serial, li = document.createElement('li'); li.className = 'leg';
+  li.innerHTML = `<b></b><div class="cell"><span aria-hidden="true">From</span><div class="ui-combo from" data-ui-combo><div class="ui-control"><input class="ui-input" id="f${n}" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places">${placeOptions()}</div></div></div><div class="cell"><span aria-hidden="true">To</span><div class="ui-combo to" data-ui-combo><div class="ui-control"><input class="ui-input" id="t${n}" placeholder="City or airport"></div><div class="ui-listbox" role="listbox" aria-label="Places">${placeOptions()}</div></div></div><div class="cell date"><span aria-hidden="true">Date</span><div class="ui-control" data-ui-date><input class="ui-input" id="d${n}" data-min="2026-12-28" placeholder="Mon 18 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><button class="ui-btn ui-btn--ghost ui-btn--icon rid" type="button"><i data-ui-icon="x sm"></i></button><p class="leg__say" id="s${n}"></p>`;
+  box.insertBefore(li, box.children[at] ?? null); ui.enhance(li); const leg = { li, own, from, to, date, f: $('.from', li), t: $('.to', li), d: $('[data-ui-date]', li) }; legs.splice(at, 0, leg);
+  if (from) leg.f.uiSet(from); if (to) leg.t.uiSet(to); if (date) leg.d.uiSet(date); return leg;
+}
+const follow = () => legs.forEach((l, i) => { const before = legs[i - 1]; if (before && !l.own && l.from !== before.to) { l.from = before.to; l.f.uiSet(l.from ?? []); } });
+const wrong = (l, i) => { const late = legs.slice(0, i).map((x) => x.date).filter(Boolean).sort().at(-1); if (l.from && l.from === l.to) return ['t', 'From and To are the same']; if (l.date && late && l.date < late) return ['d', `This is before the flight on ${short(late)}`]; if (!tried) return null; if (!l.from) return ['f', 'Choose where this flight starts']; if (!l.to) return ['t', 'Choose where this flight goes']; if (!l.date && !$('input', l.d).uiBad) return ['d', 'Add a date']; return null; };
+function draw() {
+  $('#who-t').textContent = people(who);
+  legs.forEach((l, i) => {
+    const bad = wrong(l, i), before = legs[i - 1], say = $('.leg__say', l.li), gap = before?.to && l.from && before.to !== l.from; $('b', l.li).textContent = i + 1;
+    [['f', 'From'], ['t', 'To'], ['d', 'Date']].forEach(([k, name]) => { const inp = $('input', l[k]); inp.setAttribute('aria-label', `Flight ${i + 1}, ${name.toLowerCase()}`); if (!inp.uiBad) inp.setAttribute('aria-invalid', bad?.[0] === k); inp.setAttribute('aria-describedby', say.id); });
+    say.className = `leg__say${bad ? ' is-bad' : ''}`; const text = bad ? bad[1] : gap ? `You land in ${place(before.to).name} and leave from ${place(l.from).name}. You travel between them yourself.` : before?.date && l.date ? `${many(nights(before.date, l.date), 'night')} in ${place(before.to)?.name ?? 'between'}` : ''; if (say.textContent !== text) say.textContent = text;
+    $('.date input', l.li).dataset.min = before?.date ?? '2026-12-28'; const rid = $('.rid', l.li); rid.setAttribute('aria-label', `Remove flight ${i + 1}`); rid.style.visibility = legs.length > LEAST ? '' : 'hidden';
+  });
+  const first = legs[0], last = legs.at(-1), home = $('#home'), open = first.from && last.to && last.to !== first.from; home.hidden = !open || legs.length >= LIMIT; if (open) home.textContent = `Fly back to ${place(first.from).name}`;
+  $('#add').setAttribute('aria-disabled', legs.length >= LIMIT); const dated = legs.every((l) => l.date) && !legs.some(wrong), n = dated ? nights(first.date, last.date) : 0;
+  $('#sum').textContent = legs.length >= LIMIT ? `${LIMIT} flights is the most for one search.` : legs.every((l) => l.to && l.from) && dated ? `${many(legs.length, 'flight')}, ${many(n, 'night')} away` : ''; $('#found').hidden = true;
+}
+box.addEventListener('ui:change', (e) => { const l = legs.find((x) => x.li.contains(e.target)), i = legs.indexOf(l), v = e.detail.value || null; if (!l || e.detail.bad) return; if (e.target === l.f) { l.from = v; l.own = !!v && v !== legs[i - 1]?.to; } if (e.target === l.t) l.to = v; if (e.target === l.d) l.date = v; follow(); draw(); });
+box.addEventListener('click', (e) => { const b = e.target.closest('.rid'); if (!b || legs.length <= LEAST) return; const i = legs.findIndex((l) => l.li.contains(b)), l = legs.splice(i, 1)[0]; l.li.remove(); follow(); draw(); $('.to input', (legs[i] ?? legs.at(-1)).li).focus();
+  ui.toast(`Flight ${i + 1} removed`, { action: 'Undo', onAction() { if (legs.length >= LIMIT) return; add(l.from, l.to, l.date, i, l.own); follow(); draw(); } }); });
+$('#add').onclick = () => { if (legs.length >= LIMIT) return; const l = add(legs.at(-1).to); draw(); $('input', legs.at(-1).from ? l.t : l.f).focus(); };
+$('#home').onclick = () => { const l = add(legs.at(-1).to, legs[0].from); draw(); $('input', l.d).focus(); };
+$('#form').onsubmit = (e) => { e.preventDefault(); tried = true; draw(); const i = legs.findIndex((l, n) => wrong(l, n) || $('input', l.d).uiBad); if (i >= 0) { $('input', legs[i][wrong(legs[i], i)?.[0] ?? 'd']).focus(); return; }
+  const seats = who.adults + who.children; found($('#found'), `Flight 1 of ${legs.length}: ${place(legs[0].from).name} to ${place(legs[0].to).name}`, `${short(legs[0].date)}, ${people(who)}, ${$('#cabin').value.toLowerCase()}. Choose this one first, then the next.`, rows(FLIGHTS, seats, 'for all travellers')); $('#found h2').focus({ preventScroll: true }); $('#found').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+ready(() => {
+  const s = ui.state, trips = { default: [['melbourne', 'auckland', '2027-01-18'], ['auckland']], filled: [['melbourne', 'auckland', '2027-01-18'], ['auckland', 'queenstown', '2027-01-22'], ['queenstown', 'melbourne', '2027-01-29']], 'other-start': [['melbourne', 'auckland', '2027-01-18'], ['queenstown', 'melbourne', '2027-01-29', undefined, true]], 'wrong-order': [['melbourne', 'auckland', '2027-01-18'], ['auckland', 'queenstown', '2027-01-15']], 'six-flights': [['melbourne', 'sydney', '2027-01-18'], ['sydney', 'auckland', '2027-01-20'], ['auckland', 'wellington', '2027-01-24'], ['wellington', 'christchurch', '2027-01-26'], ['christchurch', 'queenstown', '2027-01-29'], ['queenstown', 'melbourne', '2027-02-02']] };
+  (trips[s] ?? trips.filled).forEach((t) => add(...t)); if (s === 'default') { legs.at(-1).to = null; } draw(); if (s === 'results') $('#form').requestSubmit();
+});
+</script>
+</body>
+</html>

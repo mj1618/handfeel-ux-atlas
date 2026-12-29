@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard, plus and VIP tickets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  .page { width: min(1000px, 100% - 48px); margin-inline: auto; padding-block: 32px 48px; } .page.is-slim { max-width: 640px; }
+  .event { margin-bottom: 20px; } .event h1 { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.018em; } .event p { color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; } h2 { font: var(--fw-strong) 16px/24px var(--font-display); }
+  .sum { position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sum h2 { margin-bottom: 8px; } .sum .ui-btn--xl { margin-top: 16px; } .sum ul { padding: 0; list-style: none; } .sum li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; } .sum li > :last-child { flex: none; } .all { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); } .all b { font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; } .fine { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .held { max-width: 560px; margin: 24px auto; } .held .ui-btn { margin-top: 8px; } .held ul { margin: 16px 0; padding: 0; list-style: none; } .held li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .held__do { display: flex; flex-wrap: wrap; gap: 8px 12px; } .held > h2 { font-size: 24px; line-height: 32px; }
+  @media (max-width: 800px) {
+    html { --bar-bottom: 116px; scroll-padding-bottom: 124px; }
+    .page { width: calc(100% - 32px); padding-block: 20px 24px; } .event h1 { font-size: 22px; line-height: 30px; } .sides { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sum { position: sticky; top: auto; bottom: 0; z-index: 2; margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .sum h2, .sum ul, .sum .fine.not-phone { display: none; } .all { margin: 0; padding: 0; border: 0; } .sum .ui-btn--xl { margin-top: 8px; }
+  }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; } .card { position: relative; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line-press); border-radius: 14px; cursor: pointer; } .card:hover { border-color: var(--text-muted); } .card:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .card:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .card.is-out { background: var(--surface-2); border-color: var(--line); cursor: default; }
+  .card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; } .card__top b { font: var(--fw-strong) 18px/24px var(--font-display); } .cost { margin: 8px 0 0; font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.015em; font-variant-numeric: tabular-nums; } .kid { color: var(--text-muted); } .card > p { color: var(--text); } .and { margin: 16px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: var(--fw-medium); } .card ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .card li { display: flex; gap: 8px; } .card li .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .card.is-out .cost { color: var(--text-muted); }
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; margin-top: 24px; } .many { display: grid; gap: 0; } .many > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .many small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .many b { font-weight: var(--fw-medium); } .below .sum { position: static; padding: 0; border: 0; } .below .all { margin: 0; padding: 0; border: 0; } .below .sum .ui-btn--xl { margin-top: 12px; }
+  @media (max-width: 800px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 10px; } .card { padding: 14px 16px; } .cost { margin: 0; font-size: 20px; line-height: 28px; } .and { margin: 8px 0 4px; padding-top: 0; border: 0; } .below { display: contents; } .below > section { margin-block: 20px; } .below .sum { position: sticky; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="page"><div id="pick">
+<header class="event"><h1>Harbour Food Fair</h1><p>Open every day from 9 to 24 January, 10 am to 8 pm. A ticket is good for any one day.</p></header>
+  <fieldset class="cards" id="cards"><legend class="ui-sr">Kind of ticket</legend></fieldset>
+  <div class="below"><section aria-labelledby="m-h"><h2 id="m-h">How many</h2><div class="many" id="many"></div></section><aside class="sum" aria-label="Your tickets"><p class="all"><span id="all-t"></span><b id="total" aria-live="polite"></b></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="next"></button><p class="fine not-phone">Booking fee included. Everybody in one order has the same kind.</p></aside></div>
+</div><section class="held" id="held" hidden></section></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], D = ui.date, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const ready = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn), { once: true }), cash = (n) => (n ? ui.money(n) : 'Free');
+const TICKETS = { adult: { name: 'Adult', who: '16 and over', price: 38 }, concession: { name: 'Concession', who: 'Students and seniors. Bring your card', price: 30 }, child: { name: 'Child', who: '5 to 15, with an adult', price: 15 }, family: { name: 'Family', who: '2 adults and 2 children', price: 89, holds: 4 }, small: { name: 'Under 5', who: 'Free, but needs a ticket', price: 0 } };
+const counter = (id, name, value = 0, max = 10) => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer: ${name}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" data-n="${id}" min="0" max="${max}" value="${value}" aria-label="${name}, how many"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more: ${name}"><i data-ui-icon="plus sm"></i></button></div>`;
+/* Where every version of the choice leads. Nothing is lost on the way back. */
+function held(lines, total, extra = '') { ui.toast.clear(); const p = $('#pick'), h = $('#held'); p.hidden = true; h.hidden = false; h.innerHTML = `<h2 tabindex="-1">Your tickets are held until 9:52 am</h2><p class="ui-muted">Next, pay. ${extra}</p><ul>${lines.map(([a, b]) => `<li><span>${a}</span><b class="ui-num">${b}</b></li>`).join('')}<li><b>Total</b><b class="ui-num">${ui.money(total)}</b></li></ul><div class="held__do"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" onclick="ui.toast('The demo ends here')">Pay ${ui.money(total)}</button><button class="ui-btn ui-btn--xl" type="button" id="again">Change tickets</button></div>`; ui.settle(h); $('h2', h).focus(); scrollTo(0, 0); $('#again').onclick = () => { h.hidden = true; p.hidden = false; $('#next').focus(); }; }
+const s = ui.state, LEVELS = [{ id: 'standard', name: 'Standard', adult: 38, child: 15, and: 'You get', list: ['Entry for a whole day', 'All 40 food stalls', 'Shows on the cooking stage'] }, { id: 'plus', name: 'Plus', adult: 64, child: 26, and: 'All of Standard, and', list: ['6 tastings of your choice', 'A seat at one cooking show', 'A cup to keep'] }, { id: 'vip', name: 'VIP', adult: 120, child: 48, and: 'All of Plus, and', list: ['Your own entrance, no queue', 'Lounge with drinks and shade', 'Lunch with one of the cooks'], left: s === 'vip-sold-out' ? 0 : 9 }], LIMIT = 10;
+let level = null; const n = { adult: 2, child: 0 }, now = () => LEVELS.find((l) => l.id === level);
+$('#cards').insertAdjacentHTML('beforeend', LEVELS.map((l) => `<label class="card${l.left === 0 ? ' is-out' : ''}"><span class="card__top"><b>${l.name}</b><input class="ui-radio" type="radio" name="level" value="${l.id}" aria-label="${l.name}, ${ui.money(l.adult)} for an adult${l.left === 0 ? ', sold out' : ''}"${l.left === 0 ? ' disabled' : ''}></span><p class="cost">${ui.money(l.adult)}</p><p class="kid ui-small">${l.left === 0 ? 'Sold out' : `Child ${ui.money(l.child)}`}${l.left ? `, ${l.left} left` : ''}</p><p class="and">${l.and}</p><ul>${l.list.map((x) => `<li>${ui.icon('check', 'sm')}<span>${x}</span></li>`).join('')}</ul></label>`).join(''));
+$('#many').innerHTML = [['adult', 'Adults', '16 and over'], ['child', 'Children', '5 to 15. Younger is free']].map(([k, a, b]) => `<div><span><b>${a}</b><small>${b}</small></span>${counter(k, a, n[k])}</div>`).join('');
+function draw() {
+  const l = now(), c = n.adult + n.child, most = Math.min(LIMIT, l?.left ?? LIMIT), over = l && c > most, t = l ? n.adult * l.adult + n.child * l.child : 0;
+  $$('[data-n]').forEach((i) => { const k = i.dataset.n; i.max = Math.max(n[k], n[k] + most - c); if (String(n[k]) !== i.value) i.value = n[k]; $$('[data-ui-step]', i.parentNode).forEach((b) => b.setAttribute('aria-disabled', +b.dataset.uiStep > 0 ? c >= most : n[k] === 0)); });
+  $('#total').textContent = l ? ui.money(t) : ''; $('#all-t').textContent = !l ? 'Choose a kind of ticket' : over ? `Only ${most} ${l.name} left` : `${many(c, `${l.name} ticket`)}`; const go = $('#next'), ok = l && c && !over && n.adult; go.setAttribute('aria-disabled', !ok); go.textContent = !l ? 'Continue' : !c ? 'Choose how many' : !n.adult ? 'Add an adult' : over ? 'Take fewer tickets' : `Continue with ${l.name}`;
+}
+$('#cards').onchange = (e) => { level = e.target.value; draw(); };
+$('#many').addEventListener('input', (e) => { const i = e.target; if (i.value === '') return; n[i.dataset.n] = Math.max(0, Math.min(+i.max, Math.floor(+i.value))); draw(); }); $('#many').addEventListener('change', (e) => { if (e.target.value === '') n[e.target.dataset.n] = 0; draw(); });
+$('#next').onclick = (e) => { const l = now(); if (e.currentTarget.getAttribute('aria-disabled') === 'true') { (l ? $('[data-n]') : $('#cards input:not(:disabled)')).focus(); return; } held([n.adult && [`${n.adult} × ${l.name}, adult`, ui.money(n.adult * l.adult)], n.child && [`${n.child} × ${l.name}, child`, ui.money(n.child * l.child)]].filter(Boolean), n.adult * l.adult + n.child * l.child); };
+ready(() => { if (s === 'chosen' || s === 'held') { $('[value="plus"]').click(); n.child = 1; } if (s === 'not-enough-left') { n.adult = 10; $('[value="vip"]').click(); } draw(); if (s === 'held') $('#next').click(); });
+</script>
+</body>
+</html>
