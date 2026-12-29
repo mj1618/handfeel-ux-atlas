@@ -7,7 +7,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Button `buttons` | element | 100 | reviewed | `buttons` | 1 of 3 | Starts an action when pressed, and shows which action matters most |
 | Text field `text-fields` | component | 99 | reviewed | `text-fields` | 2 of 2 | Type one short answer, with its label, hint and error |
 | Icon button `icon-button` | element | 96 | reviewed | `buttons` | 0 of 3 | A small button that is only a symbol |
-| Link `text-links` | element | 94 | mapped |  | 1 of 3 | Takes the reader to another page or place |
+| Link `text-links` | element | 94 | mapped, brief ready |  | 1 of 3 | Takes the reader to another page or place |
 | Card `cards` | component | 93 | built | `cards` | 7 of 18 | Groups what belongs to one thing inside a box |
 | Checkbox `checkbox` | element | 92 | reviewed | `checkboxes-switches` | 1 of 3 | Tick something, or several things, before saving |
 | Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 4 of 4 | Type words to find something |
@@ -20,7 +20,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Radio buttons `radio-buttons` | component | 90 | reviewed | `choice-lists` | 3 of 4 | Pick exactly one of a few visible answers |
 | Status badge `status-labels` | element | 90 | reviewed | `status-labels` | 6 of 6 | A small label that says what state something is in |
 | Text area `textarea` | component | 90 | reviewed | `text-fields` | 2 of 3 | Type several lines of free text |
-| Field label, help and required mark `field-labels` | component | 89 | mapped |  | 0 of 5 | Tells what a field wants and whether it can stay empty |
+| Field label, help and required mark `field-labels` | component | 89 | mapped, brief ready |  | 0 of 5 | Tells what a field wants and whether it can stay empty |
 | Image `image` | element | 89 | mapped |  | 0 of 4 | Shows a picture that loads well, fits its space and has a text version |
 | Date picker `date-time-fields` | component | 86 | reviewed | `date-time-fields` | 4 of 8 | Pick or type one day |
 | Number field `number-fields` | component | 86 | reviewed | `number-fields` | 2 of 6 | Type or step a number, with its unit |
@@ -39,7 +39,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Name field `name-field` | component | 80 | mapped |  | 0 of 6 | Ask for a person's name of any shape |
 | Segmented control `segmented-controls` | component | 80 | reviewed | `segmented-controls` | 4 of 4 | Switch between a few views or values side by side |
 | Loading button `loading-button` | element | 79 | reviewed | `buttons` | 1 of 3 | A button that shows work, done or failed while keeping its place |
-| Count badge and unread dot `count-badges` | element | 78 | mapped |  | 0 of 5 | Says how many wait, on an icon or menu item |
+| Count badge and unread dot `count-badges` | element | 78 | mapped, brief ready |  | 0 of 5 | Says how many wait, on an icon or menu item |
 | Field with a unit, button or menu attached `input-group` | component | 78 | mapped |  | 0 of 3 | Joins a fixed text, icon, button or menu to a field |
 | Menu button `menu-button` | component | 78 | reviewed | `menus` | 2 of 2 | A button that opens a list of actions |
 | One-time code field `code-boxes` | component | 76 | reviewed | `extra-checks` | 1 of 5 | Type or paste a short code |

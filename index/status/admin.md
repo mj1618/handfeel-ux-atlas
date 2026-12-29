@@ -12,7 +12,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Profile settings `profile-settings` | page | 77 | reviewed | `profile-security` `settings-pages` | 2 of 4 | Change my own name, picture, contact details and bio |
 | Security settings `security-settings` | page | 76 | reviewed | `profile-security` | 1 of 2 | Password, second proof, devices and recent sign-ins of my account |
 | Setting row `settings-row` | component | 75 | reviewed | `action-panels` `settings-pages` | 4 of 5 | One setting: name, short note and its control |
-| Organisation settings `organisation-settings` | page | 73 | mapped |  | 0 of 3 | Name, address, logo and basic rules of a company or workspace |
+| Organisation settings `organisation-settings` | page | 73 | mapped, brief ready |  | 0 of 3 | Name, address, logo and basic rules of a company or workspace |
 | Plan picker `plan-picker` | section | 73 | reviewed | `plan-pickers` | 4 of 6 | Compare the plans and choose or switch to one |
 | Invoice history `invoice-history` | component | 72 | reviewed | `billing-pages` | 1 of 3 | Find, view and download past bills and receipts |
 | Settings action panel `settings-panel` | component | 72 | built | `action-panels` | 4 of 4 | A box in settings for one action or value, with its explanation |
@@ -35,7 +35,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Privacy settings `privacy-settings` | page | 64 | reviewed | `privacy-choices` | 3 of 3 | Decide who sees what about me and what the company may use |
 | Export dialog with preview `export-dialog-with-preview` | component | 63 | mapped |  | 0 of 6 | Choose format, size and quality and see the result and file size |
 | Role editor `role-editor` | screen | 63 | reviewed | `permissions` | 2 of 4 | Make a role and choose its rights |
-| Trial status and trial end `trial-status` | component | 63 | mapped |  | 1 of 5 | How long the trial lasts and what comes after |
+| Trial status and trial end `trial-status` | component | 63 | mapped, brief ready |  | 1 of 5 | How long the trial lasts and what comes after |
 | Admin panel `admin-panel` | page | 62 | mapped |  | 0 of 4 | The staff side of a product: find, check and correct records |
 | Sharing settings of an item `shared-item-access` | component | 62 | reviewed | `share-dialogs` | 4 of 4 | Who may open this thing and how |
 | Unsubscribe and email preferences page `unsubscribe-page` | page | 62 | reviewed | `notification-preferences` | 1 of 6 | Stop or reduce mails from a link, without signing in |
@@ -67,7 +67,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Consent choices in a form `consent-choices` | component | 55 | reviewed | `privacy-choices` | 1 of 9 | Say yes or no to messages and each use of data, separately |
 | Customer account admin page `customer-account-admin` | page | 54 | mapped |  | 0 of 7 | One customer in our back office: plan, users, use, and safe actions |
 | Document template settings `document-template-settings` | page | 54 | reviewed | `settings-pages` `printed-documents` | 2 of 3 | Choose the look and contents of invoices, quotes and labels |
-| Notification and email templates `message-templates` | page | 54 | mapped |  | 0 of 5 | Change the words of messages the product sends by itself |
+| Notification and email templates `message-templates` | page | 54 | mapped, brief ready |  | 0 of 5 | Change the words of messages the product sends by itself |
 | Tax settings `taxes-settings` | page | 54 | reviewed | `rates-zones` | 4 of 4 | Which taxes apply, by place and product |
 | User groups `user-groups` | page | 54 | mapped |  | 1 of 5 | Give rights to a group, not to each person |
 | Payment methods for customers `payment-provider-setup` | page | 53 | mapped |  | 0 of 6 | Turn ways to be paid on or off and connect the provider |

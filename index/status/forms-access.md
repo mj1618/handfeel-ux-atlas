@@ -61,7 +61,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Save and come back later `save-and-return` | flow | 58 | mapped |  | 1 of 4 | Leave a long form half done and carry on another day or device |
 | Confirm it is you before a risky step `step-up-check` | flow | 58 | reviewed | `extra-checks` | 1 of 3 | Ask for a fresh proof just before money, secrets or deletion |
 | Task list page for a long application `task-list-form` | page | 58 | reviewed | `multi-step-forms` | 2 of 3 | Show the parts of a long form with their state, done in any order |
-| Allow an app to use your account `app-authorisation` | screen | 57 | mapped |  | 0 of 8 | Say what another app may see and do, then allow or refuse it |
+| Allow an app to use your account `app-authorisation` | screen | 57 | mapped, brief ready |  | 0 of 8 | Say what another app may see and do, then allow or refuse it |
 | Form builder `form-builders` | flow | 57 | built | `form-builders` | 7 of 10 | Make a form from questions, order and rules without code |
 | Verify a phone number `phone-verification` | flow | 57 | mapped |  | 1 of 4 | Prove that a phone number belongs to the person |
 | Create a passkey `passkey-setup` | flow | 56 | mapped |  | 1 of 3 | Offer a passkey and store it |

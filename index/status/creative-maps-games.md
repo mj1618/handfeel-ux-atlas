@@ -95,7 +95,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Quick add from edge `quick-add-from-edge` | component | 31 | mapped |  | 0 of 0 | Hover a side and click to add the next connected box |
 | Snapping settings `snapping-settings` | component | 31 | mapped |  | 0 of 3 | Choose what things stick to and turn it off for a moment |
 | Stacking order controls `stacking-order-controls` | component | 31 | mapped |  | 0 of 0 | Move a thing in front of or behind another |
-| Paragraph and character styles `text-styles` | component | 31 | mapped |  | 0 of 3 | Named type settings used everywhere |
+| Paragraph and character styles `text-styles` | component | 31 | mapped, brief ready |  | 0 of 3 | Named type settings used everywhere |
 | Add a stop to a route `add-a-stop-to-a-route` | component | 30 | reviewed | `maps` | 1 of 2 | Add, order and drop stops on the way |
 | Annotation on a live screen `annotation-on-a-live-screen` | component | 30 | mapped |  | 0 of 0 | Draw on what is being shown in a call |
 | Auto layout controls `auto-layout-controls` | component | 30 | mapped |  | 0 of 2 | Direction, gap, padding and alignment of a group that sizes itself |

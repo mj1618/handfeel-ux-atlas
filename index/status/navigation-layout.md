@@ -48,7 +48,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Mega menu `mega-menu` | component | 72 | reviewed | `navbars` | 1 of 4 | A wide panel under the header that shows many pages in groups |
 | Toolbar `toolbar` | component | 72 | reviewed | `toolbars` | 3 of 4 | A row of tools for the content below |
 | Phone top bar `phone-top-bar` | section | 71 | reviewed | `app-shells-on-phone` | 1 of 4 | Back, title and one or two actions at the top of a phone screen |
-| New menu `quick-create` | component | 70 | mapped |  | 0 of 4 | Create any kind of thing from anywhere |
+| New menu `quick-create` | component | 70 | mapped, brief ready |  | 0 of 4 | Create any kind of thing from anywhere |
 | Tabs that do not fit `scrollable-tabs` | component | 68 | reviewed | `tabs` `phone-navigation` | 2 of 4 | Keeps many tabs usable in a narrow space |
 | Share dialog `share-dialog` | component | 68 | reviewed | `share-dialogs` | 6 of 6 | Decide who can open something and send it to them |
 | Sticky action bar `sticky-action-bar` | component | 68 | reviewed | `phone-main-actions` `calls-to-action` | 4 of 6 | Keeps the main button in view at the bottom of a page or screen |
@@ -57,7 +57,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Section landing page `hub-page` | page | 66 | mapped |  | 0 of 7 | Opens an area and leads to the right page in it |
 | Counts in the menu `nav-counts` | element | 66 | mapped |  | 1 of 4 | Shows on a menu row that something waits there |
 | Section links that follow you `section-links` | component | 66 | reviewed | `wayfinding` | 1 of 3 | A row of links to the parts of this page that stays and marks the current part |
-| Favourites and pins `favourites` | component | 65 | mapped |  | 1 of 4 | Keeps the few things you use close at hand |
+| Favourites and pins `favourites` | component | 65 | mapped, brief ready |  | 1 of 4 | Keeps the few things you use close at hand |
 | Action sheet `action-sheet` | component | 64 | reviewed | `menus` | 1 of 3 | Actions as large rows that rise from the bottom of a phone |
 | Infinite scroll `infinite-scroll` | component | 64 | reviewed | `pagination` | 1 of 3 | Loads more by itself as you scroll |
 | Supporting side panel `side-helper` | layout | 64 | reviewed | `app-shells` | 1 of 4 | Notes, details or tools beside the main content, open or shut |

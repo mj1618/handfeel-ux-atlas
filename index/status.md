@@ -37,7 +37,7 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 
 | Stage | Pages and components for the web (types) | Pieces for other devices |
 |---|---|---|
-| Planned, not built | 0 types, 4 more options | 17 sets of device versions, 0 components |
+| Planned, not built | 70 types, 78 more options | 17 sets of device versions, 0 components |
 | **Built** | 279 types, 1801 options | 301 |
 | **Tested** side by side / test and fix | 209 types, 1372 options | 296 |
 | Final test | not used | 296 |
@@ -48,9 +48,78 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 
 Types, most useful first:
 
-none
+- `text-links` (92, foundations-elements): Links. 6 options planned
+- `icons-logos` (91, foundations-elements): Icons, logos and illustrations. 6 options planned
+- `field-labels` (89, inputs): Field labels, help text and required marks. 6 options planned
+- `images` (89, foundations-elements): Images and captions. 5 options planned
+- `page-layouts` (85, app-shells): Page layouts, grids and sections. 7 options planned
+- `personal-details-fields` (84, inputs): Name, email, username and web address fields. 7 options planned
+- `table-cells` (84, tables): Table cells. 6 options planned
+- `text-styles` (81, foundations-elements): Text styles and lists. 6 options planned
+- `count-badges` (78, foundations-elements): Count badges, unread and new marks. 6 options planned
+- `chart-legends-tooltips` (76, charts): Chart legends, tooltips and goal lines. 6 options planned
+- `list-toolbars` (76, tables): Toolbars over tables and lists. 5 options planned
+- `form-sent-pages` (74, forms): Form sent and thank-you pages. 5 options planned
+- `sorting` (74, tables): Sorting a list. 5 options planned
+- `organisation-settings` (73, settings): Organisation and branch settings. 5 options planned
+- `terms-consent` (73, forms): Terms and consent checkboxes. 5 options planned
+- `cart-pay-buttons` (72, storefront): Add to cart, buy now and pay buttons. 5 options planned
+- `chart-cards` (72, charts): Chart cards. 6 options planned
+- `light-dark-switches` (72, settings): Light and dark mode switch. 4 options planned
+- `sign-in-walls` (72, auth): Sign in to continue and guest access. 5 options planned
+- `numbers-as-text` (70, data-display): Numbers, money and changes as text. 6 options planned
+- `price-displays` (70, storefront): Prices and sale badges. 7 options planned
+- `quick-create` (70, navigation): New button and create menu. 5 options planned
+- `product-galleries` (68, storefront): Product picture galleries. 5 options planned
+- `services-pages` (68, marketing): Services sections and pages. 6 options planned
+- `carousels` (66, data-display): Carousels and scrolling shelves. 5 options planned
+- `product-option-pickers` (66, storefront): Size, colour and option pickers. 7 options planned
+- `section-landing-pages` (66, page-examples): Section landing pages. 4 options planned
+- `favourites` (65, navigation): Favourites and pins. 5 options planned
+- `stock-delivery-messages` (64, storefront): Stock and delivery date messages. 6 options planned
+- `feedback-forms` (63, crm-support): Feedback widgets and forms. 5 options planned
+- `trial-status` (63, billing): Trial status and trial end. 6 options planned
+- `admin-panels` (62, page-examples): Admin panels and customer accounts. 6 options planned
+- `article-cards` (62, files-content): Article cards, lists and related articles. 6 options planned
+- `calendar-parts` (62, calendar-booking): Calendar toolbar, mini calendar and events. 6 options planned
+- `keyboard-focus` (62, foundations-elements): Focus rings and keyboard focus. 6 options planned
+- `surveys` (62, forms): Surveys. 5 options planned
+- `workspace-setup` (62, onboarding): Create a workspace or company account. 5 options planned
+- `help-blocks` (61, crm-support): Need help blocks and help menus. 5 options planned
+- `meters-gauges` (61, data-display): Meters and gauges. 6 options planned
+- `videos-in-pages` (61, marketing): Videos inside a page. 5 options planned
+- `bot-checks` (60, auth): Bot checks (CAPTCHA). 5 options planned
+- `enquiry-forms` (60, forms): Enquiry and quote request forms. 5 options planned
+- `seats-licences` (60, billing): Seats and licences. 5 options planned
+- `shared-item-pages` (60, page-examples): Shared link and password pages. 5 options planned
+- `shop-category-pages` (60, storefront): Shop categories: menu and pages. 5 options planned
+- `task-cards` (60, projects): Task cards, due dates and priority. 6 options planned
+- `dependent-fields` (58, forms): Fields that depend on other fields. 5 options planned
+- `picture-fields` (58, inputs): Profile picture and photo fields. 5 options planned
+- `scroll-areas` (58, navigation): Scroll areas, sticky parts and back to top. 6 options planned
+- `side-panels` (58, app-shells): Properties and side panels. 6 options planned
+- `sign-in-messages` (58, auth): Check your email, link expired and account locked. 6 options planned
+- `app-authorisation` (57, auth): Allow an app to use your account. 6 options planned
+- `file-lists` (57, lists): File and document lists. 5 options planned
+- `marketing-emails` (57, messaging): Newsletters and promotion emails. 5 options planned
+- `polls` (57, messaging): Polls and date polls. 6 options planned
+- `staff-booking-lists` (57, calendar-booking): Bookings list for staff. 5 options planned
+- `social-posts` (56, messaging): Social posts and likes. 6 options planned
+- `task-project-creation` (56, projects): Create task and create project forms. 5 options planned
+- `ai-summaries` (55, ai): AI summaries. 5 options planned
+- `chat-home-pages` (55, page-examples): Team chat home pages. 5 options planned
+- `food-menus` (55, storefront): Restaurant menus and dish options. 6 options planned
+- `message-actions` (55, messaging): Message actions, replies and read signs. 6 options planned
+- `reminders` (55, projects): Reminders and appointment reminders. 6 options planned
+- `repeat-rules` (55, inputs): Repeat and weekday pickers. 6 options planned
+- `booking-forms` (54, calendar-booking): Booking details forms and widgets. 5 options planned
+- `customer-lists` (54, crm-support): Customer, company and lead lists. 5 options planned
+- `message-templates` (54, settings): Message and email templates. 5 options planned
+- `signature-requests` (53, files-content): Send for signature. 5 options planned
+- `travel-search-forms` (53, calendar-booking): Travel search forms. 5 options planned
+- `ticket-pickers` (52, calendar-booking): Ticket type and quantity pickers. 5 options planned
 
-More options for types that exist: `about-pages/team-section`, `blog-index-pages/latest-posts-section`, `text-fields/field-with-attached-button`, `status-labels/removable-chips`
+More options for types that exist: `about-pages/team-section`, `blog-index-pages/latest-posts-section`, `text-fields/field-with-attached-button`, `status-labels/removable-chips`, `text-fields/clear-button`, `status-labels/tags-that-overflow`, `buttons/button-group`, `buttons/close-button`, `cards/status-card`, `avatars/person-card`, `selects/list-box`, `date-time-fields/month-or-quarter`, `number-fields/measure-with-its-unit`, `address-fields/use-my-location`, `choice-lists/yes-or-no`, `choice-lists/picture-choice`, `choice-lists/agree-or-disagree-scale`, `data-tables/plain-table`, `data-tables/wide-table`, `data-tables/matrix-table`, `data-tables/totals-row`, `editable-grids/quick-add-row`, `bulk-actions/all-that-match`, `stacked-lists/action-list`, `stacked-lists/media-rows`, `stacked-lists/first-few-then-all`, `card-grids/category-tabs-over-cards`, `bar-share-charts/pie-and-donut`, `bar-share-charts/press-a-bar-to-go-deeper`, `trend-charts/bars-and-line`, `search-boxes/expanding-search`, `dialogs/dialog-or-sheet`, `sign-in/remember-this-device`, `sign-in/create-a-passkey`, `sign-up/who-are-you-first`, `connect-and-verify/verify-a-phone-number`, `connect-and-verify/single-sign-on-setup`, `multi-step-forms/save-and-come-back`, `billing-pages/billing-details`, `team-members/pending-invites`, `team-members/approve-new-members`, `team-members/user-groups`, `integrations/connection-settings`, `integrations/connect-a-sales-channel`, `integrations/ways-to-be-paid`, `settings-pages/accessibility-settings`, `shared-lists/stages-in-order`, `message-composers/to-cc-and-bcc`, `message-composers/with-attachments`, `message-composers/start-a-conversation`, `comments/comment-box`, `mail-inbox/folders-and-labels`, `transactional-emails/renewal-email`, `transactional-emails/task-assigned-email`, `ai-answers/thinking-indicator`, `ai-answers/follow-up-suggestions`, `ai-answers/rate-the-answer`, `ai-answers/made-with-ai-label`, `prompt-boxes/model-picker`, `text-editors/add-a-link`, `page-builders/page-tree`, `page-builders/add-a-block`, `uploads/details-for-each-file`, `event-pages/add-to-calendar`, `event-discovery-pages/upcoming-events-section`, `working-hours/bookable-services`, `imports-exports/export-with-preview`, `navbars/utility-bar-on-top`, `baskets/promo-code-field`, `product-pages/description-and-details`, `landing-pages/coming-soon-page`, `feature-sections/integrations-section`, `content-sections/featured-item`, `invoice-editors/send-invoice-panel`, `getting-paid/payments-received`, `bills-expenses/owed-by-age`, `customer-profiles/log-a-call`, `job-board-pages/job-application-form`
 
 Device versions: `switchers`, `checkouts`, `menus`, `product-listings`, `extra-checks`, `approvals`, `media-library-pages`, `data-tables`, `slot-pickers`, `uploads`, `app-home-pages`, `multi-step-forms`, `table-filters`, `prompt-boxes`, `bulk-actions`, `long-jobs`, `date-ranges`
 

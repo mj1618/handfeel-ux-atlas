@@ -42,7 +42,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Media library `media-library` | screen | 57 | reviewed | `media-library-pages` | 3 of 4 | All pictures and films a team may use |
 | Mentions `mentions` | component | 57 | reviewed | `comments` | 0 of 5 | Name a person so they are told and can answer |
 | Newsletter email `newsletter-email` | page | 57 | mapped |  | 0 of 0 | Regular news |
-| Poll `polls` | component | 57 | mapped |  | 0 of 7 | Ask one question and show how people voted |
+| Poll `polls` | component | 57 | mapped, brief ready |  | 0 of 7 | Ask one question and show how people voted |
 | Upload progress list `upload-progress` | component | 57 | reviewed | `uploads` `long-jobs` | 2 of 2 | See each file's state, retry or cancel |
 | Files and pictures in a message `chat-attachments` | component | 56 | mapped |  | 0 of 3 | Send and view a picture, file or video in the talk |
 | Email campaign setup `email-campaign` | flow | 56 | built | `campaigns` | 3 of 6 | Choose people, text and time, then send |
@@ -54,7 +54,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Team chat home `chat-home` | layout | 55 | mapped |  | 0 of 5 | All rooms and people at the side, the open talk beside them |
 | Comment box `comment-form` | component | 55 | mapped |  | 0 of 3 | Write a comment, signed in or as a guest |
 | Formatting toolbar `formatting-toolbar` | component | 55 | reviewed | `text-editors` `toolbars` | 1 of 4 | Bold, headings, lists and links close at hand |
-| Message actions menu `message-actions` | component | 55 | mapped |  | 0 of 3 | Reply, copy, forward, pin or delete one message |
+| Message actions menu `message-actions` | component | 55 | mapped, brief ready |  | 0 of 3 | Reply, copy, forward, pin or delete one message |
 | PDF viewer `pdf-viewer` | screen | 55 | reviewed | `file-viewers` | 1 of 5 | Read a document with pages, search and zoom |
 | Saved replies and snippets `saved-replies` | component | 55 | reviewed | `message-composers` | 1 of 6 | Insert ready answers with the details filled in |
 | Security alert email `security-email` | page | 55 | reviewed | `transactional-emails` | 1 of 1 | Tell of a new sign-in or changed password, and what if it was not you |
