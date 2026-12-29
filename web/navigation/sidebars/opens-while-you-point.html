@@ -258,7 +258,7 @@ const begin = () => { mount(); show(); if (hf.preview && narrow.matches && drawe
 /* ---- Opens while you point: the page never moves, unless you pin the menu. ---- */
 const REST = 160, LEAVE = 300;                 // ms on the icons before it opens, ms away from it before it closes
 const root = document.documentElement, pin = $('#pin'), fixed = state !== 'default' || hf.preview;
-let pinned = fixed ? state === 'pinned' : remember.get('pinned', false), open = false, wait, quiet = null; // quiet: the row that was just used, so the menu does not open again under a resting pointer
+let pinned = fixed ? state === 'pinned' : remember.get('pinned', false), open = false, wait, quiet = null, held = state === 'open'; // held: shown open on request, so a pointer that rests on the page does not close it;  quiet: the row that was just used, so the menu does not open again under a resting pointer
 const later = (fn, ms) => { clearTimeout(wait); wait = setTimeout(fn, ms); };
 function set(is) { clearTimeout(wait); if (is === open) return; open = is; root.classList.toggle('open', is); edges(); }
 function draw() {
@@ -271,8 +271,8 @@ document.addEventListener('app:mark', () => $$('[data-dot]').forEach((d) => { d.
 /* The pointer: resting opens, passing over does not, and a way back within 300 ms keeps it open */
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType === 'touch' || narrow.matches) return;
-  if (!side.contains(e.target)) { quiet = null; if (open) later(() => set(false), LEAVE); else clearTimeout(wait); return; }
-  if (open) return clearTimeout(wait);
+  if (!side.contains(e.target)) { if (held) return; quiet = null; if (open) later(() => set(false), LEAVE); else clearTimeout(wait); return; }
+  held = false; if (open) return clearTimeout(wait);
   const row = e.target.closest('a'); if (quiet && quiet === row) return; quiet = null; later(() => set(true), REST);
 });
 root.addEventListener('pointerleave', () => { if (!open) clearTimeout(wait); }); // out of the window at the left edge: an open menu stays
