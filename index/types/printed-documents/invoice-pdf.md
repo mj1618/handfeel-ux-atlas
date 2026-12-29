@@ -94,7 +94,7 @@ Pages stand under each other at the width of the screen. The print button is a b
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - Alternative to [Print template editor](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/template-editor.md): Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
 - Alternative to [Batch print](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/batch-print.md): Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
-- Alternative to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md): One page with a name, a date and a code. Anybody can scan it and see if it is real.
+- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
 ## Tested by agents, not by people
 

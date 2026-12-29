@@ -3,7 +3,7 @@
 
 Lists what the product cannot run without; for each, add one that fits or say you have it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base.

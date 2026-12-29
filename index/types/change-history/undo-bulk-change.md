@@ -86,7 +86,7 @@ Fields first, then the figures, then one card per value with old and new below e
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Review changes by kind](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/changes-by-kind.md) in Imports and exports: Changes to records you already have are grouped by kind; tick the kinds to save.
-- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+- Alternative to [Point-in-time restore](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/point-in-time-restore.md) in Storage, backups and deletion: Choose the minute before it went wrong, check it beside the live one, then switch.
 
 ## Tested by agents, not by people
 

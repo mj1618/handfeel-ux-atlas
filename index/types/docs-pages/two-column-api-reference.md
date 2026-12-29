@@ -89,6 +89,7 @@ Under 1,100 px the example moves between the text and the list of parameters, so
 - tablet: Landscape keeps both sides if the list of calls folds away. Portrait is the phone form.
 - terminal: A help command prints one call with its parameters and one example. Large tools split it by topic.
 - desktop: In a code editor: the parameters of a call and one example in a box at the text cursor.
+- Equivalent to [Developer landing page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.
 
 ## Also consider
 

@@ -81,6 +81,7 @@ The bar sits under the top bar and slides sideways. The last name fades out to s
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
 
 ## Tested by agents, not by people
 

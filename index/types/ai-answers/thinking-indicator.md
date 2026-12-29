@@ -3,7 +3,7 @@
 
 While you wait, one moving line says what it is doing, with Stop beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every AI answer that takes longer than a second to begin
@@ -92,3 +92,5 @@ The same line at full width. Long words wrap and the light passes over both line
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
 - Alternative to [Typing indicator](https://mj1618.github.io/handfeel-ui-library/index/types/message-actions/typing-indicator.md) in Message actions, replies and read receipts: Three dots in a bubble, or the name in words, show that somebody is writing.
+- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/how-it-got-there.md): “Thought for 14 seconds” above the answer. Press it to read the steps in between.
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.

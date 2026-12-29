@@ -86,6 +86,7 @@ One column. Suggested stays open, the continents fold, with the guessed one open
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
 - [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
 - [Language menu](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
+- Alternative to [All sign-in options on one page](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/sign-in-options-page.md) in Choices before you enter: A page lists every service, grouped by kind of customer, with a line about each.
 
 ## Tested by agents, not by people
 

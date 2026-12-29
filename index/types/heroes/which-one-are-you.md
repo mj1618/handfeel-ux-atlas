@@ -80,6 +80,7 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
+- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
 
 ## Tested by agents, not by people
 

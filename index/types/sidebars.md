@@ -3,19 +3,21 @@
 
 Let people move between the pages of a product and see where they are.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 96 of 100, which is how likely a normal product needs this. Also called: side nav, side navigation, left nav, navigation drawer, app menu, icon rail, vertical navigation, collapsible sidebar, mini sidebar, nested navigation, workspace sidebar, icon sidebar, two-column navigation, tree navigation, drill-down navigation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sidebars/card-in-the-menu, sidebars/opens-while-you-point.
+9 options, most useful first. Usefulness 96 of 100, which is how likely a normal product needs this. Also called: side nav, side navigation, left nav, navigation drawer, app menu, icon rail, vertical navigation, collapsible sidebar, mini sidebar, nested navigation, workspace sidebar, icon sidebar, two-column navigation, tree navigation, drill-down navigation, hover sidebar, expand on hover, auto-hide sidebar, sidebar footer, sidebar card, upgrade card.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you have up to about 18 pages, or people come only a few times a week: **Grouped sidebar** (`grouped-list`). Everything can be read at a glance. Start here.
 - If the same people work in it all day beside wide tables: **Collapsible icon sidebar** (`folds-to-icons`). They learn the icons and win 190 pixels.
+- If people work at a desk with a mouse on very wide pages, and change page seldom: **Hover-to-expand sidebar** (`opens-while-you-point`). They get the whole width and still never have to guess an icon. Offer the pin for everybody else.
 - If pages sit inside other pages, such as categories in products: **Expandable tree sidebar** (`folding-tree`). The menu shows the real structure, and closed branches still show counts.
 - If the product has four to eight big areas with lists of their own: **Icon rail with second panel** (`rail-and-panel`). Areas stay one click apart, and each gets a whole column.
 - If settings or another section has about ten pages of its own: **Drill-down sidebar** (`drill-in`). The section fills the menu without making the main menu longer.
 - If many roles share one large product: **Customizable sidebar** (`your-own-order`). Each person keeps the eight pages they use.
 - If something rare must be noticed, such as failed payments: **Contextual sidebar items** (`there-when-needed`). A new row says more than a number that changed, and an ordinary day keeps a short menu. Combine it with a fuller menu: in the test low stock took three presses and a wrong turn.
+- If a plan limit, a trial or a set-up concerns people on every page: **Sidebar with a card** (`card-in-the-menu`). A card above the account is in sight all day and covers nothing. One card at a time, about their own work.
 
 ## Compare
 
@@ -25,8 +27,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Collapsible icon sidebar | Up to 25 pages | 57 or 248 px | Wide yes, icons no | One, two inside a group | Drawer, always with words |
 | Expandable tree sidebar | Hundreds, in 3 levels | 248 px | Yes | One open, two or three closed | Same tree in a drawer |
 | Icon rail with second panel | 40 to 70, in areas | 300 or 76 px | Yes, but looks bigger | One here, two elsewhere | Tab bar, then a list |
+| Sidebar with a card | As the grouped list | 248 px | Yes, says what comes next | One; the card one too | In the drawer, above Settings |
 | Customizable sidebar | 20 to 40, 8 in use | 248 px | Only if the default is good | One pinned, two hidden | Drawer, full screen to edit |
 | Drill-down sidebar | 30 to 100, in sections | 248 px | Yes | One inside, two across | Drawer, stays open inside sections |
+| Hover-to-expand sidebar | Up to 25 pages | 61 px, 248 over the page | Icons first, words on hover | One, after a short wait | Drawer, always with words |
 | Contextual sidebar items | About 8, plus rare ones | 248 px | Yes, but most pages unseen | One, or two by search | Drawer, alert in top bar |
 
 ## Options
@@ -51,17 +55,27 @@ Sections open in place to show the pages inside them, up to three levels deep. B
 A narrow strip picks the area, and a second column lists its pages. Best for: Products with four to seven large areas that each have their own lists and queues. Avoid when: There are fewer than about 20 pages: two columns of menu for a small product only cost width. In the test: Two short lists instead of one long one. You first think which area a page is in, then it is quick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html)
 
-### 5. Customizable sidebar (`your-own-order`)
+### 5. Sidebar with a card (`card-in-the-menu`)
+
+One small card above your name shows plan use, trial days, set-up steps or news. Best for: Products with a plan limit, a trial or a set-up that people must keep an eye on while they do something else. Avoid when: You only want to advertise. A card that is never about the person’s own work is not read after the second day.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/card-in-the-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/card-in-the-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/card-in-the-menu.html)
+
+### 6. Customizable sidebar (`your-own-order`)
 
 Pin, reorder and hide items. Hidden ones move under More. Best for: Large products that many roles share, where each uses a different eight of thirty pages. Avoid when: Everybody needs the same six pages, or people help each other by phone: "third from the top" stops working. In the test: A pinned page is the fastest to reach of all options. A hidden one costs a press more, and you must think of More.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/your-own-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/your-own-order.html)
 
-### 6. Drill-down sidebar (`drill-in`)
+### 7. Drill-down sidebar (`drill-in`)
 
 Opening a section replaces the whole menu with its pages, with a way back on top. Best for: Settings, and single things with their own set of pages: one category, one shop, one project. Avoid when: People jump between sections all the time: each jump is back, across, and in again. In the test: Calm inside one section, and Settings has room for everything. Going across means out to the main menu first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/drill-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/drill-in.html)
 
-### 7. Contextual sidebar items (`there-when-needed`)
+### 8. Hover-to-expand sidebar (`opens-while-you-point`)
+
+A strip of icons. Rest the pointer on it and the full menu opens over the page. Best for: Wide tables, boards and dashboards used all day at a desk with a mouse, where people change page a few times an hour. Avoid when: Many people use a tablet or a touch screen, or controls stand close to the left edge of the page.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/opens-while-you-point.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/opens-while-you-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/opens-while-you-point-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/opens-while-you-point.html)
+
+### 9. Contextual sidebar items (`there-when-needed`)
 
 An item appears in the menu only while something is waiting in it. Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed. Avoid when: People go there out of habit, or need the page while it is empty, for example to add something. In the test: The shortest and quietest menu. Pages outside the seven need All pages, and you have to know they exist.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html)
@@ -110,6 +124,6 @@ Goals:
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [HR screens](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen.md), [Analytics screens](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status.md), [Usage and limits](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sidebars. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.json

@@ -83,3 +83,4 @@ A sheet from the bottom with the same order, answers and buttons across the full
 
 - [Event details drawer](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts/event-details-drawer.md): Details stay open at the side with people, files and notes, while you press through events.
 - [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
+- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.

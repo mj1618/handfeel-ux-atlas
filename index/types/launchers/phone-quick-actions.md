@@ -83,13 +83,13 @@ This is the phone form. On a wide screen use the command palette or the action p
 - spatial: A few actions beside the open hand. See [Palm-Up Hand Menu](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/component.json): Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/palm-up-hand-menu/)
 - Equivalent to [New button with a menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create/new-menu.md) in New button and create menu: One New button on every page opens a list of everything you can create.
 - Equivalent to [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
-- Equivalent to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 
 ## Also consider
 
 - [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md) in Search and results: Press the field and search fills the phone screen, with your last searches ready to press.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pictures in a grid. Tick filters at the side and the grid narrows at once.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Most shops: anything that is chosen by eye, from 20 products to thousands.

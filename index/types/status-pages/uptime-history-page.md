@@ -94,6 +94,7 @@ Starts with 30 days. Name and percentage stand above a strip of 44 px. A finger 
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md) in Testimonials and social proof: A row of certificate marks; press one to see what it covers. Four short safety answers below.
 - Alternative to [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 
 ## Tested by agents, not by people

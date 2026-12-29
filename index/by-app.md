@@ -5,22 +5,22 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-pages, product-listings, order-detail-pages, baskets, shop-home-pages, storefront-screen, shop-category-pages, shop-orders-screen
-- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, shop-promises, promotion-sections, product-zoom
+- Screens: product-pages, product-listings, order-detail-pages, baskets, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
+- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, shop-promises, promotion-sections, basket-extras
 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, property-screen
-- Parts: invoice-editors, dependent-fields, integrations, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
+- Parts: data-tables, invoice-editors, integrations, bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, pay-runs
 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, quotes, customer-lists, crm-screen, review-management, template-gallery-pages, automation-runs
-- Parts: timelines, first-run, integrations, pipelines, change-history, automation-builders, campaigns, funnel-retention-charts
+- Parts: timelines, integrations, attention-insights, pipelines, change-history, automation-builders, campaigns, funnel-retention-charts
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, discussion-pages, forum-home-pages
+- Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, social-feeds, help-desk-screen, content-screen, forum-home-pages
 - Parts: kanban, triage-queues, message-threads, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
 
 ## Projects: tasks, boards, plans
@@ -31,7 +31,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, page-builders, rewards-referrals, point-of-sale, availability-results-pages
-- Parts: address-fields, price-displays, working-hours, discounts, payouts, travel-search-forms, ticket-pickers, payment-disputes
+- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, booking-extras, group-bookings, payment-disputes
 
 ## Banking: accounts, payments, cards
 
@@ -50,13 +50,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: public-profile-pages, social-feeds, media-library-pages, content-screen, page-builders, video-pages, discussion-pages, event-discovery-pages
+- Screens: public-profile-pages, social-feeds, media-library-pages, content-screen, page-builders, video-pages, draft-previews, event-discovery-pages
 - Parts: card-grids, text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt
 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, local-business-pages, people-directories, review-management, health-screen, health-record-pages
-- Parts: timelines, hero-designs, working-hours, team-schedulers, reminders, maps, rosters, quizzes
+- Parts: hero-designs, working-hours, team-schedulers, reminders, maps, rosters, booking-extras, quizzes
 
 ## Education: courses, lessons, students
 
@@ -66,7 +66,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Property: listings, tenants, viewings
 
 - Screens: slot-pickers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, pipelines, file-viewers, maps, travel-search-forms, gantt, inspections
+- Parts: getting-paid, bills-expenses, pipelines, file-viewers, maps, travel-search-forms, map-parts, inspections
 
 ## Logistics: shipments, routes, warehouse
 

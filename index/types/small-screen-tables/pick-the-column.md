@@ -84,7 +84,7 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 - voice: “Which invoice is the largest?” gets the first row and the average as the answer.
 - Equivalent to [Matrix table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
 - Equivalent to [Tree table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/rows-inside-rows.md) in Tree and pivot tables: Rows open to show the rows inside them. Figures stay in their columns, and closed rows keep their total.
-- Equivalent to [Gradebook table](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/gradebook-table.md) in Education screens: Students down the side, assignments across the top. Type a mark, press Enter, go down.
+- Equivalent to [Table with column groups](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
 
 ## Also consider
 

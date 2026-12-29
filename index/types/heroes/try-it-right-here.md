@@ -85,6 +85,7 @@ The inputs come first and the result below them. A bar with the price and the bu
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.
 - Alternative to [Calculator with live result](https://mj1618.github.io/handfeel-ui-library/index/types/checkers-calculators/calculator-with-live-result.md) in Checkers and calculators: Fields start with typical values; the answer beside them changes as you type or drag.
+- Alternative to [AI product website](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
 ## Tested by agents, not by people
 

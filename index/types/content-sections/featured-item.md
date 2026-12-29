@@ -3,7 +3,7 @@
 
 One story, event or product stands large with a picture, one line and one link.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pointing at the one thing that matters this week, above a list of others
@@ -81,3 +81,5 @@ Picture on top at 4:3, words below in the same block. Heading 26 px. The others 
 - [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md) in Feature sections: Text and picture side by side, one feature per row, changing sides.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Text broken up by a quote](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-quote.md): A large quote interrupts long text halfway, with the name of who said it.
+- Alternative to [Featured product](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
+- Alternative to [Resources section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/resources-to-go-on-with.md): Three to eight guides, films and files, each with its kind, length and one press.

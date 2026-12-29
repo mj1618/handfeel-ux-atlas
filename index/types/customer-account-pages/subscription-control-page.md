@@ -101,6 +101,7 @@ One column: title, goods with the stepper under the name, bill, the three button
 - [Cancel subscription flow](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
 - [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Pause a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Choose how long to stop paying, and see each date and what still works before you do.
 
 ## Tested by agents, not by people
 

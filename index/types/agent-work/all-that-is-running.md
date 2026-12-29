@@ -3,7 +3,7 @@
 
 All jobs on one page: those that need you on top, then those at work, then the finished ones.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who hand over three or more jobs a day, and teams that share one assistant.

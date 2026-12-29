@@ -3,7 +3,7 @@
 
 Pin, reorder and hide items. Hidden ones move under More.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Large products that many roles share, where each uses a different eight of thirty pages.

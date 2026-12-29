@@ -3,7 +3,7 @@
 
 The five worries people have, each with a short answer and its proof in the same row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work
@@ -87,6 +87,7 @@ One column per worry: question, answer, "More about this", proof. The proof stay
 - [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md): A row of certificate marks; press one to see what it covers. Four short safety answers below.
 
 ## Tested by agents, not by people
 

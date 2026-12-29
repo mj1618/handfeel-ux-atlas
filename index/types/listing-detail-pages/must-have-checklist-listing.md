@@ -85,6 +85,7 @@ A lower strip of pictures, the title, then the heading and the groups. In each r
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Location first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/location-first-listing.md): Map and travel times to your own places come first, the rooms after.
+- Alternative to [Amenities section](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/amenities-section.md) in Services sections and pages: What a place has, as signs with words and one fact each, and what it does not have.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Type a few letters and the list narrows; Enter takes the highlighted row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list over about 15 entries where people know part of the name

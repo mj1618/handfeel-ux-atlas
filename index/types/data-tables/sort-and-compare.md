@@ -3,7 +3,7 @@
 
 Click a column header to sort. Header, first column and totals stay in view.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Product performance, price lists, balances: choosing by several figures

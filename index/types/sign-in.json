@@ -4,7 +4,7 @@
  "section": "auth",
  "usefulness": 97,
  "job": "Let someone get back into their account.",
- "summary": "Password, magic link, social, passkey, SSO, account chooser, QR code, and staying signed in on a device.",
+ "summary": "Password, magic link, phone code, social, one tap, passkey, SSO, account chooser, QR code, staying signed in.",
  "aka": [
   "login",
   "log in",
@@ -32,7 +32,19 @@
   "passkey setup",
   "passkey enrolment",
   "passkey prompt",
-  "add a passkey"
+  "add a passkey",
+  "mobile number login",
+  "SMS login",
+  "OTP login",
+  "text message code",
+  "passwordless phone sign-in",
+  "WhatsApp code login",
+  "one tap sign-in",
+  "Google One Tap",
+  "FedCM dialog",
+  "account prompt",
+  "one-tap sign-in prompt",
+  "automatic sign-in"
  ],
  "tags": [
   "password manager",
@@ -67,9 +79,19 @@
    "because": "They have forgotten the password anyway."
   },
   {
+   "if": "Most people come on a phone, and many have no email they read",
+   "use": "phone-number-and-code",
+   "because": "A mobile number is the one thing they know by heart, and the code fills itself in. You pay for each text, and numbers change hands."
+  },
+  {
    "if": "You want as many sign-ups as possible",
    "use": "providers-first",
    "because": "Signing up and signing in are the same press."
+  },
+  {
+   "if": "People read public pages first, and many have an account with a big provider",
+   "use": "one-tap-card",
+   "because": "The offer comes to the page they are on. It is an addition: the sign-in page stays, because the card often does not show."
   },
   {
    "if": "People sign in with a password today, and you want them on passkeys",
@@ -192,17 +214,36 @@
     "Do not offer it there",
     "Not now, or stopped halfway",
     "Medium"
+   ],
+   "phone-number-and-code": [
+    "3 presses and a text",
+    "Good, if the number is the same",
+    "No",
+    "A call, or an email link",
+    "Good, nothing stays on it",
+    "Number changed, or no signal",
+    "Medium, plus each text"
+   ],
+   "one-tap-card": [
+    "1 press, or none",
+    "Good, shows the account",
+    "No, the page stays",
+    "The sign-in page",
+    "Risky, shows who is signed in",
+    "Card closed, so it stays away",
+    "Low, but needs a provider"
    ]
   }
  },
  "smallVariations": [
   "Form in a card, beside a picture, or in a dialog over the page that was open",
-  "Phone number and a text message instead of the email address: same steps as a link by email, with the code in front",
   "Keep me signed in: the words of the tick and the number of days, see sign-in/remember-this-device",
   "Which providers, and in what order; two or three are enough",
   "A company address of its own, such as northfield.your-product.example, which skips the question",
   "The code as one field or drawn as six boxes, see extra-checks/one-code-field",
-  "The welcome line, the logo, news or a quote beside the form"
+  "The welcome line, the logo, news or a quote beside the form",
+  "The carrier of the phone code: text, call or a chat app, see sign-in/phone-number-and-code",
+  "Where the one-tap card stands: top right, or at the foot of the page"
  ],
  "pitfalls": [
   "Saying \"no account with this address\" on a product where that is private. Use the same words whether it exists or not.",
@@ -218,7 +259,9 @@
   "Links that sign in as soon as they are opened: mail scanners open them first. Let the page ask for one press, or accept only the browser that asked.",
   "Browser Back that leaves the whole page from a later step. Give the later steps a history entry, so Back returns to the first one.",
   "\"Remember me\" without saying what is remembered or for how long. Name the device and the last day.",
-  "Asking about a passkey at every sign-in. A second \"Not now\" is an answer: after it, leave it under Security."
+  "Asking about a passkey at every sign-in. A second \"Not now\" is an answer: after it, leave it under Security.",
+  "Taking a code by text as proof of an old account. Numbers get new owners: after months of silence, ask for a second proof.",
+  "Signing people in by themselves right after they signed out."
  ],
  "usedIn": [
   "customer-account-pages",
@@ -232,7 +275,9 @@
   "account-recovery",
   "profile-security",
   "switchers",
-  "checkboxes-switches"
+  "checkboxes-switches",
+  "sign-in-messages",
+  "sign-in-walls"
  ],
  "sources": [
   {
@@ -352,6 +397,30 @@
    "url": "https://web.dev/articles/passkey-registration",
    "publisher": "Google",
    "howUsed": "Offer it after sign-in or on a management page, and treat a cancelled window and a passkey that already exists as normal. Basis for create-a-passkey.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "SMS OTP form best practices",
+   "url": "https://web.dev/articles/sms-otp-form",
+   "publisher": "web.dev",
+   "howUsed": "The code field, the last line of the text that ties the code to a site, and the warning that phone numbers are recycled.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Sign in with Google: One Tap features",
+   "url": "https://developers.google.com/identity/gsi/web/guides/features",
+   "publisher": "Google",
+   "howUsed": "What the card shows to new and returning people, several accounts, and how long it stays away after it is closed: 2 hours, a day, a week, 4 weeks.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Automatic sign-in and sign-out",
+   "url": "https://developers.google.com/identity/gsi/web/guides/automatic-sign-in-sign-out",
+   "publisher": "Google",
+   "howUsed": "Signing in by itself with 5 seconds to cancel, and the loop after signing out.",
    "accessed": "2026-12-29",
    "verified": true
   }
@@ -625,6 +694,10 @@
     {
      "ref": "sign-in/providers-first",
      "as": "alternative"
+    },
+    {
+     "ref": "sign-in-messages/account-exists-already",
+     "as": "alternative"
     }
    ],
    "path": "web/auth/sign-in/email-first.html",
@@ -767,6 +840,10 @@
    "linkedFrom": [
     {
      "ref": "sign-in-messages/signed-out",
+     "as": "alternative"
+    },
+    {
+     "ref": "sign-in/one-tap-card",
      "as": "alternative"
     }
    ],
@@ -1034,7 +1111,11 @@
      "as": "equivalent"
     },
     {
-     "ref": "identity-checks/digital-id-wallet",
+     "ref": "sign-in/one-tap-card",
+     "as": "alternative"
+    },
+    {
+     "ref": "sign-in-messages/account-exists-already",
      "as": "alternative"
     }
    ],
@@ -1192,6 +1273,135 @@
    "previewPhone": "web/auth/sign-in/previews/passkey-first-phone.jpg"
   },
   {
+   "id": "phone-number-and-code",
+   "name": "Phone number and code",
+   "usefulness": 66,
+   "idea": "Type your mobile number, then the six digits we text you.",
+   "bestFor": "Products used on phones by everybody: delivery, bookings, local services, and countries where few people read email.",
+   "avoidWhen": "The account holds money or health records and the text is the only proof, or people work at a desk without signal. A link by email costs nothing for each sign-in.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to remember, and no typing of an address",
+     "The phone fills the code in by itself",
+     "You also have a number to reach people on"
+    ],
+    "costs": [
+     "Every sign-in costs you a text",
+     "Numbers get new owners, and can be taken over",
+     "No signal or a new number locks people out"
+    ]
+   },
+   "seenIn": [
+    "Delivery, taxi and messaging apps, as the only way in",
+    "Products that follow the web.dev pattern for codes by text"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Brand, title \"Sign in with your mobile number\", and what it opens",
+     "One box: country code on the left with an arrow, the number on the right. Help under it: \"With or without the 0 in front.\"",
+     "Text me a code",
+     "\"New to Plainbook? The same code creates your account.\"",
+     "I have a new number",
+     "Second step: the full number in bold with Change, one field for six digits, Send again with its wait, and later Call me instead"
+    ],
+    "flow": [
+     "Type the number, Enter.",
+     "The text comes. On a phone the keyboard offers the code; the sixth digit signs in without a press.",
+     "Nothing came: after 30 seconds Send again. From the second text on, Call me instead reads the code aloud.",
+     "Unknown number: after the code one question, the name, and the account is there.",
+     "A number nobody used for a year: \"Is this your account?\" with a first name and a masked address. Yes sends a mail to confirm. No starts an own account.",
+     "New number: sign in by email once, then give the new number."
+    ],
+    "behaviour": [
+     "The country starts with where the person is. A pasted number with + or 00 sets the country and loses the prefix.",
+     "Spaces, dashes and the leading 0 do not matter. The number is shown in groups when it is repeated.",
+     "Too short or too long: say how many digits it has and how many it needs in that country.",
+     "A landline is recognised. Offer a call instead of a text that never comes.",
+     "A code works once, for 10 minutes. An older one still works after Send again, because texts arrive in the wrong order.",
+     "Three texts at most, then another way in. Five wrong codes end the code.",
+     "Limit texts for each number, each connection and each country: fraudsters earn money from texts you send.",
+     "The last line of the text names your site: \"@plainbook.example #481207\". Browsers then fill it in on your site only.",
+     "Ask for a second proof before money moves or the number is changed."
+    ],
+    "states": [
+     "ask: country and number",
+     "landline: a call is offered",
+     "sent: code field, Send again resting for 30 seconds",
+     "wrong-code: message under the field, the code selected",
+     "call-me: the code comes as a call",
+     "used up: five wrong codes, a new one",
+     "is-it-you: the number may have a new owner",
+     "new-here: one field for the name",
+     "lost: email instead"
+    ],
+    "keyboard": [
+     "Tab: country, number, button",
+     "A letter in the country list jumps to that country",
+     "Enter: send the code",
+     "The sixth digit signs in without Enter"
+    ],
+    "phone": "The best place for it. The number field opens the telephone keyboard, the browser offers the own number, and the code appears above the keyboard. The button stays above the keyboard.",
+    "a11y": [
+     "The country is a real select with full names: \"Australia (+61)\". On screen only +61 shows",
+     "autocomplete tel-country-code, tel-national and one-time-code",
+     "The code is one field, never six",
+     "The seconds on Send again are not read out",
+     "A call is there for people who cannot read a text"
+    ],
+    "copy": [
+     "\"Text me a code\" says what happens. Not \"Continue\".",
+     "The text: code first, then what for, then the warning. \"481 207 is your code to sign in to plainbook.example. Do not give it to anybody, not even us.\"",
+     "\"Phone companies give old numbers to new people.\" Say it plainly, nobody is accused."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "sign-in-on-phone",
+     "how": "The app reads the code from the text by itself, after one yes"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "sign-in/scan-with-your-phone",
+     "how": "A code to scan is quicker than a number typed with a remote"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "On a call the number is known already; ask for the date of birth or a PIN instead"
+    }
+   ],
+   "alternatives": [
+    "sign-in/link-by-email",
+    "extra-checks/one-code-field",
+    "sign-in/passkey-first",
+    "connect-and-verify/email-code"
+   ],
+   "states": [
+    "ask",
+    "sent",
+    "wrong-code",
+    "call-me",
+    "is-it-you",
+    "new-here",
+    "lost"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/sign-in/phone-number-and-code.html",
+   "preview": "web/auth/sign-in/previews/phone-number-and-code.jpg",
+   "previewSize": [
+    480,
+    532
+   ],
+   "previewPhone": "web/auth/sign-in/previews/phone-number-and-code-phone.jpg"
+  },
+  {
    "id": "company-sign-in",
    "name": "Single sign-on (SSO)",
    "usefulness": 62,
@@ -1311,6 +1521,10 @@
    ],
    "origin": "sourced",
    "linkedFrom": [
+    {
+     "ref": "sign-in-messages/could-not-sign-you-in",
+     "as": "alternative"
+    },
     {
      "ref": "connect-and-verify/single-sign-on-setup",
      "as": "equivalent"
@@ -1453,7 +1667,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "extra-checks/face-or-finger",
+     "as": "alternative"
+    }
+   ],
    "path": "web/auth/sign-in/create-a-passkey.html",
    "preview": "web/auth/sign-in/previews/create-a-passkey.jpg",
    "previewSize": [
@@ -1604,6 +1823,136 @@
    "previewPhone": "web/auth/sign-in/previews/pick-your-account-phone.jpg"
   },
   {
+   "id": "one-tap-card",
+   "name": "One-tap sign-in card",
+   "usefulness": 51,
+   "idea": "A small card on any page offers the account your browser already has. One press.",
+   "bestFor": "Shops, news, templates and tools that people meet through a search, long before they look for a sign-in page.",
+   "avoidWhen": "It is the only way in, people share the computer, or they are halfway through a form or a payment.",
+   "tradeoffs": {
+    "gains": [
+     "One press, and the page stays where it was",
+     "New people get an account without a form",
+     "Shows which account was used last time"
+    ],
+    "costs": [
+     "Shows nothing without a session at the provider",
+     "Closed once, it stays away for hours, then days",
+     "The browser decides how it looks and when",
+     "Covers a corner of the page"
+    ]
+   },
+   "seenIn": [
+    "Google Identity Services (One Tap)",
+    "Browsers with a sign-in dialog of their own (FedCM)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The page as it is, with Sign in in the bar",
+     "Card, 368 px wide, top right under the bar. No shade over the page",
+     "Head: mark of the provider, \"Sign in with Postbox Mail\", close",
+     "Title: \"Sign in to Plainbook\", and when this account was used last",
+     "Picture, name and full address of the account",
+     "One filled button: Continue as Anna",
+     "First visit only: what the provider hands over, terms and privacy"
+    ],
+    "flow": [
+     "The card slides in when the page has loaded. The person reads on, or presses.",
+     "Continue as Anna: the card says \"Signed in as Anna Keller\" and goes after 6 seconds. The bar shows the name. The page has not moved.",
+     "First visit: the button reads Create account as Anna, and the sentence about what is shared stands under it.",
+     "Two accounts: a list to choose from, with Last used on one, and Use another account.",
+     "Came back with one account: \"Signing you in as Anna\", with a bar that fills in 5 seconds, and Cancel.",
+     "Pressed something that needs an account: the same card, titled \"Sign in to use this template\". After it the thing happens by itself."
+    ],
+    "behaviour": [
+     "Show it only when somebody is signed out. Not on checkout, forms, or the sign-in page itself.",
+     "The card never takes the focus and never stops the page. Leave room at the end of the page on a phone, so it covers nothing for good.",
+     "Closed: it stays away for 2 hours, then a day, a week, 4 weeks. Signing in sets that back. Google counts like this; other browsers have their own times.",
+     "By itself only if this account said yes here before, there is one account, and the person did not just sign out. At most once in 10 minutes.",
+     "Cancel stops signing in by itself for a day and leaves the card with its button.",
+     "After signing out show no card on that page, or people are back in at once.",
+     "The session at the provider has ended: the card says so and leads there, with Other ways to sign in under it.",
+     "An address you know from another way of signing in: join them only after proof, see sign-in-messages/account-exists-already.",
+     "Sign in in the bar opens the full page with every way in. It works when the card does not come."
+    ],
+    "states": [
+     "default: been here before, one account",
+     "new-here: creates an account, says what is shared",
+     "several: choose one of the accounts",
+     "by-itself: 5 seconds with Cancel",
+     "ended: signed out at the provider",
+     "closed: no card, Sign in in the bar",
+     "signed-in: one line of confirmation, the name in the bar"
+    ],
+    "keyboard": [
+     "The card comes right after the bar in Tab order",
+     "Enter on the button: signed in",
+     "Escape in the card: closes it, focus goes to Sign in",
+     "Opened by a press on the page, the button has the focus"
+    ],
+    "phone": "A sheet from below with the same parts, full width, button at the thumb. No shade: the page above it still scrolls. If nobody touches it, it goes after about 90 seconds and that does not count as closed.",
+    "a11y": [
+     "A dialog without modality, named by its title",
+     "It is announced once. The focus stays where it was",
+     "Signing in by itself is said aloud together with Cancel. 5 seconds is short: turn it off when people have asked for more time",
+     "The close button is named \"Close, stay signed out\""
+    ],
+    "copy": [
+     "\"Continue as Anna\", with the name, so nobody lands in the wrong account",
+     "\"Create account as Anna\" when it makes one. Do not hide that behind Continue",
+     "\"Postbox Mail needs you to sign in again. Plainbook is fine.\" Say on which side it is"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "sign-in-on-phone",
+     "how": "The system offers saved passkeys and accounts in a sheet of its own when the app opens"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "sign-in-on-tv",
+     "how": "The people of this TV are shown, and one press on the remote chooses"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "An app opens the browser, and the account chosen there comes back"
+    }
+   ],
+   "alternatives": [
+    "sign-in/providers-first",
+    "sign-in/pick-your-account",
+    "sign-in-walls/sign-in-dialog",
+    "sign-in/remember-this-device"
+   ],
+   "states": [
+    "default",
+    "new-here",
+    "several",
+    "by-itself",
+    "ended",
+    "closed",
+    "signed-in"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "any",
+    "content",
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/sign-in/one-tap-card.html",
+   "preview": "web/auth/sign-in/previews/one-tap-card.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/auth/sign-in/previews/one-tap-card-phone.jpg"
+  },
+  {
    "id": "scan-with-your-phone",
    "name": "QR code sign-in",
    "usefulness": 44,
@@ -1749,10 +2098,10 @@
  "linkedFrom": [
   "icons-logos",
   "sign-in-page-designs",
-  "sign-in-walls",
   "dividers",
   "bot-checks",
-  "connect-and-verify"
+  "connect-and-verify",
+  "app-authorisation"
  ],
  "path": "web/auth/sign-in",
  "doc": "index/types/sign-in.md",

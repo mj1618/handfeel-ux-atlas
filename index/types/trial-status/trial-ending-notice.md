@@ -81,4 +81,5 @@ A sheet from the bottom with both buttons in reach of the thumb. The four lines 
 - [Trial bar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
 - [Transactional emails](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.
 - Alternative to [Extend trial button](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/extend-trial.md): One press adds 14 days; the new end date shows before and after.

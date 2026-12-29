@@ -3,7 +3,7 @@
 
 One post under another, newest first, with a clear end after the new ones.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized communities, team news, and anything mostly read on a phone.
@@ -93,6 +93,7 @@ Posts run from edge to edge with 8 px of page colour between them. The order and
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - Alternative to [Profile sidebar with activity](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-sidebar-with-activity.md) in Public profile pages: Who they are in a left column, what they did lately beside it, month by month.
+- Alternative to [Feed with topic chips](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/topic-chips.md): A row of topics on top; press one and the feed shows only that.
 - Alternative to [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
 
 ## Tested by agents, not by people

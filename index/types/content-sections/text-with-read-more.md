@@ -3,7 +3,7 @@
 
 The short version is complete on its own. One press opens the rest in place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages for mixed visitors: most want the gist, some want every detail

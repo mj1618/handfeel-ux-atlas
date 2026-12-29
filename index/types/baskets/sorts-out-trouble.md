@@ -85,6 +85,8 @@ The box comes first and the buttons stack at full width. The bar at the bottom s
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - Alternative to [Low stock message](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/low-stock.md) in Stock and delivery date messages: Shows the real number left when few remain, and splits an order that asks for more.
+- Alternative to [Shop notices in the cart](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/shop-notices.md) in Gifts, tips and other basket choices: Messages about stock, price and delivery, each at the line it is about.
+- Alternative to [Substitution preferences](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/substitution-preferences.md) in Gifts, tips and other basket choices: One rule for the whole order, and a second choice only for items that often run out.
 
 ## Tested by agents, not by people
 

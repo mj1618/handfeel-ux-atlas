@@ -3,7 +3,7 @@
 
 This product plus two or three others with tick boxes, one total and one button.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that are nearly always bought with the same few things: a tool and its battery, a printer and its ink, a camera and a card.

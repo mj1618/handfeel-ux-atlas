@@ -89,6 +89,7 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
 
 ## Tested by agents, not by people
 

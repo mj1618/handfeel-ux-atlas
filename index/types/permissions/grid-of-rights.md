@@ -91,7 +91,7 @@ One role at a time, chosen at the top, with its value at the right of each permi
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - Alternative to [Matrix table](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/matrix-table.md) in Data tables: One list down, another across, and a number or tick where they cross. Both headings stay in view.
-- Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/yes-no-or-inherited.md) in Checkboxes and switches: Three positions: On, Off, or Default, which follows the company’s setting.
 
 ## Tested by agents, not by people
 

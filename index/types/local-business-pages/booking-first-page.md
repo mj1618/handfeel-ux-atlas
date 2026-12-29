@@ -90,6 +90,7 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
+- Alternative to [Next free appointment line](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/next-free-appointment-line.md) in Call bars, app badges and open-now marks: Under the title stands the next free time with a button that books it.
 
 ## Tested by agents, not by people
 

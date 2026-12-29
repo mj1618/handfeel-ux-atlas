@@ -3,7 +3,7 @@
 
 A panel under the field suggests searches and shows top products as you type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, help sites and other large catalogues

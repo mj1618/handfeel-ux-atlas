@@ -3,7 +3,7 @@
 
 One text line per post with votes and answers, about 22 on a screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Forums, questions and links, where busy readers pick two titles and skip twenty.

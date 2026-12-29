@@ -4,7 +4,7 @@
 See whether a firm does what you need, what it involves and how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: services section, services page, our services, what we do, service cards, service list, service detail page, practice areas, capabilities page, service catalogue, price list for services, solutions page.
+8 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: services section, services page, our services, what we do, service cards, service list, service detail page, practice areas, capabilities page, service catalogue, price list for services, solutions page, service packages, packages section, service bundles, amenities section, facilities, hotel amenities.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,8 +13,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people arrive from a search for one service, or you advertise it: **Single service page** (`single-service-page`). Scope, steps, cost, person and enquiry stand on one page. Every important service deserves one.
 - If you offer more than about eight services: **All services by group** (`services-by-group`). Names under headings with a search box are found faster than a long wall of cards.
 - If most of your work has a fixed or typical price: **Services with prices** (`services-with-prices`). Price is what buyers look for first, and the list they send is already half an order.
+- If clients buy the same few services together: **Service packages** (`packages-section`). Three bundles with one price are quicker to choose than ten lines to add up.
 - If your services sound alike and people must trust the result: **Services with proof** (`services-with-proof`). A figure from a similar client says more than another description.
 - If clients know their problem but not the name of the service: **Start from your situation** (`start-from-your-situation`). They recognise a sentence, and you say what comes first and what they can leave.
+- If you run a place, and people ask what is there: parking, Wi-Fi, a pool: **Amenities section** (`amenities-section`). It answers yes, no and how much in one look, and saves a phone call.
 
 ## Compare
 
@@ -24,8 +26,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Single service page | Search, advert or link | One | Full table | Everything about one service | An enquiry on the page | Enquiry bar at the bottom |
 | All services by group | Headings, jump links or search | Eight to sixty | No, on the next page | One line each, other names | A page per service | One column, sticky group links |
 | Services with prices | Read down and compare | Five to fifteen | Yes, with a total | In, not in, price | A list with a total | Total bar at the bottom |
+| Service packages | Compare three side by side | Two to four bundles | Yes, one a month | What is in, what is not | An enquiry with the package | One package below the other |
 | Services with proof | By the result of others | Three to six | “From” price only | One approved job per service | A page per service | Service, then its job |
 | Start from your situation | Recognise a sentence | Any, two to five shown | Per service | Six situations with an order | A call with the context | One screen, then the result |
+| Amenities section | Look for one thing | 6 to 60 things | Beside what costs extra | Fact for each, what is missing | Booking, or a call saved | Rows, full list as sheet |
 
 ## Options
 
@@ -49,15 +53,25 @@ Every service as a link with one line, under a few headings, with a search box. 
 Each service with what is in it, what is not and its price; add some and see the total. Best for: Accountants, cleaners, IT support, photographers: work with fixed or typical prices. Avoid when: Every job is priced one by one. Use an enquiry with an estimate instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-prices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-prices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-prices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/services-with-prices.html)
 
-### 5. Services with proof (`services-with-proof`)
+### 5. Service packages (`packages-section`)
+
+Two to four fixed bundles side by side, each with its price and all that is in it. Best for: Accountants, agencies, photographers, cleaners and gyms whose clients buy the same few things together. Avoid when: Every job is different, or most clients want a single service.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/packages-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/packages-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/packages-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/packages-section.html)
+
+### 6. Services with proof (`services-with-proof`)
 
 Beside each service stands one finished job with the figure before and after. Best for: Consultants, agencies and trades whose services sound like everybody else’s. Avoid when: You have no approved results yet, or clients do not want to be named.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/services-with-proof.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-proof.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/services-with-proof-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/services-with-proof.html)
 
-### 6. Start from your situation (`start-from-your-situation`)
+### 7. Start from your situation (`start-from-your-situation`)
 
 Press a sentence such as “I am hiring my first person” and see only what you need, in order. Best for: Accountants, lawyers, clinics, funeral homes and councils: clients who do not know the terms. Avoid when: Visitors know exactly what they want, or there are only three services.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/start-from-your-situation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/start-from-your-situation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/start-from-your-situation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/start-from-your-situation.html)
+
+### 8. Amenities section (`amenities-section`)
+
+What a place has, as signs with words and one fact each, and what it does not have. Best for: Hotels, holiday homes, gyms, co-working offices, venues, clinics and camping sites. Avoid when: You offer work, not a place. For three facts a line of text is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/amenities-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/amenities-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/previews/amenities-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/services-pages/amenities-section.html)
 
 ## Pitfalls
 
@@ -72,9 +86,11 @@ Press a sentence such as “I am hiring my first person” and see only what you
 - Stock photos of handshakes. Show the document, the room or the person.
 - A services page that ends without a way to start. Repeat the phone number or the enquiry.
 - A promise such as “we will be in touch”. Say who, how and by when.
+- Four packages that differ in twelve small points. Each should do one more whole job than the one before.
+- Silence about what a place does not have. People ring, or find out when they arrive.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ui-library/index/types/enquiry-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Booking details forms and widgets](https://mj1618.github.io/handfeel-ui-library/index/types/booking-forms.md), [Call bars, app badges and open-now marks](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks.md), [Solution pages](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=services-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.json

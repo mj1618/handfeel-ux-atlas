@@ -3,7 +3,7 @@
 
 One customer: the result, their quote, and what it looked like before and after.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: A product whose effect can be shown, and a customer who looks like most of your visitors
@@ -84,6 +84,7 @@ One column: who, result, quote, then the two weeks side by side at half width, t
 - [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md): Press the customer most like you; one large quote and one figure change below.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md): A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
 
 ## Tested by agents, not by people
 

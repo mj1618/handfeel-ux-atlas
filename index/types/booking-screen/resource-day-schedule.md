@@ -96,8 +96,8 @@ One person at a time. A row of faces with their free time switches between them.
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md): A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Staff columns day view](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 - Alternative to [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
+- Alternative to [Rooms and hours grid](https://mj1618.github.io/handfeel-ui-library/index/types/seat-maps/rooms-and-hours-grid.md) in Seat, desk and room finders: Rooms down the side, hours across; press or drag in a gap to book it.
 - Alternative to [Next-day confirmation list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/next-day-confirmation-list.md): Tomorrow’s bookings that are not certain yet, with a call card for each person.
-- Alternative to [Dock door schedule](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dock-door-schedule.md) in Logistics and delivery pages: Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that already have tasks, tickets or cases with an assignee and comments, used by a team.

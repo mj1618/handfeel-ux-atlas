@@ -99,6 +99,7 @@ Each row is a card: customer and total, then number and status, then Packed. The
 - [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md) in Toasts and undo messages: An error stays until you retry or close it, and is kept in a Messages list.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - Alternative to [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
+- Alternative to [Loading overlay on one part](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/loading-overlay.md) in Results, celebrations and error details: A veil covers only the form or card that is being saved. The rest of the page works on.
 
 ## Tested by agents, not by people
 

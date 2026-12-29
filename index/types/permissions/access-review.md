@@ -86,7 +86,7 @@ Reason and evidence stack under the name, with the buttons below across the widt
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - Alternative to [Temporary access](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/temporary-access.md): Give extra access until a set day or hour. It ends by itself.
-- Alternative to [Privacy checkup](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/privacy-checkup.md) in Privacy settings and data requests: One question per screen about your settings. Keep each answer or change it.
+- Alternative to [App access for the whole company](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/company-app-access.md) in Apps and people with access: All apps people have let in, one row each, with a rule for new ones and requests to approve.
 
 ## Tested by agents, not by people
 

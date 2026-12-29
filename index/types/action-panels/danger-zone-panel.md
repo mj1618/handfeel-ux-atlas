@@ -78,3 +78,4 @@ Buttons go under their text at full width. The question fills the width, with it
 - [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.

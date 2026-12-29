@@ -78,3 +78,4 @@ The card moves out of the sidebar into the top bar as a small button. The panel 
 - [Trial bar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-bar.md): A line across the top says how many days are left, with a button to choose a plan.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.

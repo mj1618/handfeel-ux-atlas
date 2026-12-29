@@ -89,3 +89,4 @@ The card has the full width and its rows are 52 px high, so the number can be pr
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Author box](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.

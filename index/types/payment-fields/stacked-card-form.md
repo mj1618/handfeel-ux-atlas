@@ -87,6 +87,7 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - phone: Pick a card from the wallet instead of typing it. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
 - kiosk: No typing: tap or insert the card at the reader, with the amount in large type.
 - tv: A code to scan, and the card form opens on the phone.
+- Equivalent to [Expiry date field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/expiry-date-field.md) in ID, tax, PIN and expiry date fields: Month and year in one box, as printed, read back in words.
 
 ## Also consider
 

@@ -3,7 +3,7 @@
 
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Trained people who work in one table all day on a large screen

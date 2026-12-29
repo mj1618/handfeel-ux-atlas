@@ -3,8 +3,8 @@
 
 Let someone enter a date, a time or a length, and see what was understood.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: date-time-fields/month-or-quarter.
-10 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar, relative date, offset date, days before, dependent date, linked dates, month picker, quarter picker, year picker, month input, fiscal quarter, financial year, accounting period, reporting period.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: date-time-fields/month-or-quarter, date-time-fields/type-it-in-words, date-time-fields/several-separate-days, date-time-fields/as-exact-as-you-know.
+13 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: date picker, datepicker, calendar input, time picker, timepicker, datetime input, date of birth field, due date, deadline, duration field, time zone picker, segmented date field, inline calendar, relative date, offset date, days before, dependent date, linked dates, month picker, quarter picker, year picker, month input, fiscal quarter, financial year, accounting period, reporting period, natural language date, type a date in words, smart date input, date phrase input, multi date picker, multiple dates, several dates, partial date, approximate date, fuzzy date, unknown day, year only.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -19,6 +19,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the date is really a distance from another one, such as 14 days before the event: **Relative date** (`relative-date`). When the first date moves, the others move too, after showing you which.
 - If somebody corrects an exact date and time at a desk: a timesheet, a log entry, a publishing time: **Segmented date and time input** (`fixed-parts`). Only the wrong part is touched: a minute was shifted with 2 presses in the test. Avoid it where the answer may be left empty, as clearing it took 13 or more.
 - If a call or meeting is set between people in different time zones: **Time with time zone** (`time-and-place`). Type on either clock and the other follows, so nobody works out the difference, and bad hours are named at once.
+- If they choose several days that do not follow each other: **Multiple date picker** (`several-separate-days`). One press a day in one calendar, and the list keeps those in other months in view.
+- If people may only remember the year or the month: **Approximate date field** (`as-exact-as-you-know`). Nobody has to invent a day, and a guess stays marked as a guess.
+- If people think in words: fri, next friday, in 3 weeks: **Date typed in words** (`type-it-in-words`). Suggestions show the date each reading gives before it is taken. Where a calendar must be there too, the date input reads the same words.
 
 ## Compare
 
@@ -32,8 +35,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Segmented date and time input | Exact date and time | Type or step each part | Any moment | 1 or 2 keys to correct | Fair: small parts |
 | Inline calendar with availability | One possible day | Press a day in the month | One to three months | 1 press, then Book | Good: answer at the bottom |
 | Duration field | A length | Type it any way | Minutes to a day | 2 to 5 keys | Good: buttons need no keyboard |
+| Date typed in words | One near date | Type words, pick a reading | Today to a year ahead | 3 or 4 keys | Fair: needs the keyboard |
+| Multiple date picker | Up to ten separate days | Press days in one month | One to three months | 1 press a day | Good: list below the month |
 | Relative date | A distance from another date | Number, unit, before or after | Up to a year either side | 4 presses once, then it follows | Good: sheet with plus and minus |
 | Time with time zone | One time, two places | Type on either clock | One moment or weekly | 1 to 4 keys | Good: two rows |
+| Approximate date field | A year, month or day | Type what you know | Any year in the past | 4 keys for a year | Good: number keys, two rows |
 
 ## Options
 
@@ -77,15 +83,30 @@ An always open month where each day shows seats left, Full or Closed. Best for: 
 Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min. Best for: Logging and planning work: tasks, timesheets, treatments. Avoid when: The exact start and end matter: ask for those and show the length. In the test: Write it your way, and it answers in one clear form.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/how-long-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/how-long.html)
 
-### 9. Relative date (`relative-date`)
+### 9. Date typed in words (`type-it-in-words`)
+
+Type next friday or in 3 weeks; each suggestion shows the date it means. Best for: People with their hands on the keyboard: task lists, quick add, notes, follow-ups. Dates known as a distance or a weekday. Avoid when: Most people come once, pick among full days, or enter a date from a paper. Each language needs its own reading rules.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-it-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/type-it-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/type-it-in-words.html)
+
+### 10. Multiple date picker (`several-separate-days`)
+
+Press as many days as you want in one calendar; they are listed beside it. Best for: Days that do not follow each other: training days, shifts wanted, days a person is away, delivery days, dates to offer. Avoid when: The days follow each other (use a date range) or a rule (use a repeat rule). One day only needs a date input.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/several-separate-days.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/several-separate-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/several-separate-days-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/several-separate-days.html)
+
+### 11. Relative date (`relative-date`)
 
 Set 3 days before Launch, and the date moves when Launch moves. Best for: Dates that hang on another one: a reminder before a renewal, payment after an invoice, tasks around a launch. Avoid when: The day was promised to somebody, or it hangs on nothing else. Whole plans of linked tasks need a schedule. In the test: The rule stands under the date in plain words, and nothing moves before you have seen the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/relative-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/relative-date.html)
 
-### 10. Time with time zone (`time-and-place`)
+### 12. Time with time zone (`time-and-place`)
 
 One row per person with their city and local time; change one and the other follows. Best for: Calls, interviews and handovers between people in different zones. Avoid when: Everybody is in one town: the place is then noise. In the test: Type on either clock and the other follows; bad hours say so in one word.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/time-and-place.html)
+
+### 13. Approximate date field (`as-exact-as-you-know`)
+
+Give a year, or month and year, when the day is unknown; add About, Before or After. Best for: Things people half remember: when it was bought, installed or began, earlier jobs, medical and family history, archives. Avoid when: The exact day decides something, such as a contract, a booking or an age check. Then ask for the document, not for a guess.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/as-exact-as-you-know.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/as-exact-as-you-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/as-exact-as-you-know-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/as-exact-as-you-know.html)
 
 ## Pitfalls
 
@@ -107,6 +128,8 @@ One row per person with their city and local time; change one and the other foll
 - Changing 1 week to days and getting 1 day: the date jumps by six. Convert the number, unless somebody has just set it.
 - A day picker for a month. People press the 1st, or the last day, and the report then has one day in it.
 - Q1 without its months. It means January to one firm and July to the next.
+- Reading every word that could be a date: "the march report" then gets a due date. Take only what is certain, and let people say it is not one.
+- Saving "2019" as 1 January 2019. Later nobody can tell a known day from an invented one.
 
 ## Test results
 
@@ -147,6 +170,6 @@ Goals:
 
 ## Often used with it
 
-[Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Task cards, due dates and priority](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.md)
+[Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Shift rosters](https://mj1618.github.io/handfeel-ui-library/index/types/rosters.md), [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules.md), [New button and create menu](https://mj1618.github.io/handfeel-ui-library/index/types/quick-create.md), [Dates and times as text](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Calendar toolbar, mini calendar and events](https://mj1618.github.io/handfeel-ui-library/index/types/calendar-parts.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Task cards, due dates and priority](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=date-time-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.json

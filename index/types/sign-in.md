@@ -3,8 +3,8 @@
 
 Let someone get back into their account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/create-a-passkey.
-10 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: sign-in/remember-this-device, sign-in/phone-number-and-code, sign-in/create-a-passkey, sign-in/one-tap-card.
+12 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login, remember me, keep me signed in, stay signed in, trust this device, remember this browser, trusted device, don't ask again on this device, create a passkey, passkey setup, passkey enrolment, passkey prompt, add a passkey, mobile number login, SMS login, OTP login, text message code, passwordless phone sign-in, WhatsApp code login, one tap sign-in, Google One Tap, FedCM dialog, account prompt, one-tap sign-in prompt, automatic sign-in.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,7 +14,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people come back on their own device, and a password or code each time is a nuisance: **Keep me signed in on this device** (`remember-this-device`). It is an addition to any way of signing in. Say how long it lasts, and do not ask on shared computers.
 - If people come back often, on their own phone or laptop: **Passkey sign-in** (`passkey-first`). One press and a touch, and nothing is typed. Keep another way in: a colleague without a passkey on the device needed eight presses in the test.
 - If people come only a few times a year: **Magic link sign-in** (`link-by-email`). They have forgotten the password anyway.
+- If most people come on a phone, and many have no email they read: **Phone number and code** (`phone-number-and-code`). A mobile number is the one thing they know by heart, and the code fills itself in. You pay for each text, and numbers change hands.
 - If you want as many sign-ups as possible: **Social sign-in** (`providers-first`). Signing up and signing in are the same press.
+- If people read public pages first, and many have an account with a big provider: **One-tap sign-in card** (`one-tap-card`). The offer comes to the page they are on. It is an addition: the sign-in page stays, because the card often does not show.
 - If people sign in with a password today, and you want them on passkeys: **Create a passkey after sign-in** (`create-a-passkey`). Right after signing in they remember the effort, and you know who they are. Ask once, and once more a month later.
 - If you sell to companies with an IT department: **Single sign-on (SSO)** (`company-sign-in`). Staff use their work account, and leavers lose access automatically.
 - If several people share one device: **Account chooser** (`pick-your-account`). Pressing a name is faster than typing an email.
@@ -30,9 +32,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Magic link sign-in | 3 presses and a mail | Best, nothing to remember | Yes, to the inbox | New link or the code | Good, use the code | Email is late or in junk | Low |
 | Social sign-in | 2 presses | Good if last used is marked | Yes, to the provider | Another way, 5 presses | Risky, provider stays signed in | Picked a different provider | Low per provider |
 | Passkey sign-in | 1 press and a finger | Good on the same device | No | Password or link, 4 presses | Slow, and do not add one | New device without passkey | Medium |
+| Phone number and code | 3 presses and a text | Good, if the number is the same | No | A call, or an email link | Good, nothing stays on it | Number changed, or no signal | Medium, plus each text |
 | Single sign-on (SSO) | 2 presses, nothing to type | Good, the work password | Yes, to the company | Password, if the company allows | Risky, company stays signed in | Not added yet | High, set up per company |
 | Create a passkey after sign-in | One touch from next time | Good on the same device | No | Password still works | Do not offer it there | Not now, or stopped halfway | Medium |
 | Account chooser | 1 press, then password or PIN | Good while remembered | No | Email link, 4 presses | Made for it | Account not on this device | Low |
+| One-tap sign-in card | 1 press, or none | Good, shows the account | No, the page stays | The sign-in page | Risky, shows who is signed in | Card closed, so it stays away | Low, but needs a provider |
 | QR code sign-in | Scan, then say yes | Good if phone is signed in | No | New code or email link | Best, nothing is typed | Code ran out | High, needs an app |
 
 ## Options
@@ -67,22 +71,32 @@ Buttons to continue with an account you already have, with the last used one mar
 One button, then your fingerprint, face or screen lock. Best for: People who return on their own phone or laptop: shops, banking, health. Avoid when: Shared computers, or an audience on old devices. In the test: The shortest for the person it knows: one press and a touch. The longest for anybody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html)
 
-### 7. Single sign-on (SSO) (`company-sign-in`)
+### 7. Phone number and code (`phone-number-and-code`)
+
+Type your mobile number, then the six digits we text you. Best for: Products used on phones by everybody: delivery, bookings, local services, and countries where few people read email. Avoid when: The account holds money or health records and the text is the only proof, or people work at a desk without signal. A link by email costs nothing for each sign-in.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/phone-number-and-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/phone-number-and-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/phone-number-and-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/phone-number-and-code.html)
+
+### 8. Single sign-on (SSO) (`company-sign-in`)
 
 Type your work email and sign in on your company’s own page. Best for: Business products sold to companies that manage access themselves. Avoid when: Consumer products, and small teams without an IT department. In the test: Clear about where you are going and, when it fails, whose turn it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/company-sign-in.html)
 
-### 8. Create a passkey after sign-in (`create-a-passkey`)
+### 9. Create a passkey after sign-in (`create-a-passkey`)
 
 Right after signing in, one offer: replace password and code with one touch next time. Best for: Products where most people still sign in with a password and you want fewer forgotten passwords and codes. Avoid when: The computer is shared, or people have to get into the product in a hurry. Then offer it only under Security. If most people have a passkey already, start with sign-in/passkey-first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/create-a-passkey.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/create-a-passkey-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/create-a-passkey.html)
 
-### 9. Account chooser (`pick-your-account`)
+### 10. Account chooser (`pick-your-account`)
 
 Pick your name from the accounts on this device, then enter your password or PIN. Best for: Front desks, tills, families, and people with a work and a private account. Avoid when: Public computers, or where the list of names is itself private. In the test: The quickest change of person: press a name, four digits, in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html)
 
-### 10. QR code sign-in (`scan-with-your-phone`)
+### 11. One-tap sign-in card (`one-tap-card`)
+
+A small card on any page offers the account your browser already has. One press. Best for: Shops, news, templates and tools that people meet through a search, long before they look for a sign-in page. Avoid when: It is the only way in, people share the computer, or they are halfway through a form or a payment.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/one-tap-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/one-tap-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/one-tap-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/one-tap-card.html)
+
+### 12. QR code sign-in (`scan-with-your-phone`)
 
 Scan a code with a phone that is already signed in, and confirm there. Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard. Avoid when: There is no app, or people use the product only on the computer. In the test: Good with the phone in your hand, also for a colleague with his own. Without the phone it is a detour to an email link.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/scan-with-your-phone.html)
@@ -103,6 +117,8 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 - Browser Back that leaves the whole page from a later step. Give the later steps a history entry, so Back returns to the first one.
 - "Remember me" without saying what is remembered or for how long. Name the device and the last day.
 - Asking about a passkey at every sign-in. A second "Not now" is an answer: after it, leave it under Security.
+- Taking a code by text as proof of an old account. Numbers get new owners: after months of silence, ask for a second proof.
+- Signing people in by themselves right after they signed out.
 
 ## Test results
 
@@ -140,6 +156,6 @@ Goals:
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Sign-in page designs](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md)
+[My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages.md), [Sign in to continue and guest access](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls.md), [Icons, logos and illustrations](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos.md), [Sign-in page designs](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ui-library/index/types/dividers.md), [Bot checks (CAPTCHA)](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-in. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.json

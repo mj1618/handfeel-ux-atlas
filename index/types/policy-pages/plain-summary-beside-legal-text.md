@@ -85,9 +85,9 @@ One column. In each section: heading, box with the summary, then the clauses in 
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
 - [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
+- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
 - Alternative to [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
-- Alternative to [Read, then accept](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent/read-then-accept.md) in Terms and consent checkboxes: The full text is on the page with its main points on top. Accept works once you reach the end.
-- Alternative to [Summarize selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md) in AI summaries: Mark a passage, press Summarize, and the short version stands beside it.
+- Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/small-print-and-footnotes.md) in Names, IDs and terms in text: Conditions in small text under the button, behind a star, in numbered notes or at the foot.
 
 ## Tested by agents, not by people
 

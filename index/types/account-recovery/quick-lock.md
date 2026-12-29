@@ -91,7 +91,7 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - Alternative to [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
-- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Check your email, link expired and account locked: Confirms that you are out, says why, and offers Sign in again.
+- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
 
 ## Tested by agents, not by people
 

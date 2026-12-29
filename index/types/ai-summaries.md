@@ -4,7 +4,7 @@
 Get the point of something long, and check it against the original.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: ai summary, tl;dr, summarize button, thread summary, conversation summary, recap, catch up, key points, ticket summary, record summary, document summary, smart summary, ai overview, digest.
+7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: ai summary, tl;dr, summarize button, thread summary, conversation summary, recap, catch up, key points, ticket summary, record summary, document summary, smart summary, ai overview, digest, morning brief, daily brief, daily digest, catch me up, meeting prep, meeting brief, pre-call brief, call preparation, what needs me today.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same people come back to the same thread or document: **What changed since your last visit** (`what-changed-summary`). They know the rest. Only what is new or different helps them.
 - If somebody has to act on it: what is open, and who does what: **Structured summary: open, decided, who does what** (`summary-by-question`). The same questions in the same order, so nothing has to be searched in prose.
 - If the text is dense and only one part is hard: **Summarize selected text** (`summary-of-a-selection`). People mark that part and keep their place in the text.
+- If people start the day by going through mail, calendar and tasks to find what is theirs: **Morning brief** (`morning-brief`). One page has the few things that need them, each with its source, and prepares the next meeting.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One-line summaries in a list | Nobody, it is there | One line per conversation | In each row | Row opens the quoted words | Wrong thing left unread |
 | Structured summary: open, decided, who does what | Nobody, or a button | Decisions, open points, tasks | Beside the original | Each answer opens its place | Finds decisions nobody made |
 | What changed since your last visit | Your last visit | Only new messages | Above the new part | Old and new side by side | Counts as read by mistake |
+| Morning brief | The start of the day | Mail, calendar and work together | A page of its own, or home | Each line opens its quote | Something missed looks like nothing |
 | Summarize selected text | Marking text | Only what you marked | Beside the text | The marked text stays visible | Misses what came later |
 
 ## Options
@@ -54,7 +56,12 @@ Answers three fixed questions beside the original; press an answer to see its pl
 Shows only what is new or different since you last looked, with the old value crossed out. Best for: Threads, orders, documents and projects that the same people come back to after days. Avoid when: Most readers are here for the first time: they need the whole story.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/what-changed-summary.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/what-changed-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/what-changed-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/what-changed-summary.html)
 
-### 6. Summarize selected text (`summary-of-a-selection`)
+### 6. Morning brief (`morning-brief`)
+
+What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting. Best for: People with customers and meetings whose work is spread over mail, calendar and one main system. Avoid when: All work already stands in one list: then sort that list instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/morning-brief.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/morning-brief.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/morning-brief-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/morning-brief.html)
+
+### 7. Summarize selected text (`summary-of-a-selection`)
 
 Mark a passage, press Summarize, and the short version stands beside it. Best for: Contracts, reports, research and long threads, when one part is long or hard. Avoid when: People want the whole thing in short, or work mostly on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-of-a-selection.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-of-a-selection.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/previews/summary-of-a-selection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-summaries/summary-of-a-selection.html)
@@ -72,9 +79,10 @@ Mark a passage, press Summarize, and the short version stands beside it. Best fo
 - Marking a thread as read because its summary was shown.
 - An error that takes the page away. If the summary fails, everything else still works.
 - Leaving the question to the reader out. What waits for you comes first, before history.
+- A brief that lists everything that came in. Three things that need somebody, and one line for the rest.
 
 ## Often used with it
 
-[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [Properties and side panels](https://mj1618.github.io/handfeel-ui-library/index/types/side-panels.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=ai-summaries. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.json

@@ -91,6 +91,7 @@ One column at a time over the full width, with the folder name and a back arrow 
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - Alternative to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Alternative to [Folder size map (treemap)](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/folder-size-map.md) in Storage, backups and deletion: Folders as blocks: the larger, the more space. Press one to look inside.
 
 ## Tested by agents, not by people
 

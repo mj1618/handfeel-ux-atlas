@@ -80,3 +80,4 @@ Seven buttons share the width, at least 44 px high. With long names use a list o
 - [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
 - [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.

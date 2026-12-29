@@ -3,7 +3,7 @@
 
 Once a day, one finished page: open questions, the best posts, the rest as titles.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Busy members, company news and quiet communities where nobody wants to check all day.

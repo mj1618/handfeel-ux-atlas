@@ -84,7 +84,7 @@ The sheet fills the width with 20 px at the sides, text stays 16 px, and the but
 - watch: Shows who wrote and what about. The button waits for the phone. See [Inbox on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json): One waiting message per screen. Turn the crown for the next, tap to read it all, answer with a ready phrase or by voice. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/)
 - web page: The page before and after the reset email. See [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - Equivalent to [Page with a reference](https://mj1618.github.io/handfeel-ui-library/index/types/form-sent-pages/page-with-a-reference.md) in Form sent and thank-you pages: A page says it is sent, gives a number to keep, and says what happens by which day.
-- Equivalent to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Check your email, link expired and account locked: Says which address got the link, sends it again, and lets you correct the address.
+- Equivalent to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Also consider
 

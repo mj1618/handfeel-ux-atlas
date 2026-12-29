@@ -80,3 +80,5 @@ The same line with two or three facts. The byline puts date and reading time on 
 - [Relative, then the date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/relative-then-exact.md) in Dates and times as text: New things say “3 minutes ago”. After a set age, such as 7 days, they show the date.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Reading time](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/reading-time.md) in Parts of an article: “4 min read” beside the date, and what is left while you scroll.
+- Alternative to [Author box](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.

@@ -88,3 +88,4 @@ Name and amount on the first line, the bar over the full width below, the arrow 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
+- Alternative to [Drill-through menu](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/drill-through-menu.md) in Chart controls: type, time step, breakdown and records: Press a bar for a menu: see its records, zoom in to days, or break it down.

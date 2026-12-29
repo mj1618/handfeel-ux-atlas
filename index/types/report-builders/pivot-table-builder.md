@@ -87,6 +87,8 @@ The list of fields and dragging go away. The four boxes stand two by two, and th
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- Alternative to [Table of figures over months](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/figures-over-months.md) in Data tables: Measures down the side, months across, then the total, the change and a small line for the trend.
+- Alternative to [Breakdown table with bars](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/breakdown-table.md) in Chart controls: type, time step, breakdown and records: A table under the chart lists every part with a bar; unfold it further and tick rows to draw them.
 
 ## Tested by agents, not by people
 

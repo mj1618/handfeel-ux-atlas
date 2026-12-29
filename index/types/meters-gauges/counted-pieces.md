@@ -81,3 +81,4 @@ The same row with 3 px gaps and 44 px high targets. Arrow keys are replaced by p
 - [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md): A bar fills towards a limit, words say how much is left, and it changes before it is full.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

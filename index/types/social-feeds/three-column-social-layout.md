@@ -3,7 +3,7 @@
 
 Groups at the left, the feed in the middle, events and people at the right.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Communities and company networks with several groups, events and people to discover, used at a desk.
@@ -83,6 +83,7 @@ The left column becomes a tab bar: Home, Groups, Events, Saved. The right column
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [Multi-column deck](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
 - [Team activity feed](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
+- Alternative to [Feed with topic chips](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/topic-chips.md): A row of topics on top; press one and the feed shows only that.
 - Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
 ## Tested by agents, not by people

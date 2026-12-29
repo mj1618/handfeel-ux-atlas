@@ -88,7 +88,7 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - Alternative to [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
-- Alternative to [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md) in Notification preferences: One level for all projects, and a different one for the few that need it.
+- Alternative to [AI settings page](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-settings-page.md) in AI settings: One page: a main switch, a switch per function, the model, and what may be done with your data.
 
 ## Tested by agents, not by people
 

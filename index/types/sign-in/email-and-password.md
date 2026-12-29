@@ -3,7 +3,7 @@
 
 Type email and password in one form, then sign in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where most people have a password and one kind of account.

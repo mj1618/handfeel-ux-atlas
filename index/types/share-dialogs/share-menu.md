@@ -97,7 +97,7 @@ The share sheet of the system comes first, because it knows the apps and people.
 - [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - Alternative to [Social links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/social-links.md) in Links: A row of network icons, each with a name, that opens your account there.
-- Alternative to [Separate link for each person](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-per-person.md): Everybody gets their own link. See whose was opened and switch off just one.
+- Alternative to [QR code with link](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A square code a phone camera opens, with the same link written below.
 
 ## Tested by agents, not by people
 

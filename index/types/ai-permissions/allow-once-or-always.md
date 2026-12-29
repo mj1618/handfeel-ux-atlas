@@ -99,7 +99,7 @@ The card fills the width and the three buttons stack: Allow once, Always allow, 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Permission on click](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/permission-on-click.md) in Device permission prompts: Nothing is asked until you press the button that needs it, such as Use my location.
-- Alternative to [Incremental consent: one more right later](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/more-rights-later.md) in Allow an app to use your account (OAuth consent): Switch on a feature, and a small window asks only for the one right it needs.
+- Alternative to [AI connectors list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-connectors-list.md) in AI settings: All apps the assistant may use, each with a switch, its sign-in and what it may do there.
 
 ## Tested by agents, not by people
 

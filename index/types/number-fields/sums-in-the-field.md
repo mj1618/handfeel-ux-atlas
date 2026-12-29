@@ -3,7 +3,7 @@
 
 Type a sum such as 12*45+20 and the field works it out.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, expenses and quotes, where people reach for a calculator.

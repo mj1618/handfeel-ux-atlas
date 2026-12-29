@@ -77,21 +77,21 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Front desk day list `arrivals-board` | screen | 48 | reviewed | `booking-screen` `team-schedulers` | 3 of 3 | Who is expected, here, being seen and gone |
 | Project calendar `project-calendar` | screen | 48 | mapped |  | 1 of 3 | Deadlines and work of a project on a month, moved by dragging |
 | Project settings `project-settings` | page | 48 | mapped |  | 0 of 3 | Name, dates, people, states and closing of one project |
-| Room booking `room-finder` | screen | 48 | mapped |  | 0 of 3 | Find a free room by time, size and equipment, and book it |
-| Seat map `seat-map` | component | 48 | mapped |  | 1 of 9 | Choose seats on a plan |
+| Room booking `room-finder` | screen | 48 | built | `seat-maps` | 3 of 3 | Find a free room by time, size and equipment, and book it |
+| Seat map `seat-map` | component | 48 | reviewed | `seat-maps` `slot-pickers` | 5 of 13 | Choose seats on a plan |
 | Automations list `automation-list` | page | 47 | built | `automation-runs` | 2 of 2 | Rules with on or off, owner, last run and trouble |
 | Travel and availability results `availability-results` | page | 47 | reviewed | `availability-results-pages` | 4 of 7 | Choose a flight, train or room by time, price and what is included |
-| Deposit or payment at booking `booking-payment` | component | 47 | mapped |  | 0 of 2 | Pay now, a part, or only leave a card |
+| Deposit or payment at booking `booking-payment` | component | 47 | built | `booking-extras` | 2 of 2 | Pay now, a part, or only leave a card |
 | Doctor schedule setup `doctor-schedule-setup` | component | 47 | built | `working-hours` | 0 of 0 | Days, hours and slot length |
 | Milestones `milestones` | component | 47 | reviewed | `status-trackers` `timelines` | 3 of 4 | The few dates that matter, with what is reached and what slips |
 | Project dashboard `project-dashboard` | page | 47 | reviewed | `project-home-pages` `projects-screen` | 3 of 5 | Dates, risks, load and progress of one or several projects |
 | Unscheduled items tray `unscheduled-tray` | component | 47 | reviewed | `calendars` `calendars-on-tablet` | 1 of 3 | Work without a time waits beside the calendar and is dragged onto it |
 | Workload view `workload` | component | 47 | reviewed | `gantt` `projects-screen` | 2 of 4 | Hours per person and week against what they have |
-| Book a place in a class `class-booking` | flow | 46 | mapped |  | 0 of 4 | Take, give up or wait for a place in a group class |
+| Book a place in a class `class-booking` | flow | 46 | built | `group-bookings` | 3 of 4 | Take, give up or wait for a place in a group class |
 | Create event from plain words `event-from-text` | flow | 46 | reviewed | `event-editors` | 1 of 3 | One line of text or a pasted message becomes an event to check |
 | What's on list `event-list` | page | 46 | reviewed | `event-discovery-pages` | 6 of 6 | Find something to go to |
-| Guest and attendee list `guest-list` | page | 46 | mapped |  | 0 of 3 | Who is coming, who has not answered, and a message to some of them |
-| Join meeting prompt `join-meeting-prompt` | component | 46 | mapped |  | 0 of 3 | Shows up just before a meeting with one button to join |
+| Guest and attendee list `guest-list` | page | 46 | built | `group-bookings` | 3 of 3 | Who is coming, who has not answered, and a message to some of them |
+| Join meeting prompt `join-meeting-prompt` | component | 46 | built | `call-set-up` | 3 of 4 | Shows up just before a meeting with one button to join |
 | Events at the same time and "3 more" `overlapping-events` | component | 46 | built | `calendar-parts` | 2 of 3 | Shows clashing or too many events so that none is lost |
 | Ask for approval `request-form-status` | flow | 46 | reviewed | `approvals` `status-trackers` | 1 of 2 | Send a request, see who has it, change or pull it back |
 | Sprint board `sprint-board` | screen | 46 | reviewed | `kanban` `projects-screen` | 2 of 3 | The work of these two weeks with days left and goal |
@@ -121,7 +121,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Task dependencies `task-dependencies` | component | 44 | reviewed | `task-lists` `gantt` | 2 of 3 | Shows what must be finished before something can start |
 | Year calendar `year-calendar` | component | 44 | reviewed | `calendars` | 1 of 2 | All twelve months at once, to plan or to spot marked days |
 | Boards overview `board-list` | page | 43 | reviewed | `app-home-pages` | 1 of 2 | Find, star and open one of many boards |
-| Extras for a booking `booking-extras` | component | 43 | mapped |  | 0 of 2 | Add things to a booking, such as breakfast, longer time or gear |
+| Extras for a booking `booking-extras` | component | 43 | built | `booking-extras` | 2 of 2 | Add things to a booking, such as breakfast, longer time or gear |
 | Conference schedule `conference-schedule` | component | 43 | reviewed | `event-pages` `event-page-designs` | 2 of 5 | Talks by time and room, to find and choose |
 | Meeting agenda `meeting-agenda` | component | 43 | built | `meeting-notes` | 2 of 3 | Topics with owner and minutes, used while meeting |
 | Meeting recording page `meeting-recording` | page | 43 | built | `meeting-notes` | 1 of 3 | Video with words, chapters and tasks from a call |
@@ -130,18 +130,18 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Bill time and costs `unbilled-work` | screen | 43 | mapped |  | 0 of 2 | Choose finished work that is not billed yet and make the invoice |
 | Sort new requests `backlog-triage` | flow | 42 | reviewed | `triage-queues` | 2 of 3 | Decide for each new item: take, merge, later or no |
 | Calendar invitation in an e-mail `calendar-invite-message` | component | 42 | mapped |  | 0 of 2 | A meeting request in the inbox with answer buttons and your own day beside it |
-| Desk booking on a floor plan `desk-map` | screen | 42 | mapped |  | 0 of 4 | Pick a free desk near your team |
+| Desk booking on a floor plan `desk-map` | screen | 42 | built | `seat-maps` | 1 of 5 | Pick a free desk near your team |
 | Moved or cancelled event notice `event-change-notice` | component | 42 | mapped |  | 0 of 3 | Tells people what changed: old and new time, and what to do |
 | Inspection checklist `inspection-checklist` | screen | 42 | built | `inspections` | 4 of 4 | Check points on site as pass or fail, with photos |
-| Cancellation and no-show policy `no-show-policy` | screen | 42 | mapped |  | 0 of 3 | Set how late people may cancel, what it costs and whether a card or deposit is held |
+| Cancellation and no-show policy `no-show-policy` | screen | 42 | built | `booking-extras` | 2 of 3 | Set how late people may cancel, what it costs and whether a card or deposit is held |
 | Online booking for salons `online-booking-for-salons` | flow | 42 | reviewed | `slot-pickers` | 0 of 0 | Service, person, time, details |
 | My place in the queue `queue-position` | component | 42 | mapped |  | 0 of 6 | How long until it is my turn, from my own phone |
 | Follow a task `task-followers` | component | 42 | mapped |  | 0 of 2 | Choose who hears about changes without being responsible |
 | Ready-made automations `automation-recipes` | component | 41 | reviewed | `automation-builders` `attention-insights` | 2 of 3 | Pick a finished rule and fill in the blanks |
 | Calendar sync and feed address `calendar-subscription` | flow | 41 | mapped |  | 0 of 6 | Keeps two calendars in step by connecting an account or following a private feed address |
 | Check in before arrival `online-check-in` | flow | 41 | mapped |  | 0 of 6 | Say you are coming or here, and hand in details ahead of time |
-| Create a public event `public-event-setup` | flow | 41 | mapped |  | 0 of 2 | Page, tickets, places and questions for an event you sell |
-| In person, phone or video choice `visit-mode-picker` | component | 41 | mapped |  | 0 of 2 | How the appointment takes place, with what each needs |
+| Create a public event `public-event-setup` | flow | 41 | built | `group-bookings` | 2 of 2 | Page, tickets, places and questions for an event you sell |
+| In person, phone or video choice `visit-mode-picker` | component | 41 | built | `booking-extras` | 2 of 2 | How the appointment takes place, with what each needs |
 | Hand out work `assign-work` | flow | 40 | mapped |  | 2 of 3 | Share waiting cases or tasks over a team by hand or by rule |
 | Booking messages setup `booking-messages-setup` | screen | 40 | built | `reminders` | 2 of 2 | Which reminders and follow-ups go out, when and to whom |
 | Checklist template `checklist-template` | screen | 40 | mapped |  | 0 of 3 | Make a list of steps once and start it again each time |
@@ -150,7 +150,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Event alert settings `event-alerts` | component | 40 | built | `reminders` | 1 of 3 | When to be warned before an event, and how |
 | Event time in several zones `event-time-zones` | component | 40 | built | `date-time-text` | 1 of 2 | Shows when one event starts in each listed city, or in the reader's own zone |
 | Today's jobs for field staff `field-job-list` | screen | 40 | reviewed | `logistics-screen` | 1 of 3 | Visits in order with address, time and what to bring |
-| Brief before a meeting `meeting-brief` | component | 40 | mapped |  | 0 of 2 | Who you will meet, what is still open from last time and what to say, just before the call |
+| Brief before a meeting `meeting-brief` | component | 40 | built | `ai-summaries` | 1 of 2 | Who you will meet, what is still open from last time and what to say, just before the call |
 | Tomorrow's bookings to confirm `next-day-confirmations` | screen | 40 | reviewed | `booking-screen` | 1 of 1 | Staff see who has not confirmed and call or fill the gap |
 | Non-working time shading `non-working-time` | element | 40 | mapped |  | 0 of 3 | Marks nights, weekends, holidays and closed hours in a calendar or plan |
 | Overdue tasks `overdue-tasks` | component | 40 | reviewed | `triage-queues` | 1 of 2 | Deal with what is late: today, another day, or drop it |

@@ -85,7 +85,9 @@ Two by two pictures. Share and Captions move behind More. A shared page fills th
 
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
 - [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- Alternative to [Video call with control bar](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
 - Alternative to [Pre-call device check](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-call-device-check.md) in Device permission prompts: A page before the call shows your picture and sound level, and names what does not work.
+- Alternative to [Join page with name and preview](https://mj1618.github.io/handfeel-ui-library/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
 
 ## Tested by agents, not by people
 

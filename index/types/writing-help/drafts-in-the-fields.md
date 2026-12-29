@@ -90,6 +90,7 @@ One column. The line with Accept all comes first and the sources are 44 px high 
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
 - Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
+- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
 
 ## Tested by agents, not by people
 

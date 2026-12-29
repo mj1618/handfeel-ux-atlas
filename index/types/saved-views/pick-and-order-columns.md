@@ -88,7 +88,7 @@ A sheet over the lower half, with the list visible and changing above it. Rows a
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
 - Alternative to [Wide table with many columns](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/wide-table.md) in Data tables: Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 - Alternative to [Display menu](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
-- Alternative to [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/column-groups.md) in Data tables: One heading spans the columns that belong together. Press it to fold the group to one column.
 
 ## Tested by agents, not by people
 

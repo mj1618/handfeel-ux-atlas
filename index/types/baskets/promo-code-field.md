@@ -96,3 +96,4 @@ The same, full width in the summary under the lines. The field has 16 px text so
 - [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
 - [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
+- Alternative to [Redeem a code](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/redeem-code.md) in Subscription changes: pause, renew, reactivate, redeem: Enter a code or open its link, see what changes on your bill, then use it.

@@ -92,6 +92,7 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 - [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 - Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
+- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
 
 ## Tested by agents, not by people
 

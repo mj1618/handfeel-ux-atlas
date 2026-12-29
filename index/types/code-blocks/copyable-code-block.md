@@ -82,3 +82,4 @@ Full width, text stays 13 px and scrolls sideways inside the box. Copy is always
 - [Code with your values filled in](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/fill-in-your-values.md): Type your key and account name once, and every example is ready to run.
 - [Code tabs by language](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-language-tabs.md): One tab per language. Choose Python once and every example shows Python.
 - [Copy and reveal fields](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
+- Alternative to [Short ID with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/short-id-with-copy-button.md) in Names, IDs and terms in text: Shows the start and end of a long ID, all of it on a press, and copies the whole thing.

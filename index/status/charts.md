@@ -60,7 +60,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Usage dashboard `usage-dashboard` | page | 49 | mapped |  | 0 of 3 | How much of a service is used, by day and by thing |
 | Bullet chart `bullet-chart` | component | 47 | built | `bar-share-charts` `meters-gauges` | 1 of 3 | One value against its target and good to poor bands, in one row |
 | Busy hours heat map `busy-hours-heat-map` | component | 47 | built | `pattern-charts` | 1 of 2 | When things happen by weekday and hour |
-| Chart axis `chart-axis` | element | 47 | mapped |  | 0 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
+| Chart axis `chart-axis` | element | 47 | built | `chart-parts` | 2 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
 | Cross-filtering charts `cross-filtering-charts` | component | 47 | reviewed | `dashboards` `linked-brush-histograms` | 2 of 6 | Pick in one chart and the others follow |
 | Direct series labels `direct-series-labels` | element | 47 | reviewed | `trend-charts` `chart-legends-tooltips` | 1 of 2 | Name of the series beside its own line instead of a key |
 | Funnels and retention page `funnels-and-retention-page` | page | 47 | built | `funnel-retention-charts` `analytics-screen` | 2 of 2 | Where people drop out, and who comes back |
@@ -70,16 +70,16 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Scatter plot `scatter-plot` | component | 47 | built | `pattern-charts` | 1 of 5 | See how two measures of many things relate |
 | Top N with others `top-n-with-others` | component | 47 | mapped |  | 0 of 3 | The largest few, with the rest summed as one bar |
 | Chart range slider `chart-range-slider` | element | 46 | reviewed | `trend-charts` | 1 of 2 | A small overview under the chart sets the part shown |
-| Chart summary in words `chart-summary-in-words` | component | 46 | mapped |  | 1 of 3 | One or two sentences that say what the chart shows |
-| Chart type switcher `chart-type-switcher` | element | 46 | mapped |  | 0 of 3 | Draw the same figures another way |
+| Chart summary in words `chart-summary-in-words` | component | 46 | built | `chart-parts` | 2 of 3 | One or two sentences that say what the chart shows |
+| Chart type switcher `chart-type-switcher` | element | 46 | built | `chart-controls` | 2 of 3 | Draw the same figures another way |
 | Cohort table `cohort-table` | component | 46 | built | `funnel-retention-charts` | 1 of 3 | Share of each starting group that is still there after each period |
 | Dashboard tabs `dashboard-tabs` | component | 46 | reviewed | `dashboards` | 1 of 2 | Splits a long dashboard by area or question |
 | Data freshness note `data-freshness-note` | element | 46 | built | `content-freshness` | 3 of 4 | How old the figures are, and a way to load again |
 | Data labels `data-labels` | element | 46 | built | `chart-legends-tooltips` | 1 of 4 | Values printed on the bars, points or slices |
-| Table of numbers over time `table-of-numbers-over-time` | component | 46 | mapped |  | 0 of 3 | Measures in rows and months in columns, with change |
-| Time step selector `time-step-selector` | element | 46 | mapped |  | 0 of 2 | Choose if each point is an hour, day, week or month |
+| Table of numbers over time `table-of-numbers-over-time` | component | 46 | built | `data-tables` | 1 of 3 | Measures in rows and months in columns, with change |
+| Time step selector `time-step-selector` | element | 46 | built | `chart-controls` | 1 of 2 | Choose if each point is an hour, day, week or month |
 | Treemap `treemap` | component | 46 | reviewed | `bar-share-charts` | 1 of 3 | Nested boxes sized by value, for many parts at once |
-| Break down by `break-down-by` | component | 44 | mapped |  | 0 of 3 | Split a measure by country, product, device or person |
+| Break down by `break-down-by` | component | 44 | built | `chart-controls` | 2 of 3 | Split a measure by country, product, device or person |
 | Cash flow chart `cash-flow-chart` | component | 44 | mapped |  | 0 of 3 | Money in against money out by month |
 | Dual axis chart `dual-axis-chart` | component | 44 | built | `trend-charts` | 1 of 3 | Two measures with different units on one time line |
 | Executive dashboard `executive-dashboard` | page | 44 | reviewed | `dashboards` | 2 of 2 | Few top figures for leaders, with a line of explanation |
@@ -87,25 +87,25 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Marketing dashboard `marketing-dashboard` | page | 44 | mapped |  | 0 of 3 | Campaign results by channel, cost and sales |
 | Support dashboard `support-dashboard` | page | 44 | reviewed | `help-desk-screen` | 1 of 1 | Tickets, waits and ratings, by team |
 | Chart builder `chart-builder` | screen | 42 | reviewed | `report-builders` | 0 of 7 | Pick data, chart type and looks |
-| Chart drill panel of records `chart-drill-panel-of-records` | section | 42 | mapped |  | 0 of 3 | The rows behind a point, without leaving the page |
+| Chart drill panel of records `chart-drill-panel-of-records` | section | 42 | built | `chart-controls` | 2 of 3 | The rows behind a point, without leaving the page |
 | Chart on a phone `chart-on-a-phone` | component | 42 | reviewed | `trend-charts-on-phone` | 0 of 3 | A chart sized and handled for a thumb |
 | Dashboards list `dashboards-list` | page | 42 | mapped |  | 0 of 3 | Find, star and file dashboards |
 | KPI scorecard `kpi-scorecard` | component | 42 | reviewed | `analytics-report-pages` | 1 of 3 | Measures in rows with goal, trend and light |
 | Range chart `range-chart` | component | 42 | built | `pattern-charts` | 0 of 3 | A band or bar from lowest to highest per day or item |
 | Running total chart `running-total-chart` | component | 42 | reviewed | `trend-charts-on-tv` | 0 of 3 | Adds up day by day against a plan or last year |
 | Satisfaction score chart `satisfaction-score-chart` | component | 42 | mapped |  | 0 of 3 | One score from promoters and critics, with its parts |
-| Selectable data tile `selectable-data-tile` | component | 42 | mapped |  | 0 of 0 | Number that also switches a chart line |
+| Selectable data tile `selectable-data-tile` | component | 42 | built | `chart-controls` | 1 of 1 | Number that also switches a chart line |
 | Share a dashboard `share-a-dashboard` | flow | 42 | mapped |  | 0 of 4 | Give view access, a link, a picture or an embed code |
 | What drove the change `what-drove-the-change` | section | 42 | built | `analytics-screen` | 1 of 3 | Splits a change into the parts that caused it |
 | Bubble chart `bubble-chart` | component | 40 | built | `pattern-charts` | 0 of 2 | Scatter plot with a third measure as size of the dot |
 | Chart scrubbing `chart-scrubbing` | element | 40 | reviewed | `trend-charts-on-phone` `two-finger-range-compare` | 0 of 3 | Slide a finger along the line to read each value |
 | Email results `email-results` | page | 40 | mapped |  | 0 of 3 | Sent, opened, pressed and left, by campaign |
 | Metric picker `metric-picker` | component | 40 | reviewed | `stat-tiles` | 1 of 3 | Choose which measure the chart shows |
-| Missing data on a chart `missing-data-on-a-chart` | element | 40 | mapped |  | 0 of 4 | Shows honestly where values are missing or not final |
+| Missing data on a chart `missing-data-on-a-chart` | element | 40 | built | `chart-parts` | 2 of 4 | Shows honestly where values are missing or not final |
 | Retention curve `retention-curve` | component | 40 | built | `funnel-retention-charts` | 1 of 2 | Share still active as time passes since the start |
 | Seller home page `seller-home-page` | page | 40 | mapped |  | 0 of 5 | A seller's or host's day: orders or arrivals, money and to-dos |
-| Shaded period on a chart `shaded-period-on-a-chart` | element | 40 | mapped |  | 0 of 3 | Marks a stretch of time that matters, such as a sale or an outage |
-| Threshold coloured line `threshold-coloured-line` | component | 40 | mapped |  | 0 of 2 | A line that changes colour where it goes past a limit |
+| Shaded period on a chart `shaded-period-on-a-chart` | element | 40 | built | `chart-parts` | 1 of 3 | Marks a stretch of time that matters, such as a sale or an outage |
+| Threshold coloured line `threshold-coloured-line` | component | 40 | built | `chart-parts` | 1 of 2 | A line that changes colour where it goes past a limit |
 | Amount or share switch `amount-or-share-switch` | element | 39 | mapped |  | 0 of 2 | Show numbers or percent of the total |
 | Anomaly markers on a chart `anomaly-markers-on-a-chart` | element | 39 | mapped |  | 1 of 3 | Points out odd values and says what may be behind them |
 | Box plot `box-plot` | component | 39 | built | `pattern-charts` | 1 of 3 | Middle, usual range and outliers per group |

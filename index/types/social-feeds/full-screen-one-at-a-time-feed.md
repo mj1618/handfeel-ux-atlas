@@ -3,7 +3,7 @@
 
 One post or film fills the screen; swipe up for the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md
 Rebuild it with the product's own components. 
 
 - Best for: Short films and strong pictures on phones, looked at for a few minutes.

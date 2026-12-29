@@ -87,3 +87,4 @@ The side view fills the width with its three dimensions; the end view goes. Valu
 
 - [Swiss grid hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/grid-hero.md): White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
 - [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- Alternative to [Developer landing page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/developers-landing-page.md) in Solution pages: Install command and sample on the first screen, and a request you can send right there.

@@ -3,7 +3,7 @@
 
 One short reason under each field: why the phone, who sees the card, what you can undo.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any checkout that asks for a phone number or a card.
@@ -75,3 +75,4 @@ Total and arrival day move to the top. Fields are 48 px high with number pads.
 - [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
 - [Promises at the cart total](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-in-cart.md): What is missing for free delivery above the total, arrival and return days below the button.
+- Alternative to [Ways to pay strip](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/ways-to-pay-strip.md): A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms.

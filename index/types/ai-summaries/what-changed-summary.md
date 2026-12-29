@@ -3,7 +3,7 @@
 
 Shows only what is new or different since you last looked, with the old value crossed out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Threads, orders, documents and projects that the same people come back to after days.
@@ -87,3 +87,4 @@ The kind stands above its line, not beside it. The choice of time takes the full
 - [Answer that shows what changed](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/what-changed-since-last-time.md) in AI answers and sources: Ask the same question again and see then, now and the difference.
 - [Summary of changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
 - [Summary card above the record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-card-on-top.md): Three lines stand above a long record, each with a button to the sentence it came from.
+- Alternative to [Morning brief](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/morning-brief.md): What needs you today, gathered from mail, calendar and orders, and a short brief for each meeting.

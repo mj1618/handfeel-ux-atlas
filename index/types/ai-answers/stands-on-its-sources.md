@@ -3,7 +3,7 @@
 
 Source names stand in the text. Press one to see the exact words it came from.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. 
 
 - Best for: Policies, contracts, support, research, health: facts that people act on or pass on

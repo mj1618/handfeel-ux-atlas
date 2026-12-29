@@ -3,7 +3,7 @@
 
 The list below gets shorter with every letter you type.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: One list on one page: items, customers, invoices, users
@@ -92,7 +92,7 @@ The field stays at the top while the list scrolls. The filters share the line be
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
 - Alternative to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
-- Alternative to [Expanding search button](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/expanding-search.md): Only a magnifier shows; press it and a search field opens over the bar.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.
 
 ## Tested by agents, not by people
 

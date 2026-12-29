@@ -76,3 +76,5 @@ Kind and amount stand in two rows above the chart. The name of the line takes 64
 
 - [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- Alternative to [Threshold coloured line](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/threshold-coloured-line.md) in Chart axes, gaps, limits and marked periods: The line changes colour exactly where it goes past a limit, or below zero.

@@ -3,7 +3,7 @@
 
 Click Products and a wide panel shows every product group in columns.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and large sites with 15 to sixty groups that people browse.

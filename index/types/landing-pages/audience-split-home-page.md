@@ -88,6 +88,8 @@ The choices are three rows with title, one sentence and the link; the two facts 
 - [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Industry page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solution-page.md) in Solution pages: One trade in its own words: a normal day before and after, a firm like theirs, their price.
+- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
 
 ## Tested by agents, not by people
 

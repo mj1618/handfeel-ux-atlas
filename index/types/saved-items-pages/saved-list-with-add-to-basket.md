@@ -94,6 +94,7 @@ One column: picture 88 px at the left, name, stock, price and difference beside 
 - [Price and stock watch list](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/price-and-stock-watch-list.md): Shows what each thing cost when saved and costs now, and tells you at your price.
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
 
 ## Tested by agents, not by people
 

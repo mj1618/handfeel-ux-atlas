@@ -3,7 +3,7 @@
 
 An item appears in the menu only while something is waiting in it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Rare things that must be noticed, such as failed payments, and tasks people snoozed.
@@ -86,6 +86,7 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
 - [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md): One small card above your name shows plan use, trial days, set-up steps or news.
 - Alternative to [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
 
 ## Tested by agents, not by people

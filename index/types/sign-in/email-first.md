@@ -3,7 +3,7 @@
 
 Type your email first, then get the right next step: password, SSO or sign-up.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of account, and any product that will grow more ways to sign in.
@@ -92,6 +92,7 @@ The same steps, one per screen. The address line may wrap to two lines instead o
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - Alternative to [Sign-in dialog](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-walls/sign-in-dialog.md) in Sign in to continue and guest access: A dialog over the page. Sign in, and the button you pressed does its work.
 - Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
+- Alternative to [Account already exists](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/account-exists-already.md) in Sign-in messages: link sent, expired, locked, failed: Says this email signs in another way, takes you there, and can join both ways.
 
 ## Tested by agents, not by people
 

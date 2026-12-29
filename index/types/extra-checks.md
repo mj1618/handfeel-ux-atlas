@@ -3,16 +3,18 @@
 
 Prove it is really you, with something besides a password.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: extra-checks/recovery-codes, extra-checks/face-or-finger.
+7 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you, fingerprint prompt, face unlock, biometric prompt, Touch ID, Face ID, Windows Hello, security key prompt, passkey prompt, device PIN, printed codes, one-time backup codes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need a second step at sign-in that works for everybody: **One-time code input** (`one-code-field`). One field takes codes from a text, an email or an app. No app of yours is needed, and people know it. Build this first: the other options fall back to it.
 - If people turn the second step on themselves, or change phones: **Two-factor setup** (`set-it-up`). It ends with a code that was checked and recovery codes that were saved, so the first real sign-in is not the first test.
+- If you have a second step at all: **Recovery codes** (`recovery-codes`). Phones get lost. Ten codes on paper are the cheapest way back, and the page must also show how many are left and make new ones.
 - If people have more than one method, and sometimes lose the phone: **Alternative verification methods** (`choose-another-way`). A code screen without another way is a locked door. This is the page behind "Use another way", so ship it together with the code field.
 - If people stay signed in, and only a few acts are dangerous: **Step-up authentication** (`just-before-it-matters`). Reading and small changes stay free. The question comes with the act it protects, so the reason needs no explaining.
+- If people have a laptop or phone with a sensor, and confirm often: **Face or fingerprint** (`face-or-finger`). One touch, nothing to type, and nobody can be talked into reading it out. Keep the code for devices without one.
 - If your own app is on most phones, and money or access is approved often: **Push approval with number matching** (`approve-on-your-phone`). The phone shows what is being approved, which no typed code from an app can do. Match a number, or tired people press yes to a stranger.
 
 ## Compare
@@ -21,8 +23,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | One-time code input | Every sign-in | Type or paste 6 digits | Any phone, or email | Fair: codes can be tricked out | The text comes late | Very good, fills itself in |
 | Two-factor setup | Once, and with a new phone | Scan, type a code, save codes | Authenticator app, 2 minutes | Good, once it is on | Recovery codes are not saved | Good, a button opens the app |
+| Recovery codes | Phone lost, broken or flat | Type one code from paper | The page you saved | Fair: whoever finds the page | Page lost, or codes run out | Good, codes in two columns |
 | Alternative verification methods | The usual way fails | Pick a row, prove it there | App, text, paper or photo ID | As good as the weakest row | Everything is lost: 2 days | Good, rows open in place |
 | Step-up authentication | Before a risky change | Press once, touch the sensor | A passkey, or a text | Very good, shows the change | It asks too often | Very good, a bottom sheet |
+| Face or fingerprint | Sign-in, payments, reopening an app | Touch the sensor, or look | A device you set up before | Very good, tied to the site | Wet finger, dark room, new device | Best, the sensor is under the thumb |
 | Push approval with number matching | Payments and frequent sign-ins | Read, then press the matching number | Your app, and signal | Good, phone shows the payment | No signal, or time runs out | Good, opens the app directly |
 
 ## Options
@@ -37,17 +41,27 @@ Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes
 Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up. In the test: A calm chore. One step is open at a time, and nothing is on until a code was checked and the ten codes were saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html)
 
-### 3. Alternative verification methods (`choose-another-way`)
+### 3. Recovery codes (`recovery-codes`)
+
+Ten codes to keep on paper. Each one signs you in once when your phone is gone. Best for: Every product with a second step, above all when support cannot check who is calling. Avoid when: The second step can be reset by an administrator in minutes, or by staff who see an ID. Then ten codes are one more thing to lose.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/recovery-codes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/recovery-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/recovery-codes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/recovery-codes.html)
+
+### 4. Alternative verification methods (`choose-another-way`)
 
 A list of every way to sign in, with what you need and how long each takes. Best for: Everybody with more than one method, and the day the phone is gone. Avoid when: Only one method exists. Then add a second before you build this. In the test: The page you want on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html)
 
-### 4. Step-up authentication (`just-before-it-matters`)
+### 5. Step-up authentication (`just-before-it-matters`)
 
 A dialog asks you to confirm it is you, only when you do something risky. Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in. Avoid when: Everything on the page is sensitive: then check at the door and sign people out sooner. In the test: The lightest of the five. The question shows the exact change, and two presses later it is done.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html)
 
-### 5. Push approval with number matching (`approve-on-your-phone`)
+### 6. Face or fingerprint (`face-or-finger`)
+
+The device asks for your fingerprint or face. Its PIN and a security key also work. Best for: A second step on people's own devices, approving payments, and opening an app again after a pause. Avoid when: Several people unlock the same device, or most use old computers without a sensor. For signing in without any password see Passkey sign-in.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/face-or-finger.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/face-or-finger.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/face-or-finger-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/face-or-finger.html)
+
+### 7. Push approval with number matching (`approve-on-your-phone`)
 
 The screen shows a number; press the same number in the app on your phone. Best for: People who have your app and approve often: banks, company sign-in, health records. Avoid when: Few people have the app, or they work where there is no signal. In the test: Reassuring: the phone repeats amount and payee, and matching a number takes one look. A wrong number means starting over.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html)
@@ -67,6 +81,10 @@ The screen shows a number; press the same number in the app on your phone. Best 
 - Losing what was typed because the check had run out.
 - Support staff who can skip the check for a caller with a good story. Say plainly that they cannot.
 - Letting a check finish after "Cancel". Somebody cancels while the code is being checked, and the payment goes out anyway.
+- A fingerprint without another way. The PIN of the device is always there; offer it at once, not after three failures.
+- Red text when somebody closes the fingerprint window. It was a choice.
+- Signing in with a recovery code and saying nothing about the phone. Next time costs another code.
+- Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first.
 
 ## Test results
 

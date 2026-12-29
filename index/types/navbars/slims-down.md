@@ -3,7 +3,7 @@
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.
@@ -88,6 +88,7 @@ Full bar, 60 px: logo, short name and Menu, which opens the links and the accoun
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
 
 ## Tested by agents, not by people
 

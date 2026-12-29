@@ -3,7 +3,7 @@
 
 Mark a passage, press Summarize, and the short version stands beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, reports, research and long threads, when one part is long or hard.
@@ -89,3 +89,4 @@ The card stands at the bottom, at most 60% high, and the passage moves to the to
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md) in Writing and filling-in help: Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - [Ask about selected text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-about-selected-text.md) in AI answers and sources: Select words in an answer and ask about them beside it. The main chat stays as it is.
 - [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
+- Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ui-library/index/types/names-ids-in-text/dictionary-lookup.md) in Names, IDs and terms in text: Double-click any word, marked or not, and a small card shows its meaning.

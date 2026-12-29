@@ -99,6 +99,8 @@ List first. A dark button at the bottom centre changes between Map and List. On 
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/map-with-bottom-sheet.md) in Map and list search pages: The map fills the screen. Pull a sheet up from the bottom for the list.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Map pin](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-pins.md) in Markers, pop-ups and map controls: A pin marks each place, with a dot, number, icon, picture or name.
+- Alternative to [Side panel and bottom sheet](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-side-panel.md) in Markers, pop-ups and map controls: Press a pin and all its facts open beside the map, or in a sheet on a phone.
 
 ## Tested by agents, not by people
 

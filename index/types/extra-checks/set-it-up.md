@@ -3,7 +3,7 @@
 
 Scan a QR code with your app, type one code to test it, save ten recovery codes.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Turning the second step on, and moving it to another phone
@@ -95,8 +95,8 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- Alternative to [Recovery codes](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/recovery-codes.md): Ten codes to keep on paper. Each one signs you in once when your phone is gone.
 - Alternative to [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
-- Alternative to [Verify a phone number](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/verify-a-phone-number.md) in Connecting and verifying domains, banks and email: We text, call or message a 6-digit code to your number, and you type it here.
 
 ## Tested by agents, not by people
 

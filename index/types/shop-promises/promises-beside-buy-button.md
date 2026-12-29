@@ -3,7 +3,7 @@
 
 Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product page. This is where people decide.
@@ -83,3 +83,4 @@ Directly under the button, before the description. Links and buttons have 44 px.
 - [Delivery and returns accordion](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/delivery-returns-accordion.md): Four questions about this product. The short answer shows even while they are closed.
 - [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
 - Alternative to [In stock with delivery date](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/in-stock-with-arrival-day.md) in Stock and delivery date messages: One line says it is in stock, which day it arrives, and until when to order.
+- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

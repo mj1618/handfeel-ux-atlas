@@ -94,6 +94,7 @@ The lanes and the player stay at the bottom, under the thumb. Find and the four 
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
 - Alternative to [Media list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/media-rows.md) in Lists and feeds: Rows led by a picture. Press the picture to play or add, the words to open.
 - Alternative to [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- Alternative to [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/listen-player-bar.md) in Parts of an article: Press Listen and a player reads the article to you; a small bar stays while you scroll away.
 
 ## Tested by agents, not by people
 

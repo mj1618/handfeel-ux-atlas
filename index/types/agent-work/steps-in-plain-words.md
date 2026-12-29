@@ -3,7 +3,7 @@
 
 A list of steps in plain words: done, running now and still to come. Open one to see the work.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One job of about 1 to 20 minutes, started by the person who will use the result.
@@ -100,4 +100,5 @@ The same list at full width. Steps are at least 44 px high, account names wrap u
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Reasoning trace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/how-it-got-there.md) in AI answers and sources: “Thought for 14 seconds” above the answer. Press it to read the steps in between.
 - Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.

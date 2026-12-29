@@ -73,3 +73,4 @@ The same line, it may take two. The window is a sheet from the bottom.
 
 - [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- Alternative to [Buy now, pay later choice](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/pay-later-choice.md) in Gifts, tips and other basket choices: Pay now, in 4 parts or by month, with every date and the full cost shown before you choose.

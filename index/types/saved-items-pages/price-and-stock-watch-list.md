@@ -90,6 +90,7 @@ Each row becomes a block: picture, name and stock, price now and the difference,
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Back in stock alert](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages/tell-me-when-back.md) in Stock and delivery date messages: Sold out turns the buy button into a request for one email about this version.
+- Alternative to [Save for later in the cart](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/save-for-later.md) in Gifts, tips and other basket choices: Put a line below the cart. It stays there, out of the total, until you want it.
 
 ## Tested by agents, not by people
 

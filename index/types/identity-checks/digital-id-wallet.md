@@ -75,6 +75,7 @@ The chooser and the consent are sheets of the system, agreed with face or finger
 - phone: The ID is a card in the wallet of the phone. Hold it near a reader, or agree on screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/wallet-card-stack/)
 - watch: Agree to share one fact, such as over 18, at a door or till. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - kiosk: Hold the phone to the reader. The kiosk shows only what it asks for. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/sign-in-on-kiosk/)
+- Equivalent to [Age check by face, ID or wallet](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/age-by-face-or-id.md) in Choices before you enter: Prove your age with a look at the camera, a photo of your ID or an ID app.
 
 ## Also consider
 

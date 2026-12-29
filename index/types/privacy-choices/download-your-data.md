@@ -90,6 +90,7 @@ One column, with the box “Your copy” after the two questions. The ready card
 - [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
 - [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Delete all data of a workspace](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/delete-workspace-data.md) in Storage, backups and deletion: Copy first, type the name, 30 days to change your mind, then a certificate.
 
 ## Tested by agents, not by people
 

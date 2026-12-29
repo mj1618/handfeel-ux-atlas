@@ -106,6 +106,8 @@ The same order in one column. Who opened a file and when moves below its folder,
 - [Media clean-up list](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - Alternative to [Segmented bar by kind](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
+- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.
+- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 
 ## Tested by agents, not by people
 

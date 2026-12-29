@@ -81,7 +81,7 @@ The mail opens in the mail app and the link comes back to a new page, so that pa
 
 ## Also consider
 
-- [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Check your email, link expired and account locked: Says which address got the link, sends it again, and lets you correct the address.
+- [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
 - [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [Invisible check in the background](https://mj1618.github.io/handfeel-ui-library/index/types/bot-checks/unseen-check.md): Nothing to do: the check runs while you type, and only a doubtful visit is asked.

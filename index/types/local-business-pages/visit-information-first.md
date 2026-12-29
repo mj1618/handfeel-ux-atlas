@@ -92,6 +92,7 @@ One column: headline, first branch with Directions and the number side by side, 
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md): Large photos of the place and the work, with a booking bar that stays in view.
+- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 
 ## Tested by agents, not by people
 

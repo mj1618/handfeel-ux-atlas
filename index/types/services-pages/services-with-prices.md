@@ -3,7 +3,7 @@
 
 Each service with what is in it, what is not and its price; add some and see the total.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants, cleaners, IT support, photographers: work with fixed or typical prices
@@ -80,3 +80,4 @@ One column. A bar at the bottom shows the first totals and “See your list”, 
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md) in Quotes and approvals by customers: Three versions side by side, extras to tick, and a total that follows.
 - Alternative to [Single service page](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/single-service-page.md): One service in full: cost, what is in it, steps, who does it, with the enquiry beside it.
+- Alternative to [Service packages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages/packages-section.md): Two to four fixed bundles side by side, each with its price and all that is in it.

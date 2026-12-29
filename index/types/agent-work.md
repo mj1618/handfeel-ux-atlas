@@ -4,7 +4,7 @@
 See what an AI agent is doing, answer its questions, and check that the work is right.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: AI agent progress, agent task plan, agent log, agent activity, tool calls, background agents, agent dashboard, agent sessions, agent run history, agent results, agentic workflow, human in the loop, AI teammate, AI assumptions.
+7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: AI agent progress, agent task plan, agent log, agent activity, tool calls, background agents, agent dashboard, agent sessions, agent run history, agent results, agentic workflow, human in the loop, AI teammate, AI assumptions, tool call card, function call, tool use, tool activity, action log row, call chip, plan block, task card, MCP tool result.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people hand over several jobs and leave: **Agent task list** (`all-that-is-running`). One page puts the jobs that wait for a person on top, and the answer is given there.
 - If your product already has tasks or tickets with an assignee: **Task assigned to an agent** (`agent-as-assignee`). The work, the questions and the result stay on the task, where the whole team looks.
 - If the agent meets many small doubts that can be changed later: **Agent assumptions log** (`it-guesses-and-notes`). It does not stop for each one, and one correction mends every record that followed from it.
+- If the AI works inside a chat and uses other systems, such as mail, files or your books: **Tool call card** (`tool-call-card`). Each use is one line in the conversation, so people see what was read and what was changed.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Agent step log | While it works | A list of steps | In the step it is on | Stop, or tell it in words | The same list | Medium: named steps, live updates |
 | Agent result with evidence | After it finishes | Each result beside its source | It lists what is unsure | Correct one, source in sight | List, then one at a time | High: keep source and checks |
 | Agent plan you can edit | Before it starts | Steps you can edit | Before the steps you mark | Change the plan beforehand | The same, buttons below text | High: it must follow edits |
+| Tool call card | While it works, in a chat | One line per tool it used | It does not, use ai-permissions | Open the call, try again | The result goes under the name | Medium: names and results per tool |
 | Agent task list | Any time, several jobs | Jobs by who must act | In the list, with buttons | Open the job, or stop it | The same list, answers full width | Medium: job states, a server list |
 | Task assigned to an agent | While it works, and later | The task and its activity | As a comment on the task | Comment, or assign a person | Details first, then activity | Low, if tasks and comments exist |
 | Agent assumptions log | During or after the work | What it took to be true | It does not, it notes | One correction mends all | The same list, full-width buttons | High: link records to assumptions |
@@ -44,17 +46,22 @@ The finished work beside its source, with the doubtful ones first and a list of 
 It shows its steps before it starts. You change, add or remove steps, then press Start. Best for: Long or costly work, requests that can be understood in more than one way, and people who are new to the agent. Avoid when: The request is short and easy to undo. Then a plan is only one more thing to press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/plan-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/plan-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/plan-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/plan-first.html)
 
-### 4. Agent task list (`all-that-is-running`)
+### 4. Tool call card (`tool-call-card`)
+
+One line in the chat for each tool the AI used. Open it to see what it sent and what came back. Best for: Assistants in a chat that look things up or change records, with 1 to about 20 calls per answer. Avoid when: Hundreds of calls, or nobody in the chat: use the step log and keep the calls behind it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/tool-call-card.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/tool-call-card.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/tool-call-card-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/tool-call-card.html)
+
+### 5. Agent task list (`all-that-is-running`)
 
 All jobs on one page: those that need you on top, then those at work, then the finished ones. Best for: People who hand over three or more jobs a day, and teams that share one assistant. Avoid when: There is one job at a time. Then show its step log where it was started. Take ai-screen/agent-task-dashboard when a question can only be answered with its proof beside it; this one when questions are short, or a team shares the assistant.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/all-that-is-running.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/all-that-is-running-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/all-that-is-running.html)
 
-### 5. Task assigned to an agent (`agent-as-assignee`)
+### 6. Task assigned to an agent (`agent-as-assignee`)
 
 Pick the assistant as the assignee of a task. It reports and asks in the task’s comments. Best for: Products that already have tasks, tickets or cases with an assignee and comments, used by a team. Avoid when: The work belongs to no record, or one person wants a quick result for themselves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/agent-as-assignee.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/agent-as-assignee.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/agent-as-assignee-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/agent-as-assignee.html)
 
-### 6. Agent assumptions log (`it-guesses-and-notes`)
+### 7. Agent assumptions log (`it-guesses-and-notes`)
 
 New idea, not seen in a product yet. A list of what it assumed instead of asking. Correct one, and all records based on it change. Best for: Work on many records with small doubts that repeat: entering bills, cleaning data, sorting tickets, importing customers. Avoid when: A wrong assumption cannot be taken back: payments, emails, deleting. There it has to ask first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/it-guesses-and-notes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/it-guesses-and-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/previews/it-guesses-and-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/agent-work/it-guesses-and-notes.html)
@@ -71,6 +78,7 @@ New idea, not seen in a product yet. A list of what it assumed instead of asking
 - Letting a corrected mistake stand in the records that came from it.
 - No named person who answers for the result.
 - Confidence percentages. Say what is unsure and why, and put it first.
+- A failed call that is hidden inside a folded group. Failures come first and stay in view.
 
 ## Often used with it
 

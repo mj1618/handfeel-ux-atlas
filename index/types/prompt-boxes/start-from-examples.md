@@ -84,6 +84,7 @@ Rows wrap to two lines and are at least 48 px high. The other values sit right a
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - Alternative to [Follow-up suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/follow-up-suggestions.md) in AI answers and sources: Under the answer stand up to three next questions. Press one to ask it, or change it first.
 - Alternative to [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Alternative to [What this AI can and cannot do](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/what-it-can-and-cannot-do.md) in AI warnings and limits: Two lists before the first question: what it does well, to try at once, and what it cannot do.
 
 ## Tested by agents, not by people
 

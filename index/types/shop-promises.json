@@ -4,7 +4,7 @@
  "section": "storefront",
  "usefulness": 62,
  "job": "Take away the last doubts before paying.",
- "summary": "Trust badges, delivery and return facts by the buy button, in the cart, at checkout and in sections.",
+ "summary": "Trust badges, delivery and return facts, ways to pay: by the buy button, in cart, checkout and footer.",
  "aka": [
   "trust badges",
   "trust signals",
@@ -18,7 +18,14 @@
   "return policy",
   "money-back guarantee",
   "service promises",
-  "reassurance"
+  "reassurance",
+  "payment icons",
+  "accepted payment methods",
+  "we accept",
+  "payment logos in footer",
+  "ways to pay",
+  "buy now pay later message",
+  "instalment message"
  ],
  "tags": [
   "delivery",
@@ -26,7 +33,9 @@
   "warranty",
   "trust",
   "cart",
-  "checkout"
+  "checkout",
+  "payment",
+  "instalments"
  ],
  "decide": [
   {
@@ -58,6 +67,11 @@
    "if": "People stop at the phone number or the card",
    "use": "reassurance-at-checkout-fields",
    "because": "One short reason under the field answers the worry where it starts."
+  },
+  {
+   "if": "People ask \"Can I pay with...?\" or by instalments, before they fill a cart",
+   "use": "ways-to-pay-strip",
+   "because": "The marks are found at a glance in the footer and at the total, and the amount per instalment stands beside the price."
   }
  ],
  "compare": {
@@ -117,6 +131,14 @@
     "Low: needs scrolling",
     "Two sentences and a figure",
     "Low"
+   ],
+   "ways-to-pay-strip": [
+    "Footer, under price and total",
+    "Can I pay my way?",
+    "The order total only",
+    "Medium: looked for on purpose",
+    "Limits in a dialog",
+    "Low"
    ]
   }
  },
@@ -127,7 +149,6 @@
   "Exact terms in a dialog, a side panel or a popover",
   "A line with dates: order today, arrives Wednesday, return until 29 January",
   "One large promise alone, such as 100 nights to try a mattress, with how to claim it",
-  "Logos of payment methods in the cart. A shop's own lock and words do nearly as well as a seal",
   "The same facts once more in the footer, as \"Delivery\" and \"Returns\""
  ],
  "pitfalls": [
@@ -140,7 +161,8 @@
   "A countdown that starts again. People notice, and then doubt the rest.",
   "Invented seals, awards or review scores.",
   "Icons without words. A truck can mean delivery, free delivery or tracking.",
-  "Eight promises side by side. Then none is read."
+  "Eight promises side by side. Then none is read.",
+  "Marks of ways to pay that are missing at the checkout for this order. Strike out what does not work, with the limit."
  ],
  "usedIn": [
   "shop-home-pages",
@@ -236,6 +258,30 @@
    "publisher": "Shopify",
    "howUsed": "A link on the product page opens the details over it, so nobody leaves. Used for the exact terms in all options.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Blocks reference",
+   "url": "https://developer.woocommerce.com/docs/block-development/reference/block-references/",
+   "publisher": "WooCommerce",
+   "howUsed": "The Accepted Payment Methods block stands with the cart totals. Basis for the strip under the total in ways-to-pay-strip.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "payment_type_svg_tag",
+   "url": "https://shopify.dev/docs/api/liquid/filters/payment_type_svg_tag",
+   "publisher": "Shopify",
+   "howUsed": "A theme draws one mark for each payment type that is switched on in the shop, from the live list. Basis for never writing the marks by hand.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Payment Method Messaging Element",
+   "url": "https://docs.stripe.com/payments/payment-method-messaging",
+   "publisher": "Stripe",
+   "howUsed": "Shows instalment plans only when country, currency and amount allow them. Basis for the amount per instalment under the price and for the limits.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -333,7 +379,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "shop-promises/ways-to-pay-strip",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/shop-promises/promise-strip.html",
    "preview": "web/storefront/shop-promises/previews/promise-strip.jpg",
    "previewSize": [
@@ -451,6 +502,10 @@
    "linkedFrom": [
     {
      "ref": "stock-delivery-messages/in-stock-with-arrival-day",
+     "as": "alternative"
+    },
+    {
+     "ref": "product-listings/deliver-to-bar",
      "as": "alternative"
     }
    ],
@@ -766,7 +821,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "shop-promises/ways-to-pay-strip",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/shop-promises/reassurance-at-checkout-fields.html",
    "preview": "web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg",
    "previewSize": [
@@ -774,6 +834,125 @@
     740
    ],
    "previewPhone": "web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg"
+  },
+  {
+   "id": "ways-to-pay-strip",
+   "name": "Ways to pay strip",
+   "usefulness": 60,
+   "idea": "A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms.",
+   "bestFor": "Shops with more than the usual card: instalments, invoice, bank transfer, or visitors from several countries.",
+   "avoidWhen": "You take only cards. One line, \"Pay by card, no fee\", says it.",
+   "tradeoffs": {
+    "gains": [
+     "Read in a second, also by people who do not know the language",
+     "Instalments make a high price easier to judge, where the price stands",
+     "Nobody fills a cart and then finds that their way is missing"
+    ],
+    "costs": [
+     "Six marks in colour pull at the eye: keep them small and low on the page",
+     "Marks have rules: each provider says how its own may be shown",
+     "Wrong as soon as a method is switched off, unless it reads the live list"
+    ]
+   },
+   "seenIn": [
+    "Shopify themes (payment icons in the footer)",
+    "WooCommerce (Accepted Payment Methods block in the cart)",
+    "Stripe (Payment Method Messaging)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Strip in the footer, on every page: the words \"You can pay by\", then one mark for each way, 52 by 34 px in one shape, with its name under it. At the right the links Delivery, Returns, How paying works",
+     "In words under the price: \"or 4 payments of $72.25, no interest. How it works\". Under the button one line: \"Pay by card, wallet, bank transfer or invoice. No fee for any of them.\"",
+     "Under the total in the cart: the same marks in the same order, and one line that says what holds for this order",
+     "Dialog \"Ways to pay\": each way with its mark, when the money is taken, limits and costs"
+    ],
+    "flow": [
+     "Somebody looks for their way to pay, finds the mark and goes on. Nothing has to be pressed",
+     "A press on a mark opens the dialog, with that way marked",
+     "When the total changes, a way that no longer works is struck out in its place, and the line below says why: \"4 payments: up to $1,500.00\"",
+     "The choice itself is made in the checkout. The strip chooses nothing"
+    ],
+    "behaviour": [
+     "The marks come from the list of what is switched on, in the order most people use them: card, wallet, bank transfer, instalments, invoice, gift card",
+     "In a real shop, card brands and wallets show their official marks, unchanged, all at one height. Eight at most, then \"and 4 more\"",
+     "The part is the price divided by four, rounded up to a cent. Below the lowest amount the line says \"4 payments from $35.00\" and names no sum",
+     "On a small screen and in the cart the marks keep their place when one is struck out, so nothing jumps",
+     "If a provider is not working, its mark is struck out everywhere, and the amount per instalment leaves the price",
+     "No sum for instalments larger or bolder than the price itself. A cost for paying late is named in the dialog. Local law on credit advertising comes first"
+    ],
+    "states": [
+     "Default: one chair for $289.00, all six work",
+     "Terms open: the dialog, opened from 4 payments",
+     "Small order: pens for $12.90, too little for instalments",
+     "Large order: eight chairs for $2,312.00, over the limits of instalments and invoice",
+     "One down: instalments not working right now, with the time they are expected back"
+    ],
+    "keyboard": [
+     "Tab: from mark to mark",
+     "Enter or Space: opens the terms",
+     "Escape: closes them, the focus returns to the mark"
+    ],
+    "phone": "Three marks in a row, in two rows, each target 44 px or higher. The dialog comes up from the bottom. The line with instalments breaks before \"How it works\", never inside the sum.",
+    "a11y": [
+     "Each mark is a button with the name of the way as text. If you show marks without names, the name is their alt text",
+     "\"Not for this order\" is read after the name of a struck-out way",
+     "The line with the reason is a status, so a change of the total is announced"
+    ],
+    "copy": [
+     "\"4 payments of $72.25, no interest\", not \"from only $72.25\"",
+     "Say when money moves: \"Charged when your order leaves\"",
+     "Limits as numbers: \"up to $2,000.00\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Two rows of marks. If the phone has a wallet, that one comes first"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Marks beside the card reader and on the first screen, so nobody orders and then has only cash"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "One row, as on a desk"
+    },
+    {
+     "formFactor": "pos",
+     "ref": "",
+     "how": "A sticker at the till says the same. The screen for the customer shows them with the total"
+    }
+   ],
+   "alternatives": [
+    "promise-strip",
+    "reassurance-at-checkout-fields",
+    "payment-fields",
+    "footers"
+   ],
+   "states": [
+    "default",
+    "terms-open",
+    "small-order",
+    "large-order",
+    "one-down"
+   ],
+   "height": 560,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/shop-promises/ways-to-pay-strip.html",
+   "preview": "web/storefront/shop-promises/previews/ways-to-pay-strip.jpg",
+   "previewSize": [
+    1200,
+    560
+   ],
+   "previewPhone": "web/storefront/shop-promises/previews/ways-to-pay-strip-phone.jpg"
   },
   {
    "id": "promise-grid-section",
@@ -870,6 +1049,7 @@
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "product-listings",
   "stock-delivery-messages"
  ],
  "path": "web/storefront/shop-promises",

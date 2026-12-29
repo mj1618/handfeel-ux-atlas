@@ -3,7 +3,7 @@
 
 A button that stays on top clears the screen at once and opens a harmless website.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
 Rebuild it with the product's own components. 
 
 - Best for: Services about violence, health, or reporting wrongdoing, where being seen on the page is a danger

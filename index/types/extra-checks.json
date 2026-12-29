@@ -3,7 +3,7 @@
  "name": "Second factor and extra checks",
  "section": "auth",
  "job": "Prove it is really you, with something besides a password.",
- "summary": "Type a code, approve on your phone, confirm a risky action, set it up, or pick another way.",
+ "summary": "Type a code, approve on your phone, fingerprint or face, recovery codes, risky actions, set-up.",
  "usefulness": 78,
  "aka": [
   "2FA",
@@ -22,7 +22,18 @@
   "number matching",
   "set up authenticator app",
   "try another way",
-  "confirm it is you"
+  "confirm it is you",
+  "fingerprint prompt",
+  "face unlock",
+  "biometric prompt",
+  "Touch ID",
+  "Face ID",
+  "Windows Hello",
+  "security key prompt",
+  "passkey prompt",
+  "device PIN",
+  "printed codes",
+  "one-time backup codes"
  ],
  "tags": [
   "security",
@@ -44,6 +55,11 @@
    "because": "It ends with a code that was checked and recovery codes that were saved, so the first real sign-in is not the first test."
   },
   {
+   "if": "You have a second step at all",
+   "use": "recovery-codes",
+   "because": "Phones get lost. Ten codes on paper are the cheapest way back, and the page must also show how many are left and make new ones."
+  },
+  {
    "if": "People have more than one method, and sometimes lose the phone",
    "use": "choose-another-way",
    "because": "A code screen without another way is a locked door. This is the page behind \"Use another way\", so ship it together with the code field."
@@ -52,6 +68,11 @@
    "if": "People stay signed in, and only a few acts are dangerous",
    "use": "just-before-it-matters",
    "because": "Reading and small changes stay free. The question comes with the act it protects, so the reason needs no explaining."
+  },
+  {
+   "if": "People have a laptop or phone with a sensor, and confirm often",
+   "use": "face-or-finger",
+   "because": "One touch, nothing to type, and nobody can be talked into reading it out. Keep the code for devices without one."
   },
   {
    "if": "Your own app is on most phones, and money or access is approved often",
@@ -108,6 +129,22 @@
     "Good, phone shows the payment",
     "No signal, or time runs out",
     "Good, opens the app directly"
+   ],
+   "recovery-codes": [
+    "Phone lost, broken or flat",
+    "Type one code from paper",
+    "The page you saved",
+    "Fair: whoever finds the page",
+    "Page lost, or codes run out",
+    "Good, codes in two columns"
+   ],
+   "face-or-finger": [
+    "Sign-in, payments, reopening an app",
+    "Touch the sensor, or look",
+    "A device you set up before",
+    "Very good, tied to the site",
+    "Wet finger, dark room, new device",
+    "Best, the sensor is under the thumb"
    ]
   }
  },
@@ -120,7 +157,7 @@
   "Text, email or voice call as the carrier of the code",
   "Choosing one of three numbers on the phone, or typing the two digits, which is harder to guess",
   "How long a check counts: 5 minutes, 10 minutes, 2 hours",
-  "A security key you plug in, in place of the passkey",
+  "Which device check comes first: fingerprint, face, PIN or a security key, see extra-checks/face-or-finger",
   "Eight, ten or sixteen recovery codes"
  ],
  "pitfalls": [
@@ -136,7 +173,11 @@
   "A check that does not say what for, and asking again a minute later.",
   "Losing what was typed because the check had run out.",
   "Support staff who can skip the check for a caller with a good story. Say plainly that they cannot.",
-  "Letting a check finish after \"Cancel\". Somebody cancels while the code is being checked, and the payment goes out anyway."
+  "Letting a check finish after \"Cancel\". Somebody cancels while the code is being checked, and the payment goes out anyway.",
+  "A fingerprint without another way. The PIN of the device is always there; offer it at once, not after three failures.",
+  "Red text when somebody closes the fingerprint window. It was a choice.",
+  "Signing in with a recovery code and saying nothing about the phone. Next time costs another code.",
+  "Storing recovery codes readable on your side. Keep them like passwords; if you show them again, ask for proof first."
  ],
  "usedIn": [
   "sign-in",
@@ -215,6 +256,30 @@
    "publisher": "Notion Help",
    "howUsed": "Named methods and backup codes at the first set-up.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Show a biometric authentication dialog",
+   "url": "https://developer.android.com/identity/sign-in/biometric-auth",
+   "publisher": "Android Developers",
+   "howUsed": "The window belongs to the system, the PIN of the device can stand in, and a face check for something risky asks for one more press.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Configure Windows Hello",
+   "url": "https://support.microsoft.com/en-us/windows/configure-windows-hello-dae28983-8242-bb2a-d3d1-87c9d265a5f0",
+   "publisher": "Microsoft",
+   "howUsed": "Face, fingerprint and PIN side by side, and the PIN offered when the sensor does not recognise somebody.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Sign in with backup codes",
+   "url": "https://support.google.com/accounts/answer/1187538",
+   "publisher": "Google",
+   "howUsed": "Ten codes, each works once, download or print, and a new set ends the old one.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -517,11 +582,11 @@
      "as": "alternative"
     },
     {
-     "ref": "sign-in/create-a-passkey",
+     "ref": "extra-checks/recovery-codes",
      "as": "alternative"
     },
     {
-     "ref": "connect-and-verify/verify-a-phone-number",
+     "ref": "sign-in/create-a-passkey",
      "as": "alternative"
     }
    ],
@@ -533,6 +598,128 @@
     800
    ],
    "previewPhone": "web/auth/extra-checks/previews/set-it-up-phone.jpg"
+  },
+  {
+   "id": "recovery-codes",
+   "name": "Recovery codes",
+   "usefulness": 64,
+   "idea": "Ten codes to keep on paper. Each one signs you in once when your phone is gone.",
+   "bestFor": "Every product with a second step, above all when support cannot check who is calling.",
+   "avoidWhen": "The second step can be reset by an administrator in minutes, or by staff who see an ID. Then ten codes are one more thing to lose.",
+   "tradeoffs": {
+    "gains": [
+     "Works without phone, signal or support",
+     "Costs nothing to run",
+     "Shows how many are left, before it matters"
+    ],
+    "costs": [
+     "Many people never save them, or not where they find them",
+     "Whoever finds the page has the second step",
+     "People must learn about it on a calm day"
+    ]
+   },
+   "seenIn": [
+    "Google (10 backup codes, download or print)",
+    "GitHub (recovery code behind More options)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Under Security. Title \"Recovery codes\" and one sentence: what for, and that each works once",
+     "\"8 of 10 left\", and the day they were made",
+     "Ten numbered codes in two columns, large and evenly spaced. Used ones are struck out, with the day",
+     "Print, Download, Copy, and apart from them Make new codes",
+     "One line about where to keep them",
+     "At sign-in: one field \"Recovery code\", an example of the form, Sign in, \"I have my phone after all\" and \"I do not have the codes either\"",
+     "After it: which code was used, how many are left, and three rows: set up a new phone, sign the lost one out, or nothing to do"
+    ],
+    "flow": [
+     "Open the page: the codes are hidden. Show the codes asks for the password.",
+     "Print, download or copy. A line says how they were saved.",
+     "The day without a phone: on the code screen Use another way, then Recovery code. Type one, Enter.",
+     "Signed in. The page asks what happened to the phone and offers the new set-up first.",
+     "Make new codes: one question that says all old ones stop. Then the ten new ones, \"Not saved yet\", and I have saved them."
+    ],
+    "behaviour": [
+     "Eight letters and digits in two groups of four, without 0, O, 1 and I. Capitals, spaces and the dash do not matter when typing.",
+     "Each code works once. A used one gets its own message with the day, and does not count as a wrong try.",
+     "Five wrong ones, then a pause of 15 minutes. A new page would help more than guessing: say that only the newest page works.",
+     "A code replaces the phone, not the password.",
+     "Print, download and copy take only the unused codes, with the name of the service, the account and the date..",
+     "At three left the page and the next sign-in say so.",
+     "Email the owner each time a code is used, shown or made anew.",
+     "Keep them hashed and shown only once if your rules are strict. Then the page has no Show, only Make new codes.",
+     "They are made during set-up, see Two-factor setup. New ones after a phone change are not needed."
+    ],
+    "states": [
+     "default: shown, eight left",
+     "covered: dots, Show the codes",
+     "few-left: two left, make new ones",
+     "new-codes: not saved yet",
+     "use-one: the field at sign-in",
+     "used-before: the day it was used",
+     "signed-in: what now",
+     "no-codes: branch today, phone in 2 days"
+    ],
+    "keyboard": [
+     "Enter: sign in with the code",
+     "A click on a code selects the whole code",
+     "Escape: keep the old ones"
+    ],
+    "phone": "The codes stay in two columns, 16 px, with the day under a used one. Saving on the phone itself is the trap, so the text says \"not only on the phone they stand in for\" and the password manager comes before a download.",
+    "a11y": [
+     "The codes are an ordered list of real text",
+     "Struck out codes also say \"Used 3 November\"",
+     "Hidden codes are read as \"hidden\"",
+     "The error is tied to the field and announced"
+    ],
+    "copy": [
+     "\"For the day your phone is lost, broken or flat.\" The reason before the codes.",
+     "\"Cross it out, it does not work again.\"",
+     "\"All codes on your old page stop working, also the ones you have not used.\"",
+     "Say recovery codes everywhere, or backup codes everywhere. Not both."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The page that comes out of the printer is the product: service, account, date, ten codes, room to cross out"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "sign-in-on-phone",
+     "how": "The code is typed on the new phone during set-up"
+    }
+   ],
+   "alternatives": [
+    "extra-checks/set-it-up",
+    "extra-checks/choose-another-way",
+    "account-recovery"
+   ],
+   "states": [
+    "default",
+    "covered",
+    "few-left",
+    "new-codes",
+    "use-one",
+    "used-before",
+    "signed-in",
+    "no-codes"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/extra-checks/recovery-codes.html",
+   "preview": "web/auth/extra-checks/previews/recovery-codes.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/auth/extra-checks/previews/recovery-codes-phone.jpg"
   },
   {
    "id": "choose-another-way",
@@ -663,11 +850,11 @@
      "as": "alternative"
     },
     {
-     "ref": "sign-in-messages/account-locked",
+     "ref": "extra-checks/recovery-codes",
      "as": "alternative"
     },
     {
-     "ref": "identity-checks/selfie-match",
+     "ref": "sign-in-messages/account-locked",
      "as": "alternative"
     }
    ],
@@ -825,6 +1012,137 @@
     800
    ],
    "previewPhone": "web/auth/extra-checks/previews/just-before-it-matters-phone.jpg"
+  },
+  {
+   "id": "face-or-finger",
+   "name": "Face or fingerprint",
+   "usefulness": 56,
+   "idea": "The device asks for your fingerprint or face. Its PIN and a security key also work.",
+   "bestFor": "A second step on people's own devices, approving payments, and opening an app again after a pause.",
+   "avoidWhen": "Several people unlock the same device, or most use old computers without a sensor. For signing in without any password see Passkey sign-in.",
+   "tradeoffs": {
+    "gains": [
+     "One touch, under two seconds",
+     "No code to steal, forward or read out",
+     "Works without signal"
+    ],
+    "costs": [
+     "Has to be set up on each device first",
+     "You do not design the window, so your page must explain it",
+     "Anybody who knows the PIN of the device gets in"
+    ]
+   },
+   "seenIn": [
+    "Android (system window, PIN of the device as the way out)",
+    "Windows Hello (face, fingerprint or PIN)",
+    "Banking apps"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Your page behind: \"Confirm it is you\", one sentence, Confirm, Text me a code instead, Cancel sign-in, and \"Your fingerprint and face stay on the laptop.\"",
+     "The window of the device, which you cannot style: who asks, your site and the account, a large sign for finger or face, one line that says what to do",
+     "Use the PIN",
+     "Other ways: fingerprint, face, PIN, security key, phone nearby",
+     "Cancel"
+    ],
+    "flow": [
+     "Right after the password the window opens. Later, on a page that loaded by itself, it waits for a press on Confirm.",
+     "Touch the sensor or look at the camera. The sign turns into a tick, the window goes, the person is in.",
+     "Not recognised: the line says what to change. \"Dry your finger and lay it flat.\"",
+     "After three misses the window asks for the PIN of the device. That also wakes the sensor up again.",
+     "Other ways: a security key to plug in and touch, or the phone lying next to the laptop.",
+     "Closed: back on your page, one grey line, Try again and the code."
+    ],
+    "behaviour": [
+     "On the web this is WebAuthn: ask for a credential of this account with user verification required. The browser and the system draw every window.",
+     "Open it by itself only after a press the person has just made. Never when a page loads.",
+     "You get yes or no, and never a picture of a finger or a face. Say so on your page.",
+     "The PIN is the one of the device, not one of yours. Name it: \"the one you unlock this laptop with\".",
+     "Three misses, then the PIN. The system counts, not you.",
+     "No sensor or nothing set up on this device: do not show the button. Start with the code and offer to set this up afterwards.",
+     "Face alone is quick but can happen by looking. For payments let people press Confirm after the face was seen.",
+     "A security key must be one that was added before. Two keys are better than one: one stays at home.",
+     "A phone nearby works over Bluetooth and only close to the computer, so a stranger far away cannot use it.",
+     "Remember the way that worked last time and open it first."
+    ],
+    "states": [
+     "default: fingerprint",
+     "face",
+     "no-match: what to change",
+     "pin: after three misses, or chosen",
+     "security-key: plug in and touch",
+     "phone-nearby: unlock it next to the laptop",
+     "other-ways: list of five",
+     "cancelled: back on your page, not red",
+     "passed: in, and with what"
+    ],
+    "keyboard": [
+     "Escape: closes the window, focus on Try again",
+     "Tab: sensor, Use the PIN, Other ways, Cancel",
+     "Digits and Enter in the PIN field"
+    ],
+    "phone": "A sheet from below, close to the sensor. Face needs no press at all. In an app use the biometric prompt of the system. The list says \"another device nearby\" where the laptop says phone.",
+    "a11y": [
+     "Always name the PIN in the same sentence: not everybody has readable fingers or can use a camera",
+     "The result is a status: \"Not recognised\", \"Confirmed\"",
+     "The wait is not timed by you. The window stays until somebody closes it",
+     "Do not rely on the shake or the colour, the line of text says it"
+    ],
+    "copy": [
+     "\"Your fingerprint, face or PIN\". Say all three, and \"Touch ID\" or \"Windows Hello\" only when you know the device.",
+     "\"Dry your finger and lay it flat\", not \"Authentication error 7\".",
+     "\"You closed the window, so nothing was confirmed.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "sign-in-on-phone",
+     "how": "The biometric prompt of the system, with a button to the PIN"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "sign-in-on-watch",
+     "how": "On the wrist and unlocked counts; a double press of the side button confirms"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "sign-in-on-kiosk",
+     "how": "A card or the own phone held against the reader, never a stored fingerprint"
+    }
+   ],
+   "alternatives": [
+    "sign-in/passkey-first",
+    "sign-in/create-a-passkey",
+    "extra-checks/just-before-it-matters",
+    "extra-checks/one-code-field"
+   ],
+   "states": [
+    "default",
+    "face",
+    "no-match",
+    "pin",
+    "security-key",
+    "phone-nearby",
+    "other-ways",
+    "cancelled",
+    "passed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any",
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/auth/extra-checks/face-or-finger.html",
+   "preview": "web/auth/extra-checks/previews/face-or-finger.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/auth/extra-checks/previews/face-or-finger-phone.jpg"
   },
   {
    "id": "approve-on-your-phone",

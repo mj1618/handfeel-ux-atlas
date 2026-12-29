@@ -3,8 +3,8 @@
 
 Let someone type a few words and get to the right thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-boxes/expanding-search.
-8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page, expanding search, expandable search, collapsible search, search icon, search button, search toggle.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: search-boxes/recent-first-full-screen-on-a-phone, search-boxes/expanding-search, search-boxes/choose-where-to-look, search-boxes/advanced-search-form.
+11 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page, expanding search, expandable search, collapsible search, search icon, search button, search toggle, scoped search, search scope, compound search, search with category, search within, search in this folder, advanced search, detailed search, boolean search, search query with AND and OR, search form with many fields, recent searches, search history, full-screen search, search hints, popular searches, mobile search.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,10 +12,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one list on one page is being searched: **Live list filter** (`narrows-the-list`). The answer appears where people already look, and there is no second page to come back from.
 - If the search has to leave the page, and results are simple: **Search field** (`search-field`). Everybody knows a box and Enter. Offer a near spelling when nothing is found.
 - If the bar is full, or it is a phone header, and people search now and then: **Expanding search button** (`expanding-search`). An icon takes no room and opens into a full field. Where a field fits, show the field.
+- If it is a phone, and people search for the same things again: **Full-screen search with recent searches** (`recent-first-full-screen-on-a-phone`). The last searches are one press away before anybody types, and results have the whole screen.
 - If a shop or help site has thousands of things and visitors do not know your words: **Search with autosuggest** (`suggests-as-you-type`). Suggestions teach the words you use and often end the search before a results page.
 - If dozens of results need comparing, filtering or sharing: **Search results page** (`results-page`). Filters, sorting, pages and an address need room. Pair it with a search field or autosuggest.
 - If a business tool holds customers, orders, items and more: **Grouped global search** (`everything-by-kind`). People remember a name, not where it is stored. Groups show which kind they meant.
+- If one word means different things in different parts of the product, and people know which part: **Scoped search** (`choose-where-to-look`). Orders for Harlow, without the customers and suppliers. It always offers the other places too.
 - If staff ask the same precise questions all day: **Search with filter tokens** (`words-become-filters`). Conditions combine from the keyboard.
+- If people know several facts at once: a name, an amount and a month: **Advanced search form** (`advanced-search-form`). One labelled field per fact. Nothing to remember, and the button says how many orders wait.
 - If people search inside one long document: a contract, a price list, a policy or a log: **Find in page** (`finds-in-place`). Every match is marked where it stands, and nothing is hidden. In the test three more words took 27 matches to 2.
 
 ## Compare
@@ -27,8 +30,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Search results page | On their own page | After Enter | Dozens to thousands | Yes, through Back | None | Filters open full screen |
 | Search with autosuggest | In a panel below | As you type | Thousands, shows a few | Yes, until you pick | None | Panel fills the screen |
 | Grouped global search | In groups by kind | As you type | Many kinds at once | Yes, through Back | A little | Tabs scroll sideways |
+| Full-screen search with recent searches | On the same full screen | After Enter, suggestions before | Thousands | Yes, Back goes one step | None | Made for it |
 | Expanding search button | In the list below | As you type | One list, to thousands | Yes, closing restores it | A little: find the icon | Covers the header |
+| Scoped search | Below, for one kind | After Enter | Many kinds, one at a time | Yes, the words stay | A little: see where it looks | Menu becomes a sheet |
 | Search with filter tokens | In the list itself | As you type | Hundreds to thousands | Yes, tokens stay | Some, names of filters | Works, by tapping suggestions |
+| Advanced search form | In place of the form | After pressing Show | Hundreds to thousands | Yes, the form stays filled | A little: many fields | One column, button stays in sight |
 | Find in page | Marked in the text | As you type | One document | Yes, nothing is hidden | None | Bar covers the header |
 
 ## Options
@@ -58,17 +64,32 @@ A panel under the field suggests searches and shows top products as you type. Be
 One search over customers, orders, items and suppliers, grouped by kind. Best for: Business tools with several kinds of records. Avoid when: The app has one main list. Take search-results-pages/grouped-results-by-type when people press Enter and read a results page, with pictures for some kinds; this one when results should come while they type, to open one record fast. In the test: You need not know where a thing lives. Type a name and the customer, the orders and the supplier are all there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html)
 
-### 6. Expanding search button (`expanding-search`)
+### 6. Full-screen search with recent searches (`recent-first-full-screen-on-a-phone`)
+
+Press the field and search fills the phone screen, with your last searches ready to press. Best for: Phones, in shops and business tools, where typing is slow and people look for the same things again. Avoid when: There is a wide screen: keep the page in view and open a panel under the field. Or the list on the page is what gets searched: filter it in place.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/recent-first-full-screen-on-a-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/recent-first-full-screen-on-a-phone.html)
+
+### 7. Expanding search button (`expanding-search`)
 
 Only a magnifier shows; press it and a search field opens over the bar. Best for: Phone headers, and toolbars that are full of other tools, when people search now and then. Avoid when: Search is a main way to get around, or a wide screen has room for a field. A field in sight is found and used more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/expanding-search.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/expanding-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/expanding-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/expanding-search.html)
 
-### 7. Search with filter tokens (`words-become-filters`)
+### 8. Scoped search (`choose-where-to-look`)
+
+Choose where to look, such as Orders or Items, right in the search field. Best for: Products with several big collections, folders or sites, for people who know which one they want. Avoid when: People often do not know where a thing is kept: search everything and group the results by kind.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/choose-where-to-look.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/choose-where-to-look.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/choose-where-to-look-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/choose-where-to-look.html)
+
+### 9. Search with filter tokens (`words-become-filters`)
 
 Type status:unpaid and it turns into a filter chip inside the search field. Best for: Staff who search the same records all day. Avoid when: People search once in a while. In the test: Works as plain search on day one and as exact filters later. The total above the table answers a question by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html)
 
-### 8. Find in page (`finds-in-place`)
+### 10. Advanced search form (`advanced-search-form`)
+
+A form with one field per fact: words, number, customer, date, amount. Best for: Archives, orders, cases, laws and libraries, for people who know several facts and need the one right record. Avoid when: Most people type two words and pick from the first five results. Offer it as a link beside the simple field, never instead of it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/advanced-search-form.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/advanced-search-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/advanced-search-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/advanced-search-form.html)
+
+### 11. Find in page (`finds-in-place`)
 
 Nothing is hidden: every match is marked, and arrows jump from one to the next. Best for: Long documents, price lists, contracts, logs and policies. Avoid when: People want a short list of matching records. In the test: Reassuring in a long page: nothing is hidden, and the row lights up where it stands, with its neighbours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/finds-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/finds-in-place.html)
@@ -90,6 +111,8 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next. 
 - An icon alone on a wide screen, where a field would fit
 - Listing records the person may not open, which gives away that they exist
 - A long pasted word in the message for no results that pushes the page sideways on a phone
+- A search that is limited to one place without saying so, next to the field and above the results
+- Recent searches that cannot be removed one by one, on a phone other people see
 
 ## Test results
 

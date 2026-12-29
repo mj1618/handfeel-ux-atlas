@@ -89,6 +89,7 @@ The card has the full width and the buttons share a row. The list fills the scre
 - [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md): A small question in the chat: allow this action once, always, or not at all.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [AI memory manager](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-memory-manager.md) in AI settings: A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 
 ## Tested by agents, not by people
 

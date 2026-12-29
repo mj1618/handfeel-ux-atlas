@@ -3,7 +3,7 @@
 
 A furnished room with numbers on it. Buy one thing in it, or all of them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md
 Rebuild it with the product's own components. 
 
 - Best for: Furniture, lighting, clothes and gifts: things that sell better together.
@@ -82,7 +82,7 @@ The picture runs from edge to edge with the sides cut off, and the dots move wit
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - Alternative to [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
 - Alternative to [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
-- Alternative to [Shop by need or room](https://mj1618.github.io/handfeel-ui-library/index/types/shop-category-pages/by-need-or-room.md) in Shop categories: menu and pages: Entrances such as "Too hot at night" or "Guest room" stand beside the usual groups.
+- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/product-video.md) in Product picture galleries: Short upright films of the product in use; choose a size and add it while you watch.
 
 ## Tested by agents, not by people
 

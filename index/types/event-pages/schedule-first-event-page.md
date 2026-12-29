@@ -103,6 +103,7 @@ No grid. A list by start time, with the time staying on top: title, speaker, roo
 - [Team and resource planners](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+- Alternative to [Speakers section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/people-on-stage.md) in Text and content sections on marketing pages: Everybody who speaks, with face, name and subject. Press one for their sessions.
 
 ## Tested by agents, not by people
 

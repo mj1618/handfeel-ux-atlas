@@ -3,7 +3,7 @@
  "name": "Checkboxes and switches",
  "section": "inputs",
  "job": "Let someone turn things on or off, or tick any number of choices.",
- "summary": "Checkboxes that wait for Save, switches that work at once, and four useful variations of the two.",
+ "summary": "Checkboxes that wait for Save, switches that work at once, and five useful variations of the two.",
  "usefulness": 92,
  "aka": [
   "checkbox",
@@ -26,7 +26,16 @@
   "snooze",
   "do not disturb",
   "none of the above",
-  "exclusive checkbox"
+  "exclusive checkbox",
+  "three-state switch",
+  "three-state toggle",
+  "tri-state toggle",
+  "triple switch",
+  "inherited setting",
+  "use default",
+  "yes no not set",
+  "allow ask block",
+  "override"
  ],
  "tags": [
   "settings",
@@ -54,6 +63,11 @@
    "if": "Turning it on raises two to four more questions",
    "use": "switch-opens-its-settings",
    "because": "Only people who need the questions see them"
+  },
+  {
+   "if": "A company, team or parent already has a setting, and this place may follow it or differ",
+   "use": "yes-no-or-inherited",
+   "because": "On, off and default are three different answers. A plain switch can show only two."
   },
   {
    "if": "It is meant to be temporary, and leaving it on would do harm",
@@ -116,6 +130,13 @@
     "3 to 7, plus None",
     "One each, none in one",
     "Not answered, None"
+   ],
+   "yes-no-or-inherited": [
+    "At once",
+    "No",
+    "Any, one row each",
+    "All to default, with undo",
+    "Default on, default off, not answered"
    ]
   }
  },
@@ -136,7 +157,8 @@
   "Counting disabled choices in the total, so all can never be reached",
   "Negative labels: Do not send emails takes two readings",
   "A disabled control without the reason next to it",
-  "A consent box that is ticked beforehand"
+  "A consent box that is ticked beforehand",
+  "A plain switch for a setting that can also be taken over from above: nobody sees whether off was chosen or inherited"
  ],
  "usedIn": [
   "settings-pages",
@@ -153,7 +175,9 @@
   "multi-selects",
   "segmented-controls",
   "bulk-actions",
-  "form-layouts"
+  "form-layouts",
+  "permissions",
+  "company-defaults"
  ],
  "sources": [
   {
@@ -228,6 +252,24 @@
    "publisher": "Slack",
    "howUsed": "Turning something off for a chosen time from a short list or a custom end, and resuming or changing it early",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "About permissions and security groups",
+   "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/security/about-permissions?view=azure-devops",
+   "product": "Azure DevOps",
+   "publisher": "Microsoft",
+   "howUsed": "Allow, Deny and Not set, each shown as set here or inherited, and an explicit value on a child replaces the inherited one. Basis for yes-no-or-inherited.",
+   "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Change site settings permissions",
+   "url": "https://support.google.com/chrome/answer/114662",
+   "product": "Chrome",
+   "publisher": "Google",
+   "howUsed": "A setting per site beside the setting for all sites, and permissions that are allowed, asked for or blocked.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -484,7 +526,7 @@
      "as": "alternative"
     },
     {
-     "ref": "segmented-controls/press-to-cycle",
+     "ref": "checkboxes-switches/yes-no-or-inherited",
      "as": "alternative"
     }
    ],
@@ -740,6 +782,131 @@
     442
    ],
    "previewPhone": "web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg"
+  },
+  {
+   "id": "yes-no-or-inherited",
+   "name": "Three-state switch",
+   "usefulness": 52,
+   "idea": "Three positions: On, Off, or Default, which follows the company’s setting.",
+   "bestFor": "Settings that exist on two levels: company and shop, team and person, all projects and this one. Also yes or no questions that may still be open.",
+   "avoidWhen": "There is no level above. Then the third position means nothing, and a plain switch is clearer.",
+   "tradeoffs": {
+    "gains": [
+     "You see whether a value was chosen here or taken over",
+     "A change for the whole company reaches everybody who follows it",
+     "No answer and no are told apart"
+    ],
+    "costs": [
+     "Three positions take more width than a switch",
+     "Default needs its value beside it, or people must look it up",
+     "Somebody has to explain that the same value can be set here and by default"
+    ]
+   },
+   "seenIn": [
+    "Azure DevOps permissions (Allow, Deny, Not set)",
+    "Chrome (settings for all sites, and per site)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Each row: the name of the setting, under it what is true and why, and at the end one track with three positions",
+     "Order: Default: on, On, Off. Default always carries the value it stands for",
+     "Set here is a filled position. Default is a plain raised one, so the exceptions stand out down the list",
+     "Above the list: the level being set (Fitzroy shop, Company) and Set 2 back to default",
+     "A setting the company has fixed: no control, a lock and Always on",
+     "Two relatives with the same track: Yes, No with nothing chosen yet; and Allow, Ask, Block"
+    ],
+    "flow": [
+     "Press Off. It works at once; the line under the name says Saved, then Set here. The company is on",
+     "Press Default to follow the company again",
+     "Go to Company and turn a setting on there: every shop on Default now says Default: on, and the others keep their own",
+     "Set 2 back to default clears all exceptions, with Undo"
+    ],
+    "behaviour": [
+     "Default is stored as nothing, not as a copy of today’s value. That is the whole point: it follows later changes",
+     "On stays On even when the company is on too. The line says so: Set here. The company is on too",
+     "The company level has plain switches, because nothing stands above it",
+     "With three levels, Default takes the nearest one that has a value and names it",
+     "Saving is shown only when it takes longer than a quarter of a second. A failed save goes back to the old position, says so and offers Try again",
+     "Yes or no question: nothing is chosen at first, the track is only an outline, and a count says 2 of 3 answered. Pressing the chosen answer again takes it back",
+     "Allow, Ask, Block: from open to closed, always in this order. Ask means a person decides each time"
+    ],
+    "states": [
+     "Default: two exceptions, two that follow, one fixed",
+     "All default: no exceptions, so nothing to set back",
+     "Company: the level above, with plain switches",
+     "Not saved: back to the old position, with Try again",
+     "Nothing answered: three open questions"
+    ],
+    "keyboard": [
+     "Tab: one stop per row, on the chosen position",
+     "Left and Right: move and choose",
+     "Space: choose when nothing is chosen yet",
+     "Delete: take back a yes or a no"
+    ],
+    "phone": "The track goes under the name and takes the full width, with positions 44 px high. The three positions stay in sight; no menu.",
+    "a11y": [
+     "Each track is a radio group with the name of the setting",
+     "Default says its value: Default: on",
+     "Saved. Payments: off, is announced",
+     "Chosen is shown by fill and edge, not by colour alone"
+    ],
+    "copy": [
+     "Default: on, not Inherit or Unset",
+     "Name the level: Same as the company",
+     "Set here. The company is on",
+     "The company does not let shops change this"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A row that opens a short list with three radio buttons: Default (on), On, Off."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A menu with the three values, Default first with its value in brackets."
+    },
+    {
+     "formFactor": "panel",
+     "ref": "",
+     "how": "A real switch with three positions: on, off and automatic."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A setting that is on, off or left out of the file."
+    }
+   ],
+   "alternatives": [
+    "checkboxes-switches/switch-saves-itself",
+    "segmented-controls",
+    "permissions/access-levels-by-area",
+    "permissions/grid-of-rights",
+    "permissions/autonomy-per-task"
+   ],
+   "states": [
+    "default",
+    "all-default",
+    "company",
+    "not-saved",
+    "nothing-answered"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/checkboxes-switches/yes-no-or-inherited.html",
+   "preview": "web/inputs/checkboxes-switches/previews/yes-no-or-inherited.jpg",
+   "previewSize": [
+    1120,
+    561
+   ],
+   "previewPhone": "web/inputs/checkboxes-switches/previews/yes-no-or-inherited-phone.jpg"
   },
   {
    "id": "on-for-a-while",
@@ -1003,7 +1170,7 @@
   "action-panels",
   "light-dark-switches",
   "device-permission-prompts",
-  "signature-fields"
+  "plugin-managers"
  ],
  "path": "web/inputs/checkboxes-switches",
  "doc": "index/types/checkboxes-switches.md",

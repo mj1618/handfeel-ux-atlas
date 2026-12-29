@@ -96,6 +96,8 @@ The window fills the screen up to 40 px below the top, and the page behind is di
 - [Docked support panel](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/side-panel-chat.md): Support opens as a column beside the page, so you follow steps while reading.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
+- Alternative to [Message us button](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
+- Alternative to [Choose a person or chat app](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/choose-person-or-chat-app.md) in Call bars, app badges and open-now marks: The corner button greets you, asks who you need, then which chat app to use.
 
 ## Tested by agents, not by people
 

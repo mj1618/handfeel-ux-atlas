@@ -89,8 +89,8 @@ Same order. The sentence and the buttons go under the bar. In the breakdown the 
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md) in Billing, payment methods and cancelling: The bill of the running month, item by item, with an estimate of where it will end.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - Alternative to [Meter bar with a limit](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-with-limit.md) in Meters and gauges: A bar fills towards a limit, words say how much is left, and it changes before it is full.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
 - Alternative to [Trial status in the sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/sidebar-trial-status.md) in Trial status and trial end: A small card in the menu shows the days left; press it to compare your use with the plans.
-- Alternative to [Segmented bar by kind](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/bar-in-parts.md) in Meters and gauges: One bar is split into what fills it, with free space at the end and a list below.
 
 ## Tested by agents, not by people
 

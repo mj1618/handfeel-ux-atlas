@@ -4,7 +4,7 @@
 Take away the last doubts before paying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: trust badges, trust signals, guarantee icons, USP bar, benefits bar, free shipping bar, icons with text, delivery and returns information, shipping policy, return policy, money-back guarantee, service promises, reassurance.
+7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: trust badges, trust signals, guarantee icons, USP bar, benefits bar, free shipping bar, icons with text, delivery and returns information, shipping policy, return policy, money-back guarantee, service promises, reassurance, payment icons, accepted payment methods, we accept, payment logos in footer, ways to pay, buy now pay later message, instalment message.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the service is why people choose you, or the terms need two sentences: **Promise grid section** (`promise-grid-section`). Each promise gets room for the condition and a figure that proves it.
 - If goods are large, dear or awkward to send back: **Delivery and returns accordion** (`delivery-returns-accordion`). It answers the real questions for this product, with the answer visible while closed.
 - If people stop at the phone number or the card: **Reassurance beside checkout fields** (`reassurance-at-checkout-fields`). One short reason under the field answers the worry where it starts.
+- If people ask "Can I pay with...?" or by instalments, before they fill a cart: **Ways to pay strip** (`ways-to-pay-strip`). The marks are found at a glance in the footer and at the total, and the amount per instalment stands beside the price.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Promises at the cart total | Above and below the total | What will it really cost? | Yes, for the whole cart | High | One line each | Medium |
 | Delivery and returns accordion | Product page, below | Exactly how does it work? | Yes | Medium: people look for it | Plenty: tables and steps | Medium |
 | Reassurance beside checkout fields | Under each checkout field | Why do you ask, is it safe? | Date only | High: read while typing | One short line | Low |
+| Ways to pay strip | Footer, under price and total | Can I pay my way? | The order total only | Medium: looked for on purpose | Limits in a dialog | Low |
 | Promise grid section | Home page, lower half | How do they treat customers? | No | Low: needs scrolling | Two sentences and a figure | Low |
 
 ## Options
@@ -54,7 +56,12 @@ Four questions about this product. The short answer shows even while they are cl
 One short reason under each field: why the phone, who sees the card, what you can undo. Best for: Any checkout that asks for a phone number or a card. Avoid when: You cannot keep what the line says, such as "no newsletter".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/reassurance-at-checkout-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/reassurance-at-checkout-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/reassurance-at-checkout-fields.html)
 
-### 6. Promise grid section (`promise-grid-section`)
+### 6. Ways to pay strip (`ways-to-pay-strip`)
+
+A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms. Best for: Shops with more than the usual card: instalments, invoice, bank transfer, or visitors from several countries. Avoid when: You take only cards. One line, "Pay by card, no fee", says it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/ways-to-pay-strip.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/ways-to-pay-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/ways-to-pay-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/ways-to-pay-strip.html)
+
+### 7. Promise grid section (`promise-grid-section`)
 
 A home page section: six promises with icon, heading, two sentences and a figure as proof. Best for: Shops that win by service, and dear goods from a shop nobody knows. Avoid when: The home page is mainly for people who know you and want products.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promise-grid-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/promise-grid-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/previews/promise-grid-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-promises/promise-grid-section.html)
@@ -71,9 +78,10 @@ A home page section: six promises with icon, heading, two sentences and a figure
 - Invented seals, awards or review scores.
 - Icons without words. A truck can mean delivery, free delivery or tracking.
 - Eight promises side by side. Then none is read.
+- Marks of ways to pay that are missing at the checkout for this order. Strike out what does not work, with the limit.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Payment fields](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Stock and delivery date messages](https://mj1618.github.io/handfeel-ui-library/index/types/stock-delivery-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=shop-promises. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.json

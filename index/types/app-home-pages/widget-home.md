@@ -3,7 +3,7 @@
 
 Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of content and people in different roles
@@ -79,6 +79,7 @@ One column: first the wide column, then the narrow one. Dates of tasks move unde
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
 
 ## Tested by agents, not by people
 

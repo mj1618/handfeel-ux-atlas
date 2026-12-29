@@ -3,7 +3,7 @@
 
 A short film and a turning view stand among the pictures, each clearly marked.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things that move, fold, light up or are seen from all sides.
@@ -83,3 +83,4 @@ Same order, edge to edge. The two buttons stay on the first picture. Turning tak
 
 - [360-degree spin](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/spin-360.md) in Product image zoom and size views: Drag sideways to turn the product and see it from every side.
 - [Main picture with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/main-picture-with-thumbnails.md): One large picture with small ones beside or below it; press a small one to change it.
+- Alternative to [Shoppable product video](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries/product-video.md): Short upright films of the product in use; choose a size and add it while you watch.

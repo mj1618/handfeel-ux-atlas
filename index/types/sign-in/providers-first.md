@@ -3,7 +3,7 @@
 
 Buttons to continue with an account you already have, with the last used one marked.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Consumer products, trials and communities, where joining has to cost nothing.
@@ -90,7 +90,8 @@ The same buttons over the full width. The provider often has its app on the phon
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
-- Alternative to [Share from a digital ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
+- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.
+- Alternative to [Account already exists](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/account-exists-already.md) in Sign-in messages: link sent, expired, locked, failed: Says this email signs in another way, takes you there, and can join both ways.
 
 ## Tested by agents, not by people
 

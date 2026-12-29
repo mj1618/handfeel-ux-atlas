@@ -89,6 +89,7 @@ One column with each list below its label. The summary comes after the times, an
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - Alternative to [Inactive seats clean-up](https://mj1618.github.io/handfeel-ui-library/index/types/seats-licences/inactive-seats.md) in Seats and licences: People who have not signed in for 60 days, with ask, keep and take back for each.
 - Alternative to [Access review](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
+- Alternative to [Emergency lock-down](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/emergency-lock-down.md) in Company security settings: One red button cuts a person’s devices, links, apps and keys at once.
 
 ## Tested by agents, not by people
 

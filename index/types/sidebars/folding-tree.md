@@ -3,7 +3,7 @@
 
 Sections open in place to show the pages inside them, up to three levels deep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md
 Rebuild it with the product's own components. 
 
 - Best for: Pages that really sit inside each other: types in categories, pages in projects, accounts in regions.

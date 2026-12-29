@@ -98,8 +98,8 @@ One column: title, day, start and end side by side, the rest, and people last. C
 - [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 - Alternative to [Add to calendar button](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/add-to-calendar.md) in Event pages: One button opens a short menu: your web calendar, a calendar file, or follow all dates.
+- Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.
 - Alternative to [Reminder schedule](https://mj1618.github.io/handfeel-ui-library/index/types/reminders/several-before-a-date.md) in Reminders and appointment reminders: Set once: a week before by email, a day before by text, an hour before in the app.
-- Alternative to [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/repeats-as-dates.md): Set how often it repeats and see every real date beside it. Fix the odd one right there.
 
 ## Tested by agents, not by people
 

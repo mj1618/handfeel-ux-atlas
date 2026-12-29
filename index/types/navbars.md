@@ -3,8 +3,8 @@
 
 See where you are and get to the main pages, search and your account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: navbars/utility-bar-on-top.
-8 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, dropdown navbar, site header, app bar, top bar, priority navigation, sticky header, utility bar, utility navigation, top strip, secondary navigation, eyebrow bar, service navigation.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: navbars/utility-bar-on-top, navbars/hides-going-down.
+9 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: top nav, header, navigation bar, mega menu, dropdown navbar, site header, app bar, top bar, priority navigation, sticky header, utility bar, utility navigation, top strip, secondary navigation, eyebrow bar, service navigation, auto-hide header, hide on scroll, headroom, floating header, smart sticky header.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,7 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your tool has several areas, each with its own pages: **Two-row navbar** (`two-rows`). You see both levels all the time: the area and its pages.
 - If visitors also look for help, a phone number, their language or account: **Utility bar above the menu** (`utility-bar-on-top`). Those stay in sight on every page, and the main menu keeps its room for pages.
 - If you have seven to twelve links that form no groups, or the width changes a lot: **Priority-plus navbar** (`keeps-the-important`). The bar shows as many links as fit, and you choose which ones go first.
-- If the page is a long read: **Shrinking sticky navbar** (`slims-down`). The bar gets out of the way while people read.
+- If people scroll long lists or feeds, above all on a phone: **Hide-on-scroll navbar** (`hides-going-down`). The page gets the whole screen, and the menu is a small move up away.
+- If the page is a long read with one main action: **Shrinking sticky navbar** (`slims-down`). A slim line keeps the title and the button in view while people read.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Search-centred navbar | Any number, by typing | Search and 2 or 3 links | 1, after typing | 64 px, 112 on a phone | Search field on its own row | In the menu only |
 | Two-row navbar | 6 areas, 7 pages each | All areas, pages of this one | 1, or 2 across areas | 96 px, 48 after scrolling | Area menu and scrolling tabs | Always |
 | Utility bar above the menu | 4 on top, 6 below | Both rows until you scroll | 2 | 96 px, 60 after scrolling | Menu, with the extras last | Only if it is Orders |
+| Hide-on-scroll navbar | 3 to 6 | All, except while scrolling down | 2 | 60 px, none going down | Same, with a Menu button | In the menu only |
 | Priority-plus navbar | 5 to 12 | As many as fit | 1, or 2 under More | 56 px | 2 or 3 links and More | Always |
 | Shrinking sticky navbar | 3 to 6 | All, except while scrolling down | 2 | 72 px, 44 while reading | Title, button and menu while reading | Yes, as a title while scrolling |
 
@@ -63,12 +65,17 @@ Areas of the product in the top row, pages of the chosen area below it. Best for
 A thin row on top holds help, phone, language and account; the main menu sits below it. Best for: Shops, banks, insurers, councils and schools whose visitors look for a phone number, a language or their account. Avoid when: You have one or two such links: put them at the right end of a simple navbar. In a tool for daily work the row only costs height.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/utility-bar-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/utility-bar-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/utility-bar-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/utility-bar-on-top.html)
 
-### 7. Priority-plus navbar (`keeps-the-important`)
+### 7. Hide-on-scroll navbar (`hides-going-down`)
+
+The bar slides away as you scroll down and is back as soon as you scroll up. Best for: Long lists, feeds, product pages and articles, above all on phones, where 60 px of bar is a tenth of the screen. Avoid when: People use the bar all the time, such as the areas of a work tool or a search field. Then let it stay.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/hides-going-down.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/hides-going-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/hides-going-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/hides-going-down.html)
+
+### 8. Priority-plus navbar (`keeps-the-important`)
 
 Links that do not fit move into a More menu, least used first. Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations. Avoid when: There are fewer than five links, or nearly everybody is on a phone. In the test: A simple navbar that copes with any width. The current page is always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html)
 
-### 8. Shrinking sticky navbar (`slims-down`)
+### 9. Shrinking sticky navbar (`slims-down`)
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. Take page-headers/shrinks-and-stays when the title and button of one page must stay; this one when the menu of the whole site must stay in reach. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html)

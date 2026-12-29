@@ -78,3 +78,4 @@ Same size. When the name is long the label goes to the next line and is never cu
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
 - Alternative to [Product badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays/product-badges.md) in Prices and sale badges: One word on the picture: Sale, New, Bestseller or Sold out. Never two.
 - Alternative to [Unread dot](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges/unread-dot.md): A plain dot: something is new here, no number and no hurry.
+- Alternative to [Labs and beta features](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/beta-features.md) in Plugins, modules and beta features: Unfinished functions with a switch, what is still missing, and a button to give feedback.

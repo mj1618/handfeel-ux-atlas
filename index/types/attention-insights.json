@@ -3,7 +3,7 @@
  "name": "To-do cards and insights",
  "section": "dashboards",
  "job": "Tell people the few things worth doing or knowing, and let them act right there.",
- "summary": "Suggested next steps, unusual figures, ranked ideas, late customers and work to automate.",
+ "summary": "Suggested next steps, unusual figures, ranked ideas, late customers, predictions and work to automate.",
  "usefulness": 64,
  "aka": [
   "insights",
@@ -20,7 +20,16 @@
   "automation suggestions",
   "contextual recommendation",
   "win-back list",
-  "at-risk customers"
+  "at-risk customers",
+  "prediction",
+  "lead score",
+  "risk score",
+  "churn prediction",
+  "health score",
+  "AI score",
+  "score breakdown",
+  "why this score",
+  "likelihood to buy"
  ],
  "tags": [
   "suggestions",
@@ -29,7 +38,9 @@
   "anomaly",
   "automation",
   "retention",
-  "advice"
+  "advice",
+  "prediction",
+  "score"
  ],
  "decide": [
   {
@@ -66,6 +77,11 @@
    "if": "The same small, safe actions are approved every day",
    "use": "runs-unless-stopped",
    "because": "People only press for the exceptions."
+  },
+  {
+   "if": "You can estimate what a customer, deal or invoice will do, and somebody decides what to do about it",
+   "use": "prediction-with-reasons",
+   "because": "The reasons can be checked one by one, and people see how often such a guess was right."
   }
  ],
  "compare": {
@@ -133,6 +149,14 @@
     "Medium: small and capped",
     "Clear rules, amount limits",
     "Yes, action by action"
+   ],
+   "prediction-with-reasons": [
+    "A guess about one record",
+    "Read why, then act or correct",
+    "The score goes on changing",
+    "High: people are judged by it",
+    "A year of known outcomes",
+    "Yes, how often it came true"
    ]
   }
  },
@@ -156,7 +180,8 @@
   "A button that only opens another page. Prepare the message, the price or the rule, so that accepting finishes it.",
   "New cards sliding in under the pointer after an answer, so the second press of a double-click hits the next one.",
   "Advice with no memory. Keep a short list of what was decided and what came of it: without it nobody can tell good advice from noise.",
-  "Undo on something that already left. Hold a message for some seconds with Stop it, and after that offer nothing."
+  "Undo on something that already left. Hold a message for some seconds with Stop it, and after that offer nothing.",
+  "A score without its reasons, or without how often such scores came true. People then trust it too much or not at all."
  ],
  "usedIn": [
   "dashboards",
@@ -302,6 +327,32 @@
    "publisher": "Google",
    "howUsed": "The closest thing to runs-unless-stopped: chosen kinds of recommendation are applied automatically, with a queue of what will run on a given day and a history.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Prioritize leads with predictive lead scoring",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/sales/work-predictive-lead-scoring",
+   "publisher": "Microsoft",
+   "howUsed": "A score from 1 to 100 with a grade, a trend against the score before, the top reasons behind it, and “Not enough info”. Basis for prediction-with-reasons.",
+   "accessed": "2026-12-29",
+   "verified": true,
+   "product": "Dynamics 365 Sales"
+  },
+  {
+   "title": "Overview of the lead scoring tool",
+   "url": "https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool",
+   "publisher": "HubSpot",
+   "howUsed": "Scores on contacts, companies and deals, made of points for what they did and who they are. Informed the sum of points.",
+   "accessed": "2026-12-29",
+   "verified": true,
+   "product": "HubSpot"
+  },
+  {
+   "title": "Explainability + Trust",
+   "url": "https://pair.withgoogle.com/chapter/explainability-trust/",
+   "publisher": "Google PAIR",
+   "howUsed": "How to show confidence so that people neither trust a guess too much nor too little. Informed “How sure” as a count of past cases.",
+   "accessed": "2026-12-29",
    "verified": true
   }
  ],
@@ -578,6 +629,10 @@
    "linkedFrom": [
     {
      "ref": "attention-insights/gone-quiet",
+     "as": "alternative"
+    },
+    {
+     "ref": "attention-insights/prediction-with-reasons",
      "as": "alternative"
     },
     {
@@ -995,11 +1050,11 @@
      "as": "alternative"
     },
     {
-     "ref": "funnel-retention-charts/retention-cohort-table",
+     "ref": "attention-insights/prediction-with-reasons",
      "as": "alternative"
     },
     {
-     "ref": "alert-watch/did-not-happen",
+     "ref": "funnel-retention-charts/retention-cohort-table",
      "as": "alternative"
     }
    ],
@@ -1010,6 +1065,146 @@
     626
    ],
    "previewPhone": "web/dashboards/attention-insights/previews/gone-quiet-phone.jpg"
+  },
+  {
+   "id": "prediction-with-reasons",
+   "name": "Prediction with its reasons",
+   "usefulness": 43,
+   "idea": "A score for a record, with the reasons that raise or lower it and how often such guesses came true.",
+   "bestFor": "Leads, renewals, late payments and missed appointments, with some hundred past cases to learn from",
+   "avoidWhen": "A simple rule says the same (gone-quiet), or the guess decides about a person without anybody looking",
+   "tradeoffs": {
+    "gains": [
+     "Shows where to look first in a long list",
+     "Each reason leads to the records behind it",
+     "A person can overrule it, and that is kept"
+    ],
+    "costs": [
+     "A number looks more exact than it is",
+     "Needs enough past cases, and a check whether it still holds",
+     "Reasons that go together are easily read as causes"
+    ]
+   },
+   "seenIn": [
+    "Dynamics 365 Sales (lead score, grade, trend and top reasons)",
+    "HubSpot (scores made of points)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of records: name, a word (High, Medium, Low), the score, and the trend in words. Highest first",
+     "Card of one record: name, the score of 100 with its word, a scale with the limits of the three words, the last three months",
+     "Why: a small sum. The average customer’s score, then each reason with a bar and its points, then the score",
+     "How sure: a word and a count of past cases, “36 of the last 50 left. 14 stayed.”",
+     "One act, then “This is wrong”. Last a line that says what data was used and what was not"
+    ],
+    "flow": [
+     "Look down the list for High and for a trend that goes up",
+     "Choose a record: the card shows why",
+     "Press a reason: the bookings, mails or payments behind it open under it",
+     "Act: “Plan a call with Salma”",
+     "Or press “This is wrong” and say why. The guess is set aside until a date, and the list says “Set aside by you”",
+     "Undo brings it back"
+    ],
+    "behaviour": [
+     "The points of the reasons and the average add up to the score exactly. If the model cannot be split like that, show the order of the reasons without numbers",
+     "3 to 5 reasons, biggest first, those that lower the score too. The rest is one line, “Other things”",
+     "Bars to the right raise the score, bars to the left lower it. Filled and outlined, so it works without colour",
+     "Low is under 35, Medium under 60, High from 60 on. The limits are the same everywhere and are drawn on the scale",
+     "A change under 3 points is “About the same”",
+     "How sure comes from what happened after earlier scores of the same height, counted again every month",
+     "No score before there is enough to compare. Say what is missing and when it will be there",
+     "Only High has colour. A low score is not praised",
+     "A correction by a person counts more than the guess and is not overwritten by the next run",
+     "Say what is not used: name, address, suburb. Never use what people cannot change or what the law forbids",
+     "Updated every night; if that failed, the old one stays with its date"
+    ],
+    "states": [
+     "High, medium, low: word, scale, reasons, how sure",
+     "Reason opened: its records",
+     "Set aside: who said why, until when, Undo",
+     "Not enough data: what is known and what is missing",
+     "Out of date: “This guess is from 21 December”"
+    ],
+    "keyboard": [
+     "Tab through the records, Enter shows the card",
+     "Tab to a reason, Enter opens and closes it",
+     "Enter on “This is wrong” opens the menu, arrow keys choose, Escape closes"
+    ],
+    "phone": "The list fills the screen; a record opens on its own page with “All customers” to go back. The bars go under the words, and the numbers stay at the right edge.",
+    "a11y": [
+     "The scale is one picture with a text: “78 of 100. Low is under 35, high is 60 and more”",
+     "Each reason is a button that says “raises it by 24” or “lowers it by 6”",
+     "The chosen record has aria-current",
+     "Setting aside is announced with its date"
+    ],
+    "copy": [
+     "“High chance of leaving”, not “At risk” or “Churn: 0.78”",
+     "Reasons are facts with a number: “Skipped 3 of the last 5 cleans”",
+     "How sure as people counted: “36 of 50 left”, not “72% confidence”",
+     "“These are things that went together, not proven causes.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list with word and trend; the card on its own page, with Call as the act"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List and card side by side"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Once a week the three that rose most, each with its first reason"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Nothing. A guess is not a reason to tap somebody on the wrist"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Tide Street Dental may leave: they skipped three of five cleans.” Reason first, no number"
+    }
+   ],
+   "alternatives": [
+    "gone-quiet",
+    "on-the-record",
+    "speaks-when-it-shifts",
+    "triage-queues/why-its-here",
+    "customer-profiles/customer-profile-with-highlights"
+   ],
+   "states": [
+    "default",
+    "reason-open",
+    "low",
+    "set-aside",
+    "not-enough-data",
+    "out-of-date"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "crm",
+    "commerce",
+    "accounting",
+    "booking",
+    "health",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/attention-insights/prediction-with-reasons.html",
+   "preview": "web/dashboards/attention-insights/previews/prediction-with-reasons.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/dashboards/attention-insights/previews/prediction-with-reasons-phone.jpg"
   },
   {
    "id": "work-still-by-hand",

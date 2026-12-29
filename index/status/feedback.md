@@ -65,9 +65,9 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Read-only notice `read-only-notice` | component | 50 | built | `read-only-forms` | 4 of 5 | Says why this cannot be edited now and what to do |
 | Out of date notice `stale-data` | component | 50 | built | `content-freshness` | 2 of 4 | What you see is old or has changed, with a refresh |
 | Deadline warning `deadline-warning` | component | 49 | reviewed | `banners` | 3 of 4 | Something must be done before a date |
-| Technical details of an error `error-details` | component | 49 | mapped |  | 0 of 3 | Code and facts to copy when asking for help |
+| Technical details of an error `error-details` | component | 49 | built | `result-messages` | 1 of 3 | Code and facts to copy when asking for help |
 | Expandable alert `expandable-alert` | component | 49 | reviewed | `inline-messages` | 1 of 1 | Short message with the full list or text behind a press |
-| Blocking wait `busy-dialog` | component | 48 | mapped |  | 0 of 3 | Stops the screen until a job is done |
+| Blocking wait `busy-dialog` | component | 48 | built | `result-messages` | 2 of 3 | Stops the screen until a job is done |
 | Countdown `countdown` | element | 48 | built | `countdowns` | 4 of 7 | Time left until a moment |
 | Status change message `status-change-message` | component | 48 | reviewed | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
 | Processing page `waiting-page` | page | 48 | reviewed | `loading` | 2 of 3 | Holds people while a check or payment runs |
@@ -77,12 +77,12 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Progress toast `progress-toast` | component | 46 | reviewed | `toasts` | 1 of 2 | One message goes from working to done or failed |
 | Alert and alarm list `alert-list` | screen | 45 | reviewed | `alert-watch` `notification-centres-on-panel` | 3 of 4 | Open problems by priority, to take on and solve |
 | All caught up `all-done` | component | 45 | reviewed | `empty-states` | 1 of 5 | Says there is nothing left to do |
-| Celebration `celebration` | component | 44 | mapped |  | 0 of 4 | Marks a goal reached or a job finished with some joy |
+| Celebration `celebration` | component | 44 | built | `result-messages` | 3 of 4 | Marks a goal reached or a job finished with some joy |
 | Error log with fixes `error-log` | screen | 44 | reviewed | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
-| Explained word `glossary-term` | element | 44 | mapped |  | 0 of 11 | A term in the text opens its meaning in place |
+| Explained word `glossary-term` | element | 44 | built | `names-ids-in-text` | 4 of 11 | A term in the text opens its meaning in place |
 | Suggested next step `nudge` | component | 44 | reviewed | `attention-insights` | 1 of 3 | Points at the most useful thing to do now |
 | Offline drafts `offline-drafts` | screen | 44 | mapped |  | 0 of 0 | Keeps work made without signal and sends later |
-| Large result panel `result-panel` | component | 44 | mapped |  | 0 of 2 | Coloured box with the main outcome on top of a page |
+| Large result panel `result-panel` | component | 44 | built | `result-messages` | 1 of 2 | Coloured box with the main outcome on top of a page |
 | Sign in to see this `sign-in-needed` | page | 44 | built | `sign-in-walls` | 3 of 3 | The page exists, but you have to be signed in |
 | Undo history list `undo-history` | component | 44 | mapped |  | 2 of 6 | Every step taken, to go back to any; saved versions exist, session steps do not |
 | Help menu `help-menu` | component | 43 | built | `help-blocks` | 1 of 3 | One menu to docs, support, shortcuts and what is new |

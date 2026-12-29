@@ -87,6 +87,7 @@ Text on top, the two buttons under each other over the full width, about 200 px 
 - [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
 - [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+- Alternative to [Language choice as the first screen](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
 
 ## Tested by agents, not by people
 

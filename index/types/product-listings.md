@@ -3,8 +3,8 @@
 
 Let shoppers get from many products to the few worth opening or buying.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: product-listings/deliver-to-bar.
+10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: product listing page, PLP, category page, collection page, product grid, catalogue, catalog page, shop filters, faceted navigation, product finder, quick order, shop the look, online menu, guided selling, bulk order form, lookbook, quick shop, shop by vehicle, year make model search, fitment finder, parts finder, my garage, find ink for my printer, compatible products, deliver to, delivery location selector, ship-to bar, postcode checker, delivery area check, location selector.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If trade customers arrive with a list of codes: **Quick order form** (`by-code-and-amount`). Typing or pasting forty lines is faster than any page with pictures.
 - If things sell better together: furniture, lighting, clothes or gifts: **Shop the look page** (`shop-the-look-page`). One picture shows what goes with what, and people buy one piece or the whole set. It shows only a small part of the range, so keep a list beside it.
 - If size decides and pictures mislead: lamps, furniture, plants or luggage: **Size line-up** (`size-line-up`). All products stand at one scale, so people see what fits their space. Put it beside a normal grid.
+- If stock, days or prices depend on where the customer is: **Deliver-to bar** (`deliver-to-bar`). The place is set once in the header, and every product then shows a day that is true. It goes on top of any of the other lists.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Product list with specs | Numbers, side by side | 7 to 9 | From the comparison | 20 to thousands | Rows with three facts | Every fact, for every product |
 | Shop by what you own | The thing you own | 4 to 8, only what fits | Yes, on the card | 50 to thousands | Rows, each says it fits | High: what fits what |
 | Menu with sticky categories | Scrolling and jumping | 6 | Yes, in a sheet | 10 to 60 | Made for it | Good group names |
+| Deliver-to bar | Your place, then the day | 4 to 8 | No, product page first | 20 to thousands | Good, place in its own line | High: stock and days per area |
 | Product finder quiz | Answers to questions | 3 suggestions | Yes, from the result | 20 to 500 | Very good, big answers | High: rules per answer |
 | Quick order form | Code or name | None until typed | Yes, many lines | Any, if codes are known | Works, better at a desk | Low |
 | Shop the look page | A room you like | 2 or 3 in place | Yes, one or all | 5 to 30 looks | Good, picture then list | High: photos and stock |
@@ -60,22 +62,27 @@ Say once which lamp, car or printer you have. Every list then shows what fits it
 Everything on one page in groups. A bar of group names stays on top and jumps. Best for: Restaurants, cafes, services and small shops with up to about 60 things. Avoid when: There are hundreds of products, or more than about nine groups. In the test: One page and nothing hidden. The number on the plus says at once what is in the basket.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/menu-with-sticky-categories.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/menu-with-sticky-categories-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/menu-with-sticky-categories.html)
 
-### 6. Product finder quiz (`help-me-choose`)
+### 6. Deliver-to bar (`deliver-to-bar`)
+
+The header says where you are; every product shows the day it can be there, or that it cannot. Best for: Large or fresh goods, several store rooms, big countries: wherever the day and the cost depend on the address. Avoid when: Everything goes everywhere in the same few days for the same price. Then one line beside the buy button is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/deliver-to-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/deliver-to-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/deliver-to-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/deliver-to-bar.html)
+
+### 7. Product finder quiz (`help-me-choose`)
 
 Three questions in plain words, then three products, each with its reasons. Best for: Buyers who do not know the terms: lighting, mattresses, skin care, laptops, plans, insurance. Avoid when: Most visitors are regulars, or your products hardly differ. In the test: Like a good shop assistant: three questions, then three lamps with the reason and the catch of each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/help-me-choose.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/help-me-choose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/help-me-choose.html)
 
-### 7. Quick order form (`by-code-and-amount`)
+### 8. Quick order form (`by-code-and-amount`)
 
 Type a code and a quantity per line, paste a list, or load an earlier order. Best for: Wholesale and trade customers who order often and know the codes. Avoid when: Private shoppers, or a range without codes that people use. In the test: Hands stay on the keys: type, Enter, number, Enter. Errors are found per line and say what to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/by-code-and-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/by-code-and-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/by-code-and-amount.html)
 
-### 8. Shop the look page (`shop-the-look-page`)
+### 9. Shop the look page (`shop-the-look-page`)
 
 A furnished room with numbers on it. Buy one thing in it, or all of them. Best for: Furniture, lighting, clothes and gifts: things that sell better together. Avoid when: Spare parts and other goods bought for a purpose, or when you cannot keep pictures current. In the test: Pleasant to look at and quick to buy from, as long as one of the rooms is yours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/shop-the-look-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/shop-the-look-page.html)
 
-### 9. Size line-up (`size-line-up`)
+### 10. Size line-up (`size-line-up`)
 
 New idea, not seen in a product yet. All products at one scale on a ruled shelf. Set your space to see what fits. Best for: Lamps, furniture, plants, luggage, screens and bags, where size decides and pictures mislead. Avoid when: Size does not matter, sizes differ a hundredfold, or you have no cut-out pictures and exact measurements. In the test: The only one that answers "what fits in 32 cm?" exactly, and you see how much room is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/size-line-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/size-line-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/previews/size-line-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/product-listings/size-line-up.html)
@@ -95,6 +102,8 @@ New idea, not seen in a product yet. All products at one scale on a ruled shelf.
 - A quiz or a full-screen filter sheet that ignores the browser's Back button. One press and all answers are gone.
 - "Fits" on a product nobody has checked. Keep three answers: fits, does not fit, not known, and say what to measure for the third.
 - A saved car or printer that silently hides products months later. Name it above the list, with one press to show everything.
+- A guessed place that is shown as a fact. Say that it is a guess, and let people correct it in one press.
+- Asking for the postcode in a window over the shop before anything can be seen.
 
 ## Test results
 
@@ -132,6 +141,6 @@ Goals:
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Sorting a list](https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Shop promises: delivery, returns, warranty](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Sorting a list](https://mj1618.github.io/handfeel-ui-library/index/types/sorting.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=product-listings. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.json

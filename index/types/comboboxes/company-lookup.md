@@ -3,7 +3,7 @@
 
 Pick a company from the public register; its number and address fill in.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: New business customers, suppliers and company sign-ups where legal details matter
@@ -96,6 +96,7 @@ The search opens as a full screen: back arrow, text box, both groups, then “En
 - phone: Full-screen search with both groups, then the card in the page. Built into this option.
 - tablet: Same as desktop. At a front desk, photographing a business card can type the name for you; the choice stays with the person.
 - voice: “Greenleaf Catering in Perth, or Greenleaf Catering Services in Melbourne?” Then read back the last three digits of the number.
+- Equivalent to [Business and tax number field](https://mj1618.github.io/handfeel-ui-library/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN and expiry date fields: Type a company number and the register shows whose it is and fills the name.
 
 ## Also consider
 

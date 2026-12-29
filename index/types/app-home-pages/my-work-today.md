@@ -3,7 +3,7 @@
 
 Lists your late tasks, today’s tasks and your meetings in the order of the day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who are given tasks with dates by a team or a process
@@ -94,8 +94,8 @@ One column. The time column is 68 px, dates lose the weekday, and the line with 
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md): Lists what you started and never finished, and what each thing still needs.
 - Alternative to [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/greeting-and-agenda.md): Says good morning, gives the day in three figures, then your hours and tasks.
 - Alternative to [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
-- Alternative to [Hub with live figures](https://mj1618.github.io/handfeel-ui-library/index/types/section-landing-pages/hub-with-live-figures.md) in Section landing pages: Each part of the area shows its figure and what waits there, and leads to it.
 
 ## Tested by agents, not by people
 

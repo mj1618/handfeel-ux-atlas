@@ -86,6 +86,7 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 - Alternative to [Inline select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
 - Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
 
 ## Tested by agents, not by people
 

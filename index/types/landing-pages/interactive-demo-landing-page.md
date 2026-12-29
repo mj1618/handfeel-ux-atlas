@@ -100,6 +100,7 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
 - Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
 - Alternative to [Dark product landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/dark-product-landing-page.md) in Landing page designs: A near-black page where the live product is the only light: fine lines, small type, one big headline.
+- Alternative to [AI product website](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/ai-product-website.md) in Solution pages: Try the AI on the first screen, then see examples, what it gets wrong, tests and prices.
 
 ## Tested by agents, not by people
 

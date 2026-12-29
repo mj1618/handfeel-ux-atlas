@@ -3,7 +3,7 @@
 
 Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams growing out of manual work, in products that already have rules or automations

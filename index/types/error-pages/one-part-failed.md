@@ -84,6 +84,8 @@ Blocks stand one under the other in the usual order. A failed block shrinks to i
 - [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
+- Alternative to [Technical details of an error](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/error-details.md) in Results, celebrations and error details: Plain words first. The code, time and version are folded below, with one button to copy them.
 
 ## Tested by agents, not by people
 

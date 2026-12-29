@@ -87,7 +87,7 @@ Search over the full width, the menus below it. Each entry has name and time on 
 - [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Activity history with delete](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/activity-history.md) in Privacy settings and data requests: What was recorded, day by day. Delete one entry, a day or a period, or pause it.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
-- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+- Alternative to [Sign-in log with risk](https://mj1618.github.io/handfeel-ui-library/index/types/security-settings/sign-in-log-with-risk.md) in Company security settings: Everyone’s sign-ins in a table. Odd ones are marked, and open with the reasons.
 
 ## Tested by agents, not by people
 

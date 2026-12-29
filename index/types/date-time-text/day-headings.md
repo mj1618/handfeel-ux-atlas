@@ -76,3 +76,4 @@ The same. The time column is 64 px, and the heading sticks under the page’s ow
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - Alternative to [Exact date and time](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/exact-date-time.md): The date itself, such as 12 Nov 2026, 9:05 am, written the way the reader’s language does.
+- Alternative to [Date tile](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/date-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: The day large, the month small, in a box like a calendar leaf.

@@ -97,6 +97,7 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 - [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
 - Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/upcoming-events-section.md) in Event listing pages: The next three events as rows on your home page, with place, ticket button and a link to all.
+- Alternative to [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ui-library/index/types/group-bookings/class-timetable.md) in Classes and guest lists: A week of days on top, the classes of one day below, each with places left and one button.
 - Alternative to [Timed entry tickets](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/date-and-time-first.md) in Ticket type and quantity pickers: Choose the day, then an entry time with places left, then how many people.
 
 ## Tested by agents, not by people

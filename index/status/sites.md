@@ -109,37 +109,37 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Waitlist page `waitlist-page` | page | 50 | reviewed | `landing-pages` | 1 of 6 | Leave an address and get a place in the queue |
 | Before you start page `form-start-page` | page | 49 | reviewed | `landing-pages` | 2 of 6 | Say who a form is for, what is needed and how long it takes |
 | Free tool page `free-tool-page` | page | 49 | mapped |  | 0 of 4 | One small useful tool that also brings visitors |
-| Large text statement `large-statement` | section | 49 | mapped |  | 0 of 3 | One strong sentence that fills a band |
-| Message us button `message-us-button` | component | 49 | mapped |  | 0 of 6 | Opens a chat app with the firm |
-| Packages section `packages-section` | section | 49 | mapped |  | 2 of 3 | A few fixed bundles of a service, with what each contains |
+| Large text statement `large-statement` | section | 49 | built | `content-sections` | 1 of 3 | One strong sentence that fills a band |
+| Message us button `message-us-button` | component | 49 | built | `quick-contact-marks` | 2 of 6 | Opens a chat app with the firm |
+| Packages section `packages-section` | section | 49 | reviewed | `services-pages` `plan-pickers` | 3 of 3 | A few fixed bundles of a service, with what each contains |
 | Resource library page `resource-library-page` | page | 49 | reviewed | `blog-index-pages` | 1 of 3 | Guides, films and reports to find by format and topic |
-| Avatar stack with count `social-proof-counter` | component | 49 | mapped |  | 0 of 3 | Faces and a number that say others joined already |
-| Solution page `solution-page` | page | 49 | mapped |  | 0 of 4 | The offer told for one trade, team or use |
-| Summary box `summary-box` | component | 49 | mapped |  | 1 of 6 | Main points at the start of a long page |
+| Avatar stack with count `social-proof-counter` | component | 49 | built | `proof-sections` | 1 of 3 | Faces and a number that say others joined already |
+| Solution page `solution-page` | page | 49 | built | `solution-pages` | 3 of 4 | The offer told for one trade, team or use |
+| Summary box `summary-box` | component | 49 | built | `article-parts` | 2 of 6 | Main points at the start of a long page |
 | Call button `click-to-call` | component | 48 | built | `phone-main-actions` `text-links` | 0 of 2 | Starts a phone call |
 | Comparison page with a rival `compare-page` | page | 48 | reviewed | `comparisons` | 2 of 3 | Honest look at us against one named other |
 | Free guide section `lead-magnet-section` | section | 48 | reviewed | `landing-pages` | 1 of 6 | A file or checklist in return for an email address |
-| Security and trust section `security-section` | section | 48 | mapped |  | 0 of 3 | How data is kept safe, with marks and papers |
+| Security and trust section `security-section` | section | 48 | built | `proof-sections` | 1 of 3 | How data is kept safe, with marks and papers |
 | Professional's profile page `staff-profile-page` | page | 48 | mapped |  | 0 of 4 | One doctor, lawyer or agent: training, cases, next times |
 | Device mockup `device-mockup` | component | 47 | mapped |  | 1 of 4 | A screenshot inside a drawn phone, browser or laptop |
-| Problem and solution section `problem-solution-section` | section | 47 | mapped |  | 0 of 3 | Names the trouble first, then the answer |
+| Problem and solution section `problem-solution-section` | section | 47 | built | `content-sections` | 1 of 3 | Names the trouble first, then the answer |
 | Signed-out version of a page `signed-out-preview` | page | 47 | built | `sign-in-walls` | 2 of 2 | The same page for people without an account, with a reason to join |
 | One-job tool page `tool-pages` | page | 47 | mapped |  | 0 of 4 | Put something in, get the result, no account |
 | Agency website `agency-website` | page | 46 | reviewed | `portfolio-pages` | 1 of 3 | Whole site: work, services, clients and a brief |
-| AI product website `ai-product-website` | page | 46 | mapped |  | 1 of 3 | Whole site: what the AI does, a try, limits and prices |
+| AI product website `ai-product-website` | page | 46 | built | `solution-pages` | 1 of 3 | Whole site: what the AI does, a try, limits and prices |
 | Download page `download-page` | page | 46 | mapped |  | 1 of 6 | The right file for this device, others below |
 | HR screens `hr-screen` | screen | 46 | built | `hr-screen` | 6 of 6 | Whole screens for staff, managers and HR |
 | Country and language suggestion `language-region-redirect` | component | 46 | reviewed | `language-region-pickers` | 1 of 3 | Offers the right country site to a visitor from elsewhere |
 | Link in bio page `link-in-bio-page` | page | 46 | reviewed | `public-profile-pages` | 1 of 6 | One small page with all links of a person or shop |
 | News website `news-website` | page | 46 | reviewed | `blog-index-pages` | 2 of 5 | Whole site: top stories, topics, live news |
-| Open now badge `open-now-badge` | component | 46 | mapped |  | 0 of 0 | Shows open, live or free at a glance |
+| Open now badge `open-now-badge` | component | 46 | built | `quick-contact-marks` | 1 of 1 | Shows open, live or free at a glance |
 | Portfolio page `portfolio-page` | page | 46 | reviewed | `portfolio-pages` `portfolio-designs` | 10 of 11 | Projects of a person or studio to look through |
 | Refer a friend page `refer-a-friend-page` | page | 46 | built | `rewards-referrals` | 1 of 2 | What both people receive, and the link to send |
-| Resources section `resources-section` | section | 46 | mapped |  | 0 of 3 | Guides, films and papers to go on with |
+| Resources section `resources-section` | section | 46 | built | `content-sections` | 1 of 3 | Guides, films and papers to go on with |
 | Restaurant website `restaurant-website` | page | 46 | built | `restaurant-page-designs` | 3 of 5 | Whole site: menu, table booking, place |
-| Review score badge `review-score-badge` | component | 46 | mapped |  | 0 of 5 | Average score and count from an outside review site |
+| Review score badge `review-score-badge` | component | 46 | built | `proof-sections` | 1 of 5 | Average score and count from an outside review site |
 | ROI and savings calculator `roi-calculator` | component | 46 | reviewed | `checkers-calculators` | 2 of 3 | A buyer's own numbers turned into money or time saved |
-| Video testimonial `video-testimonial` | component | 46 | mapped |  | 0 of 3 | A customer tells on film what it did for them |
+| Video testimonial `video-testimonial` | component | 46 | built | `proof-sections` | 1 of 3 | A customer tells on film what it did for them |
 | Webinar page `webinar-page` | page | 46 | reviewed | `event-pages` | 2 of 4 | Topic, speakers, date and joining, live or later |
 | Contact person section `contact-person-section` | section | 45 | built | `help-blocks` | 1 of 3 | One named face with phone and mail for this page |
 | Guarantee section `guarantee-section` | section | 45 | built | `shop-promises` | 2 of 3 | A promise that takes away the risk |
@@ -147,7 +147,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Policy hub `policy-hub` | page | 45 | reviewed | `policy-pages` | 1 of 2 | All legal papers of a firm in one place |
 | Testimonials page `testimonials-page` | page | 45 | reviewed | `proof-sections` | 1 of 3 | All praise in one place |
 | Advert slot `advert-slot` | component | 44 | mapped |  | 0 of 4 | Space for an ad on a page, marked as such and with a fixed size |
-| Press mentions strip `as-seen-in` | section | 44 | mapped |  | 0 of 3 | Papers and shows that wrote about it |
+| Press mentions strip `as-seen-in` | section | 44 | built | `proof-sections` | 1 of 3 | Papers and shows that wrote about it |
 | Before and after `before-after-slider` | component | 44 | reviewed | `portfolio-pages` `comparisons` | 2 of 7 | Old and new state of the same thing in one picture |
 | Careers section `careers-section` | section | 44 | mapped |  | 1 of 3 | Open jobs shown on a site's home or about page |
 | Cookie policy page `cookie-policy-page` | page | 44 | reviewed | `policy-pages` | 1 of 2 | Which cookies, why, how long, and changing the choice |
@@ -155,27 +155,27 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Founder's note `founder-note` | section | 44 | reviewed | `about-pages` | 1 of 3 | A personal word from the maker or head, with face and name |
 | Interactive product demo `interactive-demo-section` | section | 44 | reviewed | `landing-pages` | 1 of 5 | Visitors click through or use the product without an account |
 | Launch page `launch-page` | page | 44 | reviewed | `changelog-pages` | 1 of 3 | A new thing on its day: what, why, how to get it |
-| Call and message bar on a phone `sticky-call-bar` | component | 44 | mapped |  | 0 of 2 | Phone, message and directions buttons always in reach |
-| Announcement pill `announcement-pill` | component | 43 | mapped |  | 0 of 2 | Small linked line of news above the headline |
+| Call and message bar on a phone `sticky-call-bar` | component | 44 | built | `quick-contact-marks` | 1 of 2 | Phone, message and directions buttons always in reach |
+| Announcement pill `announcement-pill` | component | 43 | built | `quick-contact-marks` | 1 of 2 | Small linked line of news above the headline |
 | Course home page `course-home-page` | page | 43 | reviewed | `course-home-pages` | 6 of 6 | The front of one course for those who take it |
 | Event facts strip `event-facts-strip` | section | 43 | reviewed | `event-pages` | 1 of 2 | When, where and how much in one line |
 | Ticket types section `ticket-types-section` | section | 43 | reviewed | `event-pages` | 1 of 2 | Kinds of ticket, price, what is left and until when |
 | Accessibility statement `accessibility-statement` | page | 42 | mapped |  | 0 of 3 | How usable the site is, known gaps and whom to tell |
-| Amenities section `amenities-section` | section | 42 | mapped |  | 1 of 6 | What a place has: pool, parking, wifi |
-| App store badges `app-store-badge` | element | 42 | mapped |  | 1 of 2 | Leads to the app in a store |
+| Amenities section `amenities-section` | section | 42 | built | `services-pages` | 2 of 6 | What a place has: pool, parking, wifi |
+| App store badges `app-store-badge` | element | 42 | built | `quick-contact-marks` | 1 of 2 | Leads to the app in a store |
 | Conference website `conference-website` | page | 42 | built | `event-page-designs` `event-pages` | 1 of 2 | Programme, speakers, tickets and venue for several days |
 | Course sales page `course-sales-page` | page | 42 | mapped |  | 0 of 3 | What a course teaches, who teaches it, and joining |
-| Developer landing page `developers-landing-page` | page | 42 | mapped |  | 1 of 3 | Install command, code sample, docs and proof for developers |
+| Developer landing page `developers-landing-page` | page | 42 | built | `solution-pages` | 2 of 3 | Install command, code sample, docs and proof for developers |
 | Documents to download `downloads-list-section` | section | 42 | built | `file-lists` | 1 of 3 | Files to take, with type, size and date |
 | Explainer page (what is it) `explainer-page` | page | 42 | reviewed | `article-pages` | 1 of 2 | Explains one term or subject for people who come from a search |
 | Filterable gallery `filterable-gallery` | component | 42 | built | `card-grids` | 0 of 0 | Pictures with tabs that filter them |
 | Partners section `partners-section` | section | 42 | mapped |  | 0 of 2 | Firms or bodies that work with it, and how to become one |
-| Accepted payments strip `payment-options-strip` | component | 42 | mapped |  | 0 of 2 | Which cards and ways to pay are taken |
+| Accepted payments strip `payment-options-strip` | component | 42 | built | `shop-promises` | 1 of 3 | Which cards and ways to pay are taken |
 | Invited by a friend page `referral-landing-page` | page | 42 | mapped |  | 0 of 4 | A friend's gift: who sent it, what you get, how to take it |
-| Awards section `awards-section` | section | 41 | mapped |  | 0 of 3 | Prizes and marks a firm has won |
+| Awards section `awards-section` | section | 41 | built | `proof-sections` | 1 of 3 | Prizes and marks a firm has won |
 | Community page `community-page` | page | 41 | reviewed | `forum-home-pages` | 0 of 3 | Where users meet, who helps and how to join |
 | Ways to give page `donation-landing-page` | page | 41 | mapped |  | 0 of 2 | All ways to support: money, time, goods, a will |
-| Enterprise page `enterprise-page` | page | 41 | mapped |  | 0 of 2 | What large firms need: safety, control, contracts, people |
+| Enterprise page `enterprise-page` | page | 41 | built | `solution-pages` | 1 of 2 | What large firms need: safety, control, contracts, people |
 | Gift voucher page `gift-voucher-page` | page | 41 | mapped |  | 0 of 6 | Buy, send or print a voucher for a place or shop |
 | Long sales page `long-sales-page` | page | 41 | reviewed | `landing-pages` | 1 of 3 | One long argued page that sells one thing, price near the end |
 | Marketplace website `marketplace-website` | page | 41 | mapped |  | 2 of 2 | Whole site where many sell: search, sellers, trust |
@@ -195,11 +195,11 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Background video `hero-background-video` (for show) | element | 40 | mapped |  | 0 of 3 | Silent film plays behind the words |
 | Open in app or leave page `in-between-page` | page | 40 | mapped |  | 0 of 3 | A page between two places: opens an app or says you leave |
 | Job board website `job-board-website` | page | 40 | reviewed | `job-board-pages` | 2 of 2 | Whole site: search jobs, alerts, for employers |
-| Service in one town page `local-landing-page` | page | 40 | mapped |  | 0 of 2 | One service in one place, with proof from there |
-| Next free appointment line `next-free-slot-line` | component | 40 | mapped |  | 1 of 3 | Tells on any page when the next free time is, and books it |
+| Service in one town page `local-landing-page` | page | 40 | built | `solution-pages` | 1 of 2 | One service in one place, with proof from there |
+| Next free appointment line `next-free-slot-line` | component | 40 | built | `quick-contact-marks` | 2 of 3 | Tells on any page when the next free time is, and books it |
 | Plan your visit page `plan-your-visit-page` | page | 40 | mapped |  | 0 of 3 | Times, prices, way there, how long, food and access in one place |
-| Smart app banner `smart-app-banner` | component | 40 | mapped |  | 0 of 7 | Offers the phone app at the top of a site |
-| Speaker list `speakers-section` | section | 40 | mapped |  | 0 of 5 | Who talks at an event, with picture and subject |
+| Smart app banner `smart-app-banner` | component | 40 | built | `quick-contact-marks` | 2 of 7 | Offers the phone app at the top of a site |
+| Speaker list `speakers-section` | section | 40 | built | `content-sections` | 1 of 5 | Who talks at an event, with picture and subject |
 | Public timetable section `timetable-section` | section | 40 | mapped |  | 0 of 3 | Weekly times of classes, services or prayers |
 | Workshop or class page `workshop-page` | page | 40 | reviewed | `event-page-designs` `event-pages` | 2 of 2 | A small class: what you make, when, seats left |
 | Book, order and call buttons on a profile `business-actions` | component | 39 | mapped |  | 0 of 2 | The few things people do with a place, straight from its profile |

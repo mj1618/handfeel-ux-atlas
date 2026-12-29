@@ -83,6 +83,8 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+- Alternative to [List of backups](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/backup-list-and-restore.md) in Storage, backups and deletion: When the last good backup was made and tried out, and every earlier one to restore.
+- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people
 

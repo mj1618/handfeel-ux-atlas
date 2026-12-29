@@ -85,6 +85,7 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+- Alternative to [Switch to act for someone](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/switch-to-act-for-someone.md) in Apps and people with access: Choose a person you act for. A bar says so until you switch back, and work is signed for both.
 
 ## Tested by agents, not by people
 

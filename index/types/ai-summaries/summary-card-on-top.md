@@ -3,7 +3,7 @@
 
 Three lines stand above a long record, each with a button to the sentence it came from.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tickets, customers, orders and deals that several people open without having read them.
@@ -88,4 +88,5 @@ The same card at full width. Sources wrap below the line and have targets of 44 
 - [Structured summary: open, decided, who does what](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/summary-by-question.md): Answers three fixed questions beside the original; press an answer to see its place.
 - [What changed since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/what-changed-summary.md): Shows only what is new or different since you last looked, with the old value crossed out.
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md) in Discussion and question pages: A short summary with links to the posts comes first, the discussion follows.
+- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
 - Alternative to [One-line summaries in a list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries/one-line-in-the-list.md): Each row shows what the conversation wants, instead of its first words.

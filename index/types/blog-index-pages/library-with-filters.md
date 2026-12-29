@@ -94,6 +94,7 @@ The column goes away. A Filters button stands beside the search box and says how
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
+- Alternative to [Resources section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/resources-to-go-on-with.md) in Text and content sections on marketing pages: Three to eight guides, films and files, each with its kind, length and one press.
 
 ## Tested by agents, not by people
 

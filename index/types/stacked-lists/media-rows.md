@@ -3,7 +3,7 @@
 
 Rows led by a picture. Press the picture to play or add, the words to open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Songs, videos, podcasts and lessons, and products that are picked one after another
@@ -98,3 +98,4 @@ The lists stand one under another, from edge to edge. The video picture is 120 p
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
 - [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.

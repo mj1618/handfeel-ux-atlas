@@ -3,7 +3,7 @@
 
 Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records with 12 to 60 fields that different people read differently: products, employees, properties, shipments
@@ -86,3 +86,4 @@ Still a table. The name column is 148 px with the name on up to two lines. The s
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Table with column groups](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/column-groups.md): One heading spans the columns that belong together. Press it to fold the group to one column.

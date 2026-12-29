@@ -84,6 +84,7 @@ One column. The button fills the width of the band and the quiet link stands cen
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
 - [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md) in Footers: Contact details first, then three to five groups of links under plain headings.
+- Alternative to [Large statement](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/large-statement.md) in Text and content sections on marketing pages: One strong sentence in very large type fills the whole band.
 
 ## Tested by agents, not by people
 

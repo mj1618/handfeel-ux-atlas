@@ -3,7 +3,7 @@
 
 Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Figures nobody wants to check every day: durations, cancellations, late payments, supplies

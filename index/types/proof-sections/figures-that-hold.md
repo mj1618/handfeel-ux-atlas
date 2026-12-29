@@ -3,7 +3,7 @@
 
 Four large figures in a row; press "How we count" to see what each one is based on.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else
@@ -82,6 +82,8 @@ One figure per row with a line between. The explanation opens right below its ow
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
 - [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
+- Alternative to [Security section with certificates](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md): A row of certificate marks; press one to see what it covers. Four short safety answers below.
 - Alternative to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
 
 ## Tested by agents, not by people

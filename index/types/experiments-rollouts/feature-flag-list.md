@@ -80,3 +80,4 @@ Each row is a card: name, key and switch on top, who gets it with the bar, then 
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- Alternative to [Feature cards with switches](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers/feature-switch-cards.md) in Plugins, modules and beta features: One card per part of the product with a switch. The menu at the side changes as you press.

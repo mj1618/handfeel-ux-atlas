@@ -3,7 +3,7 @@
 
 Choose a colour and every picture changes to it, while you stay on the same view.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clothing, furniture, paint and cases: anything sold in three to eight colours.

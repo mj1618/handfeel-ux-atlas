@@ -83,6 +83,7 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - Alternative to [Phone, email and address links](https://mj1618.github.io/handfeel-ui-library/index/types/text-links/phone-email-and-map-links.md) in Links: Press the number to call, the email to write, or get directions. Copy is beside it.
+- Alternative to [Open now badge](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 
 ## Tested by agents, not by people
 

@@ -71,3 +71,4 @@ Twelve bars with values in thousands. Touch a bar for the exact amount.
 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Chart and table switch](https://mj1618.github.io/handfeel-ui-library/index/types/chart-cards/chart-or-table.md) in Chart cards: A switch shows the same data as a chart, as rows, or both at once.
+- Alternative to [Chart axis with round steps](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/chart-axis.md) in Chart axes, gaps, limits and marked periods: Round numbers up the side and only as many dates as fit, starting at zero or not.

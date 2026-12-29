@@ -93,7 +93,7 @@ The menu comes up from the bottom with rows at least 56 px high. In the steps, S
 - [Approve a whole plan](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-to-the-whole-plan.md) in Approvals: A list of steps gets one yes. Untick what you do not want; final steps are marked.
 - Alternative to [Model picker](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/model-picker.md) in Prompt boxes: A small menu in the box: Automatic, Fast, Balanced or Thorough, each with what it is good for.
 - Alternative to [Settings with a test chat](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/settings-with-test-chat.md) in AI assistant setup: Settings on the left, a chat on the right that already uses them.
-- Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
+- Alternative to [AI access by team](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-access-by-team.md) in AI settings: A table of functions and teams: a company rule for all, or a switch for each team.
 
 ## Tested by agents, not by people
 

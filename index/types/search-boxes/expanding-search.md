@@ -3,7 +3,7 @@
 
 Only a magnifier shows; press it and a search field opens over the bar.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone headers, and toolbars that are full of other tools, when people search now and then.
@@ -82,3 +82,4 @@ The field covers the whole header: a back arrow at the left closes it in one pre
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+- Alternative to [Full-screen search with recent searches](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/recent-first-full-screen-on-a-phone.md): Press the field and search fills the phone screen, with your last searches ready to press.

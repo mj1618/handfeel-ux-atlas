@@ -84,6 +84,7 @@ Cards below each other. A row becomes: name, number, bars over the full width, s
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md) in Confirmations and undo: It is erased on a set date, and anyone can stop it until then.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Suggested clean-up](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/suggested-clean-up.md) in Storage, backups and deletion: Groups that are safe to remove, already ticked. One button frees the space.
 
 ## Tested by agents, not by people
 

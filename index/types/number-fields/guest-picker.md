@@ -3,7 +3,7 @@
 
 One field reads "2 adults, 1 child"; press it for a plus and minus per kind.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Stays, travel, tables, classes and tickets: two to five kinds of people with one shared limit.
@@ -96,6 +96,7 @@ The panel is a sheet from the bottom with the title "Guests", 44 px buttons and 
 - [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Check-in and check-out picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/stay-with-rules.md) in Date ranges and periods: Pick a first day, and the calendar marks which days you can leave, with prices.
 - Alternative to [Where, when, who search bar](https://mj1618.github.io/handfeel-ui-library/index/types/travel-search-forms/where-when-who-bar.md) in Travel search forms: Three parts in one bar. Finish one and the next opens. It shrinks to one line above the results.
+- Alternative to [Percentages that add up to 100](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/split-to-100.md): Give each row a share; the total says what is left until it is exactly 100%.
 - Alternative to [Cheapest tickets for your group](https://mj1618.github.io/handfeel-ui-library/index/types/ticket-pickers/cheapest-for-your-group.md) in Ticket type and quantity pickers: Say who is coming, their ages and how many days. It finds the cheapest set of tickets.
 
 ## Tested by agents, not by people

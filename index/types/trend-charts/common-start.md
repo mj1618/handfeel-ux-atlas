@@ -100,6 +100,7 @@ Quick buttons over the full width, then the start and the point length, each on 
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - Alternative to [Retention curve](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-curve.md) in Funnels and retention: Lines fall from 100% as customers leave; the 50% line shows when half are gone.
+- Alternative to [Log scale switch](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/log-scale.md) in Chart axes, gaps, limits and marked periods: A switch makes each step ten times the last, so small and large lines can be compared.
 
 ## Tested by agents, not by people
 

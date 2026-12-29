@@ -89,6 +89,7 @@ Name and length stay on top, Mute, Hold, Pass on and End at the bottom in reach 
 - [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
 - [Front desk check-in list](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/front-desk.md) in Appointment booking pages: A large list of who comes next, with Here, Form and Paid as buttons in each row.
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
+- Alternative to [Voice call screen](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
 
 ## Tested by agents, not by people
 

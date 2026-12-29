@@ -3,7 +3,7 @@
 
 Many short quotes in columns; press a topic to read only those, problems included.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with ten or more willing customers who value different things, and a page of its own for customers
@@ -88,6 +88,8 @@ One column. The topics wrap over three rows and stay in sight; do not let them s
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+- Alternative to [Outside review score and awards](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
+- Alternative to [As seen in: press mentions strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/as-seen-in.md): A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below.
 
 ## Tested by agents, not by people
 

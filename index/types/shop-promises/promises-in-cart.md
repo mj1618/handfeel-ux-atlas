@@ -3,7 +3,7 @@
 
 What is missing for free delivery above the total, arrival and return days below the button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with free delivery from an amount, and carts people leave when they see the total.

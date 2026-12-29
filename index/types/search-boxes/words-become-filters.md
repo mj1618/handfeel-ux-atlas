@@ -3,7 +3,7 @@
 
 Type status:unpaid and it turns into a filter chip inside the search field.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff who search the same records all day
@@ -92,8 +92,8 @@ The same field, one to three lines high. Suggestions are 44 px rows as wide as t
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
 - Alternative to [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
-- Alternative to [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
-- Alternative to [Recent views history](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md) in Saved views and columns: Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
+- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/choose-where-to-look.md): Choose where to look, such as Orders or Items, right in the search field.
+- Alternative to [Advanced search form](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/advanced-search-form.md): A form with one field per fact: words, number, customer, date, amount.
 
 ## Tested by agents, not by people
 

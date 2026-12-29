@@ -3,7 +3,7 @@
 
 Under the answer stand up to three next questions. Press one to ask it, or change it first.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants on data people do not know well, and chat on a phone where typing is slow

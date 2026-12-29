@@ -94,6 +94,7 @@ Each file is a card: name and old folder, then the days left with Put back at th
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
+- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
 
 ## Tested by agents, not by people
 

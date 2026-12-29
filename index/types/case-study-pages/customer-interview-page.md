@@ -89,6 +89,7 @@ Title, film, person, three picks, then the questions. As soon as the film has sc
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
+- Alternative to [Video testimonial](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md) in Testimonials and social proof: A customer says it on film. The quote beside it, parts to jump to, and short tall clips below.
 - Alternative to [Text broken up by a quote](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-quote.md) in Text and content sections on marketing pages: A large quote interrupts long text halfway, with the name of who said it.
 
 ## Tested by agents, not by people

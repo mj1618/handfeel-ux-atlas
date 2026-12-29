@@ -3,8 +3,8 @@
 
 Tell people the few things worth doing or knowing, and let them act right there.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: insights, recommendations, action cards, next best action, suggested actions, smart suggestions, nudges, tasks widget, anomaly detection card, churn alert, optimisation tips, automation suggestions, contextual recommendation, win-back list, at-risk customers.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: attention-insights/prediction-with-reasons.
+8 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: insights, recommendations, action cards, next best action, suggested actions, smart suggestions, nudges, tasks widget, anomaly detection card, churn alert, optimisation tips, automation suggestions, contextual recommendation, win-back list, at-risk customers, prediction, lead score, risk score, churn prediction, health score, AI score, score breakdown, why this score, likelihood to buy.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If income depends on customers who come back: **Inactive customer alerts** (`gone-quiet`). It measures each customer against their own rhythm, not against 60 days for all.
 - If the team repeats the same steps every week: **Automation suggestions** (`work-still-by-hand`). It starts from hours lost, and tries the rule on last week before it is on.
 - If the same small, safe actions are approved every day: **Planned actions you can stop** (`runs-unless-stopped`). People only press for the exceptions.
+- If you can estimate what a customer, deal or invoice will do, and somebody decides what to do about it: **Prediction with its reasons** (`prediction-with-reasons`). The reasons can be checked one by one, and people see how often such a guess was right.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Anomaly insight card | A figure out of range | Look, then give the reason | Card stays while it lasts | Medium: people stop reading | 2 to 3 months of figures | No, only keeps the reason |
 | Recommendations ranked by impact | Money to gain | Check the sum, accept | Idea stays in the list | High: it changes prices | A year of history | Yes, expected beside actual |
 | Inactive customer alerts | A booking that did not come | Send, or give a reason | Customer stays in the list | Low: one friendly email | 4 bookings per customer | Yes, who booked again |
+| Prediction with its reasons | A guess about one record | Read why, then act or correct | The score goes on changing | High: people are judged by it | A year of known outcomes | Yes, how often it came true |
 | Automation suggestions | Hours of repeated steps | Test a rule, turn it on | Work stays by hand | High: errors repeat | Log of who did what | Yes, hours saved per rule |
 | Planned actions you can stop | Today’s routine actions | Stop the exceptions | The action goes out | Medium: small and capped | Clear rules, amount limits | Yes, action by action |
 
@@ -56,12 +58,17 @@ Ideas in order of the money they bring, each ready to accept, with its actual re
 Lists regulars who are late against their own habit, with the message ready to send. Best for: Businesses with repeat customers: salons, clinics, wholesalers, schools, services, subscriptions. Avoid when: Customers buy once, or too rarely to have a habit. In the test: The dots tell the story at once: a steady row, then a gap. On a wide screen it is one press to write.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/gone-quiet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/gone-quiet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/gone-quiet.html)
 
-### 6. Automation suggestions (`work-still-by-hand`)
+### 6. Prediction with its reasons (`prediction-with-reasons`)
+
+A score for a record, with the reasons that raise or lower it and how often such guesses came true. Best for: Leads, renewals, late payments and missed appointments, with some hundred past cases to learn from. Avoid when: A simple rule says the same (gone-quiet), or the guess decides about a person without anybody looking.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/prediction-with-reasons.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/prediction-with-reasons.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/prediction-with-reasons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/prediction-with-reasons.html)
+
+### 7. Automation suggestions (`work-still-by-hand`)
 
 Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work. Best for: Teams growing out of manual work, in products that already have rules or automations. Avoid when: The product cannot see who does what, or the steps differ each time. In the test: Two presses to turn on, but a good minute of reading before anybody should. The trial on real work earns it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/work-still-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/work-still-by-hand.html)
 
-### 7. Planned actions you can stop (`runs-unless-stopped`)
+### 8. Planned actions you can stop (`runs-unless-stopped`)
 
 New idea, not seen in a product yet. Today’s routine actions run at 5 pm by themselves. You only stop the wrong ones. Best for: Small, repeated and harmless actions that people approve nearly every time: reminders, confirmations, follow-ups. Avoid when: Money moves, something cannot be taken back, or people do not know the product yet. In the test: The only one where doing nothing is the right answer. The heading says plainly what will happen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/runs-unless-stopped.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/previews/runs-unless-stopped-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/attention-insights/runs-unless-stopped.html)
@@ -79,6 +86,7 @@ New idea, not seen in a product yet. Today’s routine actions run at 5 pm by th
 - New cards sliding in under the pointer after an answer, so the second press of a double-click hits the next one.
 - Advice with no memory. Keep a short list of what was decided and what came of it: without it nobody can tell good advice from noise.
 - Undo on something that already left. Hold a message for some seconds with Stop it, and after that offer nothing.
+- A score without its reasons, or without how often such scores came true. People then trust it too much or not at all.
 
 ## Test results
 

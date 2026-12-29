@@ -90,6 +90,7 @@ Almost full screen, one column, with Send fixed at the bottom. The email field b
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - Alternative to [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Message us button](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/message-us-button.md) in Call bars, app badges and open-now marks: Press it and your own chat app opens with the first sentence already written.
 
 ## Tested by agents, not by people
 

@@ -3,8 +3,8 @@
 
 Let someone scan a list, spot the right item, and open it or deal with it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stacked-lists/first-few-then-all, stacked-lists/action-list, stacked-lists/media-rows.
-7 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list, action list, task list, list of tasks, navigation list, show all, show more list, view all, collapsed list, preview list, media list, media object, song list, track list, playlist, video list, thumbnail list, product list with pictures.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stacked-lists/first-few-then-all, stacked-lists/action-list, stacked-lists/media-rows, stacked-lists/leaderboard.
+8 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: stacked list, list view, list group, resource list, list item, two-line list, contact list, grouped list, sticky section headers, A to Z list, agenda list, news feed, activity feed, new posts button, swipe actions, swipe to delete, swipeable list, action list, task list, list of tasks, navigation list, show all, show more list, view all, collapsed list, preview list, media list, media object, song list, track list, playlist, video list, thumbnail list, product list with pictures, leaderboard, ranking, ranked list, ranking list, ranking table, top list, top ten, top X, high scores, high score list, scores board, ranking cards, bar list, podium.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the list is one part of a page and most visits need only the newest few: **First few, then show all** (`first-few-then-all`). Five rows leave room for the rest of the page, and one press opens the others in the same place.
 - If the rows are different jobs, not records of one kind: **Action list** (`action-list`). Each row says what the job is for and what is left of it, so people start at the right one.
 - If things are known by their picture, and are played or added straight from the list: **Media list** (`media-rows`). Pressing the picture does it without leaving the list. The words still open the item.
+- If the order itself is the news: best sellers, sales people, players, by a score: **Leaderboard** (`leaderboard`). Rank, movement and score stand in fixed places, and everybody finds their own row at once.
 - If you are unsure: **Two-line list** (`two-line-rows`). Headings or swiping can be added later without teaching people a new list.
 
 ## Compare
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Media list | 5 to 100 | By its picture | Yes: play or add | About 7 videos, 9 songs | Same row, smaller picture | Medium: the player |
 | Feed with new-posts button | 10 to 30 posts a visit | Read in order | Like or reply | 2 to 3 posts | Posts edge to edge | Large |
 | Swipe actions list | 5 to 40, cleared daily | Read down | Yes, in one move | About 9 rows | Best here | Large |
+| Leaderboard | 5 to 100, short at first | Your own row is always there | No, only read | 8 rows, two short forms | Same row, without the bar | Medium: ties, periods |
 
 ## Options
 
@@ -67,6 +69,11 @@ New posts wait behind a button, and the end tells you that you are up to date. B
 Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row. Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages. Avoid when: Rows already scroll sideways, or the action cannot be undone. At a desk the swipe adds nothing to the buttons. In the test: Made for getting to zero. One move per row, Undo right there, and the number at the top goes down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html)
 
+### 8. Leaderboard (`leaderboard`)
+
+People in order of their score: the top five, then your own place with its neighbours. Best for: Sales teams, best-selling products, learning, fitness, games and communities: a score everybody understands, for a week, a month or a year. Avoid when: The order shames people or can be gamed (praise progress instead), or the score is only for managers (a sortable table).
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/leaderboard.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/leaderboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/leaderboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/leaderboard.html)
+
 ## Pitfalls
 
 - The fact at the end changes from row to row (a date here, a status there), so the eye cannot run down it.
@@ -85,6 +92,7 @@ Swipe a row right or left to deal with it. Buttons do the same, and Undo stays i
 - A button to show one last row. Show the row.
 - An arrow at the end of a row that does something at once. People expect a page and press without care.
 - A play button that appears on hover only, or that is the only small spot on a large picture that works.
+- A ranking that shows only the top ten. Most people are not in it, and learn nothing about their own place.
 
 ## Test results
 

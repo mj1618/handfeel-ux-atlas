@@ -90,3 +90,4 @@ The same at full width. The button moves below the line when both do not fit. In
 - [Number with a bar (data bar)](https://mj1618.github.io/handfeel-ui-library/index/types/table-cells/number-with-a-bar.md) in Table cells: A bar behind or beside each number shows its size, so the column reads like a chart.
 - Alternative to [Gauge with zones](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
 - Alternative to [Counted segments](https://mj1618.github.io/handfeel-ui-library/index/types/meters-gauges/counted-pieces.md): Seven of ten as separate pieces; each is a real thing you can press to see.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

@@ -92,6 +92,7 @@ One column. Topics wrap over two rows, each 44 px high. The phone number stands 
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [Book a call](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/talk-to-someone.md): The next free times with a named person as buttons: press one, leave a number, done.
 - [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md) in Chat widgets and live chat: Outside hours the chat becomes a short form that says when the answer comes.
+- Alternative to [Enterprise page](https://mj1618.github.io/handfeel-ui-library/index/types/solution-pages/enterprise-page.md) in Solution pages: What large firms ask, each with its proof, beside a form that names who calls you.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The finished work beside its source, with the doubtful ones first and a list of what was left out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every finished job that somebody signs, sends or builds on. Most useful with 10 to a few hundred records.
@@ -94,4 +94,5 @@ Figures on top, then the list. A row opens the proof in place of the list, with 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
 - Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.
+- Alternative to [AI confidence label](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-confidence-label.md) in AI warnings and limits: A word such as Sure, Check or Guess on each value. Press it to see why and to fix it.
 - Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.

@@ -3,7 +3,7 @@
 
 Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, stock, invoices, hours, budgets: any list where people ask “how much is that together?”

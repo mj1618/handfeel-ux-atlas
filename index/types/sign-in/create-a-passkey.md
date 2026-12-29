@@ -3,7 +3,7 @@
 
 Right after signing in, one offer: replace password and code with one touch next time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where most people still sign in with a password and you want fewer forgotten passwords and codes.
@@ -94,3 +94,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 - [Two-factor setup](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
 - [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md): After sign-in it asks: stay signed in here for 30 days, or only this time?
+- Alternative to [Face or fingerprint](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/face-or-finger.md) in Second factor and extra checks: The device asks for your fingerprint or face. Its PIN and a security key also work.

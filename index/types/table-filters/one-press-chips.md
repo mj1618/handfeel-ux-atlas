@@ -84,6 +84,7 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [Hidden by filters count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/hidden-by-filters.md): The end of the list says how many rows each filter hides, and one press shows them.
 - Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- Alternative to [Scoped search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/choose-where-to-look.md) in Search and results: Choose where to look, such as Orders or Items, right in the search field.
 - Alternative to [Range slider with histogram](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md) in Number, money and slider fields: Two handles under a bar chart that shows how many items sit at each price.
 
 ## Tested by agents, not by people

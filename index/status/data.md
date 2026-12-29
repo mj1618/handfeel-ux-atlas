@@ -87,7 +87,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Merge duplicate records `merge-duplicates` | flow | 49 | reviewed | `customer-profiles` `comparisons` | 3 of 5 | Find doubles and keep the best of both |
 | One-at-a-time review `one-at-a-time-review` | screen | 49 | reviewed | `triage-queues` | 3 of 3 | One case fills the screen; decide, then the next one comes |
 | Changes since your last visit `changes-since-visit` | component | 48 | reviewed | `saved-views` `change-history` | 3 of 3 | Marks what is new, changed or gone since someone last looked |
-| Column groups `column-groups` | component | 48 | mapped |  | 0 of 3 | One heading over several columns that belong together |
+| Column groups `column-groups` | component | 48 | built | `data-tables` | 2 of 4 | One heading over several columns that belong together |
 | Compare chosen items `compare-selected` | flow | 48 | reviewed | `product-listings` `saved-items-pages` | 2 of 5 | Tick two or more; a bar collects them, then see them side by side |
 | Filter links with counts `filter-links` | component | 48 | reviewed | `table-filters` | 1 of 1 | Narrows a list by pressing a group with its number |
 | Org chart `org-chart` | screen | 48 | reviewed | `people-directories` | 1 of 10 | Who reports to whom |
@@ -101,13 +101,13 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Table with small charts `table-with-small-charts` | component | 46 | built | `data-tables` | 2 of 8 | Table whose cells hold bars, lines or colours |
 | Timetable `timetable` | component | 46 | reviewed | `event-pages` | 1 of 8 | Hours against days or rooms, with what is on |
 | Drill-down table `drill-down-table` | component | 45 | built | `tree-tables` | 2 of 2 | Press a figure to see what it is made of, down to the records |
-| Table inside a row `nested-table` | component | 45 | mapped |  | 0 of 2 | A row opens to a small table of its own, such as order lines. Hides near expandable rows |
-| QR code `qr-code` | element | 45 | mapped |  | 3 of 11 | A square code a phone can open |
+| Table inside a row `nested-table` | component | 45 | built | `data-tables` | 1 of 2 | A row opens to a small table of its own, such as order lines. Hides near expandable rows |
+| QR code `qr-code` | element | 45 | built | `small-marks` | 7 of 14 | A square code a phone can open |
 | Error and warning in a cell `table-error-cell` | element | 45 | reviewed | `imports-exports` | 1 of 3 | Shows which cell is wrong and why |
 | Records on a calendar `calendar-of-records` | screen | 44 | reviewed | `calendars` `index-pages` | 1 of 3 | Items of a list placed on their day |
 | Category list with counts `category-list` | component | 44 | reviewed | `directory-pages` | 1 of 3 | Groups of content as links, with how many are inside |
 | Choice in a cell `cell-choice-chip` | element | 44 | reviewed | `status-labels` | 1 of 3 | A coloured choice inside a cell that opens its list |
-| Colouring cells by value `conditional-formatting` | component | 44 | mapped |  | 0 of 8 | Shades or marks cells so that high, low and odd ones stand out. A pivot demo shades cells, unnamed |
+| Colouring cells by value `conditional-formatting` | component | 44 | built | `data-tables` | 1 of 8 | Shades or marks cells so that high, low and odd ones stand out. A pivot demo shades cells, unnamed |
 | Find in table `find-in-table` | component | 44 | reviewed | `search-boxes` | 1 of 2 | Jump from match to match in a table without hiding the others |
 | Paste a table `paste-table` | flow | 44 | reviewed | `imports-exports` `editable-grids` | 2 of 2 | Copied spreadsheet cells become rows |
 | All fine or not tile `status-tile` | component | 44 | built | `cards` | 1 of 3 | Says in words if a thing is fine, slow or down, and since when |
@@ -123,7 +123,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Select a block of cells `cell-range-selection` | component | 40 | reviewed | `editable-grids` | 1 of 2 | Mark many cells to copy, paste, clear or fill |
 | Close with a result `close-with-resolution` | component | 40 | mapped |  | 0 of 4 | Closing asks how it ended: solved, duplicate, will not do, and what solved it |
 | Gallery of records `gallery-of-records` | screen | 40 | reviewed | `card-grids` | 1 of 2 | Rows of a table as cards with a cover picture |
-| Leaderboard `leaderboard` | component | 40 | mapped |  | 0 of 13 | People or things by rank and score |
+| Leaderboard `leaderboard` | component | 40 | built | `stacked-lists` | 1 of 13 | People or things by rank and score |
 | Pros and cons `pros-and-cons` | component | 40 | mapped |  | 0 of 3 | Good and bad points in two lists |
 | Sum of selected cells `selected-sum` | component | 40 | mapped |  | 0 of 3 | Total, average and count of what is marked. Hides in the spreadsheet grid demo |
 | List that fills itself `smart-list` | component | 40 | reviewed | `saved-views` `rule-builders` | 2 of 2 | Rules decide what is in the list |

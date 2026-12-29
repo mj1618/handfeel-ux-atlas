@@ -96,3 +96,4 @@ The headline takes two or three lines. The table keeps two columns. The button g
 - [Receipt email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md): The whole receipt is in the email: items, total, tax and address. No click needed.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
+- Alternative to [Renewal reminder](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/renewal-reminder.md) in Subscription changes: pause, renew, reactivate, redeem: Two weeks before the charge: the day, the sum, the card, and three ways to answer.

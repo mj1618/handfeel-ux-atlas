@@ -85,6 +85,7 @@ The list comes up from the bottom, with rows of 48 px. The button keeps the full
 - tv: A column of names in the settings, moved through with the remote. The interface changes on OK, with a way back for 15 seconds.
 - watch: No picker: it follows the phone.
 - voice: The assistant answers in the language it is spoken to, and asks before it keeps it.
+- Equivalent to [Language choice as the first screen](https://mj1618.github.io/handfeel-ui-library/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
 
 ## Also consider
 

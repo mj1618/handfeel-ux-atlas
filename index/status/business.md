@@ -74,7 +74,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Payslip `payslip` | screen | 49 | built | `pay-runs` | 1 of 4 | Pay, tax and net for a period |
 | Proposal acceptance page `proposal-acceptance-page` | page | 49 | reviewed | `quotes` | 2 of 2 | Client reads, asks, accepts and signs |
 | Budget worksheet `budget-worksheet` | screen | 48 | built | `budgets-forecasts` | 1 of 4 | Accounts by month grid with spread and copy tools |
-| Chart of accounts `chart-of-accounts` | screen | 48 | mapped |  | 0 of 3 | Every ledger account in a numbered tree with balances and types |
+| Chart of accounts `chart-of-accounts` | screen | 48 | mapped, brief ready |  | 0 of 3 | Every ledger account in a numbered tree with balances and types |
 | Collections worklist `collections-worklist` | screen | 48 | reviewed | `getting-paid` | 1 of 4 | Overdue customers in the order to chase them |
 | Credit note `credit-note` | page | 48 | reviewed | `invoice-editors` `returns-refunds` | 0 of 0 | Lowers or cancels an invoice |
 | Detail sheet of a contact `detail-sheet-of-a-contact` | screen | 48 | mapped |  | 0 of 2 | Person's details with call, message and mail |

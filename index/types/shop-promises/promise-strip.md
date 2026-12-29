@@ -3,7 +3,7 @@
 
 A row of icons with short promises: free delivery, returns, warranty, payment.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home page and category pages of nearly every shop, for visitors who do not know it yet.
@@ -74,3 +74,4 @@ Four cells become two by two, with the icon above the words. Three become a list
 - [Promise grid section](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promise-grid-section.md): A home page section: six promises with icon, heading, two sentences and a figure as proof.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
+- Alternative to [Ways to pay strip](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/ways-to-pay-strip.md): A row of small marks for card, wallet, bank, instalments and invoice; press one for its terms.

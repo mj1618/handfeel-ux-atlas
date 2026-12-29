@@ -3,7 +3,7 @@
 
 Type or paste the 6 digits we texted you, and you are signed in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number
@@ -111,7 +111,7 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - Alternative to [Keep me signed in on this device](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/remember-this-device.md) in Sign-in: After sign-in it asks: stay signed in here for 30 days, or only this time?
-- Alternative to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Check your email, link expired and account locked: Says which address got the link, sends it again, and lets you correct the address.
+- Alternative to [Check your email](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/check-your-email.md) in Sign-in messages: link sent, expired, locked, failed: Says which address got the link, sends it again, and lets you correct the address.
 
 ## Tested by agents, not by people
 

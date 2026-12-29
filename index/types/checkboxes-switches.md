@@ -3,8 +3,8 @@
 
 Let someone turn things on or off, or tick any number of choices.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkboxes-switches/yes-no-or-inherited.
+7 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox, three-state switch, three-state toggle, tri-state toggle, triple switch, inherited setting, use default, yes no not set, allow ask block, override.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is a setting that should work the moment it is pressed: **Toggle switch** (`switch-saves-itself`). A switch promises an immediate result, so there is no Save to forget
 - If there are more than about six choices and people often want all of them: **Checkbox group with select all** (`ticks-with-select-all`). One press takes the whole group
 - If turning it on raises two to four more questions: **Switch that reveals settings** (`switch-opens-its-settings`). Only people who need the questions see them
+- If a company, team or parent already has a setting, and this place may follow it or differ: **Three-state switch** (`yes-no-or-inherited`). On, off and default are three different answers. A plain switch can show only two.
 - If it is meant to be temporary, and leaving it on would do harm: **Timed switch** (`on-for-a-while`). The end is chosen at the start, so nobody has to remember it
 - If you need to know that somebody really said no: **Checkbox group with None of these** (`none-of-these`). An empty list could also mean that they skipped the question
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Toggle switch | At once | No | Any, one row each | One press each | Saving, saved, not saved |
 | Checkbox group with select all | On Save | Yes | About 6 to 40 | All in one, none in two | Some ticked |
 | Switch that reveals settings | At once | No | A few features | One press each | Open, kept values, field error |
+| Three-state switch | At once | No | Any, one row each | All to default, with undo | Default on, default off, not answered |
 | Timed switch | When an end is chosen | No | One or two | Not needed | On until, ended by itself |
 | Checkbox group with None of these | On Continue | Yes | 3 to 7, plus None | One each, none in one | Not answered, None |
 
@@ -49,12 +51,17 @@ A box on top ticks the whole group, and shows a dash when only some are ticked. 
 Turn it on and its settings open underneath; turn it off and they fold away. Best for: Features with two to four settings of their own, such as alerts, reports and reminders. Avoid when: There is nothing to set, or so much that it needs its own page. In the test: Turning it on is one press, and the last line says with real numbers what that means.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html)
 
-### 5. Timed switch (`on-for-a-while`)
+### 5. Three-state switch (`yes-no-or-inherited`)
+
+Three positions: On, Off, or Default, which follows the company’s setting. Best for: Settings that exist on two levels: company and shop, team and person, all projects and this one. Also yes or no questions that may still be open. Avoid when: There is no level above. Then the third position means nothing, and a plain switch is clearer.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/yes-no-or-inherited.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/yes-no-or-inherited.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/yes-no-or-inherited-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/yes-no-or-inherited.html)
+
+### 6. Timed switch (`on-for-a-while`)
 
 Choose for how long when you turn it on; it turns itself off again. Best for: Out of office, paused notifications, maintenance mode, temporary access. Avoid when: It is normally left on for good. In the test: One press more than a switch, repaid by a line that says exactly when it ends.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html)
 
-### 6. Checkbox group with None of these (`none-of-these`)
+### 7. Checkbox group with None of these (`none-of-these`)
 
 A separate last box says no to all of them, and unticks the rest. Best for: Safety, health, legal and insurance questions where a no has to be on record. Avoid when: Leaving it blank does no harm. In the test: A clear no in two presses, and it reads as an answer afterwards instead of a gap.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/none-of-these.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html)
@@ -70,6 +77,7 @@ A separate last box says no to all of them, and unticks the rest. Best for: Safe
 - Negative labels: Do not send emails takes two readings
 - A disabled control without the reason next to it
 - A consent box that is ticked beforehand
+- A plain switch for a setting that can also be taken over from above: nobody sees whether off was chosen or inherited
 
 ## Test results
 
@@ -99,6 +107,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Signature fields](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md), [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ui-library/index/types/company-defaults.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ui-library/index/types/terms-consent.md), [Action panels (single settings)](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels.md), [Light and dark mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/light-dark-switches.md), [Device permission prompts](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts.md), [Plugins, modules and beta features](https://mj1618.github.io/handfeel-ui-library/index/types/plugin-managers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=checkboxes-switches. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.json

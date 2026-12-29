@@ -71,3 +71,4 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - [Interactive legend](https://mj1618.github.io/handfeel-ui-library/index/types/chart-legends-tooltips/legend-that-switches.md): Press a name in the legend to hide or show its line, or press Only to see it alone.
+- Alternative to [Selectable data tiles](https://mj1618.github.io/handfeel-ui-library/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.

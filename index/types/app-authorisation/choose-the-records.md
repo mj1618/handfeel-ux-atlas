@@ -87,3 +87,4 @@ One column: title, choice, search, list. The page scrolls, not the list. The foo
 - [Consent with a preview of your data](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
 - [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ui-library/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Access per project](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/access-per-project.md) in Apps and people with access: Choose where an add-on may work: on press, in chosen projects, or everywhere.

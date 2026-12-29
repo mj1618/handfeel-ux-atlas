@@ -79,3 +79,4 @@ The same cards below each other, in the same height as a chart card has there.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
 - [Stale content while refreshing](https://mj1618.github.io/handfeel-ui-library/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
 - [Skeleton screen](https://mj1618.github.io/handfeel-ui-library/index/types/loading/shape-of-the-page.md) in Loading states: Grey bars in the shape of the content, until the content takes their place.
+- Alternative to [Gap for missing data](https://mj1618.github.io/handfeel-ui-library/index/types/chart-parts/missing-data.md) in Chart axes, gaps, limits and marked periods: The line stops where nothing is known; press the hatched gap to see why and fetch the days.

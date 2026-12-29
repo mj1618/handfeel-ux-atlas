@@ -3,7 +3,7 @@
 
 After sign-in it asks: stay signed in here for 30 days, or only this time?.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product people open often on their own laptop or phone, above all when sign-in has a second step.
@@ -96,4 +96,5 @@ Rebuild it with the product's own components. Not tested yet.
 - [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/create-a-passkey.md): Right after signing in, one offer: replace password and code with one touch next time.
-- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Check your email, link expired and account locked: Confirms that you are out, says why, and offers Sign in again.
+- Alternative to [Signed out](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/signed-out.md) in Sign-in messages: link sent, expired, locked, failed: Confirms that you are out, says why, and offers Sign in again.
+- Alternative to [One-tap sign-in card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/one-tap-card.md): A small card on any page offers the account your browser already has. One press.

@@ -82,6 +82,7 @@ The main place for it. Offer in two short lines left, button and cross right, wi
 - [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md): A small card slides into the corner once you have read most of the page. Reading goes on.
 - [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md): See where you are and get to the main pages, search and your account.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Call and message bar on a phone](https://mj1618.github.io/handfeel-ui-library/index/types/quick-contact-marks/sticky-call-bar.md) in Call bars, app badges and open-now marks: Call, message and directions stay at the bottom of the phone while you scroll.
 
 ## Tested by agents, not by people
 

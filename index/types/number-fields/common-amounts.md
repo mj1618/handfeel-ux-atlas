@@ -3,7 +3,7 @@
 
 A few ready amounts to press, and Other to type your own.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Credit, donations, tips and deposits, where most people take one of a few amounts.
@@ -83,7 +83,7 @@ Two amounts per row, Other across the full width below them.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 - Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
-- Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md) in Point of sale and till screens: Card is one button; cash has one button per likely note, each showing the change to give.
+- Alternative to [Slider with stops](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-marked-steps.md): Drag along a line with marked values; the handle settles on a mark.
 
 ## Tested by agents, not by people
 

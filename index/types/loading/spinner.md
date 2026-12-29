@@ -86,6 +86,7 @@ The same sizes. The panel comes first and the small forms are stacked below it. 
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md): After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
 - Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Loading overlay on one part](https://mj1618.github.io/handfeel-ui-library/index/types/result-messages/loading-overlay.md) in Results, celebrations and error details: A veil covers only the form or card that is being saved. The rest of the page works on.
 
 ## Tested by agents, not by people
 

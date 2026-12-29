@@ -101,7 +101,7 @@ The same order in one column. Cards become rows with lines between them, blanks 
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
 - Alternative to [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
-- Alternative to [AI image generator](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-image-generator.md) in AI product pages: Your product stays as it is; say where it stands, get four pictures, and change one of them in words.
+- Alternative to [What this AI can and cannot do](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/what-it-can-and-cannot-do.md) in AI warnings and limits: Two lists before the first question: what it does well, to try at once, and what it cannot do.
 
 ## Tested by agents, not by people
 

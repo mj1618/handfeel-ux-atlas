@@ -3,8 +3,8 @@
 
 Let someone enter a number, an amount of money or a range.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: number-fields/measure-with-its-unit.
-10 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle, guest picker, passenger selector, travellers and rooms, party size, occupancy picker, measurement field, unit input, input with unit selector, number with unit, unit converter field, metric and imperial, height input, weight input, feet and inches, dimensions field, length width height.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: number-fields/split-to-100, number-fields/measure-with-its-unit, number-fields/slider-with-marked-steps.
+12 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle, guest picker, passenger selector, travellers and rooms, party size, occupancy picker, measurement field, unit input, input with unit selector, number with unit, unit converter field, metric and imperial, height input, weight input, feet and inches, dimensions field, length width height, stepped slider, slider with stops, snap slider, discrete slider, slider with marks, range slider with ticks, tick slider, percent split, allocation input, must total 100, split evenly, budget split.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most people pick one of a few amounts: **Preset amounts** (`common-amounts`). One press is enough, and the amounts show what is normal.
 - If it filters a long list by price: **Range slider with histogram** (`range-over-stock`). The bars show where the products are, so the first range is a sensible one.
 - If people add things up before they type, as in invoices, expenses and quotes: **Calculator field** (`sums-in-the-field`). The field works out 12*45+20 and keeps the sum for checking. Mention it in the hint, because nothing on the field shows that it can.
+- If there are three to seven steps in order, and each changes a price or a size: **Slider with stops** (`slider-with-marked-steps`). Every step is in view with its place in the order, and nobody lands on an odd value.
+- If one whole is divided over several rows, such as a cost over departments: **Percentages that add up to 100** (`split-to-100`). The line says what is left, and one press gives it to the last row.
 
 ## Compare
 
@@ -32,7 +34,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Amount or percent field | Yes, either way | Yes, no discount | No | Yes, the other form | Wide switch, decimal keypad | Medium |
 | Guest and passenger picker | Yes, by pressing | Yes, until the first press | Yes, all of it | Yes, total against the limit | Sheet with big buttons | Medium: limits and ages |
 | Range slider with histogram | Yes, in two boxes | Yes, means any price | Yes, roughly | Yes, a live count | Good, large handles | High |
+| Percentages that add up to 100 | Yes, one per row | Yes, counts as zero | With sliders or Split evenly | Yes, money and what is left | Money under the name | Medium: rounding to the cent |
 | Measurement with its unit | Yes, in any unit | Yes | No | Yes, in the other system | Decimal keypad, unit menu | Medium: spellings and rounding |
+| Slider with stops | Only the marked ones | No | Yes, fully | Yes, while dragging | Good, labels can be pressed | Low |
 | Calculator field | Yes, and it adds up | Yes | No | Yes, while typing | Needs extra keys | Medium: a small parser |
 
 ## Options
@@ -77,12 +81,22 @@ One field reads "2 adults, 1 child"; press it for a plus and minus per kind. Bes
 Two handles under a bar chart that shows how many items sit at each price. Best for: Filtering many products, homes or bookings by price, size or date. Avoid when: There are fewer than about 30 items. Two boxes or a few price bands do the job. In the test: Exploring is a pleasure, exact limits are work. The count on the button settles the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/range-over-stock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/range-over-stock.html)
 
-### 9. Measurement with its unit (`measure-with-its-unit`)
+### 9. Percentages that add up to 100 (`split-to-100`)
+
+Give each row a share; the total says what is left until it is exactly 100%. Best for: Dividing one whole: a bill between departments, a budget, commission, ownership, traffic in a test, marks for a course. Avoid when: The parts are known as amounts from paper: let people type money. Two parts only need one number; the other is what is left.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/split-to-100.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/split-to-100.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/split-to-100-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/split-to-100.html)
+
+### 10. Measurement with its unit (`measure-with-its-unit`)
 
 A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm. Best for: Parcel sizes, product weights, body height, room sizes: anything people measure in more than one unit. Avoid when: Everybody uses one unit. Then a number input with kg at the end is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/measure-with-its-unit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/measure-with-its-unit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/measure-with-its-unit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/measure-with-its-unit.html)
 
-### 10. Calculator field (`sums-in-the-field`)
+### 11. Slider with stops (`slider-with-marked-steps`)
+
+Drag along a line with marked values; the handle settles on a mark. Best for: A few steps in a clear order, with a result to compare: plan sizes, storage, priority, zoom, text size. Avoid when: People know the exact number, or the choices have no order. With two or three choices show buttons.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-marked-steps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-marked-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-marked-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-marked-steps.html)
+
+### 12. Calculator field (`sums-in-the-field`)
 
 Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expenses and quotes, where people reach for a calculator. Avoid when: Public forms, where a minus or a slash is more likely a typing mistake. In the test: A normal money field until you type a sign, then a calculator that shows its work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/sums-in-the-field.html)
@@ -109,6 +123,9 @@ Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expe
 - Changing the unit and leaving the number as it is, without a word. 2.5 kg silently becomes 2.5 lb
 - Reading 5.3 feet as 5 ft 3 in. It is 5 ft 3.6 in
 - Rounding at every change of unit, so that going to lb and back gives 2.49 kg
+- Shares rounded one by one: three times 33.3% is 99.9%, and a cent of the bill is missing
+- Changing other rows while somebody is still typing in one. Offer the change as a button
+- A slider with stops whose spoken value is the number of the stop, "3", and not "50 people"
 
 ## Test results
 

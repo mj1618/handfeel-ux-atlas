@@ -4,19 +4,23 @@
 Explain or point out one thing on a marketing page and keep it readable.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: content section, text section, text block, prose section, rich text section, long-form section, copy block, story section, text and image, text with image, split content, body copy, featured section, featured product, featured story, featured event, spotlight, highlight section, feature card, editorial feature, promo block.
+12 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: content section, text section, text block, prose section, rich text section, long-form section, copy block, story section, text and image, text with image, split content, body copy, featured section, featured product, featured story, featured event, spotlight, highlight section, feature card, editorial feature, promo block, problem and solution, pain points, statement section, big text, resources section, speakers section, line-up.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you are not sure, or the text is meant to be read from start to end: **Single column of text** (`single-column-text`). Nothing competes with the words, and it works at every width.
 - If one story, event or product should be seen before all others: **Featured item** (`featured-item`). A large picture, one line and one link. Everything else stands small below it.
+- If visitors know their trouble but not yet your product: **Problem and solution section** (`problem-then-answer`). They see that you understand it, and each trouble has its answer beside it.
+- If one thought should stay with people, and the page needs a pause: **Large statement** (`large-statement`). A single sentence at 60 px or more is read by everybody who scrolls past.
 - If the text has three or more separate parts and people want only one of them: **Text with headings at the side** (`text-with-side-headings`). The headings stand alone in their own column, so the eye can run down them.
 - If the text explains one thing people need to see while they read: **Text with a sticky picture** (`sticky-picture-beside-text`). The picture stays, and its numbers say which part belongs to what.
 - If you have two or three results that prove the point: **Text with key figures beside it** (`text-with-figures`). Skimmers take the figures away, readers get the reasons.
 - If most visitors need the short version and some want all of it: **Short text with "read more"** (`text-with-read-more`). The page stays short without losing the detail.
 - If a customer says it better than you do: **Text broken up by a quote** (`text-with-quote`). One voice in large type gives a pause and a proof in the middle of long text.
 - If the text is a set of short, equal parts on a wide page: **Two columns of text** (`two-column-text`). It halves the height, and each part still fits in one look.
+- If people are not ready to buy but would read, watch or download something: **Resources section** (`resources-to-go-on-with`). It gives them a useful next step, and says how long or large each one is.
+- If the page sells an event, and the people on stage are the reason to come: **Speakers section** (`people-on-stage`). A face, a name and a subject answer “is this for me?” faster than a programme.
 
 ## Compare
 
@@ -27,8 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Text with headings at the side | 3 to 8 parts | Down the headings, then one part | Good headings | High | Heading above each part |
 | Text with a sticky picture | 3 to 5 parts | Text, with glances at the picture | One picture worth studying | High | Picture once, above the text |
 | Text with key figures beside it | 150 to 500 words | Figures first, then text | 2 to 4 true figures | Medium | Figures between intro and text |
+| Large statement | 5 to 15 words | In one glance | A sentence worth the space | One full window | Smaller, less empty space |
+| Problem and solution section | 3 to 5 pairs | Own trouble first, then across | Troubles in customers’ words | Medium | Each answer under its trouble |
 | Short text with "read more" | 60 words, then up to 500 | Summary, then a choice | A summary that stands alone | Low until opened | The same, shortest of all |
+| Resources section | 3 to 8 items | Kind, title, then press | Guides, films or files | Low | Rows with small pictures |
 | Text broken up by a quote | 300 to 800 words | Quote first, then text | A quote with a name | High | Quote left-aligned, smaller |
+| Speakers section | 4 to 24 people | Faces, then names and subjects | Portraits and talk titles | Medium to high | Two faces side by side |
 | Two columns of text | 4 to 6 short parts | Down, then up and across | Parts of similar length | Low | One column |
 
 ## Options
@@ -58,17 +66,37 @@ The text scrolls while one picture stays beside it. Numbers link the two. Best f
 Two or three large results stand beside the text that explains them. Best for: Customer stories, impact and company pages, any claim you can measure. Avoid when: The figures are small, old, or you cannot say where they come from.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-figures.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-figures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-figures.html)
 
-### 6. Short text with "read more" (`text-with-read-more`)
+### 6. Large statement (`large-statement`)
+
+One strong sentence in very large type fills the whole band. Best for: The point of a page, a mission, or a pause between dense sections. Avoid when: The sentence is a slogan that would fit any company, or people came for one fact.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/large-statement.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/large-statement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/large-statement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/large-statement.html)
+
+### 7. Problem and solution section (`problem-then-answer`)
+
+What goes wrong on the left, what happens instead on the right, row by row. Best for: Landing pages for products that replace a habit, a spreadsheet or a nuisance. Avoid when: People come to compare products they already know they need, or the trouble is not theirs.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/problem-then-answer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/problem-then-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/problem-then-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/problem-then-answer.html)
+
+### 8. Short text with "read more" (`text-with-read-more`)
 
 The short version is complete on its own. One press opens the rest in place. Best for: Pages for mixed visitors: most want the gist, some want every detail. Avoid when: The hidden part holds a price, a condition or anything most people need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-read-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-read-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-read-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-read-more.html)
 
-### 7. Text broken up by a quote (`text-with-quote`)
+### 9. Resources section (`resources-to-go-on-with`)
+
+Three to eight guides, films and files, each with its kind, length and one press. Best for: The lower part of product and services pages, for people who are not ready to decide. Avoid when: You have one weak PDF, or more than about ten items: then build a library with filters.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/resources-to-go-on-with.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/resources-to-go-on-with.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/resources-to-go-on-with-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/resources-to-go-on-with.html)
+
+### 10. Text broken up by a quote (`text-with-quote`)
 
 A large quote interrupts long text halfway, with the name of who said it. Best for: Long text of 300 words or more that makes a claim a customer can confirm. Avoid when: The text is short, or you have only a vague compliment.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-quote.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-quote.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/text-with-quote-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/text-with-quote.html)
 
-### 8. Two columns of text (`two-column-text`)
+### 11. Speakers section (`people-on-stage`)
+
+Everybody who speaks, with face, name and subject. Press one for their sessions. Best for: Pages for conferences, webinars, courses and festivals. Avoid when: There is one speaker: write about them in the text. Or people choose by time: show the schedule.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/people-on-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/people-on-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/people-on-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/people-on-stage.html)
+
+### 12. Two columns of text (`two-column-text`)
 
 The text runs in two columns side by side, like a page in a magazine. Best for: Four to six short, equal parts on a wide page where height matters. Avoid when: The text is long and in order, or most visitors come on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/two-column-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/two-column-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/previews/two-column-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/content-sections/two-column-text.html)
@@ -87,9 +115,13 @@ The text runs in two columns side by side, like a page in a magazine. Best for: 
 - A sticky picture taller than the window: its lower part can never be seen.
 - The same section shape five times in a row. Change the form when the content changes.
 - Three featured things on one page. Then nothing is.
+- A problem section that only frightens. Name the trouble in one line, and put the answer in the same view.
+- Text that stays invisible until it has moved into place. Scrolling people see an empty page.
+- A resource link that starts a download without saying so. Write the kind and the size on it.
+- Speakers with a name and a portrait but no subject. The talk is why people come.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md), [Text styles and lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Images and captions](https://mj1618.github.io/handfeel-ui-library/index/types/images.md), [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ui-library/index/types/page-layouts.md), [Text styles and lists](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=content-sections. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.json

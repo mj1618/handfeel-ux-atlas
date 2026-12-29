@@ -84,7 +84,7 @@ One column. Time above the title, button full width under the text, menu beside 
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - Alternative to [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - Alternative to [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
-- Alternative to [Unfinished work home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/unfinished-work-home.md) in App home pages: Lists what you started and never finished, and what each thing still needs.
+- Alternative to [Greeting with today’s agenda](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/greeting-and-agenda.md) in App home pages: Says good morning, gives the day in three figures, then your hours and tasks.
 
 ## Tested by agents, not by people
 

@@ -84,6 +84,7 @@ The bar at the bottom shows how many have chosen and Close the order, for member
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
+- Alternative to [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ui-library/index/types/basket-extras/gift-recipients.md) in Gifts, tips and other basket choices: Say who gets which present. Type their address, or let them fill it in by a link.
 
 ## Tested by agents, not by people
 

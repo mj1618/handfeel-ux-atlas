@@ -158,45 +158,45 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Link preview card `link-preview` | component | 49 | reviewed | `popovers-tooltips` `avatars` `social-posts` | 3 of 6 | Shows title and picture of the page behind a link |
 | Recommend score (NPS) `nps-question` | component | 49 | reviewed | `ratings` | 2 of 4 | Asks 0 to 10 how likely someone recommends you |
 | Amount keypad `amount-keypad` | component | 48 | reviewed | `point-of-sale` `number-fields-on-phone` | 1 of 5 | Big digits for money or a count |
-| Archive `archive` | flow | 48 | mapped |  | 0 of 3 | Take things out of sight without deleting them. Only mentioned in confirmations and mail |
+| Archive `archive` | flow | 48 | built | `single-job-buttons` | 1 of 4 | Take things out of sight without deleting them. Only mentioned in confirmations and mail |
 | Find on this page `find-in-page` | component | 48 | reviewed | `search-boxes` | 1 of 3 | Marks every match and jumps between them |
 | Missing picture `image-placeholder` | element | 48 | built | `images` | 3 of 6 | What stands where a picture is missing |
 | Markdown view `markdown-view` | component | 48 | built | `text-styles` | 0 of 0 | Shows marked-up text as headings, lists and code |
-| Date in words `natural-date-field` | component | 48 | mapped |  | 0 of 2 | Type "next Friday" and see the date it means |
+| Date in words `natural-date-field` | component | 48 | reviewed | `date-time-fields` | 2 of 2 | Type "next Friday" and see the date it means |
 | Who is here now `presence-avatars` | component | 48 | reviewed | `avatars` `sync-presence` | 4 of 5 | Shows who has the same page open, live |
 | Wheel picker `wheel-picker` | component | 48 | reviewed | `date-time-fields-on-phone` | 0 of 2 | Columns of values turn and settle |
 | Emoji picker `emoji-icon-pickers` | component | 47 | built | `emoji-icon-pickers` | 4 of 4 | Find and insert an emoji |
 | Where, when and who bar `joined-search-bar` | component | 46 | built | `travel-search-forms` | 2 of 2 | Two to four fields joined into one search |
 | Keyboard key hint `keyboard-key` | element | 46 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a key or combination beside an action |
-| Lead paragraph and line above `lead-text` | element | 46 | mapped |  | 1 of 3 | Opens a text: a small line above and a larger first paragraph |
-| Level mark `level-mark` | element | 46 | mapped |  | 0 of 3 | Shows low, medium or high, such as signal, stock or difficulty |
+| Lead paragraph and line above `lead-text` | element | 46 | built | `names-ids-in-text` | 2 of 3 | Opens a text: a small line above and a larger first paragraph |
+| Level mark `level-mark` | element | 46 | built | `small-marks` | 1 of 4 | Shows low, medium or high, such as signal, stock or difficulty |
 | Two values that move together `linked-values` | component | 46 | reviewed | `number-fields` `dependent-fields` | 2 of 4 | Change one side and the other follows |
-| National ID or passport number field `national-id-field` | component | 46 | mapped |  | 1 of 6 | Type a government number that is checked and kept hidden |
+| National ID or passport number field `national-id-field` | component | 46 | built | `id-number-fields` | 5 of 6 | Type a government number that is checked and kept hidden |
 | Add button that becomes a counter `quantity-add-button` | component | 46 | built | `cart-pay-buttons` | 1 of 2 | Add once, then change the amount in the same place |
-| Search in one place `scoped-search` | component | 46 | mapped |  | 0 of 5 | Choose where to look before searching |
+| Search in one place `scoped-search` | component | 46 | built | `search-boxes` | 1 of 5 | Choose where to look before searching |
 | Sensitive personal question `sensitive-question` | component | 46 | mapped |  | 0 of 6 | Ask about gender, origin or health with a reason and a way out |
 | Signature field `signature-fields` | component | 46 | built | `signature-fields` | 7 of 7 | Sign with a drawing, a typed name or a picture |
-| Team or group picker `team-picker` | component | 46 | mapped |  | 0 of 3 | Choose a whole team or group instead of one person |
-| On, off or default `three-state-switch` | component | 46 | mapped |  | 0 of 3 | A third state for inherited or not answered yet |
+| Team or group picker `team-picker` | component | 46 | built | `comboboxes` | 1 of 3 | Choose a whole team or group instead of one person |
+| On, off or default `three-state-switch` | component | 46 | built | `checkboxes-switches` | 1 of 3 | A third state for inherited or not answered yet |
 | Transfer list `transfer-list` | component | 46 | reviewed | `multi-selects` | 1 of 2 | Move items from all to chosen |
-| Advanced search form `advanced-search` | component | 45 | mapped |  | 0 of 4 | One field per fact, for people who know what they need |
+| Advanced search form `advanced-search` | component | 45 | built | `search-boxes` | 1 of 4 | One field per fact, for people who know what they need |
 | Delivery area check `delivery-area-check` | component | 45 | reviewed | `address-fields` | 1 of 5 | Type a postcode to see if a service reaches you |
-| Business or tax number field `tax-number-field` | component | 45 | mapped |  | 1 of 4 | Type a company number and see whose it is |
-| Date tile `date-tile` | element | 44 | mapped |  | 0 of 3 | A date shown large like a calendar leaf |
+| Business or tax number field `tax-number-field` | component | 45 | built | `id-number-fields` | 2 of 4 | Type a company number and see whose it is |
+| Date tile `date-tile` | element | 44 | built | `small-marks` | 1 of 4 | A date shown large like a calendar leaf |
 | Document scanner `document-scanner` | flow | 44 | mapped |  | 0 of 6 | Finds the edges, takes several pages, makes one file |
-| Edit mode button `edit-mode-button` | element | 44 | mapped |  | 1 of 2 | Switches a page or list between reading and changing |
-| Full-screen button `expand-button` | element | 44 | mapped |  | 0 of 5 | Makes one part fill the screen and back |
-| Icon in a tile `icon-tile` | element | 44 | mapped |  | 0 of 2 | An icon on a coloured shape, to tell kinds apart |
-| Short code or ID text `id-text` | element | 44 | mapped |  | 0 of 2 | Shows a long ID, hash or address you can tell apart and copy |
-| Lookup with recent records `lookup-with-recent-records` | component | 44 | reviewed | `comboboxes` | 0 of 0 | Finds a related record or makes a new one |
+| Edit mode button `edit-mode-button` | element | 44 | built | `single-job-buttons` | 2 of 2 | Switches a page or list between reading and changing |
+| Full-screen button `expand-button` | element | 44 | built | `single-job-buttons` | 1 of 6 | Makes one part fill the screen and back |
+| Icon in a tile `icon-tile` | element | 44 | built | `small-marks` | 1 of 3 | An icon on a coloured shape, to tell kinds apart |
+| Short code or ID text `id-text` | element | 44 | built | `names-ids-in-text` | 1 of 2 | Shows a long ID, hash or address you can tell apart and copy |
+| Lookup with recent records `lookup-with-recent-records` | component | 44 | built | `comboboxes` | 0 of 0 | Finds a related record or makes a new one |
 | None of these box `none-of-these` | element | 44 | reviewed | `checkboxes-switches` | 1 of 1 | One answer that clears all the others |
-| Shares that add up to 100 `percent-split` | component | 44 | mapped |  | 0 of 3 | Divide a whole over several rows |
+| Shares that add up to 100 `percent-split` | component | 44 | built | `number-fields` | 1 of 4 | Divide a whole over several rows |
 | Profile card with state `profile-card-with-state` | component | 44 | mapped |  | 0 of 0 | Person's facts and present state |
 | Refresh button `refresh-button` | element | 44 | built | `content-freshness` | 1 of 2 | Get the newest data and say how old it is |
-| Several dates picker `several-dates-picker` | component | 44 | mapped |  | 0 of 2 | Collect separate days that are not a range |
+| Several dates picker `several-dates-picker` | component | 44 | built | `date-time-fields` | 1 of 3 | Collect separate days that are not a range |
 | Seat or cell picker `slot-grid` | component | 44 | reviewed | `slot-pickers` | 1 of 2 | Pick a free place from a drawn plan or grid |
-| Small print `small-print` | element | 44 | mapped |  | 0 of 6 | Legal or side notes in small text that can still be read |
-| Slider with stops `snap-slider` | component | 44 | mapped |  | 0 of 2 | A slider that settles on marked values |
+| Small print `small-print` | element | 44 | built | `names-ids-in-text` | 1 of 6 | Legal or side notes in small text that can still be read |
+| Slider with stops `snap-slider` | component | 44 | built | `number-fields` | 1 of 3 | A slider that settles on marked values |
 | Colour theme picker `theme-colours` | component | 44 | reviewed | `colour-pickers` | 2 of 3 | Choose a finished set of colours |
 | Timed switch `timed-switch` | component | 44 | reviewed | `checkboxes-switches` | 1 of 1 | Turns a thing on for a while, then off by itself |
 | Field in several languages `translated-field` | component | 44 | mapped |  | 0 of 3 | Keep one text in each language |
@@ -205,25 +205,25 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Question grid `matrix-question` | component | 43 | reviewed | `choice-lists` | 1 of 3 | Same answers for many questions |
 | Contrast checker `contrast-check` | component | 42 | reviewed | `colour-pickers` | 1 of 3 | Says whether text can be read on its colour |
 | Drag handle `drag-handle` | element | 42 | reviewed | `trees-reordering` | 1 of 3 | Marks the place to take hold to move |
-| Expiry date field `expiry-date-field` | component | 42 | mapped |  | 0 of 2 | Give a month and year as printed on a card or pack |
-| Person or company name text `name-text` | element | 42 | mapped |  | 0 of 3 | Shows names whole, short or gone, by the reader's customs |
-| Play and pause button `play-button` | element | 42 | mapped |  | 0 of 3 | Starts and stops sound, video or motion |
+| Expiry date field `expiry-date-field` | component | 42 | built | `id-number-fields` | 2 of 2 | Give a month and year as printed on a card or pack |
+| Person or company name text `name-text` | element | 42 | built | `names-ids-in-text` | 1 of 3 | Shows names whole, short or gone, by the reader's customs |
+| Play and pause button `play-button` | element | 42 | built | `single-job-buttons` | 1 of 4 | Starts and stops sound, video or motion |
 | Week picker `week-picker` | component | 42 | reviewed | `date-ranges` | 0 of 2 | Pick a whole week |
 | Up and down vote `vote-control` | component | 41 | built | `social-posts` | 3 of 4 | Push good things up and poor ones down |
-| Approximate date field `approximate-date-field` | component | 40 | mapped |  | 0 of 2 | Give only a year or month when the day is unknown |
+| Approximate date field `approximate-date-field` | component | 40 | built | `date-time-fields` | 1 of 3 | Give only a year or month when the day is unknown |
 | Code field `code-field` | component | 40 | mapped |  | 0 of 3 | Type a few lines of code or settings with checks |
 | Location question `location-question` | component | 40 | mapped |  | 0 of 3 | Say where something happened |
 | Job, school or employer field `occupation-field` | component | 40 | mapped |  | 0 of 1 | Pick from a huge list that never has everything |
 | Paste many values `paste-many-values` | component | 40 | mapped |  | 0 of 1 | Paste lines and see each one parsed |
-| Print button `print-button` | element | 40 | mapped |  | 0 of 2 | Prints this, without menus and backgrounds |
-| Reset button `reset-button` | element | 40 | mapped |  | 0 of 5 | Put values back to where they started |
+| Print button `print-button` | element | 40 | built | `single-job-buttons` | 1 of 3 | Prints this, without menus and backgrounds |
+| Reset button `reset-button` | element | 40 | built | `single-job-buttons` | 1 of 6 | Put values back to where they started |
 | Example searches `search-hints` | element | 40 | mapped |  | 0 of 2 | Shows what can be asked before you type |
-| Set a date by typing `set-a-date-by-typing` | component | 40 | mapped |  | 0 of 0 | Date set from words in a line |
+| Set a date by typing `set-a-date-by-typing` | component | 40 | built | `quick-create` `date-time-fields` | 2 of 2 | Date set from words in a line |
 | Slide to confirm `slide-to-confirm` | component | 40 | reviewed | `confirmations-on-phone` | 0 of 2 | Drag a handle all the way to commit |
 | State label for issues `state-label-for-issues` | element | 40 | built | `status-labels` | 0 of 0 | Colour and icon of a state |
-| Swap button `swap-button` | element | 40 | mapped |  | 0 of 1 | Exchanges two values, such as from and to |
+| Swap button `swap-button` | element | 40 | built | `single-job-buttons` | 1 of 1 | Exchanges two values, such as from and to |
 | Title and pronouns field `title-pronouns-field` | component | 40 | mapped |  | 0 of 2 | Ask how somebody wants to be addressed |
-| Show and hide toggle `visibility-toggle` | element | 40 | mapped |  | 0 of 2 | Keeps a thing but takes it out of view |
+| Show and hide toggle `visibility-toggle` | element | 40 | built | `single-job-buttons` | 1 of 3 | Keeps a thing but takes it out of view |
 | Picture with hotspots `image-hotspots` | component | 39 | built | `product-zoom` | 3 of 9 | Points on a picture that open details |
 | Ranking question `ranking-question` | component | 39 | reviewed | `choice-lists` | 1 of 4 | Put things in order of liking |
 | Pick from my contacts `contact-picker` | component | 38 | mapped |  | 0 of 2 | Choose people from the phone's address book without sharing it all |

@@ -80,3 +80,4 @@ The same order of parts. The reason wraps under the row, the sort menu is a shee
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Sort tabs](https://mj1618.github.io/handfeel-ui-library/index/types/sorting/sort-tabs.md): Two to four orders stand above the list as tabs or chips. One press changes the order.
+- Alternative to [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.

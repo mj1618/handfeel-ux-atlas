@@ -97,7 +97,7 @@ One column. Try again and Leave it for later take the full width, one under the 
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - Alternative to [Offline banner](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
 - Alternative to [Help after an error](https://mj1618.github.io/handfeel-ui-library/index/types/help-blocks/help-after-an-error.md) in Need help blocks and help menus: When something fails twice, help appears there with a reference for the call.
-- Alternative to [Status page with connection check](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/status-page-with-connection-check.md) in Service status pages: Tests your connection and puts it beside the service status: is it you or them?
+- Alternative to [AI error message with retry](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/ai-error-with-retry.md) in AI warnings and limits: Says in the chat why no full answer came, keeps what is there, and offers the step that helps.
 
 ## Tested by agents, not by people
 

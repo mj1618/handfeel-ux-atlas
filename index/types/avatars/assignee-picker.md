@@ -88,6 +88,7 @@ The name is a bordered 44 px button across the row. The panel comes from the bot
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
+- Alternative to [Team picker](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/team-picker.md) in Search and pick fields: Choose a whole team: yours first, with its size, and teams inside teams.
 
 ## Tested by agents, not by people
 

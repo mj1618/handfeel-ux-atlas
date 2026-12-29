@@ -84,3 +84,4 @@ The bar is 32 px high, shares in % are left out of the list, and each row is 44 
 - [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/meters-with-a-date.md) in Usage and limits: One bar per resource: how much is left, when it resets, and whether it lasts until then.
+- Alternative to [Storage by kind](https://mj1618.github.io/handfeel-ui-library/index/types/storage-and-backups/storage-by-kind.md) in Storage, backups and deletion: One bar shows what fills the space. Open a kind to see its largest files first.

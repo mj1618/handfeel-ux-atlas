@@ -93,6 +93,7 @@ The open list would cover half the screen, so the guide is one line above the ta
 - [Help side panel](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/help-beside-the-work.md) in Product tours, hints and what’s new: Help for this page opens beside it and stays open while you follow the steps.
 - [Interactive walkthrough](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/learn-by-doing.md) in Product tours, hints and what’s new: Each step waits until you do the real thing, and what you make is yours.
 - [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
+- Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/card-in-the-menu.md) in Sidebars: One small card above your name shows plan use, trial days, set-up steps or news.
 
 ## Tested by agents, not by people
 

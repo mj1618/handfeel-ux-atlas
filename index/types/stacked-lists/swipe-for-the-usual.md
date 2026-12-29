@@ -3,7 +3,7 @@
 
 Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages

@@ -81,3 +81,4 @@ One column: conversation, causes, save. After a choice it scrolls to the new ans
 - [Batch test with past questions](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/batch-test.md): Run old customer questions, mark each answer good or poor, change, run again.
 - [Answer with citations](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
 - [Fix and replay failed runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+- Alternative to [AI rules list](https://mj1618.github.io/handfeel-ui-library/index/types/ai-settings/ai-rules-list.md) in AI settings: Standing wishes as single rules, each with a switch and the task it is for.

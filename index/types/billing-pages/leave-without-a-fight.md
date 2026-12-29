@@ -90,6 +90,7 @@ One column: choices, what changes, amounts with both buttons, export last.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
 - Alternative to [Trial ended page](https://mj1618.github.io/handfeel-ui-library/index/types/trial-status/trial-ended-page.md) in Trial status and trial end: Everything stays readable; choose a plan, move to the free one or download your data.
+- Alternative to [Pause a subscription](https://mj1618.github.io/handfeel-ui-library/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Choose how long to stop paying, and see each date and what still works before you do.
 
 ## Tested by agents, not by people
 

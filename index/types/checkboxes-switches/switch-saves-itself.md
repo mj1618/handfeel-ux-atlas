@@ -3,7 +3,7 @@
 
 Slide it on or off; it saves by itself, so there is no Save button.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings that stand alone and can be reversed: notifications, features, visibility
@@ -88,7 +88,7 @@ The same rows at full width, at least 64 px high and pressed anywhere. The messa
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
 - Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
-- Alternative to [Cycle button (click for the next value)](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/press-to-cycle.md) in Segmented controls and toggles: One button shows the current value; each click moves to the next one.
+- Alternative to [Three-state switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/yes-no-or-inherited.md): Three positions: On, Off, or Default, which follows the company’s setting.
 
 ## Tested by agents, not by people
 

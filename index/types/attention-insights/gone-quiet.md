@@ -3,7 +3,7 @@
 
 Lists regulars who are late against their own habit, with the message ready to send.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with repeat customers: salons, clinics, wholesalers, schools, services, subscriptions
@@ -89,8 +89,8 @@ Only the list, with the dots under the name. A press opens the message as a shee
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md): Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 - Alternative to [Cohort retention page](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-screen/cohort-retention-page.md) in Analytics screens: One row per sign-up week shows how many are still active; press a figure to see who.
+- Alternative to [Prediction with its reasons](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/prediction-with-reasons.md): A score for a record, with the reasons that raise or lower it and how often such guesses came true.
 - Alternative to [Retention cohort table](https://mj1618.github.io/handfeel-ui-library/index/types/funnel-retention-charts/retention-cohort-table.md) in Funnels and retention: One row per month joined; cells show how many still pay after 1, 2, 3 months.
-- Alternative to [Missing event alert](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/did-not-happen.md) in Alerts and monitoring: Knows when each thing usually arrives, and tells you when one has not come.
 
 ## Tested by agents, not by people
 

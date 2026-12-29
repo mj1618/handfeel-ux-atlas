@@ -111,7 +111,9 @@ First the lists, with “Give extra access” fixed at the bottom. It opens the 
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Guest list with end dates](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/guest-list.md) in Apps and people with access: Guests have their own tab: what each can open, who invited them, and the day access ends.
 - Alternative to [Log in as a user (impersonation)](https://mj1618.github.io/handfeel-ui-library/index/types/admin-panels/log-in-as-user.md) in Admin panels and customer accounts: See the product as that customer sees it, under a bar with a timer and a Stop button.
+- Alternative to [People who can act for me](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/people-who-act-for-me.md) in Apps and people with access: Invite a helper, tick what they may do for you, and set the day it ends.
 
 ## Tested by agents, not by people
 

@@ -78,3 +78,4 @@ Menu rows 44 px high. In a bar at the bottom the word stands under the icon in 1
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
 - Alternative to [Spot illustration and pictogram](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/spot-illustration.md): One drawing on an empty page, or a small one for each topic or step.
+- Alternative to [Icon in a tile](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/icon-tile.md) in QR codes, barcodes, date tiles, icon tiles and level marks: An icon on a small coloured shape tells the kind of thing at a glance.

@@ -70,3 +70,4 @@ The same marks. There is no hover, so use words or put the word in the open task
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges and tags: A small coloured label, or a dot and a word, that says what state something is in.
 - [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ui-library/index/types/count-badges.md): Show that something is waiting or new, and how much, without opening it.
 - [Priority picker](https://mj1618.github.io/handfeel-ui-library/index/types/task-cards/priority-picker.md): Press the mark in the row, or a key from 1 to 4, and choose Urgent, High, Medium or Low.
+- Alternative to [Level mark](https://mj1618.github.io/handfeel-ui-library/index/types/small-marks/level-mark.md) in QR codes, barcodes, date tiles, icon tiles and level marks: Bars, a battery or a shape shows low, medium or high, with a word beside it.

@@ -3,7 +3,7 @@
 
 A row of customer logos under one sentence; press a logo to see who they are.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md
 Rebuild it with the product's own components. 
 
 - Best for: Right below the hero of nearly any business product, once about six customers have said yes
@@ -86,6 +86,7 @@ Two columns and three rows, heading at the left. The details come up from the bo
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
 - Alternative to [Company logo with fallback](https://mj1618.github.io/handfeel-ui-library/index/types/icons-logos/partner-logo-with-fallback.md) in Icons, logos and illustrations: Logos of other firms in equal boxes, with two letters when there is none.
 - Alternative to [Integrations section](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
+- Alternative to [Avatar stack with count](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md): A few overlapping faces and one number: others already use this. Press to see who they are.
 
 ## Tested by agents, not by people
 

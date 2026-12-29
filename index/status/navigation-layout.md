@@ -119,7 +119,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Right-to-left layout `rtl-layout` | layout | 48 | mapped |  | 0 of 3 | The whole layout mirrored for Arabic, Hebrew and others |
 | Search start page `search-page` | page | 48 | reviewed | `app-home-pages` | 1 of 2 | A page that begins with one search field, with past searches and ideas |
 | Sticky list headings `sticky-section-headers` | component | 48 | reviewed | `scroll-areas` `stacked-lists` | 1 of 3 | The heading of a group stays on top while its rows pass |
-| Row of topic chips `topic-chips` | component | 48 | mapped |  | 0 of 3 | Changes what a feed shows by pressing one topic in a row |
+| Row of topic chips `topic-chips` | component | 48 | built | `social-feeds` | 1 of 3 | Changes what a feed shows by pressing one topic in a row |
 | Drill-down navigation `navigation-stack` | layout | 47 | reviewed | `phone-navigation` | 2 of 4 | Each choice slides to the next level, with a way back |
 | Home screen widget `home-widget` | component | 46 | reviewed | `breakpoint-widget-resizer` `stat-tiles-on-phone` | 0 of 11 | A small live view of an app outside the app |
 | Page regions for screen readers `landmarks` | layout | 46 | mapped |  | 0 of 3 | Names the parts of a page so people can jump between them |
@@ -143,17 +143,17 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Header, content and two side columns `holy-grail` | layout | 42 | reviewed | `docs-pages` | 1 of 3 | The classic page with a column at each side |
 | Lock screen `lock-screen` | screen | 42 | reviewed | `peek-hold-notifications` | 0 of 3 | Time, notices and shortcuts before unlocking |
 | More page `more-page` | screen | 42 | reviewed | `phone-navigation` | 1 of 3 | Last tab of a phone app: everything that has no place in the bar |
-| Bar for something still running `ongoing-activity-bar` | component | 42 | mapped |  | 0 of 6 | Keeps a call, timer, player or upload in reach on every page |
+| Bar for something still running `ongoing-activity-bar` | component | 42 | built | `app-shells` | 1 of 6 | Keeps a call, timer, player or upload in reach on every page |
 | Floating window `floating-window` | component | 41 | reviewed | `dialogs` | 1 of 4 | A small window you can move while the page stays usable |
 | Pan and zoom surface `pan-and-zoom-surface` | component | 41 | mapped |  | 0 of 4 | Move around and enlarge content |
 | Full-height cover `cover-page` | layout | 40 | mapped |  | 0 of 5 | One message or picture that fills the first screen |
 | Floating header `floating-header` | component | 40 | mapped |  | 0 of 0 | Header that floats |
-| Greeting header `greeting-header` | section | 40 | mapped |  | 0 of 3 | Hello with the main facts of the day |
+| Greeting header `greeting-header` | section | 40 | built | `app-home-pages` | 1 of 3 | Hello with the main facts of the day |
 | Home screen of a phone `home-screen` | screen | 40 | mapped |  | 0 of 4 | Pages of app icons and widgets |
 | Next step at the end `next-step-link` | component | 40 | built | `text-links` | 2 of 3 | Says what to do next where a page or task ends |
 | Controls over a picture or video `overlay-controls` | component | 40 | mapped |  | 0 of 3 | Buttons that float on a picture or video and fade when unused |
 | Edge-to-edge and safe areas `safe-area-layout` | layout | 40 | mapped |  | 0 of 3 | Content runs under system bars yet nothing sits below a notch or corner |
-| Card at the bottom of the sidebar `sidebar-card` | component | 40 | mapped |  | 1 of 4 | Plan use, a trial, news or setup steps inside the menu |
+| Card at the bottom of the sidebar `sidebar-card` | component | 40 | built | `sidebars` | 2 of 4 | Plan use, a trial, news or setup steps inside the menu |
 | Footer at the bottom of short pages `sticky-footer-layout` | layout | 40 | mapped |  | 0 of 2 | Keeps the footer at the window's end when there is little content |
 | Swipe between pages `swipe-pages` | component | 40 | reviewed | `phone-navigation` | 1 of 3 | Moves sideways between main screens or tabs with a finger |
 | Test or live mode mark `environment-banner` | component | 39 | reviewed | `switchers` | 1 of 5 | Says which system or data you are in, and lets you change it |

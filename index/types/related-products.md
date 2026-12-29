@@ -3,8 +3,8 @@
 
 Show what goes with a product, or could replace it, without getting in the way.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: upsell, cross-sell, frequently bought together, recommendations, product recommendations, you may also like, customers also bought, add-ons, product bundle, complementary products, accessories, compare with similar items, complete the set.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: related-products/one-featured-product, related-products/recently-viewed.
+7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: upsell, cross-sell, frequently bought together, recommendations, product recommendations, you may also like, customers also bought, add-ons, product bundle, complementary products, accessories, compare with similar items, complete the set, recently viewed, recently viewed products, browsing history, continue shopping, pick up where you left off, featured product, product spotlight, product showcase, buy box in an article.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same three things are nearly always bought together: **Frequently bought together** (`frequently-bought-together`). In our test the whole set took two presses, with the total known before.
 - If the extras are cheap and easily forgotten: **Basket add-ons** (`basket-add-ons`). Everybody passes the basket, and one press adds it without leaving.
 - If people hesitate between near versions and decide by figures: **Compare with similar products** (`compare-with-similar-products`). The differences stand side by side, including what is cheaper.
+- If a guide, a story or the home page is about one product: **Featured product** (`one-featured-product`). People can choose and buy it right there, without losing the page they are reading.
+- If people compare over several visits before they buy: **Recently viewed** (`recently-viewed`). It leads back to what they already found, fills itself and needs no upkeep.
 
 ## Compare
 
@@ -23,6 +25,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Frequently bought together | Buy a set at once | Below the buy area | 3: two ticks, one button | Most who read the page | A list, or order data | Rows with boxes |
 | Basket add-ons | Remember small things | Under a basket line | 2, one for each | Everybody who buys | A checked list | Rows, total stays visible |
 | Compare with similar products | Choose the right version | Under the product details | Not made for extras | Those still deciding | Clean facts for all | Two columns at a time |
+| Featured product | Buy one thing right here | Inside a home page or guide | Not made for extras | Everybody who reads the page | Picked and written by hand | Picture, choices, then button |
+| Recently viewed | Get back to earlier finds | End of pages, home page | Not made for extras | Those who come back | None, it fills itself | Swipe sideways |
 | Required accessory check | Get something that works | Between price and button | 3: two answers, one button | Everybody, before buying | Exact data on fit | One below the other |
 
 ## Options
@@ -47,7 +51,17 @@ Up to three small extras under a line in the basket, each added with one press. 
 A table with this product first and three similar ones beside it, line by line. Best for: Things chosen by figures, with near relatives in the range: tools, appliances, laptops, mattresses, plans. Avoid when: The choice is by eye or taste, or people buy several of them, as with clothes. Then a row of pictures is better. In the test: Settles which one to buy. It reads like a good answer from shop staff.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/compare-with-similar-products-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/compare-with-similar-products.html)
 
-### 5. Required accessory check (`required-accessory-check`)
+### 5. Featured product (`one-featured-product`)
+
+One product inside another page, with a large picture, its choices, price and buy button. Best for: A guide, a story or a home page that talks about one product: the reader can buy it on the spot. Avoid when: Several products fit equally well, or the product needs a size table, reviews and questions first. Then show a row, or link to its page.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/one-featured-product.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/one-featured-product.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/one-featured-product-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/one-featured-product.html)
+
+### 6. Recently viewed (`recently-viewed`)
+
+A row of the products you opened before, newest first, with the full list in a drawer. Best for: Shops where people look at many near things over days: tools, furniture, clothes, electronics. Avoid when: People buy the same few things each week, where "Buy again" helps more, or the shop has under about 20 products.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recently-viewed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/recently-viewed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/recently-viewed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/recently-viewed.html)
+
+### 7. Required accessory check (`required-accessory-check`)
 
 Lists what the product cannot run without; for each, add one that fits or say you have it. Best for: Tools without a battery, printers without ink, lights without bulbs, locks, sensors and software that need a base. Avoid when: The product works out of the box. A list of nice extras dressed up as "needed" costs trust. In the test: Two honest questions and then a clear "You have everything to start.".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/previews/required-accessory-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/related-products/required-accessory-check.html)
@@ -67,6 +81,8 @@ Lists what the product cannot run without; for each, add one that fits or say yo
 - Made-up urgency: timers, "3 people are looking", a set price that is always on.
 - Alternatives in the basket or the checkout. They reopen a decision that was made.
 - Suggestions that load late and push the page down while somebody reads.
+- A history that cannot be cleared. On a shared computer it gives away a present.
+- The product somebody is looking at, shown again in its own "Recently viewed" row.
 
 ## Test results
 
@@ -95,6 +111,6 @@ Goals:
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md), [Product picture galleries](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md)
+[Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md), [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ui-library/index/types/cart-pay-buttons.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ui-library/index/types/price-displays.md), [Product picture galleries](https://mj1618.github.io/handfeel-ui-library/index/types/product-galleries.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ui-library/index/types/carousels.md), [Promotion and sale sections](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections.md), [Product image zoom and size views](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=related-products. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/related-products.json

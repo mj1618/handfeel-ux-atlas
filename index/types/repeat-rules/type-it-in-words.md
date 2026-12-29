@@ -76,3 +76,4 @@ Works, but typing is slower there. Keep the examples in view above the keyboard 
 - [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 - [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
 - [Cron schedule editor](https://mj1618.github.io/handfeel-ui-library/index/types/repeat-rules/cron-editor.md): Type the five parts of a cron schedule and read what it does in words.
+- Alternative to [Date typed in words](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-it-in-words.md) in Date and time fields: Type next friday or in 3 weeks; each suggestion shows the date it means.

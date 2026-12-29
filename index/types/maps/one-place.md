@@ -89,6 +89,7 @@ One column: name, address, entrance and the two buttons fill the first screen. T
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - Alternative to [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
+- Alternative to [Map controls](https://mj1618.github.io/handfeel-ui-library/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
 
 ## Tested by agents, not by people
 

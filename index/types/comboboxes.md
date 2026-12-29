@@ -3,8 +3,8 @@
 
 Find one record or person in a long list by typing a little, and pick it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: combobox, autocomplete, typeahead, lookup field, people picker, assignee picker, record picker, searchable select, creatable select, filter as you type, barcode field, SKU lookup, company lookup, business search, company autofill, select panel, button combobox, popover combobox.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comboboxes/team-picker.
+8 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: combobox, autocomplete, typeahead, lookup field, people picker, assignee picker, record picker, searchable select, creatable select, filter as you type, barcode field, SKU lookup, company lookup, business search, company autofill, select panel, button combobox, popover combobox, team picker, group picker, department picker, team select, user and group picker, share with a team.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the choice stands in a toolbar, a filter or a table cell: **Button with search panel** (`button-with-search-panel`). The button is only as wide as its value, and the search box appears when it is needed.
 - If new customers or items turn up while a form is being filled in: **Combobox with create option** (`create-if-missing`). Nobody has to leave the form, and similar names are shown before a duplicate is made.
 - If the question is who can take the work: **Assignee picker with availability** (`who-is-free`). Names alone hide who is available, who is full and who is away.
+- If the answer is a team, department or group instead of one person: **Team picker** (`team-picker`). It shows how many people a team is and which teams are inside it, before you choose.
 - If people know a city, a postcode or a date but not the name: **Table lookup dialog** (`table-lookup`). Columns and filters find it, and look-alikes sit side by side.
 - If the thing has a barcode, or people type its exact code: **Barcode and code lookup field** (`paste-or-scan-to-find`). A code has one answer, so there is no list to read.
 - If a form asks for a company’s legal name, number and address: **Company lookup that fills the form** (`company-lookup`). A public register already holds them, so one choice fills what people would look up and retype.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Button with search panel | Part of a name or phone | As wide as its value | Two, plus typing | Nearest spelling, or a hint | Company added to a shared name | Full-screen list |
 | Combobox with create option | The full name | A full text field | Two, plus typing | Adds it on the spot | Similar names shown first | Full-screen list, form in page |
 | Assignee picker with availability | None needed | A full text field | Two, no typing | A team can take it | Team and status in the row | Full-screen list |
+| Team picker | Part of the team’s name | A full text field | Two, no typing for yours | A hint | Parent team in the row | Full-screen list |
 | Table lookup dialog | Any fact, even a postcode | Text field and a button | Two, plus typing | Names the filter to remove | Seven columns side by side | Three lines per record |
 | Company lookup that fills the form | Company name, or its number | The field and five it fills | Two, plus typing | Plain fields, typed by hand | Town, number, active or closed | Full-screen list, card in page |
 | Barcode and code lookup field | The code itself | One tall field | One scan | Offers codes that nearly match | Asks when two share a code | Camera replaces the scanner |
@@ -51,17 +53,22 @@ The last row adds what you typed as a new record, after similar names. Best for:
 People listed with status and workload, best choice suggested first. Best for: Giving a ticket or task to somebody in a team. Avoid when: Anyone may take it: let them claim it from a queue. In the test: It answers before you type: the free person is highlighted, with the reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html)
 
-### 5. Table lookup dialog (`table-lookup`)
+### 5. Team picker (`team-picker`)
+
+Choose a whole team: yours first, with its size, and teams inside teams. Best for: Assigning, sharing, approving and routing in a company with departments, where work belongs to a team before it belongs to a person. Avoid when: There are fewer than about ten teams and none inside another: a plain select is enough. Or one person must be responsible.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/team-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/team-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/team-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/team-picker.html)
+
+### 6. Table lookup dialog (`table-lookup`)
 
 A Browse button opens a searchable table with columns and filters. Best for: Finding by city, date or number, or by several facts at once. Avoid when: People nearly always know the name: the table only slows them down. In the test: More to look at than a list, but the only customer field that got anywhere with a city and a date.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html)
 
-### 6. Company lookup that fills the form (`company-lookup`)
+### 7. Company lookup that fills the form (`company-lookup`)
 
 Pick a company from the public register; its number and address fill in. Best for: New business customers, suppliers and company sign-ups where legal details matter. Avoid when: Customers are mostly private people, or your countries have no register you can search. In the test: Two presses and the form is nearly done. When the register has nothing, it is an ordinary form again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/company-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/company-lookup.html)
 
-### 7. Barcode and code lookup field (`paste-or-scan-to-find`)
+### 8. Barcode and code lookup field (`paste-or-scan-to-find`)
 
 Scan, paste or type a code and the record opens at once, with no list. Best for: Shop counters, stock rooms and warehouses where things carry a label. Avoid when: Records have no codes, or people only know names. In the test: One scan, one product, ready for the next. Without the code it is a wall, but it says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html)
@@ -79,6 +86,7 @@ Scan, paste or type a code and the record opens at once, with no list. Best for:
 - Enter picking Danielle Carter for somebody who typed Daniel Carter.
 - Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another.
 - A closed button that says only “Sarah Mitchell” when there are three of them.
+- A team name with no number of people, so somebody tells 21 people what was meant for 3.
 
 ## Test results
 
@@ -116,6 +124,6 @@ Goals:
 
 ## Often used with it
 
-[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Fields that depend on other fields](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Health app screens](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Fields that depend on other fields](https://mj1618.github.io/handfeel-ui-library/index/types/dependent-fields.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Language and region pickers](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=comboboxes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.json

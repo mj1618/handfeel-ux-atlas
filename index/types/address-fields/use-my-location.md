@@ -98,3 +98,4 @@ The same order at full width, and the place where it is most useful. The button 
 - [Delivery area check](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/delivery-area-check.md): Type only your postcode to see if we deliver to you, when, and for how much.
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Alternative to [Deliver-to bar](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/deliver-to-bar.md) in Product lists and shop filters: The header says where you are; every product shows the day it can be there, or that it cannot.

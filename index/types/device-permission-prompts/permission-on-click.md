@@ -87,6 +87,7 @@ Rows stack and buttons fill the width at 48 px. The browser’s question stands 
 - [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md): Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md): The way without permission stands next to the button: type it, choose a file, get an email.
 - [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
+- Alternative to [Permission asked at first use](https://mj1618.github.io/handfeel-ui-library/index/types/connected-app-access/ask-at-first-use.md) in Apps and people with access: The add-on asks at the moment it needs something: only this time, always, or not.
 
 ## Tested by agents, not by people
 

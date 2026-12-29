@@ -10,36 +10,36 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 |---|---|---|---|---|
 | 70 to 100, most products | 249 | 249 (100 %) | 197 (79 %) | 839 (65 %) of 1298 |
 | 50 to 69, many products | 831 | 828 (100 %) | 534 (64 %) | 2034 (61 %) of 3352 |
-| below 50, certain trades or rare | 10507 | 1313 (12 %) | 965 (9 %) | 1612 (9 %) of 17442 |
-| **All that do a job** | 11587 | 2390 (21 %) | 1696 (15 %) | 4485 (20 %) of 22092 |
+| below 50, certain trades or rare | 10507 | 1489 (14 %) | 969 (9 %) | 1879 (11 %) of 17491 |
+| **All that do a job** | 11587 | 2566 (22 %) | 1700 (15 %) | 4752 (21 %) of 22141 |
 | Mainly for show, later | 256 | 5 (2 %) | 3 (1 %) | 2 (0 %) of 797 |
 
 | Area | Mapped | Built | Reviewed | Ways built |
 |---|---|---|---|---|
-| [admin](status/admin.md) | 448 | 136 (30 %) | 90 (20 %) | 286 (23 %) of 1261 |
-| [ai-developer](status/ai-developer.md) | 624 | 105 (17 %) | 74 (12 %) | 179 (13 %) of 1413 |
-| [basics](status/basics.md) | 327 | 198 (61 %) | 118 (36 %) | 403 (37 %) of 1075 |
+| [admin](status/admin.md) | 448 | 161 (36 %) | 90 (20 %) | 333 (26 %) of 1261 |
+| [ai-developer](status/ai-developer.md) | 624 | 122 (20 %) | 76 (12 %) | 203 (14 %) of 1416 |
+| [basics](status/basics.md) | 327 | 226 (69 %) | 118 (36 %) | 437 (40 %) of 1090 |
 | [business](status/business.md) | 3365 | 282 (8 %) | 200 (6 %) | 395 (10 %) of 3777 |
-| [charts](status/charts.md) | 695 | 113 (16 %) | 68 (10 %) | 180 (11 %) of 1597 |
-| [creative-maps-games](status/creative-maps-games.md) | 1313 | 87 (7 %) | 64 (5 %) | 67 (4 %) of 1566 |
-| [data](status/data.md) | 288 | 137 (48 %) | 112 (39 %) | 338 (36 %) of 947 |
+| [charts](status/charts.md) | 695 | 124 (18 %) | 68 (10 %) | 196 (12 %) of 1598 |
+| [creative-maps-games](status/creative-maps-games.md) | 1313 | 91 (7 %) | 64 (5 %) | 73 (5 %) of 1572 |
+| [data](status/data.md) | 288 | 142 (49 %) | 112 (39 %) | 347 (36 %) of 951 |
 | [devices](status/devices.md) | 1410 | 187 (13 %) | 185 (13 %) | 6 (1 %) of 1141 |
-| [feedback](status/feedback.md) | 189 | 104 (55 %) | 79 (42 %) | 212 (32 %) of 667 |
-| [forms-access](status/forms-access.md) | 272 | 113 (42 %) | 70 (26 %) | 391 (39 %) of 993 |
-| [navigation-layout](status/navigation-layout.md) | 279 | 162 (58 %) | 124 (44 %) | 329 (32 %) of 1036 |
-| [shop](status/shop.md) | 531 | 206 (39 %) | 141 (27 %) | 435 (25 %) of 1747 |
+| [feedback](status/feedback.md) | 189 | 109 (58 %) | 79 (42 %) | 223 (33 %) of 667 |
+| [forms-access](status/forms-access.md) | 272 | 123 (45 %) | 71 (26 %) | 404 (41 %) of 993 |
+| [navigation-layout](status/navigation-layout.md) | 279 | 166 (59 %) | 124 (44 %) | 333 (32 %) of 1036 |
+| [shop](status/shop.md) | 531 | 220 (41 %) | 141 (27 %) | 457 (26 %) of 1753 |
 | [showy](status/showy.md) | 184 | 4 (2 %) | 2 (1 %) | 2 (0 %) of 677 |
-| [sites](status/sites.md) | 553 | 177 (32 %) | 125 (23 %) | 579 (34 %) of 1707 |
-| [talk-content](status/talk-content.md) | 868 | 237 (27 %) | 148 (17 %) | 353 (18 %) of 1982 |
-| [work](status/work.md) | 419 | 146 (35 %) | 98 (23 %) | 332 (28 %) of 1167 |
+| [sites](status/sites.md) | 553 | 203 (37 %) | 126 (23 %) | 607 (36 %) of 1709 |
+| [talk-content](status/talk-content.md) | 868 | 252 (29 %) | 147 (17 %) | 378 (19 %) of 1988 |
+| [work](status/work.md) | 419 | 158 (38 %) | 99 (24 %) | 360 (31 %) of 1173 |
 
 ## Files
 
 | Stage | Pages and components for the web (types) | Pieces for other devices |
 |---|---|---|
-| Planned, not built | 0 types, 3 more options | 17 sets of device versions, 0 components |
-| **Built** | 349 types, 2302 options | 301 |
-| **Tested** side by side / test and fix | 162 types, 1372 options | 296 |
+| Planned, not built | 29 types, 50 more options | 17 sets of device versions, 0 components |
+| **Built** | 377 types, 2559 options | 301 |
+| **Tested** side by side / test and fix | 151 types, 1372 options | 296 |
 | Final test | not used | 296 |
 | First use without help | not used | 16 of 196 everyday ones |
 | Has versions for other devices | 24 types | |
@@ -48,9 +48,37 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 
 Types, most useful first:
 
-none
+- `company-cards` (49, accounting): Company cards. 3 options planned
+- `free-tool-pages` (49, marketing): Free tool pages. 2 options planned
+- `patient-records` (49, page-examples): Patient records and visit notes. 5 options planned
+- `chart-of-accounts` (48, accounting): Chart of accounts. 3 options planned
+- `conversation-tools` (48, messaging): Search, pins and files of a conversation. 5 options planned
+- `journey-builders` (48, crm-support): Customer journey builders. 3 options planned
+- `post-composers` (48, messaging): Post and broadcast composers. 5 options planned
+- `selling-forms` (48, storefront): Selling something. 3 options planned
+- `staff-profile-pages` (48, marketing): Staff profile pages. 2 options planned
+- `tax-returns` (48, accounting): Tax returns. 1 options planned
+- `media-players` (47, files-content): Audio and video players. 3 options planned
+- `site-settings` (47, files-content): Website settings and menus. 4 options planned
+- `download-pages` (46, marketing): Download pages. 2 options planned
+- `mail-rules` (46, messaging): Mail rules, spam and away replies. 5 options planned
+- `order-entry` (46, commerce-admin): Order entry by staff. 4 options planned
+- `purchase-requests` (46, accounting): Purchase requests and suppliers. 3 options planned
+- `send-money` (46, accounting): Sending and asking for money. 4 options planned
+- `traveller-details` (46, calendar-booking): Traveller details and places. 3 options planned
+- `ways-to-give` (46, marketing): Donation pages and forms. 4 options planned
+- `canvas-editors` (45, files-content): Drawing canvases and whiteboards. 6 options planned
+- `goals-pages` (45, projects): Goals and project progress. 3 options planned
+- `hours-reports` (45, projects): Hours and unbilled work. 3 options planned
+- `patient-forms` (45, page-examples): Patient registration and requests. 5 options planned
+- `code-editors` (44, files-content): Code, query and formula editors. 4 options planned
+- `message-kinds` (44, messaging): Special messages in a chat. 5 options planned
+- `notes-apps` (44, files-content): Notes. 2 options planned
+- `prompt-libraries` (43, ai): Prompt libraries and playgrounds. 3 options planned
+- `partner-pages` (42, marketing): Partner pages. 4 options planned
+- `queues-check-in` (42, calendar-booking): Check-in and waiting. 3 options planned
 
-More options for types that exist: `about-pages/team-section`, `blog-index-pages/latest-posts-section`, `bulk-actions/all-that-match`
+More options for types that exist: `bar-share-charts/top-few-and-the-rest`, `bar-share-charts/money-in-and-out`, `bar-share-charts/satisfaction-score`, `dashboards/usage-dashboard`, `dashboards/marketing-dashboard`, `first-run/first-project-with-help`, `first-run/developer-quickstart`, `first-run/swipe-through-intro`, `setup-checklists/profile-completeness`, `imports-exports/what-came-in`, `team-members/family-group`, `organisation-settings/leave-or-close`, `organisation-settings/change-the-address`, `settings-pages/keyboard-shortcuts`, `notification-preferences/ways-to-reach-me`, `integrations/connection-expired`, `transactional-emails/price-change-email`, `marketing-emails/win-back-email`, `marketing-emails/event-invitation-email`, `mail-inbox/invitation-with-answers`, `message-templates/block-email-builder`, `text-editors/picture-in-the-text`, `text-editors/table-in-the-text`, `text-editors/embed-from-elsewhere`, `file-managers/folders-as-icons`, `file-managers/shared-with-me`, `file-viewers/mark-up-a-pdf`, `calendar-parts/all-day-row-and-now-line`, `calendar-parts/subscribe-to-a-calendar`, `team-schedulers/hour-that-suits-all-zones`, `kanban/column-with-its-own-menu`, `task-lists/lists-and-projects-sidebar`, `inspections/reusable-checklist`, `policy-pages/cookies-page`, `policy-pages/accessibility-statement`, `error-pages/page-gone`, `change-history/undo-list`, `sync-presence/work-made-offline`, `comparisons/pros-and-cons`, `form-validation/warning-you-may-ignore`, `personal-details-fields/title-and-pronouns`, `surveys/sensitive-question`, `text-fields/one-text-per-language`, `form-builders/publish-a-form`, `form-layouts/why-we-ask`, `customer-profiles/lead-details`, `support-inboxes/hand-over-a-conversation`, `support-inboxes/routing-rules`, `listing-detail-pages/property-cards-and-search`, `job-board-pages/job-advert`
 
 Device versions: `switchers`, `checkouts`, `menus`, `product-listings`, `extra-checks`, `approvals`, `media-library-pages`, `data-tables`, `slot-pickers`, `uploads`, `app-home-pages`, `multi-step-forms`, `table-filters`, `prompt-boxes`, `bulk-actions`, `long-jobs`, `date-ranges`
 
@@ -58,9 +86,9 @@ Components: none
 
 ## To review
 
-Built, never tested (140 types): `cards` (93), `text-links` (92), `icons-logos` (91), `field-labels` (89), `images` (89), `page-layouts` (85), `personal-details-fields` (84), `section-headings` (84), `table-cells` (84), `text-styles` (81), `count-badges` (78), `list-toolbars` (78), `chart-legends-tooltips` (76), `step-indicators` (76), `date-time-text` (74), `form-sent-pages` (74), `sorting` (74), `chart-cards` (73), `organisation-settings` (73), `sign-in-page-designs` (73), `terms-consent` (73), `action-panels` (72), `cart-pay-buttons` (72), `light-dark-switches` (72), `sign-in-walls` (72), `picture-fields` (71), `dashboard-designs` (70), `dependent-fields` (70), `numbers-as-text` (70), `order-detail-pages` (70), `price-displays` (70), `quick-create` (70), `phone-main-actions` (69), `pricing-page-designs` (68), `product-galleries` (68), `read-only-forms` (68), `services-pages` (68), `file-lists` (67), `hero-designs` (67), `carousels` (66), `content-freshness` (66), `dividers` (66), `product-option-pickers` (66), `scroll-areas` (66), `section-landing-pages` (66), `shop-home-designs` (66), `favourites` (65), `stock-delivery-messages` (64), `feedback-forms` (63), `marketing-emails` (63), `trial-status` (63), `admin-panels` (62), `article-cards` (62), `calendar-parts` (62), `keyboard-focus` (62), `shop-promises` (62), `surveys` (62), `workspace-setup` (62), `help-blocks` (61), `meters-gauges` (61), `promotion-sections` (61), `task-cards` (61), `videos-in-pages` (61), `bot-checks` (60), `connect-and-verify` (60), `enquiry-forms` (60), `seats-licences` (60), `shared-item-pages` (60), `shop-category-pages` (60), `sync-presence` (60), `app-download-designs` (59), `customer-lists` (58), `display-density` (58), `event-page-designs` (58), `form-responses` (58), `side-panels` (58), `sign-in-messages` (58), `agent-work` (57), `app-authorisation` (57), `key-value-editors` (57), `message-templates` (57), `polls` (57), `staff-booking-lists` (57), `task-project-creation` (57), `team-schedulers` (57), `content-sections` (56), `message-actions` (56), `pattern-charts` (56), `product-tours` (56), `product-zoom` (56), `restaurant-page-designs` (56), `social-posts` (56), `ai-summaries` (55), `chat-home-pages` (55), `food-menus` (55), `form-builders` (55), `reminders` (55), `repeat-rules` (55), `analytics-screen` (54), `booking-forms` (54), `countdowns` (54), `payouts` (54), `tree-tables` (54), `budgets-forecasts` (53), `content-screen` (53), `signature-requests` (53), `travel-search-forms` (53), `assistant-setup` (52), `banking-screen` (52), `campaigns` (52), `content-moderation` (52), `page-builders` (52), `portfolio-designs` (52), `ticket-pickers` (52), `ai-screen` (51), `gantt` (50), `identity-checks` (50), `review-management` (50), `rewards-referrals` (50), `rosters` (50), `image-editors` (49), `paste-to-fill` (48), `pay-runs` (48), `emoji-icon-pickers` (47), `hiring` (47), `voice-input-fields` (47), `automation-runs` (46), `code-blocks` (46), `hr-screen` (46), `meeting-notes` (46), `signature-fields` (46), `alert-watch` (45), `education-screen` (44), `inspections` (44), `experiments-rollouts` (42), `funnel-retention-charts` (42), `payment-disputes` (41), `health-screen` (40), `quizzes` (40), `course-builders` (38)
+Built, never tested (168 types): `cards` (93), `text-links` (92), `icons-logos` (91), `field-labels` (89), `images` (89), `page-layouts` (85), `personal-details-fields` (84), `section-headings` (84), `table-cells` (84), `text-styles` (81), `count-badges` (78), `list-toolbars` (78), `chart-legends-tooltips` (76), `step-indicators` (76), `date-time-text` (74), `form-sent-pages` (74), `sorting` (74), `chart-cards` (73), `organisation-settings` (73), `sign-in-page-designs` (73), `terms-consent` (73), `action-panels` (72), `cart-pay-buttons` (72), `light-dark-switches` (72), `sign-in-walls` (72), `picture-fields` (71), `dashboard-designs` (70), `dependent-fields` (70), `numbers-as-text` (70), `order-detail-pages` (70), `price-displays` (70), `quick-create` (70), `phone-main-actions` (69), `pricing-page-designs` (68), `product-galleries` (68), `read-only-forms` (68), `services-pages` (68), `file-lists` (67), `hero-designs` (67), `carousels` (66), `content-freshness` (66), `dividers` (66), `product-option-pickers` (66), `scroll-areas` (66), `section-landing-pages` (66), `shop-home-designs` (66), `favourites` (65), `stock-delivery-messages` (64), `feedback-forms` (63), `marketing-emails` (63), `trial-status` (63), `admin-panels` (62), `article-cards` (62), `calendar-parts` (62), `keyboard-focus` (62), `shop-promises` (62), `surveys` (62), `workspace-setup` (62), `help-blocks` (61), `meters-gauges` (61), `promotion-sections` (61), `task-cards` (61), `videos-in-pages` (61), `bot-checks` (60), `connect-and-verify` (60), `enquiry-forms` (60), `seats-licences` (60), `shared-item-pages` (60), `shop-category-pages` (60), `sync-presence` (60), `app-download-designs` (59), `customer-lists` (58), `display-density` (58), `event-page-designs` (58), `form-responses` (58), `side-panels` (58), `sign-in-messages` (58), `agent-work` (57), `app-authorisation` (57), `key-value-editors` (57), `message-templates` (57), `polls` (57), `staff-booking-lists` (57), `task-project-creation` (57), `team-schedulers` (57), `content-sections` (56), `message-actions` (56), `pattern-charts` (56), `product-tours` (56), `product-zoom` (56), `restaurant-page-designs` (56), `social-posts` (56), `ai-summaries` (55), `chat-home-pages` (55), `food-menus` (55), `form-builders` (55), `reminders` (55), `repeat-rules` (55), `analytics-screen` (54), `booking-forms` (54), `countdowns` (54), `payouts` (54), `tree-tables` (54), `budgets-forecasts` (53), `content-screen` (53), `signature-requests` (53), `travel-search-forms` (53), `assistant-setup` (52), `banking-screen` (52), `campaigns` (52), `content-moderation` (52), `page-builders` (52), `portfolio-designs` (52), `ticket-pickers` (52), `ai-screen` (51), `gantt` (50), `identity-checks` (50), `review-management` (50), `rewards-referrals` (50), `rosters` (50), `ai-settings` (49), `article-parts` (49), `buying-choices` (49), `connected-app-access` (49), `image-editors` (49), `quick-contact-marks` (49), `result-messages` (49), `storage-and-backups` (49), `ai-notices` (48), `basket-extras` (48), `paste-to-fill` (48), `pay-runs` (48), `plugin-managers` (48), `seat-maps` (48), `single-job-buttons` (48), `solution-pages` (48), `booking-extras` (47), `call-screens` (47), `chart-parts` (47), `company-defaults` (47), `emoji-icon-pickers` (47), `hiring` (47), `map-parts` (47), `security-settings` (47), `voice-input-fields` (47), `automation-runs` (46), `call-set-up` (46), `chart-controls` (46), `code-blocks` (46), `entry-gates` (46), `group-bookings` (46), `hr-screen` (46), `id-number-fields` (46), `meeting-notes` (46), `names-ids-in-text` (46), `signature-fields` (46), `small-marks` (46), `subscription-changes` (46), `alert-watch` (45), `draft-previews` (45), `education-screen` (44), `inspections` (44), `experiments-rollouts` (42), `funnel-retention-charts` (42), `payment-disputes` (41), `health-screen` (40), `quizzes` (40), `course-builders` (38)
 
-Some options not tested (47 types): `buttons`: close-button, button-group, `text-fields`: field-with-attached-button, clear-button, `data-tables`: plain-table, totals-row, wide-table, matrix-table, `sign-in`: remember-this-device, create-a-passkey, `navbars`: utility-bar-on-top, `dialogs`: dialog-or-sheet, `status-labels`: removable-chips, tags-that-overflow, `selects`: list-box, `date-time-fields`: month-or-quarter, `settings-pages`: accessibility-settings, `stacked-lists`: first-few-then-all, action-list, media-rows, `search-boxes`: expanding-search, `sign-up`: who-are-you-first, `number-fields`: measure-with-its-unit, `choice-lists`: yes-or-no, picture-choice, agree-or-disagree-scale, `avatars`: person-card, `multi-step-forms`: save-and-come-back, `landing-pages`: coming-soon-page, `address-fields`: use-my-location, `transactional-emails`: renewal-email, task-assigned-email, `mail-inbox`: folders-and-labels, `team-members`: pending-invites, user-groups, approve-new-members, `trend-charts`: bars-and-line, `card-grids`: category-tabs-over-cards, `uploads`: details-for-each-file, `billing-pages`: billing-details, `invoice-editors`: send-invoice-panel, `editable-grids`: quick-add-row, `feature-sections`: integrations-section, `message-composers`: with-attachments, start-a-conversation, to-cc-and-bcc, `product-pages`: description-and-details, `text-editors`: add-a-link, `baskets`: promo-code-field, `imports-exports`: export-with-preview, `prompt-boxes`: model-picker, `ai-answers`: thinking-indicator, rate-the-answer, follow-up-suggestions, made-with-ai-label, `bar-share-charts`: pie-and-donut, press-a-bar-to-go-deeper, `customer-profiles`: log-a-call, `comments`: comment-box, `integrations`: connection-settings, ways-to-be-paid, connect-a-sales-channel, `getting-paid`: payments-received, `bills-expenses`: owed-by-age, `working-hours`: bookable-services, `event-pages`: add-to-calendar, `shared-lists`: stages-in-order, `job-board-pages`: job-application-form, `event-discovery-pages`: upcoming-events-section
+Some options not tested (58 types): `buttons`: close-button, button-group, `text-fields`: field-with-attached-button, clear-button, `data-tables`: plain-table, totals-row, wide-table, table-inside-a-row, matrix-table, figures-over-months, shaded-by-value, column-groups, `sign-in`: remember-this-device, phone-number-and-code, create-a-passkey, one-tap-card, `sidebars`: card-in-the-menu, opens-while-you-point, `navbars`: utility-bar-on-top, hides-going-down, `app-shells`: ongoing-activity-bar, `dialogs`: dialog-or-sheet, `status-labels`: removable-chips, tags-that-overflow, `checkboxes-switches`: yes-no-or-inherited, `selects`: list-box, `date-time-fields`: month-or-quarter, type-it-in-words, several-separate-days, as-exact-as-you-know, `settings-pages`: accessibility-settings, `stacked-lists`: first-few-then-all, action-list, media-rows, leaderboard, `comboboxes`: team-picker, `search-boxes`: recent-first-full-screen-on-a-phone, expanding-search, choose-where-to-look, advanced-search-form, `sign-up`: who-are-you-first, `number-fields`: measure-with-its-unit, slider-with-marked-steps, split-to-100, `choice-lists`: yes-or-no, picture-choice, agree-or-disagree-scale, `app-home-pages`: greeting-and-agenda, `avatars`: person-card, `multi-step-forms`: save-and-come-back, `landing-pages`: coming-soon-page, `address-fields`: use-my-location, `transactional-emails`: renewal-email, task-assigned-email, `extra-checks`: recovery-codes, face-or-finger, `mail-inbox`: folders-and-labels, `team-members`: pending-invites, user-groups, approve-new-members, `trend-charts`: bars-and-line, `card-grids`: category-tabs-over-cards, `uploads`: details-for-each-file, `billing-pages`: billing-details, `invoice-editors`: send-invoice-panel, `editable-grids`: quick-add-row, `feature-sections`: integrations-section, `message-composers`: with-attachments, start-a-conversation, to-cc-and-bcc, `product-listings`: deliver-to-bar, `product-pages`: description-and-details, `text-editors`: add-a-link, `baskets`: promo-code-field, `imports-exports`: export-with-preview, `prompt-boxes`: model-picker, `ai-answers`: thinking-indicator, rate-the-answer, follow-up-suggestions, made-with-ai-label, how-it-got-there, try-again-and-compare, `bar-share-charts`: pie-and-donut, press-a-bar-to-go-deeper, `customer-profiles`: log-a-call, `comments`: comment-box, `integrations`: connection-settings, ways-to-be-paid, connect-a-sales-channel, `getting-paid`: payments-received, `attention-insights`: prediction-with-reasons, `bills-expenses`: owed-by-age, `proof-sections`: review-score-from-outside, faces-and-a-number, security-and-certificates, customer-video, as-seen-in, `social-feeds`: topic-chips, `related-products`: one-featured-product, recently-viewed, `working-hours`: bookable-services, `event-pages`: add-to-calendar, `shared-lists`: stages-in-order, `job-board-pages`: job-application-form, `event-discovery-pages`: upcoming-events-section
 
 Components never tested: `planisphere-star-wheel`, `manual-docking-hud`, `spinning-loop-reels`, `stalked-radar-disc`, `edible-exit-confirm`
 

@@ -3,18 +3,23 @@
 
 Let visitors check that others like them were happy, before they sign up or buy.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: testimonials, social proof, proof section, logo cloud, logo wall, trusted by, customer logos, customer quotes, wall of love, customer stories, success story, stats section, metrics section, trust section, reviews section, objection handling, why trust us.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: proof-sections/review-score-from-outside, proof-sections/faces-and-a-number, proof-sections/security-and-certificates, proof-sections/customer-video, proof-sections/as-seen-in.
+11 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: testimonials, social proof, proof section, logo cloud, logo wall, trusted by, customer logos, customer quotes, wall of love, customer stories, success story, stats section, metrics section, trust section, reviews section, objection handling, why trust us, review score badge, rating badge, stars with count, google reviews badge, reviews from other sites, trust box, awards section, award badges, winner badge, laurels, avatar stack with count, social proof counter, social proof avatars, happy customers, people joined, security section, trust and security section, compliance badges, security badges, video testimonial, video review, customer video, as seen in, press mentions, in the press, featured in, media mentions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you need quick proof right under the hero: **Customer logo strip** (`customer-logo-strip`). Names and trades are read in a second. It shows who, not whether they are happy: add a second option further down.
+- If people look you up on review sites before they buy: **Outside review score and awards** (`review-score-from-outside`). A site you do not own is trusted more than quotes you picked. Works as one line under a button or as a section.
 - If you have ten or more quotes, about different things: **Testimonial wall with topic filter** (`many-voices`). Visitors pick their own topic, and one press shows who had a problem and what you did.
+- If there is only room for one line under the main button: **Avatar stack with count** (`faces-and-a-number`). Faces and a number say that many others went first. Under about 100 customers, name two of them instead.
 - If one customer got a result you can show: **Featured customer story** (`one-story`). The change is seen before a word is read, and one press shows what was hard and how it was counted.
+- If you hold customer, health or payment data: **Security section with certificates** (`security-and-certificates`). The one who asks and the one who checks both find their answer, with dates and papers.
+- If a customer speaks well, and trust in people decides: **Video testimonial** (`customer-video`). Face and voice are hard to invent. Write the best sentence beside it, for those who never press play.
 - If people hesitate because it is dear, risky or hard to undo: **Objection-handling FAQ with proof** (`doubts-answered`). It answers the reason not to buy, with the proof in the same row.
 - If you have run long enough to count, and can say how you counted: **Stats strip with sources** (`figures-that-hold`). A figure with a date and a source can be repeated in a proposal.
 - If you sell to three to six different trades: **Testimonial tabs** (`testimonial-tabs`). One press gives each visitor a full quote and a figure from their own trade, in one small space.
+- If papers or podcasts wrote about you, and your name is new: **As seen in: press mentions strip** (`as-seen-in`). A known name helps an unknown one, as long as each opens the real article.
 
 ## Compare
 
@@ -22,9 +27,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Customer logo strip | Permission from about six customers | Glance, press for details | Little: they are customers | One low row | Two columns, sheet for details | Check once a year |
 | Testimonial wall with topic filter | Ten or more real quotes | Pick a topic, read a few | Much, if bad ones stay | Tall | One long column | New quotes every few months |
+| Outside review score and awards | 25 or more outside reviews | Compare scores, open reviews | Much: you cannot edit it | One line, or half a screen | Cards stacked, reviews under each | Scores weekly, awards yearly |
 | Featured customer story | One customer who tells everything | Read from top to bottom | Much, but one trade only | Half a screen, or more | One column, weeks side by side | Almost none |
+| Avatar stack with count | Many customers, five willing faces | Glance, press for names | Little: many, not happy | One line under a button | Faces above the text | New number every few months |
+| Security section with certificates | Checks by others, or honest answers | Open a mark, read answers | Much on safety, nothing on quality | Most of a screen | Marks two by two | Watch the end dates |
+| Video testimonial | A good speaker, filming, captions | Press play, or read | Much: face, voice and place | Most of a screen | Square film, clips slide sideways | New films every two years |
 | Objection-handling FAQ with proof | Honest answers, one proof each | Find their worry, read across | Much, where it hurts | Tall: a row per worry | Question, answer, proof stacked | When prices or terms change |
 | Stats strip with sources | Counted data and a method | Scan, open one explanation | Much on results, nothing on people | One low row | One figure per row | Recount at least yearly |
+| As seen in: press mentions strip | Real articles you can link | Spot a name, open article | Medium: mentioned, not always praised | One row, or half screen | Two papers per row | Check links twice a year |
 | Testimonial tabs | Three to six customers | Choose one like them | Medium: one voice at a time | Half a screen | Tabs become a 2-column grid | Low |
 
 ## Options
@@ -39,22 +49,47 @@ A row of customer logos under one sentence; press a logo to see who they are. Be
 Many short quotes in columns; press a topic to read only those, problems included. Best for: Products with ten or more willing customers who value different things, and a page of its own for customers. Avoid when: You have fewer than six quotes, or they all say the same. In the test: The only one that shows unhappy customers by name. One press and the bold sentence tells you why each quote is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/many-voices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/many-voices.html)
 
-### 3. Featured customer story (`one-story`)
+### 3. Outside review score and awards (`review-score-from-outside`)
+
+Your stars on other review sites, side by side; press one to read reviews. Awards below. Best for: Anything people look up before they buy: software, shops, trades, clinics, hotels. As a small badge it fits under any main button. Avoid when: You have fewer than about 25 reviews, or the score is worse than that of the others people will compare you with.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/review-score-from-outside.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/review-score-from-outside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/review-score-from-outside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/review-score-from-outside.html)
+
+### 4. Featured customer story (`one-story`)
 
 One customer: the result, their quote, and what it looked like before and after. Best for: A product whose effect can be shown, and a customer who looks like most of your visitors. Avoid when: Your customers differ so much that one of them only speaks to a few visitors. Take case-study-pages/results-first-case-study when the story is a page of its own; this one when you only need a section on another page. In the test: You see the result before you read a word. The admission of what went badly makes the rest easy to believe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/one-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/one-story.html)
 
-### 4. Objection-handling FAQ with proof (`doubts-answered`)
+### 5. Avatar stack with count (`faces-and-a-number`)
+
+A few overlapping faces and one number: others already use this. Press to see who they are. Best for: Directly under a sign-up or buy button, when many people have joined and some let you show their face. Avoid when: The number is small, or the faces would be stock photos.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/faces-and-a-number.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/faces-and-a-number.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/faces-and-a-number-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/faces-and-a-number.html)
+
+### 6. Security section with certificates (`security-and-certificates`)
+
+A row of certificate marks; press one to see what it covers. Four short safety answers below. Best for: Software that holds customer, health or payment data, and buyers who have to ask an IT person or a lawyer. Avoid when: You keep hardly any data. Then one sentence and a link in the footer are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/security-and-certificates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/security-and-certificates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/security-and-certificates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/security-and-certificates.html)
+
+### 7. Video testimonial (`customer-video`)
+
+A customer says it on film. The quote beside it, parts to jump to, and short tall clips below. Best for: Services where people buy trust in people: health, building, coaching, dear software. One good speaker is enough. Avoid when: Nobody is at ease in front of a camera, or the film only repeats a written quote.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-video.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/customer-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/customer-video.html)
+
+### 8. Objection-handling FAQ with proof (`doubts-answered`)
 
 The five worries people have, each with a short answer and its proof in the same row. Best for: Things that are dear, risky or hard to undo: software for the whole business, moving, health, finance, building work. Avoid when: People buy without thinking twice. A list of worries then gives them some. In the test: Run down the left column, stop at your worry, read across. Calm and quick when the worry is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/doubts-answered-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/doubts-answered.html)
 
-### 5. Stats strip with sources (`figures-that-hold`)
+### 9. Stats strip with sources (`figures-that-hold`)
 
 Four large figures in a row; press "How we count" to see what each one is based on. Best for: Services that have run for some years, and buyers who have to justify the choice to somebody else. Avoid when: You are new, or nobody can say where a figure comes from. In the test: Four figures at a glance, and the best answer to "says who?" of all six. Nobody speaks in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/figures-that-hold-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/figures-that-hold.html)
 
-### 6. Testimonial tabs (`testimonial-tabs`)
+### 10. As seen in: press mentions strip (`as-seen-in`)
+
+A row of newspaper and podcast names, each opening its article. Two quotes and a dated list below. Best for: Products that papers, trade magazines or podcasts have really written about, above all while the name is still unknown. Avoid when: The mentions are paid, older than about three years, or only a line in a list.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/as-seen-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/as-seen-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/as-seen-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/as-seen-in.html)
+
+### 11. Testimonial tabs (`testimonial-tabs`)
 
 Press the customer most like you; one large quote and one figure change below. Best for: Products for three to six different trades or roles, with one strong customer in each. Avoid when: All customers are alike, or you want every quote to be read: most visitors see only the first. In the test: The heading asks which one is like you, and one press answers it. The largest, easiest quote to read of the six.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/previews/testimonial-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/proof-sections/testimonial-tabs.html)
@@ -72,6 +107,8 @@ Press the customer most like you; one large quote and one figure change below. B
 - A percentage without what it is compared with, or a best case presented as the usual one.
 - Hiding that the speaker is an employee, an investor or was paid. In many countries it must be said, next to the quote.
 - All the proof in one block far below the price. Put the matching piece beside the decision it supports.
+- Awards, press names, customer logos and certificates mixed in one row. Each proves something else: keep them apart and say which is which.
+- A number that counts up by itself but is invented. In many countries that is a false claim, and people notice when it is the same tomorrow.
 
 ## Test results
 
@@ -101,6 +138,6 @@ Goals:
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Pricing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs.md), [Services sections and pages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md), [Hero designs](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md), [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Hero sections](https://mj1618.github.io/handfeel-ui-library/index/types/heroes.md), [Feature sections](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections.md), [Calls to action, newsletter and contact](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ui-library/index/types/ratings.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Videos inside a page](https://mj1618.github.io/handfeel-ui-library/index/types/videos-in-pages.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md), [Landing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs.md), [Pricing page designs](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs.md), [Services sections and pages](https://mj1618.github.io/handfeel-ui-library/index/types/services-pages.md), [Hero designs](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs.md), [App download page designs](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=proof-sections. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.json

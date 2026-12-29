@@ -85,6 +85,7 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 - [Rewrite selected text](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/change-what-you-marked.md): Select words, choose shorter, clearer or friendlier, and compare old and new before replacing.
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
+- Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ui-library/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
 
 ## Tested by agents, not by people
 

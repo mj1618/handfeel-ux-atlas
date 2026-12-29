@@ -87,6 +87,7 @@ A sheet of fixed height, nearly the whole screen: Previous, Next and close stay 
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - Alternative to [Quick add: size asked on Add to basket](https://mj1618.github.io/handfeel-ui-library/index/types/product-option-pickers/asked-when-adding.md) in Size, colour and option pickers: Press Add to basket on a product card and the sizes open; the size you press is added.
+- Alternative to [Featured product](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/one-featured-product.md) in Related products and add-ons: One product inside another page, with a large picture, its choices, price and buy button.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The screen shows a number; press the same number in the app on your phone.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
 Rebuild it with the product's own components. 
 
 - Best for: People who have your app and approve often: banks, company sign-in, health records
@@ -94,7 +94,7 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
-- Alternative to [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Check your email, link expired and account locked: Shows when, where and on what device. No signs it out and helps you secure the account.
+- Alternative to [Was this you? (new sign-in check)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/was-this-you.md) in Sign-in messages: link sent, expired, locked, failed: Shows when, where and on what device. No signs it out and helps you secure the account.
 - Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 
 ## Tested by agents, not by people

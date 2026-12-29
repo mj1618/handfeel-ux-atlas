@@ -3,7 +3,7 @@
 
 Type your work email and sign in on your company’s own page.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
 Rebuild it with the product's own components. 
 
 - Best for: Business products sold to companies that manage access themselves.
@@ -89,6 +89,7 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-messages/could-not-sign-you-in.md) in Sign-in messages: link sent, expired, locked, failed: Says why the sign-in did not work and whose turn it is, with one button that helps.
 - Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
 
 ## Tested by agents, not by people

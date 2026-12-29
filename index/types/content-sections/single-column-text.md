@@ -3,7 +3,7 @@
 
 One readable column down the middle of the page, with headings and a picture where it helps.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/content-sections.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any explanation meant to be read from start to end: why we exist, how it works, what we promise
@@ -79,4 +79,4 @@ Text at 16 px with 26 px lines, 16 px at the edges. The picture takes the width 
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - Alternative to [Long reading text](https://mj1618.github.io/handfeel-ui-library/index/types/text-styles/long-reading-text.md) in Text styles and lists: Larger text, more space between lines and a narrow column for reading.
 - Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md): The text scrolls while one picture stays beside it. Numbers link the two.
-- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/two-column-text.md): The text runs in two columns side by side, like a page in a magazine.
+- Alternative to [Problem and solution section](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/problem-then-answer.md): What goes wrong on the left, what happens instead on the right, row by row.

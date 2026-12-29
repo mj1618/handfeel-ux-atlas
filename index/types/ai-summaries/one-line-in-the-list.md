@@ -3,7 +3,7 @@
 
 Each row shows what the conversation wants, instead of its first words.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/ai-summaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mail, tickets, leads and reviews: long lists where people decide what to open first.

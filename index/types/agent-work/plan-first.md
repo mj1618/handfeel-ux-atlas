@@ -3,7 +3,7 @@
 
 It shows its steps before it starts. You change, add or remove steps, then press Start.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long or costly work, requests that can be understood in more than one way, and people who are new to the agent.
@@ -93,3 +93,4 @@ The menu stays at the right, the switch moves under the words of each step. The 
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - Alternative to [Clarifying questions before it starts](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/asks-before-it-starts.md) in Prompt boxes: After you send a job, it asks two or three short questions with answers to press.
+- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/tool-call-card.md): One line in the chat for each tool the AI used. Open it to see what it sent and what came back.

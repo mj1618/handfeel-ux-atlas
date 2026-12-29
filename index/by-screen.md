@@ -13,8 +13,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
 - bot-checks (CAPTCHA; reCAPTCHA): extra-checks, calls-to-action
-- sign-in-messages (Check your email, link expired and account locked; magic link sent): extra-checks, transactional-emails
+- sign-in-messages (Sign-in messages: link sent, expired, locked, failed; check your email): extra-checks, transactional-emails
 - app-authorisation (Allow an app to use your account (OAuth consent); authorise application): integrations, connect-and-verify, permissions, ai-permissions, extra-checks
+- entry-gates (Choices before you enter; age gate): switchers, language-region-pickers, identity-checks, id-number-fields, first-run
 
 ## Pages of any product
 
@@ -59,10 +60,11 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - landing-pages (home page; homepage): navbars, heroes, feature-sections, proof-sections, calls-to-action, plan-pickers, comparisons, footers
 - contact-pages (get in touch; find us): form-validation, text-fields, maps, calls-to-action, footers
-- services-pages (what we do; service cards): enquiry-forms, proof-sections, heroes, calls-to-action, feature-sections, footers
+- services-pages (what we do; service cards): enquiry-forms, proof-sections, heroes, calls-to-action, feature-sections, plan-pickers, footers
 - videos-in-pages (video section; floating player): heroes, calls-to-action, images, dialogs
 - local-business-pages (Small business website; opening hours): navbars, maps, uploads, heroes, proof-sections, footers
 - case-study-pages (customer story; customers page): proof-sections, calls-to-action, comparisons, plan-pickers
+- solution-pages (industry page; use case): heroes, proof-sections, feature-sections, enquiry-forms, plan-pickers
 - portfolio-pages (work samples; project gallery): card-grids, file-viewers, footers
 
 ## Messaging
@@ -71,7 +73,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - marketing-emails (Newsletters and promotion emails; newsletter): campaigns, transactional-emails, calls-to-action, discounts
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - chat-home-pages (messaging app layout; channel list): message-threads, message-composers, message-actions, avatars, search-boxes
+- call-screens (Voice and video calls; call control bar): message-threads, device-permission-prompts, meeting-notes
 - discussion-pages (thread page; forum topic): message-composers, comments
+- call-set-up (join meeting; green room): device-permission-prompts, event-editors
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 
@@ -95,7 +99,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Storefront
 
 - checkouts (checkout page; payment form): address-fields, choice-lists, form-validation, multi-step-forms, inline-messages
-- product-listings (Product lists and shop filters; PLP): navbars, table-filters, pagination, search-boxes, comparisons
+- product-listings (Product lists and shop filters; PLP): navbars, table-filters, pagination, search-boxes, comparisons, address-fields, shop-promises
 - product-pages (PDP; item page): wayfinding, choice-lists, number-fields, accordions, product-zoom, related-products, tabs, description-lists
 - baskets (Shopping carts; cart): number-fields, promotion-sections, discounts, text-fields, drawers
 - customer-account-pages (self-service account; member area): status-trackers, address-fields, returns-refunds, accordions
@@ -107,6 +111,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
 - rewards-referrals (Loyalty points and referrals; refer a friend): discounts, usage-limits, share-dialogs
+- buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 
 ## CRM and support
@@ -134,7 +139,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - media-library-pages (digital asset management; DAM): uploads, file-viewers, card-grids, table-filters, search-boxes, bulk-actions, share-dialogs, confirmations
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
+- article-parts (post header; featured image): text-styles, names-ids-in-text, images, comments, scroll-areas, share-dialogs
 - video-pages (watch page; player page): comments, search-boxes
+- draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, uploads, drawers
 
 ## Calendar and booking

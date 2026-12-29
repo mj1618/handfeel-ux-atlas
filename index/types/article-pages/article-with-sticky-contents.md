@@ -89,7 +89,7 @@ The column goes. Under the title, before the picture, stands the full list, "In 
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
 - Alternative to [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
 - Alternative to [Article with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sidebar.md): A side column shows the series, related articles, a sign-up and the author.
-- Alternative to [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md) in Lesson pages: One text from top to bottom, with a short check between the parts and practice at the end.
+- Alternative to [Key points box (TL;DR)](https://mj1618.github.io/handfeel-ui-library/index/types/article-parts/key-points-box.md) in Parts of an article: Three to five main points in a tinted box above the text, each with a link to its part.
 
 ## Tested by agents, not by people
 

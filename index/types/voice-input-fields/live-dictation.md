@@ -88,3 +88,4 @@ The text fills the screen above a bar with Cancel and Done, each half as wide. T
 - [Voice note with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/voice-note.md): The recording is kept, with the words beside it. Press a sentence to hear it.
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md) in Prompt boxes: Press Speak, see your words appear, fix the doubtful one, then send.
 - [Text field with microphone button](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/microphone-in-field.md): A normal field with a microphone in it. Press, say it, and the words are filled in.
+- Alternative to [Live captions](https://mj1618.github.io/handfeel-ui-library/index/types/call-screens/live-captions.md) in Voice and video calls: What people say appears as text under the faces, with the name in front.
