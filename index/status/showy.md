@@ -6,7 +6,7 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 |---|---|---|---|---|---|---|
 | Confetti `confetti` (for show) | element | 39 | mapped |  | 0 of 5 | Paper bits burst out once to mark a success or a win |
 | Reveal on scroll `scroll-reveal` (for show) | element | 39 | mapped |  | 0 of 7 | Parts fade, slide or uncover as they come into view |
-| Rolling number `rolling-number` | element | 35 | mapped |  | 0 of 5 | A figure counts up or rolls to its value to draw the eye |
+| Rolling number `rolling-number` | element | 35 | mapped |  | 0 of 6 | A figure counts up or rolls to its value to draw the eye |
 | Lottie and Rive animation `vector-animation-player` | element | 35 | mapped |  | 0 of 4 | Plays a light drawn animation, looped, on hover or by state |
 | Animated icon `animated-icon` | element | 34 | mapped |  | 0 of 4 | A small icon moves on hover, press or change to show what happened |
 | Text entrance effect `entrance-text-effect` (for show) | element | 32 | mapped |  | 0 of 6 | A headline arrives by letters, words or lines when it is first seen |
@@ -14,25 +14,24 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Animated success tick `success-tick-animation` (for show) | element | 32 | mapped |  | 0 of 8 | A tick draws itself, or bursts, when something has worked |
 | Moving gradient background `animated-gradient-background` (for show) | element | 31 | mapped |  | 0 of 6 | Slow drifting colour behind a hero or screen |
 | Rotating words `rotating-words` (for show) | element | 31 | mapped |  | 0 of 4 | One word in a sentence changes on a timer to show several uses |
-| Cards that stack on scroll `sticky-card-stack` (for show) | section | 31 | mapped |  | 0 of 3 | Full-width cards stick and pile over each other while scrolling |
+| Cards that stack on scroll `sticky-card-stack` (for show) | section | 31 | mapped |  | 0 of 6 | Full-width cards stick and pile over each other while scrolling |
 | Typewriter text `typewriter-text` (for show) | element | 31 | mapped |  | 0 of 6 | Words type themselves letter by letter, often swapping the last one |
 | Gradient text `gradient-text` (for show) | element | 30 | mapped |  | 0 of 4 | Colour, shine or a slow glow runs through the letters |
 | Pattern background `pattern-background` (for show) | element | 29 | mapped |  | 0 of 6 | A still grid, dots, stripes or grain gives a plain area some texture |
 | Menu icon that turns into a cross `animated-menu-icon` (for show) | element | 28 | mapped |  | 0 of 3 | Three lines become a cross when the menu opens |
 | Glass surface `glass-surface` (for show) | element | 28 | mapped |  | 0 of 6 | A panel that blurs or bends what lies behind it |
 | Mascot `mascot` (for show) | component | 28 | mapped |  | 0 of 8 | A drawn character that greets, comments and fills empty moments |
-| Scroll image sequence `scroll-image-sequence` (for show) | section | 28 | mapped |  | 0 of 3 | Scrolling plays a film frame by frame, often a turning product |
+| Scroll image sequence `scroll-image-sequence` (for show) | section | 28 | mapped |  | 0 of 5 | Scrolling plays a film frame by frame, often a turning product |
 | Image reveal `image-reveal` (for show) | element | 27 | mapped |  | 0 of 5 | A picture uncovers with a mask, blinds or pixels instead of just appearing |
 | Text that lights up as you scroll `scroll-lit-text` (for show) | section | 27 | mapped |  | 0 of 3 | A paragraph starts pale and each word darkens as one scrolls |
 | Drawn mark on words `hand-drawn-text-mark` (for show) | element | 26 | mapped |  | 0 of 5 | A scribble, circle or marker stroke draws itself on key words |
 | Moving text band `marquee-text-band` (for show) | element | 26 | mapped |  | 0 of 4 | Large words run across the page without end, for effect |
 | Border beam `border-beam` (for show) | element | 25 | mapped |  | 0 of 5 | Light runs round the edge of a box to mark it out |
 | Background that changes by section `scroll-colour-change` (for show) | section | 25 | mapped |  | 0 of 3 | The whole page shifts colour as each section arrives |
-| Caption hover `caption-hover` (for show) | element | 24 | mapped |  | 0 of 0 | Text and button appear over a picture |
 | Chart that draws itself `chart-draw-in` (for show) | element | 24 | mapped |  | 0 of 3 | Lines and bars grow in when the chart is first seen |
 | Image accordion `image-accordion` | component | 24 | mapped |  | 0 of 2 | Narrow picture strips; the active one opens wide |
 | Picture effect on hover `image-hover-effect` (for show) | element | 24 | mapped |  | 0 of 6 | A picture changes, bends or gives its caption when pointed at |
-| Line that draws on scroll `scroll-line-drawing` (for show) | element | 24 | mapped |  | 0 of 3 | A path or drawing draws itself as the page moves |
+| Line that draws on scroll `scroll-line-drawing` (for show) | element | 24 | mapped |  | 0 of 5 | A path or drawing draws itself as the page moves |
 | Card with a light that follows the pointer `spotlight-card` (for show) | element | 24 | mapped |  | 0 of 7 | A soft glow moves inside or round the card under the pointer |
 | Scramble text `text-scramble` (for show) | element | 24 | mapped |  | 0 of 3 | Letters shuffle until the real word appears |
 | Audio visualiser `audio-visualiser` (for show) | component | 23 | mapped |  | 0 of 6 | Bars, rings or shapes that move with music or a voice |
@@ -41,7 +40,7 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Shiny button `shiny-button` (for show) | element | 23 | mapped |  | 0 of 5 | A button with light or colour moving over it to stand out |
 | Tilting card `tilt-card` (for show) | element | 23 | mapped |  | 0 of 4 | The card leans towards the pointer in 3D |
 | Light beam between things `animated-beam` (for show) | element | 22 | mapped |  | 0 of 3 | Light travels along lines that join icons or boxes |
-| Message and reaction effects `celebration-screen-effects` (for show) | element | 22 | mapped |  | 0 of 4 | Hearts, balloons or lasers fill the screen with a message or reaction |
+| Message and reaction effects `celebration-screen-effects` (for show) | element | 22 | mapped |  | 0 of 7 | Hearts, balloons or lasers fill the screen with a message or reaction |
 | Slow zoom over a photo `ken-burns-photo` (for show) | element | 22 | mapped |  | 0 of 3 | A still picture drifts and zooms so it seems alive |
 | Playful loader `playful-loader` (for show) | element | 22 | mapped |  | 0 of 6 | A waiting sign made to be watched: shapes, props or text dots |
 | Progressive blur `progressive-blur` (for show) | element | 22 | mapped |  | 0 of 3 | The edge of a scrolling area fades into blur |
@@ -50,10 +49,8 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Item that flies to the basket `fly-to-basket` (for show) | element | 21 | mapped |  | 0 of 5 | A copy of the picture flies to the basket icon when added |
 | Light rays and spotlight background `light-rays-background` (for show) | element | 21 | mapped |  | 0 of 4 | Beams or a lamp of light set a stage behind the title |
 | Link line on hover `link-hover-line` (for show) | element | 21 | mapped |  | 0 of 4 | The line under a link draws, bends or fills when you point at it |
-| Shaped or moving section edge `animated-section-divider` (for show) | element | 20 | mapped |  | 0 of 5 | A wave, slant or moving line joins two sections |
-| Picture that follows a list row `hover-picture-preview` (for show) | element | 20 | mapped |  | 1 of 3 | Pointing at a name in a list shows its picture at the pointer |
+| Picture that follows a list row `hover-picture-preview` (for show) | element | 20 | mapped |  | 1 of 6 | Pointing at a name in a list shows its picture at the pointer |
 | Navigation that changes shape `morphing-navigation` (for show) | component | 20 | mapped |  | 0 of 3 | The bar shrinks, grows or splits as you scroll or open it |
-| Number that counts up `number-that-counts-up` | element | 20 | mapped |  | 0 of 1 | A big number that runs up to its value |
 | On-screen keyboard picture `on-screen-keyboard-picture` | component | 20 | mapped |  | 0 of 0 | A drawn keyboard that lights up as keys are pressed |
 | Seasonal decoration `seasonal-decoration` (for show) | element | 20 | mapped |  | 0 of 6 | Snow, lights or a hat dress the site for a holiday |
 | SVG drawing animation `svg-drawing-animation` | element | 20 | mapped |  | 0 of 0 | Lines that draw themselves |
@@ -63,7 +60,6 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Dock that magnifies `magnifying-dock` (for show) | component | 19 | mapped |  | 0 of 4 | A row of icons that swell under the pointer |
 | Moving wall of pictures `moving-picture-wall` (for show) | section | 19 | mapped |  | 0 of 5 | Tilted rows of screenshots or photos drift past as a backdrop |
 | Orbiting icons `orbiting-icons` (for show) | element | 19 | mapped |  | 0 of 3 | Icons circle a centre to show what works with the product |
-| Page intro show `page-intro-show` (for show) | screen | 19 | mapped |  | 0 of 5 | A short show plays before the page: counter, logo or curtain |
 | Text filled with a picture or film `text-image-mask` (for show) | element | 19 | mapped |  | 0 of 3 | A photo or film shows through large letters |
 | Rain, snow and mist scene `weather-background` (for show) | element | 19 | mapped |  | 0 of 5 | Drawn weather or water moves behind the content or numbers |
 | Glow round the screen edge `assistant-edge-glow` (for show) | element | 18 | mapped |  | 0 of 3 | Coloured light runs round the screen while an assistant is at work |
@@ -99,11 +95,9 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | 3D scene led by the scroll `scroll-stage-3d` (for show) | page | 15 | mapped |  | 0 of 3 | The camera travels through a 3D world as one scrolls |
 | Showy full menu `showy-menu` (for show) | component | 15 | mapped |  | 0 of 5 | A menu opening with large moving type, pictures or a turned page |
 | Glow around a video `video-ambient-glow` (for show) | element | 15 | mapped |  | 0 of 2 | The colours of a film spill softly round its frame |
-| 3D ring carousel `3d-ring-carousel` (for show) | component | 14 | mapped |  | 0 of 0 | Items on a ring you spin |
 | Click burst `click-burst` (for show) | element | 14 | mapped |  | 0 of 4 | Sparks or emoji fly from where you press |
 | Envelope that opens `envelope-opening` (for show) | component | 14 | mapped |  | 0 of 3 | An envelope opens and the letter or invitation slides out |
 | Playable error page `playable-error-page` (for show) | page | 14 | mapped |  | 0 of 4 | A small game while the page is missing or the net is down |
-| Playing card stack `playing-card-stack` (for show) | component | 14 | mapped |  | 0 of 2 | One card at a time to swipe through |
 | Text band driven by scroll speed `scroll-velocity-text` (for show) | element | 14 | mapped |  | 0 of 3 | Big words slide sideways, faster when you scroll faster |
 | Poster made from your data `data-art-poster` (for show) | screen | 13 | mapped |  | 0 of 3 | Your music, runs or messages turned into a picture to keep |
 | Fireworks `fireworks` (for show) | element | 13 | mapped |  | 0 of 3 | Rockets and sparks over the page for a big moment |
@@ -126,7 +120,6 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Game or toy while you wait `playable-loading` (for show) | screen | 12 | mapped |  | 0 of 4 | Something small to play with during a long wait |
 | Receipt printer animation `receipt-printer` (for show) | element | 12 | mapped |  | 0 of 5 | A bill or ticket prints out line by line |
 | Scroll to feel the scale `scale-scroll` (for show) | page | 12 | mapped |  | 0 of 3 | One long scroll shows how deep, far or much something is |
-| Site as an old computer `site-as-computer` (for show) | page | 12 | mapped |  | 0 of 4 | The site is a desktop with windows, icons and a menu bar |
 | Ticket that tears `ticket-tear` (for show) | element | 12 | mapped |  | 0 of 3 | A ticket stub rips along the holes when used or claimed |
 | 3D rooms to walk through `walkable-gallery-room` (for show) | page | 12 | mapped |  | 0 of 3 | Walk through drawn rooms with pictures or products on the walls |
 | Window effects on a desktop `window-effects` (for show) | element | 12 | mapped |  | 0 of 6 | Windows bend, shrink, fall apart or spin as they open, move or close |
@@ -151,6 +144,7 @@ Generated from `map/showy.json` and the files. Mapped: we know it exists. Built:
 | Site you use by typing commands `terminal-website` (for show) | page | 10 | mapped |  | 0 of 3 | Visitors type commands to look round a site |
 | Gallery you fly through `gallery-3d-space` (for show) | component | 9 | mapped |  | 0 of 5 | Pictures float in 3D space round you |
 | Badge on a swinging strap `lanyard-badge` (for show) | element | 9 | mapped |  | 0 of 3 | A name badge or pass hangs from a strap and can be tugged |
+| Live attack map `live-attack-map` (for show) | page | 9 | mapped |  | 0 of 0 | Arcs fly between countries for each attack seen |
 | Logo in a moving material `logo-material-effect` (for show) | element | 9 | mapped |  | 0 of 4 | A brand mark that melts, shines, turns or scatters |
 | Lettering in a material `material-lettering` (for show) | element | 9 | mapped |  | 0 of 6 | Letters look and move like jelly, foil, glass or grass |
 | Music toy `music-toy` (for show) | component | 9 | reviewed | `loop-ring-canvas` `spinning-loop-reels` | 0 of 5 | Press or draw shapes to make a tune without skill |

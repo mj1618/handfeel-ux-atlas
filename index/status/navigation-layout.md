@@ -67,7 +67,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Collapsible side panel `collapsible-side-panel` | component | 62 | mapped |  | 0 of 0 | Panel folded to a thin bar |
 | Floating action button `floating-action-button` | component | 62 | built | `phone-main-actions` | 1 of 9 | The main action as a round button over the page |
 | One task without the menu `focus-layout` | layout | 62 | reviewed | `app-shells` | 1 of 3 | Hides navigation while someone finishes one job |
-| Page section `section-band` | layout | 62 | mapped |  | 0 of 3 | A full-width band of a page with its own background and spacing |
+| Page section `section-band` | layout | 62 | mapped |  | 1 of 6 | A full-width band of a page with its own background and spacing |
 | Full-screen dialog `full-screen-dialog` | component | 61 | reviewed | `dialogs` | 0 of 4 | One larger task over the whole screen until done or closed |
 | Resizable panes `panel-splitter` | component | 61 | reviewed | `list-and-detail` | 1 of 5 | Drag the line between two areas to share the room |
 | Action list `action-list` | component | 60 | mapped |  | 0 of 0 | Rows that each lead to a task |
@@ -134,7 +134,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Related documents bar `document-chain` | component | 44 | reviewed | `record-pages` | 1 of 3 | Quote, order, delivery and invoice that belong together |
 | Fixed-ratio frame `fixed-ratio-frame` | layout | 44 | mapped |  | 0 of 3 | Holds a picture or video in a set shape before and after it loads |
 | Menu bar `menu-bar` | component | 44 | reviewed | `toolbars` | 1 of 3 | All commands by name in menus such as File, Edit and View |
-| Fade at the edge of a scroll area `scroll-fade` | element | 44 | mapped |  | 0 of 4 | Shows that a list or row goes on beyond the edge |
+| Fade at the edge of a scroll area `scroll-fade` | element | 44 | mapped |  | 0 of 7 | Shows that a list, row or table goes on beyond the edge |
 | Rearrange the menu `customise-navigation` | component | 43 | reviewed | `sidebars` | 2 of 3 | Choose, order and hide the places in your menu |
 | Jump to newest `jump-to-newest` | component | 43 | mapped |  | 1 of 5 | Takes you to the latest item in a feed, chat or log |
 | Zoom control `zoom-control` | element | 43 | built | `display-density` | 1 of 8 | Zoom in, out or fit to the space |
@@ -169,7 +169,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Return to what you left `return-to-draft` | component | 38 | reviewed | `wayfinding` | 1 of 3 | Takes you back to a half-done form after a side trip |
 | Menu in the title `title-menu` | component | 38 | reviewed | `page-headers` | 1 of 3 | Press the name of a page or file to rename, move or switch it |
 | Widget gallery `widget-gallery` | screen | 38 | reviewed | `breakpoint-widget-resizer` | 0 of 6 | Choose blocks to add to your own dashboard or home |
-| Acting for someone else `acting-for-someone` | component | 36 | reviewed | `switchers` | 1 of 6 | Fill or do things for a parent, client or child, never in the wrong name |
+| Acting for someone else mark `acting-for-someone` | component | 36 | reviewed | `switchers` | 1 of 6 | Shows whose affairs you are handling, so nothing is done in the wrong name |
 | Cover over a part while it works `blocked-area` | component | 36 | mapped |  | 0 of 2 | Stops presses in one part until it is ready |
 | Add to home screen prompt `install-prompt` | component | 36 | mapped |  | 0 of 10 | Offers to put a website on the phone or computer like an app |
 | Menu items you cannot open `locked-nav-item` | element | 36 | mapped |  | 0 of 4 | Shows, hides or explains places outside your plan or role |
@@ -182,7 +182,6 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Menu of a menu row `menu-row-actions` | component | 34 | mapped |  | 0 of 4 | Rename, move, copy or delete a page right in the sidebar |
 | Status bar `status-bar` | section | 34 | mapped |  | 0 of 5 | Counts, state and small switches at the bottom of an app |
 | Swipe back `swipe-back` | flow | 34 | reviewed | `predictive-back-peek` | 0 of 3 | Goes back from the screen edge, with a look at what you return to |
-| Tool palette `tool-palette` | component | 34 | reviewed | `toolbars` | 1 of 3 | Pick a tool from a strip, then use it on the page |
 | Marquee selection `marquee-selection` | component | 33 | mapped |  | 0 of 5 | Drag round several things to choose them |
 | Search in the sidebar `menu-filter` | component | 33 | reviewed | `search-boxes-on-tablet` | 1 of 3 | Finds a page in a long menu by typing |
 | Transition between pages `page-transition` | flow | 33 | mapped |  | 0 of 4 | Movement that shows how two pages belong together |
@@ -190,9 +189,9 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Browser inside an app `browser-style-bar` | component | 32 | mapped |  | 0 of 3 | Opens a web page without leaving the app, with address and close |
 | History page `history-page` | page | 32 | mapped |  | 0 of 3 | What you opened, by day, with search and removal |
 | Tab stuck to the page edge `side-tab-handle` | component | 32 | mapped |  | 0 of 3 | A small handle at the side that opens feedback, chat or filters |
-| Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 3 | Lists the steps of a long real-life process and links to each page |
+| Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 5 | Lists the steps of a long real-life process and links to each page |
 | Embedded page in a frame `embedded-page` | layout | 30 | mapped |  | 0 of 3 | Shows another app or page inside yours, with its own size and scroll |
-| Search in menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |
+| Find a command in the menus `menu-search` | component | 30 | mapped |  | 1 of 3 | Type a command and see where in the menus it lives |
 | Bar shared by sister sites `network-bar` | section | 30 | mapped |  | 0 of 3 | The same thin bar on every site or service of one organisation |
 | Open in its own window `pop-out-window` | component | 30 | mapped |  | 0 of 4 | Takes a part of the page to a new window or second screen |
 | Scroll hint `scroll-cue` | element | 30 | mapped |  | 0 of 3 | Says there is more below or beside |
@@ -200,7 +199,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | System bar with clock and signs `system-panel` | section | 30 | mapped |  | 0 of 2 | Clock, battery, net and quiet programs along a screen edge |
 | Leave this site quickly `quick-exit` | component | 29 | reviewed | `app-shells` | 1 of 6 | Get people in danger off a page at once |
 | Column browser `column-browser` | component | 28 | reviewed | `file-managers` | 1 of 4 | Each choice opens the next column, so the whole path stays in view |
-| Dockable panels `dockable-panels` | layout | 28 | mapped |  | 0 of 4 | Panels people move, stack, float and dock round their work |
+| Dockable panels `dockable-panels` | layout | 28 | mapped |  | 0 of 8 | Panels people move, stack, float and dock round their work |
+| Saved work layouts `saved-layouts` | component | 28 | mapped |  | 0 of 6 | Keeps arrangements of panels under a name and brings them back |
 | Side dots for page sections `section-dots` | component | 28 | mapped |  | 0 of 3 | Dots at the edge that jump between the bands of a long page |
 | Two tabs side by side `split-tabs` | layout | 28 | mapped |  | 0 of 3 | Shows two open items next to each other in one app |
 | Text in columns `text-columns` | layout | 28 | built | `content-sections` | 0 of 3 | Runs long text in newspaper columns |
@@ -211,7 +211,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Shown only to some people or times `conditional-display` | component | 26 | mapped |  | 0 of 3 | Shows a part by role, date or answer |
 | Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
 | Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 0 | A small button people can drag around the screen edge |
-| Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 3 | Compares or translates two texts side by side at the same place |
+| Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 5 | Compares or translates two texts side by side at the same place |
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
 | Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 3 | Two apps share a screen, or one floats over the other |
 | New tab page `new-tab-page` | page | 26 | mapped |  | 0 of 3 | Start page with search and the sites used most |
@@ -222,17 +222,14 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Website in its own window `web-app-window` | screen | 26 | mapped |  | 0 of 6 | A site opened as an app, without the browser's bars |
 | App without its frame `frameless-page` | layout | 25 | mapped |  | 0 of 3 | The same page shown without menu for embedding, sharing or a wall screen |
 | Key tips `key-tips` | component | 25 | reviewed | `popovers-tooltips` | 1 of 3 | Shows a letter on every control so it can be pressed by key |
-| Add widget sheet `add-widget-sheet` | screen | 24 | mapped |  | 0 of 0 | Choose a widget and its size with preview |
 | Preview of what was just copied `clipboard-chip` | component | 24 | mapped |  | 0 of 0 | Shows the copied text or picture to edit or send |
 | Customise the toolbar `customise-toolbar` | component | 24 | mapped |  | 0 of 4 | Choose and order the buttons you want in view |
 | Desktop surface `desktop` | screen | 24 | mapped |  | 0 of 3 | Files and widgets behind the windows |
 | Second screen chooser `display-chooser` | component | 24 | mapped |  | 0 of 3 | Mirror, extend or use one screen only |
 | Event app home `event-guide-home` | screen | 24 | mapped |  | 0 of 3 | What is on now, what comes next, map and news |
 | Button that grows into its content `morphing-button` (for show) | component | 24 | mapped |  | 0 of 3 | A button opens in place into the form or menu it holds |
-| Phone lock screen `phone-lock-screen` | component | 24 | mapped |  | 0 of 0 | Time, notices, unlock |
 | Recently closed `recently-closed` | component | 24 | mapped |  | 0 of 3 | Brings back a page or tab you closed |
-| Saved work layouts `saved-layouts` | component | 24 | mapped |  | 0 of 4 | Keeps arrangements of panels under a name and brings them back |
-| Scroll bar with markers `scrollbar-markers` | component | 24 | mapped |  | 0 of 3 | Shows where hits, changes or dates are and says where you are |
+| Scroll bar with markers `scrollbar-markers` | component | 24 | mapped |  | 0 of 4 | Shows where hits, changes or dates are and says where you are |
 | Suggestions by time and place `suggestion-strip` | component | 24 | mapped |  | 0 of 0 | Next event, travel or weather on the first screen |
 | Tab groups `tab-groups` | component | 24 | mapped |  | 0 of 4 | Gathers open tabs under a name and colour |
 | Overview of open tabs `tab-overview` | screen | 24 | mapped |  | 0 of 3 | All open tabs as small pictures to pick or close |
@@ -246,13 +243,13 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Phone on the computer `phone-on-computer` | screen | 22 | mapped |  | 0 of 2 | Your phone's screen, notices and pages on a computer |
 | Shared home screen for a household `shared-hub` | screen | 22 | reviewed | `dashboards-on-home` | 0 of 0 | Widgets for everybody on a tablet or wall screen |
 | Page that moves one screen at a time `snap-page` | layout | 22 | mapped |  | 0 of 3 | Each scroll goes to the next full screen |
-| Cards that pile up while scrolling `stacking-cards` (for show) | layout | 22 | mapped |  | 0 of 3 | Each card slides over the one before |
 | Working year switcher `working-year` | component | 22 | mapped |  | 0 of 2 | Shows everything for one school, tax or booking year |
 | Section that moves sideways `sideways-section` (for show) | layout | 21 | mapped |  | 0 of 4 | Scrolling down moves a row to the side for a while |
 | App folder `app-folder` | component | 20 | mapped |  | 0 of 0 | Several apps in one tile that opens |
 | Web browser window `browser-screen` | screen | 20 | mapped |  | 0 of 3 | Pages, tabs, address and menu of a browser |
 | Page minimap `page-minimap` | component | 20 | mapped |  | 0 of 3 | A small copy of the whole page to find and jump to a place |
 | Radial menu `radial-menu` | component | 20 | reviewed | `slow-time-radial-wheel` | 0 of 6 | Choices in a circle round the finger or pointer, picked by direction |
+| Reset the panel layout `reset-panel-layout` | element | 20 | mapped |  | 0 of 2 | Puts moved, closed or lost panels back in their standard places |
 | Spacer `spacer` | element | 20 | built | `dividers` | 1 of 2 | Adds a set empty space between parts |
 | Tab search `tab-search` | component | 20 | mapped |  | 0 of 2 | Finds one open page by name |
 | Address bar `address-bar` | component | 18 | mapped |  | 0 of 3 | Types an address or a search in one field, with ideas below |
@@ -264,7 +261,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Open in app or browser choice `open-in-app-or-browser-choice` | component | 18 | mapped |  | 0 of 0 | Asks where a link should open |
 | Run dialog `run-dialog` | component | 18 | mapped |  | 0 of 0 | Type a program name to start it |
 | Desktop widget from a web app `desktop-widget-from-a-web-app` | component | 17 | mapped |  | 0 of 3 | Small live card on the system's widget board |
-| System control `system-control` | component | 17 | mapped |  | 0 of 0 | Switch for an app in the system panel |
+| App switch in the system panel `system-control` | component | 17 | mapped |  | 0 of 0 | Switch for an app in the system panel |
+| Saved work session `saved-work-session` | component | 16 | mapped |  | 0 of 3 | Keeps open files, places and state of the work under a name, to go on later |
 | Placed parts that scale `scaled-canvas` | layout | 16 | mapped |  | 0 of 3 | Parts sit at exact places and grow with the screen |
 | Screens beside, above and below `tile-view` | layout | 16 | reviewed | `app-shells-on-watch` | 0 of 0 | A small device's screens lie around the first, one swipe away |
 | Dock menu `dock-menu` | component | 15 | mapped |  | 0 of 0 | Right click on the app's icon |
@@ -272,9 +270,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Floating button for system actions `assistive-button` | component | 14 | mapped |  | 0 of 0 | One movable button for gestures and keys that are hard to press |
 | Point at one, the rest fade `dim-the-others` (for show) | component | 14 | mapped |  | 0 of 0 | Fades the neighbours of the thing you point at |
 | Large copy of a small bar item `large-bar-label` | element | 14 | mapped |  | 0 of 0 | Holding a small bar item shows it large for people who need big text |
-| Phone app without install `phone-app-without-install` | component | 14 | mapped |  | 0 of 0 | Small part of an app opened by a tag or code |
-| Menu links with pictures that follow `picture-menu` (for show) | component | 14 | mapped |  | 0 of 3 | Pointing at a link shows its picture behind or beside it |
-| Screen reader cursor and rotor `screen-reader-cursor` | component | 14 | mapped |  | 0 of 0 | Moves by heading, link or word as it reads |
+| Screen reader cursor and rotor `screen-reader-cursor` | component | 14 | mapped |  | 0 of 1 | Moves by heading, link or word as it reads |
+| Script switch `script-variant-switch` | component | 14 | mapped |  | 0 of 3 | Same language, other letters: Simplified or Traditional, Latin or Cyrillic |
 | A colour for each part `section-colours` | layout | 14 | mapped |  | 0 of 3 | Marks where you are by the colour of the area |
 | Strip of keys that change by app `touch-key-strip` | component | 14 | mapped |  | 0 of 0 | Small screen or keys with the commands of the app in front |
 | Windows inside a page `windows-in-window` | layout | 14 | mapped |  | 0 of 3 | Several windows with a task bar inside one app or browser tab |
@@ -284,6 +281,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Link address strip `link-address-strip` | element | 12 | mapped |  | 0 of 2 | Shows in a corner where a link goes before you press it |
 | Menu again at the end of the page `menu-repeated` | component | 12 | mapped |  | 0 of 3 | Offers the way on where a long page stops |
 | Site information button `site-info-button` | component | 12 | mapped |  | 0 of 2 | Shows how safe a site is and what it may use |
+| Tabs from other devices `tabs-from-other-devices` | component | 12 | mapped |  | 0 of 3 | Open what you were reading on the phone or the other computer |
 | Home you zoom into `zoom-home` | layout | 12 | mapped |  | 0 of 2 | Pinch out to see every place at once, in to enter one |
 | Click by resting `dwell-click` | component | 10 | mapped |  | 0 of 0 | The pointer clicks when it rests, with a choice of click |
 | Switch scanning `switch-scanning` | component | 10 | reviewed | `gliding-crosshair-switch` | 0 of 3 | A frame moves over items until you press one switch |

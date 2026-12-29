@@ -65,8 +65,13 @@ Nobody can prove that a map is complete, so we measure it: agents take sources t
 |---|---|---|---|---|
 | 1 | 2026-12-29 | 1297 | 69 | 94.7% |
 | 2 | 2026-12-29 | 860 | 140 | 83.7% |
+| 3 | 2026-12-29 | 764 | 73 | 90.4% |
+| 4 | 2026-12-29 | 727 | 54 | 92.6% |
+| 5 | 2026-12-29 | 747 | 56 | 92.5% |
 
-**What was missing was rare.** Of the 209 missing pieces of both rounds, 1 was rated 50 or more for usefulness, 13 between 40 and 49, and the rest below 40. For what many products need the map is close to complete; for rare and expert pieces it is not, and more rounds are needed.
+From round 3 on, every round uses the same four kinds of source, so that the rounds can be compared: help pages of apps for everybody, manuals of desktop programs, large sites with design systems and new products, and manuals for certain trades. A second agent checks the verdicts.
+
+**What was missing was rare.** Of the 392 missing pieces of all five rounds, 1 was rated 50 or more for usefulness, 13 between 40 and 49, and the rest below 40. For what many products need the map is close to complete; for rare and expert pieces it never quite is: every further product brings a few of its own. Rounds 3 to 5 levelled off between 90 and 93 %, with nothing missing that was rated 40 or more.
 
 **Round 1** used help centres, large sites, new products and design systems that the map had not used. The missing pieces are in the map now, with 31 close relatives. The map was thin in:
 
@@ -84,6 +89,37 @@ Nobody can prove that a map is complete, so we measure it: agents take sources t
 - sound at home, and training for sport
 - the desks of small trades: libraries, archives, wine and beer, radio, animal shelters, translation, railways
 - putting right records already made: backdate, shift times, merge, split, renumber
+
+**Round 3** used the help pages of a payment, a podcast, a photo book, a small-ads and a film service, the manuals of three programs for science and engineering, a post office, a health charity, a design system, a new browser and a new writing tool, and manuals for calibration, summer camps, licensed wholesale, car dealers and car hire. The second agent searched again, in other words, for all 65 pieces said to be missing: all were. In a sample of 60 said to be found 4 were wrong, so all 722 were checked: 10 were wrong, 2 of them already on the list of missing pieces. Things met in two sources were counted once. The 73 missing pieces are in the map now, with 13 close relatives. The map was thin in:
+
+- setting up a calculation: first guess, method, own functions, fitting to data
+- the set-up of a program itself: own units, templates for new files, other programs in the menu, hidden messages
+- sending parcels abroad, and getting them somewhere else than at home
+- health advice by age, and practical help for patients
+- hire and car sales: extending, passing on fines, matching customers with stock
+- goods that are refused, repacked, tagged or not yet matched to a product
+- what members of a paid service do besides watching: perks, moving a profile, marking as seen
+
+**Round 4** used the help pages of a novel writing, a music, an art, a bookmark and a comment service, the manuals or menus of a debugger, a music notation and a process simulation program, an airline, a design system, a new browser and a new app builder, and manuals for restaurant orders, dental practices, rented homes, product configuration and building planning. The second agent searched again, in other words, for all 64 items said to be missing: 8 were in the map. A sample of 60 said to be found had none that was clearly wrong; all 717 were read all the same, and 4 were wrong, 2 of them already on the list of missing pieces. The 54 missing pieces are in the map now, with 6 close relatives. The map was thin in:
+
+- writing music: uneven groups, staff groups, tuning, notes from sound
+- debugging a program, and saving the state of the work
+- equipment and events in engineering calculations
+- writing long texts: outline, plot, scenes, text for one version only
+- what makers can do about AI and copies of their work, and selling it on products
+- points and benefits of travellers beyond earning and paying
+- fees added to orders and online payments
+
+**Round 5** used the help pages of a thermostat, a photo storage, an online game, a notes and a book service, the manuals of programs for annotating film and sound, for chip design and for video editing, an airline, a course site, a design system and two new apps for AI agents, and manuals for patient transport, site drawing, schools, field service and clinical trials. The second agent searched again, in other words, for all 58 items said to be missing: 2 were in the map. In a sample of 60 said to be found 2 pointed to the wrong piece, though the map had a right one; all 721 were read all the same, and 6 were wrong: 5 are in the map as another piece, 1 was already on the list of missing pieces. The 56 missing pieces are in the map now, with 10 close relatives, 7 of them met further down in the same manuals. The map was thin in:
+
+- notes on film and sound in rows, and the finer steps of cutting a film
+- changing a drawing: make room, swap a part, delete and rejoin, a style for what comes next, a plan to draw over
+- checking and locking data: compared with the source, missing on purpose, changed forms, standard terms
+- amounts worked out by a rule: override by hand, rounding, extra and lost points
+- online games against others: locking on, reports of a fight, breaking down items
+- heating and sensors at home: which sensors count, correcting a reading, dear and cheap hours
+- setting up AI agents on a computer: sign-ins, scripts, needed programs, shared set-ups
+- private papers and secrets that open once
 
 ## Add a piece
 

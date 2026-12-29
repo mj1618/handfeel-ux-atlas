@@ -42,7 +42,6 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI suggestion card `ai-suggestion-card` | component | 48 | reviewed | `attention-insights` | 2 of 3 | One proposed change or value with its reason, to take or leave |
 | AI column in a table `ai-table-column` | component | 48 | reviewed | `ai-assistant-pages` `fill-by-example-column` | 2 of 2 | Run one question on every row and check the odd ones |
 | Ask your data `ask-your-data` | component | 48 | reviewed | `report-builders` | 3 of 5 | Type a question in plain words and get a chart or figure |
-| Checking data an AI read from a document `document-data-checks` | screen | 48 | reviewed | `paste-to-fill` `spot-check-until-sure` | 1 of 4 | Compare values with the page they were read from |
 | Ghost text completion `ghost-text` | component | 48 | reviewed | `writing-help` | 1 of 3 | Offer the rest of the sentence or line in grey, taken with one key |
 | Tool call card `tool-call-card` | component | 48 | mapped |  | 0 of 4 | Show which tool the AI used, with what, and what came back |
 | Agent task list `agent-task-list` | screen | 47 | built | `agent-work` `ai-screen` | 2 of 3 | All agent jobs in one place, those that need someone first |
@@ -100,7 +99,6 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 4 | Ask about what is showing now without leaving it |
 | Database browser `database-browser` | screen | 39 | mapped |  | 0 of 3 | Look into tables and change a row with care |
 | Error detail page `error-detail-page` | page | 39 | mapped |  | 0 of 3 | One fault: where, for whom, since when and what came before |
-| Name and value rows `key-value-table` | component | 39 | built | `key-value-editors` | 2 of 2 | Free pairs such as headers, tags or settings |
 | AI research report `research-report` | screen | 39 | mapped |  | 0 of 3 | Follow a long search and read a long report with sources |
 | Shared AI chat page `shared-chat-page` | page | 39 | mapped |  | 0 of 2 | Show someone a talk with an AI, and let them carry on |
 | Webhook delivery log `webhook-log` | screen | 39 | reviewed | `integrations` | 1 of 2 | What was sent, what came back, send it again |
@@ -123,7 +121,6 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Build log `build-log` | component | 35 | reviewed | `log-explorers` | 1 of 3 | Read a run as it happens and find the line that failed |
 | File tree with states `code-file-tree` | component | 35 | reviewed | `trees-reordering` | 1 of 3 | Find a file and see which ones changed |
 | Preview with code `component-preview-code` | component | 35 | mapped |  | 0 of 3 | Live example and its code in one frame |
-| Field mapper `data-mapper` | component | 35 | reviewed | `integrations` `imports-exports` | 2 of 3 | Say which field goes into which |
 | Deploy a project `deploy-project` | flow | 35 | mapped |  | 0 of 2 | From source to a live address |
 | Several agents side by side `parallel-agents` | component | 35 | mapped |  | 0 of 4 | Compare or watch agents that work at the same time |
 | Private data check before sending `private-data-check` | component | 35 | mapped |  | 0 of 3 | Find names and numbers before they reach an AI |
@@ -158,7 +155,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Agent run controls `agent-run-controls` | component | 33 | mapped |  | 0 of 2 | Pause, resume or end a job that is running |
 | Guardrail settings `ai-guardrail-settings` | screen | 33 | mapped |  | 0 of 3 | Set topics an assistant must not touch and what it says then |
 | Change part of a picture with AI `inpainting` | component | 33 | built | `image-editors` | 1 of 4 | Paint over a spot and say what should be there |
-| Test results `test-results` | screen | 33 | mapped |  | 0 of 3 | What failed, expected against got |
+| Software test results `test-results` | screen | 33 | mapped |  | 0 of 3 | What failed, expected against got |
 | AI avatar `agent-avatar` | element | 32 | mapped |  | 0 of 2 | A sign that this speaker is a machine, and which one |
 | Data clean-up suggestions `ai-cleanup-suggestions` | component | 32 | mapped |  | 1 of 5 | Find doubles, odd values and gaps and offer fixes |
 | Who wrote what: person or AI `ai-text-attribution` | component | 32 | reviewed | `writing-help` `ink-authorship-notes` | 1 of 2 | Show which passages a person wrote, and which nobody checked |
@@ -187,7 +184,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Content origin details `content-origin-details` | component | 31 | mapped |  | 0 of 3 | Where a picture came from and what was changed |
 | Diagram from text `diagram-from-text` | component | 31 | mapped |  | 0 of 3 | Write lines, get a drawing |
 | Extension marketplace `extension-marketplace` | page | 31 | reviewed | `integrations` | 1 of 5 | Find, check and add a plug-in |
-| File access permissions editor `file-access-permissions-editor` | component | 31 | mapped |  | 0 of 0 | Owner, groups and rights to a file |
+| File access permissions editor `file-access-permissions-editor` | component | 31 | mapped |  | 0 of 1 | Owner, groups and rights to a file |
 | Receipt of an AI run `run-receipt` | component | 31 | mapped |  | 0 of 2 | What a finished run used, changed and cost |
 | Where the AI runs `ai-processing-location` | component | 30 | mapped |  | 0 of 2 | Choose between on this device, mixed or cloud, with what each one sends and costs |
 | API request builder `api-request-builder` | screen | 30 | mapped |  | 0 of 3 | Put a call together and send it |
@@ -201,10 +198,10 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Resolve, ignore or assign `error-triage-bar` | component | 30 | reviewed | `triage-queues` | 2 of 3 | Decide what happens with a fault, and until when |
 | Form and code switch `form-code-switch` | component | 30 | mapped |  | 1 of 3 | Edit the same settings as fields or as text |
 | Generation queue `generation-queue` | component | 30 | mapped |  | 1 of 2 | Waiting, running and finished media jobs, to use again |
-| Node graph editor `node-graph-editor` | screen | 30 | reviewed | `automation-builders` | 1 of 3 | Connect boxes with lines to say how things flow |
+| Node graph editor `node-graph-editor` | screen | 30 | reviewed | `automation-builders` | 2 of 7 | Connect boxes with lines to say how things flow |
 | Open in an AI app `open-in-ai-app` | element | 30 | mapped |  | 0 of 2 | Send this page to the assistant someone already uses |
 | Preview link `preview-link` | component | 30 | mapped |  | 0 of 2 | See a change on its own address before it is live |
-| Problems list `problems-panel` | component | 30 | mapped |  | 0 of 2 | All faults in one list; press one to go there |
+| Code problems panel `problems-panel` | component | 30 | mapped |  | 0 of 2 | All faults in one list; press one to go there |
 | Pull request list `pull-request-list` | screen | 30 | mapped |  | 0 of 2 | Which changes wait, for whom, and since when |
 | Fields and types view `schema-display` | component | 30 | mapped |  | 0 of 3 | Which fields data has, of what kind, and which are needed |
 | Server page `server-details` | page | 30 | mapped |  | 0 of 2 | Load, state and actions of one machine |
@@ -243,7 +240,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI product photo `product-photo-maker` | screen | 28 | mapped |  | 0 of 3 | Put an item into a clean or staged scene |
 | Release page `release-page` | page | 28 | mapped |  | 1 of 2 | What a version brings and the files to get |
 | Repository card `repository-card` | component | 28 | mapped |  | 0 of 2 | A code project in short: language, stars, last change |
-| Table designer `schema-designer` | screen | 28 | mapped |  | 0 of 3 | Plan tables, columns and links |
+| Database table designer `schema-designer` | screen | 28 | mapped |  | 0 of 3 | Plan tables, columns and links |
 | Database diagram `schema-diagram` | screen | 28 | mapped |  | 0 of 4 | How tables hang together |
 | New server `server-create` | flow | 28 | mapped |  | 0 of 3 | Region, size and system, with the price as you go |
 | Bucket browser `storage-browser` | screen | 28 | reviewed | `file-managers` | 0 of 2 | Folders of files in cloud storage, with links |
@@ -269,7 +266,6 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Saved sign-ins for a step `credentials-picker` | component | 26 | mapped |  | 0 of 2 | Choose or add the account a step uses |
 | Data access request `data-access-request` | flow | 26 | mapped |  | 0 of 0 | Reason, time and who approves |
 | Data catalogue `data-catalogue` | screen | 26 | mapped |  | 0 of 3 | Find data, know what it means and who owns it |
-| Data file preview `data-file-preview` | component | 26 | mapped |  | 0 of 3 | Look into a table file without downloading it |
 | Data pipeline graph `data-pipeline-graph` | screen | 26 | mapped |  | 0 of 0 | Tasks and order with state by run |
 | Database tree `database-tree` | section | 26 | mapped |  | 0 of 0 | Servers, databases, tables and columns in a tree |
 | Dataset page `dataset-page` | page | 26 | mapped |  | 0 of 5 | What the data holds, how fresh it is and how to get it |
@@ -293,11 +289,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Data quality checks list `data-quality-checks-list` | screen | 25 | mapped |  | 0 of 0 | Rules with pass or fail over time |
 | Design system site `design-system-site` | page | 25 | mapped |  | 0 of 0 | Tokens, parts and rules of a design system |
 | Lineage graph `lineage-graph` | screen | 25 | mapped |  | 0 of 0 | Where a table comes from and feeds |
-| Process list `process-list` | screen | 25 | reviewed | `process-tree-signal-menu` | 0 of 5 | What uses this machine, and end it |
+| Running processes list `process-list` | screen | 25 | reviewed | `process-tree-signal-menu` | 0 of 5 | What uses this machine, and end it |
 | Storage path picker `storage-path-picker` | component | 25 | mapped |  | 0 of 0 | Walks storage and picks a place or file |
 | Test case runner `test-case-runner` | screen | 25 | mapped |  | 0 of 0 | Steps, pass or fail, bug |
 | Website change alert `website-change-alert` | screen | 25 | mapped |  | 0 of 0 | What changed on a page |
 | Activity bar `activity-bar` | component | 24 | mapped |  | 0 of 2 | Thin strip of icons that switches the side panel |
+| Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | mapped |  | 0 of 2 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
 | Allowed addresses list `allowed-addresses` | component | 24 | mapped |  | 0 of 2 | Which sites or networks may connect |
 | API version picker `api-version-picker` | component | 24 | mapped |  | 1 of 2 | Read or use the right version of an interface |
 | Who last changed each line `blame-view` | component | 24 | mapped |  | 0 of 2 | Author, date and reason per line |
@@ -331,6 +328,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | API response viewer `response-viewer` | component | 24 | mapped |  | 0 of 2 | State, time, size and content of an answer |
 | Site search set-up `search-index-setup` | flow | 24 | mapped |  | 0 of 3 | What is searched, and which results come first |
 | Secrets vault `secrets-vault` | screen | 24 | mapped |  | 0 of 2 | Keep passwords and keys for systems, with access and change dates |
+| Turn off one step of a flow `skip-flow-step` | element | 24 | mapped |  | 0 of 3 | Leave a step in place but let the work pass it by |
 | Snippets manager `snippets-manager` | screen | 24 | mapped |  | 0 of 2 | Short words that grow into ready text or code |
 | Source control panel `source-control-panel` | component | 24 | reviewed | `line-staging-diff` | 0 of 3 | Pick what goes into a commit and describe it |
 | Split editor `split-editor` | layout | 24 | mapped |  | 0 of 3 | Several files side by side |
@@ -343,10 +341,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Model leaderboard `model-leaderboard` | component | 23 | mapped |  | 0 of 2 | Models by score, price and speed |
 | Open data portal `open-data-portal` | screen | 23 | mapped |  | 0 of 0 | Search, preview table, download, API |
 | Row references panel `row-references-panel` | component | 23 | mapped |  | 0 of 0 | Follow keys to rows in other tables |
+| AI crawler rules `ai-crawler-rules` | screen | 22 | mapped |  | 0 of 3 | Shows which AI crawlers read a site and lets, stops or charges each |
 | Code security findings `code-findings` | screen | 22 | mapped |  | 0 of 0 | Rule, line and fix |
 | Data quality scorecard `data-quality-scorecard` | screen | 22 | mapped |  | 0 of 0 | Checks by table with score |
 | Label tool for pictures `label-tool-for-pictures` | screen | 22 | mapped |  | 0 of 4 | Draw boxes, shapes or masks and name them |
 | Network topology diagram `network-topology-diagram` | component | 22 | mapped |  | 0 of 3 | Devices and cables and their state |
+| No AI use of my published work `no-ai-mark` | component | 22 | mapped |  | 0 of 3 | Tells others not to train on a published work or copy its style, per work or for all |
 | Release health `release-health` | screen | 22 | mapped |  | 0 of 4 | Is the new version better or worse than the last |
 | Semantic model editor `semantic-model-editor` | screen | 22 | mapped |  | 0 of 0 | Named measures and links for reports |
 | Access policy editor `access-policy-editor` | screen | 21 | mapped |  | 0 of 4 | Who may do what to which thing |
@@ -392,7 +392,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Column masking rules `column-masking-rules` | component | 20 | mapped |  | 0 of 0 | Who sees full, part or none |
 | Commit page `commit-page` | page | 20 | mapped |  | 0 of 1 | One change with its message and files |
 | Connection colour label `connection-colour-label` | element | 20 | mapped |  | 0 of 0 | Colour that says live or test |
-| Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 3 | What runs, how loaded and how often it restarted |
+| Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 5 | What runs, how loaded and how often it restarted |
+| Accepted exceptions with a reason `excluded-violations` | component | 20 | mapped |  | 0 of 3 | Mark a found fault as accepted, say why, and still see it in its own list |
 | Fact check marks `fact-check-marks` | component | 20 | mapped |  | 0 of 0 | Marks lines the data does not back |
 | Where a name is used `find-references` | component | 20 | mapped |  | 0 of 2 | Every place that uses it, and who calls whom |
 | Input list `input-list` | component | 20 | mapped |  | 0 of 0 | Channel, source, mic |
@@ -403,6 +404,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Outlier list `outlier-list` | component | 20 | mapped |  | 0 of 0 | Points far from others to check |
 | Rename everywhere `rename-everywhere` | flow | 20 | mapped |  | 0 of 2 | Change a name in all places after a look |
 | Sequence diagram `sequence-diagram` | component | 20 | mapped |  | 0 of 4 | Who asks whom, in which order |
+| Start from an existing website `site-from-address` | flow | 20 | mapped |  | 0 of 3 | Give an address and get a rebuilt first version of that site to change |
 | Pinned block heads `sticky-scroll` | element | 20 | mapped |  | 0 of 2 | The heads of the blocks you are in stay on top |
 | Training runs dashboard `training-runs` | screen | 20 | mapped |  | 0 of 2 | Compare many runs by settings and result |
 | Tuning widgets for makers `tuning-widgets-for-makers` | component | 20 | mapped |  | 0 of 0 | Small controls for fine work with snap and reset |
@@ -452,11 +454,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Trust this project `workspace-trust-prompt` | component | 19 | mapped |  | 0 of 2 | Open strange files safely until trusted |
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
+| Needed command tools and their state `command-tools-status` | component | 18 | mapped |  | 0 of 2 | Which outside command programs are found on this machine, their version, and how to install or update |
+| Copy live data to a test environment `copy-environment` | flow | 18 | mapped |  | 0 of 3 | Refresh a test copy from the real one, choosing what comes along and what is masked |
 | GraphQL explorer `graphql-explorer` | screen | 18 | mapped |  | 0 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
 | Operations notebook `operations-notebook` | component | 18 | mapped |  | 0 of 0 | Timed notes with pictures of what the screen showed |
-| Photo to AI portrait `photo-to-style` | flow | 18 | mapped |  | 0 of 2 | Turn a selfie into other looks |
 | Open ports and tunnels `port-forwarding` | component | 18 | mapped |  | 0 of 2 | Reach something that runs on another machine, or show yours |
 | Query plan `query-plan` | component | 18 | mapped |  | 0 of 3 | Why a query is slow |
 | Release calendar and freeze `release-calendar` | screen | 18 | mapped |  | 0 of 2 | When releases may go out and when not |
@@ -469,7 +472,6 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI pointer on a shared page `ai-pointer-presence` | component | 17 | mapped |  | 0 of 2 | Show where an AI is working among people |
 | Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | mapped |  | 0 of 2 | See a long answer as linked points |
 | Answer time and speed `answer-timing` | element | 17 | mapped |  | 0 of 1 | How long an answer took and how fast it came |
-| Traffic rules for an API `api-gateway-rules` | screen | 17 | mapped |  | 0 of 2 | Limits by path and key |
 | Made-up API answers `api-mock-editor` | screen | 17 | mapped |  | 0 of 2 | Work before the real service is there |
 | App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
 | Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
@@ -483,16 +485,19 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Say what a command will do `git-readback` | component | 17 | mapped |  | 0 of 2 | The effect of a risky step in words before it runs |
 | Graph database explorer `graph-database-explorer` | screen | 17 | mapped |  | 0 of 0 | Query, then open nodes to follow links |
 | JSON as a diagram `json-diagram` | component | 17 | mapped |  | 0 of 2 | See nested data as boxes and lines |
+| Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | mapped |  | 0 of 2 | Commands a project runs when a working copy is made, started and removed |
 | Load test report `load-test-report` | screen | 17 | mapped |  | 0 of 2 | How speed holds when many people come |
 | Controls in a notebook `notebook-inputs` | component | 17 | mapped |  | 0 of 2 | Move a slider and results follow |
 | Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 1 | Mark unclear parts of a prompt before it is sent |
 | Queries of an app `query-panel` | component | 17 | mapped |  | 0 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
 | Robot episode replay `robot-episode-replay` | screen | 17 | mapped |  | 0 of 2 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
+| Install a shared set-up `shared-setup-install` | flow | 17 | mapped |  | 0 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
 | Sketch to picture `sketch-to-picture` | component | 17 | mapped |  | 0 of 2 | Turn a rough drawing into finished art |
 | Sub-flow `sub-flow` | component | 17 | mapped |  | 0 of 2 | Fold steps into one reusable box |
 | Test playback `test-trace-player` | screen | 17 | mapped |  | 0 of 2 | Step through a failed test with pictures |
 | Attack test for an AI `ai-red-team` | screen | 16 | mapped |  | 0 of 2 | Try harmful questions and mark bad answers |
+| Cherry-pick a change `cherry-pick` | component | 16 | mapped |  | 0 of 3 | Copy one finished change to another branch |
 | Wanted and actual state of a device `device-twin` | component | 16 | mapped |  | 0 of 2 | Has the device done what was asked |
 | AI emoji maker `emoji-maker` | component | 16 | mapped |  | 0 of 2 | Describe an emoji and choose one |
 | Unsteady tests list `flaky-tests` | screen | 16 | mapped |  | 0 of 1 | Tests that pass and fail at random |
@@ -500,6 +505,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Label agreement view `label-agreement-view` | screen | 16 | mapped |  | 0 of 0 | Where people differ, and the final choice |
 | Label tool for video `label-tool-for-video` | screen | 16 | mapped |  | 0 of 0 | Boxes that move with keys between |
 | Live values beside code `live-values-in-code` | component | 16 | mapped |  | 0 of 2 | See results next to the line that made them |
+| Message topic browser `message-topic-browser` | screen | 16 | mapped |  | 0 of 3 | Live topics as a tree or list with last value and rate, and a box to send one |
 | Prompt canvas for pictures `prompt-canvas` | screen | 16 | mapped |  | 0 of 3 | Steer a result by placing and blending prompts on a board |
 | Robot run console `robot-console` | screen | 16 | mapped |  | 0 of 0 | Bots, queue and failures |
 | Versions as a tree `sketch-branches` | component | 16 | mapped |  | 0 of 1 | Each try grows from another; go back to any |
@@ -509,43 +515,75 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Animation inspector `animation-inspector` | component | 15 | mapped |  | 0 of 2 | Slow down motion and change its curve |
 | Cloud misconfigurations `cloud-posture` | screen | 15 | mapped |  | 0 of 0 | What is set up unsafely, where and how to fix it |
 | Same screen on many devices `device-farm-results` | screen | 15 | mapped |  | 0 of 1 | Find where a page breaks |
+| WHOIS lookup `domain-owner-lookup` | component | 15 | mapped |  | 0 of 0 | Registrar, dates, servers and contact of a domain |
 | Editor profiles `editor-profiles` | component | 15 | mapped |  | 0 of 2 | Switch whole sets of settings by kind of work |
 | Merge queue `merge-queue` | screen | 15 | mapped |  | 0 of 2 | Changes wait in line and are tested together |
 | Teach a movement from a video `motion-from-video` | flow | 15 | mapped |  | 0 of 2 | Upload a clip, check the chosen part beside the figure and its pace, then train on it |
+| Network device scanner `network-device-scanner` | screen | 15 | mapped |  | 0 of 5 | Find everything connected to a network, with address, maker and what is new |
 | Pinned test data `pinned-test-data` | element | 15 | mapped |  | 0 of 1 | Keep one result to go on building with |
+| Rightsizing advice `resize-advice` | component | 15 | mapped |  | 0 of 2 | Machines that do little, a smaller size for each, and what that saves |
 | Build machines list `runners-list` | screen | 15 | mapped |  | 0 of 1 | Which machines are free, busy or lost |
+| Website security grade `server-security-grade` | page | 15 | mapped |  | 0 of 0 | Letter grade for a site's encryption or headers, with what to mend |
 | Test with simulated users `simulated-user-test` | screen | 15 | mapped |  | 0 of 2 | Many pretend users try a page; see where they fail |
 | Socket message log `socket-log` | component | 15 | mapped |  | 0 of 1 | Lines sent and received on an open connection |
 | Stacked changes `stacked-changes` | component | 15 | mapped |  | 0 of 2 | Small changes that build on each other |
 | Stored data inspector `storage-inspector` | screen | 15 | mapped |  | 0 of 1 | What a site keeps in the browser |
+| Subnet calculator `subnet-calculator` | component | 15 | mapped |  | 0 of 2 | Type a network and see its range and size, and split or join it |
+| System services manager `system-services-manager` | screen | 15 | mapped |  | 0 of 3 | Programs that run in the background: state, start with the machine, stop, restart |
+| Vulnerability page (CVE) `vulnerability-page` | page | 15 | mapped |  | 0 of 0 | What it is, how bad, which versions, whether it is used, and the fix |
+| Watch window for chosen values `watch-window` | component | 15 | mapped |  | 0 of 3 | Keep a few values picked from anywhere in view, to see and change them while you work |
 | Attack surface list `attack-surface` | screen | 14 | mapped |  | 0 of 0 | Things found from outside |
 | Database copies `database-branches` | screen | 14 | mapped |  | 0 of 1 | Try a change on a copy and compare |
 | Open connections and locks `database-sessions` | screen | 14 | mapped |  | 0 of 2 | Who blocks whom, and end one |
 | Messages passing through a flow `dataflow-debug` | component | 14 | mapped |  | 0 of 2 | See what passes, when and from where |
+| Deprecate or withdraw a release `deprecate-release` | component | 14 | mapped |  | 0 of 3 | Warn users of a bad or old version, name a better one, or pull it |
+| DNS propagation check `dns-check-worldwide` | component | 14 | mapped |  | 0 of 2 | Whether a changed domain record has arrived in each part of the world |
+| Drive bay view `drive-bay-view` | component | 14 | mapped |  | 0 of 2 | Disks in their slots with health, role and which light to blink before you pull one |
 | What an embedded page may do `embed-permissions` | component | 14 | mapped |  | 0 of 1 | Limit camera, pop-ups and forms of a framed page |
 | Map of meaning `embedding-map` | component | 14 | mapped |  | 0 of 5 | Texts as points; near means alike |
+| Export a model as code `export-model-as-code` | flow | 14 | mapped |  | 0 of 3 | Turn a thing built by hand on screen into source code that runs elsewhere |
 | Function block editor `function-block-editor` | screen | 14 | mapped |  | 0 of 1 | Wire blocks that steer a machine |
 | IP address plan `ip-plan` | screen | 14 | mapped |  | 0 of 0 | Used and free addresses |
 | Engine picker `kernel-picker` | component | 14 | mapped |  | 0 of 1 | Choose, stop or restart what runs the code |
 | Label tool for sound `label-tool-for-sound` | screen | 14 | mapped |  | 0 of 0 | Mark parts of a wave and name them |
 | Ladder logic `ladder-logic` | screen | 14 | mapped |  | 0 of 2 | Rows of contacts and coils that steer a machine |
-| Memory view `memory-view` | screen | 14 | mapped |  | 0 of 2 | What takes the room, and who holds it |
+| Load balancer pool `load-balancer-pool` | screen | 14 | mapped |  | 0 of 2 | Servers in a pool with health, share and traffic; take one out gently |
+| Memory view `memory-view` | screen | 14 | mapped |  | 0 of 3 | What takes the room, and who holds it |
 | Notebook contents and order `notebook-contents` | component | 14 | mapped |  | 0 of 2 | Jump by heading and see which cell needs which |
 | Traffic capture `packet-capture` | screen | 14 | mapped |  | 0 of 3 | See every message on the wire and open one |
+| Keep the data of a step for testing `pin-step-data` | element | 14 | mapped |  | 0 of 2 | Holds the result of one step of a flow, so later steps can be tried without running it again |
 | Response playbook canvas `response-playbook` | screen | 14 | mapped |  | 0 of 0 | Steps with checks and people |
+| Traceroute view `route-hops-view` | component | 14 | mapped |  | 0 of 4 | Each step on the way with its delay and losses |
 | Sampling and split tool `sampling-and-split-tool` | component | 14 | mapped |  | 0 of 0 | Share or count to take |
 | Serial monitor `serial-monitor` | screen | 14 | mapped |  | 0 of 2 | Lines from a board, as text or curve |
 | Visual analysis workflow `statistics-workflow` | screen | 14 | mapped |  | 0 of 1 | Wire loading, cleaning and models without code |
+| Unsafe package stopped `unsafe-package-block` | component | 14 | mapped |  | 0 of 3 | Stops an install because the package is known as harmful or is too new, and says what to do |
 | Commands from the address bar `address-bar-commands` | component | 13 | mapped |  | 0 of 1 | A keyword and text run an add-on |
 | Notes that stay on moving code `annotations-that-survive` | component | 13 | mapped |  | 0 of 2 | A note keeps its place when the code changes |
+| Array viewer `array-viewer` | component | 13 | mapped |  | 0 of 0 | Large grid of numbers with colours, and a picker for the slice of further dimensions |
+| Benchmark result of a computer `computer-benchmark-result` | page | 13 | mapped |  | 0 of 0 | One score, its parts, and where it stands among similar machines |
+| Classification threshold tuner `decision-threshold-tuner` | component | 13 | mapped |  | 0 of 0 | Slide the cut-off and see right and wrong cases and cost change |
+| Take a server out of rotation `drain-server` | component | 13 | mapped |  | 0 of 3 | No new work goes to it, running work ends, then it is safe to stop |
 | Hex viewer `hex-viewer` | screen | 13 | mapped |  | 0 of 4 | Bytes, text and place side by side |
 | Label tool for time series `label-tool-for-time-series` | screen | 13 | mapped |  | 0 of 0 | Drag over a graph and name the part |
+| Log parsing rule `log-parsing-rule` | component | 13 | mapped |  | 0 of 3 | Mark parts of a sample line or write a pattern and see which lines match |
 | Work put aside `stash-list` | component | 13 | mapped |  | 0 of 1 | Unfinished changes to take up again |
+| Threat model diagram `threat-model-diagram` | screen | 13 | mapped |  | 0 of 2 | Parts, data flows and trust borders of a system, with threats and answers on each |
 | Other words the AI could have used `word-alternatives` | component | 13 | mapped |  | 0 of 2 | Open a word and see the runners-up |
 | Attack path `attack-path-graph` | component | 12 | mapped |  | 0 of 2 | How a weak spot could reach the data |
+| Cloud commitment planner `commitment-planner` | component | 12 | mapped |  | 0 of 0 | Slide a promise of steady use against past use and see saving and waste |
+| Data drift report `data-drift-report` | page | 12 | mapped |  | 0 of 0 | Each input then and now, with how far it moved and an alarm level |
+| Detection rule editor `detection-rule-editor` | screen | 12 | mapped |  | 0 of 2 | Say what counts as an attack, try it on past days, see false alarms |
 | Encryption key rotation `key-rotation` | screen | 12 | mapped |  | 0 of 0 | Keys, age, replace and retire |
+| Email header analyser `mail-header-reader` | component | 12 | mapped |  | 0 of 0 | Paste the raw head of a mail; see its way, delays and failed checks |
+| Rolling restart `rolling-restart` | flow | 12 | mapped |  | 0 of 0 | Restarts machines in small batches and stops when one does not come back |
+| Storage lifecycle rules `storage-age-rules` | component | 12 | mapped |  | 0 of 2 | After so many days move files to cheaper storage or delete them |
+| CVSS calculator `vulnerability-severity-calculator` | component | 12 | mapped |  | 0 of 0 | Pick how it can be used and what it harms; a score from 0 to 10 follows |
 | Scripts around a request `api-scripts` | component | 11 | mapped |  | 0 of 2 | Small code before and after a call |
 | Attack technique matrix `attack-matrix` | screen | 11 | mapped |  | 0 of 0 | Which attack methods are covered |
+| Mail blocklist check `blocklist-check` | component | 11 | mapped |  | 0 of 0 | Looks up an address or domain in many spam lists and how to get off |
+| Chaos experiment `chaos-experiment` | flow | 11 | mapped |  | 0 of 2 | Pick a fault, where, how long and when to stop, then watch what happens |
+| Compute job submission `compute-job-form` | flow | 11 | mapped |  | 0 of 2 | Script, cores, memory and hours for a job, with its likely start |
 | Reshape data by hand `data-reshape-by-hand` | component | 11 | mapped |  | 0 of 2 | Drag and select; the code is written for you |
 | Working circuit in a page `embedded-circuit` | component | 11 | mapped |  | 0 of 2 | Wires and parts that run beside the text |
 | Typed call client `grpc-client` | screen | 11 | mapped |  | 0 of 1 | Choose a method and fill its fields |
@@ -553,18 +591,40 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Label tool for point clouds `label-tool-for-point-clouds` | screen | 11 | mapped |  | 0 of 0 | Boxes in space with top and side views |
 | Site guide for AI readers `machine-readable-site-file` | page | 11 | mapped |  | 0 of 2 | A plain text page that tells AI crawlers what is where |
 | Story keyframes `narrative-keyframes` | component | 11 | mapped |  | 0 of 1 | Fix the main moments and let the AI write between them |
+| Malware sandbox report `sandbox-report` | page | 11 | mapped |  | 0 of 3 | A file is run in a safe place; verdict, screenshots, processes and contacts |
 | Seed control `seed-control` | element | 11 | mapped |  | 0 of 1 | Same number, same picture; roll for another |
+| Latency matrix `site-delay-matrix` | component | 11 | mapped |  | 0 of 0 | Grid of places by places with the delay and losses of each link |
 | Camera calibration `camera-calibration` | flow | 10 | mapped |  | 0 of 2 | Show a printed pattern from several sides so software knows how a camera sees |
+| Computing cluster queue and nodes `compute-cluster-map` | screen | 10 | mapped |  | 0 of 2 | Which nodes are free, which jobs hold them and what waits |
 | Machine code view `disassembly-view` | screen | 10 | mapped |  | 0 of 1 | Machine code beside the source line that made it |
+| Event storming board `event-storming-board` | screen | 10 | mapped |  | 0 of 0 | Sticky notes in time order: what happened, who asked, which rule, which part of the system |
 | Forensic timeline `forensic-timeline` | screen | 10 | mapped |  | 0 of 0 | File, sign-in and network events in order |
+| Metric cardinality explorer `metric-series-count` | screen | 10 | mapped |  | 0 of 0 | Measures ranked by how many series their labels make, and who uses them |
 | Network policy matrix `network-matrix` | screen | 10 | mapped |  | 0 of 0 | Which group may reach which |
 | Spectral or signal table with traces `spectral-or-signal-table-with-traces` | screen | 10 | mapped |  | 0 of 0 | Rows of signals each with a small graph |
+| Speech viewer `speech-viewer` | component | 10 | mapped |  | 0 of 3 | Shows as text what a screen reader says, for testers and sighted helpers |
 | Threat indicator lookup `threat-lookup` | screen | 10 | mapped |  | 0 of 0 | Address or file print to a verdict |
+| Trace sampling rules `trace-sampling-rules` | component | 10 | mapped |  | 0 of 0 | Rules and shares that decide what is stored, with what that costs |
+| Control flow graph `control-flow-graph` | component | 9 | mapped |  | 0 of 0 | Blocks of machine code with arrows for each jump |
 | Crash decoding files `crash-symbols` | screen | 9 | mapped |  | 0 of 1 | Is the readable code there for each version |
+| Open connections and ports list `open-connections-list` | screen | 9 | mapped |  | 0 of 2 | Which program talks to which address now, and end the connection |
 | Pen marks on code `pen-edits-on-code` | component | 9 | mapped |  | 0 of 1 | Strike and circle code to change it |
 | Chip pin picker `pin-assignment` | component | 9 | mapped |  | 0 of 2 | Decide what each leg of a chip does |
 | Rules drawn as areas `policy-map` | component | 9 | mapped |  | 0 of 1 | See which cases a rule covers and which fall between |
+| Threads of a stopped program `program-threads-list` | component | 9 | mapped |  | 0 of 2 | Every thread with its state and place, to pick the one to look at |
 | Bits and registers `register-view` | component | 9 | mapped |  | 0 of 2 | Read a number bit by bit with names |
+| Request fuzzing tool `request-value-trials` | screen | 9 | mapped |  | 0 of 0 | Mark places in a request, give lists of values, and sort the answers by odd ones |
+| Wi-Fi channel graph `wifi-channel-graph` | component | 9 | mapped |  | 0 of 3 | Which networks nearby share a channel, and which channel is free |
 | Binary structure view `binary-structure-view` | component | 8 | mapped |  | 0 of 0 | Named parts of a file with their bytes |
+| Clock tree set-up `clock-tree-setup` | component | 8 | mapped |  | 0 of 0 | Sources, dividers and switches of a chip's clocks with the speed at each branch |
+| Call a smart contract by hand `contract-read-write` | component | 8 | mapped |  | 0 of 2 | List of a contract's functions with fields, to read values or send a change |
 | Data centre floor heat `data-centre-heat` | screen | 8 | mapped |  | 0 of 0 | Racks by heat and power |
+| Read this data as `decode-as` | component | 8 | mapped |  | 0 of 2 | Tell a tool to read unknown data as a kind you choose, and keep the rule |
+| BGP looking glass `looking-glass` | page | 8 | mapped |  | 0 of 0 | Ask a far router which way it would send traffic |
+| Move where the program goes on `move-execution-point` | element | 8 | mapped |  | 0 of 2 | While a program is stopped, drag the arrow to another line and go on from there |
 | Quantum circuit editor `quantum-circuit` | screen | 8 | mapped |  | 0 of 2 | Put gates on wires and see the chances |
+| Static timing report `timing-path-report` | component | 8 | mapped |  | 0 of 0 | Paths through a chip that arrive too late, with each delay on the way |
+| Folders to search for source files `source-folders` | component | 7 | mapped |  | 0 of 3 | List of places where a tool looks for the source of a program, in order |
+| Open a crash dump `crash-dump-opener` | component | 6 | mapped |  | 0 of 2 | Loads the memory left by a crashed program to see where it stopped |
+| What to do at each signal `signal-handling-table` | component | 5 | mapped |  | 0 of 2 | Per signal or fault: stop, only tell, or let the program have it |
+| Same object shown twice `same-object-twice` | element | 4 | mapped |  | 0 of 0 | Finds that two shown values are one place in memory and draws them once |

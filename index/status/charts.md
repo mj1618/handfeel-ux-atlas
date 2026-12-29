@@ -8,7 +8,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | App home pages `app-home-pages` | page | 82 | reviewed | `app-home-pages` | 8 of 10 | The first page after sign-in: carry on, or see what is new |
 | Bar chart `bar-chart` | component | 82 | reviewed | `bar-share-charts` | 2 of 5 | Compare amounts between things by length of bar |
 | Line chart `line-chart` | component | 81 | reviewed | `trend-charts` | 3 of 6 | See how one or more figures change over time |
-| Dashboard time range picker `dashboard-time-range-picker` | component | 78 | reviewed | `date-ranges` | 0 of 5 | Set one period for every chart on the page |
+| Dashboard time range picker `dashboard-time-range-picker` | component | 78 | reviewed | `date-ranges` | 1 of 7 | Set one period for every chart on the page |
 | Chart tooltip `chart-tooltip` | component | 76 | mapped |  | 0 of 5 | Exact values at the point under the pointer or finger |
 | Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 4 | One set of choices that narrows every chart on the page |
 | Chart legend `chart-legend` | component | 75 | mapped |  | 0 of 4 | Says which colour is which series, and hides or shows them |
@@ -35,7 +35,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart empty state `chart-empty-state` | element | 56 | mapped |  | 0 of 4 | Says why there is nothing to draw and what to do |
 | Combo chart `combo-chart` | component | 56 | mapped |  | 0 of 3 | Bars and a line on one plot, such as sales and margin |
 | Funnel chart `funnel-chart` | component | 56 | built | `funnel-retention-charts` | 5 of 6 | How many are left after each step, and where they leave |
-| Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 1 of 3 | How far, how much is left and whether you are on pace |
+| Goal progress card `goal-progress-card` | component | 56 | reviewed | `stat-tiles` | 2 of 5 | How near a target is, how much is left and whether you are on pace |
 | Stacked area chart `stacked-area-chart` | component | 56 | reviewed | `trend-charts` | 1 of 2 | How parts and their total change over time |
 | Annotated chart `annotated-chart` | component | 55 | reviewed | `trend-charts` | 1 of 3 | Notes on a chart that say what happened at a moment |
 | Dashboard widget `dashboard-widget` | component | 55 | reviewed | `dashboards` | 0 of 5 | One block on a dashboard with title, menu and its own states |
@@ -58,11 +58,10 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Chart loading state `chart-loading-state` | element | 49 | mapped |  | 0 of 3 | Placeholder while data comes, without the page jumping |
 | Pivot table `pivot-table` | component | 49 | reviewed | `report-builders` `tree-tables` | 2 of 5 | Group by rows and columns and sum in the cells |
 | Usage dashboard `usage-dashboard` | page | 49 | mapped |  | 0 of 3 | How much of a service is used, by day and by thing |
-| One period for all panels `time-conductor` | component | 48 | reviewed | `date-ranges` | 1 of 2 | One control sets the time for every chart on a page |
 | Bullet chart `bullet-chart` | component | 47 | reviewed | `bar-share-charts` | 0 of 3 | One value against its target and good to poor bands, in one row |
 | Busy hours heat map `busy-hours-heat-map` | component | 47 | built | `pattern-charts` | 1 of 2 | When things happen by weekday and hour |
 | Chart axis `chart-axis` | element | 47 | mapped |  | 0 of 4 | The ruler of a chart: numbers, dates, start at zero or not |
-| Cross-filtering charts `cross-filtering-charts` | component | 47 | reviewed | `dashboards` `linked-brush-histograms` | 1 of 3 | Pick in one chart and the others follow |
+| Cross-filtering charts `cross-filtering-charts` | component | 47 | reviewed | `dashboards` `linked-brush-histograms` | 2 of 6 | Pick in one chart and the others follow |
 | Direct series labels `direct-series-labels` | element | 47 | reviewed | `trend-charts` | 1 of 2 | Name of the series beside its own line instead of a key |
 | Funnels and retention page `funnels-and-retention-page` | page | 47 | built | `funnel-retention-charts` `analytics-screen` | 2 of 2 | Where people drop out, and who comes back |
 | Histogram `histogram` | component | 47 | built | `pattern-charts` | 1 of 4 | How often values fall in each range |
@@ -140,6 +139,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Sankey diagram `sankey-diagram` | component | 36 | mapped |  | 0 of 3 | Bands show how amounts flow from sources to ends |
 | Session replay `session-replay` | screen | 36 | mapped |  | 0 of 3 | Plays back what a visitor did |
 | Social media dashboard `social-media-dashboard` | page | 36 | mapped |  | 0 of 3 | Followers, reach and best posts by network |
+| Sales activity report by person `staff-activity-report` | screen | 36 | mapped |  | 0 of 2 | Calls, texts, mails, visits and meetings per person and week, each count opening its list |
 | State timeline `state-timeline` | component | 36 | mapped |  | 0 of 3 | When each thing was up, idle or down, as coloured bars |
 | Status monitoring board `status-monitoring-board` | screen | 36 | built | `alert-watch` | 1 of 3 | Every service or place with its state and trend |
 | Uptime bars `uptime-bars` | component | 36 | reviewed | `status-pages` | 1 of 2 | One small bar a day: was the service up |
@@ -150,16 +150,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Data source picker `data-source-picker` | screen | 34 | mapped |  | 0 of 3 | Connect or choose the data a report uses |
 | Diverging stacked bar `diverging-stacked-bar` | component | 34 | mapped |  | 0 of 2 | Agree to disagree answers to either side of neutral |
 | Keyboard-readable chart `keyboard-readable-chart` | component | 34 | mapped |  | 0 of 2 | Move through the points with keys and hear each value |
-| Leaderboard by figures `leaderboard-by-figures` | component | 34 | mapped |  | 0 of 3 | People, shops or teams ranked by a result |
+| Leaderboard by figures `leaderboard-by-figures` | component | 34 | mapped |  | 0 of 6 | People, shops or teams ranked by a result |
 | User flow chart `user-flow-chart` | component | 34 | mapped |  | 0 of 4 | The routes people take through pages or steps |
 | Screen click path `screen-click-path` | screen | 33 | mapped |  | 0 of 0 | Next steps after a page |
 | Alert rules list `alert-rules-list` | screen | 32 | mapped |  | 0 of 2 | All rules, their state and when they last fired |
-| Appointments report `appointments-report` | page | 32 | mapped |  | 0 of 3 | Visits kept, missed, moved and free slots |
 | Calendar chart `calendar-chart` | component | 32 | mapped |  | 0 of 0 | Values or icons on a calendar page |
 | Combined score card `combined-score-card` | component | 32 | mapped |  | 0 of 3 | One score from many things, with what raised or lowered it |
 | Dashboard variables `dashboard-variables` | component | 32 | mapped |  | 0 of 3 | Choices on top that swap server, region or customer everywhere |
 | Dumbbell chart `dumbbell-chart` | component | 32 | mapped |  | 0 of 3 | The gap between two values for each item |
-| Learning dashboard `learning-dashboard` | page | 32 | built | `education-screen` | 1 of 2 | Courses, progress and time spent |
 | Logistics dashboard `logistics-dashboard` | page | 32 | reviewed | `logistics-screen` | 2 of 2 | Vehicles, parcels and delays |
 | Personal finance dashboard `personal-finance-dashboard` | page | 32 | mapped |  | 0 of 2 | Balance, spending and budgets of a person |
 | Platform admin dashboard `platform-admin-dashboard` | page | 32 | mapped |  | 0 of 2 | Clients, plans and income of a whole platform |
@@ -194,7 +192,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Payroll dashboard `payroll-dashboard` | page | 29 | mapped |  | 0 of 2 | Pay runs, totals and dates due |
 | Places by country list `places-by-country-list` | component | 29 | mapped |  | 0 of 2 | Countries or cities ranked beside a map |
 | Print version of a dashboard `print-version-of-a-dashboard` | page | 29 | mapped |  | 0 of 2 | A board laid out for paper or PDF |
-| Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 2 | Homes, rent, repairs and leases that end |
+| Property dashboard `property-dashboard` | page | 29 | reviewed | `property-screen` | 2 of 3 | Homes, rent, repairs and leases that end |
 | Trend line on a scatter `trend-line-on-a-scatter` | element | 29 | mapped |  | 0 of 3 | Fitted line that shows the overall direction |
 | Venn diagram `venn-diagram` | component | 29 | mapped |  | 0 of 4 | What groups share and where they differ |
 | Benchmark report `benchmark-report` | page | 27 | mapped |  | 0 of 3 | How you do against others like you |
@@ -216,7 +214,6 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | SLA report `sla-report` | page | 27 | mapped |  | 0 of 3 | How often you answered or delivered in the time promised |
 | Student results report `student-results-report` | page | 27 | mapped |  | 0 of 2 | Marks by pupil, subject and over time |
 | Swimlane diagram `swimlane-diagram` | component | 27 | mapped |  | 0 of 2 | Steps in lanes by who does them |
-| Ticket sales dashboard `ticket-sales-dashboard` | screen | 27 | mapped |  | 0 of 3 | Sold by day and kind against last time |
 | Uptime monitor details `uptime-monitor-details` | screen | 27 | mapped |  | 0 of 2 | One checked address: up or down, speed, past outages |
 | Written report with live numbers `written-report-with-live-numbers` | screen | 27 | mapped |  | 0 of 3 | Text whose figures update from the data |
 | Candlestick chart `candlestick-chart` | component | 26 | mapped |  | 0 of 4 | Open, high, low and close of a price per period |
@@ -237,7 +234,6 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Weather day chart `weather-day-chart` | component | 25 | mapped |  | 0 of 2 | Temperature, rain and wind by hour |
 | Capacity load chart `capacity-load-chart` | component | 24 | built | `gantt` | 1 of 3 | Hours booked against hours there |
 | Confidence band `confidence-band` | element | 24 | mapped |  | 0 of 2 | A line with its likely range shaded |
-| Construction dashboard `construction-dashboard` | page | 24 | mapped |  | 0 of 2 | Progress, cost, safety and risks of a build |
 | Dashboard snapshot `dashboard-snapshot` | component | 24 | mapped |  | 0 of 3 | A frozen copy of a board as it was |
 | Data story deck `data-story-deck` | page | 24 | mapped |  | 0 of 2 | Findings as slides with a chart and a sentence each |
 | Days of stock left `days-of-stock-left` | component | 24 | mapped |  | 0 of 2 | How long each product lasts at this pace |
@@ -255,6 +251,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Control chart `control-chart` | component | 23 | mapped |  | 0 of 4 | Is a process steady? Values against limits, breaks marked |
 | Energy use chart `energy-use-chart` | component | 23 | mapped |  | 0 of 3 | Use and price by hour, day and month |
 | Correlation matrix `correlation-matrix` | component | 22 | built | `pattern-charts` | 0 of 3 | How strongly each pair of measures goes together |
+| Colour map picker `data-colour-map-picker` | component | 22 | mapped |  | 0 of 5 | Choose and adjust the range of colours that stands for low to high values |
 | Data spotlight `data-spotlight` | component | 22 | mapped |  | 0 of 2 | Dims all but one part to make a point |
 | From-to table `from-to-table` | component | 22 | mapped |  | 0 of 2 | How much goes from each row to each column |
 | OEE dashboard `oee-dashboard` | screen | 22 | mapped |  | 0 of 5 | Ready time, speed and quality, multiplied into one figure |
@@ -283,7 +280,6 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Error budget `error-budget` | component | 20 | mapped |  | 0 of 4 | Trouble still allowed before the promise is broken |
 | Exchange rate chart `exchange-rate-chart` | component | 20 | mapped |  | 0 of 2 | Rate over time with high, low and today |
 | Family tree `family-tree` | component | 20 | mapped |  | 0 of 5 | Generations and how people relate |
-| Function graph `function-graph` | component | 20 | mapped |  | 0 of 3 | Curve of a formula you can zoom and trace |
 | Goods and waste report `goods-and-waste-report` | page | 20 | mapped |  | 0 of 2 | What was thrown away or lost, and why |
 | Harvey balls `harvey-balls` | element | 20 | mapped |  | 0 of 5 | Part-filled circles as rough scores in a table |
 | Hotel key figures `hotel-key-figures` | component | 20 | mapped |  | 0 of 3 | Rate, fill and income per room against last year |
@@ -314,7 +310,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Live visitor map `live-visitor-map` | component | 19 | mapped |  | 0 of 5 | Where people are right now on a map or globe |
 | Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | mapped |  | 0 of 3 | Many possible futures, and in how many the money lasts |
 | Multi-chart grid `multi-chart-grid` | layout | 19 | mapped |  | 0 of 2 | Several charts side by side that share symbol or period |
-| Air quality page `air-quality-page` | page | 18 | mapped |  | 0 of 3 | Today's air level and advice by group |
+| Sensor graph in step with video `sensor-graph-with-video` | component | 19 | mapped |  | 0 of 2 | Measured values as lines under a film, with one marker moving through both |
 | Arrival forecast `arrival-forecast` | component | 18 | mapped |  | 0 of 2 | When it will arrive, and how sure that is |
 | Battery level chart `battery-level-chart` | component | 18 | mapped |  | 0 of 2 | Charge through the day and what used it |
 | Blood glucose day chart `blood-glucose-day-chart` | component | 18 | mapped |  | 0 of 3 | Sugar over the day with target band, meals and doses |
@@ -333,14 +329,12 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Model explanation chart `model-explanation-chart` | component | 18 | mapped |  | 0 of 2 | How each input pushed one prediction up or down |
 | Parallel coordinates `parallel-coordinates` | component | 18 | mapped |  | 0 of 2 | Many measures per item as lines across several scales |
 | Process mining map `process-mining-map` | screen | 18 | mapped |  | 0 of 2 | The real paths of cases through a process, with count and time |
-| Public annual report `public-annual-report` | page | 18 | mapped |  | 0 of 3 | A company or charity year with figures, story and accounts |
 | Public health dashboard `public-health-dashboard` | page | 18 | mapped |  | 0 of 3 | Cases, trends and maps by area |
 | Radial bar chart `radial-bar-chart` | component | 18 | mapped |  | 0 of 2 | Bars bent round a circle, or standing on it |
 | Stickiness chart `stickiness-chart` | component | 18 | mapped |  | 0 of 2 | On how many days of a period people come back |
 | Streamgraph `streamgraph` | component | 18 | mapped |  | 0 of 2 | Flowing bands around a middle line |
 | Strip plot `strip-plot` | component | 18 | mapped |  | 0 of 3 | Every value as one dot, moved a little so none hide |
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
-| Who sees which rows `who-sees-which-rows` | screen | 18 | mapped |  | 0 of 2 | Rules for which part of the data each person sees in reports |
 | Audiogram `audiogram` | component | 17 | mapped |  | 0 of 1 | Hearing level by pitch for both ears |
 | Chart drawing tools `chart-drawing-tools` | component | 17 | mapped |  | 0 of 5 | Draw lines, levels, shapes and notes on a price chart |
 | Competitor price calendar `competitor-price-calendar` | component | 17 | mapped |  | 0 of 3 | Your price among rivals, by day |
@@ -348,6 +342,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | mapped |  | 0 of 3 | Share of items at or below each value |
 | ECG viewer `ecg-viewer` | component | 17 | mapped |  | 0 of 5 | ECG on gridded paper with measuring lines |
 | Machine state strip `machine-state-strip` | component | 17 | mapped |  | 0 of 2 | Running, stopped and waiting over a shift |
+| Prerequisite map `prerequisite-map` | component | 17 | mapped |  | 0 of 3 | Which courses must come before which, and which are open to you now |
 | Proportional area chart `proportional-area-chart` | component | 17 | mapped |  | 0 of 3 | Compare amounts by size of circles or squares |
 | Ridgeline chart `ridgeline-chart` | component | 17 | mapped |  | 0 of 2 | Many spreads, one behind the other |
 | Technical indicators `technical-indicators` | component | 17 | mapped |  | 0 of 3 | Averages and oscillators over or under a price |
@@ -366,11 +361,13 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Concept map `concept-map` | component | 16 | mapped |  | 0 of 1 | Ideas joined by named links |
 | Copy chart to slides `copy-chart-to-slides` | flow | 16 | mapped |  | 0 of 2 | Put a chart into a deck or document that updates |
 | Dashboard as code `dashboard-as-code` | screen | 16 | mapped |  | 0 of 2 | Edit a board as text, with history |
+| Daylight arc `daylight-arc` | component | 16 | reviewed | `solar-crown-time-scrubber` | 0 of 7 | Sunrise, sunset and where the sun is now |
 | Forest plot `forest-plot` | component | 16 | mapped |  | 0 of 2 | Results of many studies and the pooled effect |
 | Horizon chart `horizon-chart` | component | 16 | mapped |  | 0 of 2 | Tall lines folded into thin rows to compare many |
 | Huge scatter plot `huge-scatter-plot` | component | 16 | mapped |  | 0 of 3 | Move through a great many points without waiting |
 | Icicle chart `icicle-chart` | component | 16 | mapped |  | 0 of 3 | Levels of parts as rows of bars |
 | Issue tree `issue-tree` | component | 16 | mapped |  | 0 of 2 | Breaks a question or problem into parts |
+| Progress by language `language-progress-table` | component | 16 | mapped |  | 0 of 3 | How far each language is, part by part, and which may go live |
 | Latency heat map `latency-heat-map` | component | 16 | mapped |  | 0 of 2 | Count of requests by time and duration |
 | Player comparison `player-comparison` | component | 16 | mapped |  | 0 of 3 | Two players side by side by numbers |
 | Price ladder `price-ladder` | component | 16 | reviewed | `price-ladder-order-entry` | 0 of 2 | Prices in a column; press to order, drag to move |
@@ -381,25 +378,25 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | SLO list `slo-list` | screen | 16 | mapped |  | 0 of 1 | All reliability goals, what is left and what burns fast |
 | Sociogram `sociogram` | component | 16 | mapped |  | 0 of 2 | Who is close to whom in a group |
 | Spine chart `spine-chart` | component | 16 | mapped |  | 0 of 0 | One total split into two opposing sides, each in parts |
-| Surf and activity forecast `surf-and-activity-forecast` | component | 16 | mapped |  | 0 of 2 | Best hours to go out, from wave, wind and tide |
 | Symptom triggers report `symptom-triggers-report` | screen | 16 | mapped |  | 0 of 3 | What tends to come before a symptom |
+| Tax bracket chart `tax-bracket-chart` | component | 16 | mapped |  | 0 of 3 | Shows how each slice of income is taxed at its own rate |
 | Violin plot `violin-plot` | component | 16 | mapped |  | 0 of 3 | Shape of a spread for each group |
 | Voting record `voting-record` | page | 16 | mapped |  | 0 of 2 | How a member voted, by subject |
 | Yearly goal meter for hours `yearly-goal-meter-for-hours` | component | 16 | mapped |  | 0 of 2 | Billed hours against the yearly goal |
 | State diagram `state-diagram` | component | 15 | mapped |  | 0 of 4 | States and what moves between them |
 | Body heat map `body-heat-map` | component | 14 | reviewed | `muscle-recovery-map` | 0 of 2 | A body picture with areas coloured by load or pain |
 | Circle packing `circle-packing` | component | 14 | mapped |  | 0 of 2 | Circles in circles for groups within groups |
-| Cluster workload view `cluster-workload-view` | screen | 14 | mapped |  | 0 of 3 | Groups of containers, their state and use |
 | Clustered heat map `clustered-heat-map` | component | 14 | mapped |  | 0 of 1 | Rows and columns grouped with trees at the edges |
 | Connected scatter plot `connected-scatter-plot` | component | 14 | mapped |  | 0 of 1 | How two measures move together through time |
 | Day wheel `day-wheel` | component | 14 | mapped |  | 0 of 2 | Events of a day around a 24 hour circle |
-| Daylight arc `daylight-arc` | component | 14 | reviewed | `solar-crown-time-scrubber` | 0 of 2 | Sunrise, sunset and where the sun is now |
 | Dendrogram `dendrogram` | component | 14 | mapped |  | 0 of 3 | How items join into groups, step by step |
 | Drawdown chart `drawdown-chart` | component | 14 | mapped |  | 0 of 2 | How far below the last peak a value is |
+| Curve the grades `grade-curve-tool` | component | 14 | mapped |  | 0 of 4 | Shift or stretch all marks and watch the spread and each letter change |
 | Hexbin chart `hexbin-chart` | component | 14 | mapped |  | 0 of 2 | Crowded points grouped into shaded cells |
 | Life wheel `life-wheel` | component | 14 | mapped |  | 0 of 2 | Rate parts of life on a wheel, then and now |
 | Long and short position tool `long-and-short-position-tool` | component | 14 | reviewed | `risk-reward-position-box` | 0 of 1 | Draw entry, stop and target and see the ratio |
 | Marginal histogram `marginal-histogram` | component | 14 | mapped |  | 0 of 3 | Scatter plot with each measure's spread along the edges |
+| Interactive model with sliders `model-with-sliders` | component | 14 | mapped |  | 0 of 3 | Sliders for the assumptions of a model, and curves that move at once |
 | Oscilloscope view `oscilloscope-view` | screen | 14 | mapped |  | 0 of 3 | A moving wave with scale, trigger and measuring lines |
 | Parameter sweep view `parameter-sweep-view` | component | 14 | mapped |  | 0 of 3 | Results of many runs by their settings |
 | Process capability chart `process-capability-chart` | component | 14 | mapped |  | 0 of 1 | Spread of a process against its tolerance |
@@ -408,6 +405,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Service life bars `service-life-bars` | component | 14 | mapped |  | 0 of 2 | How much life each part has left |
 | Spectrum chart `spectrum-chart` | component | 14 | mapped |  | 0 of 3 | Strength at each frequency |
 | Taste profile `taste-profile` | component | 14 | mapped |  | 0 of 3 | What a person tends to like |
+| Theory of change map `theory-of-change` | component | 14 | mapped |  | 0 of 3 | How work leads to results and in the end to change, with what is taken for granted |
 | Time in range bar `time-in-range-bar` | component | 14 | mapped |  | 0 of 2 | Share of time low, in range and high |
 | Tracker blocking report `tracker-blocking-report` | screen | 14 | mapped |  | 0 of 1 | What was blocked today and by site |
 | UpSet plot `upset-plot` | component | 14 | mapped |  | 0 of 2 | Overlaps of many groups as bars over a grid of dots |
@@ -435,27 +433,35 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Power source mix chart `power-source-mix-chart` | component | 13 | mapped |  | 0 of 2 | Which sources made the power, by hour |
 | Promises tracker `promises-tracker` | screen | 13 | mapped |  | 0 of 2 | Public projects or pledges with state and dates |
 | Recent trades list `recent-trades-list` | component | 13 | mapped |  | 0 of 2 | Stream of trades, coloured by side |
+| Regression results table `regression-results-table` | component | 13 | mapped |  | 0 of 3 | Models side by side: coefficient, error and significance per term |
 | Reorderable matrix `reorderable-matrix` | component | 13 | mapped |  | 0 of 2 | Links or values as filled cells in a grid that can be sorted |
 | Stress through the day `stress-through-the-day` | component | 13 | mapped |  | 0 of 2 | Calm and strained times by hour |
 | Tax-free allowance meter `tax-free-allowance-meter` | component | 13 | mapped |  | 0 of 1 | Yearly limit used and left |
-| UV and pollen level `uv-and-pollen-level` | component | 13 | mapped |  | 0 of 3 | Today's level, what it means and the days ahead |
 | Volume profile `volume-profile` | component | 13 | mapped |  | 0 of 2 | Sideways bars of how much traded at each price |
 | You draw it chart `you-draw-it-chart` | component | 13 | reviewed | `draw-your-guess-chart` | 0 of 2 | Readers draw the line first, then see the truth |
 | Arc diagram `arc-diagram` | component | 12 | mapped |  | 0 of 2 | Links as arcs above one line of names |
+| Fitness test battery `athlete-test-results` | screen | 12 | mapped |  | 0 of 2 | Sprint, jump and strength tests of a squad with rank, change and norm |
 | Building stacking plan `building-stacking-plan` | component | 12 | mapped |  | 0 of 2 | Floors as bars, split by tenant and lease end |
 | Calibration plot `calibration-plot` | component | 12 | mapped |  | 0 of 1 | Do stated chances match what happened |
 | Citation graph `citation-graph` | component | 12 | mapped |  | 0 of 2 | Which papers or cases cite which |
+| Coalition builder `coalition-builder` | component | 12 | mapped |  | 0 of 2 | Tick parties and see whether their seats make a majority |
 | Dive profile `dive-profile` | component | 12 | mapped |  | 0 of 2 | Depth over time with gas and stops |
 | Earnings chart `earnings-chart` | component | 12 | mapped |  | 0 of 2 | Expected and real result per quarter |
 | Epidemic curve `epidemic-curve` | component | 12 | mapped |  | 0 of 2 | New cases per day or week |
 | Field work progress map `field-work-progress-map` | screen | 12 | mapped |  | 0 of 2 | Areas done, and those still to visit |
+| Flavour wheel `flavour-wheel` | component | 12 | mapped |  | 0 of 5 | Names a taste by going from a wide group to an exact word |
 | Frame rate meter `frame-rate-meter` | component | 12 | mapped |  | 0 of 2 | How smoothly a screen runs, over the running app |
+| Glide path chart `glide-path-chart` | component | 12 | mapped |  | 0 of 2 | How the mix of shares and bonds changes as a date comes near |
+| Progress against an aim line `goal-line-graph` | component | 12 | mapped |  | 0 of 2 | Marks over the weeks against the line to the goal, with a break at each change of method |
 | Liquid progress `liquid-progress` (for show) | element | 12 | mapped |  | 0 of 5 | A vessel fills up to the value |
 | Loss exceedance curve `loss-exceedance-curve` | component | 12 | mapped |  | 0 of 1 | Chance of losing more than a certain sum |
 | Market hours clock `market-hours-clock` | component | 12 | mapped |  | 0 of 2 | Which world markets are open now |
 | Matrix diagram `matrix-diagram` | component | 12 | mapped |  | 0 of 3 | How items of two or more lists relate |
 | Medicine level curve `medicine-level-curve` | component | 12 | mapped |  | 0 of 1 | Likely amount in the body between doses |
+| Where my tax went `my-tax-spent` | component | 12 | mapped |  | 0 of 2 | Your own tax split over what the state spends it on |
 | Pie of pie `pie-of-pie` | component | 12 | mapped |  | 0 of 2 | Small slices taken out beside the pie |
+| Polling average chart `polling-average` | component | 12 | mapped |  | 0 of 2 | Each opinion poll as a dot, and a smoothed line per party through them |
+| Probability distribution explorer `probability-distribution-explorer` | component | 12 | mapped |  | 0 of 2 | Pick a distribution, move its settings and read a shaded chance |
 | Property holdings map `property-holdings-map` | screen | 12 | mapped |  | 0 of 1 | Buildings on a map with value, yield and empty space |
 | Q-Q plot `q-q-plot` | component | 12 | mapped |  | 0 of 2 | Checks if data follows an expected spread |
 | Radial line chart `radial-line-chart` | component | 12 | mapped |  | 0 of 3 | A year or a day wound round a circle |
@@ -463,8 +469,9 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Raincloud plot `raincloud-plot` | component | 12 | mapped |  | 0 of 2 | Half shape, box and raw dots together |
 | Residual plot `residual-plot` | component | 12 | mapped |  | 0 of 2 | What a model missed |
 | Soil moisture chart `soil-moisture-chart` | component | 12 | mapped |  | 0 of 2 | Water by depth over days with a refill line |
-| Temperature log of a shipment `temperature-log-of-a-shipment` | component | 12 | mapped |  | 0 of 2 | Trace with limits and door openings |
+| Shot plot on a target `target-shot-plot` | component | 12 | mapped |  | 0 of 3 | Tap where each shot hit; gives score, spread and how to correct the sight |
 | Ternary plot `ternary-plot` | component | 12 | mapped |  | 0 of 3 | A mix of three parts that add up to 100 |
+| Time series decomposition `time-series-decomposition` | component | 12 | mapped |  | 0 of 0 | One series split into stacked charts: whole, trend, repeating part, rest |
 | Wind over time strip `wind-over-time-strip` | component | 12 | mapped |  | 0 of 2 | Wind speed and side along a time line |
 | Wind rose `wind-rose` | component | 12 | mapped |  | 0 of 2 | How often and how hard wind blows from each side |
 | Yield curve chart `yield-curve-chart` | component | 12 | mapped |  | 0 of 3 | Interest rate against time to maturity |
@@ -472,14 +479,18 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Digital timing diagram `digital-timing-diagram` | component | 11 | mapped |  | 0 of 2 | Signals high and low along time |
 | Drag to compare on a chart `drag-to-compare-on-a-chart` | element | 11 | mapped |  | 0 of 2 | Drop another name on the chart to lay it over |
 | Edge bundling `edge-bundling` | component | 11 | mapped |  | 0 of 1 | Many links gathered into curves inside a circle |
+| Fault tree `fault-tree` | component | 11 | mapped |  | 0 of 2 | What must go wrong together for one bad event, with AND and OR gates and odds |
 | Flight log graphs `flight-log-graphs` | screen | 11 | mapped |  | 0 of 2 | Height, speed and attitude along a flight, with the map |
 | Funnel plot for bias `funnel-plot-for-bias` | component | 11 | mapped |  | 0 of 1 | Checks studies for bias, or compares hospitals fairly |
+| Interaction plot `interaction-plot` | component | 11 | mapped |  | 0 of 3 | Lines per group show whether the effect of one factor hangs on another |
 | Lorenz curve `lorenz-curve` | component | 11 | mapped |  | 0 of 2 | How unequal a share-out is |
 | Onion diagram `onion-diagram` | component | 11 | mapped |  | 0 of 2 | Layers around a core |
 | Option payoff diagram `option-payoff-diagram` | component | 11 | mapped |  | 0 of 3 | Gain or loss at each final price |
-| Piping and instrumentation diagram `piping-and-instrumentation-diagram` | component | 11 | mapped |  | 0 of 2 | Pipes, valves and instruments of a plant |
 | Quantile dot plot `quantile-dot-plot` | component | 11 | mapped |  | 0 of 2 | Chance shown as a countable set of dots |
+| Who is in which scene `scene-presence-chart` | component | 11 | mapped |  | 0 of 2 | People by scene, to plan rehearsals and who can play two parts |
+| Speech sound chart `speech-sound-chart` | component | 11 | mapped |  | 0 of 3 | All sounds of a language in a grid by place and manner; press to hear and see the mouth |
 | Statistical test helper `statistical-test-helper` | flow | 11 | mapped |  | 0 of 1 | Questions that lead to the right test and a plain result |
+| Statistics table builder `statistics-table-builder` | screen | 11 | mapped |  | 0 of 2 | Pick topics, places and years, drag to rows or columns, download |
 | Truth table `truth-table` | component | 11 | mapped |  | 0 of 2 | Every input and its output |
 | Value at risk view `value-at-risk-view` | component | 11 | mapped |  | 0 of 2 | How much could be lost, by scenario |
 | Vector field plot `vector-field-plot` | component | 11 | mapped |  | 0 of 3 | Arrows for direction and strength |
@@ -496,54 +507,106 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Daily temperature curve `daily-temperature-curve` | component | 10 | mapped |  | 0 of 1 | Morning temperature with the shift that marks ovulation |
 | Decision model diagram `decision-model-diagram` | component | 10 | mapped |  | 0 of 1 | Decisions, rules and inputs |
 | Efficient frontier `efficient-frontier` | component | 10 | mapped |  | 0 of 2 | Best return for each level of risk |
+| Multi-panel figure composer `figure-panel-composer` | screen | 10 | mapped |  | 0 of 2 | Arrange charts as A, B and C with one style and a journal's size |
+| Name popularity over years `name-popularity-chart` | component | 10 | mapped |  | 0 of 2 | How common a first name was each year, alone or against others |
 | Neural network diagram `neural-network-diagram` | component | 10 | mapped |  | 0 of 2 | Layers of a model with links between them |
 | Pass map `pass-map` | component | 10 | mapped |  | 0 of 1 | Lines between players by count |
 | Phase diagram `phase-diagram` | component | 10 | mapped |  | 0 of 1 | Which state holds in each condition |
+| Line profile of an image `picture-line-profile` | component | 10 | mapped |  | 0 of 4 | Graph of picture values under a line you draw, moving as the line moves |
 | Power by length chart `power-by-length-chart` | component | 10 | mapped |  | 0 of 1 | Best effort for each length of time |
 | Renko, Kagi and point and figure charts `renko-kagi-and-point-and-figure-charts` | component | 10 | mapped |  | 0 of 4 | Draws only moves of a set size |
-| Snow report `snow-report` | page | 10 | mapped |  | 0 of 1 | Snow depth, new snow, open lifts and slopes |
 | Spiral plot `spiral-plot` | component | 10 | mapped |  | 0 of 2 | A long time line wound up by its cycle |
 | Storm path cone `storm-path-cone` | component | 10 | mapped |  | 0 of 1 | Where a storm may go, and when |
 | Storyline chart `storyline-chart` | component | 10 | mapped |  | 0 of 2 | Who meets whom over time, as lines that come together |
 | Study flow diagram `study-flow-diagram` | component | 10 | mapped |  | 0 of 1 | How many people or papers are left at each step |
+| Support network map `support-network-map` | component | 10 | mapped |  | 0 of 2 | A person or family in the middle and the strong, weak or strained ties around them |
 | Swing and vote transfer chart `swing-and-vote-transfer-chart` | component | 10 | mapped |  | 0 of 2 | How votes moved between parties or rounds |
 | Tally chart `tally-chart` | component | 10 | mapped |  | 0 of 1 | Count by strokes in fives |
 | Trail chart `trail-chart` | component | 10 | mapped |  | 0 of 2 | A line whose thickness carries a second value |
+| Valuation range chart `valuation-range-chart` | component | 10 | mapped |  | 0 of 0 | Bars for what each method says a company is worth, with the price as a line |
+| Vintage chart `vintage-loss-chart` | component | 10 | mapped |  | 0 of 2 | One line per month of start, showing losses at the same age of the loans |
 | Volume slicer `volume-slicer` | component | 10 | mapped |  | 0 of 2 | Cut planes through 3D data |
+| Barbecue cook graph `barbecue-cook-graph` | component | 9 | mapped |  | 0 of 2 | Meat and pit heat over hours, with fan, notes and guess of the end |
+| Clear sky forecast `clear-sky-forecast` | component | 9 | mapped |  | 0 of 0 | Hours across, and cloud, haze and steadiness down, in coloured squares |
+| Pacing plan by course `course-pacing-plan` | component | 9 | mapped |  | 0 of 3 | Target effort for each hill and flat of a real course, and the time it gives |
+| Depth profile `depth-profile-chart` | component | 9 | mapped |  | 0 of 3 | Values across and depth down, such as temperature in the sea |
+| Distance per golf club `distance-per-club` | component | 9 | mapped |  | 0 of 3 | Usual carry and spread of each club, with gaps between them |
+| Lung function report `lung-function-report` | component | 9 | mapped |  | 0 of 0 | Flow and volume loops of the best blows with percent of normal, before and after spray |
+| NMR and infrared spectrum viewer `molecule-spectrum-viewer` | screen | 9 | mapped |  | 0 of 3 | Marks peaks, measures areas and compares a sample with a library |
+| Investment performance attribution `performance-attribution` | component | 9 | mapped |  | 0 of 4 | How much of a fund's lead came from choice of sector, of share and from currency |
+| SIPOC diagram `sipoc-diagram` | component | 9 | mapped |  | 0 of 0 | Supplier, input, process, output and customer of a process in five columns |
+| Walking path diagram `spaghetti-diagram` | component | 9 | mapped |  | 0 of 2 | Lines of every walk drawn on a floor plan to show wasted steps |
+| Strength level `strength-standards` | component | 9 | mapped |  | 0 of 2 | Where a lift stands for your weight, age and sex, from beginner to elite |
+| Target visibility through the night `target-visibility-chart` | component | 9 | mapped |  | 0 of 2 | How high a star or planet stands hour by hour, with dusk, dawn and moon |
+| Sets per muscle in a week `weekly-sets-per-muscle` | component | 9 | mapped |  | 0 of 2 | Work done for each muscle against a low and high target |
+| Who does what where `who-does-what-where` | component | 9 | mapped |  | 0 of 3 | Which groups do which work in which area, and where nobody does |
+| Attention to a paper `attention-badge` | component | 8 | mapped |  | 0 of 2 | Where a work was talked about: news, policy, posts and other papers |
 | Autocorrelation plot `autocorrelation-plot` | component | 8 | mapped |  | 0 of 2 | How a series relates to its own past |
-| Birth chart wheel `birth-chart-wheel` | component | 8 | mapped |  | 0 of 3 | Planets and houses for a moment and place |
+| Birth chart wheel `birth-chart-wheel` | component | 8 | mapped |  | 0 of 4 | Planets and houses for a moment and place |
 | Bland-Altman plot `bland-altman-plot` | component | 8 | mapped |  | 0 of 1 | How well two ways of measuring agree |
+| Bookmaker's liability `bookmaker-liability` | screen | 8 | mapped |  | 0 of 2 | What the book wins or loses for each result, with prices to move |
 | Circular genome plot `circular-genome-plot` | component | 8 | mapped |  | 0 of 2 | Genome tracks and links in a ring |
+| Currency strength map `currency-strength-map` | component | 8 | mapped |  | 0 of 2 | Which currencies gain and lose against all others today |
 | Dose response curve `dose-response-curve` | component | 8 | mapped |  | 0 of 2 | S-shaped effect curve with its half point |
+| Factor exposure `factor-exposure-chart` | component | 8 | mapped |  | 0 of 2 | How far a portfolio leans to value, size, momentum and the like |
+| Baby's heart trace in labour `fetal-heart-trace` | screen | 8 | mapped |  | 0 of 2 | Heart rate over contractions on a moving strip, with normal bands and notes |
 | Game advantage graph `game-advantage-graph` | component | 8 | mapped |  | 0 of 2 | Who was ahead, move by move |
+| Geologic time scale `geologic-time-scale` | component | 8 | mapped |  | 0 of 4 | Eras and periods of the earth in nested coloured blocks |
+| Fruit ripeness tracker `grape-ripeness-tracker` | component | 8 | mapped |  | 0 of 2 | Sugar, acid and taste per block up to picking, with a likely date |
 | Hive plot `hive-plot` | component | 8 | mapped |  | 0 of 2 | A network laid on a few axes by rule |
 | Image scatter `image-scatter` | component | 8 | mapped |  | 0 of 2 | Small pictures in place of dots |
 | Influence diagram `influence-diagram` | component | 8 | mapped |  | 0 of 1 | Choices, chances and what they affect |
+| Limit lines and mask test `limit-line-test` | component | 8 | mapped |  | 0 of 2 | Draw what a curve may not cross; the test passes or fails by itself |
+| Liquidity gap chart `liquidity-gap-chart` | component | 8 | mapped |  | 0 of 2 | Money due in and out per span of time, with the running gap |
 | Liquidity heat map `liquidity-heat-map` | component | 8 | mapped |  | 0 of 1 | Waiting orders as colour behind the price |
+| Riders on board by stop `load-by-stop` | component | 8 | mapped |  | 0 of 2 | Who gets on and off at each stop and how full the vehicle is between |
 | Manhattan plot `manhattan-plot` | component | 8 | mapped |  | 0 of 1 | Peaks along the genome that stand out |
+| Market breadth panel `market-breadth` | component | 8 | mapped |  | 0 of 2 | How many shares rise against those that fall, and new highs and lows |
 | Multi-vari chart `multi-vari-chart` | component | 8 | mapped |  | 0 of 3 | Which kind of variation is largest in a process |
 | Nomogram `nomogram` | component | 8 | mapped |  | 0 of 1 | Lay a line across scales to read an answer |
+| Particle size curve `particle-size-curve` | component | 8 | mapped |  | 0 of 1 | Share passing each sieve on a log scale, inside a target band |
 | Pathway map `pathway-map` | component | 8 | mapped |  | 0 of 1 | Boxes and arrows of a process, coloured by data |
+| PCR amplification curves `pcr-amplification-curves` | component | 8 | mapped |  | 0 of 5 | Glow per cycle for each well, with a threshold line and the cycle where it crosses |
 | Pictorial fraction chart `pictorial-fraction-chart` (for show) | component | 8 | mapped |  | 0 of 2 | A shape filled up to a percentage |
+| Psychrometric chart `psychrometric-chart` | component | 8 | mapped |  | 0 of 4 | Heat and moisture of air as one point, with the comfortable zone and the path through heating or cooling |
 | Race position chart `race-position-chart` | component | 8 | mapped |  | 0 of 2 | Places of each racer lap by lap |
+| Radio path profile `radio-path-profile` | screen | 8 | mapped |  | 0 of 0 | Ground between two masts with line of sight, clearance and signal left |
+| Chart digitiser `read-values-from-chart-picture` | screen | 8 | mapped |  | 0 of 0 | Set the axes on an image, click or trace the curve, get a table |
 | Record progression `record-progression` | component | 8 | mapped |  | 0 of 1 | How a best mark fell over the years |
 | Review progress curve `review-progress-curve` | component | 8 | mapped |  | 0 of 1 | How many of the relevant papers are found so far |
 | Roof sun map `roof-sun-map` | component | 8 | mapped |  | 0 of 1 | A roof coloured by sun per year |
 | Seismogram `seismogram` | component | 8 | mapped |  | 0 of 2 | Shaking over time, station by station |
 | Sequence alignment viewer `sequence-alignment-viewer` | component | 8 | mapped |  | 0 of 2 | Rows of letters lined up and coloured |
 | Similarity search in time series `similarity-search-in-time-series` | component | 8 | mapped |  | 0 of 2 | Find a shape in a long line of data |
+| Spray chart `spray-chart` | component | 8 | mapped |  | 0 of 3 | Where a batter hits the ball on the field, by result |
 | Stem and leaf plot `stem-and-leaf-plot` | component | 8 | mapped |  | 0 of 2 | The numbers themselves form the spread |
+| Strike zone chart `strike-zone-chart` | component | 8 | mapped |  | 0 of 3 | Where each pitch crossed the plate, by kind and result |
+| Strokes gained `strokes-gained` | component | 8 | mapped |  | 0 of 2 | Where a golfer wins or loses strokes against players of a chosen level |
 | Subject time lines grid `subject-time-lines-grid` | component | 8 | mapped |  | 0 of 1 | One coloured row per person over time |
+| Synchronisation matrix `synchronisation-matrix` | component | 8 | mapped |  | 0 of 2 | Who does what in each phase, teams down and time across, to see that acts fit |
 | Syntax diagram `syntax-diagram` | component | 8 | mapped |  | 0 of 1 | Allowed order of words in a language |
+| Visual field plot `visual-field-plot` | component | 8 | mapped |  | 0 of 2 | Map of what each eye sees, in greys and numbers, with change over years |
 | Volcano plot `volcano-plot` | component | 8 | mapped |  | 0 of 1 | Big and certain changes stand out |
+| Wafer map `wafer-map` | component | 8 | mapped |  | 0 of 3 | Every chip on a round disc coloured by pass, fail or bin |
 | Wardley map `wardley-map` | component | 8 | mapped |  | 0 of 1 | Parts of a business by value and maturity |
 | Actogram `actogram` | component | 7 | mapped |  | 0 of 1 | Daily activity drawn twice to show rhythm |
+| Admission chance chart `admission-chance-chart` | component | 7 | mapped |  | 0 of 0 | Earlier applicants as dots by marks and test, accepted or not, with you among them |
 | Andrews plot `andrews-plot` | component | 7 | mapped |  | 0 of 1 | Each row of many measures drawn as one curve |
 | Bagplot `bagplot` | component | 7 | mapped |  | 0 of 1 | Box plot for two measures at once |
 | Boat speed polar `boat-speed-polar` | component | 7 | mapped |  | 0 of 1 | Speed by wind angle as petals |
+| Bone density chart `bone-density-chart` | component | 7 | mapped |  | 0 of 0 | A person's bone score over the bands for age |
 | Carpet plot `carpet-plot` | component | 7 | mapped |  | 0 of 1 | Two inputs and one result as a bent grid |
+| Chromosome ideogram `chromosome-ideogram` | component | 7 | mapped |  | 0 of 2 | Banded chromosome shapes with marks where things sit |
+| Silhouette and elbow plots `cluster-count-plots` | component | 7 | mapped |  | 0 of 2 | Plots that help to choose the number of groups in data |
+| Energy level diagram `electron-energy-levels` | component | 7 | mapped |  | 0 of 2 | Levels as short lines with arrows for jumps or electrons |
 | Engine and machine curves `engine-and-machine-curves` | component | 7 | mapped |  | 0 of 1 | Operating limits of an engine, pump or compressor |
+| Espresso shot graph `espresso-shot-graph` | component | 7 | mapped |  | 0 of 3 | Pressure, flow, heat and weight in the cup during one shot, to compare shots |
+| Estimation plot `estimation-plot` | component | 7 | mapped |  | 0 of 2 | All points of two groups beside the difference and its range |
+| Event tree `event-tree` | component | 7 | mapped |  | 0 of 0 | From one start event, each safeguard works or fails, to outcomes with chances |
+| Fill weight control `fill-weight-control` | component | 7 | mapped |  | 0 of 0 | Weights of filled packs live against legal and target limits, with give-away |
 | Futures wheel `futures-wheel` | component | 7 | mapped |  | 0 of 1 | Knock-on effects in rings |
+| Gaze plot `gaze-plot` | component | 7 | mapped |  | 0 of 0 | Numbered dots joined in order show where eyes rested and for how long |
+| Gear ratio chart `gear-range-chart` | component | 7 | mapped |  | 0 of 3 | All gears of a bike as distance or speed, with overlaps |
 | Geological cross-section `geological-cross-section` | component | 7 | mapped |  | 0 of 1 | Layers under a line on the map |
 | Lap comparison `lap-comparison` | component | 7 | mapped |  | 0 of 1 | Two laps laid over each other by distance |
 | Lexis diagram `lexis-diagram` | component | 7 | mapped |  | 0 of 2 | Life lines by age and date |
@@ -551,37 +614,97 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Load duration curve `load-duration-curve` | component | 7 | mapped |  | 0 of 1 | Hours of the year sorted by demand |
 | Loss triangle `loss-triangle` | component | 7 | mapped |  | 0 of 2 | Claims by year of origin and age |
 | Mechanism diagram `mechanism-diagram` | component | 7 | mapped |  | 0 of 3 | Links, joints and forces of a machine or beam |
+| Mutation lollipop plot `mutation-lollipop` | component | 7 | mapped |  | 0 of 0 | Pins on a protein bar show where changes are and how often, over its domains |
+| Newborn jaundice chart `newborn-jaundice-chart` | component | 7 | mapped |  | 0 of 0 | Blood value by age in hours against treatment lines |
 | Pasture feed chart `pasture-feed-chart` | component | 7 | mapped |  | 0 of 2 | Grass left by field against what the animals need |
+| Path model diagram `path-model-diagram` | component | 7 | mapped |  | 0 of 2 | Boxes, circles and arrows with strengths, for a model of causes |
+| Phasor diagram `phasor-diagram` | component | 7 | mapped |  | 0 of 0 | Voltages and currents as arrows at angles, to check wiring and balance |
 | Pictures by date browser `pictures-by-date-browser` | component | 7 | mapped |  | 0 of 1 | Frames by time with direction |
 | Punnett square `punnett-square` | component | 7 | mapped |  | 0 of 2 | Gene pairs from two parents |
 | Relative rotation graph `relative-rotation-graph` | component | 7 | mapped |  | 0 of 1 | Sectors that move through four zones of strength |
 | Scree plot `scree-plot` | component | 7 | mapped |  | 0 of 2 | How much each component explains |
 | Signal timing plan `signal-timing-plan` | component | 7 | mapped |  | 0 of 2 | Light phases of a junction as coloured bars |
 | Smith chart `smith-chart` | component | 7 | mapped |  | 0 of 1 | Radio impedance on a round grid |
+| Solver convergence plot `solver-convergence-plot` | component | 7 | mapped |  | 0 of 0 | Falling error lines by step while a solver runs, with stop and adjust |
+| Space weather page `space-weather-page` | page | 7 | mapped |  | 0 of 2 | Sun storms, magnetic index and what they disturb, on set scales |
+| Standard work chart `standardised-work-chart` | component | 7 | mapped |  | 0 of 0 | Hand work, walking and machine time of one operator against the pace needed |
 | Straight line diagram `straight-line-diagram` | component | 7 | mapped |  | 0 of 1 | A road or line drawn straight with its features |
+| Rock layer column `stratigraphic-column` | component | 7 | mapped |  | 0 of 2 | Layers of rock drawn with patterns, thickness and age |
+| Stress-strain curve `stress-strain-curve` | component | 7 | mapped |  | 0 of 2 | Pull test curve with stiffness, yield and break points marked |
 | Tape diagram `tape-diagram` | component | 7 | mapped |  | 0 of 2 | Bars that show a sum to pupils |
+| Titration curve `titration-curve` | component | 7 | mapped |  | 0 of 3 | Acidity against liquid added, with the turning point found |
+| Transmission chain `transmission-chain` | component | 7 | mapped |  | 0 of 2 | Who passed an illness to whom, as a tree along the days |
+| Live turnout `turnout-tracker` | component | 7 | mapped |  | 0 of 0 | Share who voted by hour and area against last time |
 | Volatility smile `volatility-smile` | component | 7 | mapped |  | 0 of 2 | Implied swings by strike price |
 | Voronoi diagram `voronoi-diagram` | component | 7 | mapped |  | 0 of 2 | Splits an area by which point is nearest |
+| Weibull plot `weibull-plot` | component | 7 | mapped |  | 0 of 0 | Times to failure on special paper: early faults, chance or wear |
+| New wheel against old wheel `wheel-fit-compare` | component | 7 | mapped |  | 0 of 2 | Drawn section of two wheels: how far in or out, and how wrong the speedometer gets |
 | Yamazumi chart `yamazumi-chart` | component | 7 | mapped |  | 0 of 1 | Stacked tasks per station against the time allowed |
 | 3D chart `3d-chart` (for show) | component | 6 | mapped |  | 0 of 3 | Bars, lines or points drawn in depth; hard to read exactly |
+| Antenna or loudspeaker pattern `antenna-pattern` | component | 6 | mapped |  | 0 of 2 | Strength by direction around a source, on a round scale |
+| Portfolio in units of the index `beta-weighted-exposure` | component | 6 | mapped |  | 0 of 2 | Turns all positions into one measure, to see how they move with the market |
+| Breathing events of a night `breathing-events-of-a-night` | screen | 6 | mapped |  | 0 of 3 | Pauses, flow, pressure and mask leak on lines over one another, to zoom into |
+| Cell lineage tree `cell-lineage-tree` | component | 6 | mapped |  | 0 of 0 | Divisions of followed cells as branches over time, linked to the film |
 | Cobweb plot `cobweb-plot` | component | 6 | mapped |  | 0 of 1 | Steps of a repeated formula |
 | Commutative diagram `commutative-diagram` | component | 6 | mapped |  | 0 of 2 | Maths objects and the arrows between them |
+| Constellation diagram `constellation-diagram` | component | 6 | mapped |  | 0 of 2 | Received symbols as dots around their ideal points |
 | Eye diagram `eye-diagram` | component | 6 | mapped |  | 0 of 1 | Signal quality from overlaid pulses |
+| Frequency allocation chart `frequency-allocation-chart` | component | 6 | mapped |  | 0 of 0 | Coloured blocks along the radio spectrum by service and right |
 | Funding rate countdown `funding-rate-countdown` | component | 6 | mapped |  | 0 of 1 | Rate and time until the next payment between traders |
+| Autoguiding graph `guiding-graph` | component | 6 | mapped |  | 0 of 2 | Small errors of a telescope that follows the sky, second by second |
 | Hanging rootogram `hanging-rootogram` | component | 6 | mapped |  | 0 of 2 | Histogram hung from the expected curve to show the misfit |
+| Item response curve `item-response-curve` | component | 6 | mapped |  | 0 of 0 | Chance of a right answer against ability, one curve per question |
+| Kymograph `kymograph` | component | 6 | mapped |  | 0 of 0 | One line of a film stacked over time, so that movement shows as slopes |
 | Lab gel picture `lab-gel-picture` | component | 6 | mapped |  | 0 of 1 | Bands beside a ruler of known sizes |
+| Material property chart `material-property-chart` | component | 6 | mapped |  | 0 of 0 | Two properties on log scales with a bubble per family of materials |
+| Merit order curve `merit-order-curve` | component | 6 | mapped |  | 0 of 0 | Power stations in order of cost with the demand line that sets the price |
+| Oncoprint `oncoprint` | component | 6 | mapped |  | 0 of 0 | Genes by patients, each cell coloured by the kind of change, sorted into steps |
+| Fibre test trace `otdr-trace` | component | 6 | mapped |  | 0 of 2 | Light loss along a cable with joints and breaks marked by distance |
 | Particle event picture `particle-event-picture` | screen | 6 | mapped |  | 0 of 2 | Tracks in a detector, and how particles interact |
+| Pole-zero plot `pole-zero-plot` | component | 6 | mapped |  | 0 of 3 | Marks on the complex plane that tell if a system is stable |
 | Porkchop plot `porkchop-plot` | component | 6 | mapped |  | 0 of 1 | Best dates to leave and arrive |
+| Time-current curves `protection-time-current-curves` | component | 6 | mapped |  | 0 of 0 | Curves of fuses and breakers over each other, to see which trips first |
 | Rank abundance curve `rank-abundance-curve` | component | 6 | mapped |  | 0 of 2 | How evenly species share a place |
+| Reliability block diagram `reliability-block-diagram` | component | 6 | mapped |  | 0 of 0 | Parts in line or side by side that show if the whole works, with the total chance |
+| Sampler trace plot `sampler-trace-plot` | component | 6 | mapped |  | 0 of 2 | Wandering lines of several chains, to see if a simulation has settled |
 | Sentence diagram `sentence-diagram` | component | 6 | mapped |  | 0 of 2 | How the words of a sentence relate |
 | Sequence logo `sequence-logo` | component | 6 | mapped |  | 0 of 1 | Letters stacked by how common they are |
 | Skew-T diagram `skew-t-diagram` | component | 6 | mapped |  | 0 of 1 | Balloon readings by height on slanted scales |
 | Star chart by colour and brightness `star-chart-by-colour-and-brightness` | component | 6 | mapped |  | 0 of 1 | Stars placed by colour and brightness |
+| Stereonet `stereonet` | component | 6 | mapped |  | 0 of 3 | Directions of planes and lines in rock as points and arcs in a circle |
 | Structogram `structogram` | component | 6 | mapped |  | 0 of 1 | Program steps in nested boxes |
 | Taylor diagram `taylor-diagram` | component | 6 | mapped |  | 0 of 1 | How close several models are to observations |
 | Tonal map `tonal-map` | component | 6 | mapped |  | 0 of 1 | How notes and chords relate |
+| Waiting transfers as blocks `waiting-blocks-view` | component | 6 | mapped |  | 0 of 2 | Transfers not yet settled, packed by fee into coming blocks |
+| Workplace air sample results `workplace-exposure-sample` | component | 6 | mapped |  | 0 of 0 | Pump time and lab result per worker against the allowed average |
+| Airspace load chart `airspace-sector-load` | screen | 5 | mapped |  | 0 of 0 | Flights per sector and hour against what controllers can handle, with delays to fix it |
+| Baccarat road map `baccarat-road` | component | 5 | mapped |  | 0 of 0 | Past wins as coloured rings in columns, in several derived boards |
+| Bar path and speed `bar-path-and-speed` | component | 5 | mapped |  | 0 of 2 | Line and speed of a weight in a filmed lift, repetition by repetition |
+| Contact matrix `contact-matrix-triangle` | component | 5 | mapped |  | 0 of 0 | Triangle or square of colour shows which parts of a genome touch |
+| Copy number plot `copy-number-plot` | component | 5 | mapped |  | 0 of 0 | Gains and losses of DNA along all chromosomes |
+| Enrichment score plot `enrichment-score-plot` | component | 5 | mapped |  | 0 of 0 | Running score over a ranked list with ticks where members of a set fall |
+| Grade pyramid `grade-pyramid` | component | 5 | mapped |  | 0 of 0 | Number of climbs done at each difficulty, to see if the base is wide enough |
+| Hodograph `hodograph` | component | 5 | mapped |  | 0 of 0 | Wind at each height as one curve on rings of speed |
+| Hovmöller diagram `hovmoller-diagram` | component | 5 | mapped |  | 0 of 0 | Colour by place across and time down, to follow waves that travel |
+| Mohr's circle `mohr-circle` | component | 5 | mapped |  | 0 of 0 | Circle that gives stress at any angle |
+| Piano tuning curve `piano-tuning-curve` | screen | 5 | mapped |  | 0 of 0 | How far each string is off the stretched curve, note by note |
+| Ramachandran plot `protein-angle-plot` | component | 5 | mapped |  | 0 of 0 | Two backbone angles of each amino acid over allowed regions |
 | Radar sweep `radar-sweep` (for show) | component | 5 | mapped |  | 0 of 2 | A turning beam that lights up what it finds |
+| Rarefaction curve `rarefaction-curve` | component | 5 | mapped |  | 0 of 0 | Species found against samples counted, to see if you looked enough |
+| Reactor core map `reactor-core-map` | component | 5 | mapped |  | 0 of 0 | Cells of a core from above, coloured by power or age |
+| Sensorgram `sensorgram` | component | 5 | mapped |  | 0 of 0 | Signal rises as a molecule binds and falls as it lets go, with fits |
+| Shaft orbit plot `shaft-orbit-plot` | component | 5 | mapped |  | 0 of 0 | Path of a turning shaft inside its bearing |
+| Splice junction plot `splice-junction-plot` | component | 5 | mapped |  | 0 of 0 | Arcs over a coverage curve count the reads that join two parts of a gene |
+| Layer order diagram `stratigraphy-matrix` | component | 5 | mapped |  | 0 of 0 | Boxes for dug layers with older below younger, contradictions shown |
+| Stroke force curve `stroke-force-curve` | component | 5 | mapped |  | 0 of 2 | Shape of the push within one stroke, against the last ones or an ideal |
+| Synteny map `synteny-map` | component | 5 | mapped |  | 0 of 2 | Ribbons join matching stretches of two genomes |
+| Ultrasonic test view `ultrasonic-scan-view` | screen | 5 | mapped |  | 0 of 0 | Echo trace and slice of a weld or plate, with gates that mark a fault |
+| Voltammogram `voltammogram` | component | 5 | mapped |  | 0 of 0 | Loop of current against voltage from an electrochemical cell |
+| Watch timing trace `watch-timing-trace` | screen | 5 | mapped |  | 0 of 2 | Listens to a mechanical watch and draws how fast, slow or uneven it beats |
+| Disc flight chart `disc-flight-chart` | component | 4 | mapped |  | 0 of 2 | How golf discs curve, over each other, to choose one |
 | Scale of sizes picture `scale-of-sizes-picture` (for show) | component | 4 | mapped |  | 0 of 2 | Zoom from very small to very large |
+| Wind turbine power curve `turbine-power-curve` | component | 4 | mapped |  | 0 of 0 | Output against wind speed, real dots over the promised line |
 | Curved and triangle bars `curved-and-triangle-bars` (for show) | component | 3 | mapped |  | 0 of 3 | Bars with an unusual shape: bent, peaked, petals |
+| Profile likelihood plot `profile-likelihood-plot` | component | 3 | mapped |  | 0 of 2 | One curve per fitted value shows whether the data really pins it down |
 | Voronoi treemap `voronoi-treemap` (for show) | component | 3 | mapped |  | 0 of 2 | A treemap with cells like foam |
 | Chernoff faces `chernoff-faces` (for show) | component | 2 | mapped |  | 0 of 2 | Faces or shapes whose features carry data |

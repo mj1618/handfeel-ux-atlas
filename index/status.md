@@ -8,30 +8,30 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 
 | Usefulness | Mapped | Built | Reviewed | Ways built |
 |---|---|---|---|---|
-| 70 to 100, most products | 250 | 214 (86 %) | 203 (81 %) | 689 (53 %) of 1292 |
-| 50 to 69, many products | 845 | 602 (71 %) | 530 (63 %) | 1400 (42 %) of 3303 |
-| below 50, certain trades or rare | 8692 | 1245 (14 %) | 998 (11 %) | 1482 (11 %) of 13484 |
-| **All that do a job** | 9787 | 2061 (21 %) | 1731 (18 %) | 3571 (20 %) of 18079 |
-| Mainly for show, later | 270 | 4 (1 %) | 3 (1 %) | 1 (0 %) of 806 |
+| 70 to 100, most products | 249 | 214 (86 %) | 203 (82 %) | 690 (53 %) of 1298 |
+| 50 to 69, many products | 831 | 597 (72 %) | 526 (63 %) | 1415 (42 %) of 3352 |
+| below 50, certain trades or rare | 10507 | 1220 (12 %) | 982 (9 %) | 1469 (8 %) of 17442 |
+| **All that do a job** | 11587 | 2031 (18 %) | 1711 (15 %) | 3574 (16 %) of 22092 |
+| Mainly for show, later | 256 | 4 (2 %) | 3 (1 %) | 1 (0 %) of 797 |
 
 | Area | Mapped | Built | Reviewed | Ways built |
 |---|---|---|---|---|
-| [admin](status/admin.md) | 378 | 104 (28 %) | 88 (23 %) | 204 (19 %) of 1094 |
-| [ai-developer](status/ai-developer.md) | 564 | 101 (18 %) | 76 (13 %) | 168 (13 %) of 1308 |
-| [basics](status/basics.md) | 316 | 136 (43 %) | 120 (38 %) | 229 (23 %) of 1011 |
-| [business](status/business.md) | 2490 | 267 (11 %) | 204 (8 %) | 392 (19 %) of 2036 |
-| [charts](status/charts.md) | 572 | 98 (17 %) | 73 (13 %) | 137 (10 %) of 1397 |
-| [creative-maps-games](status/creative-maps-games.md) | 1069 | 85 (8 %) | 66 (6 %) | 55 (6 %) of 994 |
-| [data](status/data.md) | 234 | 118 (50 %) | 114 (49 %) | 250 (32 %) of 782 |
-| [devices](status/devices.md) | 1310 | 188 (14 %) | 187 (14 %) | 4 (0 %) of 873 |
-| [feedback](status/feedback.md) | 189 | 96 (51 %) | 82 (43 %) | 172 (27 %) of 646 |
-| [forms-access](status/forms-access.md) | 259 | 86 (33 %) | 71 (27 %) | 309 (33 %) of 941 |
-| [navigation-layout](status/navigation-layout.md) | 279 | 135 (48 %) | 126 (45 %) | 244 (24 %) of 1010 |
-| [shop](status/shop.md) | 483 | 174 (36 %) | 143 (30 %) | 340 (21 %) of 1622 |
-| [showy](status/showy.md) | 190 | 3 (2 %) | 2 (1 %) | 1 (0 %) of 680 |
-| [sites](status/sites.md) | 546 | 160 (29 %) | 124 (23 %) | 550 (33 %) of 1660 |
-| [talk-content](status/talk-content.md) | 701 | 195 (28 %) | 159 (23 %) | 257 (16 %) of 1618 |
-| [work](status/work.md) | 390 | 118 (30 %) | 98 (25 %) | 260 (24 %) of 1071 |
+| [admin](status/admin.md) | 448 | 103 (23 %) | 88 (20 %) | 208 (16 %) of 1261 |
+| [ai-developer](status/ai-developer.md) | 624 | 98 (16 %) | 74 (12 %) | 164 (12 %) of 1413 |
+| [basics](status/basics.md) | 327 | 137 (42 %) | 121 (37 %) | 236 (22 %) of 1075 |
+| [business](status/business.md) | 3365 | 265 (8 %) | 204 (6 %) | 391 (10 %) of 3777 |
+| [charts](status/charts.md) | 695 | 96 (14 %) | 72 (10 %) | 138 (9 %) of 1597 |
+| [creative-maps-games](status/creative-maps-games.md) | 1313 | 83 (6 %) | 64 (5 %) | 62 (4 %) of 1566 |
+| [data](status/data.md) | 288 | 113 (39 %) | 110 (38 %) | 246 (26 %) of 947 |
+| [devices](status/devices.md) | 1410 | 186 (13 %) | 185 (13 %) | 4 (0 %) of 1141 |
+| [feedback](status/feedback.md) | 189 | 92 (49 %) | 79 (42 %) | 172 (26 %) of 667 |
+| [forms-access](status/forms-access.md) | 272 | 82 (30 %) | 69 (25 %) | 306 (31 %) of 993 |
+| [navigation-layout](status/navigation-layout.md) | 279 | 134 (48 %) | 125 (45 %) | 244 (24 %) of 1036 |
+| [shop](status/shop.md) | 531 | 172 (32 %) | 142 (27 %) | 338 (19 %) of 1747 |
+| [showy](status/showy.md) | 184 | 3 (2 %) | 2 (1 %) | 1 (0 %) of 677 |
+| [sites](status/sites.md) | 553 | 159 (29 %) | 123 (22 %) | 542 (32 %) of 1707 |
+| [talk-content](status/talk-content.md) | 868 | 192 (22 %) | 156 (18 %) | 261 (13 %) of 1982 |
+| [work](status/work.md) | 419 | 119 (28 %) | 99 (24 %) | 262 (22 %) of 1167 |
 
 ## Files
 

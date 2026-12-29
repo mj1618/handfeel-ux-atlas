@@ -36,7 +36,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 6 | Tells people about new features after a change |
 | Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` | 3 of 3 | Leads to the right way to reach a person |
 | Need help block `get-help-block` | component | 61 | mapped |  | 0 of 4 | Says who to ask, right where people get stuck |
-| Feature hint `contextual-hint` | component | 60 | built | `product-tours` | 2 of 3 | Points at one thing at the moment it is useful |
+| Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
 | Maintenance page `maintenance-page` | page | 60 | reviewed | `error-pages` | 1 of 3 | The site is closed for now, with the time it comes back |
 | Success or failure dialog `result-dialog` | component | 60 | reviewed | `dialogs` | 1 of 2 | Dialog that says done or failed, with one button |
 | Progress ring `progress-ring` | element | 59 | reviewed | `loading` | 0 of 7 | Progress as a circle, often with a number inside |
@@ -71,27 +71,24 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Countdown `countdown` | element | 48 | built | `countdowns` | 4 of 7 | Time left until a moment |
 | Status change message `status-change-message` | component | 48 | reviewed | `transactional-emails` | 2 of 3 | Tells people that their order, case or request moved |
 | Processing page `waiting-page` | page | 48 | reviewed | `loading` | 2 of 3 | Holds people while a check or payment runs |
-| Act from the notification `notification-actions` | component | 47 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 3 | Answer, approve or snooze without opening the app |
+| Act from the notification `notification-actions` | component | 47 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 5 | Answer, approve or snooze without opening the app |
 | What happens next `what-happens-next` | section | 47 | reviewed | `order-confirmation-pages` | 1 of 2 | Who does what, and by when, after sending something |
 | Report a problem `bug-report-form` | component | 46 | mapped |  | 0 of 6 | Tells what broke, with a screenshot and facts |
-| Online status `presence-badge` | element | 46 | mapped |  | 0 of 2 | Shows if a person is there, busy or away |
 | Progress toast `progress-toast` | component | 46 | reviewed | `toasts` | 1 of 2 | One message goes from working to done or failed |
 | Alert and alarm list `alert-list` | screen | 45 | reviewed | `alert-watch` `notification-centres-on-panel` | 3 of 4 | Open problems by priority, to take on and solve |
 | All caught up `all-done` | component | 45 | reviewed | `empty-states` | 1 of 5 | Says there is nothing left to do |
 | Celebration `celebration` | component | 44 | mapped |  | 0 of 4 | Marks a goal reached or a job finished with some joy |
 | Error log with fixes `error-log` | screen | 44 | reviewed | `integrations` `automation-runs` | 1 of 3 | What failed, why, and how to fix or repeat it |
-| Explained word `glossary-term` | element | 44 | mapped |  | 0 of 9 | A term in the text opens its meaning in place |
+| Explained word `glossary-term` | element | 44 | mapped |  | 0 of 11 | A term in the text opens its meaning in place |
 | Suggested next step `nudge` | component | 44 | reviewed | `attention-insights` | 1 of 3 | Points at the most useful thing to do now |
 | Offline drafts `offline-drafts` | screen | 44 | mapped |  | 0 of 0 | Keeps work made without signal and sends later |
 | Large result panel `result-panel` | component | 44 | mapped |  | 0 of 2 | Coloured box with the main outcome on top of a page |
 | Sign in to see this `sign-in-needed` | page | 44 | mapped |  | 0 of 3 | The page exists, but you have to be signed in |
 | Undo history list `undo-history` | component | 44 | mapped |  | 2 of 6 | Every step taken, to go back to any; saved versions exist, session steps do not |
-| Do not disturb `do-not-disturb` | component | 43 | reviewed | `notification-preferences` | 1 of 3 | Stops messages for a while or at set hours |
 | Help menu `help-menu` | component | 43 | mapped |  | 0 of 3 | One menu to docs, support, shortcuts and what is new |
 | Notification digest `notification-digest` | component | 43 | reviewed | `transactional-emails` | 2 of 3 | Many small messages gathered into one |
 | Question after buying `after-purchase-question` | component | 42 | mapped |  | 0 of 2 | One question right after an order |
 | Alert rules `alert-rules` | screen | 42 | built | `alert-watch` | 3 of 7 | Decide when to be told, on past data |
-| Goal progress `goal-progress` | component | 42 | reviewed | `stat-tiles` | 1 of 3 | How near you are to a target |
 | Offline page `offline-page` | page | 42 | reviewed | `error-pages` | 0 of 3 | Shown when a page cannot load without a connection |
 | Removed content page `page-gone` | page | 42 | mapped |  | 0 of 3 | Something was here and was taken away, and why |
 | Resend with a wait `resend-cooldown` | element | 42 | built | `countdowns` | 1 of 2 | Says when you can do it again, such as send a new code |
@@ -103,7 +100,6 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Blurred image while loading `blurred-image-placeholder` | element | 40 | mapped |  | 0 of 3 | A rough picture stands in until the sharp one is there |
 | Cookies page `cookies-page` | page | 40 | mapped |  | 0 of 1 | Explain cookies and let people change them |
 | Interruption page `interruption-page` | page | 40 | reviewed | `confirmations` | 1 of 3 | Full page that stops people to read one important thing |
-| Was this you? `security-alert` | component | 40 | mapped |  | 0 of 3 | Asks if a sign-in or payment was really you |
 | Shared item activity `shared-item-activity` | component | 40 | mapped |  | 0 of 0 | Who is here, what changed, manage access |
 | Swipe to dismiss `swipe-to-dismiss` | element | 40 | mapped |  | 0 of 2 | Slide a notice away to close it |
 | Unsupported browser notice `unsupported-browser` | component | 40 | mapped |  | 0 of 4 | This browser or device cannot do it, and what to use |
@@ -115,10 +111,8 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Timer `timer` | component | 38 | built | `countdowns` | 1 of 6 | Set a time, start it and be told when it ends |
 | Health board `health-board` | screen | 37 | built | `alert-watch` | 1 of 1 | A tile for every check, always in the same place |
 | Help topic page `help-topic-page` | page | 36 | reviewed | `help-centres` | 1 of 2 | All articles of one topic |
-| Severity mark `severity-mark` | element | 36 | mapped |  | 0 of 3 | How serious something is, in fixed steps |
 | Beta banner `beta-banner` | component | 35 | mapped |  | 0 of 2 | Says the service is being tested and asks for feedback |
 | Blocked permission help `blocked-permission` | component | 35 | reviewed | `device-permission-prompts` | 2 of 2 | Shows how to turn a refused permission back on |
-| Tutorial panel `onboarding-tutorial` | component | 35 | built | `product-tours` | 1 of 2 | Steps beside the work that check what you did |
 | Troubleshooter `troubleshooter` | flow | 35 | reviewed | `help-centres` | 2 of 4 | Questions that lead to the cause of a problem and its cure |
 | Welcome back message `welcome-back` | component | 35 | mapped |  | 1 of 3 | Eases people in after time away |
 | Request a call back `callback-request` | flow | 34 | mapped |  | 1 of 4 | Leave a number and a time to be phoned |
@@ -156,7 +150,6 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
 | Page not responding `not-responding` | component | 26 | mapped |  | 0 of 2 | Wait for or leave something that is stuck |
-| Rich notification actions `rich-notification-actions` | component | 26 | reviewed | `notification-centres-on-phone` | 0 of 0 | Acts from the notice itself |
 | Weather warning list `weather-warning-list` | component | 26 | mapped |  | 0 of 0 | Warnings by area, level and time |
 | Ad blocker notice `adblock-notice` | component | 25 | mapped |  | 0 of 5 | Asks people to allow ads or to pay |
 | Alarm history `alarm-history` | screen | 25 | mapped |  | 1 of 2 | Past alarms with times and who answered |
@@ -165,7 +158,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Recording indicator `recording-indicator` | element | 25 | reviewed | `voice-attention-ring` | 0 of 4 | Shows that camera, microphone or screen is in use, with stop |
 | Keep this change? `revert-countdown` | component | 25 | mapped |  | 0 of 2 | Goes back by itself unless you confirm in time |
 | Video tutorials list `video-tutorials` | page | 25 | mapped |  | 0 of 3 | Short films that show how to do things |
-| Break reminder `break-reminder` | component | 24 | mapped |  | 0 of 6 | Says it is time to stop or rest |
+| Break reminder `break-reminder` | component | 24 | mapped |  | 0 of 9 | Says it is time to stop or rest |
 | Full-screen alert `critical-alert` | screen | 24 | mapped |  | 1 of 3 | Breaks through silence for alarms and danger |
 | Daily goals `daily-quest` | component | 24 | mapped |  | 0 of 3 | Small goals for today with a count or reward |
 | Signpost note on object `signpost-note-on-object` | component | 24 | mapped |  | 0 of 0 | Note that opens beside a small icon |
@@ -175,24 +168,31 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Unsafe site warning `dangerous-site` | page | 23 | mapped |  | 0 of 3 | Stops people before a dangerous or fake page |
 | Forced update screen `forced-update` | screen | 23 | mapped |  | 0 of 3 | The app must be updated before going on |
 | System requirements check `requirements-check` | component | 22 | reviewed | `status-pages` `device-permission-prompts` | 2 of 3 | Tests whether this device and line are good enough |
+| Turn your device `rotate-device` | screen | 22 | mapped |  | 0 of 2 | Asks to turn the phone or make the window larger |
 | Battery level `battery-level` | element | 21 | mapped |  | 0 of 0 | Charge left, and a saver mode |
 | Timed out page `timed-out-page` | page | 21 | mapped |  | 0 of 3 | The visit has ended; says what was kept |
 | Buffering indicator `buffering` | element | 20 | mapped |  | 0 of 3 | Film or sound waits for data |
 | Emergency alert to the public `emergency-alert-to-the-public` | screen | 20 | mapped |  | 0 of 0 | Who, how, words, map area |
 | Global status bar `global-status-bar` | section | 20 | mapped |  | 0 of 0 | State of all systems, clock and user in one bar |
+| Uninstall or repair a program `uninstall-flow` | flow | 20 | mapped |  | 0 of 4 | Take a program off or mend it, and say what happens to your files and settings |
+| Unverified app warning `unverified-app-warning` | component | 20 | mapped |  | 0 of 3 | Stops a program from an unknown maker before its first start, with a deliberate way on |
 | Error shake `rejected-shake` | element | 19 | mapped |  | 0 of 4 | A field or key pad shakes when the answer is wrong |
-| Turn your device `rotate-device` | screen | 18 | mapped |  | 0 of 2 | Asks to turn the phone or make the window larger |
+| Risky download warning `risky-download-warning` | component | 18 | mapped |  | 0 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
 | Send a test message `test-notification` | component | 18 | mapped |  | 0 of 3 | Checks that alerts really arrive |
 | Download countdown `download-wait` | component | 17 | mapped |  | 0 of 2 | Waits some seconds before a file starts |
 | League result `league-move` | screen | 17 | mapped |  | 0 of 2 | Shows your new place after a round |
 | Waking up page `cold-start` | page | 16 | mapped |  | 0 of 2 | The app was asleep and is starting |
 | Lives `hearts-lives` | element | 16 | mapped |  | 0 of 3 | How many mistakes are left before stopping |
+| Reward reveal `reward-reveal` (for show) | component | 16 | mapped |  | 0 of 11 | Tap, scratch or hold to find out what you got |
 | Your time zone changed `time-zone-changed` | component | 16 | mapped |  | 0 of 3 | Asks whether times should follow you |
+| Safety notice before first use `first-use-safety-notice` | screen | 15 | mapped |  | 0 of 4 | Warnings that must be read before a machine, vehicle screen or headset is used |
+| How to leave full screen `full-screen-exit-notice` | element | 15 | mapped |  | 0 of 3 | A short note on how to get out when a page fills the screen |
 | Collection progress `set-completion` | component | 15 | mapped |  | 0 of 2 | Shows what is missing from a set |
-| Charging screen `charging-screen` | component | 14 | mapped |  | 0 of 0 | How full and how long until done |
 | Do not eat this warning `life-safety-warning` | component | 14 | mapped |  | 0 of 2 | Says never to trust the app on a matter of life |
 | Pet or garden that grows with you `habit-pet` | component | 12 | mapped |  | 0 of 3 | A creature or plant thrives when you keep going |
 | Storage permission request `persistent-storage-request` | component | 12 | mapped |  | 0 of 0 | Ask the browser to keep data for good |
-| Reward reveal `reward-reveal` (for show) | component | 12 | mapped |  | 0 of 4 | Tap, scratch or hold to find out what you got |
 | AI glow `ai-sparkle` (for show) | element | 9 | mapped |  | 0 of 2 | Glitter or a moving border shows that AI is at work |
+| Slow page alert `slow-tab-alert` | component | 9 | mapped |  | 0 of 2 | Says that an open page uses much power or memory, and offers to rest or close it |
+| Out of memory dialog `out-of-memory-dialog` | component | 8 | mapped |  | 0 of 2 | The machine has no memory left: shows what uses most and lets you close it |
+| Site blocked or seized notice `site-blocked-by-law` | page | 6 | mapped |  | 0 of 2 | This site was closed or blocked by an authority: which, why and where to object |
 | Tear-line progress `tear-line-progress` (for show) | element | 6 | mapped |  | 0 of 0 | Progress drawn as a ticket being torn |
