@@ -87,8 +87,10 @@ Nobody can prove that a map is complete, so we measure it: agents take sources t
 
 ## Add a piece
 
-1. Search all files for the name and other names for it: `grep -il "seat map" map/*.json`. If the piece is there, add your name to `aka`, your address to `refs` or your way to `ways`.
+1. Search by name, by other names and by what it does: `node scripts/map.mjs seat map`. If the piece is there, add your name to `aka`, your address to `refs` or your way to `ways`.
 2. If it is new, add one line to the file of its area. Describe it in your own short words and give the address of a page where you saw it. No copied text, no pictures.
 3. Compare its `usefulness` with a few pieces around it, and leave `in` empty unless something here covers it.
+
+4. `node scripts/map.mjs --check` must find no problem.
 
 One new piece is a welcome pull request.
